@@ -14,7 +14,7 @@ Tools: `python tools/spell_table.py` (this page's table of bloodline arts), `-Pn
 ## 1. The damage method
 
 Everything a spell, art or innate power deals goes through `Spellcraft.hit(player, target, base, element)`, with two exceptions that
-are listed honestly in 1.3 (the legacy signature arts of `Bloodline.art` and the thrown Alchemy bombs).
+are listed honestly in 1.3 (the thrown Alchemy bombs and the Brews; the legacy signature arts now go through `Spellcraft.legacyHit`, which is `hit` with a fixed element).
 
 `damage = base x powerMult x elementMult x combo`, then half of the target's armour for physical elements, then a cap, then
 `Web.outgoing` adds the Blood Web's Art Power, crits and lifesteal on the hit event as before.
@@ -50,11 +50,22 @@ it is self, pets and every player who is not an opposing duellist); it never hea
   already caps a blow at 80 times its resolve, so a spell hitting a Dread boss goes through that cap too. (The reviewer's "Dread.HURT_CAP"
   is that line; the constant that exists is `Dread.HIT_CAP`, which limits what a Dread hit takes from a *player*.)
 
-### 1.3 What does not go through `Spellcraft.hit` yet
+### 1.3 The legacy signature arts, and what still does not go through `Spellcraft.hit`
 * `Bloodline.art(...)` (the signature art of each house, reached from `Bloodline.use`, the Alchemy sigils and `Arts.java` Spirit Pack)
-  still calls `hurtServer` itself in `Bloodline.java` (lines about 655 to 830). **This branch does not edit `Bloodline.java`**
-  (wt/might owns it); the exact change is in section 8. Until then those arts ignore `powerHook`, combos, gaps and caps.
-* What this branch routed: the Blood sigil of bats (`Alchemy.swarmSigil` replaces the call to `Bloodline.art(STRIGOI)`). The other two
+  deals every hit with `Spellcraft.legacyHit(p, m, base, line)` (done on 21/12/2026; section 8 has the table). `legacyHit` is `hit`
+  with the element of the house (`LINE_ELEMENT`) and the key `legacy:<line>`, so these arts get the per-hit cap, the combos, the
+  element multipliers (Dawn is now HOLY: x2 against the undead; Gunwarden SILVER: x1.5 against the cursed), the half-armour rule for
+  physical elements and the 16-hits-a-second backstop like every other spell.
+* **No double scaling, by construction.** `Spellcraft.powerMult` (`Might.spellMult`) is the *one* place a hit grows with the player.
+  The legacy arts therefore pass their **unscaled** base numbers (`BLUNDERBUSS_PELLET` 3, Vesper 6, Strigoi 4, Lilin 9, Draugr 8,
+  Dawn 7, Gunwarden 12, Arcanum 6, the Nightblade dash 6) and never multiply them themselves; the old `artDmg` helper that did is
+  gone. `SpellTest` section 10 proves it: with no hook the art deals its base, with a hook of x2 the damage doubles (ratio 1.7 to 2.3,
+  not 4), the production hook gives a ratio within 15% of `Might.spellMult` (not its square), and a hook of 1000 still obeys the cap.
+* **Gap rules:** the legacy arts are discrete hits (one per cast per foe), so they pass no gap: each lands and resets hit immunity, the
+  same as the bolt of a bloodline art. The blunderbuss fires seven pellets in one tick; before, only the first pellet could land
+  (hit immunity swallowed the rest), now every pellet lands at 3 each (21 in all, scaled once). The damage source is `indirectMagic`
+  (so the hit itself no longer knocks back; Draugr pushes its foes by hand as before).
+* What else routed: the Blood sigil of bats (`Alchemy.swarmSigil` replaces the call to `Bloodline.art(STRIGOI)`). The other two
   call sites named in the review deal no damage (`rootstone` roots and poisons, Spirit Pack summons wolves) and so stay as they were.
 * The thrown Alchemy bombs (silver dust bomb, dancing star) and the Brews are consumable items, not spells: they keep their own
   numbers and are not scaled by the power hook on purpose.
@@ -398,7 +409,8 @@ The table is the audit: shape, cost, cooldown and statuses of all 12 arts of the
   friends, thralls, townsfolk, armour stands and other players and look at 24 foes at most; zones hit through the gap (15 ticks).
 
 ## 7. What is not done
-* Player power growth (Might), the legacy signature arts of `Bloodline.art` and the NIGHTBLADE dead end: section 8, for the integrator.
+* Nothing from the old integration list is open any more (section 8): Might is wired, the legacy arts go through `legacyHit`, and the
+  Nightblade no-target case dashes through shadow.
 * No dedicated-server profile of many real casters; the budgets are proven by a synthetic stress (docs/TESTING.md).
 * Hit reactions are the vanilla hurt animation plus the particle on the struck creature; no custom hurt poses.
 * The camera kick has no per-art tuning beyond the strength passed by the cast.
@@ -406,51 +418,79 @@ The table is the audit: shape, cost, cooldown and statuses of all 12 arts of the
 * The arts of three bloodlines still show the older prop recipes when cast with no target (the rune and the burst are particles; the
   props belong to the targeted cast).
 
-## 8. Integration (for whoever merges wt/might and `Bloodline.java`)
+## 8. Integration (done)
 
-This branch deliberately does not edit `Bloodline.java` (wt/might owns its stat growth and the legacy damage numbers). Three things are
-left for the integrator, each a few lines:
+Three things were left for the integrator by the first spell pass. All are in the tree now:
 
-1. **Power scaling.** `Spellcraft.powerHook = Might::spellMult;` once at startup (for example next to `Spellcraft.init()`). It is the only
-   place spell damage scales with the player. Blood Level alone does not.
-2. **Legacy signature arts.** In `Bloodline.art(ServerPlayer p, int line, int tier)` and `blunderbuss`, replace every direct hit with the
-   one helper, which takes the house so the element (holy for Dawn, silver for Gunwardens) and the combos follow:
+1. **Power scaling.** `Spellcraft.powerHook = Might::spellMult;` in `Noctis.java`. It is the only place spell damage scales with the
+   player. `Might.spellMult(level, stage)` is `(1.30 + 0.028 (level - 1) + stage bonus) x artGear(level)`: since 21/12/2026 it also
+   climbs the gear tiers of the weapons (`ART_LEVEL` 1, 18, 40, 70, 100 against `ART_GEAR` 1.0, 1.3, 1.6, 1.9, 2.0), because the
+   simulation showed arts delivering only 9 to 28% of the weapon damage of the same fight when swords went up five tiers and arts none.
+   The multiplier is x8.54 at the cap (was x4.27); `MightTest` keeps it under 10.
+2. **Legacy signature arts.** Every direct hit of `Bloodline.art` and the blunderbuss is `Spellcraft.legacyHit(p, m, base, line)`:
 
-   | Line (before) | After |
-   |---|---|
-   | blunderbuss ~655: `m.hurtServer(l, p.damageSources().playerAttack(p), silverFoe(m) ? 6 : 4);` | `Spellcraft.legacyHit(p, m, 4, GUNWARDEN);` (the x1.5 against cursed foes is the SILVER element) |
-   | VESPER ~676: `if (m.hurtServer(l, ...playerAttack(p), 6)) hits++;` | `if (Spellcraft.legacyHit(p, m, 6, VESPER)) hits++;` |
-   | STRIGOI ~688: `m.hurtServer(l, ...playerAttack(p), 4);` | `Spellcraft.legacyHit(p, m, 4, STRIGOI);` |
-   | LILIN ~701: `m.hurtServer(l, ...indirectMagic(p, p), 9);` | `Spellcraft.legacyHit(p, m, 9, LILIN);` |
-   | DRAUGR ~715: `if (hit.add(m) && m.hurtServer(l, ...playerAttack(p), 8)) {` | `if (hit.add(m) && Spellcraft.legacyHit(p, m, 8, DRAUGR)) {` |
-   | DAWN ~793: `if (hit.add(m) && m.hurtServer(l, ...playerAttack(p), 7)) {` | `if (hit.add(m) && Spellcraft.legacyHit(p, m, 7, DAWN)) {` |
-   | GUNWARDEN ~809: `m.hurtServer(l, ...playerAttack(p), silverFoe(m) ? 18 : 12);` | `Spellcraft.legacyHit(p, m, 12, GUNWARDEN);` |
-   | ARCANUM ~827: `m.hurtServer(l, ...indirectMagic(p, p), 6);` | `Spellcraft.legacyHit(p, m, 6, ARCANUM);` |
+   | Art | Call now | What changed in play |
+   |---|---|---|
+   | Blunderbuss (7 pellets) | `legacyHit(p, m, BLUNDERBUSS_PELLET (3), GUNWARDEN)` | every pellet lands (it used to be the first only); SILVER x1.5 replaces the 6 against 4 rule |
+   | Vesper | `legacyHit(p, m, 6, VESPER)` (hits++ heals as before) | cap, combos, half armour |
+   | Strigoi | `legacyHit(p, m, 4, STRIGOI)` | cap, combos |
+   | Lilin | `legacyHit(p, m, 9, LILIN)` | cap, combos |
+   | Draugr | `hit.add(m) && legacyHit(p, m, 8, DRAUGR)` | half armour (PHYS), cap |
+   | Dawn | `hit.add(m) && legacyHit(p, m, 7, DAWN)` | HOLY: x2 against the undead and vampires |
+   | Gunwarden | `legacyHit(p, m, 12, GUNWARDEN)` | SILVER x1.5 replaces the 18 against 12 rule |
+   | Arcanum | `legacyHit(p, m, 6, ARCANUM)` | cap, combos |
+   | Nightblade, no target | `legacyHit(p, m, 6, NIGHTBLADE)` in the dash | scaled and capped like any hit |
 
-   `Spellcraft.legacyHit(p, m, base, line)` returns what `hurtServer` returned. Where wt/might has already put its own small
-   damage-scaling helper in those lines, drop it: `powerHook` is the scaling and applying both would count twice.
-3. **The `No target in sight.` dead end** at `Bloodline.java` ~835 (NIGHTBLADE): replace
-   `say(p, T.tr("§7No target in sight.")); return;` with `Spellcraft.shadowDash(p); return;` (a six-block dash through shadow that
-   cuts what it passes and primes the ambush; it plays its own sound). The signature sound at the end of `art` is skipped by the return,
-   as it was before.
+   Design: one scaling point (`powerMult`), one set of rules (`hit`), and a base number that the art never touches. A new legacy art
+   must pass its raw base and never `Might.spellMult` itself.
+3. **The `No target in sight.` dead end** (NIGHTBLADE) calls `Spellcraft.shadowDash(p)` (a six-block dash through shadow that cuts
+   what it passes and primes the ambush; it plays its own sound).
 
 `Spellcraft.duel(player, ticks)` is the only switch that lets two players hurt each other with spells and only when the server turned
 `spellPvp` on; a duel system should call it for both players when the duel starts.
 
-## 9. Gallery and what it shows (the fix pass, observed in the preview client)
+## 9. Gallery and what it shows (the spell visuals pass of 21/12/2026, observed in the preview client)
 
-`docs/gallery/spells-arts-a.png` and `spells-arts-b.png` were recaptured: night with Night Vision so the ground reads, four husks
-in front of the caster, the camera swung a quarter turn two ticks after the cast so projectiles are seen crossing the frame instead of
-flying away from it, three candidate frames per art and the visual peak picked by eye, every frame labelled (`tools/spell_sheet.py`).
-The old sheets were a back view in daylight with nothing to hit and the bolt already gone.
+All five sheets were recaptured in this pass with `-PnoctisPreview -PnoctisShowcase=spells` (23 pact power casts and 12 arts, night,
+four husks in front of the caster, the arts photographed with a 58 degree field of view and the camera swung a quarter turn two ticks
+after the cast; every frame is labelled by `tools/spell_sheet.py`). `spells-arts-a.png` and `spells-arts-b.png` show the arts,
+`spells-vampire.png`, `spells-werewolf.png` and `spells-hunter.png` the fifteen pact powers (some of them also with nothing in sight).
 
-* **Reads well:** Moon Eclipse, Stormcaller, Judgment, Caltrops, Hex of Frailty (the glowing mark and the sigil above the husk), Icicle Lance.
-* **Fixed because the first recapture showed it was nearly invisible:** the bolt, lance and chain arts (a streak of dust and sparks now
-  runs from the hand to the end of the line or to each foe: `SpellKit.streak`, budgeted), Deadeye (a tracer to the target) and the melee
-  arts Maul and Rend (a crimson crescent and sparks across the reach: `SpellKit.claw`, also used by every close single-target art that
-  finds nothing).
-* **Still weak:** Earthquake is cluttered (the root props pile on top of the caster in a side view and hide the ring; it reads better
-  from above); Moon Eclipse is huge and covers a third of the frame; Crimson Chain and Blood Bolt are the same red prop with a different
-  particle colour; the Deadeye frame is a flash and a husk flying, not a clear shot. Nothing in the stills shows sound, the shake or the
-  field-of-view kick. The three power sheets (`spells-vampire`, `spells-werewolf`, `spells-hunter`) are the earlier capture and were not
-  redone in this pass.
+**What was ugly and what was done.** Blood Bolt and Crimson Chain were drawn as one fat red 3D prop (a 40 pixel long box with a
+ten pixel head: it read as a cannon) plus a server streak of dust. They are now built in layers on the client (`SpellCue` styles
+BOLT, BEAM, LIGHTNING and CHAIN, drawn by `SpellLight`, no new packet type: the style is the last enum value, and the cue budget of 40
+a tick still applies; a client that cannot take the cue falls back to the old streak):
+
+* **BOLT** (every `Shape.BOLT` art): a travelling head (white END_ROD core, the colour of the spell around it, a rotating halo of six
+  motes), a ten point trail behind it that is thinner and darker at every step and sheds a spark now and then, and at the end an impact:
+  a camera-facing flash quad (`RiteParticle.flash`), a ring of sparks, an upward dome of the house mote, a puff of smoke and a ground
+  scorch (dark flecks on the block below plus rising smoke and embers for six ticks).
+* **BEAM** (lances and pierce traces): a coloured sheath with jitter, a helix around it, a white pulse that runs down it, a muzzle flash
+  with sparks at the hand and the same impact at the end.
+* **LIGHTNING** (storm and arcane chains): jagged segments with a flickering offset, short forks off the main line, spark bursts at
+  the strike and a flash where it lands.
+* **CHAIN** (all the other chains): links that alternate their plane and sag under their own weight, forming from the hand to the foe
+  in four ticks, with drips of the house mote.
+* Blood spells are drawn in crimson (`SpellCue.tone`) even for the violet Lilin line. The `lilin_blood_drop` rig was rebuilt slim (a
+  round head from two crossed boxes with a white core, a twelve segment tail that thins a pixel at a time, 2.2 by 0.4 blocks against
+  2.4 by 0.6 and far less bulk) and its prop is now `sz1.0`; Crimson Chain no longer spawns a bolt prop at all; the Deadeye bullet
+  prop went from `sz1.4` to `sz.8` (it read as a plank).
+
+**Reads well now (observed):** Blood Bolt (a crimson comet with a trail, an impact flash and black scorch flecks on the ground), Crimson
+Chain (a line of links from the caster to the husk, glyph under the target), Icicle Lance, Chain Lightning, Hex of Frailty, Judgment,
+Stormcaller, Caltrops, Moon Eclipse and the fifteen pact powers.
+
+**Still weak (be candid):**
+* The stills cannot show motion, sound, the shake or the field-of-view kick; the trail and the chain are particle work and look best
+  in motion, in a still they are loose dots.
+* The close up of Blood Bolt and Crimson Chain at 58 degrees crops the husk; the pact power sheets use the wide view, so the two sets
+  are not framed the same.
+* Earthquake is still cluttered (the root props pile around the caster in a side view); Moon Eclipse is huge and fills a third of the
+  frame; Maul only has its crescent for a few ticks, so most of its frames show husks flying and little else.
+* Vampire power 2 (the dash) is photographed with the husk thrown at the camera (a red block filling the frame); Hunter power 5
+  (the volley of lances) and Vampire power 5 are busy. They are not coloured boxes, but they are not clean either.
+* Deadeye, Icicle Lance and Chain Lightning keep their older props (a bullet, an ice lance, a crystal); only their line of dust and the
+  impact were redone. The props of other arts that fly (`thorn_dart`, `war_chain`, `flask` and so on) were not reviewed again.
+* The new styles are drawn only for the cast spells (`Spellcraft`); the pact arts of `Arts.java` and the innate powers use their own
+  cues and were left alone.
+

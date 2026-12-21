@@ -258,15 +258,17 @@ def nightblade_dagger(r):
 @prop('lilin', 'blood_drop', 'fly')
 def lilin_blood_drop(r):
     r.bone('fx', 'root', (0, 0, 0))
-    z = -22
-    # a teardrop: a round bright head and a long tail that narrows and breaks into beads (the "ribbons" of blood)
-    G(r, 'fx', 0, AX, z, 2, 2, 2, MAG, mid=5)
-    zz = z + 2
-    for (w, h, d, m) in [(5, 5, 3, 4), (8, 8, 4, 4), (10, 10, 5, 4), (9, 9, 4, 3), (6, 6, 4, 2)]:
-        B(r, 'fx', 0, AX, zz, w, h, d, MAG, mid=m, glow=.3 if m == 4 else .1)
-        zz += d
-    G(r, 'fx', -2, AX + 2.5, z + 6, 3, 2, 2, MAG, mid=5, g=1.)             # the glossy highlight
-    comet_tail(r, 'fx', zz + 1, MAG, [(5, 5, 4), (4, 4, 3), (3, 3, 3), (2, 2, 2)], glow=.85, bright=4, jitter=1)
+    # A slim comet, no longer a fat log (spells pass, 21/12/2026): a round bright head made of two crossed boxes around a white core, a nose,
+    # and a long ribbon of twelve segments that thins by a pixel at a time into a single bead; the particle trail of the cast does the rest.
+    z = -17
+    G(r, 'fx', 0, AX, z, 2, 2, 2, MAG, mid=5)                          # the nose
+    B(r, 'fx', 0, AX, z + 2, 6, 4, 5, MAG, mid=4, glow=.55)            # the head: two crossed boxes
+    B(r, 'fx', 0, AX, z + 2, 4, 6, 5, MAG, mid=4, glow=.55)
+    G(r, 'fx', 0, AX, z + 3, 3, 3, 3, MAG, mid=5, g=1.)                # the white-hot core
+    G(r, 'fx', -1.5, AX + 2, z + 3, 2, 1, 2, MAG, mid=5, g=1.)         # the glossy highlight
+    zz = z + 7
+    segs = [(5, 5, 3), (4, 4, 3), (4, 4, 2), (3, 3, 3), (3, 3, 2), (2, 2, 3), (2, 2, 2), (2, 2, 2), (1, 1, 3), (1, 1, 2), (1, 1, 2), (1, 1, 1)]
+    comet_tail(r, 'fx', zz, MAG, segs, glow=.9, bright=4, gap=0)
     return r
 
 

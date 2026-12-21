@@ -53,6 +53,22 @@ final class SpellTest {
     return least;
   }
 
+  /** Damage of one cast of a bloodline's signature art on {@code foe} (the smallest of several samples: a critical only ever raises the blow). */
+  private static float artHit(net.minecraft.server.level.ServerPlayer p, LivingEntity foe, int line) {
+    float least = Float.MAX_VALUE;
+    for (int i = 0; i < 10; i++) {
+      foe.setHealth(foe.getMaxHealth());
+      foe.invulnerableTime = 0;
+      foe.removeAllEffects();
+      foe.clearFire();
+      Spellcraft.clearGates();
+      float before = foe.getHealth();
+      Bloodline.art(p, line, 1);
+      least = Math.min(least, before - foe.getHealth());
+    }
+    return least;
+  }
+
   private static void clean(GameTestHelper test, net.minecraft.server.level.ServerPlayer p) {
     test.getLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(60), e -> e != p && !(e instanceof net.minecraft.server.level.ServerPlayer)).forEach(e -> e.discard());
     test.getLevel().getEntitiesOfClass(Fx.Prop.class, p.getBoundingBox().inflate(80)).forEach(e -> e.discard());
@@ -406,6 +422,42 @@ final class SpellTest {
     System.out.println("NOCTIS SPELLS stress: " + cast + " casts by 16 players in one tick: particles " + sentInTick + " (cap " + SpellKit.TICK_PARTICLES + "), props " + propsInTick + " (cap " + SpellKit.TICK_PROPS + "), cues " + cuesInTick + " (cap " + SpellKit.TICK_CUES + "), refused " + (SpellKit.refused - refusedBefore) + ", worst later tick " + worst);
     clean(test, p);
     checks += 4;
+    // 10. The legacy signature arts (Bloodline.art) go through Spellcraft.legacyHit: scaled exactly once, capped, combo-aware, gap-limited.
+    clean(test, p);
+    put(p, "path", 1);
+    put(p, "line", Bloodline.VESPER + 1);
+    put(p, "blevel", 60);
+    p.teleportTo(level, home.x, 120, home.z, java.util.Set.of(), 0, 0, true);
+    var dummy = zombie(test, p, 3);
+    Spellcraft.powerHook = null;
+    float artBase = artHit(p, dummy, Bloodline.VESPER);
+    test.assertTrue(artBase > 5f && artBase < 9f, "with no hook a Vesper signature art deals its base 6 (BLOOD ignores armour, plus a Web flat): " + artBase);
+    Spellcraft.powerHook = x -> 2.0;
+    float artTwo = artHit(p, dummy, Bloodline.VESPER);
+    test.assertTrue(artTwo / artBase > 1.7f && artTwo / artBase < 2.3f, "a 2.0 hook doubles a signature art, not quadruples it: " + artBase + " -> " + artTwo);
+    Spellcraft.powerHook = productionHook;
+    float artMight = artHit(p, dummy, Bloodline.VESPER);
+    float want = Might.spellMult(p);
+    test.assertTrue(artMight / artBase > want * .85f && artMight / artBase < want * 1.15f, "with Might the art is scaled by Might.spellMult once (" + want + "), measured x" + artMight / artBase + " (squared would be " + want * want + ")");
+    Spellcraft.powerHook = x -> 1000.0; // a runaway multiplier meets the cap of one hit
+    float capped = artHit(p, dummy, Bloodline.VESPER);
+    test.assertTrue(capped <= Spellcraft.HIT_FLOOR + dummy.getMaxHealth() * Spellcraft.HIT_SHARE + 1f, "a legacy art obeys the per-hit cap: " + capped);
+    Spellcraft.powerHook = null;
+    // the combo and the element rules apply too: Dawn's art is HOLY, so a zombie (undead) takes double
+    put(p, "path", 3);
+    put(p, "line", Bloodline.DAWN + 1);
+    float dawnLive = artHit(p, dummy, Bloodline.DAWN);
+    test.assertTrue(dawnLive > 12f && dawnLive < 20f, "Dawn's signature light is HOLY and hurts the undead twice (7 x 2): " + dawnLive);
+    // the blunderbuss: seven pellets all land (hit immunity is reset per pellet), each scaled once, one second budget holds
+    Spellcraft.clearGates();
+    int pelletsLanded = 0;
+    dummy.setHealth(dummy.getMaxHealth());
+    for (int i = 0; i < 7; i++) if (Spellcraft.legacyHit(p, dummy, Bloodline.BLUNDERBUSS_PELLET, Bloodline.GUNWARDEN)) pelletsLanded++;
+    test.assertTrue(pelletsLanded == 7, "all seven pellets of a blunderbuss land: " + pelletsLanded);
+    Spellcraft.clearGates();
+    test.assertTrue(!Spellcraft.legacyHit(p, test.makeMockServerPlayerInLevel(), 6, Bloodline.VESPER), "a legacy art never hurts another player");
+    clean(test, p);
+    checks += 8;
     Spellcraft.powerHook = productionHook;
     System.out.println("NOCTIS SPELLS " + checks + " checks passed");
   }
