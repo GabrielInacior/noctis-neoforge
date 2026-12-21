@@ -26,3 +26,5 @@ for id in "$@"; do
   python tools/audit_structures.py "$id" | tail -8
 done
 python tools/check_dungeons.py | tail -5
+python tools/grounding.py --check > /dev/null || { python tools/grounding.py --check | tail -3; exit 1; }   # phase 10: fails when a settlement JSON went back to a vanilla beard (tools/towns.py now writes the grounded form itself)
+python tools/waterproof.py --check > /dev/null || { python tools/waterproof.py --check | tail -3; exit 1; }

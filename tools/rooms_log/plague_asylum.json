@@ -212,9 +212,9 @@
    "z2": 59,
    "y1": 36,
    "y2": 43,
-   "pieces": 82,
-   "asked": 83,
-   "undone": 1
+   "pieces": 98,
+   "asked": 98,
+   "undone": 0
   },
   {
    "kind": "records",
@@ -464,7 +464,7 @@
    "z2": 60,
    "y1": 36,
    "y2": 43,
-   "pieces": 45,
+   "pieces": 50,
    "asked": 0,
    "undone": 0
   },

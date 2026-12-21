@@ -70,6 +70,10 @@ STATIONS = {
                  (-2, 0, 'P:armour', 'west', 'opt'), (2, 1, 'P:armour', 'east', 'opt')],
     # a mess bench: a table with the long settles on both sides, a lantern over it
     'mess_bench': [(0, 0, 'P:desk', 'east', 'candle'), (-1, 0, 'bench', 'east'), (1, 0, 'bench', 'west'), (0, 1, 'bench', 'north', 'hang'), (0, -1, 'bench', 'south')],
+    # three gibbet cages hung from the ceiling on chains, a blood pool under each: where the condemned wait (a hung cage takes no floor, the walk under it stays free)
+    'gibbets': [(0, 0, 'GIBBET', 'north'), (-2, 0, 'GIBBET', 'north', 'opt'), (2, 0, 'GIBBET', 'north', 'opt')],
+    # a wash line: three cauldrons of water to scrub down after the drill, a bench behind them
+    'wash': [(0, 0, 'v:water_cauldron|level=3', 'north'), (1, 0, 'v:water_cauldron|level=3', 'north'), (2, 0, 'v:water_cauldron|level=3', 'north'), (1, 1, 'bench', 'north')],
     # a whetstone bench: grindstone, anvil and barrel of water
     'whet': [(0, 0, 'v:grindstone|face=floor,facing=north', 'north'), (1, 0, 'anvil', 'north'), (2, 0, 'v:barrel|facing=up', 'north')],
 }
@@ -96,6 +100,14 @@ def _key(z, what, facing):
     return what, 2 if R.is_tall(what) else 1
 
 
+def _ceiling(z, x, zz):
+    """The y of the first wall block over the cell (the ceiling), or None."""
+    for k in range(3, z.h + 3):
+        if R.is_wall(z.t.at(x, z.y + k, zz)):
+            return z.y + k
+    return None
+
+
 def _place_one(z, x0, z0, rot, name):
     """One station on the anchor (x0, z0), turned `rot` quarter turns. All required cells are checked first. Returns the list of cells placed or None."""
     comps = STATIONS[name]
@@ -110,6 +122,14 @@ def _place_one(z, x0, z0, rot, name):
         foot.add((x, zz))
         f = rot_dir(facing, rot)
         key, h = _key(z, what, f)
+        if what == 'GIBBET':
+            top = _ceiling(z, x, zz)
+            if top is None or top - z.y < 6 or not z.free(x, zz, 1) or not all(isair(z.t.at(x, yy, zz)) for yy in range(z.y + 2, top)):
+                if flag == 'opt':
+                    continue
+                return None
+            plan.append((x, zz, 'GIBBET', (top, f), 1, flag))
+            continue
         if what == 'LAMP':
             if not z.free(x, zz, 2):
                 if flag == 'opt':
@@ -141,7 +161,23 @@ def _place_one(z, x0, z0, rot, name):
                 break
         if acc:
             z.hard.add(acc)         # the litter and wall passes that run later must not take the cell a player stands on
-        if what == 'LAMP':
+        if what == 'GIBBET':
+            top, gf = kf                                       # the cage hangs at y + 4 on a chain from the ceiling; the floor under it is free to walk, with a blood pool on it
+            cells = [(x, zz)]
+            if not z.free(x, zz, 1):
+                continue
+            for yy in range(z.y + 5, top):
+                z._mark(pid, (x, yy, zz))
+                z.t.put(x, yy, zz, 'iron_chain|axis=y')
+            z._mark(pid, (x, z.y + 4, zz))
+            z.t.put(x, z.y + 4, zz, B('gibbet_cage', gf, lit=True))
+            if have('blood_pool'):
+                z._mark(pid, (x, z.y + 1, zz))
+                z.t.put(x, z.y + 1, zz, 'noctis:blood_pool')
+            z.plan.occ.add((x, z.y, zz))
+            z.items += 1
+            ok = True
+        elif what == 'LAMP':
             ok = z.put(x, zz, z.t_wall(), h=2, upper='lantern|hanging=false', access=acc, pid=pid)
         else:
             key, f = kf
@@ -163,6 +199,20 @@ def _place_one(z, x0, z0, rot, name):
         elif flag == 'hang':
             R.hang_light(z, x, zz)
     return cellset if placed else None
+
+
+def place_at(z, name, x, zz, rot=0, search=1):
+    """One station on a chosen anchor (phase 10: the rooms that have a real plan, a training yard or a holding block, name every station and where it goes instead of
+    leaving it to the lattice). Tries the anchor and then its neighbours within `search` cells. Returns True when the group was placed."""
+    offs = sorted(((du, dv) for du in range(-search, search + 1) for dv in range(-search, search + 1)), key=lambda o: abs(o[0]) + abs(o[1]))
+    for du, dv in offs:
+        if _place_one(z, x + du, zz + dv, rot, name):
+            if DEBUG:
+                print('   station', name, (x + du, zz + dv), 'placed (place_at)', 'zone', z.kind, flush=True)
+            return True
+    if DEBUG:
+        print('   station', name, (x, zz), 'REFUSED (place_at)', 'zone', z.kind, flush=True)
+    return False
 
 
 def place(z, names, pitch=(6, 5), inset=3, seed=0, limit=99, band=None, xband=None):

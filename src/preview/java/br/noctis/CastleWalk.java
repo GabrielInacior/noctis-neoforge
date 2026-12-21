@@ -280,6 +280,7 @@ final class CastleWalk {
           int ny = c[1] + dy;
           if (ny < y0 || ny > y1 - 2) continue;
           if (!standable(level, mp.set(nx, ny, nz))) continue;
+          if (!OLD && dy <= -2 && !stepBlock(level, mp.set(nx, ny - 1, nz)) && (!pass(level, mp.set(nx, c[1], nz)) || !pass(level, mp.set(nx, c[1] + 1, nz)))) continue;   // phase 10: a real drop must not clip the edge, the column beside us at our own level has to be free (a flight of stairs under a sloping ceiling is walked down, so stairs and slabs are exempt)
           if (dy == 1 && !stepBlock(level, mp.set(nx, ny - 1, nz)) && !pass(level, mp.set(c[0], c[1] + 2, c[2]))) continue;   // a full block needs a jump (head room); a stair or slab does not
           int k = ((nx - x0) * sy + (ny - y0)) * sz + (nz - z0);
           if (!seen[k]) { seen[k] = true; q.add(new int[] {nx, ny, nz}); }
@@ -287,7 +288,40 @@ final class CastleWalk {
         }
       }
     }
-    int chests = 0, reached = 0, barrels = 0, barrelsReached = 0, inside = 0;
+    if (GenScan.env("NOCTIS_WALK_BLOCKERS", "").equals("1")) {       // phase 10: what stops the walk at its frontier: for every reached cell, the neighbour at the same level that is not standable, by the block that is the reason
+      java.util.Map<String, Integer> why = new java.util.HashMap<>();
+      for (int x = fb.minX(); x <= fb.maxX(); x++)
+        for (int z = fb.minZ(); z <= fb.maxZ(); z++)
+          for (int y = Math.max(y0, base); y <= y1 - 2; y++) {
+            if (!seen[((x - x0) * sy + (y - y0)) * sz + (z - z0)]) continue;
+            for (int[] d : dirs) {
+              int nx = x + d[0], nz = z + d[1];
+              if (nx < x0 || nx > x1 || nz < z0 || nz > z1) continue;
+              if (seen[((nx - x0) * sy + (y - y0)) * sz + (nz - z0)] || standable(level, mp.set(nx, y, nz))) continue;
+              String key;
+              if (lowHeight(level, mp.set(nx, y, nz)) < 0) key = "feet:" + level.getBlockState(mp).getBlock().getDescriptionId();
+              else if (!pass(level, mp.set(nx, y + 1, nz))) key = "head:" + level.getBlockState(mp).getBlock().getDescriptionId();
+              else key = "floor:" + level.getBlockState(mp.set(nx, y - 1, nz)).getBlock().getDescriptionId();
+              why.merge(key.replace("block.minecraft.", "mc.").replace("block.noctis.", "n."), 1, Integer::sum);
+            }
+          }
+      var top = new ArrayList<>(why.entrySet());
+      top.sort((a, b) -> b.getValue() - a.getValue());
+      StringBuilder sb = new StringBuilder("NOCTIS BLOCKERS " + id);
+      for (int i = 0; i < Math.min(40, top.size()); i++) sb.append(' ').append(top.get(i).getKey()).append('=').append(top.get(i).getValue());
+      System.out.println(sb);
+    }
+    String trace = GenScan.env("NOCTIS_WALK_TRACE", "");          // phase 10: "x,y,z;x,y,z" in template coordinates: print what the walker thinks of each cell (the flat placement of one template)
+    if (!trace.isEmpty()) {
+      for (String c3 : trace.split(";")) {
+        String[] f = c3.trim().split(",");
+        int tx = fb.minX() + Integer.parseInt(f[0].trim()), ty = base + Integer.parseInt(f[1].trim()), tz = fb.minZ() + Integer.parseInt(f[2].trim());
+        boolean sn = tx >= x0 && tx <= x1 && tz >= z0 && tz <= z1 && ty >= y0 && ty <= y1 && seen[((tx - x0) * sy + (ty - y0)) * sz + (tz - z0)];
+        System.out.println("NOCTIS TRACE " + c3.trim() + " seen=" + sn + " standable=" + standable(level, mp.set(tx, ty, tz)) + " feet=" + level.getBlockState(mp.set(tx, ty, tz)).getBlock().getDescriptionId()
+            + " head=" + level.getBlockState(mp.set(tx, ty + 1, tz)).getBlock().getDescriptionId() + " floor=" + level.getBlockState(mp.set(tx, ty - 1, tz)).getBlock().getDescriptionId());
+      }
+    }
+    int chests = 0, reached = 0, barrels = 0, barrelsReached = 0, inside = 0, loose = 0, shut = 0;
     StringBuilder lost = new StringBuilder();
     for (int x = fb.minX(); x <= fb.maxX(); x++)
       for (int z = fb.minZ(); z <= fb.maxZ(); z++)
@@ -299,18 +333,22 @@ final class CastleWalk {
           if (!(st.getBlock() instanceof net.minecraft.world.level.block.ChestBlock) && !st.is(net.minecraft.world.level.block.Blocks.BARREL)) continue;
           boolean barrel = st.is(net.minecraft.world.level.block.Blocks.BARREL);
           if (barrel) barrels++; else chests++;
-          boolean ok = false;
-          for (int dx = -1; dx <= 1 && !ok; dx++)
-            for (int dz = -1; dz <= 1 && !ok; dz++)
-              for (int dy = -1; dy <= 1 && !ok; dy++) {
+          boolean ok = false, near = false;
+          for (int dx = -1; dx <= 1; dx++)
+            for (int dz = -1; dz <= 1; dz++)
+              for (int dy = -1; dy <= 1; dy++) {
                 int nx = x + dx, ny = y + dy, nz = z + dz;
                 if (nx < x0 || nx > x1 || nz < z0 || nz > z1 || ny < y0 || ny > y1) continue;
-                ok = seen[((nx - x0) * sy + (ny - y0)) * sz + (nz - z0)];
+                if (!seen[((nx - x0) * sy + (ny - y0)) * sz + (nz - z0)]) continue;
+                near = true;                                                        // the old rule: any reached standing cell in the 3 x 3 x 3 block (kept as `loose`)
+                if (Math.abs(dx) + Math.abs(dz) == 1 || (dx == 0 && dz == 0 && dy == 1)) ok = true;   // phase 10, the strict rule: beside the container (one below, level or one above) or standing on it
               }
+          if (near && !barrel) loose++;
+          if (ok && !barrel && level.getBlockState(mp.set(x, y + 1, z)).isRedstoneConductor(level, mp)) { ok = false; shut++; }     // a lid under a full block does not open
           if (ok) { if (barrel) barrelsReached++; else reached++; }
           else if (!barrel && lost.length() < 200) lost.append(" [").append(x - fb.minX()).append(',').append(y - base).append(',').append(z - fb.minZ()).append(']');
         }
-    return "NOCTIS WALK " + id + " starts=" + starts + " standing_cells=" + n + " inside_standing=" + inside + " chests=" + chests + " reached=" + reached + " barrels=" + barrels + " reached=" + barrelsReached + " chests_unreached" + lost;
+    return "NOCTIS WALK " + id + " starts=" + starts + " standing_cells=" + n + " inside_standing=" + inside  + " chests=" + chests + " reached=" + reached + " loose=" + loose + " lid_blocked=" + shut + " barrels=" + barrels + " reached=" + barrelsReached + " chests_unreached" + lost;
   }
 
   static boolean stepBlock(ServerLevel level, BlockPos pos) {
@@ -323,23 +361,75 @@ final class CastleWalk {
     return st.is(net.minecraft.tags.BlockTags.CLIMBABLE) || st.getBlock().getDescriptionId().contains("ladder");
   }
 
-  /** Two free cells (doors, gates and trapdoors count as free) with a solid block or a ladder at the feet. */
-  static boolean standable(ServerLevel level, BlockPos.MutableBlockPos pos) {
-    if (!pass(level, pos)) return false;
+  /** Two free cells (doors, gates and trapdoors count as free) with a solid block or a ladder at the feet. Phase 10: collision is read from the block's collision shape (a wall sign, a
+   *  carpet-high or a candle-high block no longer stops the walker; blocksMotion said a sign did), and a low block (at most half a block: a candle, a lantern, a pot) in the feet cell
+   *  is stepped over. */
+  static final boolean OLD = GenScan.env("NOCTIS_WALK_OLD", "").equals("1");       // the phase 9 rules (blocksMotion, no step-down check), kept to compare
+
+  static boolean standableOld(ServerLevel level, BlockPos.MutableBlockPos pos) {
+    if (!passOld(level, pos)) return false;
     int x = pos.getX(), y = pos.getY(), z = pos.getZ();
-    if (!pass(level, pos.set(x, y + 1, z))) return false;
+    if (!passOld(level, pos.set(x, y + 1, z))) return false;
     if (climb(level, pos.set(x, y, z))) return true;
     var below = level.getBlockState(pos.set(x, y - 1, z));
-    return below.blocksMotion() || below.is(net.minecraft.tags.BlockTags.SLABS) || below.is(net.minecraft.tags.BlockTags.STAIRS)
-        || below.is(net.minecraft.tags.BlockTags.CLIMBABLE) || below.getBlock().getDescriptionId().contains("ladder");     // the top of a ladder: a player steps in and climbs down (phase 9: the cellar of the bloodmaw camp and the spawner room of the monastery hang under a hatch)
+    return below.blocksMotion() || below.is(net.minecraft.tags.BlockTags.SLABS) || below.is(net.minecraft.tags.BlockTags.STAIRS) || below.is(net.minecraft.tags.BlockTags.CLIMBABLE) || below.getBlock().getDescriptionId().contains("ladder");
   }
 
-  static boolean pass(ServerLevel level, BlockPos pos) {
+  static boolean passOld(ServerLevel level, BlockPos pos) {
     var st = level.getBlockState(pos);
     String d = st.getBlock().getDescriptionId();
     if (st.is(net.minecraft.tags.BlockTags.DOORS) || st.is(net.minecraft.tags.BlockTags.FENCE_GATES) || st.is(net.minecraft.tags.BlockTags.TRAPDOORS) || d.contains("door") || d.contains("gate") || d.contains("hatch") || d.contains("portcullis"))
       return level.getFluidState(pos).isEmpty();
     return !st.blocksMotion() && level.getFluidState(pos).isEmpty();
+  }
+
+  static boolean standable(ServerLevel level, BlockPos.MutableBlockPos pos) {
+    if (OLD) return standableOld(level, pos);
+    int x = pos.getX(), y = pos.getY(), z = pos.getZ();
+    double low = lowHeight(level, pos.set(x, y, z));
+    if (low < 0) return false;                                                       // a tall obstacle in the feet cell
+    if (!pass(level, pos.set(x, y + 1, z))) return false;
+    if (low > 0.2 && !pass(level, pos.set(x, y + 2, z))) return false;               // standing on a half block needs head room one cell higher
+    if (climb(level, pos.set(x, y, z))) return true;
+    var below = level.getBlockState(pos.set(x, y - 1, z));
+    return footing(level, pos) || below.is(net.minecraft.tags.BlockTags.CLIMBABLE) || below.getBlock().getDescriptionId().contains("ladder");     // the top of a ladder: a player steps in and climbs down (phase 9: the cellar of the bloodmaw camp and the spawner room of the monastery hang under a hatch)
+  }
+
+  /** The block at pos holds a surface a body can stand on: a collision shape reaching at least 0.4 of the cell (slab, stair, bed, full block), or a stair or slab by name. */
+  static boolean footing(ServerLevel level, BlockPos pos) {
+    var st = level.getBlockState(pos);
+    var shape = st.getCollisionShape(level, pos);
+    if (shape.isEmpty()) return false;
+    return shape.max(net.minecraft.core.Direction.Axis.Y) >= 0.4 || st.is(net.minecraft.tags.BlockTags.SLABS) || st.is(net.minecraft.tags.BlockTags.STAIRS);
+  }
+
+  /** -1 when the cell is blocked for the feet, else the height of what lies in it (0 = free): a low block is stepped over. */
+  static double lowHeight(ServerLevel level, BlockPos pos) {
+    if (pass(level, pos)) return 0;
+    var st = level.getBlockState(pos);
+    if (!level.getFluidState(pos).isEmpty()) return -1;
+    var shape = st.getCollisionShape(level, pos);
+    double h = shape.isEmpty() ? 0 : shape.max(net.minecraft.core.Direction.Axis.Y);
+    return h <= 0.5 && !st.is(net.minecraft.tags.BlockTags.FENCES) && !st.is(net.minecraft.tags.BlockTags.WALLS) ? h : -1;
+  }
+
+  /** Free of collision (a door, gate or wooden trapdoor can be opened by hand; an iron one cannot) and without fluid. */
+  static boolean pass(ServerLevel level, BlockPos pos) {
+    if (OLD) return passOld(level, pos);
+    var st = level.getBlockState(pos);
+    String d = st.getBlock().getDescriptionId();
+    if (d.contains("iron_door") || d.contains("iron_trapdoor")) return false;                      // phase 10: an iron door needs redstone, it is not a way through
+    if (st.is(net.minecraft.tags.BlockTags.DOORS) || st.is(net.minecraft.tags.BlockTags.FENCE_GATES) || st.is(net.minecraft.tags.BlockTags.TRAPDOORS) || d.contains("door") || d.contains("gate") || d.contains("hatch") || d.contains("portcullis"))
+      return level.getFluidState(pos).isEmpty();
+    if (st.is(net.minecraft.tags.BlockTags.CLIMBABLE) || d.contains("ladder")) return level.getFluidState(pos).isEmpty();                    // a ladder rung is a place to be (its collision plate is a hand hold, not a wall)
+    return !hitsBody(st.getCollisionShape(level, pos)) && level.getFluidState(pos).isEmpty();
+  }
+
+  /** The collision shape meets the body of a player standing in the middle of the cell (0.6 wide). A plate on a wall, a rail or a thin pole to one side does not. */
+  static final net.minecraft.world.phys.shapes.VoxelShape BODY = net.minecraft.world.phys.shapes.Shapes.box(0.2, 0.0, 0.2, 0.8, 1.0, 0.8);
+
+  static boolean hitsBody(net.minecraft.world.phys.shapes.VoxelShape shape) {
+    return !shape.isEmpty() && net.minecraft.world.phys.shapes.Shapes.joinIsNotEmpty(shape, BODY, net.minecraft.world.phys.shapes.BooleanOp.AND);
   }
 
 

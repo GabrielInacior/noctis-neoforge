@@ -12,6 +12,15 @@
 - [ ] With a level 60 or higher character, spawn zombies around you (night, dark room): about one in ten is "Elite Zombie", tougher and harder hitting, same XP; none appear for a level 30 character.
 - [ ] Dawn lance on a zombie: about double the damage of the same lance on a pig; the Gunwarden blunderbuss on a werewolf is x1.5.
 
+## Structures phase 10 (21/12/2026, branch wt/structures3)
+
+- **Implemented:** strict `CastleWalk` (collision shapes, iron doors closed, strict chest reach, `loose=` and `lid_blocked=` counters, env `NOCTIS_WALK_TRACE`, `NOCTIS_WALK_BLOCKERS`, `NOCTIS_WALK_OLD`), `tools/strict_walk.py`, bone_colosseum barracks yard and stations, plague_asylum restraint room gibbets and cage blocks (`at:` tokens), `grounding.py` `ground_json` and `BEARD_KEPT`, the `regen_structure.sh` guard.
+- **Observed:** `strict_walk.py penitent_monastery thorn_court` 41 of 41 containers; natural strict probe (seed 26012026, Java walker) thorn_court 22 of 22 chests, bloodmaw_camp 3 of 3, penitent_monastery 7 of 7, gallows_fort 3 of 3, seraph_gate 4 of 4; `grounding.py --check` ok; `audit_structures` bone_colosseum 0 findings, plague_asylum 2 (the old `room_bare` library and records); `prop_lint` and `support_lint` 0 in 915 templates; photographs in `docs/gallery/struct-p10-*.png`.
+- **Observed, still failing:** natural strict probe crimson_castle 0 of 3 chests and witchfinder_spire 0 of 2 chests (loose rule too). Cause inferred, not fixed (see the CHANGELOG).
+- **Inferred, not run in a game:** the phase 9 penitent_monastery "6 of 7" was the sign-at-head-height false negative of the old walker, not a template defect.
+- **To test (not played):** walk the colosseum barracks and the restraint room and judge whether the drill lines and gibbets read as work and punishment; walk the crimson_castle and witchfinder_spire upper storeys and see whether the stairs reach them from the ground floor; try the bastion barracks roles.
+- Regression check for the guard: change one number in a `LIMITS` entry or add a beard to a structure outside `BEARD_KEPT` and confirm `python tools/grounding.py --check` and `bash tools/regen_structure.sh <id>` exit non-zero.
+
 ## Structures phase 9 (20/12/2026, branch wt/structures3)
 
 - **Implemented:** work stations (`tools/stations.py`), bastion roles, werewolf hoard cave rewrite, orphan chair and bed fixes, `tools/audit_patch.py`, cave lectern books, thorn_court `max_wet` 15, castle walker climbs ladders.
