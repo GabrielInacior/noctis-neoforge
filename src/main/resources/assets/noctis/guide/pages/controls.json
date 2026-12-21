@@ -36,6 +36,10 @@
      "Show or hide the compass at the top of the screen"
     ],
     [
+     "=`B`",
+     "Drop a waypoint where you stand (in the world and on the map)"
+    ],
+    [
      "=`V`",
      "Transform into your bound form"
     ],

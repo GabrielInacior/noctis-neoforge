@@ -58,6 +58,7 @@ Fontes em src/main/java/br/noctis. Pacote comum sem importações net.minecraft.
 | Foundry / Sovereigns | Registro de materiais e equipamentos, prata, prensa, altar, chefes, recompensas e barras de vida |
 | Evershade | Feature de superfície, árvores, cobertura do solo e rotas calculadas por coordenadas |
 | Guide / GuideBlocks / GuideScreen / GuideState | Enciclopédia em tela cheia (tecla H, Atlas e Códices). Páginas em JSON gerado por `tools/guide_build.py` a partir de `tools/guide_src`; veja [docs/GUIDE.md](docs/GUIDE.md). Texto novo: edite `guide_src`, rode `guide_build.py` e `guide_check.py` |
+| Atlas / AtlasNet / AtlasServer / AtlasData / Marks / AtlasFilter / Waypoints / CompassHud / WorldMarks / MapScreen / MapMesh / MapRenderer | Bússola, diário de missões com acompanhamento (até 5), mapa-múndi em blocos (tecla M), pontos de referência (tecla B, até 64 por jogador, validados no servidor, guardados em `AtlasData`) e filtros. Rede própria, `AtlasNet` versão 2 (estado, lugares, descoberta, lista e pedidos de pontos). Veja [docs/ATLAS.md](docs/ATLAS.md). Preserve `Marks.COLORS` e `Marks.ICONS` (os índices vão para o save e para a rede) e os bits de `AtlasFilter` (vão para o config) |
 | PactTest | Teste integrado com jogador simulado. O preset de GameTest inclui dimensões explicitamente |
 | src/preview | Cliente de captura optativo. Cria mundo de teste e fecha o cliente ao terminar. Nunca deve entrar no JAR distribuído |
 

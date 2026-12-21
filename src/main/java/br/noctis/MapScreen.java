@@ -817,10 +817,10 @@ final class MapScreen extends Screen {
         hint = h;
         break;
       }
-    hint = MapUi.fit(font, hint, room);
     int w = font.width(hint);
-    g.fill(left - 3, height - 25, left + w + 3, height - 14, 0x70100a14);
-    g.text(font, hint, left, height - 23, DIM, false);
+    if (w > room) return;
+    g.fill(left - 3, height - 25, left + w + 3, height - 14, 0x80100a14);
+    g.text(font, hint, left, height - 23, MUTED, false);
   }
 
   /** The zoom buttons and the scale ruler at the bottom right. */

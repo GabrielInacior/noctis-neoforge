@@ -45,8 +45,8 @@
      "The three nearest places you have discovered, in the colour of the faction that holds them."
     ],
     [
-     "Skull, bed, flag",
-     "Where you died, your bed, and the waypoint you placed on the map."
+     "Skull, bed, flag, pickaxe and so on",
+     "Where you died, your bed, and your own waypoints (the nearest four, in the colour and with the icon you chose)."
     ]
    ]
   },
@@ -54,6 +54,7 @@
    "t": "ul",
    "items": [
     "Icons fade and shrink with distance. Past 64 blocks they turn into small icons.",
+    "The compass follows the filters of the map: a kind of place or a waypoint colour you switch off there is also gone from the strip.",
     "The compass hides itself in menus, with `F1` and during cutscenes. Press `O` to hide or show it.",
     "When you find a place, its name appears at the bottom left for a few seconds: **Discovered**."
    ]
@@ -80,10 +81,10 @@
    "rows": [
     [
      "Drag with the left button",
-     "Turn and tilt the map."
+     "Turn and tilt the map. It keeps turning a little after you let go."
     ],
     [
-     "Drag with the right button, or `W` `A` `S` `D`",
+     "Drag with the right button, or the arrow keys",
      "Move across the map."
     ],
     [
@@ -99,7 +100,7 @@
      "Flat map: a plain picture with no 3D at all."
     ],
     [
-     "`Q` and `E`",
+     "`A` and `D`",
      "Turn the map in steps."
     ],
     [
@@ -111,16 +112,50 @@
      "Overworld, Threshold, Nether, End and Gehena. The tabs at the top do the same."
     ],
     [
-     "Click",
-     "Place your waypoint where you clicked; it shows on the compass. Click it again, or press `C`, to clear it."
+     "=`Q`, `G`, `W`, `L`",
+     "Open the panels: Quests, Filters, Waypoints, Legend. `Tab` hides the panel."
+    ],
+    [
+     "=`/`",
+     "Search by name. `Esc` clears the search."
+    ],
+    [
+     "=`H`",
+     "Show or hide the line of hints at the bottom."
     ]
    ]
   },
   {
    "t": "ul",
    "items": [
+    "The map is built of blocks, like the world it shows: every column is a coloured block with the colour of the ground, with cliffs and steps where the land rises, water as a flat pane and trees as little cubes. New ground rises out of the dark when you see it for the first time."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Waypoints"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Click bare ground on the map and a small window opens: give the point a name, a colour (12) and an icon (12), then press **Place**. Right-click the ground for a menu (place a waypoint, centre the map, copy the coordinates).",
+    "Press `B` anywhere, in the world or on the map, to drop a waypoint where you stand. You can have 64, each world keeps its own, and they are saved with your character on the server.",
+    "In the world a waypoint floats over its spot with a thin beam; look near it to read its name and distance. At most six show at once, the nearest first (`worldMarks` and `worldMarksMax` in `config/noctis-atlas.toml`).",
+    "The Waypoints panel (`W`) lists them with their distance. The eye hides a point from the map and the compass without deleting it. Click a row to fly the map there, right-click it to edit, hide or delete.",
+    "When you die, a skull waypoint appears where you fell (only the last one is kept)."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Filters and quests on the map"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The Filters panel (`G`) switches on and off: places by realm (vampire, werewolf, hunter) and by kind (towns and strongholds, bosses, dungeons and crypts, ruins and shrines, other places), every quest or only the followed ones, Nemeses, your own places, your waypoints by colour (right-click a colour to keep only that one), ground you have explored only, and the layers (terrain, markers, names, grid, fog). Your choice is remembered, and the number on the button tells how many switches differ from the default.",
+    "The Quests panel (`Q`) lists every live quest by group with its distance. The pin follows or unfollows it; click the title to fly to its place. A followed quest shows on the map and on the compass.",
     "Places you have discovered are marked in the colour of the faction that holds them. The seat of an Elder shows the Elder's own colour. Hover over a marker for its name.",
-    "Followed quests appear as diamonds in the colour of their group. The Hall of Oaths is on no map."
+    "Followed quests appear as diamonds in the colour of their group, and the others when you ask for every quest in the filters. The Hall of Oaths is on no map."
    ]
   },
   {

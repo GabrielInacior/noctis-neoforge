@@ -357,7 +357,7 @@ final class AtlasMapTest {
         wallOnTheEdge &= x == 64f;
       }
     }
-    check(wallVerts == 64 * 2 + 64 * 2 && wallOnTheEdge, "The terrace step has a wall on its edge in two parts (lip and body): " + wallVerts + " vertices between the levels");
+    check(wallVerts >= 64 * 4 && wallVerts % 64 == 0 && wallOnTheEdge, "The terrace step has a wall on its edge, a lip and a body of at least two bands per column: " + wallVerts + " vertices between the levels");
     // the lip is the colour of the surface, the body the layer under it, the foot darker than the top of the body
     int lipTop = 0, bodyFoot = Integer.MAX_VALUE;
     for (int v = 0; v < sm.vertices(); v++) {

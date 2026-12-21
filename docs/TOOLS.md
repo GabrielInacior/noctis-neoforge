@@ -1,5 +1,12 @@
 # Build and art tools
 
+
+## Atlas tools (20/12/2026, branch wt/atlas)
+
+- `python tools/atlas_icons.py` draws the icon sheets of the compass and the map from polygons (29 icons: quests, places, Nemesis, death, bed, the player's arrow and the 12 waypoint icons) and the hand-pixelled 9 by 9 glyph sheet of the map's buttons (22 glyphs: eye, trash, pencil, plus, locate, filter, scroll, search, question mark, layers, close, cube, flat, rose, check, arrows, pin, flag). Writes `atlas_small.png` (9 px cells), `atlas_big.png` (15 px cells) and `atlas_ui.png` (11 px cells) in `assets/noctis/textures/gui` and a 4x preview in `build/atlas_icons_preview.png`. **The order of the icons is the contract**: `Atlas.I_*`, `Marks.ICONS` and `MapUi.G_*` index the sheets, and a waypoint saves its icon as an index into `Marks.ICONS`. Add icons at the end.
+- `python tools/atlas_pt.py` writes the Brazilian Portuguese lines of every Atlas text into `pt_br.json` (English text to Portuguese, the key computed as the game does, also for the same text with a colour code in front). Run it after `tools/i18n.py`, then `tools/i18n_check.py`. `tools/atlas_pt_data.py` holds the older Atlas lines (place names, compass messages, journal groups). Safe to run again.
+- Capture scenes (preview client, never in the jar): `-PnoctisShowcase=atlas` (compass, the Discovered line, the Journal, the experience bar), `atlasmap` (the block map with every panel, the editor, the menu, GUI scales 1 to 4 and pt_br) and `atlasbench` (the numbers of section 10 of docs/ATLAS.md, and the waypoints in the world). The map scenes want a real world: `-PnoctisNatural -PnoctisNormal -PnoctisSeed=7`; the scene finds dry land with relief itself (`NOCTIS ATLAS LAND`).
+
 ## Blood Web audit (20/12/2026)
 
 `NOCTIS_WEB_AUDIT=build/web_audit.json ./gradlew.bat runGameTestServer --console=plain` makes the required GameTest (`PactTest`, `WebAuditDump`) write the web as JSON; `python tools/web_audit.py build/web_audit.json` prints the contradictions and tables, `--check` exits 1 when a rule is broken, `--report before|after` rewrites the marked block of docs/PROGRESSION.md, `--nodes` adds the per-node table. The GameTest takes about 8 minutes: run it once per change of the web, not per edit. The dump of the web of `78d330cd` is `docs/data/web_audit_before.json`.

@@ -179,7 +179,7 @@ final class AtlasTest {
     check(AtlasServer.toggle(s, p, a) == AtlasServer.Followed.UNFOLLOWED && !AtlasData.of(s).get(p.getUUID()).isFollowed(a.id.toString()), "Toggling a followed quest unfollows it");
     int left = 0;
     for (var m : Waypoints.of(p, false)) if (m.type() == Waypoints.Type.QUEST) left++;
-    check(left == 1, "An unfollowed quest has no marker");
+    check(left == 2 && !AtlasData.of(s).get(p.getUUID()).isFollowed(a.id.toString()), "An unfollowed live quest keeps its marker for the map (the compass draws only the followed ones): " + left);
     check(AtlasServer.toggle(s, p, a) == AtlasServer.Followed.FOLLOWED && Quests.peek(p).pinned.equals(a.id.toString()), "Following brings the quest to the front and the focus follows");
     // the cap through the toggle: followed 3, add three more
     var extra = new ArrayList<Quest>();

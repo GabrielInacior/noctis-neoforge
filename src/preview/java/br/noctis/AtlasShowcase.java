@@ -270,6 +270,9 @@ final class AtlasShowcase {
       Showcase.run(mc, p -> p.teleportTo(p.level(), CX + 40.5, 190, CZ + 60.5, java.util.Set.of(), 20, 30, true));
     }
     if (time == b0 + 20) benchStart(mc);
+    // the waypoints in the world: icon, beam, and the name and distance of the one near the middle
+    if (time == b0 + 30) Showcase.run(mc, p -> p.teleportTo(p.level(), CX + 40.5, 170, CZ + 40.5, java.util.Set.of(), 0, 25, true));
+    if (time == b0 + 60) Showcase.shot(mc, "atlas_world_marks");
     if (time == b0 + 120) benchReport(mc, "world, compass and world markers");
     var qs = AtlasConfig.Quality.values();
     for (int i = 0; i < qs.length; i++) {
@@ -291,17 +294,19 @@ final class AtlasShowcase {
         MapScreen.spin = 0f;
         System.out.println("NOCTIS ATLAS BENCH " + qs[i] + " draw " + m.stats());
         var tiles = MapScreen.sharedTiles();
-        System.out.println("NOCTIS ATLAS BENCH " + qs[i] + " tiles " + (tiles == null ? "none" : tiles.stats()) + "; java heap +" + (used() - heap0) / 1024 + " KB while open");
+        System.gc();
+        System.out.println("NOCTIS ATLAS BENCH " + qs[i] + " tiles " + (tiles == null ? "none" : tiles.stats()) + "; java heap +" + (used() - heap0) / 1024 + " KB retained while open (after a full collection)");
         mc.setScreen(null);
       }
     }
     if (time == b0 + 130 + qs.length * 260 + 140) {
-      System.out.println("NOCTIS ATLAS BENCH after closing: resident=" + MapScreen.resident() + ", java heap +" + (used() - heap0) / 1024 + " KB over the last start");
+      System.gc();
+      System.out.println("NOCTIS ATLAS BENCH after closing: resident=" + MapScreen.resident() + ", java heap +" + (used() - heap0) / 1024 + " KB retained over the last start (after a full collection)");
       mc.stop();
     }
   }
 
-  static long heap0, wall0, frames0, mapFrames0, cFrames0, cNanos0, cAlloc0, cRef0, cRefN0;
+  static long heap0, wall0, frames0, mapFrames0, cFrames0, cNanos0, cAlloc0, cRef0, cRefN0, wFrames0, wNanos0;
 
   static long used() {
     var rt = Runtime.getRuntime();
@@ -310,6 +315,9 @@ final class AtlasShowcase {
 
   static void benchStart(Minecraft mc) {
     CompassHud.profile = true;
+    WorldMarks.profile = true;
+    wFrames0 = WorldMarks.profFrames;
+    wNanos0 = WorldMarks.profNanos;
     wall0 = System.nanoTime();
     mapFrames0 = MapScreen.frames;
     cFrames0 = CompassHud.profFrames;
@@ -325,6 +333,8 @@ final class AtlasShowcase {
     String line = String.format("NOCTIS ATLAS BENCH %s: %.1f s, map frames %d (%.0f per second, %.2f ms each)", label, secs, mf, mf / secs, mf == 0 ? 0 : 1000 * secs / mf);
     if (cf > 0)
       line += String.format("; compass frames %d: %.0f ns and %.1f bytes allocated a frame (draw only, whole layer), refresh %d times, %.1f us each", cf, (CompassHud.profNanos - cNanos0) / (double) cf, (CompassHud.profAlloc - cAlloc0) / (double) cf, ref, ref == 0 ? 0 : (CompassHud.profRefreshNanos - cRefN0) / 1000.0 / ref);
+    long wf = WorldMarks.profFrames - wFrames0;
+    if (wf > 0) line += String.format("; world markers: %d frames, %.0f ns a frame (the whole layer, with the five-a-second refresh)", wf, (WorldMarks.profNanos - wNanos0) / (double) wf);
     System.out.println(line);
   }
 

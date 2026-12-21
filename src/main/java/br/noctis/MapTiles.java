@@ -103,6 +103,7 @@ final class MapTiles {
         builds++;
       } catch (RuntimeException e) {
         failed++;
+        lastError = e + " at " + (e.getStackTrace().length > 0 ? e.getStackTrace()[0] : "?");
         done.add(new Done(tile, -1, step, null, null));
       }
     }
@@ -128,6 +129,8 @@ final class MapTiles {
   /** Bumped whenever a tile is uploaded or freed: the picture of the map is stale then. */
   int version;
   volatile long buildNanos, builds, failed;
+  /** The last build or upload error, for the logs. */
+  volatile String lastError = "";
   long uploaded, uploadedBytes;
   int cap;
   /** The height from which bare ground turns white in this dimension, or Integer.MAX_VALUE. */
@@ -211,6 +214,7 @@ final class MapTiles {
         changed = true;
       } catch (RuntimeException e) {
         failed++;
+        lastError = e + " at " + (e.getStackTrace().length > 0 ? e.getStackTrace()[0] : "?");
       }
     }
     if (tiles.size() > cap) {
@@ -229,6 +233,17 @@ final class MapTiles {
   }
 
   private void upload(Tile t, MapMesh.Mesh m) {
+    if (m.vertices() == 0) {
+      // nothing explored in it (the dark void inside the view): a tile that draws nothing and holds no buffer, and is not asked for again until the store changes
+      if (t.vb != null) t.vb.close();
+      if (t.ib != null) t.ib.close();
+      t.vb = null;
+      t.ib = null;
+      t.indexCount = t.waterCount = t.vertices = 0;
+      t.minY = t.maxY = 0;
+      uploaded++;
+      return;
+    }
     var device = RenderSystem.getDevice();
     var vbuf = MemoryUtil.memAlloc(Math.max(16, m.vb().length));
     var ibuf = MemoryUtil.memAlloc(Math.max(1, m.indices()) * 4);
@@ -276,7 +291,7 @@ final class MapTiles {
 
   /** One line of counters for the logs and docs/ATLAS.md. */
   String stats() {
-    return String.format("tiles %d (%d ready), built %d (%.2f ms each on the worker), failed %d, uploaded %d (%d KB), on the card %d KB", count(), readyCount(), builds, builds == 0 ? 0 : buildNanos / 1e6 / builds, failed, uploaded, uploadedBytes / 1024, gpuBytes() / 1024);
+    return String.format("tiles %d (%d ready), built %d (%.2f ms each on the worker), failed %d, uploaded %d (%d KB), on the card %d KB%s", count(), readyCount(), builds, builds == 0 ? 0 : buildNanos / 1e6 / builds, failed, uploaded, uploadedBytes / 1024, gpuBytes() / 1024, lastError.isEmpty() ? "" : ", last error " + lastError);
   }
 
   int readyCount() {
