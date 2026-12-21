@@ -44,7 +44,7 @@ STATIONS = {
     # a stretching rack with the brazier that heats the irons at its head and the table of tools at its foot
     'rack': [(-1, 0, 'P:brazier', 'north'), (0, 0, 'torture_rack', 'east'), (1, 0, 'P:desk', 'south', 'candle')],
     # a second rack, the other way round, with a basin of water and the bench where the interrogator waits
-    'rack_basin': [(0, 0, 'torture_rack', 'south'), (1, 0, 'v:cauldron', 'north'), (-1, 0, 'bench', 'south')],
+    'rack_basin': [(0, 0, 'torture_rack', 'east'), (-1, 0, 'v:cauldron', 'north'), (1, 0, 'bench', 'west')],
     # irons: the anvil where they are straightened, the brazier where they are heated, the cauldron where they are quenched
     'irons': [(0, 0, 'anvil', 'north'), (1, 0, 'P:brazier', 'north'), (2, 0, 'v:cauldron', 'north')],
     # a table with the interrogator's chair behind it, the prisoner's chair in front of it and a lantern over the pair
@@ -56,7 +56,7 @@ STATIONS = {
     # a surgical table under its hanging lamp, the instrument bench at its foot and the basin beside it
     'surgical': [(0, 0, 'pale_mortuary_slab', 'east', 'hang'), (1, 0, 'alchemists_bench', 'south'), (-1, 0, 'v:cauldron', 'north')],
     # an operating table with the surgeon's glass cabinet and a stool
-    'dissection': [(0, 0, 'pale_mortuary_slab', 'east', 'hang'), (-1, 0, 'library_alchemist_shelf', 'east'), (0, 1, 'P:chair', 'north')],
+    'dissection': [(0, 0, 'pale_mortuary_slab', 'east', 'hang'), (-1, 0, 'alchemists_bench', 'east'), (0, 1, 'P:chair', 'north')],
     # a drill line: four dummies a pace apart, the bench where the next pair waits
     'drill': [(-3, 0, 'P:dummy', 'south'), (-1, 0, 'P:dummy', 'south'), (1, 0, 'P:dummy', 'south'), (3, 0, 'P:dummy', 'south'), (0, 3, 'bench', 'north')],
     # an arming post: two armour stands with the ammunition crates between them
@@ -64,10 +64,10 @@ STATIONS = {
     # a fire pit: a campfire with four settles facing it
     'fire_pit': [(0, 0, 'v:campfire|facing=north,lit=true,signal_fire=false', 'north'), (0, -2, 'bench', 'south'), (0, 2, 'bench', 'north'),
                  (-2, 0, 'bench', 'east', 'opt'), (2, 0, 'bench', 'west', 'opt')],
-    # a double-sided weapon rack: two racks back to back (each one's back is the other), an armour stand at each end of the island
-    'rack_row': [(-1, 0, 'weapon_rack', 'south'), (0, 0, 'weapon_rack', 'south'), (1, 0, 'weapon_rack', 'south'),
-                 (-1, 1, 'weapon_rack', 'north'), (0, 1, 'weapon_rack', 'north'), (1, 1, 'weapon_rack', 'north'),
-                 (-2, 0, 'P:armour', 'east', 'opt'), (2, 1, 'P:armour', 'west', 'opt')],
+    # a double-sided weapon rack: two rows of racks standing back to back (each rack's back is the rack behind it), an armour stand at each end looking along the island
+    'rack_row': [(-1, 0, 'weapon_rack', 'north'), (0, 0, 'weapon_rack', 'north'), (1, 0, 'weapon_rack', 'north'),
+                 (-1, 1, 'weapon_rack', 'south'), (0, 1, 'weapon_rack', 'south'), (1, 1, 'weapon_rack', 'south'),
+                 (-2, 0, 'P:armour', 'west', 'opt'), (2, 1, 'P:armour', 'east', 'opt')],
     # a mess bench: a table with the long settles on both sides, a lantern over it
     'mess_bench': [(0, 0, 'P:desk', 'east', 'candle'), (-1, 0, 'bench', 'east'), (1, 0, 'bench', 'west'), (0, 1, 'bench', 'north', 'hang'), (0, -1, 'bench', 'south')],
     # a whetstone bench: grindstone, anvil and barrel of water

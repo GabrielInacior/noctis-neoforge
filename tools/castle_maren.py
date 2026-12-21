@@ -352,8 +352,9 @@ def kitchen(kit, z):
 
 def larder(kit, z):
     P = z.P
-    walls(kit, z, [BARREL, 'street_crate_stack', 'street_sack_pile', BARREL, 'vesper_hutch'], pitch=2)
-    kit.islands(z, ['barrels', 'crates', 'barrels'], pitch=3, inset=1, seed=23)
+    # a larder keeps and cures food: wine racks and a salting cauldron by the barrels and crates (it read as a treasury of boxes)
+    walls(kit, z, [BARREL, 'wine_rack', 'street_sack_pile', BARREL, 'vesper_hutch', 'wine_rack'], pitch=2)
+    kit.islands(z, ['cauldron', 'barrels', 'crates', 'barrels'], pitch=3, inset=1, seed=23)
     kit.chest(z, 'larder', near=(z.x1, z.z1), barrel=True)
     kit.chest(z, 'cellar', near=(z.x2, z.z2), barrel=True)
     sign_at_door(kit, z, 'larder')

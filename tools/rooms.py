@@ -874,7 +874,7 @@ def armory(z):
 BARRACKS = dict(
     # phase 9: the 25-cell hall of the gladiators has a training ground down the middle (drill lines, a fire pit, a whetstone, a double rack) instead of a line of dummies
     bone_colosseum=dict(bed=None, mess=(1, 6), end=['weapon_rack', 'dawn_armour_stand', 'weapon_rack', ('v', 'barrel|facing=up')], mid=None, trunk=True,
-                        stations=['drill', 'fire_pit', 'rack_row', 'drill', 'whet', 'mess_bench', 'drill', 'rack_row'], station_pitch=(8, 6)),
+                        stations=['drill', 'whet', 'rack_row', 'arming', 'drill', 'fire_pit'], station_pitch=(7, 5)),
     glacial_catacombs=dict(bed='frost_fur_pallet', mess=(1, 5), end=['frost_pelt_rack', 'frost_drying_rack', 'frost_pelt_rack'], hearth='frost_hearth', trunk=False),
     sunken_catacombs=dict(bed=None, mess=None, end=['street_crate_stack', ('v', 'barrel|facing=up'), 'street_sack_pile', 'vesper_wardrobe'], mid='skull_candles', trunk=True),
     witchfinder_spire=dict(bed='dawn_bunk_bed', mess=(2, 4), end=['dawn_rifle_rack', 'dawn_notice_board', 'weapon_rack', 'dawn_armour_stand'], trunk=False),
