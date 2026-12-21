@@ -556,7 +556,7 @@ final class Parties {
       if (!pl.getInventory().add(stack)) pl.drop(stack, false);
       b.adjustEsteem(pl.getUUID(), pl.getPlainTextName(), p.faction, 5, now);
       if (b.grudge(pl.getUUID(), p.faction) > 0) b.shiftGrudge(pl.getUUID(), pl.getPlainTextName(), p.faction, -3, now);
-      pl.sendOverlayMessage(T.tr("§7The caravan reached %s. %s pays you %s silver.", T.tr(WorldBrain.siteName(to.site)), Denizens.FACTIONS[p.faction].title(), silver));
+      pl.sendOverlayMessage(T.tr("§7The caravan reached %s. %s pays you %s silver.", PlaceNames.shortLabel(to.id, to.site), Denizens.FACTIONS[p.faction].title(), silver));
       r.fac[p.faction].hope = Math.min(95, r.fac[p.faction].hope + 2);
     }
   }

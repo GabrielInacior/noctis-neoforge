@@ -345,6 +345,11 @@ public final class PactTest {
       test.succeed();
       return;
     }
+    if (System.getProperty("noctis.placesonly") != null) {
+      PlaceNamesTest.run(test, test.makeMockServerPlayerInLevel());
+      test.succeed();
+      return;
+    }
     if (System.getProperty("noctis.realmonly") != null) {
       RealmTest.run(test, test.makeMockServerPlayerInLevel());
       test.succeed();
@@ -491,6 +496,7 @@ public final class PactTest {
     GroundedTest.run(test);
     LimiarGenTest.run(test);
     WorldBrainTest.run(test, p);
+    PlaceNamesTest.run(test, p);
     CompactTest.run(test);
     SeatTest.run(test);
     MoleTest.run(test);

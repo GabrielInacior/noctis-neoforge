@@ -491,7 +491,7 @@ final class NpcBrain {
       case 1 -> l.playSound(null, at, Sounds.get("art.howl"), SoundSource.NEUTRAL, 4f, 1f);
       default -> l.playSound(null, at, SoundEvents.BELL_BLOCK, SoundSource.NEUTRAL, 4f, .9f);
     }
-    var name = T.tr(WorldBrain.siteName(s.site));
+    var name = PlaceNames.shortLabel(s.id, s.site);
     for (var p : l.players())
       if (p.distanceToSqr(at.getX(), at.getY(), at.getZ()) < 96 * 96)
         Noctis.say(

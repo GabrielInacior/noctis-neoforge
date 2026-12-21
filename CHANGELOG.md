@@ -1,5 +1,18 @@
 # Changelog
-
+
+## Place names: every structure instance has its own name (21/12/2026, branch wt/names)
+
+- **Implemented.** A proper noun for every village, castle, camp, dungeon, ruin, shrine and landmark, fixed per world: `PlaceGen` (pure generator, mirrored by `tools/place_names.py`), `PlaceNames` (SavedData `noctis:places`, lock-free queue from `ChunkEvent.Load`, drained on the server thread, 4096 places, 1024 discoveries per player), `PlaceNet` (read-only payload, network registrar 15; 13 is reserved for the atlas and 14 for might, the integrator renumbers), `PlaceBook` (Gazetteer). 2466 word parts in seven cultures (house, pack, order, folk, dead, wild, forge), 71 place kinds, 105 structure ids (81 Noctis, 24 vanilla). Proper nouns are the same in en_us and pt_br; descriptors, titles, subtitles and founding lines are lang keys (425 `noctis.place.*`), with Santo and Santa agreed by the saint's gender.
+- **Used by.** Dialogue `{place}` and a new `{near}` slot (six new town lines), quest titles and objectives, director omens, chronicle, rumours, caravan messages, Nemesis dossier, the Clans World tab and `/noctis world`. Each falls back to the type name when the place has no name yet.
+- **Player-facing.** A discovery title and subtitle once per place per player (config `placeTitles`, whole system `placeNames`), `/noctis places [count|gazetteer|all [reveal]]`, a guide page "Places and Names" (en and pt_br). No signs.
+- **For the atlas.** `PlaceNames.discoveredFor(ServerPlayer)` and the client cache `PlaceNet.known()`; see [PLACE_NAMES](docs/PLACE_NAMES.md).
+- **Tools.** `tools/place_names.py` (`--build --check --samples --name --sheet`), wired into `tools/check.py`; `tools/i18n_places_pt.py`.
+- **Tests.** `PlaceNamesTest` (7378 checks: forty golden names against the Python generator, determinism, 5000 unique placements, registry round trip and cap, lang keys, wire codec, discovery once, fallback, Gazetteer). Python: 20000 draws are not ugly or blocked, 3 x 5000 placements unique.
+- **Observed.** Preview captures of the discovery title ([castle](docs/gallery/names-castle.png), [chapel in pt_br](docs/gallery/names-chapel-pt.png), [crypt](docs/gallery/names-crypt.png), [camp](docs/gallery/names-camp.png)). The first capture showed a long pt_br name running off the screen; a name over 19 letters now shows only its proper noun in the title.
+- **Not done / weak.** No cartographer NPC (the Gazetteer is a command), places are named when their chunk loads (older chunks gain names as they are revisited), "de Castelo X" in pt_br running text is not contracted, vanilla shipwrecks and mineshafts have no names. Not played in a normal world, not tested with two players.
+
+
+
 
 ## pt_BR editorial pass 1, correction: natural gender and fixes from review (20/12/2026, branch wt/ptbr)
 

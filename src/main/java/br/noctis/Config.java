@@ -58,6 +58,16 @@ final class Config {
               "lead raids, remember the player and are replaced when they fall. Set false to stop the engine and the raid hook.")
           .define("nemesis", true);
 
+  static final ModConfigSpec.BooleanValue PLACE_NAMES =
+      B.comment(
+              "Proper names for every structure (docs/PLACE_NAMES.md): villages, castles, camps, dungeons and ruins get a name that is",
+              "kept for the life of the world, and quests, dialogue and rumours use it. Set false to go back to type names only.")
+          .define("placeNames", true);
+
+  static final ModConfigSpec.BooleanValue PLACE_TITLES =
+      B.comment("Show the name of a place as a title when a player first comes to it. Needs placeNames. Set false for silent discovery.")
+          .define("placeTitles", true);
+
   static final ModConfigSpec.DoubleValue NEMESIS_SPEED =
       B.comment("Multiplies the experience a Nemesis earns, so ranks change slower (0.25) or faster (4.0). 1.0 is the designed pace.")
           .defineInRange("nemesisPromotionSpeed", 1.0, 0.25, 4.0);
@@ -88,6 +98,22 @@ final class Config {
       return SPACING.get();
     } catch (IllegalStateException | NullPointerException e) {
       return 1.0;
+    }
+  }
+
+  static boolean placeNames() {
+    try {
+      return PLACE_NAMES.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
+  static boolean placeTitles() {
+    try {
+      return PLACE_TITLES.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
     }
   }
 

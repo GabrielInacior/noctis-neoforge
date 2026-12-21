@@ -280,7 +280,7 @@ final class DialogueQuests {
 
   static Component place(Quest q) {
     var site = q.param("settlementName");
-    if (!site.isEmpty()) return T.tr(WorldBrain.siteName(site));
+    if (!site.isEmpty()) return PlaceNames.shortLabel(NemesisData.uuid(q.param("settlement")), site);
     if (num(q.param("radius")) > 0) return T.tr("the ground around %s, %s", q.param("x"), q.param("z"));
     return T.tr("these parts");
   }
@@ -347,7 +347,7 @@ final class DialogueQuests {
       case KILL_MOB -> T.tr("Slay %s", plural(o.key));
       case DELIVER_ITEM -> T.tr("Bring %s to %s", new ItemStack(Quests.itemOf(Quests.norm(o.key))).getHoverName(), giver(q));
       case FETCH_ITEM -> T.tr("Recover %s", new ItemStack(Quests.itemOf(Quests.norm(o.key))).getHoverName());
-      case REACH_PLACE -> q.param("destSite").isEmpty() ? T.tr("Travel to %s, %s", o.x(), o.z()) : T.tr("Travel to the %s (%s, %s)", T.tr(WorldBrain.siteName(q.param("destSite"))), o.x(), o.z());
+      case REACH_PLACE -> q.param("destSite").isEmpty() ? T.tr("Travel to %s, %s", o.x(), o.z()) : T.tr("Travel to %s (%s, %s)", PlaceNames.label(q.param("destSite"), o.x(), o.z()), o.x(), o.z());
       case SURVIVE -> T.tr("Keep vigil there (seconds)");
       case TALK_TO -> T.tr("Go back to %s and apologise", giver(q));
       case KILL_NEMESIS -> q.param("radius").isEmpty() || q.param("x").isEmpty() ? Quests.describe(q, o) : T.tr("Kill %s, last seen near %s, %s", q.param("targetName"), q.param("x"), q.param("z"));

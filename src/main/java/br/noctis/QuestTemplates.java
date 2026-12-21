@@ -251,7 +251,7 @@ final class QuestTemplates {
                     o(Kind.DELIVER_ITEM).key(item(c, "minecraft:iron_ingot")).npc(c.npc()).goal(c.count() > 0 ? c.count() : 4 + 4 * t).stage(0),
                     o(Kind.PROTECT).key(c.faction() >= 0 ? Integer.toString(c.faction()) : "").goal(1).stage(1)),
             (q, c) -> new Quest.Plan().esteem(q.faction, 2 + q.tier),
-            q -> T.k("noctis.quest.defence.title", "Hold the walls of %s", text(q.param("settlementName")))));
+            q -> T.k("noctis.quest.defence.title", "Hold the walls of %s", DialogueQuests.place(q))));
     // Amends: tribute and an apology, through the elder. Lowers the grudge.
     add(
         new Template(
@@ -279,7 +279,7 @@ final class QuestTemplates {
               p.boost = 6 + 2 * q.tier;
               return p;
             },
-            q -> T.k("noctis.quest.supply.title", "Stock the storehouse of %s", text(q.param("settlementName")))));
+            q -> T.k("noctis.quest.supply.title", "Stock the storehouse of %s", DialogueQuests.place(q))));
     // Relic: walk to a structure, bring its relic back.
     add(
         new Template(
@@ -290,14 +290,14 @@ final class QuestTemplates {
               p.unlocks.add("relic_page_" + q.param("item").replace(':', '_'));
               return p;
             },
-            q -> T.k("noctis.quest.relic.title", "Recover the relic of %s", text(q.param("settlementName")))));
+            q -> T.k("noctis.quest.relic.title", "Recover the relic of %s", DialogueQuests.place(q))));
     // Masquerade: a witness. Talk to them, then choose silence or exposure.
     add(
         new Template(
             "masquerade", 1, 5, 0b0010, 0b001, 3, 2, 2, 1.0, .5,
             (c, t) -> List.of(o(Kind.TALK_TO).key("masquerade_witness").npc(c.npc()).stage(0), o(Kind.CHOOSE).key("masquerade_choice").stage(1)),
             (q, c) -> new Quest.Plan().esteem(q.faction, 2),
-            q -> T.k("noctis.quest.masquerade.title", "A witness in %s", text(q.param("settlementName")))));
+            q -> T.k("noctis.quest.masquerade.title", "A witness in %s", DialogueQuests.place(q))));
     // Cull: thin a creature type out of a place.
     add(
         new Template(
@@ -307,7 +307,7 @@ final class QuestTemplates {
               return List.of(place(o(Kind.KILL_MOB), c).key(key).goal(c.count() > 0 ? c.count() : Math.min(40, 6 + 6 * t)));
             },
             (q, c) -> new Quest.Plan().esteem(q.faction, 1 + q.tier),
-            q -> T.k("noctis.quest.cull.title", "Thin the horde near %s", text(q.param("settlementName")))));
+            q -> T.k("noctis.quest.cull.title", "Thin the horde near %s", DialogueQuests.place(q))));
     // Escort: walk a person to a place alive.
     add(
         new Template(

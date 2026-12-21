@@ -360,7 +360,7 @@ final class NemesisNet {
     var places = new ArrayList<Place>();
     for (var st : brain.settlementsOf(f)) {
       if (places.size() >= 24) break;
-      places.add(new Place(T.tr(WorldBrain.siteName(st.site)), st.x, st.z, st.tier, T.tr(st.state().label)));
+      places.add(new Place(PlaceNames.label(st), st.x, st.z, st.tier, T.tr(st.state().label)));
     }
     var ties = new ArrayList<Tie>();
     for (int o = 0; o < NemesisData.F; o++) if (o != f) ties.add(new Tie(o, brain.relation(f, o), T.tr(brain.stateOf(f, o).label)));

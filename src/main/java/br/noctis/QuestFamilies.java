@@ -268,7 +268,7 @@ final class QuestFamilies {
 
   private static Component destination(Quest q) {
     var site = q.param("destSite");
-    if (!site.isEmpty()) return T.tr(WorldBrain.siteName(site));
+    if (!site.isEmpty()) return PlaceNames.label(site, num(q.param("x")), num(q.param("z")));
     return T.k("noctis.quest.fam.ground", "the ground around %s, %s", q.param("x"), q.param("z"));
   }
 

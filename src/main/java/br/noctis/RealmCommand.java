@@ -73,7 +73,7 @@ final class RealmCommand {
           if (s.faction != f) continue;
           var h = r.holds.get(s.id);
           if (h == null) continue;
-          say(src, T.tr("%s §7%s food %s blood %s steel %s silver %s • morale %s unrest %s damage %s", T.tr(WorldBrain.siteName(s.site)), T.tr(s.state().label), (int) h.stock[0], (int) h.stock[1], (int) h.stock[2], (int) h.stock[3], h.morale, h.unrest, h.damage));
+          say(src, T.tr("%s §7%s food %s blood %s steel %s silver %s • morale %s unrest %s damage %s", PlaceNames.label(s), T.tr(s.state().label), (int) h.stock[0], (int) h.stock[1], (int) h.stock[2], (int) h.stock[3], h.morale, h.unrest, h.damage));
         }
       }
     }
@@ -119,7 +119,7 @@ final class RealmCommand {
     for (var w : r.wars) say(src, T.tr("%s against %s: %s, day %s, score %s, %s battles", Denizens.FACTIONS[w.a].title(), Denizens.FACTIONS[w.b].title(), T.tr(Realm.GOAL_NAME[w.goal]), (now - w.start) / Realm.DAY, w.score, w.battles));
     for (var s : r.sieges) {
       var t = b.settlements.get(s.target);
-      say(src, T.tr("Siege of %s by %s: %s, force %s against %s, %s steps", t == null ? "?" : T.tr(WorldBrain.siteName(t.site)), Denizens.FACTIONS[s.attacker].title(), T.tr(Realm.SIEGE_PHASE[s.phase]), s.force, s.held, s.steps));
+      say(src, T.tr("Siege of %s by %s: %s, force %s against %s, %s steps", t == null ? "?" : PlaceNames.label(t), Denizens.FACTIONS[s.attacker].title(), T.tr(Realm.SIEGE_PHASE[s.phase]), s.force, s.held, s.steps));
     }
     return r.wars.size();
   }
@@ -132,8 +132,8 @@ final class RealmCommand {
       var from = b.settlements.get(p.from);
       var to = b.settlements.get(p.to);
       int[] at = p.where();
-      say(src, T.tr("%s of %s: %s to %s, %s%% of the road, %s men, %s bodies, near %s, %s", T.tr(Parties.KIND_NAME[p.kind]), Denizens.FACTIONS[p.faction].title(), from == null ? "?" : T.tr(WorldBrain.siteName(from.site)),
-          to == null ? "?" : T.tr(WorldBrain.siteName(to.site)), (int) (p.at * 100), p.members, p.bodies.size(), at[0], at[1]));
+      say(src, T.tr("%s of %s: %s to %s, %s%% of the road, %s men, %s bodies, near %s, %s", T.tr(Parties.KIND_NAME[p.kind]), Denizens.FACTIONS[p.faction].title(), from == null ? "?" : PlaceNames.label(from),
+          to == null ? "?" : PlaceNames.label(to), (int) (p.at * 100), p.members, p.bodies.size(), at[0], at[1]));
     }
     return r.parties.size();
   }

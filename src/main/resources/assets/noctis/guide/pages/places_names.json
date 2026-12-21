@@ -1,0 +1,90 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Noctis does not build \"a castle\". It builds Castle Vharndale, and the next one is called something else. Every instance of every structure gets its own proper name the first time its chunk is seen, and that name never changes. Two places of one world never share a proper noun."
+  },
+  {
+   "t": "h",
+   "text": "How a name is made"
+  },
+  {
+   "t": "p",
+   "text": "A name has three parts: a proper noun (Vharndale), a descriptor that says what the place is (Castle, Chapel, Barrow, Hollow) and, for some great places, a title (\"of the Ashen Court\"). The proper noun is the same in every language; the descriptor and the title are translated."
+  },
+  {
+   "t": "p",
+   "text": "The same world seed always gives the same names. Walk to the same castle in a copy of the world and you find the same Vharndale."
+  },
+  {
+   "t": "h",
+   "text": "Seven voices"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Voice",
+    "Where",
+    "Sounds like"
+   ],
+   "rows": [
+    [
+     "Night courts",
+     "Vesper, Thorn and the vampire houses",
+     "=Vharndale, Morvesper, Sablemere"
+    ],
+    [
+     "Moon packs",
+     "Frostfang, Ashen, Bjornheim and the Threshold",
+     "=Hrafnholt, Skarnfell, Ulfmark"
+    ],
+    [
+     "Hunter Order",
+     "Dawn, Penitent and the hunters' places",
+     "=Candlewick, Saint Orsa, Vigilgate"
+    ],
+    [
+     "Common folk",
+     "Ferries, mines, vanilla villages and outposts",
+     "=Marlwich, Oxborough, Ashford"
+    ],
+    [
+     "The dead",
+     "Tombs, crypts, catacombs and ruins",
+     "=Aldous Venn, Karreth, Ossmar"
+    ],
+    [
+     "Wild places",
+     "Circles, shrines, hollows and the deep",
+     "=Paleshaw, Mossden, Gloamwold"
+    ],
+    [
+     "Cinder forges",
+     "The Cinder houses, Nether fortresses and bastions",
+     "=Emberhall, Slagmoor, Brandworks"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Discovery"
+  },
+  {
+   "t": "p",
+   "text": "The first time you come near a named place, its name appears as a title with a line beneath it that says what it is and whose. Each player discovers each place once; the list is saved with the character. Server owners can turn the title off with `placeTitles` in the common config."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Quests, dialogue, omens, rumours and the Clans World tab use the proper name: \"Travel to Ravenmoor Hamlet\", not \"Travel to a village\".",
+    "`/noctis places` lists the named places you have found near you.",
+    "`/noctis places gazetteer` writes a book of every place you have found, with its position and a founding line."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: the founding lines are what the old houses tell about themselves, which is not the same as what happened."
+  }
+ ]
+}

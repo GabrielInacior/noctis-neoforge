@@ -702,7 +702,7 @@ final class Realm extends SavedData {
   static Component line(Chron c) {
     Component fa = c.a >= 0 && c.a < F ? Denizens.FACTIONS[c.a].title() : T.tr("nobody");
     Component fb = c.b >= 0 && c.b < F ? Denizens.FACTIONS[c.b].title() : T.tr("nobody");
-    Component place = c.site.isEmpty() ? T.tr("the wilds") : T.tr(WorldBrain.siteName(c.site));
+    Component place = c.site.isEmpty() ? T.tr("the wilds") : PlaceNames.label(c.site, c.x, c.z);
     Component v = c.kind.arg4 == 4 ? T.tr(GOOD[Math.clamp(c.value, 0, G - 1)]) : c.kind.arg4 == 5 ? T.tr(GOAL_NAME[Math.clamp(c.value, 0, GOAL_NAME.length - 1)]) : Component.literal(Integer.toString(c.value));
     return T.tr(c.kind.template, fa, fb, place, v);
   }

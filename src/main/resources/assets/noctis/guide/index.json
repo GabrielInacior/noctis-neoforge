@@ -1177,6 +1177,17 @@
       "factions_overview",
       "kings"
      ]
+    },
+    {
+     "id": "places_names",
+     "icon": "espelho",
+     "title": "Places and Names",
+     "summary": "Every village, castle, camp, dungeon and ruin has its own name, kept for the life of the world.",
+     "see": [
+      "structures_overview",
+      "factions_overview",
+      "world_overview"
+     ]
     }
    ]
   },

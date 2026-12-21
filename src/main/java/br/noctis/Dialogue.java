@@ -367,7 +367,9 @@ final class Dialogue {
     m.put("faction", T.tr(f.name()));
     var brain = WorldBrain.get(Quests.server(p));
     var home = brain.nearest(d.level().dimension().identifier(), d.getBlockX(), d.getBlockZ(), 256);
-    m.put("place", home == null ? T.tr("these parts") : T.tr(WorldBrain.siteName(home.site)));
+    m.put("place", home == null ? T.tr("these parts") : PlaceNames.shortLabel(home.id, home.site));
+    var near = home == null ? null : PlaceNames.neighbour(d.level().dimension().identifier().toString(), home.x, home.z, home.id);
+    m.put("near", near == null ? T.tr("the next settlement down the road") : near);
     var target = DialogueQuests.target(p, d);
     m.put("nemesis", target == null ? T.tr("the one they fear") : Component.literal(target.name));
     m.put("rank", target == null ? T.tr("a captain") : Nemesis.rankName(WorldBrain.bloc(target.faction), target.rank));

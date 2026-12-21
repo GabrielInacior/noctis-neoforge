@@ -215,7 +215,7 @@ final class RealmNet {
 
   /** A settlement by its name and its place: two of one faction are often the same kind of site. */
   private static Component named(WorldBrain.Settlement s) {
-    return Component.empty().append(T.tr(WorldBrain.siteName(s.site))).append(Component.literal(" (" + s.x + ", " + s.z + ")"));
+    return Component.empty().append(PlaceNames.label(s)).append(Component.literal(" (" + s.x + ", " + s.z + ")"));
   }
 
   static Snap snap(ServerPlayer p) {

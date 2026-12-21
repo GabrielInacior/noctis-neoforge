@@ -1,5 +1,24 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Place names (21/12/2026, branch wt/names)
+
+**Implemented.** Generator, registry, discovery title, consumers, Gazetteer, guide page, `/noctis places`. See [PLACE_NAMES](PLACE_NAMES.md).
+
+**Observed.**
+- `python tools/place_names.py --check`: 2466 word parts, 71 kinds, 105 structures, 20000 draws clean, 3 x 5000 placements unique (raw repeat rate about 14.5 percent before the registry fixes it), golden file current.
+- `runGameTestServer`: all 4 required tests passed; `PlaceNamesTest` ran 7378 checks (golden parity Java against Python, determinism, uniqueness, registry NBT round trip and cap, lang keys in en_us and pt_br, wire codec, discovery once per player, fallback, Gazetteer). A first run failed one check (a three-letter name of a werewolf den); the minimum word length is now four.
+- Preview client (`-PnoctisShowcase=places`): the title and subtitle appear in the right colour for castle, crypt and camp, and in pt_br ([gallery](gallery/names-castle.png), [pt_br](gallery/names-chapel-pt.png)). A long name overflowed the screen in the first capture; fixed and recaptured.
+- `check_dungeons.py`, `check_books.py` 0 errors, `guide_check.py` OK (244 pages), `i18n_check.py` pt_br 0 errors.
+
+**Still to test (by hand).**
+1. A new world: walk to a village, an outpost, a Noctis castle and a crypt; each shows a different name once, never again on the same visit.
+2. Reload and relog: the names are the same; `/noctis places` lists them; `/noctis places gazetteer` gives a readable book.
+3. Two players: the title shows only to the one who arrived; the other player's list stays separate.
+4. A world saved before this branch: places gain names as chunks are revisited; nothing crashes.
+5. Dialogue, quest and omen lines in en_us and pt_br with an instance name (check the "de {place}" lines in Portuguese).
+6. `placeTitles=false` and `placeNames=false` in the config.
+7. The atlas branch reading `PlaceNet.known()`; renumbering of the network registrar.
+
 ## pt_BR editorial pass 1 (20/12/2026, branch wt/ptbr)
 
 - **Implemented and passing:** `python tools/book_texts.py`, `python tools/check_books.py` (246 volumes, 1445 pages, 0 errors), `python tools/i18n_check.py` (pt_br 0 errors), `python tools/guide_check.py`.
