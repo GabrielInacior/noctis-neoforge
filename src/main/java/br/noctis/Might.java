@@ -282,6 +282,15 @@ final class Might {
     m.setHealth(m.getMaxHealth());
   }
 
+  /**
+   * Forgets every rise a body was given (world zone, Elite, virtual health) without touching its attributes, for a body whose health and damage are about to be
+   * written afresh. Left behind, a stale virtual health is read by {@link #fullHealth} as the base of the next rise and compounds it.
+   */
+  static void forgetRise(net.minecraft.world.entity.Mob m) {
+    var tag = m.getPersistentData();
+    for (var key : new String[] {"virtualHp", "mightZone", "mightElite", "mightHp", "mightDmg"}) tag.remove(key);
+  }
+
   /** How many points of damage one point on the 1024 bar stands for: 1 for ordinary bodies, virtual health over 1024 for bosses. */
   static double virtualScale(LivingEntity e) {
     double virtual = e instanceof Dread.Boss b ? b.kindData().hp() : e.getPersistentData().getIntOr("virtualHp", 0);

@@ -172,6 +172,8 @@ final class NemesisBody {
     int dressed = n.rank + (avenger ? 8 : 0);
     if (RaidForces.unit(m) || tag.getIntOr("noctisNemDressed", 0) == dressed) return;
     tag.putInt("noctisNemDressed", dressed);
+    // The body is made as a fiend first, and a fiend may have risen with the world or rolled an Elite (virtual health, x3): none of that is the Nemesis's health.
+    Might.forgetRise(m);
     set(m, Attributes.MAX_HEALTH, 30 * HEALTH[n.rank] * (avenger ? 1.2 : 1));
     set(m, Attributes.ATTACK_DAMAGE, (3.5 + n.rank) * (avenger ? 1.35 : 1));
     NemesisPersona.fight(m, n);
