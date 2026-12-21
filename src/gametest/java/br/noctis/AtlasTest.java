@@ -51,6 +51,7 @@ final class AtlasTest {
       settings();
       AtlasCompassTest.run();
       AtlasMapTest.run(test);
+      AtlasPlacesTest.run();
     } catch (RuntimeException e) {
       check(false, "The Atlas test threw " + e);
       LOG.error("[AtlasTest] exception", e);
@@ -137,9 +138,11 @@ final class AtlasTest {
     var damaged = AtlasData.Entry.load(new net.minecraft.nbt.CompoundTag());
     check(damaged.follow.isEmpty() && damaged.found.isEmpty() && damaged.tracked.isEmpty(), "A damaged Atlas file reads as a fresh one");
     check(!e.discover(Atlas.pack(0, 3, 5, 6)), "A place is discovered once");
+    check(!e.discover(Atlas.pack(0, 3, 60, 70)), "The same kind of place within 128 blocks is the same place (the registry of names centres a structure elsewhere than the box)");
+    check(e.discover(Atlas.pack(0, 3, 400, 6)) && e.discover(Atlas.pack(0, 4, 5, 6)) && e.discover(Atlas.pack(1, 3, 5, 6)), "Farther, another kind, or another dimension is another place");
     var many = new AtlasData.Entry();
     int added = 0;
-    for (int i = 0; i < Atlas.MAX_FOUND + 50; i++) if (many.discover(Atlas.pack(0, i % 100, i, i))) added++;
+    for (int i = 0; i < Atlas.MAX_FOUND + 50; i++) if (many.discover(Atlas.pack(0, i % 100, i * 300, i * 300))) added++;
     check(added == Atlas.MAX_FOUND, "The set of discovered places is bounded");
   }
 

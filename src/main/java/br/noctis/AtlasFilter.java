@@ -72,10 +72,10 @@ final class AtlasFilter {
   private static final Set<String> BOSS =
       Set.of("ivory_colossus", "flesh_labyrinth", "plague_asylum", "bone_colosseum", "black_cathedral", "crimson_castle", "witchfinder_spire", "gallows_fort", "nyx_sanctum", "void_cathedral", "vharn_citadel", "blood_citadel", "sovereign_dais");
   private static final Set<String> VANILLA =
-      Set.of("village_plains", "village_desert", "village_savanna", "village_snowy", "village_taiga", "pillager_outpost", "mansion", "stronghold", "ancient_city", "monument", "fortress", "bastion_remnant", "end_city", "trial_chambers");
+      Set.of("village_plains", "village_desert", "village_savanna", "village_snowy", "village_taiga", "pillager_outpost", "mansion", "stronghold", "ancient_city", "monument", "fortress", "bastion_remnant", "end_city", "trial_chambers", "desert_pyramid", "jungle_temple", "swamp_hut", "ruined_portal");
 
   static Cat catOf(Atlas.Place p) {
-    if (VANILLA.contains(p.id())) return Cat.WORLD;
+    if (VANILLA.contains(p.id()) || p.id().startsWith("ruined_portal")) return Cat.WORLD;
     if (BOSS.contains(p.id())) return Cat.BOSSES;
     return switch (p.kind()) {
       case TOWN, CAMP, CASTLE, LAIR -> Cat.TOWNS;

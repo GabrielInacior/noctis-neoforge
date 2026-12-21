@@ -120,6 +120,7 @@ final class Showcase {
     else if (mode.equals("atlas")) AtlasShowcase.tick(mc, time);
     else if (mode.equals("atlasmap")) AtlasShowcase.map(mc, time);
     else if (mode.equals("atlasbench")) AtlasShowcase.bench(mc, time);
+    else if (mode.equals("atlasworld")) AtlasShowcase.world(mc, time);
   }
 
   // Fixed staging of adjacent pieces. Use the actual packaged NBT and keep monsters asleep.

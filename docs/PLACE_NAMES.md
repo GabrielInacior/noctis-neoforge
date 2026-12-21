@@ -2,7 +2,7 @@
 
 Owner request: every village, castle, camp, dungeon and ruin must have a name, so that no two places feel the same. Until now the game knew only the TYPE of a structure (`WorldBrain.siteName("vesper_castle")` is "Vesper Castle" for every castle). Now every instance has its own proper noun, fixed for the life of the world.
 
-**Status.** Implemented: generator (Java and Python mirror), registry, discovery title, use in quests, dialogue, omens, rumours (a rumour now names a place of the faction it is about), Clans World tab and commands, Gazetteer book with in-world access (scholar dialogue, library loot, refresh on open), Portuguese grammar for places in sentences, guide page, tests. Not yet seen in a running client (see TESTING.md). Not implemented: names for vanilla structures other than the 24 listed below, the atlas side (another branch).
+**Status.** Implemented: generator (Java and Python mirror), registry, discovery title, use in quests, dialogue, omens, rumours (a rumour now names a place of the faction it is about), Clans World tab and commands, Gazetteer book with in-world access (scholar dialogue, library loot, refresh on open), Portuguese grammar for places in sentences, guide page, tests. Not yet seen in a running client (see TESTING.md). Not implemented: names for vanilla structures other than the 24 listed below, the atlas side is on `wt/atlas` (below: done 21/12/2026).
 
 ## What a name is
 
@@ -101,8 +101,9 @@ All in `PlaceNames` (package `br.noctis`, server thread):
 2. **When it changes.** The server sends the whole list on login (`PlaceNet.sendAll`, cut in batches of 256 places: the first replaces the cache, the rest add to it) and one place on each discovery (`PlaceNet.add`); `PlaceNet.apply` updates the cache; the client clears it when it leaves a world (`ClientPlayerNetworkEvent.LoggingOut`). There is no event; the atlas screen should read `known()` when it opens and when it redraws (it is a map lookup and a copy of at most 4096 small records). Nothing the player has not discovered is ever sent, so the map cannot leak.
 3. **Server side** (an integrated or dedicated server can ask directly): `PlaceNames.discoveredFor(player)`.
 4. **Waypoints.** A discovered place has a stable `key()` (FNV-1a of `dim|sid|cx|cz`), so a waypoint may refer to it and survive a reload.
-5. **Registrar.** `PlaceNet` is registered in `Ledger.register` in the registrar `"15"`. Atlas uses `"13"` and might `"14"`; the integrator must give the final single number (the network version is the highest of the three, and the payload ids `noctis:places`, and the atlas's own, are different).
-6. **Do not** put the names of undiscovered places on the map. For a creative or op view use `/noctis places all reveal` (marks every place of the dimension discovered, for the caller).
+5. **Registrar.** `PlaceNet` is registered in `Ledger.register` in the registrar `"17"`, with `AtlasNet` (now registered from the same registrar, `AtlasNet.register(r)`), `MightNet`, `DialogueNet`, `NemesisNet` and `RealmNet`.
+6. **Done on `wt/atlas` (21/12/2026).** The map and the compass label every discovered structure with `Place.full()` and the type noun (`PlaceNet.places()` keeps the structure id the `Known` record leaves out, so the atlas can match its own list); `AtlasPlaces.merge` joins the two lists with no duplicate marker; the two discovery rules agree on the server (`PlaceNames.discoverAt` from the atlas probe, `AtlasServer.named` from `PlaceNames.found`). See docs/ATLAS.md section 4, "Names".
+7. **Do not** put the names of undiscovered places on the map. For a creative or op view use `/noctis places all reveal` (marks every place of the dimension discovered, for the caller).
 
 ## Player-facing
 

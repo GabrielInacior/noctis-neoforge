@@ -33,18 +33,32 @@ final class AtlasShowcase {
   static AtlasNet.State staged(int ox, int oz) {
     var pts =
         List.of(
-            new Waypoints.Point(Waypoints.Type.QUEST, Atlas.I_QUEST, Atlas.OVERWORLD, ox + 40, -2048, oz + 190, 0xffffd86a, 0, 0, -1, 0, Q1, Component.literal("The Hunt of Greywater"), Component.literal("Kill 4 Fiends")),
-            new Waypoints.Point(Waypoints.Type.QUEST, Atlas.I_AREA, Atlas.OVERWORLD, ox - 160, -2048, oz + 90, 0xff8ac0ff, 40, 0, -1, 2, Q2, Component.literal("Supply for the Wardens"), Component.literal("Search the old mill")),
-            new Waypoints.Point(Waypoints.Type.QUEST, Atlas.I_QUEST, Atlas.OVERWORLD, ox + 400, -2048, oz - 80, 0xffff9a6a, 0, 0, -1, 3, Q3, Component.literal("The Lost Relic"), Component.literal("Return to Brother Aldric")),
-            new Waypoints.Point(Waypoints.Type.QUEST, Atlas.I_QUEST, Atlas.OVERWORLD, ox - 330, -2048, oz - 200, 0xffffd86a, 0, 0, -1, 1, Q4, Component.literal("An Old Debt"), Component.literal("Speak with the ferryman")),
+            new Waypoints.Point(Waypoints.Type.QUEST, Atlas.I_QUEST, Atlas.OVERWORLD, ox + 40, -2048, oz + 190, 0xffffd86a, 0, 0, -1, 0, Q1, Component.translatable("noctis.quest.cull.house.title.3"), T.tr("Slay %s", "4 Fiends")),
+            new Waypoints.Point(Waypoints.Type.QUEST, Atlas.I_AREA, Atlas.OVERWORLD, ox - 160, -2048, oz + 90, 0xff8ac0ff, 40, 0, -1, 2, Q2, Component.translatable("noctis.quest.supply.order.title.4"), T.tr("Recover %s", "the old ledger")),
+            new Waypoints.Point(Waypoints.Type.QUEST, Atlas.I_QUEST, Atlas.OVERWORLD, ox + 400, -2048, oz - 80, 0xffff9a6a, 0, 0, -1, 3, Q3, Component.translatable("noctis.quest.relic.order.title.1"), T.tr("Return to %s", "Brother Aldric")),
+            new Waypoints.Point(Waypoints.Type.QUEST, Atlas.I_QUEST, Atlas.OVERWORLD, ox - 330, -2048, oz - 200, 0xffffd86a, 0, 0, -1, 1, Q4, Component.translatable("noctis.quest.amends.house.title.1"), T.tr("Bring %s to %s", "the letter", "the ferryman")),
             new Waypoints.Point(Waypoints.Type.NEMESIS, Atlas.I_NEMESIS, Atlas.OVERWORLD, ox + 90, -2048, oz + 60, 0xffe0354f, 120, 2, 0, 0, "n1", Component.literal("Vael"), Component.empty()),
-            new Waypoints.Point(Waypoints.Type.BED, Atlas.I_BED, Atlas.OVERWORLD, ox - 20, -2048, oz - 30, 0, 0, 0, -1, 0, "", Component.literal("Your respawn point"), Component.empty()));
+            new Waypoints.Point(Waypoints.Type.BED, Atlas.I_BED, Atlas.OVERWORLD, ox - 20, -2048, oz - 30, 0, 0, 0, -1, 0, "", T.tr("Your respawn point"), Component.empty()));
     var info = List.of(
-        new AtlasNet.Info(Q1, 0, Component.literal("The Hunt of Greywater"), Component.literal("Kill 4 Fiends"), false),
-        new AtlasNet.Info(Q2, 2, Component.literal("Supply for the Wardens"), Component.literal("Search the old mill"), false),
-        new AtlasNet.Info(Q3, 3, Component.literal("The Lost Relic"), Component.literal("Return to Brother Aldric"), true),
-        new AtlasNet.Info(Q4, 1, Component.literal("An Old Debt"), Component.literal("Speak with the ferryman"), false));
+        new AtlasNet.Info(Q1, 0, Component.translatable("noctis.quest.cull.house.title.3"), T.tr("Slay %s", "4 Fiends"), false),
+        new AtlasNet.Info(Q2, 2, Component.translatable("noctis.quest.supply.order.title.4"), T.tr("Recover %s", "the old ledger"), false),
+        new AtlasNet.Info(Q3, 3, Component.translatable("noctis.quest.relic.order.title.1"), T.tr("Return to %s", "Brother Aldric"), true),
+        new AtlasNet.Info(Q4, 1, Component.translatable("noctis.quest.amends.house.title.1"), T.tr("Bring %s to %s", "the letter", "the ferryman"), false));
     return new AtlasNet.State(List.of(Q1, Q2, Q3), info, "n1", pts);
+  }
+
+  /** The named places a player would have discovered near the staged sites (the registry of names, as PlaceNet delivers it to the client): the first five match the staged atlas sites, the last two the atlas does not list. */
+  static void named(int ox, int oz) {
+    var l = new java.util.ArrayList<PlaceNames.Place>();
+    String d = "minecraft:overworld";
+    l.add(new PlaceNames.Place(d, "noctis:vesper_town", (ox + 120) >> 4, (oz + 40) >> 4, ox + 118, 70, oz + 44, 60, "Vharndale", 0, -1, 0, 11L, 1));
+    l.add(new PlaceNames.Place(d, "noctis:blood_cathedral", (ox - 90) >> 4, (oz + 160) >> 4, ox - 88, 70, oz + 158, 50, "Morrowmere", 0, 2, 0, 12L, 1));
+    l.add(new PlaceNames.Place(d, "noctis:moonhowl_circle", (ox + 200) >> 4, (oz - 20) >> 4, ox + 204, 70, oz - 18, 40, "Ashenholt", 0, -1, 0, 13L, 1));
+    l.add(new PlaceNames.Place(d, "noctis:hunter_village", (ox - 180) >> 4, (oz - 100) >> 4, ox - 176, 70, oz - 96, 60, "Kirkbarrow", 0, -1, 0, 14L, 1));
+    l.add(new PlaceNames.Place(d, "minecraft:village_plains", (ox + 260) >> 4, (oz + 190) >> 4, ox + 262, 70, oz + 188, 60, "Fennick", 0, -1, 0, 15L, 1));
+    l.add(new PlaceNames.Place(d, "minecraft:desert_pyramid", (ox - 300) >> 4, (oz + 60) >> 4, ox - 300, 70, oz + 60, 20, "Sethmoor", 0, -1, 0, 16L, 1));
+    l.add(new PlaceNames.Place(d, "noctis:vesper_castle", (ox + 330) >> 4, (oz + 330) >> 4, ox + 330, 70, oz + 330, 80, "Vaelcrest", 0, 1, 0, 17L, 1));
+    PlaceNet.apply(new PlaceNet.Sync(true, l));
   }
 
   /** Waypoints around the spawn for the captures. */
@@ -117,6 +131,8 @@ final class AtlasShowcase {
       AtlasClient.state = staged(cx, cz);
       AtlasClient.siteKeys = new long[] {Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "vesper_town"), cx + 120, cz + 40), Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "blood_cathedral"), cx - 90, cz + 160), Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "moonhowl_circle"), cx + 200, cz - 20), Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "hunter_village"), cx - 180, cz - 100), Atlas.pack(Atlas.OVERWORLD, Atlas.type("minecraft", "village_plains"), cx + 260, cz + 190)};
       AtlasClient.siteOwner = new byte[] {1, 1, 2, 4, 0};
+      AtlasClient.sitesVersion++;
+      named(cx, cz);
       marks(cx, cz);
     }
     return open;
@@ -193,22 +209,22 @@ final class AtlasShowcase {
       n.query("o");
     }
     if (t == 290) Showcase.shot(mc, "atlas_map_search");
-    // other sizes: the smallest and the largest GUI scales of a laptop and of a large monitor
-    if (t == 292) {
-      size(mc, 854, 480, 1);
-    }
+    // GUI scales 1, 2 and 3 of a 1280 by 720 window, in English and then in Portuguese, with the filters panel (the Restore button must stay visible) and at scale 3 the keys overlay
+    if (t == 292) size(mc, 1280, 720, 1);
     if (t == 320 && mc.screen instanceof MapScreen n) {
       view(n, 20, 48, 380, 40, 60);
       n.query("");
       n.showPanel(MapScreen.P_FILTERS);
     }
-    if (t == 345) Showcase.shot(mc, "atlas_map_scale1");
-    if (t == 347) size(mc, 854, 480, 3);
-    if (t == 375) Showcase.shot(mc, "atlas_map_scale3_small_window");
-    if (t == 377) size(mc, 1280, 720, 4);
-    if (t == 405) Showcase.shot(mc, "atlas_map_scale4");
-    if (t == 407) {
-      size(mc, 1280, 720, 3);
+    if (t == 345) Showcase.shot(mc, "atlas_map_en_scale1");
+    if (t == 347) size(mc, 1280, 720, 2);
+    if (t == 375) Showcase.shot(mc, "atlas_map_en_scale2");
+    if (t == 377) size(mc, 1280, 720, 3);
+    if (t == 405) Showcase.shot(mc, "atlas_map_en_scale3");
+    if (t == 407 && mc.screen instanceof MapScreen n) n.helpOn(true);
+    if (t == 420) Showcase.shot(mc, "atlas_map_en_keys");
+    if (t == 422 && mc.screen instanceof MapScreen n) {
+      n.helpOn(false);
       mc.getLanguageManager().setSelected("pt_br");
       mc.options.languageCode = "pt_br";
       mc.reloadResourcePacks();
@@ -220,13 +236,51 @@ final class AtlasShowcase {
     }
     if (t == 520) Showcase.shot(mc, "atlas_map_pt_quests");
     if (t == 522 && mc.screen instanceof MapScreen n) n.showPanel(MapScreen.P_FILTERS);
-    if (t == 540) Showcase.shot(mc, "atlas_map_pt_filters");
-    if (t == 542 && mc.screen instanceof MapScreen n) {
+    if (t == 540) Showcase.shot(mc, "atlas_map_pt_scale3");
+    if (t == 542) size(mc, 1280, 720, 2);
+    if (t == 565) Showcase.shot(mc, "atlas_map_pt_scale2");
+    if (t == 567) size(mc, 1280, 720, 1);
+    if (t == 590) Showcase.shot(mc, "atlas_map_pt_scale1");
+    if (t == 592) size(mc, 1280, 720, 3);
+    if (t == 615 && mc.screen instanceof MapScreen n) {
       n.showPanel(MapScreen.P_MARKS);
       n.showEditor(2);
     }
-    if (t == 560) Showcase.shot(mc, "atlas_map_pt_editor");
-    if (t == 565) mc.stop();
+    if (t == 635) Showcase.shot(mc, "atlas_map_pt_editor");
+    if (t == 640) mc.stop();
+  }
+
+  /** On the ground, looking at the horizon: a standing spot and a heading, found on the server (the ground height under the feet). */
+  static void stand(Minecraft mc, double x, double z, float yaw, float pitch) {
+    Showcase.run(mc, p -> {
+      int y = p.level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, (int) x, (int) z);
+      p.getAbilities().flying = false;
+      p.onUpdateAbilities();
+      p.teleportTo(p.level(), x, y, z, java.util.Set.of(), yaw, pitch, true);
+    });
+  }
+
+  /** -PnoctisShowcase=atlasworld: the waypoints in the world from the ground, first person and third person, and one behind a hill. */
+  static void world(Minecraft mc, int time) {
+    mc.options.hideGui = false;
+    int open = ring(mc, time);
+    if (time == open) mc.setScreen(null);
+    int t = time - open;
+    if (t == 5) stand(mc, CX - 20.5, CZ + 40.5, -23, 2);
+    if (t == 70) Showcase.shot(mc, "atlas_world_ground_a");
+    if (t == 72) stand(mc, CX + 0.5, CZ - 10.5, 60, 4); // towards the Home waypoint, 60 blocks east
+    if (t == 130) Showcase.shot(mc, "atlas_world_ground_b");
+    if (t == 132) {
+      mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+      stand(mc, CX - 20.5, CZ + 40.5, -23, 8);
+    }
+    if (t == 190) Showcase.shot(mc, "atlas_world_third_person");
+    if (t == 192) {
+      mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+      stand(mc, CX - 20.5, CZ + 40.5, 90, 0); // looking west, at the Wolf den 100 blocks away
+    }
+    if (t == 250) Showcase.shot(mc, "atlas_world_ground_c");
+    if (t == 255) mc.stop();
   }
 
   /** -PnoctisShowcase=atlasbench: the benchmark of the block map (wall clock over counters, vsync off, the same view turning every frame; one pass per quality). */
@@ -354,6 +408,8 @@ final class AtlasShowcase {
       AtlasClient.siteKeys =
           new long[] {Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "vesper_town"), ox + 120, oz + 40), Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "blood_cathedral"), ox - 90, oz + 260), Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "moonhowl_circle"), ox + 300, oz - 20), Atlas.pack(Atlas.OVERWORLD, Atlas.type("noctis", "hunter_village"), ox - 400, oz - 100)};
       AtlasClient.siteOwner = new byte[] {1, 1, 2, 4};
+      AtlasClient.sitesVersion++;
+      named(ox, oz);
       AtlasClient.version++;
     }
     if (time == 31) marks(ox0(mc), oz0(mc));

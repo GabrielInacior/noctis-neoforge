@@ -24,6 +24,8 @@ final class AtlasClient {
   static volatile byte[] siteOwner = new byte[0];
   /** Bumped whenever the places or the state change, so the compass and the map rebuild what they derived from them. */
   static volatile int version;
+  /** Bumped when the list of discovered places changes (the merged list is built again only then). */
+  static volatile int sitesVersion;
   /** The player's own waypoints, replaced whole whenever the server sends the list. */
   static volatile java.util.List<Marks.Mark> marks = java.util.List.of();
   /** The last discovery announced: the line is drawn for a few seconds. */
@@ -51,6 +53,7 @@ final class AtlasClient {
     state = AtlasNet.State.none();
     siteKeys = new long[0];
     siteOwner = new byte[0];
+    sitesVersion++;
     marks = java.util.List.of();
     foundAt = Long.MIN_VALUE;
     version++;
@@ -89,6 +92,7 @@ final class AtlasClient {
         siteOwner = o2;
       }
     }
+    sitesVersion++;
     version++;
   }
 
@@ -98,6 +102,33 @@ final class AtlasClient {
     foundOwner = msg.owner();
     foundAt = mc.level == null ? Long.MIN_VALUE : mc.level.getGameTime();
     DialogueClient.sound("journal.ink", .5f, .85f);
+  }
+
+  // ------------------------------------------------------------------ the merged places
+
+  private static AtlasPlaces.View merged = AtlasPlaces.View.NONE;
+  private static long mergedStamp = -1;
+
+  /** Changes (and only grows) whenever the state, the waypoints, the places or the registry of names change: what the compass and the map compare to know they must read again. */
+  static int rev() {
+    return version + PlaceNet.version * 1_000_003;
+  }
+
+  private static long placesStamp() {
+    return (long) sitesVersion << 24 ^ PlaceNet.version;
+  }
+
+  /**
+   * The discovered places, the atlas list and the registry of names merged into one (see {@link AtlasPlaces}). Built again only when
+   * the places or the names changed; every other call returns the same object. Client main thread.
+   */
+  static AtlasPlaces.View places() {
+    long s = placesStamp();
+    if (s != mergedStamp) {
+      merged = AtlasPlaces.merge(siteKeys, siteOwner, PlaceNet.places());
+      mergedStamp = s;
+    }
+    return merged;
   }
 
   // ------------------------------------------------------------------ reads

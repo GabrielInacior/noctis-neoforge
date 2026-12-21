@@ -313,7 +313,11 @@ final class AtlasServer {
             if (!near(box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ(), p.getBlockX(), p.getBlockY(), p.getBlockZ())) continue;
             var c = box.getCenter();
             long key = Atlas.pack(dim, type, c.getX(), c.getZ());
-            if (e.discover(key)) fresh.add(key);
+            if (e.discover(key)) {
+              fresh.add(key);
+              // the registry of names agrees: the place the atlas found is discovered there too, with its title and its page in the Gazetteer
+              PlaceNames.discoverAt(p, id.getNamespace() + ":" + id.getPath(), c.getX(), c.getZ());
+            }
           }
         }
         if (fresh.size() >= 8) break;
@@ -325,6 +329,25 @@ final class AtlasServer {
       AtlasNet.send(p, new AtlasNet.Sites(false, new long[] {key}, new byte[] {owner}));
     }
     return any;
+  }
+
+  /**
+   * A place was named and discovered by the registry of names (walking up to it): the atlas counts it as found too, so the map and the compass
+   * show it with no second message. A structure the atlas does not list has no entry (the client still draws it from the names, see AtlasPlaces).
+   */
+  static void named(ServerPlayer p, PlaceNames.Place place) {
+    int split = place.sid.indexOf(':');
+    int type = Atlas.type(place.sid.substring(0, split), place.sid.substring(split + 1));
+    int dim = Atlas.dim(place.dim);
+    if (type < 0 || dim == Atlas.HALL || dim < 0) return;
+    var s = Quests.server(p);
+    var data = AtlasData.of(s);
+    var e = data.entry(p.getUUID(), s.overworld().getGameTime());
+    long key = Atlas.pack(dim, type, place.x, place.z);
+    if (!e.discover(key)) return;
+    data.setDirty();
+    byte owner = owner(s, key);
+    AtlasNet.send(p, new AtlasNet.Sites(false, new long[] {key}, new byte[] {owner}));
   }
 
   /** Whether a point is inside a box grown by the discovery radius sideways and by 64 blocks up and down. */

@@ -86,9 +86,25 @@ final class AtlasData extends SavedData {
 
     /** Adds a discovery. Returns false when it was known or the set is full. */
     boolean discover(long key) {
-      if (found.contains(key) || found.size() >= Atlas.MAX_FOUND) return false;
+      if (found.contains(key) || found.size() >= Atlas.MAX_FOUND || hasNear(key)) return false;
       found.add(key);
       return true;
+    }
+
+    /** How near two discoveries of the same structure type in the same dimension must be to count as one place (the atlas finds a structure by the centre of its box, the registry of names by its settlement centre). */
+    static final int SAME_PLACE = 128;
+
+    /** Whether the same kind of place in the same dimension was already found within {@link #SAME_PLACE} blocks of this one. */
+    boolean hasNear(long key) {
+      int dim = Atlas.packDim(key), type = Atlas.packType(key), x = Atlas.packX(key), z = Atlas.packZ(key);
+      var it = found.iterator();
+      while (it.hasNext()) {
+        long k = it.nextLong();
+        if (Atlas.packDim(k) != dim || Atlas.packType(k) != type) continue;
+        long dx = Atlas.packX(k) - x, dz = Atlas.packZ(k) - z;
+        if (dx * dx + dz * dz <= (long) SAME_PLACE * SAME_PLACE) return true;
+      }
+      return false;
     }
 
     CompoundTag save() {

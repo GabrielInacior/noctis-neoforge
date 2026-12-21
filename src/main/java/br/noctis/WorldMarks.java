@@ -9,7 +9,8 @@ import net.minecraft.client.renderer.RenderPipelines;
  * The player's waypoints (and the place of the followed quest) in the world (docs/ATLAS.md section 7): a small icon floating over the spot, a thin
  * beam to the sky, and when you look near it the name and the distance. Drawn on the HUD from the player's view (a projection of a handful of points),
  * not as world geometry, so it costs a few fills and blits, never a draw call in the world pass. Five times a second the nearest few are picked and their
- * texts formatted; per frame there is only arithmetic on arrays. At most {@link AtlasConfig#worldMarksMax()} (default 6, hard cap {@link #MAX}).
+ * texts formatted and each one's line of sight to the camera is tested against the terrain with one block ray (so a marker behind a hill is not drawn); per frame
+ * there is only arithmetic on arrays. The projection uses the game camera (position, angles, field of view), so the third person views work too. At most {@link AtlasConfig#worldMarksMax()} (default 6, hard cap {@link #MAX}).
  */
 final class WorldMarks {
   private WorldMarks() {}
@@ -19,7 +20,11 @@ final class WorldMarks {
   private static final double[] x = new double[MAX], y = new double[MAX], z = new double[MAX];
   private static final int[] icon = new int[MAX], color = new int[MAX], dist = new int[MAX];
   private static final String[] name = new String[MAX], far = new String[MAX];
-  private static final boolean[] quest = new boolean[MAX];
+  private static final boolean[] quest = new boolean[MAX], hidden = new boolean[MAX];
+  /** Blocks of the line of sight tested against the terrain: farther markers are drawn without the test (the world is not loaded out there) and fade out. */
+  static final int SIGHT = 200;
+  /** Distance in blocks where a marker starts to fade and where it is faintest. */
+  static final int FADE_FROM = 250, FADE_TO = 1500;
   private static long refreshed = Long.MIN_VALUE;
   private static int seen = -1;
   private static final int[] taken = new int[MAX];
@@ -30,10 +35,9 @@ final class WorldMarks {
   static void draw(GuiGraphicsExtractor g, DeltaTracker delta) {
     var mc = Minecraft.getInstance();
     if (mc.player == null || mc.level == null || mc.screen != null || mc.options.hideGui || !AtlasConfig.worldMarks() || mc.getCameraEntity() != mc.player) return;
-    if (!mc.options.getCameraType().isFirstPerson()) return;
     long t0 = profile ? System.nanoTime() : 0;
     long now = mc.level.getGameTime();
-    if (now - refreshed >= 4 || now < refreshed || AtlasClient.version != seen) refresh(mc, now);
+    if (now - refreshed >= 4 || now < refreshed || AtlasClient.rev() != seen) refresh(mc, now);
     if (n > 0) frame(g, mc, delta.getGameTimeDeltaPartialTick(false));
     if (profile) {
       profNanos += System.nanoTime() - t0;
@@ -43,7 +47,7 @@ final class WorldMarks {
 
   private static void refresh(Minecraft mc, long now) {
     refreshed = now;
-    seen = AtlasClient.version;
+    seen = AtlasClient.rev();
     n = 0;
     int cap = Math.min(AtlasConfig.worldMarksMax(), MAX);
     if (cap <= 0) return;
@@ -80,6 +84,26 @@ final class WorldMarks {
       double yy = best.y() > -2048 ? best.y() : mc.player.getY();
       add(best.x() + .5, yy, best.z() + .5, best.cell(), best.argb(), MapScreen.label(best), px, pz, false);
     }
+    sight(mc);
+  }
+
+  /** Whether terrain lies between the camera and each marker: one block ray each, five times a second (the markers are at most {@link #MAX}). */
+  private static void sight(Minecraft mc) {
+    var cam = mc.gameRenderer.getMainCamera().position();
+    for (int i = 0; i < n; i++) {
+      hidden[i] = false;
+      if (dist[i] > SIGHT) continue;
+      var to = new net.minecraft.world.phys.Vec3(x[i], y[i] + 3, z[i]);
+      var hit = mc.level.clip(new net.minecraft.world.level.ClipContext(cam, to, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, mc.player));
+      hidden[i] = hit.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK && hit.getLocation().distanceToSqr(to) > 2.5 * 2.5;
+    }
+  }
+
+  /** The opacity of a marker by distance: whole up to {@link #FADE_FROM} blocks, faint (about a quarter) from {@link #FADE_TO}. Pure. */
+  static int fade(int dist) {
+    if (dist <= FADE_FROM) return 255;
+    if (dist >= FADE_TO) return 64;
+    return 255 - (dist - FADE_FROM) * (255 - 64) / (FADE_TO - FADE_FROM);
   }
 
   private static void add(double wx, double wy, double wz, int ic, int col, String label, double px, double pz, boolean q) {
@@ -115,39 +139,58 @@ final class WorldMarks {
   private static final float[] a = new float[2], b = new float[2];
 
   private static void frame(GuiGraphicsExtractor g, Minecraft mc, float partial) {
-    var p = mc.player;
     int w = g.guiWidth(), h = g.guiHeight();
-    float yaw = p.getViewYRot(partial), pitch = p.getViewXRot(partial);
-    float fov = mc.options.fov().get();
-    double ex = p.getX(), ey = p.getEyeY(), ez = p.getZ();
+    var cam = mc.gameRenderer.getMainCamera();
+    var pos = cam.position();
+    float yaw = cam.yRot(), pitch = cam.xRot(), fov = cam.getFov();
+    double ex = pos.x, ey = pos.y, ez = pos.z;
     var font = mc.font;
-    int shown = 0;
+    // the compass strip (when it is at the top) and the boss bars keep their room: a marker never draws over them
+    int minY = AtlasConfig.compass() && AtlasConfig.place() == AtlasConfig.Place.TOP ? CompassHud.top(mc, h) + CompassMath.HEIGHT + 8 : 8;
+    int shown = 0, label = -1, labelD = Integer.MAX_VALUE;
+    int[] px = ix, py = iy;
     for (int i = 0; i < n && shown < MAX; i++) {
-      if (dist[i] < 4 || dist[i] > 6000) continue;
+      px[i] = Integer.MIN_VALUE;
+      if (dist[i] < 4 || dist[i] > 6000 || hidden[i]) continue;
       double dx = x[i] - ex, dz = z[i] - ez;
       // the icon floats three blocks over the ground of the spot
       if (!project(dx, y[i] + 3 - ey, dz, yaw, pitch, fov, w, h, a)) continue;
-      int ix = Math.round(a[0]), iy = Math.round(a[1]);
-      if (ix < 8 || ix > w - 8 || iy < 8 || iy > h - 8) continue;
+      int sx = Math.round(a[0]), sy = Math.round(a[1]);
+      if (sx < 8 || sx > w - 8 || sy < minY || sy > h - 8) continue;
+      px[i] = sx;
+      py[i] = sy;
       shown++;
-      int alpha = dist[i] < 12 ? 120 + dist[i] * 10 : 255;
-      // the beam: from the spot to a tall point above it, fading upward
-      if (project(dx, y[i] - ey, dz, yaw, pitch, fov, w, h, b)) {
-        int by = Math.round(b[1]);
-        int y0 = Math.max(0, Math.min(iy, by) - 40), y1 = Math.min(h, Math.max(iy, by));
-        if (y1 > y0) g.fillGradient(ix, y0, ix + 1, y1, CompassMath.withAlpha(color[i], 0), CompassMath.withAlpha(color[i], Math.min(alpha, 150)));
-      }
-      g.blit(RenderPipelines.GUI_TEXTURED, CompassHud.SMALL, ix - CompassHud.CS / 2, iy - CompassHud.CS / 2, icon[i] * CompassHud.CS, 0, CompassHud.CS, CompassHud.CS, CompassHud.SHEET_S, CompassHud.CS, CompassMath.withAlpha(color[i], alpha));
-      // the name and the distance only when the spot is near the middle of the view
-      int cx = ix - w / 2, cyy = iy - h / 2;
-      if (cx * cx + cyy * cyy < (h / 4) * (h / 4)) {
-        int tw = Math.max(font.width(name[i]), font.width(far[i]));
-        g.fill(ix - tw / 2 - 3, iy + 7, ix + tw / 2 + 3, iy + 28, 0x70000000);
-        g.centeredText(font, name[i], ix, iy + 9, CompassMath.withAlpha(0xfff4e8cc, alpha));
-        g.centeredText(font, far[i], ix, iy + 19, CompassMath.withAlpha(0xffb8aa94, alpha));
+      int cx = sx - w / 2, cy = sy - h / 2, d2 = cx * cx + cy * cy;
+      if (d2 < (h / 5) * (h / 5) && d2 < labelD) {
+        labelD = d2;
+        label = i;
       }
     }
+    for (int i = 0; i < n; i++) {
+      if (px[i] == Integer.MIN_VALUE) continue;
+      int sx = px[i], sy = py[i];
+      int alpha = (dist[i] < 12 ? 120 + dist[i] * 10 : 255) * fade(dist[i]) / 255;
+      // the beam: from the spot up to the icon, fading upward
+      if (project(x[i] - ex, y[i] - ey, z[i] - ez, yaw, pitch, fov, w, h, b)) {
+        int by = Math.round(b[1]);
+        int y0 = Math.max(minY, Math.min(sy, by) - 40), y1 = Math.min(h, Math.max(sy, by));
+        if (y1 > y0) g.fillGradient(sx, y0, sx + 1, y1, CompassMath.withAlpha(color[i], 0), CompassMath.withAlpha(color[i], Math.min(alpha, 150)));
+      }
+      g.blit(RenderPipelines.GUI_TEXTURED, CompassHud.SMALL, sx - CompassHud.CS / 2, sy - CompassHud.CS / 2, icon[i] * CompassHud.CS, 0, CompassHud.CS, CompassHud.CS, CompassHud.SHEET_S, CompassHud.CS, CompassMath.withAlpha(color[i], alpha));
+    }
+    // the name and the distance, below the icon, for the one marker nearest the middle of the view only (the others stay clean); the plate covers the beam
+    if (label >= 0) {
+      int sx = px[label], sy = py[label];
+      int alpha = fade(dist[label]);
+      int tw = Math.max(font.width(name[label]), font.width(far[label]));
+      int y0 = sy + CompassHud.CS / 2 + 3;
+      g.fill(sx - tw / 2 - 4, y0, sx + tw / 2 + 4, y0 + 24, CompassMath.withAlpha(0xff120d0a, Math.min(alpha, 0xc0)));
+      g.centeredText(font, name[label], sx, y0 + 3, CompassMath.withAlpha(0xfff4e8cc, alpha));
+      g.centeredText(font, far[label], sx, y0 + 13, CompassMath.withAlpha(0xffb8aa94, alpha));
+    }
   }
+
+  private static final int[] ix = new int[MAX], iy = new int[MAX];
 
   static void reset() {
     n = 0;

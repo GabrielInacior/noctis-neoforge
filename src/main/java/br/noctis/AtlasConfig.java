@@ -63,7 +63,21 @@ final class AtlasConfig {
   static final ModConfigSpec.LongValue FILTERS =
       B.comment("What the map and the compass show, as a bit set. Written by the filter panel of the map; delete the line to restore the defaults.").defineInRange("filters", AtlasFilter.DEFAULT, Long.MIN_VALUE, Long.MAX_VALUE);
 
+  static final ModConfigSpec.BooleanValue HIDE_XP =
+      B.comment(
+              "Also hide the vanilla experience bar and its level number (the bar that flashes for five seconds after you gain experience).",
+              "The vanilla locator bar that takes the bar's place on servers is always hidden: the compass replaces it. Blood Level stays on the compass either way.")
+          .define("hideExperienceBar", false);
+
   static final ModConfigSpec SPEC = B.build();
+
+  static boolean hideXp() {
+    try {
+      return HIDE_XP.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return false;
+    }
+  }
 
   static boolean worldMarks() {
     try {

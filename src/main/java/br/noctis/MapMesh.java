@@ -261,13 +261,14 @@ final class MapMesh {
         int grain = 256 + grain(lx0[k], lz0[k], step);
         // ---- the top face
         if (wet[k]) {
-          int ripple = 256 + grain(lx0[k] >> 1, lz0[k] >> 1, 4) * 2;
+          // water is smooth: the old per-column ripple (twice the grain of the land) made noisy light patches where translucent shallows met opaque deeps
+          int ripple = 256 + grain(lx0[k] >> 3, lz0[k] >> 3, 4) / 2;
           if (dep[k] <= SHALLOW) {
             // the bed, then the translucent sheet over it
-            int bed = MapSample.lit(top[k], L_TOP * grain >> 8);
+            int bed = MapSample.lit(top[k], L_TOP * (256 + (grain - 256) / 3) >> 8);
             int a = sink.v(x0, y, z0, bed), b = sink.v(x1, y, z0, bed), c = sink.v(x0, y, z1, bed), d = sink.v(x1, y, z1, bed);
             sink.quad(a, b, c, d, false);
-            int wc = MapSample.lit(MapSample.waterColor(dep[k]), ripple) & 0xffffff | Math.min(226, 150 + dep[k] * 8) << 24;
+            int wc = MapSample.lit(MapSample.waterColor(dep[k]), ripple) & 0xffffff | Math.min(238, 168 + dep[k] * 7) << 24;
             int sy = surf[k];
             a = sink.v(x0, sy, z0, wc);
             b = sink.v(x1, sy, z0, wc);

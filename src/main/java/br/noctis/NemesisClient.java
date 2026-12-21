@@ -29,24 +29,19 @@ import net.neoforged.neoforge.common.NeoForge;
 import org.joml.Vector3f;
 import org.lwjgl.glfw.GLFW;
 
-/** The client end of the Nemesis system: the Clans key, the strip for the Nemesis in front of you, the tracking line and the scars. */
+/** The client end of the Nemesis system: the Clans key, the strip for the Nemesis in front of you and the scars (tracking a Nemesis is the Atlas' job: compass and map, docs/ATLAS.md section 5). */
 final class NemesisClient {
   private NemesisClient() {}
 
   static final KeyMapping CLANS = new KeyMapping("key.noctis.clans", GLFW.GLFW_KEY_I, NoctisClient.CATEGORY);
 
   static Plate plate = Plate.none();
-  /** The Nemesis the player asked to be pointed at: its name and where it was last seen. Null when nobody is tracked. */
-  static String trackId, trackName;
-  static int trackX, trackZ;
-  static Object trackLevel;
 
   static void init() {
     NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
       var mc = Minecraft.getInstance();
       if (mc.player == null) {
         plate = Plate.none();
-        trackId = null;
         return;
       }
       while (CLANS.consumeClick()) if (mc.screen == null) open();
@@ -64,23 +59,8 @@ final class NemesisClient {
 
   static void pages(Pages p) {
     var mc = Minecraft.getInstance();
-    for (var c : p.cards())
-      if (c.id().equals(trackId)) {
-        if (c.here()) {
-          trackX = c.x();
-          trackZ = c.z();
-        } else trackId = null;
-      }
     if (mc.screen instanceof ClansScreen s) s.update(p);
     else if (p.open() && mc.screen == null) mc.setScreen(new ClansScreen(p));
-  }
-
-  static void track(String id, String name, int x, int z) {
-    trackId = id;
-    trackName = name;
-    trackX = x;
-    trackZ = z;
-    trackLevel = Minecraft.getInstance().level;
   }
 
   // ------------------------------------------------------------------ the HUD
@@ -92,10 +72,6 @@ final class NemesisClient {
           var mc = Minecraft.getInstance();
           if (mc.player == null || mc.level == null || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen() || mc.screen != null) return;
           if (plate.entity() >= 0 && mc.level.getEntity(plate.entity()) instanceof LivingEntity body && body.isAlive()) strip(g, mc, body);
-          if (trackId != null) {
-            if (trackLevel != mc.level) trackId = null;
-            else marker(g, mc);
-          }
         });
   }
 
@@ -154,24 +130,6 @@ final class NemesisClient {
       g.text(font, row, (sw - font.width(row)) / 2, y, plate.downed() ? 0xffe3ad66 : 0xffcbb9c4, true);
       y += 10;
     }
-  }
-
-  private static void marker(GuiGraphicsExtractor g, Minecraft mc) {
-    var p = mc.player;
-    double dx = trackX + .5 - p.getX(), dz = trackZ + .5 - p.getZ();
-    int dist = (int) Math.sqrt(dx * dx + dz * dz);
-    double to = Math.toDegrees(Math.atan2(-dx, dz));
-    double turn = ((to - p.getYRot()) % 360 + 540) % 360 - 180;
-    String[] arrows = {"↑", "↗", "→", "↘", "↓", "↙", "←", "↖"};
-    String arrow = arrows[Math.floorMod((int) Math.round(turn / 45), 8)];
-    String text = dist < 12 ? TC.s("%s was seen here", trackName) : TC.s("%s  %s  %s m", arrow, trackName, dist);
-    int sw = mc.getWindow().getGuiScaledWidth();
-    var font = mc.font;
-    int w = font.width(text) + 8, x = 4, y = 4;
-    if (w > sw / 3 && sw < 400) y = 52;
-    g.fill(x, y, x + w, y + 13, 0xa0100a12);
-    g.fill(x, y, x + 2, y + 13, 0xffc0283c);
-    g.text(font, text, x + 5, y + 3, 0xffe8dbe2, false);
   }
 
   // ------------------------------------------------------------------ scars

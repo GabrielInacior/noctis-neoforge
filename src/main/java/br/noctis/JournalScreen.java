@@ -81,7 +81,36 @@ final class JournalScreen extends Screen {
     return n;
   }
 
+  /** The lists below are rebuilt only when the journal data, the tab or the Atlas state changed (they were rebuilt, and the quests sorted, on every call, several times a frame). */
+  private Object cacheData;
+  private int cacheTab = -1, cacheRev = -1;
+  private List<Entry> cacheShown = List.of();
+  private List<Row> cacheRows = List.of();
+
+  private void fresh() {
+    if (cacheData == data && cacheTab == tab && cacheRev == AtlasClient.rev()) return;
+    cacheData = data;
+    cacheTab = tab;
+    cacheRev = AtlasClient.rev();
+    cacheShown = build();
+    var out = new ArrayList<Row>();
+    int last = -1;
+    for (var e : cacheShown) {
+      if (tab < 2 && groupOf(e) != last) {
+        last = groupOf(e);
+        out.add(new Row(null, TC.s(Atlas.Group.values()[last].label)));
+      }
+      out.add(new Row(e, null));
+    }
+    cacheRows = out;
+  }
+
   private List<Entry> shown() {
+    fresh();
+    return cacheShown;
+  }
+
+  private List<Entry> build() {
     var out = new ArrayList<Entry>();
     for (var e : data.entries()) if (tabOf(e) == tab) out.add(e);
     // ATLAS: live quests are listed by kind (main story, pact, faction work, Nemesis, other), newest first inside a kind
@@ -102,16 +131,8 @@ final class JournalScreen extends Screen {
   }
 
   private List<Row> rows() {
-    var out = new ArrayList<Row>();
-    int last = -1;
-    for (var e : shown()) {
-      if (tab < 2 && groupOf(e) != last) {
-        last = groupOf(e);
-        out.add(new Row(null, TC.s(Atlas.Group.values()[last].label)));
-      }
-      out.add(new Row(e, null));
-    }
-    return out;
+    fresh();
+    return cacheRows;
   }
 
   private int rowsHeight() {

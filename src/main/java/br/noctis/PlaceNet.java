@@ -28,6 +28,8 @@ final class PlaceNet {
 
   /** The places this client knows, by key, in the order they were discovered. Client main thread only. */
   private static final Map<Long, PlaceNames.Place> CLIENT = new LinkedHashMap<>();
+  /** Bumped whenever the cache changes, so the map and the compass know when to rebuild what they derived from it. */
+  static volatile int version;
 
   /** A full sync replaces the list, a delta adds to it. */
   record Sync(boolean full, List<PlaceNames.Place> places) implements CustomPacketPayload {
@@ -91,6 +93,12 @@ final class PlaceNet {
       CLIENT.put(p.hash(), p);
     }
     while (CLIENT.size() > MAX) CLIENT.remove(CLIENT.keySet().iterator().next());
+    version++;
+  }
+
+  /** The discovered places with their structure id and position, oldest first (the atlas matches them with its own list). Client main thread; a copy. */
+  static List<PlaceNames.Place> places() {
+    return new ArrayList<>(CLIENT.values());
   }
 
   /** The places this client has discovered, oldest first, ready to list on a map. Never null. Client main thread. */
@@ -103,6 +111,7 @@ final class PlaceNet {
   /** Forgets everything. Called when the client leaves a world (NoctisClient), so the next world, or a server without the mod, starts with an empty map. */
   static void clear() {
     CLIENT.clear();
+    version++;
   }
 
   static void sendAll(ServerPlayer p) {

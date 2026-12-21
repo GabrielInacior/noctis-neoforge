@@ -308,6 +308,29 @@ final class PlaceNames extends SavedData {
     return best;
   }
 
+  /** The nearest place of one structure id ("noctis:vesper_town") within {@code range} blocks of the point, or null. */
+  Place nearestOf(String dim, String sid, int x, int z, double range) {
+    var g = grid.get(dim);
+    if (g == null) return null;
+    Place best = null;
+    double bd = range * range;
+    int reach = 1 + (int) range / 128;
+    for (int dx = -reach; dx <= reach; dx++)
+      for (int dz = -reach; dz <= reach; dz++) {
+        var list = g.get(cell(x + dx * 128, z + dz * 128));
+        if (list == null) continue;
+        for (var p : list) {
+          if (!p.sid.equals(sid)) continue;
+          double d = p.dist2(x, z);
+          if (d <= bd) {
+            bd = d;
+            best = p;
+          }
+        }
+      }
+    return best;
+  }
+
   /** The nearest place other than {@code except} within {@code range} blocks of the point, or null. */
   Place nearest(String dim, int x, int z, double range, Place except) {
     var g = grid.get(dim);
@@ -567,6 +590,21 @@ final class PlaceNames extends SavedData {
       }
   }
 
+  /**
+   * The atlas found a structure (the same discovery, by another rule): names the place of that structure the player has not seen yet, with the same
+   * title, the same entry in the book and the same message to the client as walking up to it. Returns the place or null.
+   */
+  static Place discoverAt(ServerPlayer p, String sid, int x, int z) {
+    if (!Config.placeNames()) return null;
+    var server = Quests.server(p);
+    var reg = get(server);
+    if (reg.places.isEmpty()) return null;
+    var place = reg.nearestOf(p.level().dimension().identifier().toString(), sid, x, z, 160);
+    if (place == null || knows(p, place)) return place;
+    found(p, reg, place, server.overworld().getGameTime());
+    return place;
+  }
+
   private static void found(ServerPlayer p, PlaceNames reg, Place place, long now) {
     var set = seenSet(p);
     if (!set.add(place.hash())) return;
@@ -588,6 +626,7 @@ final class PlaceNames extends SavedData {
       p.connection.send(new ClientboundSetTitleTextPacket(shown.copy().withColor(place.hue())));
     }
     PlaceNet.add(p, place);
+    AtlasServer.named(p, place);
     PlaceBook.refreshAll(p);
   }
 

@@ -15,6 +15,14 @@ from atlas_pt_data import PT_OLD
 LANG=root/'src/main/resources/assets/noctis/lang'
 
 PT={
+'Drag: turn   Right-drag: move   Wheel: zoom   Click: waypoint   Right-click: menu   B: waypoint here   T: top   F: flat   H: all keys':'Arrastar: girar   Botão direito: mover   Roda: zoom   Clique: ponto   Clique direito: menu   B: ponto aqui   T: de cima   F: plano   H: todas as teclas',
+'Drag: turn   Wheel: zoom   Click: waypoint   H: all keys':'Arrastar: girar   Roda: zoom   Clique: ponto   H: todas as teclas',
+'H: all keys':'H: teclas',
+'Show all the keys (H)':'Mostrar todas as teclas (H)',
+'H or F1: all the keys, Shift+H: show or hide the hints bar':'H ou F1: todas as teclas, Shift+H: mostrar ou ocultar a barra de dicas',
+'Keys':'Teclas',
+'Buttons':'Botões',
+'Relief or flat map (F)':'Relevo ou mapa plano (F)',
 'A Nemesis, last seen here (the ring grows as the sighting ages)':'Um Nêmese, visto por último aqui (o anel cresce com a idade do avistamento)',
 'A place a quest sends you to':'Um lugar para onde uma missão manda você',
 'A place is drawn in the colour of the house that held it when you saw it. The throne of an Elder takes the Elder\'s own colour. Ground you have not seen is dark.':'Um lugar é desenhado na cor da casa que o tinha quando você o viu. O trono de um Ancião leva a cor do próprio Ancião. O chão que você não viu fica escuro.',
@@ -32,9 +40,6 @@ PT={
 'Copy the coordinates':'Copiar as coordenadas',
 'Crypt or necropolis':'Cripta ou necrópole',
 'Delete':'Apagar',
-'Drag: turn   Right-drag: move   Wheel: zoom   Click: waypoint   Right-click: menu   B: waypoint here   T: top   F: flat   H: hide':'Arrastar: girar   Botão direito: mover   Roda: zoom   Clique: ponto   Clique direito: menu   B: ponto aqui   T: de cima   F: plano   H: ocultar',
-'Drag: turn   Wheel: zoom   Click: waypoint   H: hide':'Arrastar: girar   Roda: zoom   Clique: ponto   H: ocultar',
-'Click: waypoint   H: hide':'Clique: ponto   H: ocultar',
 'Controls':'Controles',
 'Drag: turn and tilt the map':'Arrastar: girar e inclinar o mapa',
 'Right-drag or arrows: move the map':'Botão direito ou setas: mover o mapa',
@@ -47,7 +52,6 @@ PT={
 '1 to 5: choose the world':'1 a 5: escolher o mundo',
 '/: search, Esc: clear it':'/: buscar, Esc: limpar a busca',
 'Q, G, W, L: the panels, Tab: hide the panel':'Q, G, W, L: os painéis, Tab: ocultar o painel',
-'H: show or hide the hints bar':'H: mostrar ou ocultar a barra de dicas',
 'Dungeon, mine or forge':'Masmorra, mina ou forja',
 'Dungeons and crypts':'Masmorras e criptas',
 'Edit waypoint':'Editar ponto de referência',

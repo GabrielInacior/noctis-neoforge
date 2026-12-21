@@ -38,6 +38,8 @@ final class MapTiles {
     Identifier texId;
     long builtFor = Long.MIN_VALUE, requestedAt = Long.MIN_VALUE, used;
     boolean pending;
+    /** Back-off after a failed bake or upload ({@link TileRetry}). */
+    final TileRetry retry = new TileRetry();
 
     Tile(int tx, int tz) {
       this.tx = tx;
@@ -63,7 +65,7 @@ final class MapTiles {
     }
   }
 
-  private record Done(Tile tile, long version, int step, MapMesh.Mesh mesh, int[] pixels) {}
+  private record Done(Tile tile, long version, int step, MapMesh.Mesh mesh, int[] pixels, long failedFor) {}
 
   private final class Job implements Runnable, Comparable<Job> {
     final Tile tile;
@@ -97,14 +99,14 @@ final class MapTiles {
     public void run() {
       try {
         long t0 = System.nanoTime();
-        if (flat) done.add(new Done(tile, version, 1, null, MapFlat.render(this::at, tile.tx, tile.tz)));
-        else done.add(new Done(tile, version, step, MapMesh.build(this::at, tile.tx, tile.tz, step, snow), null));
+        if (flat) done.add(new Done(tile, version, 1, null, MapFlat.render(this::at, tile.tx, tile.tz), 0));
+        else done.add(new Done(tile, version, step, MapMesh.build(this::at, tile.tx, tile.tz, step, snow), null, 0));
         buildNanos += System.nanoTime() - t0;
         builds++;
       } catch (RuntimeException e) {
         failed++;
         lastError = e + " at " + (e.getStackTrace().length > 0 ? e.getStackTrace()[0] : "?");
-        done.add(new Done(tile, -1, step, null, null));
+        done.add(new Done(tile, -1, step, null, null, version));
       }
     }
 
@@ -126,6 +128,11 @@ final class MapTiles {
   });
   private int inFlight;
   private long frame, texCounter;
+  /** The scratch list and the state of the pass that drops the tiles over the cap: it runs again only when the tile count changed or 30 frames passed. */
+  private final ArrayList<Tile> order = new ArrayList<>();
+  private static final java.util.Comparator<Tile> BY_USE = java.util.Comparator.comparingLong(t -> t.used);
+  private int evictSize = -1;
+  private long evictFrame = Long.MIN_VALUE;
   /** Bumped whenever a tile is uploaded or freed: the picture of the map is stale then. */
   int version;
   volatile long buildNanos, builds, failed;
@@ -168,6 +175,7 @@ final class MapTiles {
     if (t.pending || inFlight >= MAX_IN_FLIGHT) return t;
     int want = flat ? 1 : step;
     long v = store.versionOf(tx * 8 - 2, tz * 8 - 2, tx * 8 + 9, tz * 8 + 9);
+    if (!t.retry.allowed(frame, v)) return t; // a bake that failed waits before it is asked for again, and gives up after a few tries
     boolean stale = t.ready() && t.builtFor != v && frame - t.requestedAt > 60;
     if (t.ready() && t.step == want && !stale) return t;
     if (!t.ready() && t.builtFor == v && t.step == want) return t; // nothing explored here, and nothing new
@@ -204,22 +212,28 @@ final class MapTiles {
       var t = d.tile();
       t.pending = false;
       inFlight--;
-      if (d.version() < 0) continue;
+      if (d.version() < 0) {
+        t.retry.fail(frame, d.failedFor());
+        continue;
+      }
       try {
         if (d.mesh() != null) upload(t, d.mesh());
         else uploadFlat(t, d.pixels());
         t.step = d.step();
         t.builtFor = d.version();
+        t.retry.ok();
         n++;
         changed = true;
       } catch (RuntimeException e) {
         failed++;
+        t.retry.fail(frame, d.version());
         lastError = e + " at " + (e.getStackTrace().length > 0 ? e.getStackTrace()[0] : "?");
       }
     }
-    if (tiles.size() > cap) {
-      var order = new ArrayList<>(tiles.values());
-      order.sort(java.util.Comparator.comparingLong((Tile t) -> t.used));
+    if (TileRetry.shouldEvict(tiles.size(), cap, evictSize, frame, evictFrame)) {
+      order.clear();
+      order.addAll(tiles.values());
+      order.sort(BY_USE);
       for (var t : order) {
         if (tiles.size() <= cap * 9 / 10) break;
         if (t.used == frame || t.pending) continue;
@@ -227,6 +241,8 @@ final class MapTiles {
         tiles.remove(key(t.tx, t.tz));
         changed = true;
       }
+      evictSize = tiles.size();
+      evictFrame = frame;
     }
     if (changed) version++;
     return changed;

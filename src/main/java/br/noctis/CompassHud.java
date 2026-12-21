@@ -3,7 +3,6 @@ package br.noctis;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.contextualbar.ExperienceBarRenderer;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
@@ -43,7 +42,6 @@ final class CompassHud {
   private static String lang = "";
   private static int seen = -1, dim = -9;
   private static long refreshed = Long.MIN_VALUE;
-  private static ExperienceBarRenderer xp;
   private static String foundLine = "";
   private static long foundShown = Long.MIN_VALUE;
 
@@ -69,7 +67,7 @@ final class CompassHud {
     if (!visible(mc)) return;
     var p = mc.player;
     long now = mc.level.getGameTime();
-    if (now - refreshed >= 4 || now < refreshed || AtlasClient.version != seen) {
+    if (now - refreshed >= 4 || now < refreshed || AtlasClient.rev() != seen) {
       long r0 = profile ? System.nanoTime() : 0;
       refresh(mc, now);
       if (profile) {
@@ -175,7 +173,7 @@ final class CompassHud {
 
   private static void refresh(Minecraft mc, long now) {
     refreshed = now;
-    seen = AtlasClient.version;
+    seen = AtlasClient.rev();
     var lm = mc.getLanguageManager().getSelected();
     if (tex == null || !lm.equals(lang)) bake(mc, lm);
     var p = mc.player;
@@ -250,23 +248,19 @@ final class CompassHud {
     }
     int want = Math.min(AtlasConfig.locations(), 8);
     if (want > 0) {
-      long[] keys = AtlasClient.siteKeys;
-      int c = CompassMath.nearest(keys, d, px, pz, want, pick, pickD2);
+      var view = AtlasClient.places();
+      int c = CompassMath.nearest(view.pos(), d, px, pz, want, pick, pickD2);
       for (int k = 0; k < c && n < MAX; k++) {
         int dd = (int) Math.sqrt(pickD2[k]);
         if (dd > 2000) break;
-        long key = keys[pick[k]];
-        var place = Atlas.place(Atlas.packType(key));
-        if (place == null) continue;
-        int own0 = pick[k] < AtlasClient.siteOwner.length ? AtlasClient.siteOwner[pick[k]] : 0;
-        if (!AtlasFilter.site(bits, place, own0)) continue;
+        var site = view.sites()[pick[k]];
+        if (!AtlasFilter.site(bits, site.place(), site.owner())) continue;
         int i = n++;
-        wx[i] = Atlas.packX(key) + .5;
-        wz[i] = Atlas.packZ(key) + .5;
+        wx[i] = site.x() + .5;
+        wz[i] = site.z() + .5;
         dist[i] = dd;
-        icon[i] = Atlas.icon(place.kind());
-        int own = pick[k] < AtlasClient.siteOwner.length ? AtlasClient.siteOwner[pick[k]] : 0;
-        color[i] = ownerColor(own);
+        icon[i] = Atlas.icon(site.place().kind());
+        color[i] = site.owner() > 0 || site.hue() == 0 ? ownerColor(site.owner()) : site.hue();
         edge[i] = false;
         big[i] = dd < 64;
         near[i] = 120;
@@ -317,8 +311,8 @@ final class CompassHud {
     if (age < 0 || age > AtlasClient.FOUND_TICKS) return;
     if (foundShown != AtlasClient.foundAt) {
       foundShown = AtlasClient.foundAt;
-      var place = Atlas.place(Atlas.packType(AtlasClient.foundKey));
-      foundLine = place == null ? "" : TC.s("Discovered: %s", T.tr(place.name()).getString());
+      var site = AtlasPlaces.byAtlasKey(AtlasClient.places(), AtlasClient.foundKey);
+      foundLine = site == null ? "" : TC.s("Discovered: %s", site.name().getString());
     }
     if (foundLine.isEmpty()) return;
     int a = age < 10 ? (int) (age * 25) : age > AtlasClient.FOUND_TICKS - 20 ? (int) ((AtlasClient.FOUND_TICKS - age) * 12) : 255;
@@ -334,22 +328,57 @@ final class CompassHud {
 
   // ------------------------------------------------------------------ the vanilla locator bar
 
+  private static java.lang.invoke.MethodHandle prioritiseXp;
+  private static boolean reflected;
+
+  /** Whether vanilla would show the experience bar right now instead of the locator (it does for five seconds after the experience changes): its private {@code willPrioritizeExperienceInfo}, read by reflection once. */
+  private static boolean xpPriority(Minecraft mc) {
+    if (!reflected) {
+      reflected = true;
+      try {
+        var m = net.minecraft.client.gui.Gui.class.getDeclaredMethod("willPrioritizeExperienceInfo");
+        m.setAccessible(true);
+        prioritiseXp = java.lang.invoke.MethodHandles.lookup().unreflect(m);
+      } catch (ReflectiveOperationException | RuntimeException e) {
+        prioritiseXp = null; // the fallback below: the locator is hidden and so is the number, the experience bar never flashes
+      }
+    }
+    if (prioritiseXp == null) return false;
+    try {
+      return (boolean) prioritiseXp.invoke(mc.gui);
+    } catch (Throwable e) {
+      return false;
+    }
+  }
+
   /**
-   * Vanilla 26.1 shows a Locator Bar where the experience bar is whenever the client holds any waypoint. The Atlas has its own compass, so when that bar
-   * would show, its two layers are cancelled and the vanilla experience bar is drawn instead, exactly as vanilla draws it when it has no waypoints.
+   * Vanilla 26.1 draws a Locator Bar where the experience bar is whenever the client holds any waypoint (other players, a server). The Atlas has its own
+   * compass, so that bar is always cancelled. Its three layers behave as vanilla's {@code Gui} draws them: the bar background, the level number, the fill.
+   * What was decided (docs/ATLAS.md section 2):
+   * <ul>
+   *   <li>with waypoints and the locator showing, all three layers are cancelled: no bar, no floating number (the earlier version drew the empty experience
+   *       background and left the number, an empty bar with a number over it);</li>
+   *   <li>for the five seconds after the experience changes vanilla itself shows the experience bar, with fill and number, and nothing is touched;</li>
+   *   <li>on a horse or another jumpable mount nothing is touched;</li>
+   *   <li>without waypoints vanilla shows the experience bar all the time and nothing is touched, unless the setting {@code hideExperienceBar} is on, which
+   *       hides the bar and the number in every case (the owner's "leave only the compass and the map");</li>
+   *   <li>Blood Level stays on the compass and the power resource on the plate left of the hotbar, so nothing the pact needs is lost.</li>
+   * </ul>
    */
   static void locator(RenderGuiLayerEvent.Pre e) {
     var name = e.getName();
-    boolean back = name.equals(VanillaGuiLayers.CONTEXTUAL_INFO_BAR_BACKGROUND), front = name.equals(VanillaGuiLayers.CONTEXTUAL_INFO_BAR);
-    if (!back && !front) return;
+    boolean bar = name.equals(VanillaGuiLayers.CONTEXTUAL_INFO_BAR_BACKGROUND) || name.equals(VanillaGuiLayers.CONTEXTUAL_INFO_BAR);
+    if (!bar && !name.equals(VanillaGuiLayers.EXPERIENCE_LEVEL)) return;
     var mc = Minecraft.getInstance();
     if (mc.player == null || mc.gameMode == null || mc.player.connection == null) return;
-    if (!mc.player.connection.getWaypointManager().hasWaypoints() || mc.player.jumpableVehicle() != null) return;
-    e.setCanceled(true);
-    if (back && mc.gameMode.hasExperience()) {
-      if (xp == null) xp = new ExperienceBarRenderer(mc);
-      xp.extractBackground(e.getGuiGraphics(), e.getPartialTick());
+    if (mc.player.jumpableVehicle() != null) return;
+    if (AtlasConfig.hideXp()) {
+      e.setCanceled(true);
+      return;
     }
+    if (!mc.player.connection.getWaypointManager().hasWaypoints()) return;
+    if (xpPriority(mc)) return;
+    e.setCanceled(true);
   }
 
   /** Forgets the baked picture so the next frame bakes again (after a resource reload or leaving the world). */
