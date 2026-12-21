@@ -45,9 +45,13 @@ final class WebScreen extends Screen {
 
   static final java.util.Map<String, Boolean> HAS = new java.util.HashMap<>();
 
+  private static final java.util.concurrent.ConcurrentHashMap<String, net.minecraft.resources.Identifier> TEX = new java.util.concurrent.ConcurrentHashMap<>();
+
+  /** The identifier of a sheet of the web, made once: a frame draws hundreds of nodes and each one used to build and validate its own. */
   static net.minecraft.resources.Identifier tex(String path) {
-    return net.minecraft.resources.Identifier.fromNamespaceAndPath(
-        "noctis", "textures/gui/web/" + path + ".png");
+    var id = TEX.get(path);
+    if (id == null) TEX.put(path, id = net.minecraft.resources.Identifier.fromNamespaceAndPath("noctis", "textures/gui/web/" + path + ".png"));
+    return id;
   }
 
   static boolean has(String path) {
@@ -171,9 +175,7 @@ final class WebScreen extends Screen {
       if (!empty) UiKit.art(g, art, -8, -8, clan);
     } else {
       int t = Web.TALENT_OF.get(n.id()), sig = t >= 8 && t <= 11 ? t + 13 : t;
-      g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
-          net.minecraft.resources.Identifier.fromNamespaceAndPath("noctis", "textures/gui/" + sigils() + ".png"),
-          -8, -8, sig * 16, 0, 16, 16, 400, 16);
+      g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, UiKit.tex(sigils()), -8, -8, sig * 16, 0, 16, 16, 400, 16);
     }
     if (!got && !can) g.fill(-8, -8, 8, 8, 0x9a100a18);
     g.pose().popMatrix();
@@ -249,6 +251,7 @@ final class WebScreen extends Screen {
   void draw(GuiGraphicsExtractor g, int mx, int my) {
     hover = -1;
     refresh();
+    int drawn = 0;
     for (var e : Web.EDGES) {
       var a = Web.NODES.get(e[0]);
       var b = Web.NODES.get(e[1]);
@@ -258,6 +261,9 @@ final class WebScreen extends Screen {
       int litC = clanHue();
       line(g, sx(a), sy(a), sx(b), sy(b), lit ? litC : near ? 0xff7a4a56 : seen ? 0xff35263a : 0xff1f1728);
       if (lit) line(g, sx(a), sy(a) + 1, sx(b), sy(b) + 1, litC & 0x80ffffff);
+      // the game layers every new element by comparing it with all the earlier ones of its stratum (a new stratum is drawn above the old ones,
+      // which is the order they were drawn in anyway), so a thousand links in one stratum cost a million comparisons
+      if (++drawn % 24 == 0) g.nextStratum();
     }
     g.nextStratum();
     var next = nextUp();
@@ -269,10 +275,12 @@ final class WebScreen extends Screen {
       if (Math.hypot(mx - x, my - y) <= r + .5 && my >= 26 && my < height - 16) hover = n.id();
       if (!shown(n.id())) {
         diamond(g, x, y, Math.max(1, Math.min(3, r / 3)), hover == n.id() ? 0xff9a7aa0 : 0xff2d2236);
+        if (++drawn % 12 == 0) g.nextStratum();
         continue;
       }
       paintNode(g, n, x, y, size);
       overlay(g, n, x, y, size, next);
+      if (++drawn % 12 == 0) g.nextStratum();
     }
     var w = web;
     int level = w == null ? 1 : w.level(), points = w == null ? 0 : w.points();
@@ -706,8 +714,10 @@ final class WebScreen extends Screen {
     g.fill(x0, y0, x0 + MAP, y0 + MAP, 0xd0100a18);
     double k = (MAP - 4) / (2 * (Web.radius() - 70));
     int cx = x0 + MAP / 2, cy = y0 + MAP / 2;
+    int dots = 0;
     for (var n : Web.NODES) {
       if (!shown(n.id())) continue;
+      if (++dots % 24 == 0) g.nextStratum();
       int col = taken(n.id()) ? 0xffffcb78 : takeable(n.id()) ? 0xff9cdeb2 : 0xff4a3a52;
       int px = cx + (int) Math.round(n.x() * k), py = cy + (int) Math.round(n.y() * k);
       g.fill(px, py, px + (taken(n.id()) || n.kind() == Web.Kind.KEYSTONE ? 2 : 1), py + (taken(n.id()) || n.kind() == Web.Kind.KEYSTONE ? 2 : 1), col);

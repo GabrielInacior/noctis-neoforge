@@ -662,9 +662,11 @@ final class MapScreen extends Screen {
         }
       }
     }
+    int placed = 0;
     for (int i = 0; i < markers.size(); i++) {
       var m = markers.get(i);
       if (!at(m, pt) || !inMap(pt)) continue;
+      if (++placed % 8 == 0) g.nextStratum(); // a new stratum is drawn above the old ones, the order the icons were drawn in; it keeps the layering of the game from comparing every icon with every other
       int a = m.type() == Waypoints.Type.NEMESIS ? Math.max(90, 255 - m.age() * 12) : m.shown() ? 255 : 110;
       boolean lit = i == hover || m.followed();
       var model = m.mini();
@@ -769,7 +771,7 @@ final class MapScreen extends Screen {
   private void ring(GuiGraphicsExtractor g, Marker m) {
     int a = Math.max(60, 190 - m.age() * 8);
     int c = CompassMath.withAlpha(m.color(), a);
-    int n = 96;
+    int n = 96, dots = 0;
     float px = 0, pz = 0;
     double ry = flat ? 0 : (m.y() + 1) * MapMesh.EXAGGERATION; // the ring lies flat at the height of the marker, like a disc on the map
     for (int k = 0; k <= n; k++) {
@@ -784,6 +786,7 @@ final class MapScreen extends Screen {
         for (int i = 0; i <= steps; i++) {
           int x0 = Math.round(px + (pt[0] - px) * i / steps), y0 = Math.round(pz + (pt[1] - pz) * i / steps);
           g.fill(x0, y0, x0 + 2, y0 + 2, c);
+          if (++dots % 24 == 0) g.nextStratum(); // the game compares each new element with all the earlier ones of its stratum
         }
       }
       px = pt[0];
@@ -817,6 +820,7 @@ final class MapScreen extends Screen {
 
   private void chrome(GuiGraphicsExtractor g, int mx, int my) {
     var mc = Minecraft.getInstance();
+    g.nextStratum(); // the chrome is drawn above the map and the icons; a stratum of its own keeps its elements from being compared with theirs
     // ---- the tabs and the search box at the top
     int searchW = Math.clamp(width / 7, 56, 120);
     int sx = width - 10 - searchW;

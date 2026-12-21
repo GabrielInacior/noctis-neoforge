@@ -77,5 +77,15 @@ final class PerfBudget {
     Ledger.HUD.remove(p.getUUID());
     DialogueScripts.preload();
     test.assertTrue(DialogueScripts.scripts().size() > 300, "Perf budget: the dialogue scripts load (" + DialogueScripts.scripts().size() + ")");
+    // the client draws hundreds of texts a frame through T.s: it keeps what it derives from the English text, and still answers the same
+    test.assertTrue(T.s("%s of %s", 3, "x").equals("3 of x") && T.s("%s of %s", 4, "y").equals("4 of y"), "Perf budget: T.s with arguments formats every call afresh");
+    test.assertTrue(T.s("40% damage").equals("40% damage") && T.s("§7Quiet.").equals("§7Quiet.") && T.s("Quiet.").equals("Quiet."), "Perf budget: T.s keeps a bare percent sign and the leading colour code");
+    test.assertTrue(T.format("%2$s %1$s", "a", "b").equals("b a") && T.format("%5d and %% and %s", "z").equals("%5d and % and z"), "Perf budget: the formatter reads %n$s and %% and leaves %5d as typed");
+    test.assertTrue(T.key("Blood Level %s").equals(T.key("Blood Level %s")) && T.key("Blood Level %s").startsWith("noctis.t.blood_level_s."), "Perf budget: the key of an English text is stable (" + T.key("Blood Level %s") + ")");
+    long t1 = System.nanoTime();
+    int len = 0;
+    for (int i = 0; i < 200_000; i++) len += T.s("Drag  •  Scroll zoom  •  F fit  •  R centre  •  S filter  •  B build  •  N next up").length() + T.s("%s points", i & 7).length();
+    long per = (System.nanoTime() - t1) / 400_000;
+    test.assertTrue(len > 0 && per < 20_000, "Perf budget: a repeated T.s costs well under 20 us (" + per + " ns)");
   }
 }

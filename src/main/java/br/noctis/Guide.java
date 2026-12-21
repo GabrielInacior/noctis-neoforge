@@ -169,16 +169,36 @@ final class Guide {
     return l.has(key) ? l.getOrDefault(key) : english;
   }
 
-  static String title(Header h) {
-    return lang(PREFIX + h.id() + ".title", h.title());
+  private static final java.util.Map<Header, String> TITLES = new java.util.IdentityHashMap<>();
+  private static final java.util.Map<Category, String> CAT_TITLES = new java.util.IdentityHashMap<>();
+  private static Language titlesIn;
+
+  private static void fresh() { // callers hold the class lock
+    var l = Language.getInstance();
+    if (titlesIn != l) {
+      TITLES.clear();
+      CAT_TITLES.clear();
+      titlesIn = l;
+    }
+  }
+
+  /** The title of a page in the language now spoken; the screen asks for dozens of them every frame, so each is looked up once per language. */
+  static synchronized String title(Header h) {
+    fresh();
+    var t = TITLES.get(h);
+    if (t == null) TITLES.put(h, t = lang(PREFIX + h.id() + ".title", h.title()));
+    return t;
   }
 
   static String summary(Header h) {
     return lang(PREFIX + h.id() + ".summary", h.summary());
   }
 
-  static String title(Category c) {
-    return lang(PREFIX + "cat." + c.id() + ".title", c.title());
+  static synchronized String title(Category c) {
+    fresh();
+    var t = CAT_TITLES.get(c);
+    if (t == null) CAT_TITLES.put(c, t = lang(PREFIX + "cat." + c.id() + ".title", c.title()));
+    return t;
   }
 
   static String summary(Category c) {
@@ -253,9 +273,13 @@ final class Guide {
     return h == null ? id : title(h);
   }
 
-  /** Plain text of a piece of markup (for the search index). */
+  private static final java.util.regex.Pattern LINK_LABELLED = java.util.regex.Pattern.compile("\\[\\[([^|\\]]*)\\|([^\\]]*)\\]\\]");
+  private static final java.util.regex.Pattern LINK_PLAIN = java.util.regex.Pattern.compile("\\[\\[([^\\]]*)\\]\\]");
+
+  /** Plain text of a piece of markup (for the search index). The patterns are compiled once: every block of every page used to compile two of them. */
   static String strip(String s) {
-    return s.replaceAll("\\[\\[([^|\\]]*)\\|([^\\]]*)\\]\\]", "$2").replaceAll("\\[\\[([^\\]]*)\\]\\]", "$1").replace("**", "").replace("`", "");
+    if (s.indexOf('[') < 0 && s.indexOf('*') < 0 && s.indexOf('`') < 0) return s;
+    return LINK_PLAIN.matcher(LINK_LABELLED.matcher(s).replaceAll("$2")).replaceAll("$1").replace("**", "").replace("`", "");
   }
 
   // ----------------------------------------------------------------------------------------- recipes

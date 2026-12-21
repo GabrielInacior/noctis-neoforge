@@ -274,6 +274,10 @@ The models use the height of the terrain and not a copy of it: a model is placed
 | Java heap held with the map open | models off +0.4 MB (MEDIUM) or +0.0 MB (HIGH); models on +2.3 MB (MEDIUM) and about 0 MB (HIGH, after a full collection): the figure is within the noise of the machine, the meshes live on the card and the library is 72 KB |
 | Frame time | not a measure here (the capture client is capped at 30 frames a second: 33.4 ms with and without models in all four runs) |
 
+### Client cost of the screen (observed, 21/12/2026, docs/PERFORMANCE.md "Client")
+
+The map's own draw-list extraction (chrome, icons, rings, labels) was 1.3 to 1.6 ms and 420 KB a frame with 64 marks, nearly all of it the game's layering comparing every new element with every earlier one of its stratum; the icons and rings now start a new stratum every 8 and 24 elements and the chrome has its own, and the panels are one baked texture each: 0.31 to 0.40 ms and 270 KB. The relief and the tiles are unchanged. Whole-frame CPU did not move beyond the noise of a shared machine (2.6 to 4.2 ms, the map's renderer and the world).
+
 ### Weak or unverified (be candid)
 
 - **Silhouettes at default zoom are only partly good.** In the isometric sheet every one of the 115 models is recognisable (castles with their towers, the cathedral and its spires, the colosseum ring, camps, circles, villages, the pyramid), but on the map at the default distance and a 40 to 50 degree pitch, the tall models read as grey or brown slabs, because the heights are as big as the footprint and the camera is low: a town looks like a block of towers. Max pooling turns a one-block wall into a cell-wide pillar (3 to 10 blocks), so thin features (a fence, a rail, a lintel) are lost or fat. The ring of the colosseum, a long wall and an isolated tower survive best.

@@ -14,6 +14,16 @@ Usage (no Minecraft needed for any of it):
     python tools/perf_report.py net   build/perf/live.json [--vs base.json]
     python tools/perf_report.py sizes [path to noctis jar]
     python tools/perf_report.py budget build/perf/live.json [build/perf/scale.json]    # exit 1 when a budget is broken
+    python tools/perf_report.py client run1.json run2.json run3.json [--vs base1.json base2.json base3.json] [--all]    # the client harness, see below
+    python tools/perf_report.py clientbudget run1.json [run2.json ...]                                                   # exit 1 when a client budget is broken
+
+The client harness is src/preview/java/br/noctis/PerfShowcase.java and PreviewPerf.java (never in the jar). It opens each Noctis screen in the capture client and
+records the CPU time and the allocation of every render call, 400 frames after a warm-up of 60:
+
+    ./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=clientperf -PnoctisClientPerf=build/perf/c1.json [-PnoctisClientGroups=hud,web,clans,journal,guide,spells,nemesis,lang] [-PnoctisJfr=build/perf/c1.jfr]
+    ./gradlew.bat runClient -PnoctisPreview -PnoctisNormal -PnoctisShowcase=clientperf -PnoctisClientGroups=atlas -PnoctisClientPerf=build/perf/c1_atlas.json     # the map in a natural world
+
+Several runs go in one `client` call: each number is the median of the runs, which is the figure to quote when another agent shares the machine.
 
 A machine note belongs with every table: the numbers move 30 percent between runs on a busy machine, so compare ratios and repeat before believing a change.
 """
@@ -209,11 +219,104 @@ def budget(live_d, scale_d=None):
     return 1 if bad else 0
 
 
+# Budgets of the client, microseconds of CPU per render call (median over the runs) and kilobytes allocated per call (mean). They are the figures of the
+# docs/PERFORMANCE.md client section with a margin of about 2.5x, so only a regression trips them. 60 fps leaves 16 700 us for everything.
+CLIENT_BUDGETS = {  # (phase, series): (median us, alloc KB per call); about 2.5x what was measured after the fixes of the client stage
+    ('web.L90.zoom1', 'screen:WebScreen'): (400, 400), ('web.L90.fit_overview', 'screen:WebScreen'): (800, 650), ('web.L90.build_panel', 'screen:WebScreen'): (800, 800),
+    ('arts.screen', 'screen:ArtScreen'): (500, 450), ('clans.tab0', 'screen:ClansScreen'): (3500, 550), ('clans.tab2', 'screen:ClansScreen'): (150, 200),
+    ('journal.tab0', 'screen:JournalScreen'): (250, 300), ('guide.first_page_steady', 'screen:GuideScreen'): (450, 400), ('guide.search', 'screen:GuideScreen'): (450, 400),
+    ('guide.all_pages', 'guide.page_build'): (8000, 500), ('atlas.map_MEDIUM_still', 'screen:MapScreen'): (900, 700),
+    ('hud.world_plain', 'layer:atlas_compass'): (60, 30), ('hud.world_plain', 'layer:vitality'): (40, 20), ('hud.world_plain', 'layer:might'): (40, 20),
+    ('hud.world_plain', 'gui(all layers)'): (400, 150),
+}
+
+
+def _med(v):
+    v = sorted(v)
+    n = len(v)
+    return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
+
+
+def _runs(files):
+    """{(phase, series): {'median_us': [...], 'p95_us': [...], 'alloc_mean_B': [...], 'max_us': [...], 'n': n}} over several JSON files."""
+    out = {}
+    for f in files:
+        for r in load(f)['rows']:
+            d = out.setdefault((r['phase'], r['series']), {'median_us': [], 'p95_us': [], 'alloc_mean_B': [], 'max_us': [], 'first_us': [], 'n': r['n']})
+            for k in ('median_us', 'p95_us', 'alloc_mean_B', 'max_us', 'first_us'):
+                d[k].append(r[k])
+    return out
+
+
+def _startup(files):
+    out = {}
+    for f in files:
+        for k, v in load(f).get('startup', {}).items():
+            if isinstance(v, (int, float)):
+                out.setdefault(k, []).append(v)
+    return {k: _med(v) for k, v in out.items()}
+
+
+def client(files, base_files=None, everything=False):
+    cur = _runs(files)
+    base = _runs(base_files) if base_files else None
+    rows = []
+    for (phase, series), d in cur.items():
+        keep = series.startswith('screen:') or series.startswith('period') or series.startswith('thread_cpu') or series.startswith('guide.') or phase.startswith('reload') or phase.startswith('spells') or phase.startswith('atlas')
+        if not (keep or everything or (series == 'frame') or (series.startswith('layer:') and phase.startswith('hud') and 'world_marks' not in series and 'quest' not in series)):
+            continue
+        m, p, al, mx = _med(d['median_us']), _med(d['p95_us']), _med(d['alloc_mean_B']) / 1024, _med(d['max_us'])
+        row = [phase, series, d['n'], f'{m:.1f}', f'{p:.1f}', f'{mx:.0f}', f'{al:.1f}']
+        if base and (phase, series) in base:
+            b = base[(phase, series)]
+            bm, bp, ba = _med(b['median_us']), _med(b['p95_us']), _med(b['alloc_mean_B']) / 1024
+            row += [f'{bm:.1f}', f'{bp:.1f}', f'{ba:.1f}', f'{m / bm:.2f}x' if bm else '', f'{al / ba:.2f}x' if ba else '']
+        elif base:
+            row += ['', '', '', '', '']
+        rows.append(row)
+    head = ['phase', 'series', 'n', 'median us', 'p95 us', 'max us', 'alloc KB']
+    if base:
+        head += ['base median', 'base p95', 'base KB', 'time', 'alloc']
+    table(rows, head)
+    st = _startup(files)
+    if st:
+        print('\nstartup (median of runs):', ', '.join(f'{k}={v:g}' for k, v in st.items()))
+    print(f'\n{len(files)} run(s); each number is the median over the runs of the per-run median / p95 / mean allocation.')
+
+
+def client_budget(files):
+    cur = _runs(files)
+    bad = 0
+    rows = []
+    for k, (lim_us, lim_kb) in CLIENT_BUDGETS.items():
+        if k not in cur:
+            continue
+        m, al = _med(cur[k]['median_us']), _med(cur[k]['alloc_mean_B']) / 1024
+        broke = m > lim_us or al > lim_kb
+        bad += broke
+        rows.append([k[0], k[1], f'{m:.1f}', lim_us, f'{al:.1f}', lim_kb, 'BROKEN' if broke else ''])
+    table(rows, ['phase', 'series', 'median us', 'limit', 'alloc KB', 'limit KB', ''])
+    print('\nclient budgets broken:', bad)
+    return 1 if bad else 0
+
+
 def main(a):
     if len(a) < 1:
         print(__doc__)
         return 2
     mode = a[0]
+    if mode in ('client', 'clientbudget'):
+        rest = a[1:]
+        base = None
+        if '--vs' in rest:
+            i = rest.index('--vs')
+            base = [x for x in rest[i + 1:] if not x.startswith('--')]
+            rest = rest[:i] + [x for x in rest[i + 1:] if x.startswith('--')]
+        fs = [x for x in rest if not x.startswith('--')]
+        if mode == 'client':
+            client(fs, base, '--all' in rest)
+            return 0
+        return client_budget(fs)
     vs = load(a[a.index('--vs') + 1]) if '--vs' in a else None
     files = [x for x in a[1:] if not x.startswith('--') and (not vs or x != a[a.index('--vs') + 1])]
     if mode == 'live':

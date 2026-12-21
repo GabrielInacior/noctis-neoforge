@@ -35,7 +35,7 @@ final class SpellShowcase {
   /** NOCTIS_SPELLS=arts skips the fifteen powers (they are photographed by a plain run). */
   private static final boolean ARTS_ONLY = "arts".equals(System.getenv("NOCTIS_SPELLS"));
 
-  private static void stage(net.minecraft.server.level.ServerPlayer p, int pact, int line, boolean targets) {
+  static void stage(net.minecraft.server.level.ServerPlayer p, int pact, int line, boolean targets) {
     var l = p.level();
     put(p, "path", pact);
     put(p, "line", line + 1);

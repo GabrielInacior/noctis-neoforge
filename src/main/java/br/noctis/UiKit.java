@@ -15,9 +15,16 @@ import net.minecraft.resources.Identifier;
 final class UiKit {
   static final Map<String, Boolean> HAS = new HashMap<>();
 
+  /** The identifiers of the GUI sheets, made once: a panel draws dozens of tiles from one sheet and used to build (and validate) the same Identifier for each. */
+  private static final java.util.concurrent.ConcurrentHashMap<String, Identifier> TEX = new java.util.concurrent.ConcurrentHashMap<>();
+
   static Identifier tex(String path) {
-    return Identifier.fromNamespaceAndPath("noctis", "textures/gui/" + path + ".png");
+    var id = TEX.get(path);
+    if (id == null) TEX.put(path, id = Identifier.fromNamespaceAndPath("noctis", "textures/gui/" + path + ".png"));
+    return id;
   }
+
+  private static final String[] PANELS = {"panel_1", "panel_1", "panel_2", "panel_3", "panel_4", "panel_5", "panel_6", "panel_7"};
 
   static boolean has(String path) {
     return HAS.computeIfAbsent(path, p -> Minecraft.getInstance().getResourceManager().getResource(tex(p)).isPresent());
@@ -27,33 +34,51 @@ final class UiKit {
     g.blit(RenderPipelines.GUI_TEXTURED, tex(sheet), x, y, u, v, w, h, tw, th);
   }
 
-  /** A 9-slice panel in the pact's style. style: 0 plain, 1 highlighted, 2 dim. */
+  /**
+   * A 9-slice panel in the pact's style. style: 0 plain, 1 highlighted, 2 dim.
+   *
+   * <p>A panel is one blit of a texture baked for its size ({@link PanelBake}). When that is not possible it is drawn as tiles, and then the
+   * panel is up to several hundred tiles, and the GUI layering of the game puts every new element above the highest element it overlaps
+   * by comparing it with <i>all</i> the elements of its stratum: tiles that touch but do not overlap never find an overlap, so each tile was
+   * compared with every tile before it (a full-screen panel was 43 percent of the render thread, docs/PERFORMANCE.md). A new stratum after each
+   * row, and one when the panel is done, keeps the comparisons to a row and keeps the content drawn on top from being compared with the tiles.
+   * Nothing moves: a later stratum is drawn above an earlier one, and the content was always drawn after the panel.
+   */
   static void panel(GuiGraphicsExtractor g, int pact, int style, int x, int y, int w, int h) {
-    String sheet = "panel_" + Math.max(1, pact);
+    String sheet = PANELS[Math.clamp(pact, 1, PANELS.length - 1)];
     if (!has(sheet)) {
       g.fill(x, y, x + w, y + h, style == 1 ? 0xffe3ad66 : 0xff4a3442);
       g.fill(x + 1, y + 1, x + w - 1, y + h - 1, style == 2 ? 0xff100c16 : 0xff1a1222);
       return;
     }
+    var baked = PanelBake.get(sheet, style, w, h);
+    if (baked != null) {
+      g.blit(RenderPipelines.GUI_TEXTURED, baked, x, y, 0, 0, w, h, w, h);
+      return;
+    }
+    var t = tex(sheet);
+    var p = RenderPipelines.GUI_TEXTURED;
     int v = style * 32, c = 8;
     // corners
-    blit(g, sheet, x, y, 0, v, c, c, 32, 96);
-    blit(g, sheet, x + w - c, y, 32 - c, v, c, c, 32, 96);
-    blit(g, sheet, x, y + h - c, 0, v + 32 - c, c, c, 32, 96);
-    blit(g, sheet, x + w - c, y + h - c, 32 - c, v + 32 - c, c, c, 32, 96);
+    g.blit(p, t, x, y, 0, v, c, c, 32, 96);
+    g.blit(p, t, x + w - c, y, 32 - c, v, c, c, 32, 96);
+    g.blit(p, t, x, y + h - c, 0, v + 32 - c, c, c, 32, 96);
+    g.blit(p, t, x + w - c, y + h - c, 32 - c, v + 32 - c, c, c, 32, 96);
     // edges and centre, tiled
     for (int xx = x + c; xx < x + w - c; xx += 16) {
       int ww = Math.min(16, x + w - c - xx);
-      blit(g, sheet, xx, y, c, v, ww, c, 32, 96);
-      blit(g, sheet, xx, y + h - c, c, v + 32 - c, ww, c, 32, 96);
+      g.blit(p, t, xx, y, c, v, ww, c, 32, 96);
+      g.blit(p, t, xx, y + h - c, c, v + 32 - c, ww, c, 32, 96);
     }
+    boolean big = w * h > 64 * 40;
     for (int yy = y + c; yy < y + h - c; yy += 16) {
       int hh = Math.min(16, y + h - c - yy);
-      blit(g, sheet, x, yy, 0, v + c, c, hh, 32, 96);
-      blit(g, sheet, x + w - c, yy, 32 - c, v + c, c, hh, 32, 96);
-      for (int xx = x + c; xx < x + w - c; xx += 16)
-        blit(g, sheet, xx, yy, c, v + c, Math.min(16, x + w - c - xx), hh, 32, 96);
+      g.blit(p, t, x, yy, 0, v + c, c, hh, 32, 96);
+      g.blit(p, t, x + w - c, yy, 32 - c, v + c, c, hh, 32, 96);
+      for (int xx = x + c; xx < x + w - c; xx += 16) g.blit(p, t, xx, yy, c, v + c, Math.min(16, x + w - c - xx), hh, 32, 96);
+      if (big) g.nextStratum();
     }
+    if (big) g.nextStratum();
   }
 
   static final String[] NAV = {T.n("Pact Menu"), T.n("Blood Web"), T.n("Arts"), T.n("Guide")};

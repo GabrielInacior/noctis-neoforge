@@ -61,6 +61,12 @@ neoForge {
             if (project.hasProperty('noctisSeed')) systemProperty 'noctis.seed', project.property('noctisSeed')
             if (project.hasProperty('noctisWorld')) systemProperty 'noctis.world', project.property('noctisWorld')
             if (project.hasProperty('noctisDebugFog')) systemProperty 'noctis.debugfog', 'true'
+            // The client cost scene (docs/PERFORMANCE.md "Client"): -PnoctisShowcase=clientperf -PnoctisClientPerf=<out.json> [-PnoctisClientGroups=hud,web,...] [-PnoctisJfr=<file.jfr>] [-PnoctisXmx=3G]
+            if (project.hasProperty('noctisClientPerf')) { systemProperty 'noctis.cperf', 'true'; systemProperty 'noctis.cperfout', project.property('noctisClientPerf') }
+            if (project.hasProperty('noctisClientGroups')) systemProperty 'noctis.cperfgroups', project.property('noctisClientGroups')
+            if (project.hasProperty('noctisClientFrames')) systemProperty 'noctis.cperfframes', project.property('noctisClientFrames')
+            if (project.hasProperty('noctisJfr')) jvmArgument "-XX:StartFlightRecording=filename=${project.property('noctisJfr')},settings=profile,dumponexit=true"
+            if (project.hasProperty('noctisXmx')) jvmArgument "-Xmx${project.property('noctisXmx')}"
             if (project.hasProperty('noctisIds')) systemProperty 'noctis.ids', project.property('noctisIds')
             programArguments.addAll '--width','1280','--height','800'
             // Multiplayer testing (docs/TESTING.md, "Dedicated server and two-player pass"): -PnoctisUser=Alice -PnoctisJoin=localhost:25575 -PnoctisGameDir=run-alice

@@ -1,6 +1,6 @@
 # Performance: method, numbers, budgets
 
-Optimization stage (21/12/2026, branch `wt/opt`). Everything here was measured with the harness below, on one machine, and the order was: measure, fix what the numbers justify, measure again. Where a number is a single run it says so. **Observed** means a number from a run; **inferred** means read from code or from a profile and not proved by a before/after.
+Optimization stage (21/12/2026, branch `wt/opt`; the client half, below in "Client", branch `wt/optclient`). Everything here was measured with the harness below, on one machine, and the order was: measure, fix what the numbers justify, measure again. Where a number is a single run it says so. **Observed** means a number from a run; **inferred** means read from code or from a profile and not proved by a before/after.
 
 ## Machine and method
 
@@ -131,11 +131,98 @@ Enforced in two places. `PerfBudget` (GameTest, run inside the required `pactos`
 
 ## Sizes (`python tools/perf_report.py sizes`)
 
-The jar is 76.2 MB, of which 46.5 MB is `assets/noctis` (sounds are 28 MB of Ogg and do not compress) and 22.1 MB is `data/noctis/structure` (969 templates, 61.6 MB uncompressed, deflated 2.8x); classes 2.7 MB, loot tables 0.43, worldgen 0.42. `lang/en_us.json` and `pt_br.json` are 2.8 MB each raw and about 0.8 MB each in the jar (25 924 keys). The 41 textures at 512 x 512 are 21 KB each on disk (874 KB in all, the largest PNG is `boss_seraph.png`, 181 KB); the "1 MB each" is the GPU copy, 19 boss textures are 19 MB of video memory when all are loaded, and entity textures load when an entity first renders. Nothing here was shrunk: the structure NBT is already deflated by the jar, the sounds are already Ogg, no PNG optimiser was available on the machine, and a palette or quantisation change to the art was not justified by a measurement. Noise-settings JSON grew (`limiar.json` and `gehena.json` doubled their `y_above` conditions to make the trees); the jar did not change measurably (76.4 to 76.2 MB). **Not measured:** startup time, resource reload time, client memory after loading.
+The jar is 76.2 MB, of which 46.5 MB is `assets/noctis` (sounds are 28 MB of Ogg and do not compress) and 22.1 MB is `data/noctis/structure` (969 templates, 61.6 MB uncompressed, deflated 2.8x); classes 2.7 MB, loot tables 0.43, worldgen 0.42. `lang/en_us.json` and `pt_br.json` are 2.8 MB each raw and about 0.8 MB each in the jar (25 924 keys). The 41 textures at 512 x 512 are 21 KB each on disk (874 KB in all, the largest PNG is `boss_seraph.png`, 181 KB); the "1 MB each" is the GPU copy, 19 boss textures are 19 MB of video memory when all are loaded, and entity textures load when an entity first renders. Nothing here was shrunk: the structure NBT is already deflated by the jar, the sounds are already Ogg, no PNG optimiser was available on the machine, and a palette or quantisation change to the art was not justified by a measurement. Noise-settings JSON grew (`limiar.json` and `gehena.json` doubled their `y_above` conditions to make the trees); the jar did not change measurably (76.4 to 76.2 MB). Startup, reload and client memory are in "Client" below.
 
-## Client rendering, not measured
+## Client (frame cost, allocation, startup; branch `wt/optclient`, 21/12/2026)
 
-The scope asked for CPU time and allocations per frame of `WebScreen`, `ClansScreen`, the Might HUD, the atlas map and the compass in the preview client. That was **not done in this pass**: the budget of the session went to the server, generation and network, where the numbers were large. The server side of the HUD was reduced (ledger payload 3.7x smaller). The next step is a frame counter in the preview client (`-PnoctisPreview -PnoctisShowcase=<scene>`) that records `nanoTime` and `getCurrentThreadAllocatedBytes` per `render` call, exactly like `Perf.w` does for the server.
+Measured first, fixed second, measured again, like the server half. **Observed** is a number from a run, **inferred** is read from code or a profile.
+
+### Method and machine
+
+- Same machine as above (Ryzen 7 5700X, JDK 25.0.5, NeoForge 26.1.2.130), one preview client at a time, GUI scale 3, particles ALL, 1280 x 800 window, vsync off. The machine was shared with other agents: three runs of each state, the figure is the median of the runs, and the unchanged HUD code moved by 10 to 25 percent between the before and after sets (the table "unchanged code" below shows it), so only ratios far outside that mean anything. The after sets were taken in the noisier stretch, so they are, if anything, pessimistic.
+- The harness is `PerfShowcase` and `PreviewPerf` (`src/preview`, never in the jar; commands in docs/TOOLS.md). Per phase it drops 60 frames of warm-up and records at least 400 frames: CPU time and allocation (`ThreadMXBean.getCurrentThreadAllocatedBytes`) of each screen's extraction of the draw list (`ScreenEvent.Render`), of each Noctis HUD layer (`RenderGuiLayerEvent`), of the client tick, of the whole frame from one frame start to the next (`period`, which includes the game's GUI renderer and the world) and the render thread's mean CPU per frame (`thread cpu`). The capture window is never focused and the game caps such a window at 30 fps (the inactivity limit), so the harness lifts that limit and the figures are CPU time, not fps. GPU time was **not** measured.
+- Everything the harness could not time with an event was profiled with JFR (`-PnoctisJfr`, `settings=profile`, 2 500 frames of the four screen groups, 8 943 render-thread samples before).
+
+### Finding (observed, JFR before any change)
+
+`GuiRenderState.hasIntersection` was **48.9 percent of the render thread's own time**, and `UiKit.panel` 43.1 percent of its inclusive time (WebScreen 21.2, ClansScreen 16.3, JournalScreen 15.2, GuideScreen 10.9). In 26.1 a screen only *extracts* a draw list; each element added to it is put above the highest earlier element of its stratum that it overlaps, which means comparing it with every earlier element of the stratum until one overlaps. Elements that touch but do not overlap never find one, so the cost of a stratum is quadratic in its element count. `UiKit.panel` drew a 9-slice panel as one 16 x 16 `blit` per tile (a full-screen panel is about 400 elements, a Clans or Journal frame several panels), and the Web, the map icons and the minimap added hundreds of one-pixel fills to one stratum. Next in the allocation profile: `T.key` (hash, two regular expressions, `toLowerCase`, `split` on every `TC.s` call, 9.0 percent of allocation), a fresh `Identifier` per tile (`UiKit.tex`, 5.2 percent), `Pattern.compile` in `Guide.strip` (3.2 percent), and about 8 KB of vanilla GUI element records per frame in the compass.
+
+### What was fixed
+
+| # | Change | Why it is safe |
+|---|---|---|
+| 1 | `PanelBake`: each panel (sheet, style, width, height) is composed once from the same tiles into one `DynamicTexture` and drawn with one `blit`; at most 16 MB (counted twice, CPU and card) with least-recently-used eviction, a delayed release of evicted textures (the draw list of the frame in progress may still name one), dropped on every resource reload (`AddClientReloadListenersEvent`). A panel under 16 pixels, over 524 288 pixels (a full-screen panel at GUI scale 1 in a 1280 x 800 window) or with an unreadable sheet is drawn as tiles, with the strata of change 2, as before. | Pixel for pixel the same copy rules as the tile loop; verified by screenshot diff (below). |
+| 2 | `g.nextStratum()` every 8 to 24 elements in the Web (links, nodes, the minimap), the map (icons, rings, the chrome) and in the tile fallback of the panel. | A later stratum is drawn above an earlier one, which is the order the elements were drawn in; non-overlapping elements have no order. |
+| 3 | `T` keeps the key, the leading colour codes and both escapes of every English text (`DERIVED`), and the resolved string of every argument-less text per `Language` instance (`Resolved`, dropped when the language changes or the resources reload); `T.format` no longer builds a `Matcher`. | `PerfBudget` checks the formatting rules (`%s`, `%1$s`, `%%`, a bare `%`, `%5d` left alone, a leading `§7`) and a 200 000-call timing. |
+| 4 | `UiKit.tex` and `WebScreen.tex` cache their `Identifier`s. | |
+| 5 | `GuideScreen`: the page order is built once per index (it was rebuilt every frame, twice), titles are cached per language (`Guide.title`), the search haystack is read about a millisecond per frame while the book is open instead of in the frame of the first key, `Guide.strip` uses compiled patterns. | A search typed before the haystack is complete reads the rest at once. |
+| 6 | `ClansScreen`: faction names and initials once per language (they were resolved and split by regex for every faction in every frame). | |
+
+### Result (observed; medians of three runs, before = `b1..b3`, after = `n1..n3`; atlas: four before runs, two after)
+
+Screen extraction is the Noctis code's own cost per frame. "Thread CPU" is the render thread's mean CPU per frame over the whole phase (world, GUI renderer and all), "alloc" the allocation of the whole frame.
+
+| screen / state | extraction us | extraction p95 us | thread CPU us/frame | alloc KB/frame |
+|---|---|---|---|---|
+| Blood Web, level 1, zoom 1 | 246 -> 153 | 321 -> 229 | 893 -> 894 | 377 -> 307 |
+| Blood Web, level 1, whole web in view | 1 282 -> 264 | 1 500 -> 441 | 1 905 -> 1 039 | 418 -> 367 |
+| Blood Web, level 90, zoom 1 | 449 -> 144 | 520 -> 262 | 893 -> 744 | 380 -> 310 |
+| Blood Web, level 90, whole web in view | 1 269 -> 274 | 1 373 -> 403 | 1 799 -> 804 | 447 -> 393 |
+| Blood Web, level 90, build summary open | 1 485 -> 268 | 1 640 -> 419 | 2 083 -> 1 059 | 846 -> 570 |
+| Arts screen | 1 458 -> 188 | 1 648 -> 283 | 2 036 -> 777 | 581 -> 338 |
+| Clans, Order (the pyramid, entity portraits) | 2 305 -> 1 548 | 2 715 -> 2 365 | 4 128 -> 3 481 | 1 028 -> 749 |
+| Clans, File | 1 357 -> 270 | 1 532 -> 459 | 1 982 -> 819 | 762 -> 439 |
+| Clans, Land (and Feuds, Chronicle) | 870 -> 35 | 999 -> 51 | 1 333 -> 424 | 441 -> 185 |
+| Journal, Active | 1 481 -> 61 | 1 664 -> 87 | 2 071 -> 489 | 594 -> 307 |
+| Journal, other tabs | 742 -> 24 | 868 -> 41 | 1 113 -> 402 | 337 -> 142 |
+| Guide, a page open | 779 -> 132 | 996 -> 237 | 1 352 -> 731 | 493 -> 330 |
+| Guide, search results shown | 789 -> 137 | 906 -> 250 | 1 334 -> 722 | 570 -> 408 |
+| Atlas map, relief, still (medium) | 1 408 -> 311 | 1 623 -> 499 | 2 782 -> 2 838 | 855 -> 714 |
+| Atlas map, relief, turning (medium) | 1 568 -> 382 | 1 897 -> 670 | 3 308 -> 3 716 | 912 -> 781 |
+| Atlas map, relief, still (high) | 1 322 -> 306 | 1 492 -> 545 | 2 600 -> 3 053 | 843 -> 699 |
+
+Reading it: every panel-heavy screen's own cost fell to 4 to 30 percent of what it was, and the whole frame's CPU fell by 15 to 65 percent where the screen was a big share of it (Journal 2.07 -> 0.49 ms, Arts 2.04 -> 0.78 ms, Clans Land 1.33 -> 0.42 ms, Guide 1.35 -> 0.73 ms). **Not improved:** the Web at normal zoom (it is mostly the world behind it), the Clans pyramid (3.5 ms per frame, see below) and the map's whole frame, where the 0.9 to 1.1 ms saved in extraction is inside the noise of the 2.6 to 4.2 ms the map's own renderer and the world cost (before 2.6 to 3.3 ms, after 2.8 to 4.2 ms in the runs with the machine busy; the HUD layers, which were not touched, were 10 to 40 percent slower in the same runs). Allocation per frame fell by 15 to 60 percent; what is left is mostly the game's own element records (the allocation profile before the change named `Matrix4f`, `TextureSetup`, `BlitRenderState`, `Matrix3x2f`, `ScreenPosition` and `ScreenRectangle` as the biggest classes; the allocation profile was not repeated after), which only fewer elements can reduce.
+
+**Behaviour.** Screenshots of seven screens (Web level 1 and 90, Arts, Clans Order and Land, Journal, Guide) and of the map were taken before and after with the same harness and compared pixel by pixel: Arts, Guide and Web level 90 are **identical (0 pixels differ)**; Clans differs only in the world behind it (sky and clouds, 12 000 pixels, at most 18 of 255); the Web level 1 shot differs only in the pulsing "next up" rings (they read the wall clock, so no two shots agree), the Journal only in its quests (they are drawn at random for every run). The map cannot be compared that way (its camera drifts and the pointer rests on a different marker each run); by eye the plates, icons, labels, tabs and rail are the same. Side by side: [docs/gallery/client-opt-before-after-2026-12-21.png](gallery/client-opt-before-after-2026-12-21.png) (before left, after right).
+
+### Unchanged code, for the record (observed; medians of three runs)
+
+| what | median us | p95 us | alloc KB | note |
+|---|---|---|---|---|
+| compass layer, 64 marks and the world marks | 9 to 11 | 15 to 24 | 8 to 11 | 8 KB per frame are the game's element records (13 slices x 4 elements); no change made |
+| world marks layer | 0.3 | 0.6 | 0.1 | |
+| vitality layer | 5.5 to 6.7 | 9 to 15 | 3.8 | |
+| Might layer (aura, threat, third person) | 5.0 to 6.2 | 8 to 13 | 4.8 to 5.6 | text cached already |
+| Nemesis plate layer (nothing in sight / a Nemesis in sight) | 0.3 / 9.4 | 0.5 / 12.6 | 0.1 / 9.7 | |
+| quest tracker layer (five followed quests) | 10 | 17 | 14 | |
+| all HUD layers together | 82 to 94 | 134 to 174 | 57 | 0.5 to 1 percent of a 10 ms frame |
+| client tick while casting an art every 8 ticks (7 live cues, 2 460 particles at the peak) | 1 235 to 1 443 | 1 678 to 2 208 | 581 | max 3.6 to 6.9 ms; the budget of 320 particles per tick is respected, and the time is the game's own particle engine (inferred, not profiled separately) |
+| Guide: building one page (parse, layout), all 249 pages in turn | 2 610 | 6 800 to 8 170 | 305 -> 203 | cold; the second visit is 2 094 / 6 249 because the layout is not kept across pages |
+| Guide: first key typed (rebuilds the whole search haystack; forced in the harness) | 12 740 -> 6 825 | | 13 752 -> 3 560 | now read ahead during the first frames, so a real first key costs the 0.47 ms of any other key |
+| Guide: later keys | 438 to 468 | 917 to 950 | 39 -> 21 | |
+
+### Atlas map and compass (observed; the figures of docs/ATLAS.md section 10 hold)
+
+The compass and the world markers cost 9 to 14 us and 0.2 us per frame with 64 marks (steady, as measured before). The map's extraction (chrome, the icons, the rings, the labels) was 1.3 to 1.6 ms of which `drawMarkers` and `icon` were 21 and 12 percent of the render thread in the profile; it is now 0.31 to 0.40 ms. The 3D relief and its tile baking run outside the extraction and were not changed (`MapRenderer` 0.9 percent of the render thread). Map tile and mini model memory, the label declutter and the pump are as in docs/ATLAS.md.
+
+### Startup, reload and memory (observed, three runs; the harness opens a world in the preview client)
+
+| | before | after |
+|---|---|---|
+| JVM start to the first tick, loading overlay gone | 17.0 to 17.2 s | 19.4 to 20.4 s in the busy stretch (not a change in the code path; the heap and the reload are the same) |
+| heap after a full GC, in a world | 454 to 456 MB (3 GB limit) | 454 to 456 MB |
+| resource reload, same language / pt_br / en_us (reload plus the screen re-init) | 3.6 / 2.7 / 2.3 s | 4.0 / 2.9 / 2.5 s (noise: the vanilla listeners are 95 percent of it) |
+| resident textures at that moment | 37 textures, 107.6 MB: 15 atlases 78.8 MB (blocks 4 096 x 2 048 with 5 mip levels 43.6 MB, items 2 048 x 1 024 8 MB, armor trims 8, particles 8, GUI 4) | same |
+| blocks / items registered | 2 251 / 3 276, of which Noctis 1 083 / 1 770 (48 and 54 percent) | same |
+
+A reload logs, per listener, how long it took (the harness turns that on): `ModelManager` 13 167 tasks, 5.5 to 11.5 s of task time; `AtlasManager` 6 327 tasks, 2.4 to 4.2 s; `TextureManager` 0.5 to 0.9 s; `FontManager` 0.3 to 0.7 s; `SoundManager` 0.2 to 0.4 s; the JEI listener 0.1 to 0.5 s; the whole reload finishes after 1.1 to 2.4 s of wall time with 0.4 to 1.0 s of **blocking** time on the main thread. Noctis registers no reload listener of its own except the one new `panel_bake` listener (a few microseconds); its cost in the vanilla listeners is its assets, about half of the models and sprites by count (**inferred** from the block and item counts, not measured per namespace). The disk holds 1 425 entity textures (1 222 of 256 x 256, 38 of 512 x 512, 156 of 64 x 32); they load on first use, so they are not in the 107.6 MB above, and all of them resident would be about 340 MB of card memory (**inferred** from the sizes, not measured). Text caches on a language change: `T` and `Guide` rebuild their caches the first time a text is asked for in the new language; the first 100 frames of the Web and the Guide after switching to pt_br or en_us cost the same extraction as the steady frames (observed after the changes: Web 0.43 ms, Guide 0.18 ms; before: 0.48 and 0.74 ms), so the one-time cost of refilling the caches is not visible in a frame.
+
+### What was not changed, and why
+
+- **Clans, Order tab: 3.5 ms of render thread per frame (after).** Every known Nemesis card draws its entity through `InventoryScreen.renderEntityInInventoryFollowsAngle`, one offscreen entity render per card per frame (20 or more cards), which is the game's picture-in-picture path and a full entity submit each. The pose is fixed, so a card could be rendered once into a texture and reused until its look changes; that changes the drawing path of the screen and was not done here.
+- **Guide page build (2.6 ms median, 6 to 11 ms worst).** Font wrapping of every block of the page (`Font.split`), not the parse. The layout is dropped when another page opens. Caching laid-out pages (they are cheap in memory) or laying out the previous and the next page in the idle frames would hide it; not done, because a hitch of one to three frames when turning a page is not what a player complains about.
+- **Spell cues.** Within their budget (320 particles per tick at "All"); the client tick spends 1.2 to 1.4 ms with seven cues alive, of which the particle engine is the larger part. Not profiled separately.
+- **GPU time, input latency, texture upload stalls, the world renderer.** Not measured: the harness is a CPU clock around the extraction plus a thread-CPU mean.
 
 ## What is still slow
 
@@ -144,4 +231,5 @@ The scope asked for CPU time and allocations per frame of `WebScreen`, `ClansScr
 - A packed crowd of 1 000 Denizens in one patch doubles the tick (vanilla pushing and pathing).
 - `NpcBrain.step` has a worst step of 8 to 11 ms (`npcBrainMaxMs`); the 40 to 65 ms spikes seen on spawn in the first runs were not isolated again after `findCoffin` was changed.
 - The `ledger` HUD still sends 150 packets per player per minute in a fight, because it really changes.
-- Client frame cost, startup, client memory, dimension travel cost, atlas tiles per dimension, the Clans screen's own payloads, Nemesis body pathing: not measured.
+- Client: the Clans pyramid still costs 3.5 ms of render thread per frame (one entity render per known card), a Guide page takes 2.6 ms (up to 11) to lay out the first time it is shown, and the reload is vanilla's model and sprite baking of about 5 000 Noctis models and textures (1.1 to 2.4 s, 0.4 to 1.0 s of it blocking). GPU time was not measured.
+- Not measured: dimension travel cost, atlas tiles per dimension, the Clans screen's own payloads, Nemesis body pathing, the card memory of all entity textures resident at once (inferred about 340 MB).
