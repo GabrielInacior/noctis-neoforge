@@ -1038,3 +1038,37 @@ Part A and B moved the notices onto lecterns as bullet lists. This batch writes 
 - **The props and the book now agree (implemented):** a lectern still stands where a notice hung, so the room's book is about that room. Chests of studies, treasuries, vaults and libraries now also hold a copy of one of the building's volumes (below), and the chiseled bookshelves are no longer empty.
 - **Loot books and shelf books (implemented):** 57 wrapper loot tables under `data/noctis/loot_table/chests/books/<id>/`; 107 chiseled bookshelves filled. Details in CHANGELOG.md. Nothing was added to any NBT except the `LootTable` of 123 chests and the contents of the shelves; no block or furniture moved.
 - **Weak:** see the CHANGELOG list (the nine weakest volumes by the authors' own count) and the airy pages: 7% of content pages are 7 or 8 lines of 14.
+
+## Twenty-second batch: structures phase 9, work stations, de-cloned rooms, orphans (20/12/2026)
+
+Resumed from two unbuilt WIP commits (783c1a32, 9776fb10). The 84 structure_set edits and 7 deletions of the first WIP were already reverted by the second, so the net change against main is tools plus regenerated NBT, no worldgen set changes. Labels: **implemented** (code and NBT regenerated, lints and build pass), **observed** (client capture or probe, one run), **inferred**, **to test**.
+
+**Implemented**
+
+- **Work stations (`tools/stations.py`).** Composed groups (jailer desk with cage block, interrogation table with irons, rack with basin and bench, dissection table, drill line, whetstone, rack row back to back with armour stands at the ends, arming bench, fire pit) are laid on an aligned lattice, each group whole or not at all; `Zone.finish()` undoes a group that cuts a route. Free-standing wall racks are avoided (they read as `rack_open`): racks stand back to back. Used by the plague_asylum treatment and restraint rooms, the crimson_castle cell_hall (`Kit.stations`, `station:<name>` kinds) and the bone_colosseum barracks (`rooms.BARRACKS`).
+- **vesper_castle bastion de-cloned.** The four 18-bed rooms now differ by function (`furnish_civic.barracks_role`: guard, mess, officers, armoury, infirmary, stores, recruits; `towns.barracks(..., roles=...)`).
+- **Werewolf hoard cave.** `rich_werewolf_den.hoard()` rewritten: weapon, rifle and ammunition racks against the north wall, armour stands and pikes south, pelt racks east, stacked trunks west, a counting table with two lecterns. No ribcages, skull piles or fang clusters in the recipe.
+- **Orphans.** `coherence_lint` chair_orphan fixes now put a lectern with a copy of a real book, the family table or a two-high bookcase beside the chair, or remove a chair in a one-block slit under stone; beds that touch nothing get the family hutch. `coherence_fix` keeps each put only if the audit reachability does not worsen (thorn_court keeps 6 of 8). Bunk beds no longer false-positive (lower bunk checked at y-1). The crimson larder reads as a larder (wine rack, salting cauldron), `dungeon_rich` records `authored` kind so plague_asylum kind_mismatch is gone.
+- **Audit findings.** `tools/audit_patch.py` (idempotent, run by `regen_structure.sh`) removes seven specific blockers: the slab over the sovereign_dais chest, four vharn_citadel ladder fronts, the blood_cathedral bookcase in front of a ladder, the ivory_keep dead stair and two crimson_castle barrels in front of doors. audit_structures: 14 findings down to 6.
+- **Cave lecterns.** `limiar_cave_pieces.py` now writes real books (translatable name and byline, empty author, keys `noctis.cave.book.<piece>.<n>`, en and pt_br); `check_books.py` also scans `cave/*.nbt` (499 lecterns in total, 0 errors).
+- **Natural worldgen chests.** thorn_court grounding `max_wet` 15 (it was 30; the west rooms opened onto a blood lake): on seed 26012026 two wet sites are now refused and the accepted one has 22 of 22 chests reachable (was 11 of 22). The walker (`CastleWalk`, preview only) now treats a ladder top and a hatch over a ladder as standable: bloodmaw_camp 3 of 3 (was 2 of 3, a cellar under a hatch), seraph_gate 4 of 4 (found by raising `NOCTIS_SCAN_R` to 700; it was not within 500).
+
+**Numbers (observed with the tools)**
+
+- coherence_lint TOTAL: bed_open 6 to 0, chair_orphan 26 to 2 (thorn_court, kept to avoid cutting a route), kind_mismatch 1 to 0, rack_open/mount_air/faces_wall 0, scattered 192 to 191, loose_box 3 and single_piece 8 unchanged. Baseline rewritten.
+- prop_lint 0, support_lint 0, check_books 253 volumes, 1468 pages, 499 lecterns, 0 errors, audit_interiors vesper_castle 0 floating, 0 lost, 1 dark cell.
+- Remaining audit_structures: plague_asylum room_bare x2 (library, records), crimson_castle room_bare (tower), sunken_cathedral blocked_door (by design), sunken_catacombs room_nofunc (hall), ashen_warren unreach_floor 45 cells (the spawner den, probably by design).
+
+**Seen** (client, flat world, stitched before (main) and after copies, `docs/gallery/struct-p9-*.png`, camera pair per room, before left and after right): cell-hall, asylum-treatment, asylum-restraint, colosseum-barracks, werewolf-hoard, werewolf-vault.
+
+- Crimson cell hall: clearly better. Cage blocks with candles, a jailer desk and an interrogation table with irons stand where there was a bare aisle with two lanterns.
+- Plague treatment and restraint rooms: better, with tables, basins, racks and braziers in the middle of the floor. Weak: the restraint room is 24 wide and still airy; stations are small against the ceiling height.
+- Bone colosseum barracks: better but only partly solved. A drill line of dummies, a whetstone and a rack row now stand on the lane, but only 4 stations fit the band and a wide empty middle remains. The fire pit did not fit.
+- Werewolf hoard cave: better (racks, armour stands, stacked trunks, counting table with lecterns, no ribcage). One camera ended up against a desk, so the sheet shows one frame close up. The vault sheet is unchanged in layout.
+- vesper_castle bastion was regenerated and linted but **not photographed**.
+
+**Not solved**
+
+- penitent_monastery chest at template (54,31,13), the spawner room corner, is still reported unreachable by the walker (6 of 7). It sits between a corner pillar and the wall with a ladder above it; the cause was not found.
+- Scattered (191) and the four room_bare findings remain.
+- vesper_city had interiors filled with stone in one-block slits (a settlement-fill artifact); the orphan chairs there were removed, the fill itself was not investigated.

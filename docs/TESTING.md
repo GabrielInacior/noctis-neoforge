@@ -1,5 +1,12 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Structures phase 9 (20/12/2026, branch wt/structures3)
+
+- **Implemented:** work stations (`tools/stations.py`), bastion roles, werewolf hoard cave rewrite, orphan chair and bed fixes, `tools/audit_patch.py`, cave lectern books, thorn_court `max_wet` 15, castle walker climbs ladders.
+- **Observed:** lints and checks pass (coherence hard defects 0, prop 0, support 0, check_books 0 errors, pt_br 0 errors, build, GameTest 4 of 4, jar clean). Natural probe on seed 26012026: thorn_court 22/22, seraph_gate 4/4, bloodmaw_camp 3/3, penitent_monastery 6/7. Stitched captures in `docs/gallery/struct-p9-*.png`.
+- **To test (not played):** walk the cell hall, asylum rooms, colosseum barracks and the hoard cave and judge whether each group reads as a work station; check that stations do not block doors when the structure is rotated; thorn_court on three more seeds and on a slope; open a bloodmaw cellar hatch by hand; penitent_monastery spawner-room chest at (54,31,13) is still unreachable by the walker; vesper_castle bastion rooms in game (the lectern books on the former lone-chair spots).
+- This closes the earlier line about empty torture and cell-hall floors, the 4 identical bastion rooms and lone armchairs as far as lints can tell; the owner has not seen it.
+
 ## pt_BR editorial pass 1 (20/12/2026, branch wt/ptbr)
 
 - **Implemented and passing:** `python tools/book_texts.py`, `python tools/check_books.py` (246 volumes, 1445 pages, 0 errors), `python tools/i18n_check.py` (pt_br 0 errors), `python tools/guide_check.py`.

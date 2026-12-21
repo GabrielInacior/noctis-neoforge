@@ -1147,3 +1147,11 @@ No generator is involved: raids are Java (`Raids.java`, `RaidForces.java`, `Peac
 ### Blood Web layout (`tools/web_layout.py`, 20/12/2026)
 
 `python tools/web_layout.py` writes `src/main/resources/data/noctis/web/layout.json` (node kind, spoke, ring, position, theme stats, links) and `docs/gallery/web_layout.png`, and prints the faults it checks (overlap gap under 3, a link passing through a node, a node with no path to the Origin; expected 0). `Web.java` reads the JSON at start-up and gives each node its gate by ring and kind; `WebLayout.java` still limits the size of the screen. Edit the constants at the top of the script (`CORE`, `SPAN`, `HUB`, `TALENTS`, `POWERS`, `SEAL_GATE`), regenerate, run `python tools/web_audit.py` on a fresh GameTest dump. Keep the gate function in `Web.gateOf` and `gate_of` in the script identical.
+
+### Structures phase 9 tools (20/12/2026)
+
+- `tools/stations.py`: `STATIONS` (components `(u, v, what, facing, flag)`; `what` is `P:<palette key>` or `v:<vanilla block>`; flags `candle`, `hang`, `opt`) and `place()`; each group goes in whole or not at all. Castle kit: `Kit.stations()` and `islands(z, ['station:<name>', ...])`; barracks: `rooms.BARRACKS[id] = dict(stations=[...], station_pitch=(u, v))`.
+- `tools/audit_patch.py`: idempotent list of single-block removals (slab over a chest, ladder fronts, a dead stair, door barrels) applied with `coherence_fix.apply`; `regen_structure.sh` runs it after `coherence_fix.py`, so a regeneration keeps the fixes.
+- `tools/coherence_lint.py --fix` plans `put` ops (a lectern with a copy of another lectern's real book, a family table, a bookcase or a hutch) and `tools/coherence_fix.py` keeps each one only if the audit reachability does not worsen.
+- `tools/limiar_cave_pieces.py` writes the cave lecterns through `book_items.stack` and `tools/check_books.py` also scans `cave/*.nbt`.
+- `CastleWalk` (preview only): a ladder top and a hatch over a ladder count as standable; `NOCTIS_SCAN_R` up to 700 finds seraph_gate.

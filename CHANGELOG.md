@@ -1,6 +1,14 @@
 # Changelog
 
 
+## Structures phase 9: work stations, de-cloned rooms, orphans, cave books (20/12/2026, branch wt/structures3)
+
+- **Implemented:** `tools/stations.py` (composed work-station groups) in the plague_asylum treatment and restraint rooms, the crimson_castle cell hall and the bone_colosseum barracks; vesper_castle bastion rooms now differ by role (armoury, infirmary, stores, recruits, guard, mess, officers); werewolf_den hoard cave rewritten (racks, armour, stacked trunks, counting table, no ribcage); lone armchairs get a lectern with a real book, a family table or a bookcase; beds that touched nothing get a hutch; seven audit blockers removed by `tools/audit_patch.py`; Limiar cave lecterns now hold real books (translatable title and byline, en and pt_br) and `check_books.py` checks them; thorn_court grounding `max_wet` 30 to 15.
+- **Numbers:** coherence_lint bed_open 6 to 0, chair_orphan 26 to 2, kind_mismatch 1 to 0; audit_structures 14 to 6 findings; check_books 499 lecterns 0 errors; prop_lint 0, support_lint 0; `build` and `runGameTestServer` (All 4 required tests passed), jar has no Preview classes; pt_br 0 errors.
+- **Observed (one client run each):** natural probe, seed 26012026: thorn_court 22 of 22 chests reachable (was 11), seraph_gate 4 of 4, bloodmaw_camp 3 of 3, penitent_monastery 6 of 7. Capture sheets `docs/gallery/struct-p9-*.png`: cell hall and the plague rooms clearly better; barracks and the restraint room still have a lot of open floor.
+- **Not solved:** penitent_monastery spawner-room chest, plague room_bare x2, crimson tower room_bare, sunken_catacombs hall; the vesper_castle bastion was not photographed.
+- **To test:** a real playthrough of the stations (nobody has played them), the thorn_court change on other seeds, walking a bloodmaw cellar hatch by hand.
+
 ## pt_BR editorial pass 1, correction: natural gender and fixes from review (20/12/2026, branch wt/ptbr)
 
 - **Policy corrected.** "Never infer gender from a name" was NOT an owner rule. The neutral forms it produced (`por quem comanda`, `de armas`, `quem cuida`, `Ilka Broom, mão nova`, `Cress, aprendiz de batedor`) are reverted. Rule now: write natural Brazilian Portuguese. Where the English text or `docs/LORE.md` states a gender (pronouns, `Sister`, `Gatewoman`, `Steward Marrow ... she`, Marit, Hesper, Aska, Hild, Njal, Ulf, Edric), follow it; where it does not, use the natural role noun, one form per character in byline, first line, title and body.
