@@ -39,10 +39,8 @@ final class Journals {
     var q = b.find(id);
     if (q == null || !q.state.live()) return;
     switch (action) {
-      case JournalAct.PIN -> {
-        b.pinned = b.pinned.equals(quest) ? "" : quest;
-        Quests.dirty(Quests.server(p));
-      }
+      // ATLAS: Pin is Follow now (up to five quests, the newest followed is the HUD focus): AtlasServer.toggle keeps b.pinned in step
+      case JournalAct.PIN -> AtlasServer.toggle(Quests.server(p), p, q);
       case JournalAct.ABANDON -> {
         if (!Quests.abandon(p, q)) return;
         if (b.pinned.equals(quest)) b.pinned = "";

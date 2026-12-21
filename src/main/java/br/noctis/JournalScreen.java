@@ -81,10 +81,64 @@ final class JournalScreen extends Screen {
     return n;
   }
 
+  /** The lists below are rebuilt only when the journal data, the tab or the Atlas state changed (they were rebuilt, and the quests sorted, on every call, several times a frame). */
+  private Object cacheData;
+  private int cacheTab = -1, cacheRev = -1;
+  private List<Entry> cacheShown = List.of();
+  private List<Row> cacheRows = List.of();
+
+  private void fresh() {
+    if (cacheData == data && cacheTab == tab && cacheRev == AtlasClient.rev()) return;
+    cacheData = data;
+    cacheTab = tab;
+    cacheRev = AtlasClient.rev();
+    cacheShown = build();
+    var out = new ArrayList<Row>();
+    int last = -1;
+    for (var e : cacheShown) {
+      if (tab < 2 && groupOf(e) != last) {
+        last = groupOf(e);
+        out.add(new Row(null, TC.s(Atlas.Group.values()[last].label)));
+      }
+      out.add(new Row(e, null));
+    }
+    cacheRows = out;
+  }
+
   private List<Entry> shown() {
+    fresh();
+    return cacheShown;
+  }
+
+  private List<Entry> build() {
     var out = new ArrayList<Entry>();
     for (var e : data.entries()) if (tabOf(e) == tab) out.add(e);
+    // ATLAS: live quests are listed by kind (main story, pact, faction work, Nemesis, other), newest first inside a kind
+    if (tab < 2) out.sort(java.util.Comparator.comparingInt(e -> groupOf(e)));
     return out;
+  }
+
+  private static int groupOf(Entry e) {
+    int g = AtlasClient.group(e.id());
+    return g < 0 ? Atlas.Group.OTHER.ordinal() : g;
+  }
+
+  /** One row of the list: a quest, or the header of a kind. */
+  private record Row(Entry entry, String header) {
+    int height() {
+      return entry == null ? 13 : 26;
+    }
+  }
+
+  private List<Row> rows() {
+    fresh();
+    return cacheRows;
+  }
+
+  private int rowsHeight() {
+    int total = 0;
+    for (var r : rows()) total += r.height();
+    return total;
   }
 
   private Entry current() {
@@ -114,7 +168,7 @@ final class JournalScreen extends Screen {
     rx = x0 + 12 + (listW > 0 ? listW + 10 : 0);
     rw = x0 + w - 14 - rx;
     var list = shown();
-    listMax = Math.max(0, list.size() * 26 - bodyH);
+    listMax = Math.max(0, rowsHeight() - bodyH);
     listScroll = Math.min(listScroll, listMax);
     detail.clear();
     if (tab == 3) choices();
@@ -255,25 +309,31 @@ final class JournalScreen extends Screen {
     UiKit.scrollbar(g, rx + rw + 3, bodyY, vh, textScroll, textMax, vh);
     if (e != null && live(e)) {
       int bw = Math.min(112, (rw - 6) / 2), by = bodyY + bodyH - 20;
-      button(g, e.id().equals(data.pinned()) ? TC.s("Unpin") : TC.s("Pin to screen"), rx + rw - bw * 2 - 6, by, bw, !asking && over(mx, my, rx + rw - bw * 2 - 6, by, bw, 20));
+      button(g, AtlasClient.followed(e.id()) ? TC.s("Stop following") : TC.s("Follow"), rx + rw - bw * 2 - 6, by, bw, !asking && over(mx, my, rx + rw - bw * 2 - 6, by, bw, 20));
       button(g, TC.s("Abandon"), rx + rw - bw, by, bw, !asking && over(mx, my, rx + rw - bw, by, bw, 20));
     }
     if (asking && e != null) ask(g, mx, my, e);
   }
 
   private void list(GuiGraphicsExtractor g, int mx, int my) {
-    var list = shown();
     int lx = x0 + 12;
     g.enableScissor(lx, bodyY, lx + listW, bodyY + bodyH);
     int y = bodyY - listScroll;
-    for (var e : list) {
+    for (var r : rows()) {
+      if (r.entry() == null) {
+        g.text(font, UiKit.fit(font, r.header(), listW - 4), lx + 3, y + 3, GOLD, false);
+        g.fill(lx + 3, y + 11, lx + listW - 3, y + 12, 0x40e3ad66);
+        y += r.height();
+        continue;
+      }
+      var e = r.entry();
       boolean sel = e.id().equals(selected), over = !asking && over(mx, my, lx, Math.max(y, bodyY), listW, 24) && my < bodyY + bodyH;
       UiKit.panel(g, pact, sel ? 1 : over ? 0 : 2, lx, y, listW, 24);
-      boolean pinned = e.id().equals(data.pinned());
-      g.text(font, UiKit.fit(font, TextFill.fill(e.title(), e.slots()), listW - (pinned ? 22 : 14)), lx + 7, y + 4, sel ? 0xffffe5b4 : TEXT, false);
-      if (pinned) g.text(font, "◆", lx + listW - 13, y + 4, GOLD, false);
+      boolean followed = AtlasClient.followed(e.id());
+      g.text(font, UiKit.fit(font, TextFill.fill(e.title(), e.slots()), listW - (followed ? 22 : 14)), lx + 7, y + 4, sel ? 0xffffe5b4 : TEXT, false);
+      if (followed) g.text(font, "◆", lx + listW - 13, y + 4, GOLD, false);
       g.text(font, UiKit.fit(font, TextFill.fill(e.giver(), e.slots()), listW - 14), lx + 7, y + 14, MUTED, false);
-      y += 26;
+      y += r.height();
     }
     g.disableScissor();
     UiKit.scrollbar(g, lx + listW + 3, bodyY, bodyH, listScroll, listMax, bodyH);
@@ -358,13 +418,18 @@ final class JournalScreen extends Screen {
         return true;
       }
     if (!text() && over(mx, my, x0 + 12, bodyY, listW, bodyH)) {
-      int i = (int) ((my - bodyY + listScroll) / 26);
-      var list = shown();
-      if (i >= 0 && i < list.size() && !list.get(i).id().equals(selected)) {
-        selected = list.get(i).id();
-        textScroll = 0;
-        DialogueClient.sound("journal.page", .5f, 1);
-        layout();
+      int at = (int) (my - bodyY + listScroll), top = 0;
+      for (var r : rows()) {
+        if (at >= top && at < top + r.height()) {
+          if (r.entry() != null && !r.entry().id().equals(selected)) {
+            selected = r.entry().id();
+            textScroll = 0;
+            DialogueClient.sound("journal.page", .5f, 1);
+            layout();
+          }
+          break;
+        }
+        top += r.height();
       }
       return true;
     }

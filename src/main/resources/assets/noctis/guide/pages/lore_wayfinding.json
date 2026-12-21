@@ -1,0 +1,60 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "This page explains a rule of play in terms of the story. The books you find in the world do not say any of this; they assume you know it."
+  },
+  {
+   "t": "h",
+   "text": "The rule"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Nobody has a true map of the world. The Compact never drew one, because the Elders could not agree on whose lands were where.",
+    "What a bound person carries is a **memory-chart**: a map that the Atlas fills in by itself from what its owner has walked past. This is the Atlas you receive at your first login.",
+    "That is why unseen ground is black. The chart is not hiding it; the chart does not know it.",
+    "Each bound person has their own chart. Yours is kept on your own side of the world, and it is not shared with anyone."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Why the colours matter"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "A place is drawn in the colour of whoever holds it **when you saw it**. If a house falls and another takes the keep, your chart still shows the old colour until you see it again.",
+    "The seat of an Elder is drawn in the Elder's own colour, not the colour of the house. An Elder's seat is a promise, and the chart remembers the promise, not the roof."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Why Nemeses fade"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "A Nemesis is a person who moves. When you meet one, the chart notes where. It cannot note where they went next.",
+    "So the mark fades with time, and a ring widens around it: the chart's honest way of saying that the longer ago you saw them, the larger the area where they might be.",
+    "Tracking a Nemesis does not make the chart know more. It only tells the compass to keep pointing at the last place you saw them."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Why there is no fast travel"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The chart is memory, and memory cannot carry you. The old surveyors had a saying: \"A chart is a promise that you can walk home.\"",
+    "The Hall of Oaths is on no chart, on purpose. You do not find it on the surface; it finds you when you bind a pact. See [[lore_hall|the Hall]]."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Story: the Threshold, the Nether, the End and Gehena each keep a separate chart in the same Atlas. See [[lore_worlds|what each world is]]."
+  }
+ ]
+}
