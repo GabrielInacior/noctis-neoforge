@@ -628,6 +628,75 @@ def vanilla_structures():
     cv.hollow(1, 4, 1, 9, 7, 9, 'spruce_planks')
     cv.gable(1, 1, 9, 9, 7, 'dark_oak_stairs', 'x')
     out['minecraft:swamp_hut'] = cv
+    out['minecraft:jungle_pyramid'] = out['minecraft:jungle_temple']
+    # buried treasure: a low mound of sand and gravel with the chest lid showing
+    cv = Canvas(9, 5, 9, 2)
+    cv.pyramid(0, 0, 9, 9, 0, 'sand')
+    cv.box(3, 2, 3, 6, 3, 6, 'gravel')
+    cv.box(4, 3, 4, 5, 4, 5, 'chest')
+    out['minecraft:buried_treasure'] = cv
+    # an igloo: a dome of snow blocks with an ice doorway
+    cv = Canvas(9, 7, 9, 2)
+    cv.box(0, 0, 0, 9, 1, 9, 'snow_block')
+    cv.hollow(1, 1, 1, 8, 4, 8, 'snow_block')
+    cv.pyramid(1, 1, 8, 8, 4, 'snow_block')
+    cv.box(3, 1, 0, 5, 3, 1, 'packed_ice')
+    out['minecraft:igloo'] = cv
+    # a mineshaft: a timber head frame over the shaft in a stone mound, a shed (the surface face of the tunnels)
+    for suffix, ground, beam in (('', 'stone', 'oak_planks'), ('_mesa', 'red_sandstone', 'dark_oak_planks')):
+        cv = Canvas(11, 9, 8, 2)
+        cv.box(0, 0, 0, 11, 1, 8, ground)
+        cv.box(1, 1, 1, 3, 7, 3, 'oak_log')
+        cv.box(1, 1, 5, 3, 7, 7, 'oak_log')
+        cv.box(1, 7, 1, 3, 8, 7, beam)
+        cv.box(1, 4, 3, 3, 5, 5, beam)
+        cv.hollow(5, 1, 2, 10, 4, 6, beam)
+        cv.gable(5, 2, 10, 6, 4, 'cobblestone', 'x')
+        out['minecraft:mineshaft' + suffix] = cv
+    # a nether fossil: the ribs and the spine of a huge skeleton half sunk in soul sand
+    cv = Canvas(13, 8, 8, 2)
+    cv.box(0, 0, 0, 13, 1, 8, 'soul_sand')
+    cv.box(1, 1, 3, 12, 2, 5, 'bone_block')
+    for x, h in ((2, 5), (4, 7), (6, 7), (8, 6), (10, 4)):
+        cv.box(x, 1, 1, x + 1, 1 + h, 2, 'bone_block')
+        cv.box(x, 1, 6, x + 1, 1 + h, 7, 'bone_block')
+        cv.box(x, 1 + h, 1, x + 1, 2 + h, 7, 'bone_block')
+    out['minecraft:nether_fossil'] = cv
+    # ocean ruins: broken walls round a floor, one pillar left standing
+    for suffix, wall, floor in (('cold', 'stone_bricks', 'gravel'), ('warm', 'sandstone', 'sand')):
+        cv = Canvas(12, 6, 12, 2)
+        cv.box(0, 0, 0, 12, 1, 12, floor)
+        cv.hollow(2, 1, 2, 10, 3, 10, wall)
+        cv.box(2, 3, 2, 5, 4, 3, wall)
+        cv.box(7, 3, 9, 10, 4, 10, wall)
+        cv.box(9, 1, 2, 10, 6, 3, 'mossy_cobblestone' if suffix == 'cold' else 'cut_sandstone')
+        out['minecraft:ocean_ruin_' + suffix] = cv
+    # a shipwreck: a long hull of planks, the stump of a mast and a broken deck; the beached one lies on its side on the sand
+    cv = Canvas(15, 8, 7, 2)
+    cv.box(0, 0, 0, 15, 1, 7, 'sand')
+    cv.hollow(1, 1, 1, 14, 3, 6, 'oak_planks')
+    cv.box(0, 2, 2, 1, 4, 5, 'oak_planks')
+    cv.box(14, 2, 2, 15, 3, 5, 'oak_planks')
+    cv.box(2, 3, 1, 8, 4, 6, 'spruce_planks')
+    cv.box(6, 1, 3, 7, 7, 4, 'spruce_log')
+    out['minecraft:shipwreck'] = cv
+    cv = Canvas(15, 8, 7, 2)
+    cv.box(0, 0, 0, 15, 1, 7, 'sand')
+    cv.box(1, 1, 3, 14, 2, 7, 'sand')
+    cv.hollow(1, 2, 2, 14, 5, 7, 'oak_planks')
+    cv.box(0, 3, 3, 1, 5, 6, 'oak_planks')
+    cv.box(4, 5, 2, 9, 6, 7, 'spruce_planks')
+    cv.box(10, 2, 4, 11, 7, 5, 'spruce_log')
+    out['minecraft:shipwreck_beached'] = cv
+    # trail ruins: low walls of mud brick and terracotta round a square, one stump of a tower
+    cv = Canvas(12, 8, 12, 2)
+    cv.box(0, 0, 0, 12, 1, 12, 'coarse_dirt')
+    cv.hollow(1, 1, 1, 9, 3, 9, 'mud_bricks')
+    cv.box(1, 3, 1, 4, 4, 2, 'terracotta')
+    cv.box(6, 3, 8, 9, 4, 9, 'terracotta')
+    cv.hollow(7, 1, 6, 11, 7, 10, 'brown_terracotta')
+    cv.box(7, 7, 6, 9, 8, 8, 'white_terracotta')
+    out['minecraft:trail_ruins'] = cv
     for suffix in ('desert', 'jungle', 'mountain', 'nether', 'ocean', 'swamp'):
         out['minecraft:ruined_portal_' + suffix] = out['minecraft:ruined_portal']
     return out
