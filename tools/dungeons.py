@@ -1701,9 +1701,11 @@ reg(black_cathedral, 'overworld', ['minecraft:plains', 'minecraft:meadow', 'mine
 
 # ---------------------------------------------------------------- buildings
 def building(t, x1, z1, x2, z2, y0, floors, fh, th, kinds, roof='gable', axis=None, glass=None, split=False, stair_side='w', roofmat=None,
-             wallmix=None, win_every=4):
+             wallmix=None, win_every=4, stair_z=2):
     """Multi-storey block: textured walls, a floor slab per storey, windows, a straight stair per storey,
-    pilasters and cornices, and a roof. kinds[i] furnishes storey i (room decorators). Returns rooms."""
+    pilasters and cornices, and a roof. kinds[i] furnishes storey i (room decorators). Returns rooms.
+    `stair_z` is how far from the north wall the first step of every flight stands: a building with round corner towers (the keep, the spire) needs it past the
+    tower, or the tower's ring wall and room cut the first steps away and the flight starts two blocks above the floor."""
     wall = th['wall']
     sb = stair_base(th['trim']) or 'stone_brick'
     H = floors * fh
@@ -1736,7 +1738,7 @@ def building(t, x1, z1, x2, z2, y0, floors, fh, th, kinds, roof='gable', axis=No
         if i < floors - 1:
             west = (i % 2 == 0) == (stair_side == 'w')
             sx = x1 + 1 if west else x2 - 2
-            zs = z1 + 2
+            zs = z1 + stair_z
             for k in range(fh):
                 for w_ in (0, 1):
                     t.put(sx + w_, fy + 1 + k, zs + k, stairs(sb, 'south'))
@@ -1830,7 +1832,7 @@ def witchfinder_spire():
     cx, cz = 48, 48
     x1, z1, x2, z2 = 37, 37, 59, 59
     kinds = ['barracks|kitchen', 'library|lab', 'lab|ritual', 'prison|torture', 'torture|puzzle', 'chapel|ritual', 'guard#6']
-    rooms = building(t, x1, z1, x2, z2, G, 7, 9, th, kinds, roof=None, glass=C('dawn_stained_glass_pane'))
+    rooms = building(t, x1, z1, x2, z2, G, 7, 9, th, kinds, roof=None, glass=C('dawn_stained_glass_pane'), stair_z=5)
     for k in range(1, 8):
         S.band(t, x1, z1, x2, z2, G + k * 9, C('dawn_bricks'))
     top = G + 63
@@ -1848,9 +1850,9 @@ def witchfinder_spire():
     # the last stair (storey 6 to the crown) and the door down
     for k in range(9):
         for w_ in (0, 1):
-            t.put(x2 - 2 + w_, top - 8 + k, z1 + 2 + k, stairs('stone_brick', 'south'))
+            t.put(x2 - 2 + w_, top - 8 + k, z1 + 5 + k, stairs('stone_brick', 'south'))
             for hh in range(1, 4):
-                t.put(x2 - 2 + w_, top - 8 + k + hh, z1 + 2 + k, 'air')
+                t.put(x2 - 2 + w_, top - 8 + k + hh, z1 + 5 + k, 'air')
     entrance(t, cx, G + 1, z2, 'south', th, 3, 5)
     furnish(t, rooms, th)
     # compound: palisade wall, gate, gallows row, pyres, a stable and a forge shed
@@ -1862,7 +1864,7 @@ def witchfinder_spire():
                 for yy in range(G + 1, G + 6):
                     t.put(x, yy, z, 'spruce_log' if (x + z) % 7 else 'stripped_spruce_log')
                 t.put(x, G + 6, z, 'spruce_fence')
-    for gx in (cx - 3, cx + 3):
+    for gx in (cx - 5, cx + 5):        # the gate towers stand clear of the five-wide gap in the palisade (at cx +- 3 they closed it to one block)
         round_tower(t, gx, 90, G + 1, G + 11, 2.2, 'cobblestone', 'cobblestone_wall', 'spruce_planks', 5, 'lightning_rod')
     S.path(t, [(cx, 90), (cx, 60)], G, 1, [('gravel', 3), ('cobblestone', 2), ('coarse_dirt', 1)])
     rows = building(t, 12, 66, 30, 84, G, 2, 6, th, ['barracks|kitchen', 'forge|lab'], roof='gable')
@@ -2047,6 +2049,65 @@ def scatter_floor(t, box, y, items, n_):
 
 
 # ================================================================ more overworld
+def grade_road(t, pts, h0, h1, mix_, wall='polished_blackstone_brick_wall', stair='polished_blackstone_brick', head=4):
+    """A road a person can climb on foot: three blocks wide along the polyline `pts` (from the gate at the top, down to the ground), its surface falling from layer `h0` to
+    layer `h1` by one block at a time, never faster. Where the crag is higher the road is cut through it, where it is lower the road stands on a causeway of rock with a low wall
+    on the open side, and every rise is a stair laid on the lower tread (half a block, then half a block more) so nobody has to jump. (The first road of the crimson castle was
+    painted on the crag, whose flank falls two blocks per block, so the gate could not be reached from the ground.)"""
+    samples = []
+    for (ax, az), (bx, bz) in zip(pts, pts[1:]):
+        L = max(abs(bx - ax), abs(bz - az))
+        for i in range(L):
+            c = (round(ax + (bx - ax) * i / L), round(az + (bz - az) * i / L))
+            if not samples or samples[-1] != c:
+                samples.append(c)
+    samples.append(pts[-1])
+    n_ = len(samples)
+    cell = {}
+    for s, (sx, sz) in enumerate(samples):
+        for dx in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                k = (sx + dx, sz + dz)
+                d2 = dx * dx + dz * dz
+                if k not in cell or d2 < cell[k][0]:
+                    cell[k] = (d2, s)
+    hs = {k: h0 - int((h0 - h1 + .999) * s / max(n_ - 1, 1)) for k, (d2, s) in cell.items()}
+    sb = {k: s for k, (d2, s) in cell.items()}
+    rr = random.Random(h0 * 31 + h1)
+
+    def solid(x, y, z):
+        v = t.at(x, y, z)
+        return v not in (None, 'air') and 'vine' not in v and 'water' not in v
+
+    def support(x, z, top):
+        y = top
+        while y >= 1 and not solid(x, y, z):
+            t.put(x, y, z, rr.choice(['cobblestone', 'cobblestone', 'stone', 'mossy_cobblestone']))
+            y -= 1
+    for (x, z), h in hs.items():
+        t.put(x, h, z, rr.choice(mix_))
+        support(x, z, h - 1)
+        for yy in range(h + 1, h + head + 1):
+            t.put(x, yy, z, 'air')
+    for (x, z), h in hs.items():                     # the open side of a causeway: a low wall on a footing
+        for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nx, nz = x + dx, z + dz
+            if (nx, nz) in hs or solid(nx, h, nz):
+                continue
+            support(nx, nz, h)
+            if t.at(nx, h + 1, nz) in (None, 'air'):
+                t.put(nx, h + 1, nz, wall)
+    for (x, z), h in hs.items():                     # the treads: a stair on the lower step, facing up the road
+        best = None
+        for f, (dx, dz) in DIRS.items():
+            k = (x + dx, z + dz)
+            if hs.get(k) == h + 1 and (best is None or sb[k] < best[0]):
+                best = (sb[k], f)
+        if best:
+            t.put(x, h + 1, z, stairs(stair, best[1]))
+    return hs
+
+
 def crimson_castle():
     """A ruined vampire castle on a crag: a winding road climbs to the barbican; inside the curtain
     walls stand round towers with red-capped spires, a chapel, barracks and the great keep whose
@@ -2148,6 +2209,9 @@ def crimson_castle():
     deco_vault(t, R['vault'], th2, 3, 4)
     shell(t, rock, G - 2, 1)
     overgrow(t, (0, G, 0, 127, G + 30, 127), .04, 'vine', 3)
+    # the road painted above is only paint on the crag (its flank falls two blocks a block: nobody climbs it). The graded road is laid last, with a random stream of its own,
+    # so that no later draw of the castle's stream moves (the textures of the crypt, the vines and the walls stay as they were)
+    grade_road(t, [(64, 106), (64, 116), (30, 122), (10, 110), (4, 84), (0, 78)], G, 4, ['cobblestone', 'polished_blackstone_bricks', 'gravel'])
     t.views = [('throne', (40, 28, 88, 70), G + 8, 0), ('bailey', (20, 60, 108, 112), G + 14, 0)]
     return t
 

@@ -147,7 +147,7 @@ final class CastleWalk {
    * them are solid (buried) or fluid (flooded) in the world, the lower doors of the building with the terrain surface two cells in front of each (dy = surface - door floor:
    * 0 is level with the ground; above 1 the door is sunk; below -2 it is hung over a drop), and the surface relief round the footprint.
    */
-  static void probe(ServerLevel level, String id, PoolElementStructurePiece pe, net.minecraft.world.level.levelgen.structure.BoundingBox bb) {
+  static void probe(ServerLevel level, String id, PoolElementStructurePiece pe, net.minecraft.world.level.levelgen.structure.BoundingBox bb, net.minecraft.world.level.levelgen.structure.BoundingBox whole) {
     var tpl = level.getStructureManager().get(net.minecraft.resources.Identifier.parse("noctis:" + id)).orElse(null);
     if (tpl == null) {
       System.out.println("NOCTIS PROBE " + id + " no single template");
@@ -220,6 +220,8 @@ final class CastleWalk {
         }
       }
     System.out.println(walk(level, id, fb, base));
+    if (whole != null && !GenScan.env("NOCTIS_WALK_WHOLE", "").equals("0"))        // phase 11: a dungeon-engine building is walked as a whole too (the start piece alone is a box inside it: its rooms are entered from the tiles round it); NOCTIS_WALK_WHOLE=0 turns it off
+      System.out.println(walk(level, id + "+whole", whole, whole.minY() + 8));
     int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
     for (int x = fb.minX() - 4; x <= fb.maxX() + 4; x += 4)
       for (int z = fb.minZ() - 4; z <= fb.maxZ() + 4; z += 4) {
@@ -418,11 +420,23 @@ final class CastleWalk {
     if (OLD) return passOld(level, pos);
     var st = level.getBlockState(pos);
     String d = st.getBlock().getDescriptionId();
-    if (d.contains("iron_door") || d.contains("iron_trapdoor")) return false;                      // phase 10: an iron door needs redstone, it is not a way through
+    if (d.contains("iron_door") || d.contains("iron_trapdoor")) return pressNear(level, pos);       // phase 10: an iron door needs redstone; phase 11: a button, lever or plate within two cells is that redstone (the castle's treasury doors)
     if (st.is(net.minecraft.tags.BlockTags.DOORS) || st.is(net.minecraft.tags.BlockTags.FENCE_GATES) || st.is(net.minecraft.tags.BlockTags.TRAPDOORS) || d.contains("door") || d.contains("gate") || d.contains("hatch") || d.contains("portcullis"))
       return level.getFluidState(pos).isEmpty();
     if (st.is(net.minecraft.tags.BlockTags.CLIMBABLE) || d.contains("ladder")) return level.getFluidState(pos).isEmpty();                    // a ladder rung is a place to be (its collision plate is a hand hold, not a wall)
     return !hitsBody(st.getCollisionShape(level, pos)) && level.getFluidState(pos).isEmpty();
+  }
+
+  /** A button, a lever or a pressure plate within two cells of pos: whoever stands at an iron door can open it. */
+  static boolean pressNear(ServerLevel level, BlockPos pos) {
+    var mp = new BlockPos.MutableBlockPos();
+    for (int dx = -2; dx <= 2; dx++)
+      for (int dy = -2; dy <= 2; dy++)
+        for (int dz = -2; dz <= 2; dz++) {
+          var st = level.getBlockState(mp.set(pos.getX() + dx, pos.getY() + dy, pos.getZ() + dz));
+          if (st.is(net.minecraft.tags.BlockTags.BUTTONS) || st.is(net.minecraft.world.level.block.Blocks.LEVER) || st.is(net.minecraft.tags.BlockTags.PRESSURE_PLATES)) return level.getFluidState(pos).isEmpty();
+        }
+    return false;
   }
 
   /** The collision shape meets the body of a player standing in the middle of the cell (0.6 wide). A plate on a wall, a rail or a thin pole to one side does not. */
@@ -543,7 +557,11 @@ final class CastleWalk {
                 int np = 0;
                 for (var pp : st.getPieces()) { np++; var b2 = pp.getBoundingBox(); System.out.println("NOCTIS PIECE " + b2.minX() + "," + b2.minY() + "," + b2.minZ() + " to " + b2.maxX() + "," + b2.maxY() + "," + b2.maxZ()); }
                 System.out.println("NOCTIS PIECES " + np);
-                if (GenScan.env("NOCTIS_NATURAL_PROBE", "").equals("1")) probe(level, want, pe, bb);
+                net.minecraft.world.level.levelgen.structure.BoundingBox whole = null;         // phase 11: the boxes of the pool pieces only (the carve and fill pieces of Grounded are not the building)
+                for (var pp : st.getPieces()) if (pp instanceof PoolElementStructurePiece) whole = whole == null ? pp.getBoundingBox() : new net.minecraft.world.level.levelgen.structure.BoundingBox(
+                    Math.min(whole.minX(), pp.getBoundingBox().minX()), Math.min(whole.minY(), pp.getBoundingBox().minY()), Math.min(whole.minZ(), pp.getBoundingBox().minZ()),
+                    Math.max(whole.maxX(), pp.getBoundingBox().maxX()), Math.max(whole.maxY(), pp.getBoundingBox().maxY()), Math.max(whole.maxZ(), pp.getBoundingBox().maxZ()));
+                if (GenScan.env("NOCTIS_NATURAL_PROBE", "").equals("1")) probe(level, want, pe, bb, whole);
                 if (GenScan.env("NOCTIS_WATER_PROBE", "").equals("1")) {
                   int nw = 0, ns = 0, nIn = 0;
                   var mp = new BlockPos.MutableBlockPos();

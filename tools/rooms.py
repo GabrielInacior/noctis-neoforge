@@ -600,7 +600,11 @@ def hang_light(z, x, zz, drop=None, big=False):
             t.put(x, top - 4, zz, B(z.P['chandelier'], 'north'))
             return True
         return False
-    drop = drop if drop is not None else min(top - z.y - 3, 3)
+    # z.y is the floor row, so a body stands in z.y+1 and z.y+2 and a hanging lantern (its body starts a sixteenth above the bottom of its cell) at z.y+2
+    # stops a 1-wide passage and hits the head of a player walking under it: with room to spare it hangs at z.y+3 or higher (a space with less than that gets no hanging lamp)
+    if top - z.y < 4:
+        return False        # a 3-high space (a doorway, a low passage): the lamp would hang at head height, the lamp-post pass of dungeon_dress lights it instead
+    drop = drop if drop is not None else max(min(top - z.y - 4, 3), 0)
     for yy in range(top - 1, top - 1 - max(drop, 0), -1):
         if not isair(t.at(x, yy, zz)):
             return False

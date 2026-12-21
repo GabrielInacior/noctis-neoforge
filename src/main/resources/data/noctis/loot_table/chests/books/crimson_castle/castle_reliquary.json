@@ -70,82 +70,34 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "The Cellar and the Candles",
+         "title": "Left at the Gatehouse",
          "author": "",
          "generation": 1,
          "pages": [
           {
-           "translate": "noctis.misc.castle.vol.cellar.1"
+           "translate": "noctis.misc.castle.vol.silver.1"
           },
           {
-           "translate": "noctis.misc.castle.vol.cellar.2"
+           "translate": "noctis.misc.castle.vol.silver.2"
           },
           {
-           "translate": "noctis.misc.castle.vol.cellar.3"
+           "translate": "noctis.misc.castle.vol.silver.3"
           },
           {
-           "translate": "noctis.misc.castle.vol.cellar.4"
+           "translate": "noctis.misc.castle.vol.silver.4"
           },
           {
-           "translate": "noctis.misc.castle.vol.cellar.5"
-          },
-          {
-           "translate": "noctis.misc.castle.vol.cellar.6"
+           "translate": "noctis.misc.castle.vol.silver.5"
           }
          ]
         },
         "minecraft:custom_name": {
-         "translate": "noctis.misc.castle.vol.cellar.title",
+         "translate": "noctis.misc.castle.vol.silver.title",
          "italic": false
         },
         "minecraft:lore": [
          {
-          "translate": "noctis.misc.castle.vol.cellar.by",
-          "italic": false,
-          "color": "gray"
-         }
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:written_book",
-     "weight": 1,
-     "functions": [
-      {
-       "function": "minecraft:set_components",
-       "components": {
-        "minecraft:written_book_content": {
-         "title": "The Oratory Hours",
-         "author": "",
-         "generation": 1,
-         "pages": [
-          {
-           "translate": "noctis.misc.castle.vol.oratory.1"
-          },
-          {
-           "translate": "noctis.misc.castle.vol.oratory.2"
-          },
-          {
-           "translate": "noctis.misc.castle.vol.oratory.3"
-          },
-          {
-           "translate": "noctis.misc.castle.vol.oratory.4"
-          },
-          {
-           "translate": "noctis.misc.castle.vol.oratory.5"
-          }
-         ]
-        },
-        "minecraft:custom_name": {
-         "translate": "noctis.misc.castle.vol.oratory.title",
-         "italic": false
-        },
-        "minecraft:lore": [
-         {
-          "translate": "noctis.misc.castle.vol.oratory.by",
+          "translate": "noctis.misc.castle.vol.silver.by",
           "italic": false,
           "color": "gray"
          }
@@ -191,6 +143,51 @@
         "minecraft:lore": [
          {
           "translate": "noctis.misc.castle.vol.letters.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Herald's Thursday",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.castle.vol.herald.1"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.herald.2"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.herald.3"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.herald.4"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.herald.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.castle.vol.herald.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.castle.vol.herald.by",
           "italic": false,
           "color": "gray"
          }
