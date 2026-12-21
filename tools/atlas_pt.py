@@ -136,6 +136,14 @@ PT.update({k:v for k,v in PT_OLD.items() if k not in PT})
 # lines that are the same word in both languages but must exist in the file
 RAW={'noctis.t.nether.b5ed296386':'Nether','noctis.ui.atlas.compass.n':'N','noctis.ui.atlas.compass.s':'S','noctis.ui.atlas.compass.e':'L','noctis.ui.atlas.compass.w':'O'}
 
+# the names of the keys in the Controls screen (not found by the scan of the sources: the game reads them by key)
+KEYS={'key.noctis.compass':('Show or hide the compass','Mostrar ou ocultar a bússola'),
+ 'key.noctis.map':('Open the world map','Abrir o mapa do mundo'),
+ 'key.noctis.waypoint':('Waypoint where you stand','Ponto de referência onde você está'),
+ 'key.noctis.atlas_options':('Options of the compass and the map','Opções da bússola e do mapa')}
+
+PT_NEW={'Icon style': 'Estilo dos ícones', 'Skyrim (white)': 'Skyrim (branco)', 'Coloured': 'Colorido', 'Colour dot under waypoints': 'Ponto de cor sob os pontos de referência', 'A stronghold of the vampire courts': 'Uma fortaleza das cortes vampíricas', 'A den of the werewolf clans': 'Uma toca dos clãs de lobisomens', 'A post of the hunter orders': 'Um posto das ordens de caçadores', 'The arena of a boss': 'A arena de um chefe', 'A quest you do not follow': 'Uma missão que você não segue', 'A quest ready to hand in': 'Uma missão pronta para entregar', 'A lesser Nemesis (rank 1 or 2)': 'Um Nêmese menor (posto 1 ou 2)', 'A great Nemesis (rank 5 or 6)': 'Um grande Nêmese (posto 5 ou 6)', 'Compass and map options': 'Opções da bússola e do mapa', 'Compass': 'Bússola', 'Show the compass': 'Mostrar a bússola', 'Position': 'Posição', 'Top': 'Em cima', 'Bottom': 'Embaixo', 'Width': 'Largura', 'Opacity': 'Opacidade', 'Distances': 'Distâncias', 'Off': 'Desligado', 'Followed quest': 'Missão seguida', 'Every marker': 'Todos os marcadores', 'Blood Level': 'Nível de Sangue', 'Right of the strip': 'À direita da faixa', 'Left of the strip': 'À esquerda da faixa', 'The compass shows': 'A bússola mostra', 'Quest places': 'Lugares de missões', 'Discovered places': 'Lugares descobertos', 'Places at once': 'Lugares ao mesmo tempo', 'The Nemesis you track': 'O Nêmese que você rastreia', 'Your waypoints': 'Seus pontos de referência', 'Where you fell, your bed': 'Onde você caiu, sua cama', 'The Discovered line': 'A linha "Descoberto"', 'Title when a place is found': 'Título ao achar um lugar', 'In the world': 'No mundo', 'Waypoint beacons': 'Faróis dos pontos de referência', 'Beacons at once': 'Faróis ao mesmo tempo', 'Beacons fade out by': 'Faróis somem até', 'Keep the vanilla bars': 'Manter as barras originais', 'Hide the experience bar': 'Ocultar a barra de experiência', 'Map': 'Mapa', 'Quality': 'Qualidade', 'Low': 'Baixa', 'Medium': 'Média', 'High': 'Alta', 'Names': 'Nomes', 'Few': 'Poucos', 'Normal': 'Normal', 'Many': 'Muitos', 'Terrain memory': 'Memória do terreno', 'Disk cache': 'Cache em disco', 'Grid at the start': 'Grade ao abrir', 'Fog of war at the start': 'Névoa ao abrir', 'Key hints bar': 'Barra de dicas de teclas', 'Open the side panel': 'Abrir o painel lateral', 'Keys (change them in Controls)': 'Teclas (mude em Controles)', 'Open the map': 'Abrir o mapa', 'Show or hide the compass': 'Mostrar ou ocultar a bússola', 'Waypoint where you stand': 'Ponto onde você está', 'These options': 'Estas opções', 'Restore the defaults': 'Restaurar o padrão', 'Done': 'Pronto', 'Options of the compass and the map (P)': 'Opções da bússola e do mapa (P)', 'P: options of the compass and the map': 'P: opções da bússola e do mapa'}
+
 def main():
  en=json.load(open(LANG/'en_us.json',encoding='utf8'))
  pt=json.load(open(LANG/'pt_br.json',encoding='utf8'))
@@ -148,6 +156,18 @@ def main():
    if k in en:by_key[k]=tr;found=True
   if not found:print('no English key for',repr(text))
  by_key.update(RAW)
+ for text,tr in PT_NEW.items():
+  for lead in ('',):
+   k=i18n.key(text)
+   if k in en:
+    if k not in pt:by_key[k]=tr
+    elif pt[k]!=tr:print('kept existing',repr(text),'->',repr(pt[k]))
+   else:print('no English key for',repr(text))
+ for k,(e,p) in KEYS.items():
+  by_key[k]=p
+  if en.get(k)!=e:
+   en[k]=e
+   (LANG/'en_us.json').write_text(json.dumps(dict(sorted(en.items())),ensure_ascii=False,indent=2)+'\n',encoding='utf8')
  n=0
  for k,v in by_key.items():
   if pt.get(k)!=v:pt[k]=v;n+=1

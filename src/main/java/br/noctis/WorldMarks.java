@@ -29,12 +29,16 @@ final class WorldMarks {
   private static int seen = -1;
   private static final int[] taken = new int[MAX];
 
+  private static int fadeFrom = FADE_FROM, fadeTo = FADE_TO;
+
   static boolean profile;
   static long profFrames, profNanos;
 
   static void draw(GuiGraphicsExtractor g, DeltaTracker delta) {
     var mc = Minecraft.getInstance();
-    if (mc.player == null || mc.level == null || mc.screen != null || mc.options.hideGui || !AtlasConfig.worldMarks() || mc.getCameraEntity() != mc.player) return;
+    // the setting is the first test: with the beacons off (the default) a frame costs this one read
+    if (!AtlasConfig.worldMarks()) return;
+    if (!AtlasOptions.beaconsActive(true, mc.player != null && mc.level != null, mc.screen != null, mc.options.hideGui, mc.getCameraEntity() == mc.player)) return;
     long t0 = profile ? System.nanoTime() : 0;
     long now = mc.level.getGameTime();
     if (now - refreshed >= 4 || now < refreshed || AtlasClient.rev() != seen) refresh(mc, now);
@@ -49,6 +53,8 @@ final class WorldMarks {
     refreshed = now;
     seen = AtlasClient.rev();
     n = 0;
+    fadeTo = AtlasOptions.clampFade(AtlasConfig.worldMarksFade());
+    fadeFrom = AtlasOptions.fadeFrom(fadeTo);
     int cap = Math.min(AtlasConfig.worldMarksMax(), MAX);
     if (cap <= 0) return;
     int d = Atlas.dim(mc.level);
@@ -101,9 +107,14 @@ final class WorldMarks {
 
   /** The opacity of a marker by distance: whole up to {@link #FADE_FROM} blocks, faint (about a quarter) from {@link #FADE_TO}. Pure. */
   static int fade(int dist) {
-    if (dist <= FADE_FROM) return 255;
-    if (dist >= FADE_TO) return 64;
-    return 255 - (dist - FADE_FROM) * (255 - 64) / (FADE_TO - FADE_FROM);
+    return fade(dist, FADE_FROM, FADE_TO);
+  }
+
+  /** The same with the faintest distance of the setting ({@link AtlasConfig#worldMarksFade()}; the fade starts at {@link AtlasOptions#fadeFrom}). */
+  static int fade(int dist, int from, int to) {
+    if (dist <= from) return 255;
+    if (dist >= to) return 64;
+    return 255 - (dist - from) * (255 - 64) / (to - from);
   }
 
   private static void add(double wx, double wy, double wz, int ic, int col, String label, double px, double pz, boolean q) {
@@ -169,7 +180,7 @@ final class WorldMarks {
     for (int i = 0; i < n; i++) {
       if (px[i] == Integer.MIN_VALUE) continue;
       int sx = px[i], sy = py[i];
-      int alpha = (dist[i] < 12 ? 120 + dist[i] * 10 : 255) * fade(dist[i]) / 255;
+      int alpha = (dist[i] < 12 ? 120 + dist[i] * 10 : 255) * fade(dist[i], fadeFrom, fadeTo) / 255;
       // the beam: from the spot up to the icon, fading upward
       if (project(x[i] - ex, y[i] - ey, z[i] - ez, yaw, pitch, fov, w, h, b)) {
         int by = Math.round(b[1]);
@@ -181,7 +192,7 @@ final class WorldMarks {
     // the name and the distance, below the icon, for the one marker nearest the middle of the view only (the others stay clean); the plate covers the beam
     if (label >= 0) {
       int sx = px[label], sy = py[label];
-      int alpha = fade(dist[label]);
+      int alpha = fade(dist[label], fadeFrom, fadeTo);
       int tw = Math.max(font.width(name[label]), font.width(far[label]));
       int y0 = sy + CompassHud.CS / 2 + 3;
       g.fill(sx - tw / 2 - 4, y0, sx + tw / 2 + 4, y0 + 24, CompassMath.withAlpha(0xff120d0a, Math.min(alpha, 0xc0)));

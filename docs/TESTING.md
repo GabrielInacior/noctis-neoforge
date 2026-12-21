@@ -66,6 +66,13 @@
 - [ ] Spam a power key and a cheap art for 30 seconds with four players: no TPS drop, no particle storm.
 - [ ] Multiplayer: another player sees the effects and the shake only when near.
 - [ ] After merging wt/might and the `Bloodline.java` edits of POWERS section 8: Nightblade signature with nothing in sight dashes; the Strigoi bat sigil and the Dawn lance scale with the hook.
+## Atlas 4: place names, options, compact compass (21/12/2026, branch wt/atlas)
+
+- **Implemented and passing (GameTest, required `pactos`):** `AtlasPlacesTest` (merge of the atlas list with the names: nearest pair gets the name, no duplicates, a named place the atlas lacks is added; `TileRetry` back-off and cap; the eviction rule; beacon fade), `AtlasOptionsTest` (defaults, clamps of width and opacity, the compass and beacon gates for all 32 combinations, fade distances, castle icons by culture, boss and Nemesis tiers, both icon sheets have one distinct cell per icon), `AtlasCompassTest` (12 px strip, tick lengths), `AtlasTest` (discovery within 128 blocks is the same place).
+- **Observed (capture client, natural seed 7):** the options screen at GUI scales 1, 2 and 3, compass at the top and at the bottom, English and Portuguese (`docs/gallery/atlas-options-*.png`); the compact compass at scales 1 to 3; the map at scales 1 to 3 in both languages; counters with the compass off (0 frames, 0 beacon frames) and on.
+- **Skyrim style compass (observed, capture client):** white pictograms over snow and in a deepslate room at GUI scales 1 to 3, coloured style, waypoint dot (`docs/gallery/atlas-compass-*.png`); a default check in `AtlasOptionsTest`. **To test by a person:** the style switch in the options screen with the compass live, the dim grey of unfollowed quests on snow, a waypoint with a chosen colour and the dot option, night and nether lighting.
+- **To test by a person:** the options from the pause menu and the Mods screen; rebinding the options key; every switch with the compass behind it; a very narrow window with the options screen; the beacons with a real camera in third person; the plates and the coloured pictures at GUI scales 1 to 3 on a dense town; `vanillaBars` on a server that has players (the locator bar must come back); multiplayer; the key names in Controls.
+
 ## Atlas 3: block map, waypoints, filters (20/12/2026, branch wt/atlas)
 
 - **Implemented and passing (GameTest, required `pactos`):** `AtlasTest` waypoint rules (add, clean names, refuse near duplicates, cap 64, edit, hide, here, delete, rate limit 8 a second, death mark), filters, MarkList/MarkAct/Info codec round trips, save and load of marks; `AtlasMapTest` block mesh (columns, terrace walls, water ranges, LOD steps, seams, store, bench).

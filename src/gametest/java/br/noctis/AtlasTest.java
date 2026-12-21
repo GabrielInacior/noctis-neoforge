@@ -52,6 +52,7 @@ final class AtlasTest {
       AtlasCompassTest.run();
       AtlasMapTest.run(test);
       AtlasPlacesTest.run();
+      AtlasOptionsTest.run();
     } catch (RuntimeException e) {
       check(false, "The Atlas test threw " + e);
       LOG.error("[AtlasTest] exception", e);
@@ -389,7 +390,7 @@ final class AtlasTest {
   // ------------------------------------------------------------------ the settings
 
   static void settings() {
-    check(AtlasConfig.COMPASS.getDefault() && AtlasConfig.COMPASS_PLACE.getDefault() == AtlasConfig.Place.TOP && AtlasConfig.COMPASS_WIDTH.getDefault() == 300 && AtlasConfig.COMPASS_LOCATIONS.getDefault() == 3, "The compass defaults");
+    check(AtlasConfig.COMPASS.getDefault() && AtlasConfig.COMPASS_PLACE.getDefault() == AtlasConfig.Place.TOP && AtlasConfig.COMPASS_WIDTH.getDefault() == 34 && AtlasConfig.COMPASS_LOCATIONS.getDefault() == 3, "The compass defaults");
     check(AtlasConfig.MAP_QUALITY.getDefault() == AtlasConfig.Quality.MEDIUM && AtlasConfig.MAP_CACHE_MB.getDefault() == 64 && AtlasConfig.MAP_DISK_MB.getDefault() == 128 && AtlasConfig.DISCOVERY_LINE.getDefault(), "The map defaults");
   }
 }

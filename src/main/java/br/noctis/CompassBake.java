@@ -10,7 +10,7 @@ final class CompassBake {
   private CompassBake() {}
 
   static final int W = CompassMath.TEX_W, H = CompassMath.HEIGHT;
-  static final int TICK = 0xffd8ccbc, LETTER = 0xfff6ead8, SHADOW = 0xb4060309;
+  static final int TICK = 0xffd0d0d0, LETTER = 0xfff2f2f2, SHADOW = 0xb4000000;
 
   private static final String[][] BIG = {
     {"X...X", "XX..X", "XX..X", "X.X.X", "X..XX", "X..XX", "X...X"}, // N
@@ -43,7 +43,7 @@ final class CompassBake {
     // ticks: every 5 degrees, longer every 15 and again every 45; the four points have letters instead
     for (int yaw = 0; yaw < 360; yaw += 5) {
       if (yaw % 90 == 0) continue;
-      int len = yaw % 45 == 0 ? 7 : yaw % 15 == 0 ? 5 : 3, a = yaw % 45 == 0 ? 255 : yaw % 15 == 0 ? 210 : 140;
+      int len = yaw % 45 == 0 ? 5 : yaw % 15 == 0 ? 3 : 2, a = yaw % 45 == 0 ? 255 : yaw % 15 == 0 ? 210 : 140;
       for (int rep = 0; rep < 2; rep++) {
         int x = yaw * CompassMath.PPD + rep * CompassMath.TURN;
         for (int dy = 0; dy < len; dy++) put(px, x, H - 2 - dy, TICK & 0xffffff | a << 24);
@@ -56,8 +56,8 @@ final class CompassBake {
       if (g < 0) g = i == 0 ? 2 : i == 1 ? 3 : i == 2 ? 0 : 1;
       for (int rep = 0; rep < 2; rep++) {
         int cx = i * 90 * CompassMath.PPD + rep * CompassMath.TURN;
-        glyph(px, BIG[g], cx - 2, 2, true);
-        for (int dy = 0; dy < 3; dy++) put(px, cx, H - 2 - dy, TICK);
+        glyph(px, BIG[g], cx - 2, 1, true);
+        for (int dy = 0; dy < 2; dy++) put(px, cx, H - 2 - dy, TICK);
       }
     }
     // the points in between, two small letters each: NE, SE, SW, NW at yaw 225, 315, 45, 135
@@ -68,8 +68,8 @@ final class CompassBake {
       if (a < 0 || b < 0) continue;
       for (int rep = 0; rep < 2; rep++) {
         int cx = yaws[i] * CompassMath.PPD + rep * CompassMath.TURN;
-        glyph(px, SMALL[a], cx - 4, 2, true);
-        glyph(px, SMALL[b], cx, 2, true);
+        glyph(px, SMALL[a], cx - 4, 1, true);
+        glyph(px, SMALL[b], cx, 1, true);
       }
     }
     return px;

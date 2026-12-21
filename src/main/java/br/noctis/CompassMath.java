@@ -12,7 +12,7 @@ final class CompassMath {
   /** Pixels to the degree on the baked strip, and pixels in one full turn. */
   static final int PPD = 2, TURN = 360 * PPD;
   /** The widest strip the settings allow; the baked picture holds a turn plus this many pixels so a view never needs a second blit at the seam. */
-  static final int MAX_WIDTH = 560, TEX_W = TURN + MAX_WIDTH, HEIGHT = 15;
+  static final int MAX_WIDTH = 560, TEX_W = TURN + MAX_WIDTH, HEIGHT = 12;
 
   /** A yaw wrapped to [0, 360). */
   static float wrap360(float a) {

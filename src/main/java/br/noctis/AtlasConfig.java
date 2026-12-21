@@ -28,7 +28,28 @@ final class AtlasConfig {
       B.comment("TOP puts the compass at the top centre (it moves down under the boss bars); BOTTOM puts it just above the hotbar.").defineEnum("compassPlace", Place.TOP);
 
   static final ModConfigSpec.IntValue COMPASS_WIDTH =
-      B.comment("Width of the compass strip in GUI pixels (it shrinks on a narrow window).").defineInRange("compassWidth", 300, 160, 560);
+      B.comment("Width of the compass strip as a percent of the screen width (it stays between 140 and 560 GUI pixels).").defineInRange("compassWidth", 34, 15, 70);
+
+  static final ModConfigSpec.IntValue COMPASS_OPACITY =
+      B.comment("How solid the compass is, in percent. 100 is whole, 25 lets the world show through.").defineInRange("compassOpacity", 100, 25, 100);
+
+  static final ModConfigSpec.EnumValue<AtlasOptions.Distances> COMPASS_DISTANCES =
+      B.comment("Distance under the compass markers: OFF, FOCUS (only the followed quest, the default) or ALL (every marker).").defineEnum("compassDistances", AtlasOptions.Distances.FOCUS);
+
+  static final ModConfigSpec.BooleanValue COMPASS_QUESTS = B.comment("Show quest places on the compass.").define("compassQuests", true);
+  static final ModConfigSpec.BooleanValue COMPASS_PLACES = B.comment("Show the nearest discovered places on the compass.").define("compassPlaces", true);
+  static final ModConfigSpec.BooleanValue COMPASS_NEMESIS = B.comment("Show the tracked Nemesis on the compass.").define("compassNemesis", true);
+  static final ModConfigSpec.BooleanValue COMPASS_MARKS = B.comment("Show your waypoints on the compass.").define("compassWaypoints", true);
+  static final ModConfigSpec.BooleanValue COMPASS_DEATH = B.comment("Show the place where you fell and your bed on the compass.").define("compassDeath", true);
+
+  static final ModConfigSpec.EnumValue<AtlasOptions.Style> COMPASS_STYLE =
+      B.comment("Compass icons: SKYRIM (the default) draws white and pale grey pictograms told apart by shape and brightness, COLOURED tints them with the colour of the group, house or waypoint.").defineEnum("compassStyle", AtlasOptions.Style.SKYRIM);
+
+  static final ModConfigSpec.BooleanValue COMPASS_DOT =
+      B.comment("In the SKYRIM style, a tiny dot in the colour you chose under each waypoint on the compass. Off by default for the strict white look.").define("compassWaypointDot", false);
+
+  static final ModConfigSpec.EnumValue<AtlasOptions.Side> BLOOD_LEVEL =
+      B.comment("The Blood Level readout beside the compass: RIGHT, LEFT or OFF.").defineEnum("bloodLevel", AtlasOptions.Side.RIGHT);
 
   static final ModConfigSpec.IntValue COMPASS_LOCATIONS =
       B.comment("How many discovered places the compass shows at once, the nearest first. The followed quest and the tracked Nemesis are always shown.").defineInRange("compassLocations", 3, 0, 8);
@@ -49,10 +70,19 @@ final class AtlasConfig {
       B.comment("Most disk the explored terrain may take per world, in megabytes. The oldest region files go first.").defineInRange("mapDiskMb", 128, 8, 2048);
 
   static final ModConfigSpec.BooleanValue WORLD_MARKS =
-      B.comment("Show your waypoints in the world: a small marker with the name and the distance floating where each one is, and a thin beam.").define("worldMarks", true);
+      B.comment("Show your waypoints in the world: a small marker with the name and the distance floating where each one is, and a thin beam. Off by default (the compass already shows them); it costs nothing while off.").define("worldMarks", false);
 
   static final ModConfigSpec.IntValue WORLD_MARKS_MAX =
       B.comment("Most waypoints drawn in the world at once, the nearest first (the strict budget of the markers).").defineInRange("worldMarksMax", 6, 1, 16);
+
+  static final ModConfigSpec.IntValue WORLD_MARKS_FADE =
+      B.comment("Distance in blocks where the markers in the world are faintest (they start to fade a sixth of the way).").defineInRange("worldMarksFade", 1500, 300, 5000);
+
+  static final ModConfigSpec.BooleanValue VANILLA_BARS =
+      B.comment("Leave the vanilla locator bar and experience bar exactly as the game draws them (the Skyrim style compass stays on its own).").define("vanillaBars", false);
+
+  static final ModConfigSpec.EnumValue<AtlasOptions.Declutter> MAP_LABELS =
+      B.comment("How many names the map writes: FEW, NORMAL or MANY. The name under the pointer is always written.").defineEnum("mapLabels", AtlasOptions.Declutter.NORMAL);
 
   static final ModConfigSpec.BooleanValue MAP_HINTS =
       B.comment("Show the line of keyboard shortcuts at the bottom of the world map (the H key flips it).").define("mapHints", true);
@@ -83,7 +113,7 @@ final class AtlasConfig {
     try {
       return WORLD_MARKS.get();
     } catch (IllegalStateException | NullPointerException e) {
-      return true;
+      return false;
     }
   }
 
@@ -169,11 +199,59 @@ final class AtlasConfig {
     }
   }
 
+  /** The strip's width setting, a percent of the screen. */
   static int width() {
+    return get(COMPASS_WIDTH, 34);
+  }
+
+  static int opacity() {
+    return get(COMPASS_OPACITY, 100);
+  }
+
+  static AtlasOptions.Distances distances() {
+    return get(COMPASS_DISTANCES, AtlasOptions.Distances.FOCUS);
+  }
+
+  static AtlasOptions.Style style() {
+    return get(COMPASS_STYLE, AtlasOptions.Style.SKYRIM);
+  }
+
+  static boolean dot() {
+    return get(COMPASS_DOT, false);
+  }
+
+  static AtlasOptions.Side bloodLevel() {
+    return get(BLOOD_LEVEL, AtlasOptions.Side.RIGHT);
+  }
+
+  static AtlasOptions.Declutter labels() {
+    return get(MAP_LABELS, AtlasOptions.Declutter.NORMAL);
+  }
+
+  static int worldMarksFade() {
+    return get(WORLD_MARKS_FADE, 1500);
+  }
+
+  static boolean vanillaBars() {
+    return get(VANILLA_BARS, false);
+  }
+
+  /** A setting's value, or the default while the settings are not loaded. */
+  static <T> T get(ModConfigSpec.ConfigValue<T> v, T dflt) {
     try {
-      return COMPASS_WIDTH.get();
+      return v.get();
     } catch (IllegalStateException | NullPointerException e) {
-      return 300;
+      return dflt;
+    }
+  }
+
+  /** Writes a setting and saves it; the value takes effect at once (nothing caches it but {@link #filters()}). */
+  static <T> void put(ModConfigSpec.ConfigValue<T> v, T value) {
+    try {
+      v.set(value);
+      v.save();
+    } catch (IllegalStateException | NullPointerException e) {
+      // settings not loaded
     }
   }
 

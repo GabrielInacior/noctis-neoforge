@@ -284,7 +284,7 @@ final class MapScreen extends Screen {
       boolean big = p.type() != Waypoints.Type.SITE;
       int color = p.color() != 0 ? p.color() : CompassHud.defaultColor(p.type());
       boolean followed = p.type() == Waypoints.Type.QUEST && st.follows().contains(p.id());
-      var m = new Marker(p.type(), p.icon(), big, p.x() + .5, y, p.z() + .5, p.dim(), color, p.label().getString(), p.sub().getString(), p.radius(), p.age(), 0, p.id(), followed, true, p.owner() + 1);
+      var m = new Marker(p.type(), p.type() == Waypoints.Type.QUEST && p.icon() == Atlas.I_QUEST && !followed ? Atlas.I_QUEST_OFF : p.icon(), big, p.x() + .5, y, p.z() + .5, p.dim(), color, p.label().getString(), p.sub().getString(), p.radius(), p.age(), 0, p.id(), followed, true, p.owner() + 1);
       if (p.type() == Waypoints.Type.QUEST) questAt.put(p.id(), m);
       if (p.dim() != dim) continue;
       if (p.type() == Waypoints.Type.QUEST) {
@@ -307,7 +307,7 @@ final class MapScreen extends Screen {
         if (line >= 0) color = 0xff000000 | Bloodline.LINES[line].hue();
         sub.insert(0, TC.s("Seat of an Elder") + (sub.isEmpty() ? "" : "  -  "));
       }
-      var m = new Marker(Waypoints.Type.SITE, Atlas.icon(place.kind()), false, site.x() + .5, groundAt(site.x(), site.z()), site.z() + .5, dim, color, site.name().getString(), sub.toString(), 0, 0, AtlasPlaces.rank(place), "", false, true, owner);
+      var m = new Marker(Waypoints.Type.SITE, Atlas.iconFor(place, AtlasFilter.realmOf(owner)), false, site.x() + .5, groundAt(site.x(), site.z()), site.z() + .5, dim, color, site.name().getString(), sub.toString(), 0, 0, AtlasPlaces.rank(place), "", false, true, owner);
       if (keep(m, query)) markers.add(m);
     }
     for (var mk : AtlasClient.marks) {
@@ -629,7 +629,9 @@ final class MapScreen extends Screen {
    */
   private void labels(GuiGraphicsExtractor g) {
     if (cam.dist > (flat ? 1500 : 1000) || markers.isEmpty()) return;
-    int minRank = cam.dist > (flat ? 900 : 620) ? 62 : cam.dist > (flat ? 520 : 380) ? 44 : 0;
+    var detail = AtlasConfig.labels();
+    int minRank = Math.max(0, (cam.dist > (flat ? 900 : 620) ? 62 : cam.dist > (flat ? 520 : 380) ? 44 : 0) + detail.rankShift);
+    if (cam.dist <= (flat ? 520 : 380) && detail.rankShift > 0) minRank = 0;
     int nc = 0;
     for (int i = 0; i < markers.size() && nc < cand.length; i++) {
       var m = markers.get(i);
@@ -643,11 +645,11 @@ final class MapScreen extends Screen {
     }
     java.util.Arrays.sort(cand, 0, nc);
     int n = 0, shown = 0;
-    for (int c = 0; c < nc && shown < 18; c++) {
+    for (int c = 0; c < nc && shown < detail.labels; c++) {
       int i = (int) (cand[c] & 0x3fff);
       var m = markers.get(i);
       if (!at(m, pt)) continue;
-      int w = font.width(m.label()), r = m.big() ? 9 : 7, cx = Math.round(pt[0]), cy = Math.round(pt[1]) - 4;
+      int w = font.width(m.label()), r = Atlas.art(m.icon()) >= 0 ? 11 : m.big() ? 9 : 7, cx = Math.round(pt[0]), cy = Math.round(pt[1]) - 4;
       // the right of the icon, then the left, then above
       int placed = -1, bx = 0, by = 0;
       for (int tryAt = 0; tryAt < 3 && placed < 0; tryAt++) {
@@ -701,6 +703,12 @@ final class MapScreen extends Screen {
   }
 
   private void icon(GuiGraphicsExtractor g, boolean big, int ic, int cx, int cy, int tint, boolean lit, boolean pinned) {
+    int art = Atlas.art(ic);
+    if (art >= 0) {
+      if (lit) g.fill(cx - 10, cy - 10, cx + 10, cy + 10, pinned ? 0x70ffd86a : 0x60ffffff);
+      MapUi.art(g, art, cx, cy, tint);
+      return;
+    }
     int cell = big ? CompassHud.CB : CompassHud.CS;
     int x = cx - cell / 2, y = cy - cell / 2;
     if (lit) g.fill(x - 2, y - 2, x + cell + 2, y + cell + 2, pinned ? 0x70ffd86a : 0x60ffffff);
@@ -708,6 +716,11 @@ final class MapScreen extends Screen {
   }
 
   // ------------------------------------------------------------------ the chrome
+
+  /** Opens the options; closing them comes back to the map. */
+  private void options() {
+    minecraft.setScreen(new AtlasOptionsScreen(this));
+  }
 
   private int railY(int i) {
     return 30 + i * 23;
@@ -755,14 +768,21 @@ final class MapScreen extends Screen {
     search.setWidth(searchW - 14);
     search.setVisible(!editing);
     hits.add(new Hit(sx - 4, 6, searchW + 8, 18, () -> focus(search), null, TC.s("Search places, quests and waypoints (/)")));
+    // the options: a cog in the top left corner, left of the world tabs
+    boolean cogOver = mx >= 8 && mx < 28 && my >= 5 && my < 25;
+    MapUi.button(g, 8, 5, 20, 20, cogOver, false);
+    MapUi.glyphIn(g, MapUi.G_COG, 8, 5, 20, 20, cogOver ? INK : MUTED);
+    hits.add(new Hit(8, 5, 20, 20, this::options, null, TC.s("Options of the compass and the map (P)")));
     // ---- the rail of buttons on the left
     String[] tips = {TC.s("Quests (Q)"), TC.s("Filters (G)"), TC.s("Waypoints (W)"), TC.s("Legend (L)")};
     int[] glyphs = {MapUi.G_SCROLL, MapUi.G_FILTER, MapUi.G_FLAG, MapUi.G_BOOK};
+    int[] arts = {Atlas.A_QUESTS, Atlas.A_FILTER, -1, Atlas.A_LEGEND};
     for (int i = 0; i < 4; i++) {
       int y = railY(i);
       boolean over = mx >= 8 && mx < 28 && my >= y && my < y + 20;
       MapUi.button(g, 8, y, 20, 20, over, panelTab == i);
-      MapUi.glyphIn(g, glyphs[i], 8, y, 20, 20, panelTab == i ? GOLD : over ? INK : MUTED);
+      if (arts[i] >= 0) MapUi.art(g, arts[i], 18, y + 10, 0);
+      else MapUi.glyphIn(g, glyphs[i], 8, y, 20, 20, panelTab == i ? GOLD : over ? INK : MUTED);
       if (i == P_FILTERS && AtlasFilter.changed(bits) > 0) {
         String n = Integer.toString(AtlasFilter.changed(bits));
         int bw = font.width(n) + 4;
@@ -806,7 +826,9 @@ final class MapScreen extends Screen {
   private void tool(GuiGraphicsExtractor g, int mx, int my, int x, int y, int glyph, boolean on, String tip, Runnable run) {
     boolean over = mx >= x && mx < x + 20 && my >= y && my < y + 20;
     MapUi.button(g, x, y, 20, 20, over, on);
-    MapUi.glyphIn(g, glyph, x, y, 20, 20, on ? GOLD : over ? INK : MUTED);
+    int art = glyph == MapUi.G_LOCATE ? Atlas.A_LOCATE : glyph == MapUi.G_ROSE ? Atlas.A_ROSE : -1;
+    if (art >= 0) MapUi.art(g, art, x + 10, y + 10, 0);
+    else MapUi.glyphIn(g, glyph, x, y, 20, 20, on ? GOLD : over ? INK : MUTED);
     hits.add(new Hit(x, y, 20, 20, run, null, tip));
   }
 
@@ -872,7 +894,7 @@ final class MapScreen extends Screen {
   private static String[] keyList() {
     return new String[] {
       TC.s("Drag: turn and tilt the map"), TC.s("Right-drag or arrows: move the map"), TC.s("Wheel, + and -: zoom"), TC.s("Click the map: new waypoint"), TC.s("Right-click: menu"), TC.s("B: waypoint where you stand"),
-      TC.s("T: top view, F: flat map"), TC.s("R: centre on you, A and D: turn"), TC.s("1 to 5: choose the world"), TC.s("/: search, Esc: clear it"), TC.s("Q, G, W, L: the panels, Tab: hide the panel"),
+      TC.s("T: top view, F: flat map"), TC.s("R: centre on you, A and D: turn"), TC.s("1 to 5: choose the world"), TC.s("/: search, Esc: clear it"), TC.s("Q, G, W, L: the panels, Tab: hide the panel"), TC.s("P: options of the compass and the map"),
       TC.s("H or F1: all the keys, Shift+H: show or hide the hints bar")
     };
   }
@@ -887,6 +909,7 @@ final class MapScreen extends Screen {
     int h = Math.min(height - 24, full);
     int x = (width - w) / 2, y = (height - h) / 2;
     MapUi.glass(g, x, y, w, h, false);
+    g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xf0120d16);
     g.text(font, TC.s("Keys"), x + 10, y + 7, GOLD, false);
     g.fill(x + 8, y + 18, x + w - 8, y + 19, 0xff4a3442);
     int view = h - 26, max = Math.max(0, full - 30 - view + 4);
@@ -1152,7 +1175,7 @@ final class MapScreen extends Screen {
         g.fill(tx, y + 4, tx + 4, y + 8, on ? tint : MapUi.alpha(tint, 90));
         tx += 8;
       }
-      g.text(font, MapUi.fit(font, label, x + w - tx - 2), tx, y + 3, on ? INK : DIM, false);
+      marquee(g, label, tx, y + 3, x + w - tx - 2, on ? INK : DIM, over, top, bottom);
       if (vh > 0) hits.add(new Hit(x - 2, vy, w + 4, vh, () -> setBits(AtlasFilter.flip(bits, bit)), null, ""));
     }
     return y + 15;
@@ -1215,9 +1238,15 @@ final class MapScreen extends Screen {
     int y0 = y, x = px + 8, w = pw - 16;
     Object[][] rows = {
       {Atlas.I_QUEST, 0xffffd86a, TC.s("A place a quest sends you to")},
+      {Atlas.I_QUEST_OFF, 0xffffd86a, TC.s("A quest you do not follow")},
+      {Atlas.I_QUEST_DONE, 0xff9cdeb2, TC.s("A quest ready to hand in")},
       {Atlas.I_AREA, 0xff8ac0ff, TC.s("An area to search or clear")},
       {Atlas.I_TOWN, 0xffe9d9b8, TC.s("Town or settlement")},
       {Atlas.I_CASTLE, 0xffe9d9b8, TC.s("Castle or stronghold")},
+      {Atlas.I_V_CASTLE, 0xffe0354f, TC.s("A stronghold of the vampire courts")},
+      {Atlas.I_W_DEN, 0xff9ccbef, TC.s("A den of the werewolf clans")},
+      {Atlas.I_H_POST, 0xffe3ad66, TC.s("A post of the hunter orders")},
+      {Atlas.I_BOSS, 0xffe9d9b8, TC.s("The arena of a boss")},
       {Atlas.I_CRYPT, 0xffe9d9b8, TC.s("Crypt or necropolis")},
       {Atlas.I_LAIR, 0xffe9d9b8, TC.s("Seat of an Elder or a lair")},
       {Atlas.I_DUNGEON, 0xffe9d9b8, TC.s("Dungeon, mine or forge")},
@@ -1225,7 +1254,9 @@ final class MapScreen extends Screen {
       {Atlas.I_CAMP, 0xffe9d9b8, TC.s("Camp or caravan")},
       {Atlas.I_SHRINE, 0xffe9d9b8, TC.s("Shrine or chapel")},
       {Atlas.I_RUIN, 0xffe9d9b8, TC.s("Ruin")},
+      {Atlas.I_NEM_LOW, 0xffe0354f, TC.s("A lesser Nemesis (rank 1 or 2)")},
       {Atlas.I_NEMESIS, 0xffe0354f, TC.s("A Nemesis, last seen here (the ring grows as the sighting ages)")},
+      {Atlas.I_NEM_HIGH, 0xffe0354f, TC.s("A great Nemesis (rank 5 or 6)")},
       {Atlas.I_DEATH, 0xffd8d0e0, TC.s("Where you fell")},
       {Atlas.I_BED, 0xff9ccbef, TC.s("Your bed or respawn point")},
       {Atlas.I_CUSTOM, 0xff6fe0c0, TC.s("Your own waypoint")},
@@ -1234,7 +1265,8 @@ final class MapScreen extends Screen {
     for (var r : rows) {
       int ic = (Integer) r[0], col = (Integer) r[1];
       var lines = font.split(Component.literal((String) r[2]), w - 22);
-      g.blit(RenderPipelines.GUI_TEXTURED, CompassHud.BIG, x, y, ic * CompassHud.CB, 0, CompassHud.CB, CompassHud.CB, CompassHud.SHEET_B, CompassHud.CB, col);
+      if (Atlas.art(ic) >= 0) MapUi.art(g, Atlas.art(ic), x + 8, y + 7, col);
+      else g.blit(RenderPipelines.GUI_TEXTURED, CompassHud.BIG, x, y, ic * CompassHud.CB, 0, CompassHud.CB, CompassHud.CB, CompassHud.SHEET_B, CompassHud.CB, col);
       int ty = y + (lines.size() == 1 ? 3 : 0);
       for (var l : lines) {
         g.text(font, l, x + 21, ty, MUTED, false);
@@ -1697,6 +1729,7 @@ final class MapScreen extends Screen {
         } else help = true;
       }
       case 290 -> help = true; // F1
+      case 80 -> options(); // P
       case 81 -> panel(P_QUESTS); // Q
       case 71 -> panel(P_FILTERS); // G
       case 87 -> panel(P_MARKS); // W

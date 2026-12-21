@@ -56,7 +56,7 @@ ALLOW.update('noctis.t.%s'%i for i in ("codex_aurorae.4e3b0d5f35 codex_lupinus.f
 # 2b. the names of two dimensions, written the same in pt_br (docs/I18N_GLOSSARY.md: Nether, O Limiar): the Atlas dimension tabs
 ALLOW.update('noctis.t.%s'%i for i in ("limiar.b11c581e13 nether.b5ed296386").split())
 # 2c. compass letters: North and South are N and S in pt_br too (East is L, West is O)
-ALLOW.update(['noctis.ui.atlas.compass.n','noctis.ui.atlas.compass.s'])
+ALLOW.update(['noctis.ui.atlas.compass.n','noctis.ui.atlas.compass.s','noctis.t.normal.9ff3121d30'])  # Normal reads the same in Portuguese
 # 3. words spelled the same in Brazilian Portuguese (or loanwords kept as in vanilla pt_br), Roman-numeral dimension labels
 ALLOW.update(['noctis.art.avalanche.name','noctis.art.garrote.name','noctis.art.magnum_opus.name','noctis.art.nosferatu.name',
  'subtitles.noctis.skill.avalanche','subtitles.noctis.skill.garrote','subtitles.noctis.skill.magnum_opus','subtitles.noctis.skill.nosferatu',

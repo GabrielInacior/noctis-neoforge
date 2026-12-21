@@ -23,7 +23,7 @@
   },
   {
    "t": "p",
-   "text": "The compass is a strip at the top centre of the screen with the four directions and a tick for every 15 degrees. Things you follow appear on it as icons where they lie in front of you."
+   "text": "The compass is a thin strip at the top centre of the screen with the four directions and a tick for every 15 degrees. Things you follow appear on it as small white pictograms where they lie in front of you: the brightest is the quest you follow first, dim ones are quests you do not follow."
   },
   {
    "t": "table",
@@ -140,7 +140,7 @@
    "items": [
     "Click bare ground on the map and a small window opens: give the point a name, a colour (12) and an icon (12), then press **Place**. Right-click the ground for a menu (place a waypoint, centre the map, copy the coordinates).",
     "Press `B` anywhere, in the world or on the map, to drop a waypoint where you stand. You can have 64, each world keeps its own, and they are saved with your character on the server.",
-    "In the world a waypoint floats over its spot with a thin beam; look near it to read its name and distance. At most six show at once, the nearest first (`worldMarks` and `worldMarksMax` in `config/noctis-atlas.toml`).",
+    "If you switch on **Waypoint beacons** in the options, a waypoint also floats over its spot in the world with a thin beam; look near it to read its name and distance. They are off by default, show the nearest few at once and fade with distance.",
     "The Waypoints panel (`W`) lists them with their distance. The eye hides a point from the map and the compass without deleting it. Click a row to fly the map there, right-click it to edit, hide or delete.",
     "When you die, a skull waypoint appears where you fell (only the last one is kept)."
    ]
@@ -173,7 +173,8 @@
   {
    "t": "ul",
    "items": [
-    "The options are in `config/noctis-atlas.toml`: the compass on or off, its place (top or just above the hotbar), its width, how many places it shows, and the map quality.",
+    "**Options screen:** click the cog at the top left of the map (or press `P` there), use the button on the pause menu, or bind the key *Options of the compass and the map* in Controls. You can choose the icon style of the compass (white pictograms like Skyrim, the default, or coloured), turn the compass on or off, move it (top or just above the hotbar), make it wider or narrower and more or less see-through, choose which markers it shows (quests, places, your Nemesis, waypoints, where you fell), show distances under every marker, move or hide the Blood Level, switch the beacons in the world on, bring back the plain vanilla bars, and choose the map quality, how many names it writes and its memory. Everything applies at once: look at the compass behind the screen. Nothing you change here hides anything from the game itself, only from your screen.",
+    "The same settings are in `config/noctis-atlas.toml`.",
     "**Map quality** is Low, Medium (default) or High. Low draws the flat map and uses no 3D at all, which is the choice for a weak graphics card. High draws the relief on a finer grid and keeps more of it in memory.",
     "The remembered terrain takes about 70 to 300 bytes per explored chunk on disk and has a size limit (by default 128 MB per world, the oldest files go first). With the map closed it costs close to nothing."
    ]

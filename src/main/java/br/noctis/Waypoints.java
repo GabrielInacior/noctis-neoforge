@@ -87,7 +87,8 @@ final class Waypoints {
     var place = Atlas.place(Atlas.packType(key));
     if (place == null) return null;
     int dim = Atlas.packDim(key), x = Atlas.packX(key), z = Atlas.packZ(key);
-    return new Point(Type.SITE, Atlas.icon(place.kind()), dim, x, -1, z, 0, 0, 0, owner(s, dim, place.id(), x, z), 0, "", T.tr(place.name()), Component.empty());
+    int owner = owner(s, dim, place.id(), x, z);
+    return new Point(Type.SITE, Atlas.iconFor(place, AtlasFilter.realmOf(owner + 1)), dim, x, -1, z, 0, 0, 0, owner, 0, "", T.tr(place.name()), Component.empty());
   }
 
   /** The faction that holds the ground a place stands on: the influence owner when the brain knows one, else the place's own faction, else -1. */
@@ -117,7 +118,7 @@ final class Waypoints {
     if (q.state == State.READY) sub = T.tr("Return to %s", DialogueQuests.giver(q));
     else sub = o == null ? Component.empty() : DialogueQuests.describe(q, o);
     int y = t.y();
-    return new Point(Type.QUEST, t.radius() > 0 ? Atlas.I_AREA : Atlas.I_QUEST, t.dim(), t.x(), y, t.z(), 0, t.radius(), 0, q.faction, group.ordinal(), q.id.toString(), DialogueQuests.text(q, "title"), sub);
+    return new Point(Type.QUEST, q.state == State.READY ? Atlas.I_QUEST_DONE : t.radius() > 0 ? Atlas.I_AREA : Atlas.I_QUEST, t.dim(), t.x(), y, t.z(), 0, t.radius(), 0, q.faction, group.ordinal(), q.id.toString(), DialogueQuests.text(q, "title"), sub);
   }
 
   /** The group of a quest for this player (see {@link Atlas#group}). */

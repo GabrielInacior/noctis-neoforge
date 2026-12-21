@@ -14,9 +14,9 @@ final class MapUi {
 
   /** The glyph sheet (textures/gui/atlas_ui.png, tools/atlas_icons.py): 11 px cells, the glyph is the middle 9. */
   static final Identifier UI = UiKit.tex("atlas_ui");
-  static final int CELL = 11, GLYPHS = 22, SHEET = CELL * GLYPHS;
+  static final int CELL = 11, GLYPHS = 23, SHEET = CELL * GLYPHS;
   static final int G_EYE = 0, G_EYE_OFF = 1, G_TRASH = 2, G_PENCIL = 3, G_PLUS = 4, G_LOCATE = 5, G_FILTER = 6, G_SCROLL = 7, G_SEARCH = 8, G_BOOK = 9, G_LAYERS = 10, G_CLOSE = 11, G_CUBE = 12, G_FLAT = 13,
-      G_ROSE = 14, G_CHECK = 15, G_UP = 16, G_DOWN = 17, G_LEFT = 18, G_RIGHT = 19, G_PIN = 20, G_FLAG = 21;
+      G_ROSE = 14, G_CHECK = 15, G_UP = 16, G_DOWN = 17, G_LEFT = 18, G_RIGHT = 19, G_PIN = 20, G_FLAG = 21, G_COG = 22;
 
   // the colours of the chrome: parchment ink on a dark violet, with the gold of the pact for what is lit
   static final int INK = 0xffe9d9b8, MUTED = 0xffa8998a, DIM = 0xff6f6258, GOLD = 0xffe3ad66, RED = 0xffff8d8d, GREEN = 0xff9cdeb2, PANEL = 0xe0140f18, PANEL_HI = 0xf01e1624, EDGE = 0xff4a3442;
@@ -28,6 +28,26 @@ final class MapUi {
   /** A glyph centred in a box. */
   static void glyphIn(GuiGraphicsExtractor g, int idx, int x, int y, int w, int h, int tint) {
     glyph(g, idx, x + (w - CELL) / 2, y + (h - CELL) / 2, tint);
+  }
+
+  /** The pictures of the map (16 px cells, in colour, never tinted): a place, a mark or a panel button. */
+  static final Identifier ART = UiKit.tex("atlas_art");
+  static final int ART_CELL = 16;
+
+  /** A picture centred on a point; {@code plate} (an ARGB, 0 for none) puts a dark rounded plate in that colour under it, so the owner's colour survives and a dark picture reads on a dark map. */
+  static void art(GuiGraphicsExtractor g, int idx, int cx, int cy, int plate) {
+    int x = cx - 8, y = cy - 8;
+    if (plate != 0) {
+      // a rounded plate in three non overlapping bands (overlapping translucent fills would double up): dark glass under a tint of the owner's colour
+      int c = alpha(plate, 0xa8);
+      g.fill(x + 3, y, x + 13, y + 1, 0xd0100a14);
+      g.fill(x + 3, y + 15, x + 13, y + 16, 0xd0100a14);
+      g.fill(x + 1, y + 1, x + 15, y + 15, 0xd0100a14);
+      g.fill(x, y + 3, x + 1, y + 13, 0xd0100a14);
+      g.fill(x + 15, y + 3, x + 16, y + 13, 0xd0100a14);
+      g.fill(x + 2, y + 2, x + 14, y + 14, c);
+    }
+    g.blit(RenderPipelines.GUI_TEXTURED, ART, x, y, idx * ART_CELL, 0, ART_CELL, ART_CELL, ART_CELL * Atlas.A_COUNT, ART_CELL);
   }
 
   /** The dark glass behind a block of the chrome: a fill with a thin lit edge, so it reads over bright snow and dark caves alike. */

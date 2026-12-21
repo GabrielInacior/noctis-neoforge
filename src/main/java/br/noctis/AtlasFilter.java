@@ -74,6 +74,10 @@ final class AtlasFilter {
   private static final Set<String> VANILLA =
       Set.of("village_plains", "village_desert", "village_savanna", "village_snowy", "village_taiga", "pillager_outpost", "mansion", "stronghold", "ancient_city", "monument", "fortress", "bastion_remnant", "end_city", "trial_chambers", "desert_pyramid", "jungle_temple", "swamp_hut", "ruined_portal");
 
+  static boolean isBoss(String id) {
+    return BOSS.contains(id);
+  }
+
   static Cat catOf(Atlas.Place p) {
     if (VANILLA.contains(p.id()) || p.id().startsWith("ruined_portal")) return Cat.WORLD;
     if (BOSS.contains(p.id())) return Cat.BOSSES;

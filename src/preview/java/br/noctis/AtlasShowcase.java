@@ -250,34 +250,47 @@ final class AtlasShowcase {
     if (t == 640) mc.stop();
   }
 
-  /** On the ground, looking at the horizon: a standing spot and a heading, found on the server (the ground height under the feet). */
+  /** The spot standing on dry ground nearest to (x, z): the first column in a growing square whose top block is not under water and is above the sea. */
+  static int[] dry(net.minecraft.server.level.ServerLevel level, int x, int z) {
+    for (int r = 0; r <= 90; r += 3)
+      for (int dz = -r; dz <= r; dz += 3)
+        for (int dx = -r; dx <= r; dx += 3) {
+          if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+          int h = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x + dx, z + dz);
+          if (h > 64 && level.getBlockState(new net.minecraft.core.BlockPos(x + dx, h - 1, z + dz)).getFluidState().isEmpty()) return new int[] {x + dx, h, z + dz};
+        }
+    return new int[] {x, level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z), z};
+  }
+
+  /** On dry ground near a spot, looking at the horizon: found on the server (the ground height under the feet). */
   static void stand(Minecraft mc, double x, double z, float yaw, float pitch) {
     Showcase.run(mc, p -> {
-      int y = p.level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, (int) x, (int) z);
+      var at = dry(p.level() instanceof net.minecraft.server.level.ServerLevel l ? l : null, (int) x, (int) z);
       p.getAbilities().flying = false;
       p.onUpdateAbilities();
-      p.teleportTo(p.level(), x, y, z, java.util.Set.of(), yaw, pitch, true);
+      p.teleportTo(p.level(), at[0] + .5, at[1], at[2] + .5, java.util.Set.of(), yaw, pitch, true);
     });
   }
 
-  /** -PnoctisShowcase=atlasworld: the waypoints in the world from the ground, first person and third person, and one behind a hill. */
+  /** -PnoctisShowcase=atlasworld: the waypoints in the world from the ground, first person and third person (the beacons are opt-in, so the scene turns them on). */
   static void world(Minecraft mc, int time) {
     mc.options.hideGui = false;
     int open = ring(mc, time);
     if (time == open) mc.setScreen(null);
     int t = time - open;
-    if (t == 5) stand(mc, CX - 20.5, CZ + 40.5, -23, 2);
+    if (t == 1) AtlasConfig.put(AtlasConfig.WORLD_MARKS, true);
+    if (t == 5) stand(mc, CX + 60, CZ - 20, 180, 3); // Home, 50 blocks north
     if (t == 70) Showcase.shot(mc, "atlas_world_ground_a");
-    if (t == 72) stand(mc, CX + 0.5, CZ - 10.5, 60, 4); // towards the Home waypoint, 60 blocks east
+    if (t == 72) stand(mc, CX + 60, CZ - 20, -37, 2); // the Iron vein, 200 blocks south east
     if (t == 130) Showcase.shot(mc, "atlas_world_ground_b");
     if (t == 132) {
       mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
-      stand(mc, CX - 20.5, CZ + 40.5, -23, 8);
+      stand(mc, CX + 60, CZ - 20, 180, 8);
     }
     if (t == 190) Showcase.shot(mc, "atlas_world_third_person");
     if (t == 192) {
       mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
-      stand(mc, CX - 20.5, CZ + 40.5, 90, 0); // looking west, at the Wolf den 100 blocks away
+      stand(mc, CX + 60, CZ - 20, 21, 2); // the Old oak, 130 blocks south
     }
     if (t == 250) Showcase.shot(mc, "atlas_world_ground_c");
     if (t == 255) mc.stop();
@@ -392,8 +405,149 @@ final class AtlasShowcase {
     System.out.println(line);
   }
 
-  static void tick(Minecraft mc, int time) {
+  static void cmd(Minecraft mc, String command) {
+    Showcase.run(mc, p -> {
+      var srv = p.level().getServer();
+      srv.getCommands().performPrefixedCommand(srv.createCommandSourceStack(), "execute at @p run " + command);
+    });
+  }
+
+  /** -PnoctisShowcase=atlascompass: the compass in the Skyrim style and the coloured style at GUI scales 1 to 3 over a bright snow floor and inside a dark cave. */
+  static void styles(Minecraft mc, int raw) {
     mc.options.hideGui = false;
+    int open = ring(mc, raw);
+    if (raw < open) return;
+    int t = raw - open;
+    if (t == 2) mc.setScreen(null);
+    if (t == 5) stand(mc, CX + 60, CZ - 20, -80, 3);
+    if (t == 40) {
+      cmd(mc, "fill ~-24 ~-1 ~-24 ~24 ~-1 ~24 minecraft:snow_block");
+      cmd(mc, "fill ~-24 ~ ~-24 ~24 ~ ~24 minecraft:air");
+    }
+    if (t == 45) stand(mc, CX + 60, CZ - 20, -80, 58);
+    if (t == 46) size(mc, 1280, 720, 2);
+    if (t == 90) Showcase.shot(mc, "atlas_style_snow_skyrim_s2");
+    if (t == 92) size(mc, 1280, 720, 1);
+    if (t == 115) Showcase.shot(mc, "atlas_style_snow_skyrim_s1");
+    if (t == 117) size(mc, 1280, 720, 3);
+    if (t == 140) Showcase.shot(mc, "atlas_style_snow_skyrim_s3");
+    if (t == 142) {
+      size(mc, 1280, 720, 2);
+      AtlasConfig.put(AtlasConfig.COMPASS_STYLE, AtlasOptions.Style.COLOURED);
+      AtlasClient.version++;
+    }
+    if (t == 165) Showcase.shot(mc, "atlas_style_snow_coloured_s2");
+    if (t == 167) {
+      AtlasConfig.put(AtlasConfig.COMPASS_STYLE, AtlasOptions.Style.SKYRIM);
+      AtlasConfig.put(AtlasConfig.COMPASS_DOT, true);
+      AtlasClient.version++;
+    }
+    if (t == 190) Showcase.shot(mc, "atlas_style_snow_dots_s2");
+    if (t == 192) {
+      AtlasConfig.put(AtlasConfig.COMPASS_DOT, false);
+      AtlasClient.version++;
+      cmd(mc, "fill ~-9 ~-1 ~-9 ~9 ~7 ~9 minecraft:deepslate hollow");
+    }
+    if (t == 200) cmd(mc, "tp @p ~ ~ ~ -80 6");
+    if (t == 240) Showcase.shot(mc, "atlas_style_cave_skyrim_s2");
+    if (t == 242) size(mc, 1280, 720, 1);
+    if (t == 265) Showcase.shot(mc, "atlas_style_cave_skyrim_s1");
+    if (t == 267) size(mc, 1280, 720, 3);
+    if (t == 290) Showcase.shot(mc, "atlas_style_cave_skyrim_s3");
+    if (t == 292) {
+      size(mc, 1280, 720, 2);
+      AtlasConfig.put(AtlasConfig.COMPASS_STYLE, AtlasOptions.Style.COLOURED);
+      AtlasClient.version++;
+    }
+    if (t == 315) Showcase.shot(mc, "atlas_style_cave_coloured_s2");
+    if (t == 320) {
+      AtlasConfig.put(AtlasConfig.COMPASS_STYLE, AtlasOptions.Style.SKYRIM);
+      mc.stop();
+    }
+  }
+
+  /** -PnoctisShowcase=atlasoptions: the compact compass at GUI scales 1 to 3, with every distance, the options screen at the three scales (compass at the top and at the bottom, English and Portuguese) and the cost of a compass that is off. */
+  static void options(Minecraft mc, int raw) {
+    mc.options.hideGui = false;
+    int open = ring(mc, raw);
+    if (raw < open) return;
+    int time = raw - open + 20;
+    if (time == 20) mc.setScreen(null);
+    if (time == 22) stand(mc, CX + 60, CZ - 20, -80, 3);
+    if (time == 20) System.out.println("NOCTIS ATLAS DEFAULTS compass=" + AtlasConfig.compass() + " worldMarks=" + AtlasConfig.worldMarks() + " vanillaBars=" + AtlasConfig.vanillaBars() + " width=" + AtlasConfig.width() + "% opacity=" + AtlasConfig.opacity() + " distances=" + AtlasConfig.distances());
+    if (time == 60) size(mc, 1280, 720, 2);
+    if (time == 80) Showcase.shot(mc, "atlas_compass_s2");
+    if (time == 82) size(mc, 1280, 720, 1);
+    if (time == 100) Showcase.shot(mc, "atlas_compass_s1");
+    if (time == 102) size(mc, 1280, 720, 3);
+    if (time == 120) Showcase.shot(mc, "atlas_compass_s3");
+    if (time == 122) {
+      size(mc, 1280, 720, 2);
+      AtlasConfig.put(AtlasConfig.COMPASS_DISTANCES, AtlasOptions.Distances.ALL);
+      AtlasConfig.put(AtlasConfig.COMPASS_OPACITY, 70);
+      AtlasClient.version++;
+    }
+    if (time == 145) Showcase.shot(mc, "atlas_compass_all_distances");
+    if (time == 147) {
+      AtlasConfig.put(AtlasConfig.COMPASS_DISTANCES, AtlasOptions.Distances.FOCUS);
+      AtlasConfig.put(AtlasConfig.COMPASS_OPACITY, 100);
+      mc.setScreen(new AtlasOptionsScreen(null));
+    }
+    if (time == 170) Showcase.shot(mc, "atlas_options_s2");
+    if (time == 172) size(mc, 1280, 720, 1);
+    if (time == 195) Showcase.shot(mc, "atlas_options_s1");
+    if (time == 197) size(mc, 1280, 720, 3);
+    if (time == 220) Showcase.shot(mc, "atlas_options_s3");
+    if (time == 222 && mc.screen instanceof AtlasOptionsScreen o) o.scrollTo(16);
+    if (time == 240) Showcase.shot(mc, "atlas_options_s3_world");
+    if (time == 242 && mc.screen instanceof AtlasOptionsScreen o) {
+      AtlasConfig.put(AtlasConfig.COMPASS_PLACE, AtlasConfig.Place.BOTTOM);
+      o.scrollTo(0);
+      size(mc, 1280, 720, 2);
+    }
+    if (time == 265) Showcase.shot(mc, "atlas_options_bottom_s2");
+    if (time == 267) {
+      AtlasConfig.put(AtlasConfig.COMPASS_PLACE, AtlasConfig.Place.TOP);
+      mc.getLanguageManager().setSelected("pt_br");
+      mc.options.languageCode = "pt_br";
+      mc.reloadResourcePacks();
+    }
+    if (time == 330 && !(mc.screen instanceof AtlasOptionsScreen)) mc.setScreen(new AtlasOptionsScreen(null));
+    if (time == 345 && mc.screen instanceof AtlasOptionsScreen o) o.scrollTo(7);
+    if (time == 360) Showcase.shot(mc, "atlas_options_pt_s2");
+    if (time == 362) size(mc, 1280, 720, 3);
+    if (time == 385) Showcase.shot(mc, "atlas_options_pt_s3");
+    if (time == 387) size(mc, 1280, 720, 1);
+    if (time == 410) Showcase.shot(mc, "atlas_options_pt_s1");
+    if (time == 412) {
+      size(mc, 1280, 720, 2);
+      mc.setScreen(null);
+    }
+    if (time == 440) Showcase.shot(mc, "atlas_compass_pt_s2");
+    // the cost of a compass that is off: no frame is counted, nothing is read
+    if (time == 450) {
+      AtlasConfig.put(AtlasConfig.COMPASS, false);
+      CompassHud.profile = true;
+      CompassHud.profFrames = 0;
+      WorldMarks.profile = true;
+      WorldMarks.profFrames = 0;
+    }
+    if (time == 600) {
+      System.out.println("NOCTIS ATLAS OFF compass=off beacons=" + AtlasConfig.worldMarks() + " compassFramesCounted=" + CompassHud.profFrames + " beaconFramesCounted=" + WorldMarks.profFrames);
+      AtlasConfig.put(AtlasConfig.COMPASS, true);
+      CompassHud.profFrames = 0;
+      CompassHud.profNanos = 0;
+    }
+    if (time == 750) {
+      System.out.println("NOCTIS ATLAS ON compassFramesCounted=" + CompassHud.profFrames + " nsPerFrame=" + (CompassHud.profFrames == 0 ? 0 : CompassHud.profNanos / CompassHud.profFrames));
+      CompassHud.profile = false;
+      WorldMarks.profile = false;
+      mc.stop();
+    }
+  }
+
+  /** Stages the player and the client state of the compass scenes: a creative player, three followed quests, a Nemesis, places and waypoints. */
+  static void stageScene(Minecraft mc, int time) {
     if (time == 15)
       Showcase.run(mc, p -> {
         p.setGameMode(GameType.CREATIVE);
@@ -413,6 +567,11 @@ final class AtlasShowcase {
       AtlasClient.version++;
     }
     if (time == 31) marks(ox0(mc), oz0(mc));
+  }
+
+  static void tick(Minecraft mc, int time) {
+    mc.options.hideGui = false;
+    stageScene(mc, time);
     if (time == 60) Showcase.shot(mc, "atlas_compass_a");
     if (time == 62) view(mc, .5, -60, .5, -50, 4);
     if (time == 80) Showcase.shot(mc, "atlas_compass_b");

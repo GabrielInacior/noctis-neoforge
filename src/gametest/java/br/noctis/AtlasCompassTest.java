@@ -66,15 +66,15 @@ final class AtlasCompassTest {
     check(seam, "The second turn of the strip repeats the first (no seam)");
     // each of the four points has lit pixels in its letter box, and the box of a point holds different pixels in pt_br letters
     int[] cardinal = {0, 90, 180, 270};
-    for (int yaw : cardinal) check(lit(en, yaw * CompassMath.PPD - 2, 2, 5, 7) > 8, "A letter stands at yaw " + yaw);
+    for (int yaw : cardinal) check(lit(en, yaw * CompassMath.PPD - 2, 1, 5, 7) > 8, "A letter stands at yaw " + yaw);
     int[] pt = CompassBake.bake("N", "L", "S", "O");
     check(!java.util.Arrays.equals(en, pt), "pt_br letters change the strip");
-    check(lit(pt, 270 * CompassMath.PPD - 2, 2, 5, 7) != lit(en, 270 * CompassMath.PPD - 2, 2, 5, 7), "East reads L in pt_br");
+    check(lit(pt, 270 * CompassMath.PPD - 2, 1, 5, 7) != lit(en, 270 * CompassMath.PPD - 2, 1, 5, 7), "East reads L in pt_br");
     // ticks at 5 degree steps, longer at 15 and 45
-    check(tick(en, 5 * CompassMath.PPD) == 3 && tick(en, 15 * CompassMath.PPD) == 5 && tick(en, 45 * CompassMath.PPD) == 7, "Tick lengths 3, 5 and 7 px at 5, 15 and 45 degrees");
+    check(tick(en, 5 * CompassMath.PPD) == 2 && tick(en, 15 * CompassMath.PPD) == 3 && tick(en, 45 * CompassMath.PPD) == 5, "Tick lengths 2, 3 and 5 px at 5, 15 and 45 degrees");
     check(tick(en, 7 * CompassMath.PPD) == 0, "No tick between the 5 degree marks");
     // the two letters of the points in between
-    check(lit(en, 225 * CompassMath.PPD - 4, 2, 7, 5) > 8, "Two small letters stand at yaw 225");
+    check(lit(en, 225 * CompassMath.PPD - 4, 1, 7, 5) > 8, "Two small letters stand at yaw 225");
     // nothing escapes the picture, every pixel is transparent or a known colour family (light parchment or the dark shadow)
     boolean ok = true;
     for (int px : en) if (px != 0 && (px >>> 24) < 0x10) ok = false;

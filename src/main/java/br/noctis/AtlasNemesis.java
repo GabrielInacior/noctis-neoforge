@@ -96,6 +96,6 @@ final class AtlasNemesis {
     Component name = Component.empty().append(Nemesis.rankName(n.bloc(), n.rank)).append(" ").append(Component.literal(n.name));
     Component sub = age == 0 ? T.tr("Seen today") : T.tr("Seen %s days ago", age);
     // group carries the hunting flag of a Nemesis marker: 1 when the record holds a bounty
-    return new Waypoints.Point(Waypoints.Type.NEMESIS, Atlas.I_NEMESIS, seen.dim(), seen.x(), -1, seen.z(), color(seen.faction()), tracked ? uncertainty(age) : 0, age, seen.faction(), seen.hunting() ? 1 : 0, n.id.toString(), name, sub);
+    return new Waypoints.Point(Waypoints.Type.NEMESIS, Atlas.nemesisIcon(seen.rank()), seen.dim(), seen.x(), -1, seen.z(), color(seen.faction()), tracked ? uncertainty(age) : 0, age, seen.faction(), seen.hunting() ? 1 : 0, n.id.toString(), name, sub);
   }
 }

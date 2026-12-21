@@ -84,10 +84,51 @@ final class Atlas {
   /** Icon numbers of the atlas sheet (tools/atlas_icons.py draws them in this order). */
   static final int I_QUEST = 0, I_AREA = 1, I_TOWN = 2, I_CASTLE = 3, I_CRYPT = 4, I_LAIR = 5, I_DUNGEON = 6, I_PORTAL = 7, I_CAMP = 8, I_SHRINE = 9, I_RUIN = 10, I_NEMESIS = 11, I_DEATH = 12, I_BED = 13,
       I_CUSTOM = 14, I_PLAYER = 15, I_ARROW = 16, I_RING = 17, I_STAR = 18, I_HOME = 19, I_PICK = 20, I_SWORD = 21, I_TREE = 22, I_GEM = 23, I_CHEST = 24, I_ANCHOR = 25, I_CROSS = 26,
-      I_DROP = 27, I_HEART = 28, I_COUNT = 29;
+      I_DROP = 27, I_HEART = 28,
+      I_QUEST_OFF = 29, I_QUEST_DONE = 30, I_V_CASTLE = 31, I_W_DEN = 32, I_H_POST = 33, I_BOSS = 34, I_NEM_LOW = 35, I_NEM_HIGH = 36, I_COUNT = 37;
 
   static int icon(Kind k) {
     return I_TOWN + k.ordinal();
+  }
+
+  /**
+   * The icon of a place for the realm that holds it (0 vampire, 1 werewolf, 2 hunter, -1 nobody or unknown): a boss arena is a horned skull whoever
+   * holds it; a castle or the seat of an Elder takes the shape of its culture (towers and a gable, a wolf's head, a lookout); everything else keeps
+   * the icon of its kind (the colour already says who holds it). Pure.
+   */
+  static int iconFor(Place p, int realm) {
+    if (AtlasFilter.isBoss(p.id())) return I_BOSS;
+    if (realm >= 0 && realm <= 2 && (p.kind() == Kind.CASTLE || p.kind() == Kind.LAIR)) return I_V_CASTLE + realm;
+    return icon(p.kind());
+  }
+
+  /** Cells of the picture sheet of the map (atlas_art.png, 16 px, tools/atlas_icons.py ART): places, marks and the buttons of the panels. The compass never uses them. */
+  static final int A_QUEST = 0, A_NEMESIS = 1, A_FLAG = 2, A_DEATH = 3, A_PLAYER = 4, A_LOCATE = 5, A_VAMPIRE = 6, A_WEREWOLF = 7, A_HUNTER = 8, A_RUINS = 9, A_DUNGEON = 10, A_TOWN = 11, A_CAVE = 12, A_BOSS = 13,
+      A_SHRINE = 14, A_CATHEDRAL = 15, A_CAMP = 16, A_MINE = 17, A_FILTER = 18, A_LEGEND = 19, A_QUESTS = 20, A_LAYERS = 21, A_SEARCH = 22, A_ROSE = 23, A_COUNT = 24;
+
+  /** The picture a map marker uses for an icon number, or -1 when the marker keeps its tinted icon (waypoints, areas, quests not followed, the plain castle). */
+  static int art(int icon) {
+    return switch (icon) {
+      case I_QUEST -> A_QUEST;
+      case I_NEMESIS, I_NEM_LOW, I_NEM_HIGH -> A_NEMESIS;
+      case I_DEATH -> A_DEATH;
+      case I_V_CASTLE -> A_VAMPIRE;
+      case I_W_DEN -> A_WEREWOLF;
+      case I_H_POST -> A_HUNTER;
+      case I_RUIN -> A_RUINS;
+      case I_DUNGEON -> A_DUNGEON;
+      case I_TOWN -> A_TOWN;
+      case I_CRYPT -> A_CAVE;
+      case I_BOSS -> A_BOSS;
+      case I_SHRINE -> A_SHRINE;
+      case I_CAMP -> A_CAMP;
+      default -> -1;
+    };
+  }
+
+  /** The icon of a Nemesis by rank (1 to 6): a lone dagger, crossed blades, crossed blades under a crown. */
+  static int nemesisIcon(int rank) {
+    return rank <= 2 ? I_NEM_LOW : rank >= 5 ? I_NEM_HIGH : I_NEMESIS;
   }
 
   /** A place a player can discover: the structure id, how it is drawn, the Elder (bloodline id) whose Seat it is or empty, and its name. */
