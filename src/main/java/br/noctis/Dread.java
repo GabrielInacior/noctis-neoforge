@@ -551,7 +551,8 @@ final class Dread {
         return false;
       }
       boolean kill = source.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL);
-      float resolve = Math.min(1, 1024f / kindData().hp());
+      // Health past the game's limit is paid for with tougher skin, and a party takes a bigger bite out of it (Might.partyFactor).
+      float resolve = (float) (Math.min(1, 1024f / kindData().hp()) / Might.partyFactor(this));
       return super.hurtServer(level, source, kill ? damage : Seat.ward(this, source, Math.min(damage, HURT_CAP) * resolve));
     }
 
@@ -738,7 +739,7 @@ final class Dread {
           for (var p : foes)
             if (near(p, v, 1.4) && strike(l, p, 6)) {
               buff(p, MobEffects.WITHER, 60, 0);
-              heal(5);
+              Might.healBoss(this, 5);
               l.sendParticles(ParticleTypes.HEART, getX(), getY() + getBbHeight(), getZ(), 2, .3, .2, .3, 0);
             }
         }
@@ -1196,7 +1197,7 @@ final class Dread {
           if (clock % 2 == 0) line(l, from, target.position().add(0, 1, 0), clock < 15 ? 0x6a1a2a : hue, 12);
           if (clock >= 15 && clock % 10 == 5 && target instanceof ServerPlayer p && hasLineOfSight(p) && distanceToSqr(p) < 196) {
             strike(l, p, 4);
-            heal(8);
+            Might.healBoss(this, 8);
             l.sendParticles(ParticleTypes.HEART, getX(), getY() + getBbHeight(), getZ(), 2, .3, .2, .3, 0);
           }
         }

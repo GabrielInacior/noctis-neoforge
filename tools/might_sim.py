@@ -51,6 +51,11 @@ CAPS = {k: const('CAP_' + k) for k in ('MOVE', 'WARD', 'HASTE', 'CRIT', 'STEAL',
 REF_WEAPON, REF_HIT, SCALE, SWING = const('REF_WEAPON'), const('REF_HIT'), const('SCALE'), const('SWING')
 MOB_RATE, BOSS_PRESENCE, BOSS_RATE, BOSS_TYPICAL = const('MOB_RATE'), const('BOSS_PRESENCE'), const('BOSS_RATE'), const('BOSS_TYPICAL')
 MOB_HIT_CAP, STEAL_HIT_CAP = const('MOB_HIT_CAP'), const('STEAL_HIT_CAP')
+RAGE_BELOW, RAGE_BONUS, KIN_TAKE = const('RAGE_BELOW'), const('RAGE_BONUS'), const('KIN_TAKE')
+FAIR_MARGIN = int(const('FAIR_MARGIN'))
+PARTY_STEP, PARTY_MAX = const('PARTY_STEP'), int(const('PARTY_MAX'))
+HEAL_BAR_SHARE = const('HEAL_BAR_SHARE')
+DIFF_EASY = float(re.search(r'case EASY -> ([\d.]+);', MIGHT).group(1))
 TIER_AT = [int(x) for x in re.search(r'TIER_AT = \{([\d, ]+)\}', MIGHT).group(1).split(',')]
 SPELL = re.search(r'return 1 \+ ([\d.]+) \+ ([\d.]+) \* \(Math.clamp\(level, 1, MAX_LEVEL\) - 1\) \+ STAGE_DMG', MIGHT).groups()
 MAX_LEVEL = 100
@@ -60,6 +65,7 @@ ZONE_HP = [float(x) for x in re.search(r'ZONE_HP = \{([\d., ]+)\}', MIGHT).group
 ZONE_DMG = [float(x) for x in re.search(r'ZONE_DMG = \{([\d., ]+)\}', MIGHT).group(1).split(',')] if _zl else [1, 1]
 NATIVE_CAP = int(re.search(r'NATIVE_CAP = (\d+)', MIGHT).group(1)) if _zl else 30
 RAID_EASE = float(re.search(r'RAID_EASE = ([\d.]+)', MIGHT).group(1)) if _zl else 1.0
+NEMESIS_HP_EASE, NEMESIS_DMG_EASE = (float(x) for x in re.search(r'NEMESIS_HP_EASE = ([\d.]+), NEMESIS_DMG_EASE = ([\d.]+);', MIGHT).groups())
 
 
 def lerp(xs, ys, x):
@@ -128,6 +134,13 @@ ARMOR_POINTS = [15, 20, 24, 28, 32]
 TOUGH = [0, 2, 3, 4.5, 6]
 SWORD = [6.0, 7.5, 9.0, 10.5, 12.0]
 ARTS_FACTOR, SUSTAIN, LAND, UPTIME = 1.5, 1.5, .5, .6
+# What the model assumes about the path perks it can not read from a table (shares of a fight): the vampire fights in the dark or at night
+# half the time (Might.NIGHT bonus), the werewolf spends a third of a fight under half health (rage), a hunter meets the two other kinds
+# in the share of the pack that is of that kind (Might.kin).
+NIGHT_SHARE, RAGE_SHARE = .5, .3
+# Ranged enemies keep their distance: a player sprints 5.6 blocks a second (times the speed of the path) after a foe that retreats at
+# 3.2, closes a 5 block gap, then has a window of contact (3 seconds plus a second for every block of reach) before the foe breaks away.
+SPRINT, KITE_SPEED, KITE_GAP, KITE_WINDOW = 5.6, 3.2, 5.0, 3.0
 HEAVY = 16.0
 HIT_CAP = float(re.search(r'HIT_CAP = ([\d.]+)f;', DRE).group(1))
 ELDER_HEARTS = 6
@@ -198,10 +211,21 @@ class Player:
         if build and not mortal and kind != 'melee':
             self.web_extra = offence_index(t, kind) / max(1e-9, offence_index(t, 'melee'))
         self.speed = 1 + (g['move'] if g else 0)
+        self.reach = g['reach'] if g else 0
+        self.night = g['night'] if g else 0
+        pact_wolf, pact_hunter = (pact == 2 and g is not None), (pact == 3 and g is not None)
+        self.rage = RAGE_BONUS * RAGE_SHARE if pact_wolf else 0
+        self.kin_take = KIN_TAKE if pact_hunter else 1.0
+
+    def contact(self):
+        """Share of the time a player is hitting a foe that kites (ranged foes): the rest is spent closing the gap."""
+        close = KITE_GAP / max(.8, SPRINT * self.speed - KITE_SPEED)
+        window = KITE_WINDOW + self.reach
+        return window / (window + close)
 
     def dps_raw(self):
         """Damage a second while swinging, critical strikes included."""
-        return self.hit * self.swings * (1 + self.crit * (.5 + self.critDmg)) * self.web_extra
+        return self.hit * self.swings * (1 + self.crit * (.5 + self.critDmg)) * self.web_extra * (1 + self.night * NIGHT_SHARE) * (1 + self.rage)
 
     def rating(self):
         ref_hit = (REF_WEAPON + (self.g['claw'] if self.g else 0)) * (1 + (self.g['dmg'] if self.g else 0))
@@ -211,9 +235,10 @@ class Player:
         return rating(self.hp, ref_hit, SWING * (1 + (self.g['haste'] if self.g else 0) + w('ATTACK_SPEED') / 100), self.armor, self.tough,
                       self.crit, self.critDmg, self.steal, self.regen, self.ward)
 
-    def take(self, dmg, magic=False):
-        """Damage that gets through to the health bar from a hit of dmg."""
+    def take(self, dmg, magic=False, kin=0.0):
+        """Damage that gets through to the health bar from a hit of dmg; kin is the share of attackers of the vampire or werewolf kind (the hunter takes less from them)."""
         d = dmg if magic else dmg * (1 - mitigation(self.armor, self.tough, dmg))
+        d *= 1 - kin * (1 - self.kin_take)
         return min(d * (1 - self.ward), MOB_HIT_CAP * self.hp)
 
 
@@ -229,8 +254,9 @@ def mortal_iron():
 
 # ----------------------------------------------------------------------------------------- enemies
 class Foe:
-    def __init__(self, name, hp, hit, armor=0, rate=MOB_RATE, magic=False):
-        self.name, self.hp, self.hit, self.armor, self.rate, self.magic = name, hp, hit, armor, rate, magic
+    def __init__(self, name, hp, hit, armor=0, rate=MOB_RATE, magic=False, ranged=0.0, kin=0.0):
+        """ranged: share of the foe's time spent kiting (1 for an archer or a caster); kin: share of the vampire or werewolf kind."""
+        self.name, self.hp, self.hit, self.armor, self.rate, self.magic, self.ranged, self.kin = name, hp, hit, armor, rate, magic, ranged, kin
 
     def ehp_vs(self, hit):
         """Hit points as the player's blows see them: the foe's armour takes its share of each blow."""
@@ -242,9 +268,15 @@ class Foe:
 
 def parse_fiends():
     out = {}
-    for mm in re.finditer(r'new Kind\("(\w+)", "[^"]*", "\w+", (\d+), (\d+), ([\d.]+), [\d.]+, (?:true|false), 0x\w+, Trick\.\w+, "([^"]*)"\)', FIE):
-        out[mm.group(1)] = (int(mm.group(2)), int(mm.group(3)), mm.group(5))
+    for mm in re.finditer(r'new Kind\("(\w+)", "[^"]*", "\w+", (\d+), (\d+), ([\d.]+), [\d.]+, (?:true|false), 0x\w+, Trick\.(\w+), "([^"]*)"\)', FIE):
+        out[mm.group(1)] = (int(mm.group(2)), int(mm.group(3)), mm.group(6), mm.group(5))
     return out
+
+
+def fiend_kin(name):
+    """Might.kin: a Fiend of the vampire or werewolf kind (read from the same substrings as the Java)."""
+    ids = re.search(r'id\.contains\("vampire"\).*?;', MIGHT, re.S).group(0)
+    return 1.0 if any(w in name for w in re.findall(r'contains\("(\w+)"\)', ids)) else 0.0
 
 
 def fiend_tier(biomes):
@@ -265,18 +297,20 @@ FIENDS = parse_fiends()
 
 
 def fiend(name, tier=None):
-    hp, dmg, biomes = FIENDS[name]
+    hp, dmg, biomes, trick = FIENDS[name]
     t = fiend_tier(biomes) if tier is None else tier
-    return Foe(name, hp * HP_MULT[t], dmg * DMG_MULT[t], min(24, hp / 8.0 * (1 + t * .7)))
+    return Foe(name, hp * HP_MULT[t], dmg * DMG_MULT[t], min(24, hp / 8.0 * (1 + t * .7)), ranged=1.0 if trick == 'SHOOT' else 0.0, kin=fiend_kin(name))
 
 
 def horror_pack(tier, n=3, hpm=1.0, dmgm=1.0):
     """The average native of a depth: n of them at once."""
-    ks = [k for k, (hp, dmg, b) in FIENDS.items() if fiend_tier(b) == tier and not b.startswith('limiar:')]
+    ks = [k for k, (hp, dmg, b, tr) in FIENDS.items() if fiend_tier(b) == tier and not b.startswith('limiar:')]
     hp = sum(FIENDS[k][0] for k in ks) / len(ks)
     dmg = sum(FIENDS[k][1] for k in ks) / len(ks)
     armor = sum(min(24, FIENDS[k][0] / 8.0 * (1 + tier * .7)) for k in ks) / len(ks)
-    return [Foe('%s native' % ('overworld', 'outer', 'far', 'deep')[tier], hp * HP_MULT[tier] * hpm, dmg * DMG_MULT[tier] * dmgm, armor) for _ in range(n)]
+    ranged = sum(1.0 for k in ks if FIENDS[k][3] == 'SHOOT') / len(ks)
+    kin = sum(fiend_kin(k) for k in ks) / len(ks)
+    return [Foe('%s native' % ('overworld', 'outer', 'far', 'deep')[tier], hp * HP_MULT[tier] * hpm, dmg * DMG_MULT[tier] * dmgm, armor, ranged=ranged, kin=kin) for _ in range(n)]
 
 
 ZOMBIE = lambda: Foe('zombie', 20, 3)
@@ -302,6 +336,28 @@ def parse_bosses():
 
 
 BOSSES = parse_bosses()
+NEM_HEALTH = [float(x) for x in re.search(r'static final double\[\] HEALTH = \{([\d., ]+)\};', NBD).group(1).split(',')]
+
+
+# Raiders as the raid and clan code builds them (vanilla bodies; docs/MIGHT.md section 6): (name, health, hit, armour, rate, magic, ranged)
+RAIDER = {'shield': ('Shield wall', 24, 8, 8, MOB_RATE, False, 0.0), 'archer': ('Archer', 24, 6, 0, .5, False, 1.0),
+          'mystic': ('Mystic', 32, 6, 0, .4, True, 1.0), 'flanker': ('Flanker', 24, 9, 0, MOB_RATE, False, 0.0)}
+
+
+def raiders(level, roles, ease=None, hpm=1.0, dmgm=1.0):
+    """Raider bodies of the roles at a Blood Level: raised like Might.zoneBody with the raid ease (health and damage x the zone)."""
+    h, d = zone(level, RAID_EASE if ease is None else ease)
+    out = []
+    for r in roles:
+        n, hp, hit, armor, rate, magic, ranged = RAIDER[r]
+        out.append(Foe(n, hp * h * hpm, hit * d * dmgm, armor, rate, magic, ranged))
+    return out
+
+
+def nemesis(rank, level):
+    """A named enemy of a rank hunting a player of this level: NemesisBody.dress health and damage, raised like a raider."""
+    h, d = zone(level, NEMESIS_HP_EASE)[0], zone(level, NEMESIS_DMG_EASE)[1]
+    return Foe('Nemesis rank %d' % rank, 30 * NEM_HEALTH[rank] * h, (3.5 + rank) * d, 8)
 
 
 # ----------------------------------------------------------------------------------------- fights
@@ -312,13 +368,14 @@ def pack_fight(p, foes, T_extra=0.0):
     t = 0.0
     lost = 0.0
     heal_rate = p.regen
+    kite = 1 / p.contact() - 1                # extra time a fully ranged foe costs: closing the gap again and again
     first_hits = alive[0].ehp_vs(p.hit) / max(1e-9, p.hit)
     for i, f in enumerate(alive):
-        dt = f.ehp_vs(p.hit) / dps
-        incoming = sum(g.rate * p.take(g.hit, g.magic) for g in alive[i:])
+        dt = f.ehp_vs(p.hit) / dps * (1 + f.ranged * kite)
+        incoming = sum(g.rate * p.take(g.hit, g.magic, g.kin) for g in alive[i:])
         hit_eff = p.hit * (1 - mitigation(f.armor, 0, p.hit))
         heal_hit = min(p.steal * hit_eff, STEAL_HIT_CAP * p.hp)
-        lost += incoming * dt - heal_rate * dt - heal_hit * (f.hp / max(1e-9, hit_eff))
+        lost += incoming * dt - heal_rate * dt - heal_hit * dt * p.swings     # one lifesteal heal for every swing of the fight
         t += dt
     lost = max(0.0, lost)
     return t, lost / p.hp, first_hits
@@ -361,6 +418,21 @@ BAND_FIGHT = (60, 150)        # a boss at its level: seconds
 BAND_MARGIN = (.95, 2.0)      # survive over fight at the boss's own level: real risk
 BAND_OVER = (.78, 1.25)        # +20 levels: the fight takes at most this share of the intended time and the margin is at least this many times the intended margin
 BAND_UNDER = 1.05             # -20 levels (in the gear of the boss's level): margin below this, so a straight trade is lost
+BAND_SPREAD = 1.35            # the three paths meet a boss with margins within this ratio of each other (aim: about 1.2)
+BAND_NEMESIS = (.0, .85)      # a duel with a named enemy of the player's world: share of health lost at most (the top rank must cost at least BAND_NEMESIS_TOP)
+BAND_NEMESIS_TOP = .05
+BAND_NEMESIS_TIME = (6, 120)  # and seconds it takes
+# Fights the first sim did not play: archers and mystics that kite, a raid pack of the roles the raid code sends, and a duel with a named enemy.
+RANGED_PACKS = [(5, ['archer', 'archer', 'mystic']), (20, ['archer', 'archer', 'mystic', 'mystic']), (40, ['archer', 'archer', 'mystic', 'mystic']),
+                (70, ['archer', 'archer', 'mystic', 'mystic']), (100, ['archer', 'archer', 'mystic', 'mystic'])]
+RAID_PACK = ['shield', 'shield', 'archer', 'archer', 'mystic', 'flanker']
+RAID_PACKS = [10, 18, 30, 40, 55, 70, 100]
+
+
+def raid_roster(level):
+    """A raid sends more bodies as the player grows: four at the start, the full six from level 24 on, plus the champion."""
+    return RAID_PACK[:min(len(RAID_PACK), 3 + level // 8)] if level < 24 else RAID_PACK
+DUELS = [(1, 10), (2, 25), (3, 45), (4, 65), (5, 85), (6, 100)]
 
 
 def evaluate():
@@ -395,6 +467,33 @@ def evaluate():
                 if not (BAND_PACK[0] * .5 <= loss <= BAND_PACK[1]) and build == 'Bruiser':
                     problems.append('%s x%d at level %d, %s: health lost %.0f%% (band %d to %d%%)' % (name, n, lv, PACTS[pact], loss * 100, BAND_PACK[0] * 50, BAND_PACK[1] * 100))
     rows['packs'] = packs
+    # 2b. kiting archers and mystics, a raid pack of the roles the raid code sends (with a champion), and the duel with a named enemy
+    extra = []
+    for lv, roles in RANGED_PACKS:
+        for pact in (1, 2, 3):
+            p = Player(pact, lv, 'Bruiser')
+            t, loss, hits = pack_fight(p, raiders(lv, roles))
+            extra.append(('Archers and mystics x%d' % len(roles), lv, PACTS[pact], t, loss))
+            if not (BAND_PACK[0] * .5 <= loss <= BAND_PACK[1]):
+                problems.append('Archers and mystics x%d at level %d, %s: health lost %.0f%% (band %d to %d%%)' % (len(roles), lv, PACTS[pact], loss * 100, BAND_PACK[0] * 50, BAND_PACK[1] * 100))
+    for lv in RAID_PACKS:
+        for pact in (1, 2, 3):
+            p = Player(pact, lv, 'Bruiser')
+            champ = raiders(lv, ['shield'], hpm=2.8, dmgm=1.3)    # the champion: RaidForces.spawn boost 2.2 + 0.3 x rank, damage x1.3
+            roster = raid_roster(lv)
+            t, loss, hits = pack_fight(p, raiders(lv, roster) + champ)
+            extra.append(('Raid pack (%d and a champion)' % len(roster), lv, PACTS[pact], t, loss))
+            if not (BAND_PACK[0] * .5 <= loss <= BAND_PACK[1]):
+                problems.append('Raid pack of %d at level %d, %s: health lost %.0f%% (band %d to %d%%)' % (len(roster) + 1, lv, PACTS[pact], loss * 100, BAND_PACK[0] * 50, BAND_PACK[1] * 100))
+    for rank, lv in DUELS:
+        for pact in (1, 2, 3):
+            p = Player(pact, lv, 'Bruiser')
+            t, loss, hits = pack_fight(p, [nemesis(rank, lv)])
+            extra.append(('Nemesis duel, rank %d' % rank, lv, PACTS[pact], t, loss))
+            if not (BAND_NEMESIS[0] <= loss <= BAND_NEMESIS[1]) or not (BAND_NEMESIS_TIME[0] <= t <= BAND_NEMESIS_TIME[1]) or (rank == DUELS[-1][0] and loss < BAND_NEMESIS_TOP):
+                problems.append('Nemesis duel rank %d at level %d, %s: %.0f s, health lost %.0f%% (band %d to %d s, at most %d%%, the top rank at least %d%%)' % (
+                    rank, lv, PACTS[pact], t, loss * 100, *BAND_NEMESIS_TIME, BAND_NEMESIS[1] * 100, BAND_NEMESIS_TOP * 100))
+    rows['extra'] = extra
     # 3. bosses
     bs = []
     for name, hp, armor, lv, dmg, king in BOSSES:
@@ -425,6 +524,17 @@ def evaluate():
                 problems.append('%s: at +20 levels the fight takes %.0f s (intended %.0f) with margin x%.1f (intended x%.1f)' % (tag, b['over'][0], b['fight'], b['over'][1], b['margin']))
             if b['lv'] > 20 and b['under'][2] > BAND_UNDER:
                 problems.append('%s: at level %d the margin is still x%.2f (band: below %.2f)' % (tag, b['under'][0], b['under'][2], BAND_UNDER))
+    # the three paths meet the same boss with margins within BAND_SPREAD of each other
+    by = {}
+    for b in bs:
+        by.setdefault(b['name'], {})[b['pact']] = b['margin']
+    spread = []
+    for name, m in by.items():
+        r = max(m.values()) / min(m.values())
+        spread.append((name, m, r))
+        if r > BAND_SPREAD:
+            problems.append('%s: margins %s differ by x%.2f between the paths (band: within x%.2f)' % (name, ', '.join('%s %.2f' % (k[:3], v) for k, v in m.items()), r, BAND_SPREAD))
+    rows['spread'] = spread
     return rows, problems
 
 
@@ -532,6 +642,25 @@ def report():
         v = d[('Vampire', 'Bruiser')]
         L.append('| %s | %d | %d | %s | %.0f s, %.0f%% | %s / %s |' % (name, lv, n, ' | '.join(cells), c[0], c[1] * 100, fmt(v[2]), fmt(v[3])))
     L.append('')
+    L.append('#### Archers, mystics, a raid pack and the named enemy (Bruiser; seconds, share of health lost)')
+    L.append('')
+    L.append('Kiting: a ranged foe retreats at %.1f blocks a second; the player sprints at %.1f times the speed of the path, closes a %.0f block gap and gets %.0f seconds of contact (+1 second a block of reach). A raid pack is the first bodies of two shield walls, two archers, a mystic and a flanker (three at level 1, one more every 8 levels, all six from 24) and a champion (health x2.8, damage x1.3), raised with the raid ease; the duel is `NemesisBody.dress` at the rank, raised with the Nemesis eases (health x%.0f, damage x%.2f of the rise of the world).' % (KITE_SPEED, SPRINT, KITE_GAP, KITE_WINDOW, NEMESIS_HP_EASE, NEMESIS_DMG_EASE))
+    L.append('')
+    L.append('| Fight | Level | Vampire | Werewolf | Hunter |')
+    L.append('|---|---|---|---|---|')
+    grp = {}
+    for name, lv, pact, t, loss in rows['extra']:
+        grp.setdefault((name, lv), {})[pact] = (t, loss)
+    for (name, lv), d in grp.items():
+        L.append('| %s | %d | %s |' % (name, lv, ' | '.join('%.0f s, %.0f%%' % (d[k][0], d[k][1] * 100) for k in ('Vampire', 'Werewolf', 'Hunter'))))
+    L.append('')
+    L.append('#### The three paths against the same boss (margin = survive over fight)')
+    L.append('')
+    L.append('| Boss | Vampire | Werewolf | Hunter | Spread (highest over lowest) |')
+    L.append('|---|---|---|---|---|')
+    for name, m, r in rows['spread']:
+        L.append('| %s | x%.2f | x%.2f | x%.2f | x%.2f |' % (name, m['Vampire'], m['Werewolf'], m['Hunter'], r))
+    L.append('')
     L.append('#### Bosses at the level they are made for, and 20 levels over and 20 levels under')
     L.append('')
     L.append('| Boss | Level | Health | Dmg x | Path | Fight (s) | Survive (s) | Margin | Heaviest hit | +20 levels: s / margin | -20 levels: margin | Player PL / boss PL |')
@@ -551,7 +680,9 @@ def report():
         'an intended-level pack costs %.0f to %.0f%% of health' % (BAND_PACK[0] * 100, BAND_PACK[1] * 100),
         'a boss at its level takes %d to %d s with margin x%.1f to x%.1f' % (*BAND_FIGHT, *BAND_MARGIN),
         'at +20 levels it takes under %d percent of that time with a margin at least x%.2f the intended one' % (BAND_OVER[0] * 100, BAND_OVER[1]),
-        'at -20 levels the margin is under x%.2f' % BAND_UNDER]) + '.')
+        'at -20 levels the margin is under x%.2f for every path' % BAND_UNDER,
+        'the three paths meet a boss within x%.2f of each other' % BAND_SPREAD,
+        'a duel with a named enemy takes %d to %d s and costs at most %d%% of health (the top rank at least %d%%)' % (*BAND_NEMESIS_TIME, BAND_NEMESIS[1] * 100, BAND_NEMESIS_TOP * 100)]) + '.')
     L.append('')
     L.append('#### Rule checks')
     L.append('')

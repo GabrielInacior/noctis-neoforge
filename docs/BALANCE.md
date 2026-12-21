@@ -180,94 +180,147 @@ Constants are read from `Might.java` (gift table, stage kicker, caps, rating), `
 | Who | Health | Hit | Swings/s | Damage/s | Armour | Ward | Power Level | Hits for a zombie | Four vanilla mobs: seconds, health lost |
 |---|---|---|---|---|---|---|---|---|---|
 | Mortal in iron | 20 | 7.0 | 1.60 | 11.2 | 15 | 0% | 1,000 | 2.9 | 7 s, 90% |
-| Vampire | 28 | 11.2 | 1.92 | 21.9 | 17.1 | 6% | 2,185 | 1.8 | 3 s, 14% |
-| Werewolf | 34 | 16.7 | 1.79 | 30.4 | 18.1 | 7% | 2,866 | 1.2 | 3 s, 10% |
-| Hunter | 28 | 10.9 | 1.87 | 21.9 | 19.6 | 14% | 2,496 | 1.8 | 3 s, 14% |
+| Vampire | 30 | 11.5 | 1.92 | 24.9 | 17.1 | 6% | 2,293 | 1.7 | 3 s, 11% |
+| Werewolf | 32 | 16.5 | 1.79 | 31.4 | 18.1 | 7% | 2,775 | 1.2 | 2 s, 10% |
+| Hunter | 29 | 11.2 | 1.87 | 22.3 | 19.6 | 14% | 2,562 | 1.8 | 3 s, 13% |
 
 #### Growth: Power Level, damage and health by Blood Level (Bruiser Web, gear of the level)
 
 | Blood Level | Stage | Tier | Vampire PL / hit / DPS / HP / ward | Werewolf PL / hit / DPS / HP / ward | Hunter PL / hit / DPS / HP / ward |
 |---|---|---|---|---|---|
-| 1 | 1 | Awakened | 2,185 / 11 / 22 / 28 / 6% | 2,866 / 17 / 30 / 34 / 7% | 2,496 / 11 / 22 / 28 / 14% |
-| 5 | 1 | Awakened | 2,922 / 13 / 26 / 30 / 6% | 3,924 / 19 / 36 / 36 / 7% | 3,665 / 13 / 26 / 30 / 15% |
-| 10 | 2 | Bloodbound | 4,741 / 18 / 39 / 38 / 7% | 5,817 / 26 / 51 / 45 / 8% | 4,710 / 18 / 40 / 38 / 15% |
-| 20 | 2 | Bloodbound | 7,163 / 32 / 77 / 51 / 8% | 8,645 / 44 / 97 / 59 / 9% | 7,117 / 31 / 78 / 51 / 17% |
-| 30 | 3 | Dread | 9,912 / 39 / 102 / 69 / 9% | 11,712 / 53 / 128 / 78 / 10% | 9,910 / 37 / 104 / 68 / 19% |
-| 40 | 3 | Dread | 13,294 / 52 / 170 / 78 / 11% | 15,649 / 70 / 208 / 87 / 11% | 13,396 / 50 / 175 / 76 / 20% |
-| 55 | 3 | Dread | 16,445 / 63 / 220 / 87 / 12% | 19,287 / 84 / 268 / 98 / 12% | 16,572 / 59 / 227 / 85 / 23% |
-| 70 | 3 | Calamity | 19,660 / 80 / 299 / 99 / 14% | 22,876 / 105 / 356 / 112 / 14% | 19,842 / 75 / 309 / 97 / 25% |
-| 90 | 3 | Calamity | 28,607 / 93 / 476 / 117 / 17% | 32,959 / 122 / 561 / 132 / 16% | 29,107 / 87 / 492 / 114 / 28% |
-| 100 | 3 | Mythic | 30,603 / 99 / 515 / 121 / 18% | 35,157 / 130 / 604 / 137 / 17% | 31,171 / 92 / 533 / 118 / 30% |
+| 1 | 1 | Awakened | 2,293 / 12 / 25 / 30 / 6% | 2,775 / 16 / 31 / 32 / 7% | 2,562 / 11 / 22 / 29 / 14% |
+| 5 | 1 | Awakened | 3,071 / 13 / 29 / 32 / 6% | 3,794 / 19 / 37 / 34 / 7% | 3,766 / 13 / 26 / 31 / 15% |
+| 10 | 2 | Bloodbound | 4,966 / 19 / 45 / 40 / 7% | 5,638 / 25 / 53 / 42 / 8% | 4,828 / 18 / 40 / 39 / 15% |
+| 20 | 2 | Bloodbound | 7,497 / 33 / 88 / 54 / 8% | 8,388 / 44 / 100 / 56 / 9% | 7,290 / 32 / 80 / 52 / 17% |
+| 30 | 3 | Dread | 10,345 / 40 / 117 / 72 / 9% | 11,388 / 52 / 131 / 74 / 10% | 10,133 / 38 / 107 / 70 / 19% |
+| 40 | 3 | Dread | 13,889 / 55 / 196 / 82 / 11% | 15,210 / 69 / 214 / 84 / 11% | 13,702 / 51 / 180 / 78 / 20% |
+| 55 | 3 | Dread | 17,227 / 66 / 253 / 92 / 12% | 18,711 / 82 / 274 / 94 / 12% | 16,971 / 61 / 233 / 88 / 23% |
+| 70 | 3 | Calamity | 20,626 / 84 / 346 / 105 / 14% | 22,173 / 103 / 364 / 107 / 14% | 20,333 / 77 / 318 / 100 / 25% |
+| 90 | 3 | Mythic | 30,043 / 98 / 551 / 123 / 17% | 31,927 / 119 / 573 / 125 / 16% | 29,838 / 89 / 506 / 117 / 28% |
+| 100 | 3 | Mythic | 32,182 / 104 / 596 / 128 / 18% | 34,024 / 127 / 617 / 130 / 17% | 31,974 / 95 / 548 / 121 / 30% |
 
-Against a mortal in iron (damage a second 11.2, 20 health and 15 armour points) the turned player of level 1 is at x2.0 in damage and x1.4 in health. Spell power (`Might.spellMult`) goes from x1.30 at level 1 to x4.27 at level 100 (stage III).
+Against a mortal in iron (damage a second 11.2, 20 health and 15 armour points) the turned player of level 1 is at x2.2 in damage and x1.5 in health. Spell power (`Might.spellMult`) goes from x1.30 at level 1 to x4.27 at level 100 (stage III).
 
 #### Packs at the intended level (Bruiser; seconds to kill them all, share of health lost)
 
 | Encounter | Level | Pack | Vampire | Werewolf | Hunter | Caster Web (vampire) | Player PL vs one native PL |
 |---|---|---|---|---|---|---|---|
-| Overworld horrors | 1 | 2 | 3 s, 22% | 3 s, 14% | 4 s, 20% | 4 s, 23% | 2,185 / 649 |
-| Overworld horrors | 5 | 3 | 9 s, 55% | 6 s, 34% | 9 s, 44% | 8 s, 69% | 2,922 / 972 |
-| Overworld horrors | 10 | 3 | 9 s, 20% | 7 s, 24% | 9 s, 41% | 9 s, 3% | 4,741 / 1,324 |
-| Overworld horrors | 20 | 4 | 10 s, 33% | 8 s, 36% | 9 s, 55% | 8 s, 0% | 7,163 / 1,908 |
-| Overworld horrors | 30 | 4 | 11 s, 47% | 8 s, 27% | 10 s, 40% | 10 s, 14% | 9,912 / 2,974 |
-| Raid warband (6 bodies) | 18 | 6 | 11 s, 38% | 9 s, 20% | 11 s, 37% | 11 s, 21% | 6,881 / 1,359 |
-| Raid warband (6 bodies) | 40 | 6 | 10 s, 60% | 8 s, 37% | 10 s, 46% | 10 s, 31% | 13,294 / 3,180 |
-| Raid warband (6 bodies) | 70 | 6 | 10 s, 56% | 8 s, 34% | 10 s, 39% | 11 s, 48% | 19,660 / 4,886 |
-| Outer lands of Gehena | 55 | 3 | 11 s, 28% | 9 s, 13% | 10 s, 17% | 11 s, 7% | 16,445 / 6,389 |
-| Outer lands of Gehena | 62 | 4 | 13 s, 49% | 10 s, 27% | 12 s, 32% | 14 s, 30% | 18,074 / 6,389 |
-| Far lands of Gehena | 70 | 3 | 13 s, 45% | 11 s, 25% | 13 s, 28% | 14 s, 35% | 19,660 / 10,485 |
-| Far lands of Gehena | 80 | 4 | 12 s, 33% | 10 s, 17% | 12 s, 12% | 18 s, 78% | 25,753 / 10,485 |
-| Deepest caves of Gehena | 90 | 3 | 10 s, 28% | 9 s, 14% | 10 s, 9% | 15 s, 73% | 28,607 / 14,663 |
-| Deepest caves of Gehena | 100 | 4 | 13 s, 59% | 11 s, 36% | 12 s, 31% | 19 s, 127% | 30,603 / 14,663 |
+| Overworld horrors | 1 | 2 | 3 s, 19% | 3 s, 16% | 4 s, 19% | 3 s, 20% | 2,293 / 649 |
+| Overworld horrors | 5 | 3 | 8 s, 48% | 7 s, 38% | 9 s, 42% | 8 s, 65% | 3,071 / 972 |
+| Overworld horrors | 10 | 3 | 9 s, 18% | 8 s, 27% | 10 s, 40% | 8 s, 8% | 4,966 / 1,324 |
+| Overworld horrors | 20 | 4 | 9 s, 30% | 8 s, 40% | 10 s, 53% | 8 s, 10% | 7,497 / 1,908 |
+| Overworld horrors | 30 | 4 | 10 s, 46% | 9 s, 34% | 11 s, 44% | 9 s, 29% | 10,345 / 2,974 |
+| Raid warband (6 bodies) | 18 | 6 | 8 s, 22% | 7 s, 15% | 9 s, 24% | 8 s, 15% | 7,183 / 1,136 |
+| Raid warband (6 bodies) | 40 | 6 | 7 s, 27% | 6 s, 20% | 7 s, 23% | 7 s, 18% | 13,889 / 2,356 |
+| Raid warband (6 bodies) | 70 | 6 | 6 s, 23% | 6 s, 18% | 7 s, 19% | 7 s, 21% | 20,626 / 3,504 |
+| Outer lands of Gehena | 55 | 3 | 10 s, 35% | 9 s, 26% | 11 s, 33% | 11 s, 26% | 17,227 / 6,389 |
+| Outer lands of Gehena | 62 | 4 | 12 s, 57% | 11 s, 45% | 13 s, 55% | 13 s, 49% | 18,952 / 6,389 |
+| Far lands of Gehena | 70 | 3 | 12 s, 52% | 11 s, 42% | 13 s, 50% | 13 s, 49% | 20,626 / 10,485 |
+| Far lands of Gehena | 80 | 4 | 11 s, 55% | 11 s, 46% | 12 s, 51% | 16 s, 79% | 27,003 / 10,485 |
+| Deepest caves of Gehena | 90 | 3 | 9 s, 47% | 9 s, 39% | 10 s, 44% | 13 s, 70% | 30,043 / 14,663 |
+| Deepest caves of Gehena | 100 | 4 | 11 s, 79% | 11 s, 68% | 12 s, 73% | 16 s, 117% | 32,182 / 14,663 |
+
+#### Archers, mystics, a raid pack and the named enemy (Bruiser; seconds, share of health lost)
+
+Kiting: a ranged foe retreats at 3.2 blocks a second; the player sprints at 5.6 times the speed of the path, closes a 5 block gap and gets 3 seconds of contact (+1 second a block of reach). A raid pack is the first bodies of two shield walls, two archers, a mystic and a flanker (three at level 1, one more every 8 levels, all six from 24) and a champion (health x2.8, damage x1.3), raised with the raid ease; the duel is `NemesisBody.dress` at the rank, raised with the Nemesis eases (health x5, damage x0.57 of the rise of the world).
+
+| Fight | Level | Vampire | Werewolf | Hunter |
+|---|---|---|---|---|
+| Archers and mystics x3 | 5 | 6 s, 39% | 5 s, 35% | 6 s, 51% |
+| Archers and mystics x4 | 20 | 5 s, 33% | 4 s, 37% | 5 s, 47% |
+| Archers and mystics x4 | 40 | 5 s, 36% | 4 s, 31% | 5 s, 35% |
+| Archers and mystics x4 | 70 | 4 s, 32% | 4 s, 28% | 5 s, 30% |
+| Archers and mystics x4 | 100 | 4 s, 39% | 4 s, 36% | 4 s, 35% |
+| Raid pack (4 and a champion) | 10 | 8 s, 43% | 7 s, 46% | 9 s, 66% |
+| Raid pack (5 and a champion) | 18 | 8 s, 48% | 7 s, 37% | 9 s, 53% |
+| Raid pack (6 and a champion) | 30 | 8 s, 64% | 7 s, 52% | 8 s, 66% |
+| Raid pack (6 and a champion) | 40 | 7 s, 72% | 7 s, 61% | 8 s, 71% |
+| Raid pack (6 and a champion) | 55 | 7 s, 71% | 7 s, 61% | 8 s, 69% |
+| Raid pack (6 and a champion) | 70 | 7 s, 65% | 7 s, 58% | 7 s, 62% |
+| Raid pack (6 and a champion) | 100 | 7 s, 78% | 7 s, 73% | 7 s, 72% |
+| Nemesis duel, rank 1 | 10 | 9 s, 0% | 7 s, 2% | 10 s, 10% |
+| Nemesis duel, rank 2 | 25 | 11 s, 0% | 10 s, 0% | 12 s, 0% |
+| Nemesis duel, rank 3 | 45 | 19 s, 0% | 17 s, 0% | 20 s, 0% |
+| Nemesis duel, rank 4 | 65 | 35 s, 0% | 33 s, 0% | 38 s, 0% |
+| Nemesis duel, rank 5 | 85 | 55 s, 8% | 53 s, 0% | 60 s, 0% |
+| Nemesis duel, rank 6 | 100 | 80 s, 78% | 77 s, 21% | 87 s, 49% |
+
+#### The three paths against the same boss (margin = survive over fight)
+
+| Boss | Vampire | Werewolf | Hunter | Spread (highest over lowest) |
+|---|---|---|---|---|
+| Hollow Seraph | x1.32 | x1.39 | x1.34 | x1.05 |
+| Countess Maren | x1.28 | x1.53 | x1.24 | x1.23 |
+| Hrodulf | x1.28 | x1.53 | x1.24 | x1.23 |
+| Grandmaster Aldric | x1.28 | x1.53 | x1.24 | x1.23 |
+| Gorged One | x1.26 | x1.59 | x1.20 | x1.32 |
+| Fenrath the Feral | x1.25 | x1.58 | x1.20 | x1.32 |
+| Witchfinder Kael | x1.26 | x1.59 | x1.21 | x1.32 |
+| Vharn | x1.29 | x1.45 | x1.28 | x1.14 |
+| Nyx | x1.30 | x1.44 | x1.28 | x1.12 |
+| Jarl Bjarnulf | x1.28 | x1.53 | x1.24 | x1.23 |
+| Baba Rada | x1.30 | x1.44 | x1.29 | x1.12 |
+| Mother Naamah | x1.31 | x1.43 | x1.30 | x1.10 |
+| Steinar Unpaid | x1.32 | x1.41 | x1.32 | x1.07 |
+| Oona Who Answers | x1.29 | x1.49 | x1.26 | x1.18 |
+| Dagan the Lean | x1.30 | x1.46 | x1.29 | x1.13 |
+| Hesper Rootbound | x1.31 | x1.44 | x1.30 | x1.11 |
+| Marshal Dorcas Reed | x1.29 | x1.49 | x1.27 | x1.17 |
+| Magister Quell | x1.31 | x1.45 | x1.29 | x1.12 |
+| Mister Lamb | x1.30 | x1.43 | x1.30 | x1.10 |
+| Threshold Sovereign 1 | x1.28 | x1.49 | x1.25 | x1.19 |
+| Threshold Sovereign 3 | x1.27 | x1.47 | x1.24 | x1.19 |
+| Gehena King 1 | x1.31 | x1.40 | x1.31 | x1.07 |
+| Gehena King 3 | x1.30 | x1.39 | x1.30 | x1.07 |
 
 #### Bosses at the level they are made for, and 20 levels over and 20 levels under
 
 | Boss | Level | Health | Dmg x | Path | Fight (s) | Survive (s) | Margin | Heaviest hit | +20 levels: s / margin | -20 levels: margin | Player PL / boss PL |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Hollow Seraph | 90 | 58750 | 1.21 | Vampire | 160 | 174 | x1.09 | 17% | 148 / x1.2 | x0.56 | 28,607 / 25,421 |
-| Hollow Seraph | 90 | 58750 | 1.21 | Werewolf | 136 | 194 | x1.43 | 15% | 126 / x1.6 | x0.75 | 32,959 / 25,421 |
-| Countess Maren | 18 | 5900 | 0.75 | Vampire | 109 | 116 | x1.07 | 25% | 51 / x3.2 | x0.27 | 6,881 / 4,590 |
-| Countess Maren | 18 | 5900 | 0.75 | Werewolf | 86 | 134 | x1.56 | 22% | 41 / x4.5 | x0.42 | 8,265 / 4,590 |
-| Hrodulf | 18 | 5800 | 0.75 | Vampire | 109 | 116 | x1.07 | 25% | 51 / x3.2 | x0.27 | 6,881 / 4,785 |
-| Hrodulf | 18 | 5800 | 0.75 | Werewolf | 86 | 134 | x1.56 | 22% | 41 / x4.5 | x0.42 | 8,265 / 4,785 |
-| Grandmaster Aldric | 18 | 5700 | 0.75 | Vampire | 109 | 116 | x1.07 | 25% | 51 / x3.2 | x0.25 | 6,881 / 5,015 |
-| Grandmaster Aldric | 18 | 5700 | 0.75 | Werewolf | 86 | 134 | x1.56 | 22% | 41 / x4.5 | x0.42 | 8,265 / 5,015 |
-| Gorged One | 8 | 2450 | 0.75 | Vampire | 77 | 80 | x1.04 | 36% | 30 / x5.0 | x0.56 | 4,555 / 2,827 |
-| Gorged One | 8 | 2450 | 0.75 | Werewolf | 59 | 95 | x1.62 | 30% | 24 / x7.1 | x0.91 | 5,592 / 2,827 |
-| Fenrath the Feral | 8 | 2500 | 0.75 | Vampire | 77 | 80 | x1.03 | 36% | 30 / x5.0 | x0.55 | 4,555 / 2,784 |
-| Fenrath the Feral | 8 | 2500 | 0.75 | Werewolf | 59 | 95 | x1.62 | 30% | 24 / x7.1 | x0.90 | 5,592 / 2,784 |
-| Witchfinder Kael | 8 | 2400 | 0.75 | Vampire | 77 | 80 | x1.04 | 36% | 30 / x5.1 | x0.56 | 4,555 / 2,928 |
-| Witchfinder Kael | 8 | 2400 | 0.75 | Werewolf | 58 | 95 | x1.63 | 30% | 24 / x7.2 | x0.91 | 5,592 / 2,928 |
-| Vharn | 40 | 22050 | 0.75 | Vampire | 162 | 174 | x1.07 | 17% | 114 / x1.8 | x0.36 | 13,294 / 10,500 |
-| Vharn | 40 | 22050 | 0.75 | Werewolf | 132 | 196 | x1.48 | 15% | 94 / x2.5 | x0.52 | 15,649 / 10,500 |
-| Nyx | 50 | 26950 | 0.82 | Vampire | 162 | 173 | x1.07 | 17% | 113 / x1.9 | x0.48 | 15,723 / 12,138 |
-| Nyx | 50 | 26950 | 0.82 | Werewolf | 133 | 196 | x1.48 | 15% | 95 / x2.5 | x0.67 | 18,481 / 12,138 |
-| Jarl Bjarnulf | 18 | 5700 | 0.75 | Vampire | 109 | 116 | x1.07 | 25% | 51 / x3.2 | x0.25 | 6,881 / 5,015 |
-| Jarl Bjarnulf | 18 | 5700 | 0.75 | Werewolf | 86 | 134 | x1.56 | 22% | 41 / x4.5 | x0.42 | 8,265 / 5,015 |
-| Baba Rada | 55 | 19650 | 1.29 | Vampire | 108 | 116 | x1.07 | 25% | 73 / x1.9 | x0.52 | 16,445 / 11,550 |
-| Baba Rada | 55 | 19650 | 1.29 | Werewolf | 89 | 131 | x1.48 | 22% | 61 / x2.5 | x0.73 | 19,287 / 11,550 |
-| Mother Naamah | 62 | 22700 | 1.37 | Vampire | 108 | 116 | x1.07 | 25% | 59 / x2.5 | x0.64 | 18,074 / 11,628 |
-| Mother Naamah | 62 | 22700 | 1.37 | Werewolf | 89 | 131 | x1.47 | 22% | 50 / x3.3 | x0.89 | 21,139 / 11,628 |
-| Steinar Unpaid | 70 | 25150 | 1.50 | Vampire | 107 | 116 | x1.08 | 25% | 67 / x2.1 | x0.70 | 19,660 / 17,035 |
-| Steinar Unpaid | 70 | 25150 | 1.50 | Werewolf | 90 | 130 | x1.45 | 22% | 57 / x2.7 | x0.94 | 22,876 / 17,035 |
-| Oona Who Answers | 32 | 9700 | 1.00 | Vampire | 108 | 116 | x1.07 | 25% | 53 / x2.7 | x0.34 | 10,244 / 6,796 |
-| Oona Who Answers | 32 | 9700 | 1.00 | Werewolf | 87 | 132 | x1.52 | 22% | 43 / x3.8 | x0.51 | 12,098 / 6,796 |
-| Dagan the Lean | 45 | 16550 | 1.16 | Vampire | 108 | 116 | x1.08 | 25% | 80 / x1.8 | x0.41 | 14,378 / 10,627 |
-| Dagan the Lean | 45 | 16550 | 1.16 | Werewolf | 88 | 132 | x1.49 | 22% | 66 / x2.4 | x0.58 | 16,930 / 10,627 |
-| Hesper Rootbound | 60 | 20750 | 1.33 | Vampire | 108 | 116 | x1.08 | 25% | 62 / x2.4 | x0.64 | 17,653 / 13,564 |
-| Hesper Rootbound | 60 | 20750 | 1.33 | Werewolf | 89 | 131 | x1.48 | 22% | 52 / x3.2 | x0.89 | 20,679 / 13,564 |
-| Marshal Dorcas Reed | 35 | 10600 | 1.02 | Vampire | 109 | 116 | x1.07 | 25% | 58 / x2.5 | x0.35 | 10,986 / 7,544 |
-| Marshal Dorcas Reed | 35 | 10600 | 1.02 | Werewolf | 87 | 132 | x1.52 | 22% | 48 / x3.5 | x0.52 | 12,981 / 7,544 |
-| Magister Quell | 50 | 18950 | 1.22 | Vampire | 108 | 116 | x1.08 | 25% | 75 / x1.9 | x0.49 | 15,723 / 10,492 |
-| Magister Quell | 50 | 18950 | 1.22 | Werewolf | 89 | 132 | x1.49 | 22% | 63 / x2.5 | x0.68 | 18,481 / 10,492 |
-| Mister Lamb | 65 | 23350 | 1.42 | Vampire | 108 | 116 | x1.07 | 25% | 60 / x2.4 | x0.66 | 18,649 / 12,007 |
-| Mister Lamb | 65 | 23350 | 1.42 | Werewolf | 89 | 130 | x1.46 | 22% | 51 / x3.2 | x0.91 | 21,772 / 12,007 |
-| Threshold Sovereign 1 | 28 | 8800 | 1.30 | Vampire | 108 | 115 | x1.07 | 33% | 52 / x2.8 | x0.26 | 9,533 / 7,211 |
-| Threshold Sovereign 3 | 28 | 8900 | 1.30 | Vampire | 109 | 115 | x1.06 | 33% | 52 / x2.8 | x0.26 | 9,533 / 7,252 |
-| Gehena King 1 | 70 | 40600 | 1.35 | Vampire | 160 | 172 | x1.08 | 22% | 100 / x2.1 | x0.69 | 19,660 / 15,784 |
-| Gehena King 3 | 70 | 41000 | 1.35 | Vampire | 161 | 172 | x1.07 | 22% | 101 / x2.0 | x0.69 | 19,660 / 15,862 |
+| Hollow Seraph | 90 | 58750 | 1.21 | Vampire | 138 | 183 | x1.32 | 16% | 128 / x1.5 | x0.69 | 30,043 / 25,421 |
+| Hollow Seraph | 90 | 58750 | 1.21 | Werewolf | 133 | 185 | x1.39 | 16% | 124 / x1.6 | x0.73 | 31,927 / 25,421 |
+| Countess Maren | 18 | 5900 | 0.75 | Vampire | 95 | 122 | x1.28 | 24% | 44 / x3.8 | x0.32 | 7,183 / 4,590 |
+| Countess Maren | 18 | 5900 | 0.75 | Werewolf | 83 | 127 | x1.53 | 23% | 40 / x4.4 | x0.41 | 8,035 / 4,590 |
+| Hrodulf | 18 | 5800 | 0.75 | Vampire | 95 | 122 | x1.28 | 24% | 44 / x3.8 | x0.32 | 7,183 / 4,785 |
+| Hrodulf | 18 | 5800 | 0.75 | Werewolf | 83 | 127 | x1.53 | 23% | 40 / x4.4 | x0.41 | 8,035 / 4,785 |
+| Grandmaster Aldric | 18 | 5700 | 0.75 | Vampire | 95 | 122 | x1.28 | 24% | 44 / x3.8 | x0.30 | 7,183 / 5,015 |
+| Grandmaster Aldric | 18 | 5700 | 0.75 | Werewolf | 83 | 127 | x1.53 | 23% | 40 / x4.4 | x0.41 | 8,035 / 5,015 |
+| Gorged One | 8 | 2450 | 0.75 | Vampire | 67 | 85 | x1.26 | 34% | 26 / x6.0 | x0.68 | 4,767 / 2,827 |
+| Gorged One | 8 | 2450 | 0.75 | Werewolf | 57 | 90 | x1.59 | 32% | 23 / x7.0 | x0.88 | 5,423 / 2,827 |
+| Fenrath the Feral | 8 | 2500 | 0.75 | Vampire | 68 | 85 | x1.25 | 34% | 26 / x6.0 | x0.67 | 4,767 / 2,784 |
+| Fenrath the Feral | 8 | 2500 | 0.75 | Werewolf | 57 | 90 | x1.58 | 32% | 23 / x7.0 | x0.88 | 5,423 / 2,784 |
+| Witchfinder Kael | 8 | 2400 | 0.75 | Vampire | 67 | 85 | x1.26 | 34% | 26 / x6.1 | x0.68 | 4,767 / 2,928 |
+| Witchfinder Kael | 8 | 2400 | 0.75 | Werewolf | 57 | 90 | x1.59 | 32% | 23 / x7.0 | x0.88 | 5,423 / 2,928 |
+| Vharn | 40 | 22050 | 0.75 | Vampire | 141 | 182 | x1.29 | 16% | 99 / x2.2 | x0.43 | 13,889 / 10,500 |
+| Vharn | 40 | 22050 | 0.75 | Werewolf | 129 | 187 | x1.45 | 15% | 92 / x2.4 | x0.50 | 15,210 / 10,500 |
+| Nyx | 50 | 26950 | 0.82 | Vampire | 141 | 182 | x1.30 | 16% | 98 / x2.3 | x0.58 | 16,456 / 12,138 |
+| Nyx | 50 | 26950 | 0.82 | Werewolf | 129 | 187 | x1.44 | 15% | 93 / x2.5 | x0.66 | 17,939 / 12,138 |
+| Jarl Bjarnulf | 18 | 5700 | 0.75 | Vampire | 95 | 122 | x1.28 | 24% | 44 / x3.8 | x0.30 | 7,183 / 5,015 |
+| Jarl Bjarnulf | 18 | 5700 | 0.75 | Werewolf | 83 | 127 | x1.53 | 23% | 40 / x4.4 | x0.41 | 8,035 / 5,015 |
+| Baba Rada | 55 | 19650 | 1.29 | Vampire | 94 | 122 | x1.30 | 24% | 63 / x2.3 | x0.63 | 17,227 / 11,550 |
+| Baba Rada | 55 | 19650 | 1.29 | Werewolf | 86 | 125 | x1.44 | 23% | 60 / x2.5 | x0.71 | 18,711 / 11,550 |
+| Mother Naamah | 62 | 22700 | 1.37 | Vampire | 94 | 122 | x1.31 | 24% | 51 / x3.0 | x0.78 | 18,952 / 11,628 |
+| Mother Naamah | 62 | 22700 | 1.37 | Werewolf | 87 | 124 | x1.43 | 23% | 49 / x3.2 | x0.87 | 20,496 / 11,628 |
+| Steinar Unpaid | 70 | 25150 | 1.50 | Vampire | 93 | 122 | x1.32 | 24% | 58 / x2.5 | x0.84 | 20,626 / 17,035 |
+| Steinar Unpaid | 70 | 25150 | 1.50 | Werewolf | 88 | 124 | x1.41 | 23% | 56 / x2.7 | x0.92 | 22,173 / 17,035 |
+| Oona Who Answers | 32 | 9700 | 1.00 | Vampire | 95 | 122 | x1.29 | 24% | 46 / x3.3 | x0.41 | 10,696 / 6,796 |
+| Oona Who Answers | 32 | 9700 | 1.00 | Werewolf | 84 | 126 | x1.49 | 23% | 42 / x3.7 | x0.50 | 11,761 / 6,796 |
+| Dagan the Lean | 45 | 16550 | 1.16 | Vampire | 94 | 122 | x1.30 | 24% | 70 / x2.1 | x0.50 | 15,038 / 10,627 |
+| Dagan the Lean | 45 | 16550 | 1.16 | Werewolf | 86 | 126 | x1.46 | 23% | 65 / x2.3 | x0.57 | 16,441 / 10,627 |
+| Hesper Rootbound | 60 | 20750 | 1.33 | Vampire | 93 | 122 | x1.31 | 24% | 53 / x3.0 | x0.78 | 18,509 / 13,564 |
+| Hesper Rootbound | 60 | 20750 | 1.33 | Werewolf | 87 | 125 | x1.44 | 23% | 51 / x3.1 | x0.87 | 20,050 / 13,564 |
+| Marshal Dorcas Reed | 35 | 10600 | 1.02 | Vampire | 95 | 122 | x1.29 | 24% | 51 / x3.1 | x0.42 | 11,481 / 7,544 |
+| Marshal Dorcas Reed | 35 | 10600 | 1.02 | Werewolf | 85 | 126 | x1.49 | 23% | 47 / x3.4 | x0.51 | 12,612 / 7,544 |
+| Magister Quell | 50 | 18950 | 1.22 | Vampire | 94 | 123 | x1.31 | 23% | 65 / x2.3 | x0.59 | 16,456 / 10,492 |
+| Magister Quell | 50 | 18950 | 1.22 | Werewolf | 86 | 125 | x1.45 | 23% | 62 / x2.5 | x0.67 | 17,939 / 10,492 |
+| Mister Lamb | 65 | 23350 | 1.42 | Vampire | 93 | 122 | x1.30 | 24% | 52 / x2.9 | x0.80 | 19,560 / 12,007 |
+| Mister Lamb | 65 | 23350 | 1.42 | Werewolf | 87 | 124 | x1.43 | 23% | 49 / x3.1 | x0.89 | 21,106 / 12,007 |
+| Threshold Sovereign 1 | 28 | 8800 | 1.30 | Vampire | 94 | 121 | x1.28 | 32% | 45 / x3.4 | x0.31 | 9,943 / 7,211 |
+| Threshold Sovereign 3 | 28 | 8900 | 1.30 | Vampire | 95 | 121 | x1.27 | 32% | 45 / x3.3 | x0.31 | 9,943 / 7,252 |
+| Gehena King 1 | 70 | 40600 | 1.35 | Vampire | 138 | 181 | x1.31 | 21% | 87 / x2.5 | x0.84 | 20,626 / 15,784 |
+| Gehena King 3 | 70 | 41000 | 1.35 | Vampire | 140 | 181 | x1.30 | 21% | 88 / x2.5 | x0.83 | 20,626 / 15,862 |
 
-Bands: fresh turned player kills a zombie in at most 2 hits and loses under 35% to four vanilla mobs while a mortal in iron loses more than twice that; an intended-level pack costs 10 to 80% of health; a boss at its level takes 60 to 150 s with margin x0.9 to x2.0; at +20 levels it takes under 78 percent of that time with a margin at least x1.25 the intended one; at -20 levels the margin is under x1.05.
+Bands: fresh turned player kills a zombie in at most 2 hits and loses under 35% to four vanilla mobs while a mortal in iron loses more than twice that; an intended-level pack costs 10 to 80% of health; a boss at its level takes 60 to 150 s with margin x0.9 to x2.0; at +20 levels it takes under 78 percent of that time with a margin at least x1.25 the intended one; at -20 levels the margin is under x1.05 for every path; the three paths meet a boss within x1.35 of each other; a duel with a named enemy takes 6 to 120 s and costs at most 85% of health (the top rank at least 5%).
 
 #### Rule checks
 

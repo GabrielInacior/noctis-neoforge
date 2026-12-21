@@ -15,6 +15,133 @@ final class MightTest {
     return true;
   }
 
+  /** Brings a body back as a login does: the transient modifiers are gone and the game has clamped health to the bare maximum. */
+  private static void login(net.minecraft.server.level.ServerPlayer p) {
+    for (var id : Might.IDS)
+      for (var attr : new net.minecraft.core.Holder[] {Attributes.MAX_HEALTH, Attributes.ATTACK_DAMAGE, Attributes.ARMOR, Attributes.ARMOR_TOUGHNESS, Attributes.MOVEMENT_SPEED, Attributes.ATTACK_SPEED,
+          Attributes.ENTITY_INTERACTION_RANGE, Attributes.STEP_HEIGHT, Attributes.JUMP_STRENGTH, Attributes.FALL_DAMAGE_MULTIPLIER}) {
+        @SuppressWarnings("unchecked")
+        var inst = p.getAttribute((net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute>) attr);
+        if (inst != null) inst.removeModifier(net.minecraft.resources.Identifier.fromNamespaceAndPath("noctis", id));
+      }
+    p.setHealth(Math.min(p.getHealth(), p.getMaxHealth()));
+    Might.unsettle(p);
+  }
+
+  /** A relog, a clone and a death: the gift is never healed for free, a level or stage still heals what it adds, a respawn is full. */
+  private static int relog(GameTestHelper test) {
+    var p = test.makeMockServerPlayerInLevel();
+    put(p, "path", 2);
+    put(p, "blevel", 100);
+    Might.apply(p);
+    double max = p.getMaxHealth();
+    test.assertTrue(max > 60, "a level-100 werewolf has a great deal of health: " + max);
+    p.setHealth((float) (max * .4));
+    Might.remember(p);
+    login(p);
+    test.assertTrue(p.getMaxHealth() == 20 && p.getHealth() <= 20, "a login leaves the bare 20 health: " + p.getHealth());
+    Might.remember(p);   // a disconnect before the first apply must keep what was saved, not the clamped 20
+    Might.apply(p);
+    test.assertTrue(p.getMaxHealth() == max, "the gift is back after a login");
+    test.assertTrue(Math.abs(p.getHealth() - max * .4) < 1.5, "relog does not heal: back at 40 percent, got " + p.getHealth() + " of " + max);
+    Might.apply(p);
+    Might.apply(p);
+    test.assertTrue(Math.abs(p.getHealth() - max * .4) < 1.5, "applying again still does not heal");
+    // the same through a full cycle of the save: a second relog at a different fraction
+    p.setHealth((float) (max * .85));
+    Might.remember(p);
+    login(p);
+    Might.apply(p);
+    test.assertTrue(Math.abs(p.getHealth() - max * .85) < 1.5, "relog at 85 percent: " + p.getHealth());
+    // a level that adds hearts heals exactly what it adds
+    put(p, "blevel", 50);
+    Might.apply(p);
+    p.setHealth((float) (p.getMaxHealth() * .5));
+    double h0 = p.getHealth(), m0 = p.getMaxHealth();
+    put(p, "blevel", 60);
+    Might.apply(p);
+    double gain = p.getMaxHealth() - m0;
+    test.assertTrue(gain >= 4 && Math.abs(p.getHealth() - (h0 + gain)) < .01 && p.getHealth() < p.getMaxHealth() - 10, "a level heals the hearts it adds, not the bar: +" + gain + " -> " + p.getHealth() + " of " + p.getMaxHealth());
+    // a stage heals what it adds
+    put(p, "blevel", 100);
+    Might.apply(p);
+    p.setHealth((float) (p.getMaxHealth() * .5));
+    double h1 = p.getHealth(), m1 = p.getMaxHealth();
+    put(p, "trials", 1);
+    Might.apply(p);
+    test.assertTrue(p.getMaxHealth() >= m1 && Math.abs(p.getHealth() - (h1 + (p.getMaxHealth() - m1))) < .01, "a stage heals only the hearts it adds");
+    // death forgets the fraction: the respawn is whole
+    p.setHealth((float) (p.getMaxHealth() * .3));
+    Might.remember(p);
+    Might.forget(p);
+    login(p);
+    p.setHealth(p.getMaxHealth());   // a respawn is at full health of the bare body
+    Might.apply(p);
+    test.assertTrue(p.getHealth() >= p.getMaxHealth() - .01, "after a death the new body comes back with full health: " + p.getHealth() + " of " + p.getMaxHealth());
+    // turning from a mortal is a full heal (first apply with no saved fraction)
+    var q = test.makeMockServerPlayerInLevel();
+    Might.apply(q);
+    q.setHealth(10);
+    put(q, "path", 1);
+    put(q, "blevel", 1);
+    Might.apply(q);
+    test.assertTrue(q.getHealth() >= 10 + (q.getMaxHealth() - 20) - .01, "turning heals the new hearts");
+    // a mortal has no fraction and nothing to restore
+    put(q, "path", 0);
+    Might.apply(q);
+    Might.remember(q);
+    test.assertTrue(!data(q).contains("hpf"), "a mortal keeps no health fraction");
+    return 13;
+  }
+
+  /** The world around the player: a fair level for a group, difficulty, boss party and boss healing, and a speed that does not move while sprinting. */
+  private static int world(GameTestHelper test) {
+    test.assertTrue(Might.fairLevel(new int[] {40}, null) == 40 && Might.fairLevel(new int[] {1}, null) == 1 && Might.fairLevel(new int[0], null) == 0, "alone, the world rises to the player's own level");
+    test.assertTrue(Might.fairLevel(new int[] {40, 40, 40}, null) == 40 && Might.fairLevel(new int[] {38, 40}, null) == 39, "a group of equals meets the world of its level");
+    test.assertTrue(Might.fairLevel(new int[] {1, 40}, null) == 1 + Might.FAIR_MARGIN, "a level-1 friend beside a level-40 player meets level 11, not 40: " + Might.fairLevel(new int[] {1, 40}, null));
+    test.assertTrue(Might.fairLevel(new int[] {20, 100}, new double[] {1, .5}) <= 20 + Might.FAIR_MARGIN && Might.fairLevel(new int[] {20, 100}, new double[] {1, .5}) >= 20, "never more than the margin above the lowest");
+    for (int lo = 1; lo <= 100; lo += 9)
+      for (int hi = lo; hi <= 100; hi += 11) {
+        int f = Might.fairLevel(new int[] {lo, hi}, null);
+        test.assertTrue(f >= lo && f <= hi && f <= lo + Might.FAIR_MARGIN, "fair level stays between the two and within the margin: " + lo + ", " + hi + " -> " + f);
+        test.assertTrue(Might.fairLevel(new int[] {lo, hi, 1}, null) <= f, "adding a level-1 player never raises the world: " + lo + ", " + hi);
+      }
+    test.assertTrue(Might.difficultyEase(net.minecraft.world.Difficulty.PEACEFUL) == 0 && Might.difficultyEase(net.minecraft.world.Difficulty.EASY) == .75
+        && Might.difficultyEase(net.minecraft.world.Difficulty.NORMAL) == 1 && Might.difficultyEase(net.minecraft.world.Difficulty.HARD) == 1, "difficulty eases the rise of the world: peaceful none, easy 75 percent, normal and hard all");
+    var hp = new double[4];
+    var diffs = net.minecraft.world.Difficulty.values();
+    for (int i = 0; i < diffs.length; i++) {
+      var z = net.minecraft.world.entity.EntityType.ZOMBIE.create(test.getLevel(), net.minecraft.world.entity.EntitySpawnReason.EVENT);
+      Might.zoneBody(z, 30, 1.0, diffs[i]);
+      hp[diffs[i].ordinal()] = z.getMaxHealth();
+    }
+    test.assertTrue(hp[net.minecraft.world.Difficulty.PEACEFUL.ordinal()] == 20 && hp[net.minecraft.world.Difficulty.EASY.ordinal()] > 20 && hp[net.minecraft.world.Difficulty.EASY.ordinal()] < hp[net.minecraft.world.Difficulty.NORMAL.ordinal()]
+        && hp[net.minecraft.world.Difficulty.NORMAL.ordinal()] == hp[net.minecraft.world.Difficulty.HARD.ordinal()] && hp[net.minecraft.world.Difficulty.NORMAL.ordinal()] > 100, "a zombie at level 30 has 20 / easy / normal = hard health: " + java.util.Arrays.toString(hp));
+    test.assertTrue(Might.partyFactor(1) == 1 && Might.partyFactor(0) == 1 && Math.abs(Might.partyFactor(2) - 1.6) < 1e-9 && Might.partyFactor(5) == Might.partyFactor(50) && Might.partyFactor(5) > Might.partyFactor(4), "a boss gets more health for each other fighter, up to five");
+    test.assertTrue(Might.healAmount(8, 58750) <= 1.03f && Might.healAmount(8, 58750) > 0 && Might.healAmount(8, 1024) == 8 && Might.healAmount(8, 400) == 8 && Might.healAmount(.5f, 58750) == .5f, "a virtual-health boss heals a thousandth of its bar at most, others as they are");
+    var boss = net.minecraft.world.entity.EntityType.ZOMBIE.create(test.getLevel(), net.minecraft.world.entity.EntitySpawnReason.EVENT);
+    boss.getPersistentData().putInt("virtualHp", 40000);
+    boss.setHealth(5);
+    Might.healBoss(boss, 8);
+    test.assertTrue(boss.getHealth() <= 5 + 1.03f, "healBoss on a virtual-health body heals a sliver: " + boss.getHealth());
+    // the speed shown is the mod's: it does not move while sprinting or under a potion
+    var p = test.makeMockServerPlayerInLevel();
+    put(p, "path", 1);
+    put(p, "blevel", 100);
+    Might.apply(p);
+    int still = Might.stridePercent(p);
+    double raw = p.getAttributeValue(Attributes.MOVEMENT_SPEED);
+    p.setSprinting(true);
+    test.assertTrue(p.getAttributeValue(Attributes.MOVEMENT_SPEED) > raw * 1.2, "sprinting raises the real speed (the test is meaningful)");
+    test.assertTrue(Might.stridePercent(p) == still, "the Build panel speed does not change while sprinting: " + still + " vs " + Might.stridePercent(p));
+    p.setSprinting(false);
+    test.assertTrue(still > 100 && still < 160, "a level-100 vampire strides at 100 to 160 percent of a mortal, no sprint: " + still);
+    put(p, "path", 0);
+    Might.apply(p);
+    test.assertTrue(Might.stridePercent(p) == 100, "a mortal strides at 100 percent");
+    return 22;
+  }
+
   static void run(GameTestHelper test) {
     int checks = 0;
     // pure formulas: bounded, finite and never falling as the level or the stage rises
@@ -111,6 +238,8 @@ final class MightTest {
       }
     }
     checks += 14;
+    checks += relog(test);
+    checks += world(test);
     // the payload round-trips
     var pulse = new MightNet.Pulse(40, 12345, 3, 87, 520, 192, 112, 18, 9, 5, 12, 77, 9000, 3);
     var buf = new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());

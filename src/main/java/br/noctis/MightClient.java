@@ -55,6 +55,17 @@ final class MightClient {
     return TC.s(Might.TIER_NAME[Math.clamp(p.tier(), 0, Might.TIER_NAME.length - 1)]) + "  " + String.format(java.util.Locale.ROOT, "%,d", p.power());
   }
 
+  // Cached text: the strings and components below are rebuilt only when the values they show change, not every frame.
+  private static int readTier = -1, readPower = -1, readWidth;
+  private static String readText = "";
+  private static int threatReading = -1, threatPower = -1;
+  private static net.minecraft.network.chat.Component threatText = net.minecraft.network.chat.Component.empty();
+  private static int threatWidth;
+  private static int flashLevel = -1;
+  private static net.minecraft.network.chat.Component flashLevelText = net.minecraft.network.chat.Component.empty();
+  private static int flashTier = -1;
+  private static net.minecraft.network.chat.Component flashTierText = net.minecraft.network.chat.Component.empty();
+
   static int tierColor(int tier) {
     return switch (tier) {
       case 0 -> 0xffb8aeb4;
@@ -71,7 +82,10 @@ final class MightClient {
     var mc = Minecraft.getInstance();
     var a = NoctisClient.current;
     var p = pulse;
-    if (mc.player == null) pulse = null;
+    if (mc.player == null) {
+      pulse = null;
+      readTier = readPower = threatReading = threatPower = flashLevel = flashTier = -1;
+    }
     if (mc.player == null || mc.level == null || mc.isPaused() || a == null || p == null || a.path() == 0 || !Config.mightAura() || p.tier() < 1
         || mc.player.isSpectator() || mc.player.isInvisible() || mc.options.getCameraType().isFirstPerson()) return;
     int every = p.tier() >= 3 ? 4 : p.tier() == 2 ? 6 : 8;
@@ -111,16 +125,24 @@ final class MightClient {
         });
   }
 
-  /** A small line at the top left corner, clear of the chat and the boss bars: the tier title and the Power Level. */
+  /** A small plate at the top left corner, clear of the chat and the boss bars: the tier title, the Power Level and five tier pips under them. */
   private static void readout(GuiGraphicsExtractor g, Minecraft mc, Pulse p) {
     var font = mc.font;
-    String text = line(p);
-    int h = mc.getWindow().getGuiScaledHeight();
-    int w = font.width(text) + 10, x = 2, y = 4;
-    g.fill(x, y, x + w, y + 12, 0x90100a12);
-    g.fill(x, y, x + 2, y + 12, tierColor(p.tier()));
-    g.text(font, text, x + 5, y + 2, tierColor(p.tier()), false);
-    for (int i = 0; i < 5; i++) g.fill(x + 5 + i * 5, y + 11, x + 8 + i * 5, y + 12, i < p.tier() ? tierColor(p.tier()) : 0x50ffffff);
+    if (p.tier() != readTier || p.power() != readPower) {
+      readTier = p.tier();
+      readPower = p.power();
+      readText = line(p);
+      readWidth = font.width(readText);
+    }
+    int color = tierColor(p.tier());
+    int w = Math.max(readWidth + 10, 5 * 7 + 7), x = 2, y = 4;
+    g.fill(x, y, x + w, y + 18, 0x90100a12);
+    g.fill(x, y, x + 2, y + 18, color);
+    g.text(font, readText, x + 6, y + 2, color, false);
+    for (int i = 0; i < 5; i++) {   // below the descenders of the title (the font is 9 pixels tall)
+      int px = x + 6 + i * 7;
+      g.fill(px, y + 13, px + 5, y + 15, i < p.tier() ? color : 0x40ffffff);
+    }
   }
 
   /** The word under the crosshair: how the creature in sight compares with the player. */
@@ -128,7 +150,13 @@ final class MightClient {
     if (p.target() < 0 || mc.level.getEntity(p.target()) == null) return;
     var font = mc.font;
     int sw = mc.getWindow().getGuiScaledWidth(), sh = mc.getWindow().getGuiScaledHeight();
-    String word = TC.s(Might.THREAT_NAME[Math.clamp(p.reading(), 0, Might.THREAT_NAME.length - 1)]);
+    if (p.reading() != threatReading || p.targetPower() != threatPower) {
+      threatReading = p.reading();
+      threatPower = p.targetPower();
+      threatText = net.minecraft.network.chat.Component.literal(
+          TC.s(Might.THREAT_NAME[Math.clamp(p.reading(), 0, Might.THREAT_NAME.length - 1)]) + "  " + String.format(java.util.Locale.ROOT, "%,d", p.targetPower()));
+      threatWidth = font.width(threatText);
+    }
     int color = switch (p.reading()) {
       case 0 -> 0xffb8aeb4;
       case 1 -> 0xff9cdeb2;
@@ -136,8 +164,8 @@ final class MightClient {
       case 3 -> 0xffffb060;
       default -> 0xffff5a5a;
     };
-    String text = word + "  " + String.format(java.util.Locale.ROOT, "%,d", p.targetPower());
-    g.centeredText(font, net.minecraft.network.chat.Component.literal(text), sw / 2, sh / 2 + 14, color);
+    g.fill(sw / 2 - threatWidth / 2 - 3, sh / 2 + 12, sw / 2 + (threatWidth + 1) / 2 + 3, sh / 2 + 25, 0x80100a12);   // a plate: the word stays readable on grass and snow
+    g.centeredText(font, threatText, sw / 2, sh / 2 + 14, color);
   }
 
   /** Level-up: a short white wash and a line; tier-up: longer, in the tier's colour, with the new title. */
@@ -147,7 +175,13 @@ final class MightClient {
     if (since >= 0 && since < 12) {
       int alpha = (int) (70 * (1 - since / 12.0));
       g.fill(0, 0, sw, sh, (alpha << 24) | 0xffffff);
-      if (since < 8) g.centeredText(mc.font, net.minecraft.network.chat.Component.literal(TC.s("Blood Level %s", p.level())), sw / 2, sh / 3, tierColor(p.tier()));
+      if (since < 8) {
+        if (p.level() != flashLevel) {
+          flashLevel = p.level();
+          flashLevelText = net.minecraft.network.chat.Component.literal(TC.s("Blood Level %s", p.level()));
+        }
+        g.centeredText(mc.font, flashLevelText, sw / 2, sh / 3, tierColor(p.tier()));
+      }
     }
     long tsince = now - tierAt;
     if (tsince >= 0 && tsince < 70) {
@@ -155,7 +189,11 @@ final class MightClient {
       int c = tierColor(shownTier) & 0xffffff;
       if (alpha > 0) g.fill(0, 0, sw, sh, (alpha << 24) | c);
       int a = (int) (255 * Math.min(1, (70 - tsince) / 20.0));
-      g.centeredText(mc.font, net.minecraft.network.chat.Component.literal(TC.s(Might.TIER_NAME[Math.clamp(shownTier, 0, Might.TIER_NAME.length - 1)])), sw / 2, sh / 3 + 12, (a << 24) | c);
+      if (shownTier != flashTier) {
+        flashTier = shownTier;
+        flashTierText = net.minecraft.network.chat.Component.literal(TC.s(Might.TIER_NAME[Math.clamp(shownTier, 0, Might.TIER_NAME.length - 1)]));
+      }
+      g.centeredText(mc.font, flashTierText, sw / 2, sh / 3 + 12, (a << 24) | c);
     }
   }
 }

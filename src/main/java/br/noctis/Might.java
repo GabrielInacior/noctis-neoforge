@@ -41,9 +41,9 @@ final class Might {
    * reach, toughness; then claws (flat damage), night damage bonus and critical damage bonus.
    */
   static final double[][] GIFT = {
-    {.55, .0300,  .18, .0010,   8, .45,  1.0, .045,  .12, .0011,  .25, .0080,  .06, .0012,  .04, .0006,  .05, .00040,  0, 0,  0, .020,  1, .20, .10},
-    {.80, .0340,  .10, .0007,  14, .55,  2.0, .060,  .07, .0007,  .45, .0180,  .07, .0010,  .03, .0004,  .00, .00000,  0, 0,  0, .030,  3, .00, .05},
-    {.52, .0270,  .15, .0010,   8, .42,  3.5, .100,  .03, .0004,  .20, .0060,  .14, .0016,  .09, .0010,  .00, .00000,  .60, .0100,  1, .040,  1, .00, .25},
+    {.60, .0320,  .18, .0010,  10, .50,  1.0, .045,  .12, .0011,  .25, .0080,  .06, .0012,  .04, .0006,  .05, .00040,  0, 0,  0, .020,  1, .20, .10},
+    {.78, .0330,  .10, .0007,  12, .50,  2.0, .060,  .07, .0007,  .45, .0180,  .07, .0010,  .03, .0004,  .00, .00000,  0, 0,  0, .030,  3, .00, .05},
+    {.55, .0280,  .15, .0010,   9, .44,  3.5, .100,  .03, .0004,  .20, .0060,  .14, .0016,  .09, .0010,  .00, .00000,  .60, .0100,  1, .040,  1, .00, .25},
   };
 
   /** What a stage adds on top of the level curve: stage II needs a Trial, stage III the three Sovereigns. */
@@ -51,6 +51,8 @@ final class Might {
 
   /** Hard ceilings so no sum of levels, stages and webs can break the game's own limits. */
   static final double MOB_HIT_CAP = .40, STEAL_HIT_CAP = .012;
+  /** The werewolf's rage (+RAGE_BONUS damage below RAGE_BELOW of its health) and the hunter's thick skin against the two other kinds (takes KIN_TAKE of the blow). */
+  static final double RAGE_BELOW = .5, RAGE_BONUS = .15, KIN_TAKE = .85;
   static final double CAP_MOVE = .32, CAP_WARD = .45, CAP_HASTE = .55, CAP_CRIT = .45, CAP_STEAL = .20, CAP_REACH = 2.0;
 
   /** Rating constants: a reference iron sword, the hit that armour is measured against, the scale of the number shown. */
@@ -109,10 +111,17 @@ final class Might {
   static final double[] ZONE_DMG = {1, 1.3, 1.8, 3, 4.6, 5.3, 5.8, 6.6, 8.5, 9.8, 10.5};
   /** Natives of the Overworld and the Limiar stop growing at this level (past it they are what the player has outgrown); raids use the zone eased toward 1. */
   static final int NATIVE_CAP = 30;
-  static final double RAID_EASE = .6;
+  static final double RAID_EASE = .4;
+  /** A named enemy (Nemesis) is an elite, not one of a raid's bodies: it takes much more of the rise in health than a raider and a little more in damage (docs/MIGHT.md section 6). */
+  static final double NEMESIS_HP_EASE = 5, NEMESIS_DMG_EASE = .57;
 
   /** Health and damage multipliers for a player of this Blood Level; {@code ease} below 1 pulls both toward 1 (raids come in numbers). */
   static double[] zone(int level, double ease) {
+    return zone(level, ease, ease);
+  }
+
+  /** The same with a separate ease for health and for damage. */
+  static double[] zone(int level, double easeHp, double easeDmg) {
     double lv = Math.clamp(level, 1, MAX_LEVEL);
     double h = 1, d = 1;
     for (int i = 1; i < ZONE_LEVEL.length; i++) {
@@ -125,15 +134,89 @@ final class Might {
       h = ZONE_HP[i];
       d = ZONE_DMG[i];
     }
-    return new double[] {1 + (Math.max(1, h) - 1) * ease, 1 + (Math.max(1, d) - 1) * ease};
+    return new double[] {1 + (Math.max(1, h) - 1) * easeHp, 1 + (Math.max(1, d) - 1) * easeDmg};
   }
 
-  /** The highest Blood Level among bound players near a spot, or 0 when nobody bound is near. */
+  /** A low-level friend holds the world back: the world never rises more than this many Blood Levels above the lowest bound player near. */
+  static final int FAIR_MARGIN = 10;
+  /** Bound players within this many blocks (squared would be 128 x 128) count for the world around a spot; those past NEAR_CORE count half. */
+  static final double NEAR_RANGE = 128, NEAR_CORE = 64;
+
+  /**
+   * The Blood Level the world rises to for a group of bound players (pure, 0 when empty): the weighted mean of their levels, never more
+   * than {@link #FAIR_MARGIN} above the lowest. Alone this is the player's own level; a level-1 friend beside a level-40 player gives 11,
+   * not 40, so the friend is not met by monsters made for the veteran. Weights are 1 near and 0.5 far (see {@link #NEAR_CORE}).
+   */
+  static int fairLevel(int[] levels, double[] weights) {
+    double sum = 0, w = 0;
+    int low = Integer.MAX_VALUE;
+    for (int i = 0; i < levels.length; i++) {
+      double k = weights == null || i >= weights.length ? 1 : Math.max(0, weights[i]);
+      sum += Math.clamp(levels[i], 1, MAX_LEVEL) * k;
+      w += k;
+      low = Math.min(low, Math.clamp(levels[i], 1, MAX_LEVEL));
+    }
+    if (levels.length == 0 || w <= 0) return 0;
+    return (int) Math.round(Math.min(sum / w, low + FAIR_MARGIN));
+  }
+
+  /** The Blood Level the world rises to around a spot (see {@link #fairLevel}), or 0 when no bound player is near. */
   static int nearestLevel(net.minecraft.world.level.Level l, net.minecraft.world.phys.Vec3 at) {
-    int best = 0;
-    for (var p : l.players())
-      if (p instanceof ServerPlayer sp && !sp.isSpectator() && get(sp, "path") != 0 && sp.distanceToSqr(at) < 128 * 128) best = Math.max(best, Web.level(sp));
-    return best;
+    int[] lv = new int[8];
+    double[] wt = new double[8];
+    int n = 0;
+    for (var p : l.players()) {
+      if (!(p instanceof ServerPlayer sp) || sp.isSpectator() || get(sp, "path") == 0) continue;
+      double d2 = sp.distanceToSqr(at);
+      if (d2 >= NEAR_RANGE * NEAR_RANGE) continue;
+      if (n == lv.length) {
+        lv = java.util.Arrays.copyOf(lv, n * 2);
+        wt = java.util.Arrays.copyOf(wt, n * 2);
+      }
+      lv[n] = Web.level(sp);
+      wt[n++] = d2 <= NEAR_CORE * NEAR_CORE ? 1 : .5;
+    }
+    return fairLevel(java.util.Arrays.copyOf(lv, n), java.util.Arrays.copyOf(wt, n));
+  }
+
+  /** How much of the rise of the world a vanilla difficulty keeps: peaceful none, easy three quarters, normal and hard all (hard adds vanilla's own x1.5 on every blow). */
+  static double difficultyEase(net.minecraft.world.Difficulty d) {
+    return switch (d) {
+      case PEACEFUL -> 0;
+      case EASY -> .75;
+      default -> 1;
+    };
+  }
+
+  /** Extra health a boss gets for every other bound player fighting it (it takes less of each blow), at most {@link #PARTY_MAX} fighters count. */
+  static final double PARTY_STEP = .6;
+  static final int PARTY_MAX = 5;
+  static final double PARTY_RANGE = 48;
+
+  /** What a boss's health is multiplied by for a party of {@code engaged} bound players: 1 alone, +60 percent for each other (up to five). */
+  static double partyFactor(int engaged) {
+    return 1 + PARTY_STEP * (Math.clamp(engaged, 1, PARTY_MAX) - 1);
+  }
+
+  /** The party factor of a boss right now: living, bound, non-spectating players near it. */
+  static double partyFactor(LivingEntity boss) {
+    if (!(boss.level() instanceof ServerLevel l)) return 1;
+    int n = 0;
+    for (var p : l.players()) if (p.isAlive() && !p.isSpectator() && !p.isCreative() && get(p, "path") != 0 && p.distanceToSqr(boss) < PARTY_RANGE * PARTY_RANGE) n++;
+    return partyFactor(n);
+  }
+
+  /** Self-heal of a body whose health is virtual: past the 1024 limit one point of the bar is worth many points of damage, so a heal is held to a thousandth of the bar. */
+  static final double HEAL_BAR_SHARE = .001;
+
+  static float healAmount(float amount, double virtualHp) {
+    return virtualHp > 1024 ? (float) Math.min(amount, 1024 * HEAL_BAR_SHARE) : amount;
+  }
+
+  /** A boss heals itself: held by {@link #healAmount} when its health is virtual. Use instead of {@code heal} for fight mechanics (not for resting). */
+  static void healBoss(LivingEntity e, float amount) {
+    double virtual = e instanceof Dread.Boss b ? b.kindData().hp() : e.getPersistentData().getIntOr("virtualHp", 0);
+    e.heal(healAmount(amount, virtual));
   }
 
   /** The health a body is worth for Blood XP: what it had before any rise of the world, so a stronger world does not pay more. */
@@ -152,6 +235,12 @@ final class Might {
     m.setHealth(m.getMaxHealth());
   }
 
+  /** How many points of damage one point on the 1024 bar stands for: 1 for ordinary bodies, virtual health over 1024 for bosses. */
+  static double virtualScale(LivingEntity e) {
+    double virtual = e instanceof Dread.Boss b ? b.kindData().hp() : e.getPersistentData().getIntOr("virtualHp", 0);
+    return virtual > 1024 ? virtual / 1024.0 : 1;
+  }
+
   /** The health of a body counting what is above the limit. */
   static double fullHealth(LivingEntity m) {
     int v = m.getPersistentData().getIntOr("virtualHp", 0);
@@ -160,8 +249,18 @@ final class Might {
 
   /** Raises a body to the player's world: once per body (tagged), never when no bound player is near. */
   static void zoneBody(net.minecraft.world.entity.Mob m, int level, double ease) {
+    zoneBody(m, level, ease, m.level().getDifficulty());
+  }
+
+  /** The same with the difficulty given: peaceful keeps the body as it is, easy keeps three quarters of the rise, normal and hard all of it. */
+  static void zoneBody(net.minecraft.world.entity.Mob m, int level, double ease, net.minecraft.world.Difficulty difficulty) {
+    zoneBody(m, level, ease, ease, difficulty);
+  }
+
+  static void zoneBody(net.minecraft.world.entity.Mob m, int level, double easeHp, double easeDmg, net.minecraft.world.Difficulty difficulty) {
     if (level <= 0 || m.getPersistentData().getIntOr("mightZone", 0) != 0) return;
-    var z = zone(level, ease);
+    double k = difficultyEase(difficulty);
+    var z = zone(level, easeHp * k, easeDmg * k);
     if (z[0] <= 1.001 && z[1] <= 1.001) return;
     double before = fullHealth(m);
     var dmg = m.getAttribute(Attributes.ATTACK_DAMAGE);
@@ -175,6 +274,10 @@ final class Might {
 
   /** Takes back a rise of the world (to raise the body to another measure) or, when its stats were rewritten, just forgets it. */
   static void rezone(net.minecraft.world.entity.Mob m, int level, double ease, boolean rewritten) {
+    rezone(m, level, ease, ease, rewritten);
+  }
+
+  static void rezone(net.minecraft.world.entity.Mob m, int level, double easeHp, double easeDmg, boolean rewritten) {
     var tag = m.getPersistentData();
     if (!rewritten && tag.getIntOr("mightZone", 0) != 0) {
       setHealth(m, tag.getIntOr("mightHp", (int) fullHealth(m)));
@@ -183,7 +286,7 @@ final class Might {
     }
     tag.remove("mightZone");
     if (rewritten) tag.remove("xpHp");
-    zoneBody(m, level, ease);
+    zoneBody(m, level, easeHp, easeDmg, m.level().getDifficulty());
   }
 
   // ------------------------------------------------------------------ the rating
@@ -329,8 +432,72 @@ final class Might {
     mod(p, Attributes.JUMP_STRENGTH, "might_leap", f == 2 ? .10 : f == 1 ? .06 : 0, ADD);
     mod(p, Attributes.FALL_DAMAGE_MULTIPLIER, "might_fall", f == 0 ? 0 : -.5, TOTAL);
     double after = p.getMaxHealth();
-    if (after > before) p.heal((float) (after - before));   // the new hearts arrive full
-    else if (p.getHealth() > after) p.setHealth((float) after);
+    // Transient modifiers vanish on logout and on a clone, and the game clamps health to the bare 20 when the player loads: the first
+    // apply of a body brings back the SAVED FRACTION of health instead of healing the whole gift. Later applies (a new level, a new
+    // stage, a new pact) heal exactly the hearts they add.
+    float saved = f == 0 ? -1 : data(p).getFloatOr(HP_FRACTION, -1f);
+    boolean first = SETTLED.add(p);
+    if (first && saved > 0) {
+      float want = (float) (Math.min(1, saved) * after);
+      if (want > p.getHealth()) p.setHealth(Math.min(want, (float) after));
+    } else if (after > before) p.heal((float) (after - before));   // the new hearts arrive full
+    if (p.getHealth() > after) p.setHealth((float) after);
+  }
+
+  /** The health fraction a returning character comes back with (noctis tag, a float in (0, 1]). */
+  static final String HP_FRACTION = "hpf";
+  /** Bodies whose modifiers were written since they loaded (a relog or a clone makes a new body, which is not in the set). */
+  private static final java.util.Set<ServerPlayer> SETTLED = java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>()));
+
+  /** Writes the health fraction of a settled bound player; a mortal keeps none. */
+  static void remember(ServerPlayer p) {
+    if (get(p, "path") == 0) {
+      data(p).remove(HP_FRACTION);
+      return;
+    }
+    if (!SETTLED.contains(p)) return;   // a body that has not been through apply yet shows the clamped health of a login: keep what was saved
+    if (p.isAlive() && p.getMaxHealth() > 0) data(p).putFloat(HP_FRACTION, Math.clamp(p.getHealth() / p.getMaxHealth(), .01f, 1f));
+  }
+
+  /** The body is a new one (a relog, a clone): forget that its modifiers were ever written. Tests use this to play a login. */
+  static void unsettle(ServerPlayer p) {
+    SETTLED.remove(p);
+  }
+
+  /** Dying forgets the fraction: the respawned character comes back at full health. */
+  static void died(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
+    if (e.getEntity() instanceof ServerPlayer p) forget(p);
+  }
+
+  static void forget(ServerPlayer p) {
+    data(p).remove(HP_FRACTION);
+  }
+
+  static void loggedOut(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent e) {
+    if (e.getEntity() instanceof ServerPlayer p) {
+      remember(p);
+      SETTLED.remove(p);
+    }
+  }
+
+  /**
+   * The walking speed Noctis gives, as a percent of a mortal's (100 is vanilla): the base value and the modifiers of the mod only (this
+   * module, the Blood and the Web, accessories). No sprint, no potion, no item rune, so the Build panel does not change while running.
+   */
+  static int stridePercent(net.minecraft.world.entity.LivingEntity e) {
+    var a = e.getAttribute(Attributes.MOVEMENT_SPEED);
+    if (a == null) return 100;
+    double base = a.getBaseValue(), add = 0, mulBase = 0, mulTotal = 1;
+    for (var m : a.getModifiers()) {
+      if (!m.id().getNamespace().equals("noctis")) continue;
+      switch (m.operation()) {
+        case ADD_VALUE -> add += m.amount();
+        case ADD_MULTIPLIED_BASE -> mulBase += m.amount();
+        case ADD_MULTIPLIED_TOTAL -> mulTotal *= 1 + m.amount();
+      }
+    }
+    double v = (base + add) * (1 + mulBase) * mulTotal;
+    return (int) Math.round(v / base * 100);
   }
 
   /** Heals, plays the sound and sets the aura: called when a soul binds to a pact. */
@@ -353,13 +520,18 @@ final class Might {
     bus.addListener(Might::outgoing);
     bus.addListener(Might::dealt);
     bus.addListener(MightNet::logout);
+    bus.addListener(Might::loggedOut);
+    bus.addListener(Might::died);
   }
 
   /** Once a second: rewrite the modifiers (a no-op when nothing changed), regenerate, and tell the client. */
   static void tick(PlayerTickEvent.Post e) {
     if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 10 != 7) return;
     int f = get(p, "path");
-    if (p.tickCount % 20 == 7) apply(p);
+    if (p.tickCount % 20 == 7) {
+      apply(p);
+      remember(p);
+    }
     if (f != 0 && p.tickCount % 20 == 7) {
       var g = gift(f, Web.level(p), Noctis.stage(p));
       double regen = Callings.regen(p, g.regen);
@@ -376,7 +548,7 @@ final class Might {
     var g = gift(f, Web.level(p), Noctis.stage(p));
     float amount = e.getAmount();
     if (g.night > 0 && (!p.level().isBrightOutside() || Bloodline.dark(p))) amount *= 1 + (float) g.night;
-    if (f == 2 && p.getHealth() < p.getMaxHealth() * .5f) amount *= 1.15f;
+    if (f == 2 && p.getHealth() < p.getMaxHealth() * RAGE_BELOW) amount *= 1 + (float) RAGE_BONUS;
     e.setAmount(amount);
   }
 
@@ -387,7 +559,7 @@ final class Might {
     if (f == 0) return;
     var g = gift(f, Web.level(p), Noctis.stage(p));
     double take = 1 - g.ward;
-    if (f == 3 && kin(e.getSource().getEntity())) take *= .85;
+    if (f == 3 && kin(e.getSource().getEntity())) take *= KIN_TAKE;
     double dealt = e.getAmount() * take;
     if (e.getSource().getEntity() instanceof net.minecraft.world.entity.Mob) dealt = Math.min(dealt, p.getMaxHealth() * MOB_HIT_CAP);
     e.setAmount((float) dealt);
@@ -410,7 +582,8 @@ final class Might {
     int f = get(p, "path");
     if (f == 0) return;
     double steal = gift(f, Web.level(p), Noctis.stage(p)).steal;
-    if (steal > 0) p.heal((float) Math.min(e.getHealthDamage() * steal, p.getMaxHealth() * STEAL_HIT_CAP));
+    // A body with virtual health takes only a sliver of each blow on its 1024 bar: lifesteal reads the blow as the boss felt it (before that skin).
+    if (steal > 0) p.heal((float) Math.min(e.getHealthDamage() * virtualScale(e.getEntity()) * steal, p.getMaxHealth() * STEAL_HIT_CAP));
   }
 
   /** Extra critical chance and damage from the pact, added to the Web's in Web.outgoing. */

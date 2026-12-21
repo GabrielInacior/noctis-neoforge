@@ -125,7 +125,7 @@ final class Sovereigns {
   /** Health past the game's 1024 limit is paid for with tougher skin: damage is cut by the same ratio. */
   static void tough(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
     int virtual = e.getEntity().getPersistentData().getIntOr("virtualHp", 0);
-    if (virtual > 1024) e.setAmount(e.getAmount() * 1024f / virtual);
+    if (virtual > 1024) e.setAmount((float) (e.getAmount() * 1024f / virtual / (boss(e.getEntity()) > 0 ? Might.partyFactor(e.getEntity()) : 1)));
   }
 
   static void tick(EntityTickEvent.Post event) {
@@ -199,7 +199,7 @@ final class Sovereigns {
         if (p.hurtServer(l, p.damageSources().indirectMagic(m, m), Math.min(slam, p.getMaxHealth() * Dread.HIT_CAP))) {
           if (f == 1) {
             gain(p, -10);
-            m.heal(6);
+            Might.healBoss(m, 6);
           }
           if (f == 2) {
             buff(p, MobEffects.SLOWNESS, 70, 1);

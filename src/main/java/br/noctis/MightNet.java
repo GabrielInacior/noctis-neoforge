@@ -76,12 +76,8 @@ final class MightNet {
     SENT.remove(e.getEntity().getUUID());
   }
 
-  /** The pulse of a player right now. */
-  static Pulse build(ServerPlayer p) {
-    var st = Might.stats(p);
-    int power = Might.rating(st);
-    double take = (1 - st.ward()) * (1 - Might.mitigation(Math.min(30, st.armor()), st.tough(), Might.REF_HIT));
-    int reading = 0, targetPower = 0, target = -1;
+  /** The living creature nearest the line of sight within 28 blocks, or null. */
+  private static LivingEntity lookedAt(ServerPlayer p) {
     var look = p.getLookAngle();
     var eye = p.getEyePosition();
     LivingEntity best = null;
@@ -96,6 +92,16 @@ final class MightNet {
         bestDot = dot;
       }
     }
+    return best;
+  }
+
+  /** The pulse of a player right now. */
+  static Pulse build(ServerPlayer p) {
+    var st = Might.stats(p);
+    int power = Might.rating(st);
+    double take = (1 - st.ward()) * (1 - Might.mitigation(Math.min(30, st.armor()), st.tough(), Might.REF_HIT));
+    int reading = 0, targetPower = 0, target = -1;
+    LivingEntity best = Config.mightThreat() ? lookedAt(p) : null;   // the server skips the scan when the threat word is switched off
     if (best != null) {
       target = best.getId();
       targetPower = Might.powerLevel(best);
@@ -105,7 +111,7 @@ final class MightNet {
         Web.level(p), power, Might.tier(power), (int) Math.round(p.getMaxHealth()),
         (int) Math.round(p.getAttributeValue(Attributes.ATTACK_DAMAGE) * 10),
         (int) Math.round(p.getAttributeValue(Attributes.ATTACK_SPEED) * 100),
-        (int) Math.round(p.getAttributeValue(Attributes.MOVEMENT_SPEED) / .1 * 100),
+        Might.stridePercent(p),
         (int) Math.round(100 * (1 - take)), (int) Math.round(100 * Math.min(1, st.crit())), (int) Math.round(100 * st.steal()),
         (int) Math.round(st.regen() * 10), target, targetPower, reading);
   }

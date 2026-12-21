@@ -288,29 +288,29 @@ The player is the Might model of docs/MIGHT.md (`tools/might_sim.py`): health, a
 
 | Boss | Level | Health | Dmg x | Player HP | Typical hit | Heaviest hit | Fight (s) | Survive (s) | Margin |
 |---|---|---|---|---|---|---|---|---|---|
-| The Hollow Seraph | 90 | 58750 | 1.21 | 181 | 9.7 | 23.2 (19%) | 128 | 188 | x1.5 |
-| Countess Maren, Elder of Vesper | 18 | 5900 | 0.75 | 83 | 6.0 | 14.4 (26%) | 93 | 125 | x1.3 |
-| Hrodulf, Alpha of Frostfang | 18 | 5800 | 0.75 | 83 | 6.0 | 14.4 (26%) | 91 | 125 | x1.4 |
-| Grandmaster Aldric | 18 | 5700 | 0.75 | 83 | 6.0 | 14.4 (26%) | 90 | 125 | x1.4 |
-| The Gorged One | 8 | 2450 | 0.75 | 59 | 6.0 | 14.4 (37%) | 66 | 87 | x1.3 |
-| Fenrath the Feral | 8 | 2500 | 0.75 | 59 | 6.0 | 14.4 (37%) | 67 | 87 | x1.3 |
-| Witchfinder Kael | 8 | 2400 | 0.75 | 59 | 6.0 | 14.4 (37%) | 65 | 87 | x1.3 |
-| Vharn, the Cinder Tyrant | 40 | 22050 | 0.75 | 121 | 6.0 | 14.4 (18%) | 133 | 187 | x1.4 |
-| Nyx, Shepherd of the Void | 50 | 26950 | 0.82 | 130 | 6.6 | 15.7 (18%) | 133 | 187 | x1.4 |
-| Jarl Bjarnulf, Elder of Bjornheim | 18 | 5700 | 0.75 | 83 | 6.0 | 14.4 (26%) | 90 | 125 | x1.4 |
-| Baba Rada, Elder of the Strigoi | 55 | 19650 | 1.29 | 136 | 10.3 | 24.8 (27%) | 92 | 125 | x1.4 |
-| Mother Naamah, Elder of the Lilin | 62 | 22700 | 1.37 | 143 | 11.0 | 26.3 (28%) | 95 | 125 | x1.3 |
-| Steinar Unpaid, Elder of the Draugr | 70 | 25150 | 1.50 | 155 | 12.0 | 28.8 (28%) | 87 | 125 | x1.4 |
-| Oona Who Answers, Elder of the Moonhowl | 32 | 9700 | 1.00 | 109 | 8.0 | 19.2 (26%) | 93 | 125 | x1.3 |
-| Dagan the Lean, Elder of the Bloodmaw | 45 | 16550 | 1.16 | 124 | 9.3 | 22.3 (27%) | 90 | 125 | x1.4 |
-| Hesper Rootbound, Elder of the Thornhide | 60 | 20750 | 1.33 | 139 | 10.6 | 25.5 (28%) | 88 | 125 | x1.4 |
-| Marshal Dorcas Reed, Elder of the Gunwardens | 35 | 10600 | 1.02 | 111 | 8.2 | 19.6 (27%) | 92 | 125 | x1.4 |
-| Magister Quell, Elder of the Arcanum | 50 | 18950 | 1.22 | 130 | 9.8 | 23.4 (27%) | 93 | 126 | x1.3 |
-| Mister Lamb, Elder of the Nightblades | 65 | 23350 | 1.42 | 147 | 11.4 | 27.3 (28%) | 95 | 125 | x1.3 |
-| Threshold Sovereign 1 | 28 | 8800 | 1.30 | 106 | 7.8 | 11.7 (17%) | 93 | 124 | x1.3 |
-| Threshold Sovereign 3 | 28 | 8900 | 1.30 | 106 | 7.8 | 11.7 (17%) | 94 | 124 | x1.3 |
-| Gehena King 1 | 70 | 40600 | 1.35 | 155 | 8.1 | 12.2 (12%) | 140 | 186 | x1.3 |
-| Gehena King 3 | 70 | 41000 | 1.35 | 155 | 8.1 | 12.2 (12%) | 142 | 186 | x1.3 |
+| The Hollow Seraph | 90 | 58750 | 1.21 | 183 | 9.7 | 23.2 (19%) | 120 | 189 | x1.6 |
+| Countess Maren, Elder of Vesper | 18 | 5900 | 0.75 | 84 | 6.0 | 14.4 (26%) | 87 | 126 | x1.4 |
+| Hrodulf, Alpha of Frostfang | 18 | 5800 | 0.75 | 84 | 6.0 | 14.4 (26%) | 86 | 126 | x1.5 |
+| Grandmaster Aldric | 18 | 5700 | 0.75 | 84 | 6.0 | 14.4 (26%) | 84 | 126 | x1.5 |
+| The Gorged One | 8 | 2450 | 0.75 | 60 | 6.0 | 14.4 (36%) | 62 | 88 | x1.4 |
+| Fenrath the Feral | 8 | 2500 | 0.75 | 60 | 6.0 | 14.4 (36%) | 64 | 88 | x1.4 |
+| Witchfinder Kael | 8 | 2400 | 0.75 | 60 | 6.0 | 14.4 (36%) | 61 | 88 | x1.4 |
+| Vharn, the Cinder Tyrant | 40 | 22050 | 0.75 | 122 | 6.0 | 14.4 (18%) | 125 | 188 | x1.5 |
+| Nyx, Shepherd of the Void | 50 | 26950 | 0.82 | 131 | 6.6 | 15.7 (18%) | 125 | 188 | x1.5 |
+| Jarl Bjarnulf, Elder of Bjornheim | 18 | 5700 | 0.75 | 84 | 6.0 | 14.4 (26%) | 84 | 126 | x1.5 |
+| Baba Rada, Elder of the Strigoi | 55 | 19650 | 1.29 | 137 | 10.3 | 24.8 (27%) | 86 | 126 | x1.5 |
+| Mother Naamah, Elder of the Lilin | 62 | 22700 | 1.37 | 144 | 11.0 | 26.3 (27%) | 89 | 126 | x1.4 |
+| Steinar Unpaid, Elder of the Draugr | 70 | 25150 | 1.50 | 156 | 12.0 | 28.8 (28%) | 82 | 126 | x1.5 |
+| Oona Who Answers, Elder of the Moonhowl | 32 | 9700 | 1.00 | 110 | 8.0 | 19.2 (26%) | 88 | 126 | x1.4 |
+| Dagan the Lean, Elder of the Bloodmaw | 45 | 16550 | 1.16 | 125 | 9.3 | 22.3 (27%) | 85 | 126 | x1.5 |
+| Hesper Rootbound, Elder of the Thornhide | 60 | 20750 | 1.33 | 140 | 10.6 | 25.5 (27%) | 83 | 126 | x1.5 |
+| Marshal Dorcas Reed, Elder of the Gunwardens | 35 | 10600 | 1.02 | 112 | 8.2 | 19.6 (26%) | 86 | 126 | x1.5 |
+| Magister Quell, Elder of the Arcanum | 50 | 18950 | 1.22 | 131 | 9.8 | 23.4 (27%) | 88 | 127 | x1.4 |
+| Mister Lamb, Elder of the Nightblades | 65 | 23350 | 1.42 | 148 | 11.4 | 27.3 (28%) | 89 | 126 | x1.4 |
+| Threshold Sovereign 1 | 28 | 8800 | 1.30 | 107 | 7.8 | 11.7 (16%) | 88 | 125 | x1.4 |
+| Threshold Sovereign 3 | 28 | 8900 | 1.30 | 107 | 7.8 | 11.7 (16%) | 89 | 125 | x1.4 |
+| Gehena King 1 | 70 | 40600 | 1.35 | 156 | 8.1 | 12.2 (12%) | 132 | 187 | x1.4 |
+| Gehena King 3 | 70 | 41000 | 1.35 | 156 | 8.1 | 12.2 (12%) | 133 | 187 | x1.4 |
 
 Margin is survival time over fight time: below 1 the boss wins a straight trade, about 1.5 to 3 is an even fight that rewards dodging and potions, above 4 is a walkover.
 

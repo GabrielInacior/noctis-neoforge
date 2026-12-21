@@ -1,6 +1,10 @@
 # Build and art tools
 
 ## Might simulation (20/12/2026)
+## Might simulation, second pass (20/12/2026)
+
+`tools/might_sim.py` also plays kiting archers and mystics (`RANGED_PACKS`, the kite constants at the top), raid packs of the roles the raid code sends with a champion (`RAID_PACK`, `raid_roster`) and Nemesis duels (`DUELS`, `nemesis()`), reads the cap on a monster's blow, rage, kin ward, fair margin, party step, heal share and the Nemesis eases from `Might.java` by regular expression, prints a table of the margin of the three paths against each boss and fails `--check` when the spread passes x1.35 or when any path wins at -20 levels. Run `python -I tools/might_sim.py --report` and `python -I tools/pacing_sim.py --report` after changing the gift table or any ease.
+
 
 `python -I tools/might_sim.py` parses the real tables of `Might.java`, `Fiends.java`, `Dread.java` and `Sovereigns.java` and plays deterministic fights: time to kill both ways per pact, Blood Level, Web profile and enemy. `--check` exits 1 when a band fails (fresh turned player, packs, boss at level, 20 levels over and under); `--report` rewrites the `MIGHTSIM` block of docs/BALANCE.md; `--solve` prints the boss health and damage multipliers and Gehena tier tables that hit the target seconds and margin. `tools/pacing_sim.py` imports its player model. `python tools/i18n_might_pt.py` merges the pt_BR strings of the module. See [MIGHT.md](MIGHT.md).
 
