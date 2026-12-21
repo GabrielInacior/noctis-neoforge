@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:raw_spirit_iron",
+    "noctis:raw_spirit_iron",
+    "noctis:raw_spirit_iron",
+    "noctis:raw_spirit_iron",
+    "noctis:raw_spirit_iron",
+    "noctis:raw_spirit_iron",
+    "noctis:raw_spirit_iron",
+    "noctis:raw_spirit_iron",
+    "noctis:raw_spirit_iron"
+  ],
+  "result": {
+    "id": "noctis:raw_spirit_iron_block",
+    "count": 1
+  }
+}

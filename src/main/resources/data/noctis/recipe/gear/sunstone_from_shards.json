@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:sunstone_shard",
+    "noctis:sunstone_shard",
+    "noctis:sunstone_shard",
+    "noctis:sunstone_shard"
+  ],
+  "result": {
+    "id": "noctis:sunstone",
+    "count": 1
+  }
+}

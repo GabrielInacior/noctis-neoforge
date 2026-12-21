@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "noctis:batskin"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "noctis:batskin"
+      }
+    ]
+  }
+}

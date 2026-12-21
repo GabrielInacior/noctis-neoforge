@@ -547,6 +547,7 @@ public final class PactTest {
     RichLootTest.run(test);
     BookLootTest.run(test);
     OreTest.run(test);
+    GearTest.run(test);
     NetworkTest.run(test);
     AtlasTest.run(test, p);
     var blade = Foundry.item("eternal_vesper_blade").getDefaultInstance();

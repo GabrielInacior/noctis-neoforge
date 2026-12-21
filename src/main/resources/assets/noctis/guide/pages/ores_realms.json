@@ -115,13 +115,13 @@
     ],
     [
      "Spirit Iron",
-     "Raw iron; 12% a moonsteel nugget",
+     "Raw Spirit Iron, smelts to Spirit Iron Ingot; 12% a moonsteel nugget",
      "Stone",
      "Everywhere, 10 veins of 9 and 8 of 4, a rare vein of 26 in 6 chunks"
     ],
     [
      "Frostgold",
-     "Raw gold, 1 to 2 gold nuggets, 18% a silver nugget",
+     "Raw Frostgold, smelts to Frostgold Ingot; 1 to 2 frostgold nuggets, 18% a silver nugget",
      "Iron",
      "Everywhere, 4 veins of 9 and 3 buried, heights -64 to 32"
     ],
@@ -176,6 +176,10 @@
     "gloam_copper_ore",
     "spirit_iron_ore",
     "frostgold_ore",
+    "raw_spirit_iron",
+    "spirit_iron_ingot",
+    "raw_frostgold",
+    "frostgold_ingot",
     "moonlit_redstone_ore",
     "silverroot_lapis_ore",
     "silverroot_diamond_ore",

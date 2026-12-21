@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:spirit_iron_nugget",
+    "noctis:spirit_iron_nugget",
+    "noctis:spirit_iron_nugget",
+    "noctis:spirit_iron_nugget",
+    "noctis:spirit_iron_nugget",
+    "noctis:spirit_iron_nugget",
+    "noctis:spirit_iron_nugget",
+    "noctis:spirit_iron_nugget",
+    "noctis:spirit_iron_nugget"
+  ],
+  "result": {
+    "id": "noctis:spirit_iron_ingot",
+    "count": 1
+  }
+}

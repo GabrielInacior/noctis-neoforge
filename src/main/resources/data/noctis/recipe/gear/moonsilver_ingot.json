@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:moonsteel",
+    "noctis:silver_ingot",
+    "noctis:silver_dust"
+  ],
+  "result": {
+    "id": "noctis:moonsilver_ingot",
+    "count": 2
+  }
+}

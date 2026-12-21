@@ -1,0 +1,158 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Every ore of the road now has a plain set of tools: a pickaxe, an axe, a shovel and a hoe. They are crafted like the vanilla ones, with a stick and the metal or gem, and they sit in the Arsenal tab of the creative inventory. They are not weapons of a bloodline: they have no pact wall, no rune sockets and no art power, only the damage, speed and durability of a tool."
+  },
+  {
+   "t": "table",
+   "head": [
+    "=Material",
+    "Mines like",
+    "Durability",
+    "Speed",
+    "Enchantability",
+    "Made from"
+   ],
+   "rows": [
+    [
+     "Frostgold",
+     "Stone",
+     "=110",
+     "=10.5",
+     "=26",
+     "Frostgold Ingot"
+    ],
+    [
+     "Silver",
+     "Iron",
+     "=200",
+     "=6.5",
+     "=22",
+     "Silver Ingot"
+    ],
+    [
+     "Spirit Iron",
+     "Iron",
+     "=420",
+     "=6.5",
+     "=14",
+     "Spirit Iron Ingot"
+    ],
+    [
+     "Vermilion",
+     "Diamond",
+     "=1250",
+     "=8.5",
+     "=18",
+     "Vermilion Ingot"
+    ],
+    [
+     "Bloodstone",
+     "Diamond",
+     "=1200",
+     "=7.5",
+     "=14",
+     "Bloodstone"
+    ],
+    [
+     "Moonsteel",
+     "Diamond",
+     "=1400",
+     "=8",
+     "=16",
+     "Moonsteel"
+    ],
+    [
+     "Sunstone",
+     "Diamond",
+     "=1300",
+     "=8.5",
+     "=18",
+     "Sunstone"
+    ],
+    [
+     "Gehenite",
+     "=Netherite",
+     "=3200",
+     "=11",
+     "=18",
+     "Smithing: Exalted template, a netherite tool and a Gehenite Ingot"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "The frostgold set is the golden-tool of the Threshold: fast and enchantable, but it wears out quickly, like vanilla gold. Silver and spirit iron are iron-tier. The four diamond-tier sets trade a little speed or durability for small habits: moonsteel is the night's metal, sunstone the day's. Gehenite is the best tool in the mod: it mines faster and lasts longer than netherite, and it does not burn."
+  },
+  {
+   "t": "h",
+   "text": "Small habits"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Tool",
+    "Habit"
+   ],
+   "rows": [
+    [
+     "Silver",
+     "Silver tools deal 25% more damage to vampires, werewolves and the undead."
+    ],
+    [
+     "Bloodstone",
+     "A hit heals half a heart, at most once a second."
+    ],
+    [
+     "Moonsteel",
+     "Mines 25% faster at night and in the Threshold, and strikes 15% harder under the open night sky."
+    ],
+    [
+     "Sunstone",
+     "Mines 25% faster in daylight with open sky, and its strikes set the undead alight for three seconds."
+    ],
+    [
+     "Vermilion",
+     "Mines 30% faster in the Nether."
+    ],
+    [
+     "Gehenite",
+     "Does not burn in fire or lava."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Plain tools do not replace a bloodline weapon: a pickaxe swung as a sword does tool damage, which is small next to the Power Level of an art."
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Smelt a worn tool down in a furnace to get back nuggets (silver, frostgold, spirit iron and vermilion)."
+  },
+  {
+   "t": "items",
+   "ids": [
+    "frostgold_pickaxe",
+    "silver_pickaxe",
+    "spirit_iron_pickaxe",
+    "vermilion_pickaxe",
+    "bloodstone_pickaxe",
+    "moonsteel_pickaxe",
+    "sunstone_pickaxe",
+    "gehenite_pickaxe"
+   ]
+  },
+  {
+   "t": "recipe",
+   "result": "silver_pickaxe",
+   "max": 1
+  },
+  {
+   "t": "recipe",
+   "result": "gehenite_pickaxe",
+   "max": 1
+  }
+ ]
+}

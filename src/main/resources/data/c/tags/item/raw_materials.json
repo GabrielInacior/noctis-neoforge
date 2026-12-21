@@ -3,6 +3,8 @@
   "values": [
     "#c:raw_materials/silver",
     "#c:raw_materials/moonsteel",
-    "#c:raw_materials/gehenite"
+    "#c:raw_materials/gehenite",
+    "#c:raw_materials/spirit_iron",
+    "#c:raw_materials/frostgold"
   ]
 }

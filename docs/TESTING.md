@@ -1,5 +1,23 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Plain gear: tools, metal armour, monster armour (21/12/2026, branch wt/gear)
+
+Design and numbers: [GEAR.md](GEAR.md). Automated: `GearTest` (inside the required `pactos` run), `python tools/gear_check.py` (also in `tools/check.py`), `python tools/ore_check.py`, `python tools/guide_check.py`, `python tools/i18n_check.py`.
+
+- **Implemented and checked by `GearTest` (observed when the run passes):** 32 tools and 48 armour pieces (the full sunstone set burns an undead attacker; the lamps have light 15 and 12) are registered, have item definition, model, 16x16 icon, both names, a recipe; durability matches the table; every pickaxe opens what its tier should (frostgold not diamond ore; silver and spirit iron diamond ore not obsidian; vermilion, bloodstone, moonsteel, sunstone and gehenite obsidian and ancient debris); armour points climb across the ore sets and plain gehenite stays at 28 or less; repair items work; each of the five monster materials is dropped by a creature and none is an amulet material; the silver tool and the boneplate ward helpers return the documented multipliers; a three piece set is not a full set.
+- **Needs a play session (to test):**
+  1. Craft one of each tool from the recipe in the Guide and in JEI; mine stone, iron, diamond, obsidian with the right tier; check the right tier tooltips and that enchanting (Efficiency, Fortune, Silk Touch, Mending) is offered.
+  2. Silver pickaxe on a zombie and a vampire: about 25 percent more damage than a spirit iron pickaxe; bloodstone hit heals half a heart at most once a second; moonsteel at night, sunstone by day, vermilion in the Nether: the dig speed change.
+  3. Wear each set: tooltip lines, attribute values (wolfhide sneaking, batskin jump and fall, chitin step height), shroud slow fall while sneaking and falling, chitin removes Poison, boneplate against a zombie (15 percent), silver against a vampire, frostgold in powder snow, gehenite in lava (the item does not burn).
+  4. (Observed on armour stands in the preview client, front and back, see `docs/gallery/gear_worn_*.png`.) Still to do on a moving player: look at the worn model of every set in third person (F5) and in a mirror: the UV mapping of the 22 layers, the helmet opening, the arms, the boots, the leggings belt. Apply an armour trim in a smithing table: it shows on the worn piece (the inventory icon has no trim overlay).
+  5. Mine spirit iron ore and frostgold ore (raw lumps), smelt and blast them, craft nuggets and blocks both ways, blast the ingot back to iron and gold, melt a silver tool and a vermilion helmet to nuggets.
+  6. Kill the creatures of each table row with and without Looting III: the drop rate climbs about 21 points and the monster materials add up to 3; kill a vanilla spider, a bat and a phantom as a player and as a trap: no drop without a player.
+  7. Boss kills: the guaranteed share lands in the drops (Fenrath, the elders, Maren, Steinar, Vharn, Nyx, the Seraph).
+  7c. Craft layer: craft silver dust, moonsilver and dawngold; drink each of the six tonics (one effect, bottle returns); shear a sheep with silver and moonsilver shears; place and break each of the 12 decorative blocks (pickaxe required except hide patchwork; they drop themselves); open the creative tabs and look for tonics under Alchemy, shears under Arsenal, blocks under Building.
+  7b. Moonsteel and sunstone: a moonsteel sword-like hit (axe) at night under the open sky against the same hit by day: 15 percent more; full moonsteel set at night shows Speed I and no particles; sunstone axe on a zombie sets it alight; full sunstone set, let a skeleton shoot or a zombie hit you: it burns; the lamps light the room (15 and 12), break by hand and drop themselves; four shards and a glass pane craft a sunstone lamp.
+  8. Creative inventory: the tools are in Arsenal, the armour in Armour, the metal items and the five monster materials in Materials, the blocks in the terrain tab.
+  9. Multiplayer: a dedicated server and a client with the same JAR; the passive hooks run on the server; no desync of the attribute tooltips.
+
 ## Spell visuals, legacy arts, Might builds and Elites (21/12/2026, branch wt/spells)
 
 - **Implemented and passing, GameTest:** `SpellTest` 240 checks (section 10: the legacy arts are scaled exactly once, ratio against a hook of x2 is about 2, the production hook is not squared, the cap holds, the seven blunderbuss pellets land, no friendly fire); `MightTest` 1246 checks (`eliteChance` bounds and monotone, `elite` false at level 20, true at level 100 with the tag and the name, health above 3x a native, never twice; `artGear` 1 at level 1, 2.0 at 100, monotone; `spellMult` under 10).

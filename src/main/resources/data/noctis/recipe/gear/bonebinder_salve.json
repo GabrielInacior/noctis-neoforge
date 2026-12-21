@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "noctis:ossified_plate",
+    "minecraft:slime_ball"
+  ],
+  "result": {
+    "id": "noctis:bonebinder_salve",
+    "count": 1
+  }
+}

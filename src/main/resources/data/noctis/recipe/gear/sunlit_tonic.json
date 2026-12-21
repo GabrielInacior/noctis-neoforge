@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "noctis:sunstone_shard",
+    "noctis:dawngold_ingot"
+  ],
+  "result": {
+    "id": "noctis:sunlit_tonic",
+    "count": 1
+  }
+}

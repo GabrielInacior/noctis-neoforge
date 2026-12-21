@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "X",
+    "X"
+  ],
+  "key": {
+    "X": "noctis:moonsteel_tiles"
+  },
+  "result": {
+    "id": "noctis:chiselled_moonsteel",
+    "count": 1
+  }
+}

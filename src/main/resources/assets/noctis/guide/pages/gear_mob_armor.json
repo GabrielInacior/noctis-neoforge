@@ -1,0 +1,84 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Hides, membranes, shrouds, plates and shells fall from the creatures of the road. Looting adds to the chance and to the count of every drop, including the old ones. Each set is crafted from its drop and a binder."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Set",
+    "=Drop",
+    "Binder",
+    "Protection",
+    "Trait"
+   ],
+   "rows": [
+    [
+     "Wolfhide",
+     "Werewolf Hide: werewolves, hounds, wendigos",
+     "Leather",
+     "=13",
+     "Faster sneaking."
+    ],
+    [
+     "Batskin",
+     "Bat Membrane: bats, ferals, harpies, moths",
+     "String",
+     "=12",
+     "Higher jump, softer landings."
+    ],
+    [
+     "Wraithshroud",
+     "Wraith Shroud: spirits, wraiths, wights; phantoms and vexes",
+     "Ectoplasm",
+     "=9",
+     "Sneak while falling to drift down slowly."
+    ],
+    [
+     "Boneplate",
+     "Ossified Plate: ghouls, hulks, knights",
+     "Iron Nugget",
+     "=17",
+     "Full set: 15% less damage from the undead."
+    ],
+    [
+     "Chitin",
+     "Fiend Chitin: spiders, scarabs, scorpions, crawlers",
+     "Slime Ball",
+     "=22",
+     "Climbs one step; full set cures Poison."
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Bosses leave a guaranteed share of these materials: wolf and vampire elders leave hide and membrane, the Ossuary and Fiend lords plates and chitin, the Hollow Seraph and Nyx shrouds."
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Vanilla spiders, silverfish, phantoms and bats drop them too, at a lower rate, but only when a player lands the kill."
+  },
+  {
+   "t": "items",
+   "ids": [
+    "werewolf_hide",
+    "bat_membrane",
+    "wraith_shroud",
+    "ossified_plate",
+    "fiend_chitin"
+   ]
+  },
+  {
+   "t": "recipe",
+   "result": "wolfhide_chestplate",
+   "max": 1
+  },
+  {
+   "t": "recipe",
+   "result": "chitin_chestplate",
+   "max": 1
+  }
+ ]
+}

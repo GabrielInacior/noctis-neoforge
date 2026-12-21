@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "X",
+    "X"
+  ],
+  "key": {
+    "X": "noctis:sunstone_bricks"
+  },
+  "result": {
+    "id": "noctis:chiselled_sunstone",
+    "count": 1
+  }
+}

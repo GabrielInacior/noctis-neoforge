@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "noctis:werewolf_hide",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "noctis:fleetfoot_tonic",
+    "count": 1
+  }
+}

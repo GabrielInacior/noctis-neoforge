@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " X ",
+    "X X",
+    " X "
+  ],
+  "key": {
+    "X": "noctis:spirit_iron_ingot"
+  },
+  "result": {
+    "id": "noctis:spirit_iron_lattice",
+    "count": 4
+  }
+}

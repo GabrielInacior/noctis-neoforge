@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:gehenite_nugget",
+    "noctis:gehenite_nugget",
+    "noctis:gehenite_nugget",
+    "noctis:gehenite_nugget",
+    "noctis:gehenite_nugget",
+    "noctis:gehenite_nugget",
+    "noctis:gehenite_nugget",
+    "noctis:gehenite_nugget",
+    "noctis:gehenite_nugget"
+  ],
+  "result": {
+    "id": "noctis:gehenite_ingot",
+    "count": 1
+  }
+}

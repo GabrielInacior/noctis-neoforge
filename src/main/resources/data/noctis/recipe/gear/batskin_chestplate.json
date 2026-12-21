@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "D D",
+    "DBD",
+    "DDD"
+  ],
+  "key": {
+    "D": "noctis:bat_membrane",
+    "B": "minecraft:string"
+  },
+  "result": {
+    "id": "noctis:batskin_chestplate",
+    "count": 1
+  }
+}

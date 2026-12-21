@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:frostgold_ingot",
+    "noctis:frostgold_ingot",
+    "noctis:sunstone_shard",
+    "noctis:sunstone_shard"
+  ],
+  "result": {
+    "id": "noctis:dawngold_ingot",
+    "count": 2
+  }
+}

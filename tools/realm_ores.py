@@ -67,8 +67,9 @@ DROPS = {
     # Limiar: the vanilla yield plus a twist of the realm.
     'gloam_coal_ore': ('minecraft:coal', (1, 1), ORE_DROPS, [('noctis:silver_nugget', (1, 1), FORT(.10, .03))]),
     'gloam_copper_ore': ('minecraft:raw_copper', (2, 5), ORE_DROPS, []),
-    'spirit_iron_ore': ('minecraft:raw_iron', (1, 1), ORE_DROPS, [('noctis:moonsteel_nugget', (1, 1), FORT(.12, .03))]),
-    'frostgold_ore': ('minecraft:raw_gold', (1, 1), ORE_DROPS, [('minecraft:gold_nugget', (1, 2), None), ('noctis:silver_nugget', (1, 1), FORT(.18, .04))]),
+    # the two metals of the Limiar that are not vanilla twins: their own raw lumps (docs/GEAR.md), smelted by tools/gear.py into spirit iron and frostgold ingots
+    'spirit_iron_ore': ('noctis:raw_spirit_iron', (1, 1), ORE_DROPS, [('noctis:moonsteel_nugget', (1, 1), FORT(.12, .03))]),
+    'frostgold_ore': ('noctis:raw_frostgold', (1, 1), ORE_DROPS, [('noctis:frostgold_nugget', (1, 2), None), ('noctis:silver_nugget', (1, 1), FORT(.18, .04))]),
     'moonlit_redstone_ore': ('minecraft:redstone', (4, 6), UNIFORM, [('minecraft:glowstone_dust', (1, 1), FORT(.10, .04))]),
     'silverroot_lapis_ore': ('minecraft:lapis_lazuli', (5, 9), UNIFORM, [('minecraft:amethyst_shard', (1, 1), FORT(.12, .04))]),
     'silverroot_diamond_ore': ('minecraft:diamond', (1, 1), ORE_DROPS, [('noctis:spirit_quartz', (1, 1), FORT(.15, .04))]),
@@ -114,6 +115,7 @@ SMELT = {'coal': ('minecraft:coal', .1), 'copper': ('minecraft:copper_ingot', .7
          'redstone': ('minecraft:redstone', .7), 'lapis': ('minecraft:lapis_lazuli', .2), 'diamond': ('minecraft:diamond', 1.0),
          'emerald': ('minecraft:emerald', 1.0), 'bloodstone': ('noctis:bloodstone', 1.0), 'moonsteel': ('noctis:moonsteel', .7),
          'sunstone': ('noctis:sunstone', 1.0)}
+OWN_SMELT = {'spirit_iron_ore', 'frostgold_ore'}
 VANILLA_FAMILY = {'coal', 'copper', 'iron', 'gold', 'redstone', 'lapis', 'diamond', 'emerald'}
 
 SILK = {'condition': 'minecraft:match_tool', 'predicate': {'predicates': {'minecraft:enchantments': [
@@ -218,7 +220,7 @@ def tags():
 
 # ---------------------------------------------------------------- recipes
 def smelting():
-    pairs = {o['id']: SMELT[o['family']] for o in ORES}
+    pairs = {o['id']: SMELT[o['family']] for o in ORES if o['id'] not in OWN_SMELT}  # spirit iron and frostgold smelt into their own ingots (tools/gear.py)
     pairs.update({k: (v, 1.0 if 'quartz' not in v else .8) for k, v in OLD_REALM.items()})
     for oid, (res, xp) in pairs.items():
         short = res.split(':')[1]

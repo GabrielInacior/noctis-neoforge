@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "noctis:spirit_iron_ingot",
+    "noctis:spirit_iron_ingot",
+    "noctis:spirit_iron_ingot",
+    "noctis:spirit_iron_ingot",
+    "noctis:spirit_iron_ingot",
+    "noctis:spirit_iron_ingot",
+    "noctis:spirit_iron_ingot",
+    "noctis:spirit_iron_ingot",
+    "noctis:spirit_iron_ingot"
+  ],
+  "result": {
+    "id": "noctis:spirit_iron_block",
+    "count": 1
+  }
+}

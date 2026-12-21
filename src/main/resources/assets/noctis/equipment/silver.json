@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "noctis:silver"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "noctis:silver"
+      }
+    ]
+  }
+}

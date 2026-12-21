@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "noctis:fiend_chitin",
+    "minecraft:redstone"
+  ],
+  "result": {
+    "id": "noctis:carapace_elixir",
+    "count": 1
+  }
+}

@@ -1,0 +1,157 @@
+# Plain gear: tools, metal armour and armour from monsters (wt/gear, 21/12/2026)
+
+The owner's request: the mod had weapons and bloodline armour but no tools of its own (no shovel, pickaxe, axe, hoe), no armour from the ores, no armour from what monsters drop and some missing items for the ores (nuggets, raw lumps, blocks). This page is the survey that was done first, the design, every number, and what is and is not verified. Files: `src/main/java/br/noctis/Gear.java` (the tables and the hooks), `tools/gear.py` (data generator), `tools/tex_tools_gear.py`, `tools/tex_armor_gear.py`, `tools/tex_materials_gear.py` (art), `tools/gear_sheet.py` (review sheets), `tools/gear_check.py` (static check, part of `tools/check.py`), `src/gametest/java/br/noctis/GearTest.java` (inside the required `pactos` test), `tools/guide_src/72_gear_plain.txt` (four Guide pages), `tools/i18n_gear_pt.py` (Portuguese of the tooltip lines).
+
+Status marks used below: **implemented** (in the repository and checked by a test or a script), **observed** (measured by running something), **inferred** (reasoned from code or numbers, not run), **to test** (needs a play session).
+
+## 1. Survey (what existed before this branch)
+
+**Materials.** Overworld: `raw_silver`, `silver_ingot`, `silver_nugget`, `silver_block`, `raw_silver_block` (all with recipes), silver ore and its deepslate twin; `raw_moonsteel`, `moonsteel` (the ingot is the item `moonsteel`), `moonsteel_nugget`, blocks; `bloodstone` and `sunstone` gems and blocks. Nether and Gehena: `cinnabar`, `vermilion_ingot` (4 cinnabar and a gold ingot), `vermilion_block` but **no nugget**; `raw_gehenite`, `gehenite_ingot`, `gehenite_block` but **no nugget**. The two realm metals had **no item of their own**: the 19 realm ores (`RealmOres.java`, `tools/realm_ores.py`) dropped vanilla items. `spirit_iron_ore` gave raw iron and a 12 percent moonsteel nugget, `frostgold_ore` raw gold, 1 to 2 gold nuggets and an 18 percent silver nugget; abyssal and gloam ores drop the vanilla raw items or gems of their vanilla twin (the owner's direction: a vanilla vein in a new host rock).
+
+**Mobs and loot.** Creature drops are the Java table `Spoils.TABLE` (`t("creature", "item:chance", ...)`, called from `Fiends.die`), with a guaranteed trophy per creature (`Spoils.MATERIALS`: vampire fang, beast pelt, grave dust, ectoplasm, rime heart, cursed bone, ember core, zealot's sigil) that `Trinkets` turns into amulets. Bosses drop through `Dread.java`. `Ores.spoils` shows the `LivingDropsEvent` pattern for extra drops of vanilla mobs. There was no armour made of drops.
+
+**Bloodline gear (not touched).** 12 bloodlines of four armour pieces at five tiers (Initiate, Adept, Ascendant, Exalted, Eternal) with a blade each, crossbows, runes and pact walls (`Armory`, `Exclusive`, `Foundry`). Defense by tier: Initiate 15, Adept 20, Ascendant 24, Exalted 28, Eternal 32 points; toughness 0, 2, 3, 4.5, 6 (`Foundry.DEFENSE`, [BALANCE.md](BALANCE.md)). `Might.artGear` and `GearEnergy` give the bloodline gear its power; plain vanilla stats do not enter the Might curve (a hit is Power Level times the art; plain tool damage is the vanilla attribute).
+
+**Creative tabs.** `CreativeTabs.of()` sorts automatically: equippables to Armour, items with a weapon component (every tool) to Arsenal, names that match its `MATERIAL` pattern to Materials. The five new drop items are added to that pattern.
+
+## 2. What was added
+
+Counts: **8 tool materials x 4 tools = 32 tools; 12 armour sets x 4 = 48 pieces (7 ore sets, 5 monster sets); 9 metal items (raw, ingot, nugget of spirit iron and frostgold, the vermilion and gehenite nuggets, the sunstone shard); 5 monster materials; 4 storage blocks and 2 lamps; 94 registered items (94 item icons) and 6 blocks (6 block textures), plus 24 worn layers; and the craft layer of section 2.5: 11 items (3 plain, 6 tonics, 2 shears) and 12 decorative blocks. In all: 105 items and 18 blocks, 123 new registered things.**
+
+### 2.1 Metal items (**implemented**)
+
+| Item | Source |
+|---|---|
+| `raw_spirit_iron`, `raw_frostgold` | the two realm ores now drop them (`tools/realm_ores.py` `DROPS`; the extras stay: 12 percent moonsteel nugget; 1 to 2 frostgold nuggets and 18 percent silver nugget) |
+| `spirit_iron_ingot`, `frostgold_ingot` | smelt or blast the raw lump or the ore (200 and 100 ticks, experience 0.7 and 1.0) |
+| `*_nugget` (spirit iron, frostgold, vermilion, gehenite) | 9 from an ingot, 9 make the ingot back; gear of silver, frostgold, spirit iron and vermilion melts to a nugget |
+| `spirit_iron_block`, `frostgold_block`, `raw_*_block` | 9 ingots or 9 raw lumps and the reverse recipes; they mine like iron ore blocks (pickaxe, needs a stone pickaxe) |
+
+Vermilion and gehenite already had blocks and recipes. The vanilla iron and gold ingots stay reachable: spirit iron and frostgold ingots blast back into `iron_ingot` and `gold_ingot` (`recipe/smelting/iron_ingot_from_*_spirit_iron_ingot.json`), because Noctis recipes, caravans and the Order's trade use the vanilla ingot (BALANCE.md, "Ores and the economy"). The four old realm-ore smelting files (`iron_ingot_from_*_spirit_iron_ore`, `gold_ingot_from_*_frostgold_ore`) were deleted. The abyssal and gloam ores keep vanilla drops on purpose (see 1).
+
+Tags (**implemented**): `c:ingots/*`, `c:nuggets/*`, `c:raw_materials/*`, `c:storage_blocks/*` for spirit iron, frostgold (and the vermilion and gehenite nuggets); `minecraft:beacon_payment_items` and `beacon_base_blocks` get the new ingots and blocks; frostgold counts as gold for piglins (`piglin_loved`, `piglin_safe_armor`).
+
+### 2.2 Tools (**implemented**, numbers **inferred** to be balanced, **to test** in play)
+
+Vanilla pattern: stick and ingot or gem, `minecraft:pickaxes/axes/shovels/hoes` tags (so enchanting, silk touch, the mining loot tags and the repair logic treat them as tools), a `ToolMaterial` with `noctis:incorrect_for_<material>_tool` (a tag that references the vanilla tier tag it matches; for netherite tier the tag is empty). The gehenite tools are made by smithing (Exalted template, the netherite tool, a gehenite ingot), as vanilla netherite is.
+
+| Material | Mines like | Durability | Speed | Damage bonus | Enchant | Axe damage / speed | Repair | Habit |
+|---|---|---|---|---|---|---|---|---|
+| Frostgold | stone | 110 | 10.5 | 0.5 | 26 | 6.5 / -3.1 | frostgold ingot | none (the fast, fragile one) |
+| Silver | iron | 200 | 6.5 | 1.5 | 22 | 7.5 / -3.1 | silver ingot | x1.25 damage to vampires, werewolves and the undead |
+| Spirit Iron | iron | 420 | 6.5 | 2 | 14 | 8 / -3.1 | spirit iron ingot | none |
+| Vermilion | diamond | 1250 | 8.5 | 3 | 18 | 8.5 / -3 | vermilion ingot | digs 30 percent faster in the Nether |
+| Bloodstone | diamond | 1200 | 7.5 | 3.5 | 14 | 9 / -3 | bloodstone | a hit heals 1 health, once a second |
+| Moonsteel | diamond | 1400 | 8 | 3 | 16 | 8.5 / -3 | moonsteel | digs 25 percent faster at night and in the Threshold; strikes 15 percent harder under the open night sky (or in the Threshold) |
+| Sunstone | diamond | 1300 | 8.5 | 2.5 | 18 | 8 / -3 | sunstone | digs 25 percent faster in daylight with open sky; a strike sets an undead target alight for 3 seconds |
+| Gehenite | netherite | 3200 | 11 | 5 | 18 | 11 / -3 | gehenite ingot | fireproof (survives fire and lava) |
+
+Vanilla for comparison: gold 32 / 12 / 0 / 22, stone 131 / 4 / 1 / 5, iron 250 / 6 / 2 / 14, diamond 1561 / 8 / 3 / 10, netherite 2031 / 9 / 4 / 15, copper 190 / 5 / 1 / 13. Frostgold is a gold-speed tool with stone-tier mining and a longer life than gold; silver is a short-lived iron-tier tool (its job is the silver habit); the four gems and vermilion are diamond-tier with less durability than diamond and a small habit each; gehenite is above netherite in every column. Axe damage and speed follow the vanilla totals (wood 6, stone 8, iron 8, diamond 8, netherite 9 at -3.2 to -3.0). The habits are small on purpose (25 to 30 percent on a situation, never a flat multiplier) and none of them touches a Power Level, a Might multiplier or a bloodline art: plain tools do not enter the Might curve (`tools/might_sim.py --check` is unchanged).
+
+Mining tiers are checked by `GearTest` against real blocks (**observed**): every pickaxe mines stone and iron ore; frostgold does not open diamond ore; silver and spirit iron open diamond ore and not obsidian; the diamond tier and gehenite open obsidian and ancient debris.
+
+### 2.2b Moonsteel and sunstone (owner's note, 21/12/2026)
+
+The owner pointed at moonsteel and sunstone as the materials with many possibilities, so both got the whole treatment, not a token tool. Each has: the material itself (moonsteel: raw lump, ingot item `moonsteel`, nugget, block and raw block already existed; sunstone: the gem and its block existed, **new `sunstone_shard`**: one gem breaks into four shards, four make a gem, melted sunstone gear gives shards), four tools (diamond tier), a full armour set (**new sunstone set**, 20 points), melt-down of its gear to nuggets or shards, a **lamp block** (**new** `sunstone_lamp`, light 15, four shards around a glass pane; `moonsteel_lamp`, light 12, four nuggets around a glass pane) and an identity:
+
+| | Moonsteel (night, the Threshold, lightness) | Sunstone (day, fire, light) |
+|---|---|---|
+| Tools | dig 25 percent faster at night and in the Threshold; hit 15 percent harder under the open night sky | dig 25 percent faster in daylight with open sky; a hit sets an undead target alight (3 s) |
+| Armour pieces | sneak speed +0.05 each (+0.2 the set, the vanilla sneak base is 0.3) | burn time -20 percent each (-80 percent the set) |
+| Full set | Speed I (ambient, no particles) while it is night under the open sky, or in the Threshold | an undead attacker that strikes you burns for 4 s |
+| Block | moonsteel lamp, light 12, cold blue core | sunstone lamp, light 15, amber core |
+
+Safety against the Might curve: none of these changes an art, a Web value or a Power Level; the damage hook is x1.15 in one condition (silver is x1.25 in a condition), the fire hooks are 3 and 4 seconds of vanilla fire (about 3 to 4 hearts of fire damage at most on a target that stays in it, and the undead mostly burn in daylight anyway), the speed hook is the vanilla Speed I effect. **Not done** (cheap in principle, deferred): an own smithing template or trim material for either, a held-item glow (needs dynamic lights, which vanilla lacks), a silent-step attribute (vanilla 26.1 has none), the same full treatment for bloodstone, silverroot diamond and lapis, cliff emerald and the abyssal ores. Bloodstone already has tools and a tool habit; its armour, shard and lamp would follow the same pattern in `Gear.java` and `tools/gear.py` (one table row each plus art).
+
+### 2.3 Armour (**implemented**; balance **inferred**, **to test**)
+
+Equipment assets for 26.1.2 (`assets/noctis/equipment/<set>.json`, layers `humanoid` and `humanoid_leggings`, textures `entity/equipment/humanoid/<set>.png` and `humanoid_leggings/<set>.png`, 64x32 each), all in `minecraft:trimmable_armor` (a trim shows on the worn model; the inventory icon does not draw the trim overlay, since the icons have no trim palette: **inferred**, to test), enchantable through `head_armor`, `chest_armor`, `leg_armor`, `foot_armor`, repaired on an anvil with the set's own material (`noctis:repairs_<set>_armor`).
+
+| Set | Pieces H/C/L/B | Total | Toughness | Knockback | Dura. factor | Enchant | Made from | Trait |
+|---|---|---|---|---|---|---|---|---|
+| Frostgold | 2/5/4/1 | 12 | 0 | 0 | 12 | 26 | frostgold ingot | powder snow does not freeze; piglins accept it |
+| Silver | 2/5/5/2 | 14 | 0 | 0 | 14 | 22 | silver ingot | each piece: 4 percent less damage from vampires and werewolves |
+| Spirit Iron | 3/6/5/3 | 17 | 0.5 | 0 | 20 | 14 | spirit iron ingot | none |
+| Moonsteel | 3/7/6/3 | 19 | 1.5 | 0 | 30 | 16 | moonsteel | sneak speed +0.05 a piece; full set: Speed I under the open night sky |
+| Sunstone | 3/8/6/3 | 20 | 2 | 0 | 33 | 18 | sunstone | burn time 20 percent shorter a piece; full set: an undead attacker catches fire for 4 seconds |
+| Vermilion | 4/8/7/3 | 22 | 2.5 | 0.05 | 36 | 18 | vermilion ingot | burn time 12.5 percent shorter per piece |
+| Gehenite | 5/9/8/4 | 26 | 4 | 0.1 | 46 | 18 | smithing: Exalted template, netherite piece, gehenite ingot | fireproof |
+| Wolfhide | 2/5/4/2 | 13 | 0 | 0 | 18 | 16 | 18 werewolf hide, leather | sneak speed +10 percent |
+| Batskin | 2/4/4/2 | 12 | 0 | 0 | 14 | 22 | bat membrane, string | jump +0.04, falls hurt 10 percent less |
+| Wraithshroud | 1/4/3/1 | 9 | 1 | 0 | 12 | 26 | wraith shroud, ectoplasm | safe fall +1; full set: sneak while falling gives Slow Falling |
+| Boneplate | 3/6/5/3 | 17 | 1 | 0.05 | 24 | 8 | ossified plate, iron nugget | full set: 15 percent less damage from the undead |
+| Chitin | 4/8/7/3 | 22 | 2.5 | 0.05 | 38 | 12 | fiend chitin, slime ball | boots: +0.25 step height; legs: movement efficiency; full set clears Poison |
+
+Where it sits in the tier table ([BALANCE.md](BALANCE.md)): the ore sets climb 12, 14, 17, 19, 20, 22, 26 (vanilla: iron 15, diamond 20, netherite 20, copper 12). Plain gehenite (26, toughness 4) is deliberately between Ascendant (24) and Exalted (28, 4.5): it costs a smithing template of the Exalted rank. It stays under the bloodline sets of its tier in everything except plain protection: no rune sockets, no pact wall, no energy from gear, no set bonus tied to a pact. `GearTest` asserts that plain gehenite never exceeds 28 points. Boss damage is magic and ignores armour (BALANCE.md), so plain protection helps against the mobs of the dimension, not the boss arithmetic of `PROGRESSION.md`.
+
+Passive hooks (all in `Gear.java`, all small, all wrapped for `Perf` timing: `ItemAttributeModifierEvent`, `LivingIncomingDamageEvent`, `LivingDamageEvent.Post`, `PlayerEvent.BreakSpeed`, `ItemTooltipEvent`, `LivingDropsEvent` and a player tick every 10 ticks that only does work for a worn full set). The attribute passives are real item attribute modifiers (visible in the tooltip). The damage hooks are pure functions (`toolMultiplier`, `wardMultiplier`) tested by `GearTest`.
+
+### 2.4 Monster materials and drops (**implemented**; rates **inferred**, **to test**)
+
+| Material | Creatures (Spoils table), chance in percent | Vanilla mobs (player kills only) | Bosses (guaranteed) |
+|---|---|---|---|
+| Werewolf Hide | wild werewolf 45, young 35, scarred 60, packlord 100, briar hound 35, winter hound 40, thorn stalker 25, wendigo 25 | none | Fenrath 3; Hrodulf, Bjarnulf, Oona, Dagan, Hesper 5 |
+| Bat Membrane | vampire bat 55, feral vampire 20, scout 20, brute 25, matriarch 70, spire harpy 35, gore manta 35, tear moth 40, lantern moth 40, charnel crow 25 | bat 20 | Gorged One 3; Maren, Rada, Naamah 5 |
+| Wraith Shroud | wailing spirit 40, mourner 35, glass wraith 40, rime wraith 45, ferryman 50, mirror double 30, willow wretch 30, echo wretch 30, fen wisp 20, grave herald 30, bone chorister 30, frost wight 25, ash revenant 25 | phantom 30, vex 30 | Nyx 6, Seraph 8 |
+| Ossified Plate | ghoul 35, ivory ghoul 40, ice ghoul 40, swamp ghoul 35, plague hulk 45, ossuary brute 60, grave knight 35, grave champion 50, frozen knight 40, pit butcher 30, gravedigger 20, drowned sailor 20 | none | Steinar 6 |
+| Fiend Chitin | crystal scorpion 50, dune scarab 55, vein spinner 45, gore crawler 45, rose widow 40, salt husk 25, obsidian sentinel 25, clot golem 20, lantern angler 25, sinew flayer 20 | spider 18; cave spider, silverfish, endermite 10 | Vharn 6 |
+
+`Spoils.drop` gained **looting**: the chance of every entry rises by 7 points per level (player kills only, as before) and the monster materials add `nextInt(looting + 1)` extra. This also applies to the old table entries; it is a behaviour change of every Spoils drop (**to test**). The tables stay in Java next to the trophies and are not a data loot table (the creature roster, the guaranteed trophy and the amulet logic live there; a data table would have forked the system). The five materials are not amulet materials (`Trinkets` iterates `Spoils.MATERIALS`, which they are not in; `GearTest` asserts it).
+
+### 2.5 The craft layer: alloys, tonics, shears, metal blocks (owner's addition, 21/12/2026, **implemented**, numbers **inferred**, **to test**)
+
+Code: `GearExtras.java` (three tables the generator reads: `PLAIN`, `TONICS`, `SHEARS`, `CUBES`). Art: `tools/tex_extras_gear.py` (11 icons, 12 block textures, hand-written grids and pattern functions; each tonic has its own container shape and each block its own pattern). Recipes are written by `tools/gear.py` into `data/noctis/recipe/gear/`. Everything is a crafting-table recipe (no brewing stand: the potion machinery is the bloodline alchemy of another branch).
+
+| Item | Recipe | Result and role |
+|---|---|---|
+| Silver Dust | 1 silver ingot | 2 dust; feeds moonsilver |
+| Moonsilver Ingot (alloy) | moonsteel + silver ingot + silver dust | 2 ingots; pale alloy of the night; shears |
+| Dawngold Ingot (alloy) | 2 frostgold ingots + 2 sunstone shards | 2 ingots; warm alloy of the day; the Sunlit Tonic |
+| Silver Shears | 2 silver ingots | 260 uses (vanilla 238); in `c:tools/shear` |
+| Moonsilver Shears | 2 moonsilver ingots | 700 uses; in `c:tools/shear` |
+| Fleetfoot Tonic | bottle + werewolf hide + sugar | Speed I, 90 s |
+| Nightsight Tonic | bottle + bat membrane + golden carrot | Night Vision, 180 s |
+| Wraith Draught | bottle + wraith shroud + ectoplasm | Slow Falling, 60 s |
+| Bonebinder Salve | bottle + ossified plate + slime ball | Resistance I, 45 s |
+| Carapace Elixir | bottle + fiend chitin + redstone | Haste I, 60 s |
+| Sunlit Tonic | bottle + sunstone shard + dawngold ingot | Fire Resistance, 120 s |
+| Silver Plating, Frostgold Plating, Vermilion Tiles | 4 ingots | decor, pickaxe |
+| Moonsteel Tiles, Chiselled Moonsteel | 4 moonsteel; 2 tiles stacked | decor, pickaxe |
+| Sunstone Bricks, Chiselled Sunstone | 4 shards; 2 bricks stacked | decor, pickaxe |
+| Spirit Iron Lattice | 4 ingots in a ring | decor, pickaxe |
+| Gehenite Bricks | 4 gehenite ingots | decor, pickaxe (hardness 4) |
+| Bone Plating, Chitin Mosaic | 4 plates; 4 chitin | decor, pickaxe |
+| Hide Patchwork | 2 hide makes 2 | decor, no tool needed |
+
+Tonic balance: one vanilla effect each, amplifier 0 (Speed, Haste, Resistance: level I), 45 to 180 seconds, stack 16, nothing that changes damage dealt by an art or a Web value, so they sit under a vanilla potion of the same name and do not move the Might curve. The drops are common (bats, spiders, wolves), so a tonic costs a few kills; the mob-drop sinks are therefore new uses for materials that were otherwise only armour. `GearTest` checks one consume effect each, distinct effects, the safe range, stack size 16 and the recipes.
+
+**Not done, deliberately (cheap in the list, expensive to do well):** whetstone and weapon-buff items (needs a per-stack timed component and a damage hook), a miner's lamp or headlamp (vanilla 26.1 has no dynamic held light), silver arrows and bolts (the old `silver_shot` and silver bombs of the Armory already cover silver ammunition, and a new arrow needs an entity), hide satchels and quivers and waterskins (need a container or a component menu), rope and grappling hook (needs an entity and movement code), a travelling cloak (needs a cape layer in a render file that the optimisation branch is changing), trinket slots (an Accessories system already exists in `Accessories.java`; adding items to it is a change to the file that owns the save format), new brewing-stand recipes (a brewing change touches the Alchemy files), cooking items (no mob has a food drop yet), blessed or quenched weapons. Each is listed in docs/ROADMAP.md style as a follow-up in section 4.
+
+## 3. Art (**implemented**; compared and iterated, see section 5)
+
+All of it is written by deterministic generators: `tools/tex_materials_gear.py` (13 icons, 4 block textures: the ingot bar of `item17_ingots.py` with an own ramp and mark per metal; lumps; five monster materials drawn on their own grids), `tools/tex_tools_gear.py` (32 icons: a shared diagonal handle with an own wood, wrap, collar and pommel per material, 32 head masks of 4 kinds x 8 shapes, shading derived from the mask in the vanilla way, 1 pixel outline), `tools/tex_armor_gear.py` (44 icons reusing the half-map renderer of `tools/gear_tiers.py`, 22 worn layers painted per UV face with a surface pattern per set). No vanilla pixel is read at generation time; vanilla sprites are only read by `tools/gear_sheet.py` to build the review sheets.
+
+## 4. What is weak or unverified (candid)
+
+- Worn model: the 22 layers were **observed** on armour stands in the preview client (front and back, daylight: `docs/gallery/gear_worn_*.png`), not on a moving player; arms with a held item, the elytra and a player's own skin layer were not looked at. The boneplate set reads as banded bone more than as plates, the wraithshroud hem tears only on the lowest three rows.
+- Chestplate icons share one wing silhouette across several sets (frostgold, silver, spirit iron, moonsteel, vermilion, gehenite); helmets differ, chests mostly by ornament. Wraithshroud and boneplate chests read as cousins of iron.
+- The tool head masks of eight materials are distinct, but the axes read as blobs more than as blades at 1x.
+- Trim overlays do not show on the icon, only on the worn model (inferred).
+- Balance numbers are not simulated against `PROGRESSION.md` (plain gear is outside the Might curve by design); the habits and the looting change are **to test**.
+- The vanilla iron and gold ingots are reachable from the Threshold only through the refine-back recipe now; any mod pack that expected `iron_ingot` straight from spirit iron ore needs the second smelting step.
+- Only English and Portuguese are translated (the other six languages fall back to English, as for most of the mod).
+
+## 5. How it was checked
+
+`python tools/gear.py` (data, idempotent), `python tools/gear_check.py` (static: every item has definition, model, 16x16 icon, both names, recipe; armour has equipment asset and two 64x32 layers and a repair tag; tags and recipe ingredients resolve; drops are sourced; no id collides with a bloodline prefix), `GearTest` in the required GameTest (registration, durability, mining tiers, stat ordering, recipes, drops, hooks), `tools/ore_check.py` (realm ore loot changes), `tools/guide_check.py`, `tools/i18n_check.py`, `tools/check.py`. Review sheets (the extras sheet is `gear_extras.png`, made by `python tools/gear_sheet.py extras OUT.png`; new next to vanilla at 6x, and at 1x on the right) are in `docs/gallery/gear_materials.png`, `gear_tools.png`, `gear_armour.png`, `gear_mobs.png`, `gear_layers.png`, made by `python tools/gear_sheet.py materials|tools|armour|mobs|layers OUT.png`. The worn view is `src/preview/java/br/noctis/GearShowcase.java` (`./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=plaingear`, shots `run/showcase_gear_{ore,mob}_{front,back}.png`, copied to `docs/gallery/gear_worn_*.png`; preview classes are never in the jar).
+
+![Worn ore sets, front](gallery/gear_worn_ore_front.png)
+![Worn ore sets, back](gallery/gear_worn_ore_back.png)
+![Worn monster sets, front](gallery/gear_worn_mob_front.png)
+![Worn monster sets, back](gallery/gear_worn_mob_back.png)
+![Tools next to vanilla](gallery/gear_tools.png)
+![Armour icons next to vanilla](gallery/gear_armour.png)
+![Monster armour icons](gallery/gear_mobs.png)
+![Materials next to vanilla](gallery/gear_materials.png)
+
+![Alloys, tonics, shears and blocks next to vanilla](gallery/gear_extras.png)

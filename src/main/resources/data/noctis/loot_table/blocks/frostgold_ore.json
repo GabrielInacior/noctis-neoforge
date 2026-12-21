@@ -31,7 +31,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "minecraft:raw_gold",
+              "name": "noctis:raw_frostgold",
               "functions": [
                 {
                   "function": "minecraft:apply_bonus",
@@ -76,7 +76,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:gold_nugget",
+          "name": "noctis:frostgold_nugget",
           "functions": [
             {
               "function": "minecraft:set_count",

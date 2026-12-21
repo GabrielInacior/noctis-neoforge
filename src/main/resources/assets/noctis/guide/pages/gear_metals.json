@@ -1,0 +1,85 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "The two metals of the Threshold are now items of their own: Spirit Iron and Frostgold drop as raw lumps from their ores, smelt to ingots, break into nuggets and press into blocks (raw lumps have a block of their own too). Vermilion and Gehenite gained the nugget they lacked."
+  },
+  {
+   "t": "p",
+   "text": "Spirit iron and frostgold ingots can be smelted again into plain iron and gold ingots, so a trip to the Threshold still supplies every vanilla recipe. Silver, frostgold, spirit iron, vermilion and moonsteel tools and armour melt down to nuggets, sunstone ones to shards."
+  },
+  {
+   "t": "table",
+   "head": [
+    "=Item",
+    "Comes from"
+   ],
+   "rows": [
+    [
+     "Raw Spirit Iron",
+     "Spirit Iron Ore"
+    ],
+    [
+     "Raw Frostgold",
+     "Frostgold Ore"
+    ],
+    [
+     "Spirit Iron Ingot, Frostgold Ingot",
+     "Smelting the raw lump or the ore"
+    ],
+    [
+     "Nuggets",
+     "One ingot makes nine; nine make an ingot"
+    ],
+    [
+     "Blocks",
+     "Nine ingots, or nine raw lumps"
+    ],
+    [
+     "Sunstone Shard",
+     "One Sunstone breaks into four; four make a Sunstone; melted sunstone tools and armour give shards"
+    ],
+    [
+     "Sunstone Lamp",
+     "Four shards around a glass pane; light level 15"
+    ],
+    [
+     "Moonsteel Lamp",
+     "Four moonsteel nuggets around a glass pane; light level 12, a cold blue glow"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Frostgold counts as gold for piglins and as a beacon payment, and so does spirit iron."
+  },
+  {
+   "t": "items",
+   "ids": [
+    "raw_spirit_iron",
+    "spirit_iron_ingot",
+    "spirit_iron_nugget",
+    "spirit_iron_block",
+    "raw_frostgold",
+    "frostgold_ingot",
+    "frostgold_nugget",
+    "frostgold_block",
+    "vermilion_nugget",
+    "gehenite_nugget",
+    "sunstone_shard",
+    "sunstone_lamp",
+    "moonsteel_lamp"
+   ]
+  },
+  {
+   "t": "recipe",
+   "result": "spirit_iron_ingot",
+   "max": 1
+  },
+  {
+   "t": "recipe",
+   "result": "frostgold_nugget",
+   "max": 1
+  }
+ ]
+}

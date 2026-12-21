@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "DDD",
+    "DBD",
+    "D D"
+  ],
+  "key": {
+    "D": "noctis:wraith_shroud",
+    "B": "noctis:ectoplasm"
+  },
+  "result": {
+    "id": "noctis:shroud_leggings",
+    "count": 1
+  }
+}

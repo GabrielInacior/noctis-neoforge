@@ -1,0 +1,200 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Beyond tools and armour, the road's metals and the monsters' leavings can be worked into smaller things. Everything here is crafted on a crafting table; nothing needs a brewing stand."
+  },
+  {
+   "t": "h",
+   "text": "Alloys and dust"
+  },
+  {
+   "t": "table",
+   "head": [
+    "=Item",
+    "Recipe",
+    "Use"
+   ],
+   "rows": [
+    [
+     "Silver Dust",
+     "One Silver Ingot makes two",
+     "Moonsilver, and the old silver bombs"
+    ],
+    [
+     "Moonsilver Ingot",
+     "Moonsteel, Silver Ingot and Silver Dust make two",
+     "Moonsilver shears; the pale alloy of the night"
+    ],
+    [
+     "Dawngold Ingot",
+     "Two Frostgold Ingots and two Sunstone Shards make two",
+     "The Sunlit Tonic; the warm alloy of the day"
+    ],
+    [
+     "Silver Shears",
+     "Two Silver Ingots",
+     "Shears with 260 uses"
+    ],
+    [
+     "Moonsilver Shears",
+     "Two Moonsilver Ingots",
+     "Shears with 700 uses"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Tonics"
+  },
+  {
+   "t": "p",
+   "text": "Each tonic is a glass bottle and two ingredients, and gives back the bottle when drunk. They stack to sixteen and carry one vanilla effect each, so they sit next to the potions without outshining them."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Tonic",
+    "Ingredients",
+    "Effect"
+   ],
+   "rows": [
+    [
+     "Fleetfoot Tonic",
+     "Werewolf Hide, Sugar",
+     "Speed I, 90 seconds"
+    ],
+    [
+     "Nightsight Tonic",
+     "Bat Membrane, Golden Carrot",
+     "Night Vision, 3 minutes"
+    ],
+    [
+     "Wraith Draught",
+     "Wraith Shroud, Ectoplasm",
+     "Slow Falling, 60 seconds"
+    ],
+    [
+     "Bonebinder Salve",
+     "Ossified Plate, Slime Ball",
+     "Resistance I, 45 seconds"
+    ],
+    [
+     "Carapace Elixir",
+     "Fiend Chitin, Redstone",
+     "Haste I, 60 seconds"
+    ],
+    [
+     "Sunlit Tonic",
+     "Sunstone Shard, Dawngold Ingot",
+     "Fire Resistance, 2 minutes"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Metal and monster blocks"
+  },
+  {
+   "t": "p",
+   "text": "Decorative blocks for halls, forges and keeps. Each takes four of its material, except the chiselled ones (two stacked tiles or bricks) and the lattice (four ingots in a ring). Metal and stone ones need a pickaxe; hide patchwork does not."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Block",
+    "Made from"
+   ],
+   "rows": [
+    [
+     "Silver Plating",
+     "Silver Ingots"
+    ],
+    [
+     "Moonsteel Tiles, Chiselled Moonsteel",
+     "Moonsteel; two tiles"
+    ],
+    [
+     "Sunstone Bricks, Chiselled Sunstone",
+     "Sunstone Shards; two bricks"
+    ],
+    [
+     "Frostgold Plating",
+     "Frostgold Ingots"
+    ],
+    [
+     "Spirit Iron Lattice",
+     "Spirit Iron Ingots in a ring"
+    ],
+    [
+     "Vermilion Tiles",
+     "Vermilion Ingots"
+    ],
+    [
+     "Gehenite Bricks",
+     "Gehenite Ingots"
+    ],
+    [
+     "Bone Plating",
+     "Ossified Plates"
+    ],
+    [
+     "Hide Patchwork",
+     "Werewolf Hide (two make two)"
+    ],
+    [
+     "Chitin Mosaic",
+     "Fiend Chitin"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "The lamps of sunstone and moonsteel are on the metals page; the blocks here give halls a metal look without a lamp's glow."
+  },
+  {
+   "t": "items",
+   "ids": [
+    "silver_dust",
+    "moonsilver_ingot",
+    "dawngold_ingot",
+    "silver_shears",
+    "moonsilver_shears",
+    "fleetfoot_tonic",
+    "nightsight_tonic",
+    "wraith_draught",
+    "bonebinder_salve",
+    "carapace_elixir",
+    "sunlit_tonic",
+    "silver_plating",
+    "moonsteel_tiles",
+    "chiselled_moonsteel",
+    "sunstone_bricks",
+    "chiselled_sunstone",
+    "frostgold_plating",
+    "spirit_iron_lattice",
+    "vermilion_tiles",
+    "gehenite_bricks",
+    "bone_plating",
+    "hide_patchwork",
+    "chitin_mosaic"
+   ]
+  },
+  {
+   "t": "recipe",
+   "result": "moonsilver_ingot",
+   "max": 1
+  },
+  {
+   "t": "recipe",
+   "result": "fleetfoot_tonic",
+   "max": 1
+  },
+  {
+   "t": "recipe",
+   "result": "silver_shears",
+   "max": 1
+  }
+ ]
+}

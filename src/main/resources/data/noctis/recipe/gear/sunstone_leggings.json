@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "X X",
+    "X X"
+  ],
+  "key": {
+    "X": "noctis:sunstone"
+  },
+  "result": {
+    "id": "noctis:sunstone_leggings",
+    "count": 1
+  }
+}
