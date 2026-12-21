@@ -843,9 +843,7 @@ def write_worldgen():
     for k, values in BIOME_TAGS.items():
         put(D / 'tags/worldgen/biome/has_ore' / f'{k}.json', {'replace': False, 'values': [
             v if v.startswith('#') else {'id': v, 'required': False} for v in values]})
-    # The Limiar biomes keep their own three features; they gain the deepslate twins.
-    for m in MINERAL:
-        put(W / 'configured_feature' / f'{m}_ore.json', ore_feature([(STONE, m + '_ore'), (DEEP, 'deepslate_' + m + '_ore')], 7))
+    # The three pact minerals of the Limiar are their own blocks now (RealmOres, tools/limiar_world.py); the old top-level features are gone.
 
 
 # ---------------------------------------------------------------- template loot

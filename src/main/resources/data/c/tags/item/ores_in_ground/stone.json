@@ -4,6 +4,19 @@
     "noctis:bloodstone_ore",
     "noctis:moonsteel_ore",
     "noctis:sunstone_ore",
-    "noctis:silver_ore"
+    "noctis:silver_ore",
+    "noctis:gloam_coal_ore",
+    "noctis:gloam_copper_ore",
+    "noctis:spirit_iron_ore",
+    "noctis:frostgold_ore",
+    "noctis:moonlit_redstone_ore",
+    "noctis:silverroot_lapis_ore",
+    "noctis:silverroot_diamond_ore",
+    "noctis:cliff_emerald_ore",
+    "noctis:gloam_bloodstone_ore",
+    "noctis:gloam_moonsteel_ore",
+    "noctis:gloam_sunstone_ore",
+    "noctis:spirit_quartz_ore",
+    "noctis:mirror_silver_ore"
   ]
 }

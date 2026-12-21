@@ -46,6 +46,7 @@ Noctis turns Minecraft into a gothic RPG about blood, packs and orders. You bind
 - [Realms](docs/REALMS.md): the Limiar as the werewolves' country and Gehena as the vampires' world: audit, what changed, gallery, weak points and next steps.
 - [Player guide](docs/PLAY.md): skills, rituals, tiers, bosses and travel.
 - [Recipe index](docs/RECIPES.md) from the actual data pack, and [ores, the gear ladder, the obtainability audit and the pacing model](docs/PROGRESSION.md); numbers and before/after in [BALANCE](docs/BALANCE.md).
+- [Ores of the realms](docs/ORES.md): the Gehena and Limiar variants of every vanilla ore, drops, tiers, worldgen numbers.
 - [Art effects](docs/ART_FX.md): the 90 own 3D props of the 13 bloodlines, the recipe of every art, mastery and allies.
 - [Balance notes](docs/BALANCE.md): Blood Level curve, boss levels, energy sources.
 - [Polish pass](docs/POLISH.md) and the [gaps audit](docs/GAPS.md).

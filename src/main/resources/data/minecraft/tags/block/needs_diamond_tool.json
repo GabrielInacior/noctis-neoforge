@@ -5,6 +5,10 @@
     "noctis:gloomglass",
     "noctis:weeping_gloomglass",
     "noctis:gehenite_ore",
-    "noctis:gehenite_block"
+    "noctis:gehenite_block",
+    "noctis:abyssal_gold_ore",
+    "noctis:abyssal_redstone_ore",
+    "noctis:abyssal_diamond_ore",
+    "noctis:abyssal_emerald_ore"
   ]
 }

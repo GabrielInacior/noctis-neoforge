@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "noctis:abyssal_gold_ore"
+    "noctis:abyssal_gold_ore",
+    "noctis:frostgold_ore"
   ]
 }

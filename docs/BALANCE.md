@@ -16,6 +16,32 @@ Blood XP needed per level is `40 + 20L + 1.4 L²` (progression pass, 16/12/2026;
 | 90 | 418,175 | **Seraph**: Rite of Ascension: the Hollow Seraph (hp 4200) |
 | 100 | 562,610 | **Maximum** |
 
+## Ores of the realms: drop tables (20/12/2026, branch wt/ores)
+
+Vanilla ore tables, the same shape, one step richer; the full block table (hardness, tier, light, XP, glow) is in [ORES.md](ORES.md). Rolls below are measured from the real loot tables by `OreTest` (160 rolls each with a diamond pickaxe, Fortune 0 and Fortune III; the first drop is the one Fortune multiplies). Extras never drop under Silk Touch.
+
+| Ore | Fortune 0 (first drop) | Fortune III | Extras seen in 160 rolls |
+|---|---|---|---|
+| Abyssal Coal | 2.4 coal | 5.3 | 25 saltpetre (nominal 12%) |
+| Abyssal Copper | 5.6 raw copper | 12.8 | none |
+| Abyssal Iron | 1.6 raw iron | 3.5 | none |
+| Abyssal Gold | 1.0 raw gold | 2.1 | 3.5 gold nuggets per block, always |
+| Abyssal Redstone | 6.0 redstone | 7.6 | none |
+| Abyssal Lapis | 8.6 lapis | 10.2 | none |
+| Abyssal Diamond | 1.0 | 2.1 | 12 umbral quartz in 160 (10%) |
+| Abyssal Emerald | 1.5 | 3.2 | none |
+| Gloam Coal | 1.0 coal | 2.3 | 14 silver nuggets (10%) |
+| Gloam Copper | 4.5 raw copper | 10.0 | none |
+| Spirit Iron | 1.0 raw iron | 2.2 | 21 moonsteel nuggets (12%) |
+| Frostgold | 1.0 raw gold | 2.3 | 1.5 gold nuggets always; 30 silver nuggets (18%) |
+| Moonlit Redstone | 5.1 redstone | 6.2 | 12 glowstone dust (10%) |
+| Silverroot Lapis | 7.1 lapis | 8.4 | 18 amethyst shards (12%) |
+| Silverroot Diamond | 1.0 | 2.2 | 67 spirit quartz (25%, 1 to 2) |
+| Cliff Emerald | 1.0 | 2.1 | 21 mirror silver (10%) |
+| Gloam Bloodstone, Moonsteel, Sunstone | 1.0 (bloodstone, raw moonsteel, sunstone) | 2.2 to 2.3 | none |
+
+Reading: the Gehena ores pay more per block (copper 5.6 against vanilla 3.5 average, lapis 8.6 against 6.5, gold gives nuggets as well) and are harder (5.0 against deepslate ore 4.5) and one tier up (gold, redstone, emerald need a diamond pickaxe); that offsets the vanilla-sized veins. The Limiar ores keep the vanilla yields of the main drop and pay in the realm's own materials (silver and moonsteel nuggets, spirit quartz, amethyst, mirror silver, glowstone). Experience: Gehena diamond and emerald 5 to 9, lapis 3 to 7, coal 1 to 4; Limiar diamond 3 to 7, emerald 4 to 8, lapis 2 to 5. **Unverified:** nobody has played these numbers. The risk to watch in a first play is Gehena copper (4 to 7 raw per block is large against the 9 per vein generated) and the Limiar spirit quartz bonus on diamond (25 percent, 1 to 2): both feed the silver and Ascendant economy faster than the Overworld route.
+
 ## The realm economy (20/12/2026)
 
 Per tier per day, a settlement eats `CONS` (courts: food 2.2, blood 4.5, steel 0.7, silver 1.2; packs: food 3.0, steel 0.8, silver 0.8; Order: food 2.4, steel 1.3, silver 1.5) and makes `PROD[site kind] * BENT[bloc]` of each good, 45 percent of its food as subsistence; the faction keeps 18 percent of what is made. The Cinder Pact raises food by 1.22. Tuned with `tools/brain_sim.py` until no faction lacked food on more than 12 percent of 365 days over three seeds (it was 46); events about 1.8 a day; sieges 15 to 32 and falls 9 to 13 a year in the synthetic world. Full tables in [FACTION_AI](FACTION_AI.md) section 14.

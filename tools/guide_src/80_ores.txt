@@ -12,12 +12,12 @@ R| Cinnabar ¦ Cinábrio | Nether ¦ Nether | Vermilion Ingot: Ascendant gear ¦
 R| Gehenite ¦ Gehenita | Gehena ¦ Gehena | Gehenite Ingot: Exalted gear and weapons ¦ Lingote de Gehenita: equipamento Exaltado e armas
 R| Gehena gems ¦ Gemas de Gehena | Gehena ¦ Gehena | Template duplication, charms ¦ Duplicação de moldes, amuletos
 R| Primordial Core ¦ Núcleo Primordial | Hollow Seraph ¦ Serafim Oco | Eternal gear ¦ Equipamento Eterno
-Detailed pages: [[ores_overworld|Overworld ores]], [[ores_nether_gehena|Nether and Gehena ores]] and [[ores_limiar|materials of the Threshold]]. ¦ Páginas detalhadas: [[ores_overworld|minérios do Mundo Superior]], [[ores_nether_gehena|minérios do Nether e de Gehena]] e [[ores_limiar|materiais do Limiar]].
+Detailed pages: [[ores_overworld|Overworld ores]], [[ores_nether_gehena|Nether and Gehena ores]], [[ores_limiar|materials of the Threshold]] and [[ores_realms|the ores of the two realms]]. ¦ Páginas detalhadas: [[ores_overworld|minérios do Mundo Superior]], [[ores_nether_gehena|minérios do Nether e de Gehena]], [[ores_limiar|materiais do Limiar]] e [[ores_realms|os minérios dos dois reinos]].
 
 @page ores_overworld | cat=ores | icon=silver_ingot | see=ores_overview,gear_ladder,silver_gear
 title: Overworld Ores ¦ Minérios do Mundo Superior
 summary: Silver, Bloodstone, Moonsteel and Sunstone: biomes, heights and tools. ¦ Prata, Pedra de Sangue, Aço-lunar e Pedra-solar: biomas, alturas e ferramentas.
-Each ore also has a deepslate twin, which drops the same. The three pact minerals are common in the biomes that suit their pact and rarer deep underground everywhere else. ¦ Cada minério também tem um gêmeo de ardósia, que solta o mesmo. Os três minerais de pacto são comuns nos biomas que combinam com o pacto e mais raros no fundo da terra em todo o resto.
+Each ore also has a deepslate twin (Deepslate Silver Ore, Deepslate Bloodstone Ore, Deepslate Moonsteel Ore, Deepslate Sunstone Ore), which drops the same. The three pact minerals are common in the biomes that suit their pact and rarer deep underground everywhere else. ¦ Cada minério também tem um gêmeo de ardósia, que solta o mesmo. Os três minerais de pacto são comuns nos biomas que combinam com o pacto e mais raros no fundo da terra em todo o resto.
 T| Ore ¦ Minério | Drop ¦ Drop | Where ¦ Onde | Pick ¦ Picareta
 R| Silver ¦ Prata | Raw Silver, smelts to Silver Ingot ¦ Prata Bruta, funde em Lingote de Prata | Every Overworld biome: 8 veins of 9 per chunk, heights -56 to 56 ¦ Todo bioma do Mundo Superior: 8 veios de 9 por chunk, alturas -56 a 56 | Stone ¦ Pedra
 R| Bloodstone ¦ Pedra de Sangue | Bloodstone ¦ Pedra de Sangue | Dark forest, pale garden, swamps, mangroves and deep dark: 10 veins of 7, heights -24 to 72. Elsewhere 4 veins of 5 in deep caves (-64 to 16). ¦ Floresta escura, jardim pálido, pântanos, manguezais e escuridão profunda: 10 veios de 7, alturas -24 a 72. Em outros lugares, 4 veios de 5 em cavernas fundas (-64 a 16). | Iron ¦ Ferro
@@ -28,11 +28,11 @@ Gems discard 20 to 50 percent of their cells when exposed to air, like diamonds,
 items: raw_silver silver_ingot bloodstone raw_moonsteel moonsteel sunstone
 recipe: silver_ingot 1
 
-@page ores_nether_gehena | cat=ores | icon=cinnabar | see=ores_overview,gear_smithing
+@page ores_nether_gehena | cat=ores | icon=cinnabar | see=ores_overview,gear_smithing,ores_realms
 title: Nether and Gehena Ores ¦ Minérios do Nether e de Gehena
 summary: Cinnabar, Gehenite, Iolite, Saltpetre and the house gems. ¦ Cinábrio, Gehenita, Iolita, Salitre e as gemas das casas.
 # Cinnabar ¦ Cinábrio
-Cinnabar ore appears in netherrack and blackstone in every Nether biome: 12 veins of 8 between 10 blocks above bedrock and 10 below the roof. Basalt deltas and soul sand valleys add 16 veins of 6. It drops 1 to 2 Cinnabar. ¦ O minério de cinábrio aparece em netherrack e rocha negra em todo bioma do Nether: 12 veios de 8 entre 10 blocos acima da bedrock e 10 abaixo do teto. Deltas de basalto e vales de areia das almas somam 16 veios de 6. Ele solta 1 a 2 de Cinábrio.
+Cinnabar ore appears in netherrack, and Blackstone Cinnabar Ore in blackstone, in every Nether biome: 12 veins of 8 between 10 blocks above bedrock and 10 below the roof. Basalt deltas and soul sand valleys add 16 veins of 6. It drops 1 to 2 Cinnabar. ¦ O minério de cinábrio aparece em netherrack e rocha negra em todo bioma do Nether: 12 veios de 8 entre 10 blocos acima da bedrock e 10 abaixo do teto. Deltas de basalto e vales de areia das almas somam 16 veios de 6. Ele solta 1 a 2 de Cinábrio.
 recipe: vermilion_ingot 1
 # Gehena ¦ Gehena
 T| Ore ¦ Minério | Rock ¦ Rocha | Where ¦ Onde | Placement ¦ Colocação
@@ -45,7 +45,7 @@ recipe: gehenite_ingot 1
 All seven Gehena gems (garnet, veil silver, opal, iolite, saltpetre, hemolite and umbral quartz) count for duplicating the Exalted template, so every region is worth mining. ¦ As sete gemas de Gehena (granada, prata do véu, opala, iolita, salitre, hemolita e quartzo umbral) contam para duplicar o molde Exaltado, então toda região vale ser minerada.
 items: raw_gehenite gehenite_ingot iolite saltpetre royal_garnet veil_silver cinder_opal hemolite umbral_quartz
 
-@page ores_limiar | cat=ores | icon=mirror_silver | see=limiar_world,ores_overview
+@page ores_limiar | cat=ores | icon=mirror_silver | see=limiar_world,ores_overview,ores_realms
 title: Materials of the Threshold ¦ Materiais do Limiar
 summary: Spirit Quartz, Mirror Silver, Gloamstone and Spirit Pearls. ¦ Quartzo-Espírito, Prata-Espelho, Pedra Sombria e Pérolas-Espírito.
 The Threshold has its own resources, which mid-game recipes ask for: ¦ O Limiar tem recursos próprios, que as receitas do meio do jogo pedem:
@@ -53,4 +53,38 @@ The Threshold has its own resources, which mid-game recipes ask for: ¦ O Limiar
 - Spirit Quartz and Mirror Silver come from ores in the Threshold; spirits drop Spirit Pearls and Mirror Silver. ¦ O Quartzo-Espírito e a Prata-Espelho vêm de minérios do Limiar; espíritos soltam Pérolas-Espírito e Prata-Espelho.
 - Mirror Glass and Spirit Lamps are made from them. ¦ Vidro-Espelho e Lâmpadas-Espírito são feitos com eles.
 items: spirit_quartz mirror_silver spirit_pearl
-The Threshold also carries ordinary coal, copper, iron, gold, lapis, redstone and diamond ores in gloamstone, and bloodstone, moonsteel and sunstone for every pact. ¦ O Limiar também tem minérios comuns de carvão, cobre, ferro, ouro, lápis, redstone e diamante em pedra sombria, e pedra de sangue, aço-lunar e pedra-solar para todo pacto.
+The Threshold has a twin of every ordinary ore in gloamstone, and bloodstone, moonsteel and sunstone for every pact: see [[ores_realms|the ores of the two realms]]. ¦ O Limiar tem um gêmeo de cada minério comum em pedra sombria, e pedra de sangue, aço-lunar e pedra-solar para todo pacto: veja [[ores_realms|os minérios dos dois reinos]].
+
+@page ores_realms | cat=ores | icon=abyssal_diamond_ore | see=ores_overview,ores_nether_gehena,ores_limiar
+title: Ores of the Realms ¦ Minérios dos Reinos
+summary: Coal, copper, iron, gold, redstone, lapis, diamond and emerald, each with a Gehena and a Threshold twin: look, drops, pick and depth. ¦ Carvão, cobre, ferro, ouro, redstone, lápis, diamante e esmeralda, cada um com um gêmeo em Gehena e outro no Limiar: visual, drops, picareta e profundidade.
+Neither realm holds a vanilla ore. Gehena and the Threshold each grow their own twin of every ordinary ore in their one rock (abyssal slate, gloamstone), drawn with its own veins and gems and worth more than the vanilla block. They drop like vanilla ores: Silk Touch keeps the block and Fortune multiplies the first drop. The extras never come with Silk Touch, and some grow with Fortune. Every ore also smelts and blasts. ¦ Nenhum dos dois reinos tem minério vanilla. Gehena e o Limiar cultivam cada um o seu gêmeo de todo minério comum na sua rocha única (ardósia abissal, pedra sombria), com veios e gemas próprios e mais valiosos que o bloco vanilla. Eles soltam como os minérios vanilla: toque suave mantém o bloco e fortuna multiplica o primeiro item. Os extras nunca vêm com toque suave e alguns crescem com fortuna. Todo minério também funde no forno e no alto-forno.
+# Gehena ¦ Gehena
+Harder than deepslate ores (hardness 5) and one tool tier above their vanilla twins for the precious ones. Several glow faintly: embers in the coal, wire in the gold, stars in the lapis, shards in the diamond, clots in the redstone. ¦ Mais duros que os minérios de ardósia profunda (dureza 5) e um nível de ferramenta acima dos gêmeos vanilla nos preciosos. Vários brilham de leve: brasas no carvão, fio no ouro, estrelas no lápis, cacos no diamante, coágulos na redstone.
+T| Ore ¦ Minério | Drops ¦ Drops | Pick ¦ Picareta | Where ¦ Onde
+R| Abyssal Coal ¦ Carvão Abissal | 2 to 3 coal; 12% saltpetre ¦ 2 a 3 de carvão; 12% de salitre | Stone ¦ Pedra | Everywhere, 20 veins of 17, heights 0 to 192 ¦ Em todo lugar, 20 veios de 17, alturas 0 a 192
+R| Abyssal Copper ¦ Cobre Abissal | 4 to 7 raw copper ¦ 4 a 7 de cobre bruto | Iron ¦ Ferro | Everywhere, 14 veins of 9, heights -16 to 112 ¦ Em todo lugar, 14 veios de 9, alturas -16 a 112
+R| Abyssal Iron ¦ Ferro Abissal | 1 to 2 raw iron ¦ 1 a 2 de ferro bruto | Iron ¦ Ferro | Everywhere, 10 veins of 9 and 10 of 4, a rare vein of 26 in 6 chunks ¦ Em todo lugar, 10 veios de 9 e 10 de 4, um veio raro de 26 a cada 6 chunks
+R| Abyssal Gold ¦ Ouro Abissal | Raw gold and 2 to 5 gold nuggets ¦ Ouro bruto e 2 a 5 pepitas de ouro | Diamond ¦ Diamante | Everywhere, 4 veins of 9 and 3 buried, heights -64 to 32 ¦ Em todo lugar, 4 veios de 9 e 3 enterrados, alturas -64 a 32
+R| Abyssal Redstone ¦ Redstone Abissal | 5 to 7 redstone dust ¦ 5 a 7 de pó de redstone | Diamond ¦ Diamante | Deep: 8 veins of 8 near the bottom and 4 on the floor ¦ Fundo: 8 veios de 8 perto do fundo e 4 no chão
+R| Abyssal Lapis ¦ Lápis Abissal | 6 to 11 lapis lazuli ¦ 6 a 11 de lápis-lazúli | Iron ¦ Ferro | Everywhere, 3 veins of 7 and 4 buried, heights -64 to 64 ¦ Em todo lugar, 3 veios de 7 e 4 enterrados, alturas -64 a 64
+R| Abyssal Diamond ¦ Diamante Abissal | A diamond and 10% an Umbral Quartz ¦ Um diamante e 10% de um Quartzo Umbral | Diamond ¦ Diamante | Deep: 7 veins of 8 and large veins of 12, heights -64 to 16 ¦ Fundo: 7 veios de 8 e veios grandes de 12, alturas -64 a 16
+R| Abyssal Emerald ¦ Esmeralda Abissal | 1 to 2 emeralds ¦ 1 a 2 esmeraldas | Diamond ¦ Diamante | Only under the Obsidian Spires and the Glacier of Sorrow: 6 veins of 3 ¦ Só sob as Torres de Obsidiana e a Geleira do Pesar: 6 veios de 3
+items: abyssal_coal_ore abyssal_copper_ore abyssal_iron_ore abyssal_gold_ore abyssal_redstone_ore abyssal_lapis_ore abyssal_diamond_ore abyssal_emerald_ore
+# The Threshold ¦ O Limiar
+Gloamstone ores are harder than the Overworld's (3.5) and keep the vanilla tool tiers. Each has a twist of the realm: silver flecks in the coal, moonsteel in the iron, frost nuggets with the gold, glowstone in the moonlit redstone, amethyst in the lapis, spirit quartz in the diamond, mirror silver in the emerald. ¦ Os minérios de pedra sombria são mais duros que os do Mundo Superior (3,5) e mantêm os níveis de ferramenta vanilla. Cada um tem um toque do reino: lascas de prata no carvão, aço-lunar no ferro, pepitas de geada com o ouro, glowstone na redstone enluarada, ametista no lápis, quartzo-espírito no diamante, prata-espelho na esmeralda.
+T| Ore ¦ Minério | Drops ¦ Drops | Pick ¦ Picareta | Where ¦ Onde
+R| Gloam Coal ¦ Carvão Sombrio | Coal; 10% a silver nugget ¦ Carvão; 10% de uma pepita de prata | Any ¦ Qualquer | Everywhere, 18 veins of 17, heights 0 to 160 ¦ Em todo lugar, 18 veios de 17, alturas 0 a 160
+R| Gloam Copper ¦ Cobre Sombrio | 3 to 6 raw copper ¦ 3 a 6 de cobre bruto | Stone ¦ Pedra | Everywhere, 12 veins of 10, heights -16 to 112 ¦ Em todo lugar, 12 veios de 10, alturas -16 a 112
+R| Spirit Iron ¦ Ferro-Espírito | Raw iron; 12% a moonsteel nugget ¦ Ferro bruto; 12% de uma pepita de aço-lunar | Stone ¦ Pedra | Everywhere, 10 veins of 9 and 8 of 4, a rare vein of 26 in 6 chunks ¦ Em todo lugar, 10 veios de 9 e 8 de 4, um veio raro de 26 a cada 6 chunks
+R| Frostgold ¦ Ouro-Geada | Raw gold, 1 to 2 gold nuggets, 18% a silver nugget ¦ Ouro bruto, 1 a 2 pepitas de ouro, 18% de uma pepita de prata | Iron ¦ Ferro | Everywhere, 4 veins of 9 and 3 buried, heights -64 to 32 ¦ Em todo lugar, 4 veios de 9 e 3 enterrados, alturas -64 a 32
+R| Moonlit Redstone ¦ Redstone Enluarado | 4 to 6 redstone dust; 10% glowstone dust ¦ 4 a 6 de pó de redstone; 10% de pó de glowstone | Iron ¦ Ferro | Deep: 8 veins of 8 near the bottom and 4 on the floor ¦ Fundo: 8 veios de 8 perto do fundo e 4 no chão
+R| Silverroot Lapis ¦ Lápis de Raiz-Prata | 5 to 9 lapis lazuli; 12% an amethyst shard ¦ 5 a 9 de lápis-lazúli; 12% de um fragmento de ametista | Stone ¦ Pedra | Everywhere, 2 veins of 7 and 4 buried, heights -64 to 64 ¦ Em todo lugar, 2 veios de 7 e 4 enterrados, alturas -64 a 64
+R| Silverroot Diamond ¦ Diamante de Raiz-Prata | A diamond; 25% 1 to 2 Spirit Quartz ¦ Um diamante; 25% de 1 a 2 Quartzos-Espírito | Iron ¦ Ferro | Deep: 7 veins of 8 and large veins of 12, heights -64 to 16 ¦ Fundo: 7 veios de 8 e veios grandes de 12, alturas -64 a 16
+R| Cliff Emerald ¦ Esmeralda dos Penhascos | An emerald; 10% Mirror Silver ¦ Uma esmeralda; 10% de Prata-Espelho | Iron ¦ Ferro | Only under the Glass Cliffs and the Shrine Downs: 6 veins of 3 ¦ Só sob os Penhascos de Vidro e as Colinas dos Santuários: 6 veios de 3
+R| Gloam Bloodstone Ore ¦ Minério de Pedra de Sangue Sombrio | Bloodstone ¦ Pedra de Sangue | Iron ¦ Ferro | Everywhere, 10 veins of 7, heights -54 to 48 ¦ Em todo lugar, 10 veios de 7, alturas -54 a 48
+R| Gloam Moonsteel Ore ¦ Minério de Aço-lunar Sombrio | Raw Moonsteel ¦ Aço-lunar Bruto | Stone ¦ Pedra | Everywhere, 10 veins of 7, heights -54 to 48 ¦ Em todo lugar, 10 veios de 7, alturas -54 a 48
+R| Gloam Sunstone Ore ¦ Minério de Pedra-solar Sombrio | Sunstone ¦ Pedra-solar | Iron ¦ Ferro | Everywhere, 10 veins of 7, heights -54 to 48 ¦ Em todo lugar, 10 veios de 7, alturas -54 a 48
+items: gloam_coal_ore gloam_copper_ore spirit_iron_ore frostgold_ore moonlit_redstone_ore silverroot_lapis_ore silverroot_diamond_ore cliff_emerald_ore gloam_bloodstone_ore gloam_moonsteel_ore gloam_sunstone_ore
+Nether gold and quartz are covered by the gold ores (nuggets) and by Umbral and Spirit Quartz; Gehenite is Gehena's ancient debris. Neither realm has a deepslate layer: each has one rock below the surface, so each ore has one face. ¦ O ouro e o quartzo do Nether são cobertos pelos minérios de ouro (pepitas) e pelo Quartzo Umbral e o Quartzo-Espírito; a Gehenita é o detrito antigo de Gehena. Nenhum dos reinos tem camada de ardósia profunda: cada um tem uma rocha só sob a superfície, então cada minério tem uma face só.
+!tip Silk Touch keeps any of them as a block, and the lit ones (redstone) glow when touched. Gehena's gold and diamond need a diamond pick: bring one before the Crimson Gate. ¦ Toque suave mantém qualquer um como bloco, e os de redstone acendem ao toque. O ouro e o diamante de Gehena exigem picareta de diamante: leve uma antes do Portão Carmesim.

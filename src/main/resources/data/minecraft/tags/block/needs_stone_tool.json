@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "noctis:abyssal_iron_ore",
     "noctis:moonsteel_ore",
     "noctis:deepslate_moonsteel_ore",
     "noctis:silver_ore",
@@ -14,6 +13,11 @@
     "noctis:silver_block",
     "noctis:raw_silver_block",
     "noctis:spirit_quartz_ore",
-    "noctis:mirror_silver_ore"
+    "noctis:mirror_silver_ore",
+    "noctis:abyssal_coal_ore",
+    "noctis:gloam_copper_ore",
+    "noctis:spirit_iron_ore",
+    "noctis:silverroot_lapis_ore",
+    "noctis:gloam_moonsteel_ore"
   ]
 }
