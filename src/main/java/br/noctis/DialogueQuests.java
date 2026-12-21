@@ -280,9 +280,22 @@ final class DialogueQuests {
 
   static Component place(Quest q) {
     var site = q.param("settlementName");
-    if (!site.isEmpty()) return T.tr(WorldBrain.siteName(site));
+    if (!site.isEmpty()) return PlaceNames.shortLabel(NemesisData.uuid(q.param("settlement")), site);
     if (num(q.param("radius")) > 0) return T.tr("the ground around %s, %s", q.param("x"), q.param("z"));
     return T.tr("these parts");
+  }
+
+  /** The place of a quest after a preposition (PlaceNames.in), for the titles: "Defenda as muralhas do Castelo Vharndale". */
+  static Component placeIn(Quest q, String prep) {
+    var site = q.param("settlementName");
+    if (!site.isEmpty()) return PlaceNames.in(prep, NemesisData.uuid(q.param("settlement")), site);
+    return Component.translatableWithFallback("noctis.place.in." + prep + ".n", "%s", place(q));
+  }
+
+  /** The place as a slot of a dialogue line: with its article in Portuguese, so the line can say "do Castelo Vharndale" and "na Capela de Santa Orsa". */
+  static Component placeText(Quest q) {
+    var site = q.param("settlementName");
+    return site.isEmpty() ? place(q) : PlaceNames.textLabel(NemesisData.uuid(q.param("settlement")), site);
   }
 
   /** The values of the {slot} markers in the texts of a quest. */
@@ -291,7 +304,7 @@ final class DialogueQuests {
     m.put("player", Component.literal(p.getPlainTextName()));
     m.put("npc", giver(q));
     m.put("faction", q.faction >= 0 ? T.tr(Denizens.FACTIONS[q.faction].name()) : T.tr("the house"));
-    m.put("place", place(q));
+    m.put("place", placeText(q));
     String nemesis = !q.param("deadName").isEmpty() ? q.param("deadName") : q.param("targetName");
     m.put("nemesis", nemesis.isEmpty() ? T.tr("the one they fear") : Component.literal(nemesis));
     int tf = q.param("targetFaction").isEmpty() ? -1 : num(q.param("targetFaction"));
@@ -347,7 +360,7 @@ final class DialogueQuests {
       case KILL_MOB -> T.tr("Slay %s", plural(o.key));
       case DELIVER_ITEM -> T.tr("Bring %s to %s", new ItemStack(Quests.itemOf(Quests.norm(o.key))).getHoverName(), giver(q));
       case FETCH_ITEM -> T.tr("Recover %s", new ItemStack(Quests.itemOf(Quests.norm(o.key))).getHoverName());
-      case REACH_PLACE -> q.param("destSite").isEmpty() ? T.tr("Travel to %s, %s", o.x(), o.z()) : T.tr("Travel to the %s (%s, %s)", T.tr(WorldBrain.siteName(q.param("destSite"))), o.x(), o.z());
+      case REACH_PLACE -> q.param("destSite").isEmpty() ? T.tr("Travel to %s, %s", o.x(), o.z()) : T.tr("Travel to %s (%s, %s)", PlaceNames.in("art", q.param("destSite"), o.x(), o.z()), o.x(), o.z());
       case SURVIVE -> T.tr("Keep vigil there (seconds)");
       case TALK_TO -> T.tr("Go back to %s and apologise", giver(q));
       case KILL_NEMESIS -> q.param("radius").isEmpty() || q.param("x").isEmpty() ? Quests.describe(q, o) : T.tr("Kill %s, last seen near %s, %s", q.param("targetName"), q.param("x"), q.param("z"));

@@ -44,6 +44,7 @@ Noctis turns Minecraft into a gothic RPG about blood, packs and orders. You bind
 - [The Compact: story and lore](docs/LORE.md), [what lives where](docs/WORLD_MAP.md) and [the Nemesis core build plan](docs/PLAN_NEMESIS_CORE.md): the design for the Elders' Tesserae, the three paths (kill, betray, befriend), Gehena for vampires and the Limiar for werewolves. Design only.
 - [The Limiar](docs/LIMIAR.md): role, biomes, exclusive blocks, spirits, sparse structures and sky of the Threshold dimension.
 - [Realms](docs/REALMS.md): the Limiar as the werewolves' country and Gehena as the vampires' world: audit, what changed, gallery, weak points and next steps.
+- [Place names](docs/PLACE_NAMES.md): a proper name for every village, castle, camp, dungeon and ruin, fixed per world, in seven voices, with discovery titles, a Gazetteer book and the API the atlas reads.
 - [Player guide](docs/PLAY.md): skills, rituals, tiers, bosses and travel.
 - [Recipe index](docs/RECIPES.md) from the actual data pack, and [ores, the gear ladder, the obtainability audit and the pacing model](docs/PROGRESSION.md); numbers and before/after in [BALANCE](docs/BALANCE.md).
 - [Art effects](docs/ART_FX.md): the 90 own 3D props of the 13 bloodlines, the recipe of every art, mastery and allies.

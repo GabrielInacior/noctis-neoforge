@@ -1,0 +1,52 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.35
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:written_book",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "noctis_gazetteer": true
+                },
+                "minecraft:custom_name": {
+                  "translate": "noctis.gazetteer.name",
+                  "italic": false
+                },
+                "minecraft:lore": [
+                  {
+                    "translate": "noctis.gazetteer.lore",
+                    "color": "gray",
+                    "italic": false
+                  }
+                ],
+                "minecraft:written_book_content": {
+                  "title": "Gazetteer",
+                  "author": "A scholar of the roads",
+                  "generation": 1,
+                  "pages": [
+                    {
+                      "translate": "noctis.gazetteer.page"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
