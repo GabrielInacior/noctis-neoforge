@@ -611,13 +611,14 @@ def vanilla_structures():
     cv.box(3, 6, 3, 9, 9, 11, 'mossy_cobblestone')
     cv.box(4, 9, 4, 8, 10, 10, 'cobblestone')
     out['minecraft:jungle_temple'] = cv
-    # a ruined portal: an obsidian frame, half fallen, in a patch of netherrack
-    cv = Canvas(10, 8, 8, 3)
-    cv.box(0, 0, 0, 10, 1, 8, 'netherrack')
-    cv.box(2, 1, 3, 3, 7, 5, 'obsidian')
-    cv.box(7, 1, 3, 8, 5, 5, 'obsidian')
-    cv.box(2, 6, 3, 6, 7, 5, 'crying_obsidian')
-    cv.box(3, 1, 3, 7, 2, 5, 'obsidian')
+    # a ruined portal: an obsidian arch (two legs and a broken lintel, the gap between them left open), half fallen, in a patch of netherrack
+    cv = Canvas(11, 9, 7, 1)
+    cv.box(0, 0, 0, 11, 1, 7, 'netherrack')
+    cv.box(2, 1, 2, 4, 6, 4, 'obsidian')
+    cv.box(7, 1, 2, 9, 4, 4, 'obsidian')
+    cv.box(2, 6, 2, 8, 8, 4, 'crying_obsidian')
+    cv.box(8, 4, 2, 9, 5, 4, 'obsidian')
+    cv.box(5, 1, 4, 7, 2, 6, 'obsidian')
     out['minecraft:ruined_portal'] = cv
     # a swamp hut: a spruce hut on stilts under a dark oak roof
     cv = Canvas(10, 10, 10, 3)

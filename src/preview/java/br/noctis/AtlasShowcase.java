@@ -251,6 +251,14 @@ final class AtlasShowcase {
   }
 
   /** The discovered structures of the miniatures scene: id, offset from the centre, quarter turns, name. The ground height comes from the map under each. */
+  /** Where each staged structure ended up, blocks from the centre of the scene. */
+  static int[][] miniAt = new int[0][];
+
+  /** The camera on the staged structure {@code i}. */
+  static void viewSite(MapScreen m, int i, float yaw, float pitch, float dist) {
+    view(m, yaw, pitch, dist, miniAt[i][0], miniAt[i][1]);
+  }
+
   static final Object[][] MINI_SITES = {
     {"noctis:vesper_castle", 110, 50, 1, "Vaelcrest"},
     {"noctis:blood_cathedral", -100, 110, 3, "Morrowmere"},
@@ -265,11 +273,54 @@ final class AtlasShowcase {
     {"noctis:werewolf_den", 130, 150, 2, "Ashenfall"},
   };
 
+  /**
+   * The nearest spot to (x, z) on explored dry land, fairly flat over a footprint of {@code half} blocks each way, and at least {@code apart} blocks from every spot in
+   * {@code taken} (x, z, half): {x, z, ground height}. Falls back to the spot itself.
+   */
+  static int[] dryNear(MapStore store, int x, int z, int half, java.util.List<int[]> taken) {
+    int h = Math.max(6, half * 45 / 100);
+    int[][] probe = {{0, 0}, {h, 0}, {-h, 0}, {0, h}, {0, -h}, {h, h}, {-h, -h}, {h, -h}, {-h, h}};
+    int[] best = {x, z, 70};
+    double bestScore = Double.MAX_VALUE;
+    for (int r = 0; r <= 320; r += 8)
+      for (int k = 0; k < (r == 0 ? 1 : Math.max(8, r / 6)); k++) {
+        double a = k * Math.PI * 2 / (r == 0 ? 1 : Math.max(8, r / 6));
+        int px = x + (int) Math.round(Math.cos(a) * r), pz = z + (int) Math.round(Math.sin(a) * r);
+        boolean ok = true;
+        for (var t : taken) {
+          int need = half + t[2] + 14;
+          if (Math.abs(px - t[0]) < need && Math.abs(pz - t[1]) < need) ok = false;
+        }
+        if (!ok) continue;
+        int lo = 999, hi = -999, wet = 0, unknown = 0;
+        for (int[] d : probe) {
+          int smp = store.sample(Math.floorDiv(px + d[0], MapSample.STEP), Math.floorDiv(pz + d[1], MapSample.STEP));
+          if (!MapSample.known(smp)) {
+            unknown++;
+            continue;
+          }
+          if (MapSample.water(smp)) wet++;
+          lo = Math.min(lo, MapSample.height(smp));
+          hi = Math.max(hi, MapSample.height(smp));
+        }
+        if (unknown > 0 || hi < lo) continue;
+        double score = wet * 100 + (hi - lo) * 4 + r * 0.25;
+        if (score < bestScore) {
+          bestScore = score;
+          int smp = store.sample(Math.floorDiv(px, MapSample.STEP), Math.floorDiv(pz, MapSample.STEP));
+          best = new int[] {px, pz, MapSample.height(smp)};
+        }
+      }
+    return best;
+  }
+
   /** Stages eleven discovered structures with poses, as the server would send them, over the terrain the ring flight explored. */
   static void stageMinis(Minecraft mc, int cx, int cz) {
     var lib = MapMinis.library();
     var store = MapAtlas.current();
     int n = MINI_SITES.length;
+    miniAt = new int[n][2];
+    var taken = new java.util.ArrayList<int[]>();
     long[] keys = new long[n];
     byte[] owners = new byte[n];
     int[] poses = new int[n];
@@ -280,13 +331,20 @@ final class AtlasShowcase {
       int x = cx + (Integer) row[1], z = cz + (Integer) row[2], turn = (Integer) row[3];
       int ns = id.indexOf(':');
       int type = Atlas.type(id.substring(0, ns), id.substring(ns + 1));
-      keys[i] = Atlas.pack(Atlas.OVERWORLD, type, x, z);
-      owners[i] = (byte) (i % 3 == 0 ? 1 : i % 3 == 1 ? 2 : 0);
       int surface = 70;
       if (store != null) {
-        int smp = store.sample(Math.floorDiv(x, 2), Math.floorDiv(z, 2));
-        if (MapSample.known(smp)) surface = MapSample.height(smp);
+        var big = lib.find(id);
+        int[] d = dryNear(store, x, z, big == null ? 20 : (int) (big.extent() * MiniPlace.scaleFor(big.extent()) / 2), taken);
+        x = d[0];
+        z = d[1];
+        surface = d[2];
+        taken.add(new int[] {x, z, big == null ? 20 : (int) (big.extent() * MiniPlace.scaleFor(big.extent()) / 2)});
       }
+      System.out.println("NOCTIS MINIS site " + id + " at " + x + " " + z + " ground " + surface + " store " + (store != null));
+      miniAt[i][0] = x - cx;
+      miniAt[i][1] = z - cz;
+      keys[i] = Atlas.pack(Atlas.OVERWORLD, type, x, z);
+      owners[i] = (byte) (i % 3 == 0 ? 1 : i % 3 == 1 ? 2 : 0);
       var mini = lib.find(id);
       poses[i] = mini == null || !id.startsWith("noctis:") ? MiniPose.NONE : MiniPose.pack(turn, false, 0, 0, surface - mini.ground() - 1);
       names.add(new PlaceNames.Place("minecraft:overworld", id, x >> 4, z >> 4, x, surface, z, 60, (String) row[4], 0, -1, 0, 100L + i, 1));
@@ -307,52 +365,69 @@ final class AtlasShowcase {
     if (time == open) mc.setScreen(new MapScreen());
     if (!(mc.screen instanceof MapScreen m)) return;
     int t = time - open;
+    if (t == 1) {
+      // the settings file keeps what an earlier run left (the benchmark ends with the models off): start from the defaults
+      AtlasConfig.filters(AtlasFilter.DEFAULT);
+      AtlasConfig.put(AtlasConfig.MODEL_HIDES_ICON, false);
+      m.bits(AtlasFilter.DEFAULT);
+    }
     if (t == 5) {
-      view(m, 20, 48, 420, 0, 20);
+      view(m, 20, 52, 640, 0, 60);
       m.showPanel(-1);
     }
     if (t == 90) {
       System.out.println("NOCTIS MINIS library " + MapMinis.library().size() + " error '" + MapMinis.error + "'");
       Showcase.shot(mc, "atlas_minis_default");
     }
-    if (t == 92) view(m, 25, 40, 170, 110, 50);
+    if (t == 92) viewSite(m, 0, 25, 50, 300);
     if (t == 140) Showcase.shot(mc, "atlas_minis_castle");
-    if (t == 142) view(m, -30, 38, 150, -100, 110);
+    if (t == 142) viewSite(m, 1, -30, 50, 270);
     if (t == 190) Showcase.shot(mc, "atlas_minis_cathedral");
-    if (t == 192) view(m, 10, 42, 170, 0, 175);
+    if (t == 192) viewSite(m, 2, 10, 52, 250);
     if (t == 240) Showcase.shot(mc, "atlas_minis_village");
-    if (t == 242) view(m, 15, 38, 280, 150, -120);
+    if (t == 242) viewSite(m, 4, 15, 50, 380);
     if (t == 290) Showcase.shot(mc, "atlas_minis_colosseum");
-    if (t == 292) view(m, 0, 90, 520, 0, 0);
-    if (t == 340) Showcase.shot(mc, "atlas_minis_top");
-    if (t == 342) view(m, 20, 50, 1100, 0, 0);
-    if (t == 390) Showcase.shot(mc, "atlas_minis_far");
-    if (t == 392) view(m, 20, 48, 420, 0, 20);
-    if (t == 394) m.bits(AtlasConfig.filters() & ~(1L << AtlasFilter.MODELS));
-    if (t == 440) Showcase.shot(mc, "atlas_minis_off");
-    if (t == 442) {
+    if (t == 292) viewSite(m, 3, -20, 56, 150);
+    if (t == 340) Showcase.shot(mc, "atlas_minis_hunter_village");
+    if (t == 342) viewSite(m, 7, 30, 58, 100);
+    if (t == 390) Showcase.shot(mc, "atlas_minis_camp");
+    if (t == 392) viewSite(m, 6, -10, 55, 330);
+    if (t == 440) Showcase.shot(mc, "atlas_minis_spire");
+    if (t == 442) viewSite(m, 8, 40, 58, 110);
+    if (t == 490) Showcase.shot(mc, "atlas_minis_crypt");
+    if (t == 492) viewSite(m, 5, 0, 58, 100);
+    if (t == 540) Showcase.shot(mc, "atlas_minis_circle");
+    if (t == 542) view(m, 0, 90, 520, 0, 0);
+    if (t == 590) Showcase.shot(mc, "atlas_minis_top");
+    if (t == 592) view(m, 20, 50, 1100, 0, 0);
+    if (t == 710) Showcase.shot(mc, "atlas_minis_far");
+    if (t == 712) view(m, 20, 48, 560, 0, 60);
+    if (t == 714) m.bits(AtlasConfig.filters() & ~(1L << AtlasFilter.MODELS));
+    if (t == 760) Showcase.shot(mc, "atlas_minis_off");
+    if (t == 762) {
       m.bits(AtlasConfig.filters() | 1L << AtlasFilter.MODELS);
       AtlasConfig.put(AtlasConfig.MODEL_HIDES_ICON, true);
-      view(m, 25, 40, 100, 110, 50);
+      viewSite(m, 0, 25, 40, 200);
     }
-    if (t == 490) Showcase.shot(mc, "atlas_minis_icon_hidden");
-    if (t == 492) {
+    if (t == 810) Showcase.shot(mc, "atlas_minis_icon_hidden");
+    if (t == 812) {
       AtlasConfig.put(AtlasConfig.MODEL_HIDES_ICON, false);
       mc.getLanguageManager().setSelected("pt_br");
       mc.options.languageCode = "pt_br";
       mc.reloadResourcePacks();
     }
-    if (t == 540 && !(mc.screen instanceof MapScreen)) mc.setScreen(new MapScreen());
-    if (t == 545 && mc.screen instanceof MapScreen n) {
-      view(n, 20, 48, 420, 0, 20);
+    if (t == 860 && !(mc.screen instanceof MapScreen)) mc.setScreen(new MapScreen());
+    if (t == 865 && mc.screen instanceof MapScreen n) {
+      view(n, 20, 48, 560, 0, 60);
       n.showPanel(MapScreen.P_FILTERS);
     }
-    if (t == 600) Showcase.shot(mc, "atlas_minis_pt");
-    if (t == 602 && mc.screen instanceof MapScreen n) {
+    if (t == 900 && mc.screen instanceof MapScreen n) n.scrollTo(MapScreen.P_FILTERS, 4000);
+    if (t == 920) Showcase.shot(mc, "atlas_minis_pt");
+    if (t == 922 && mc.screen instanceof MapScreen n) {
       n.showPanel(-1);
-      view(n, 25, 40, 170, 110, 50);
+      viewSite(n, 0, 25, 40, 330);
     }
-    if (t == 650) {
+    if (t == 970) {
       System.out.println("NOCTIS MINIS stats " + m.miniStats());
       mc.stop();
     }
@@ -428,6 +503,7 @@ final class AtlasShowcase {
       }
     }
     if (time == open + 5 + 4 * 330 + 20) {
+      AtlasConfig.filters(AtlasFilter.DEFAULT);
       System.gc();
       System.out.println("NOCTIS MINIBENCH after closing: resident=" + MapScreen.resident() + ", java heap +" + (used() - heap0) / 1024 + " KB retained");
       mc.stop();
