@@ -1,5 +1,17 @@
 # Changelog
 
+## Atlas 3: block map, waypoints, filters, quest panel (20/12/2026, branch wt/atlas)
+
+- **Implemented, observed in the capture client (natural world, en_us and pt_br):** the world map (key M) as a **Minecraft block relief** (voxel columns with walls, lit tops, ambient occlusion, cube trees, snow line, translucent shallow water; `MapMesh`, `MapTiles`, `MapRenderer`), with fog of war that rises in animation, a disk tile cache, LOD in 4 steps, quality LOW/MEDIUM/HIGH, five world tabs, a flat mode and a top view with a grid, inertia, scale ruler, coordinates and biome readout.
+- **Waypoints:** place by clicking the map, a right-click menu, key `B` anywhere, an automatic death waypoint; rename, 12 colours, 12 icons, show/hide, delete; at most 64 per player, names of at most 24 characters, 8 changes a second; saved on the server per player and dimension; shown on the map, on the compass and floating in the world (`WorldMarks`, config `worldMarks`, at most 6 drawn by default).
+- **Filters:** one 64-bit word (`AtlasFilter`): place kinds, the three realms, quests followed/all, Nemesis, death and bed, waypoint colours, explored only, name search, layers (terrain, markers, names, grid, fog). The compass uses the same categories.
+- **Quest panel** on the map (grouped, distance, pin to follow, click to fly), a Legend panel with the key list, the on-screen hint bar, tooltips, 22 hand-drawn button glyphs and 12 more waypoint icons (`tools/atlas_icons.py`).
+- **Network:** Ledger registrar is now "13" (wt/might may use 14). `AtlasNet` registrar "2": new `atlas_marks` and `atlas_mark_act` payloads and `Info` with a ready flag.
+- **Text:** all new texts in English in the source, pt_br complete (`tools/atlas_pt.py`, 0 errors in `tools/i18n_check.py`); guide pages Controls and Wayfinding updated.
+- **Fixed during the work:** render pass crash (per-tile transforms must be written before the pass opens), `RejectedExecutionException` when a screen replaced the map, tiles with nothing explored uploaded as empty buffers (353 failed uploads in one run, now 0).
+- **Checked:** `AtlasTest` (waypoint rules, rate limit, death mark, filters, codec round trips, save/load) and `AtlasMapTest` (block columns, walls, water, LOD, store) in the required GameTest. Numbers in docs/ATLAS.md section 10: MEDIUM draw 0.26 ms and HIGH 0.30 ms of CPU a render, tile mesh 0.9 to 1.3 ms on the worker, 32 to 37 bytes a chunk on disk, +0.4 MB heap after closing, 55 to 77 ns a tick with the map closed.
+- **To test by a person:** a real play session, multiplayer, resource pack reload, a very narrow window, GUI scale 1 and pt_br, Nether and End relief, 64 waypoints, a very big explored world.
+
 ## Atlas 2: compass and HUD cleanup (20/12/2026, branch wt/atlas)
 
 - **Implemented, observed in a client capture (flat preview world, en_us):** the compass strip at the top centre (`CompassHud`, `CompassMath`, `CompassBake`, icons by `tools/atlas_icons.py`), with quest, Nemesis, place, death, bed and custom markers, edge clamp and distance for the quest in focus, the nearest 3 discovered places, the "Discovered: <place>" line, key `O` and `config/noctis-atlas.toml`. A small `Lv N` readout.

@@ -1,5 +1,11 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Atlas 3: block map, waypoints, filters (20/12/2026, branch wt/atlas)
+
+- **Implemented and passing (GameTest, required `pactos`):** `AtlasTest` waypoint rules (add, clean names, refuse near duplicates, cap 64, edit, hide, here, delete, rate limit 8 a second, death mark), filters, MarkList/MarkAct/Info codec round trips, save and load of marks; `AtlasMapTest` block mesh (columns, terrace walls, water ranges, LOD steps, seams, store, bench).
+- **Observed (capture client, natural seed 7, en_us and pt_br, GUI scales 1, 3, 4):** block relief, Quests, Filters, Waypoints and Legend panels, editor, context menu, search, top view with grid, compass with waypoints, floating waypoint markers; benchmark scene `atlasbench` (numbers in docs/ATLAS.md section 10); images `docs/gallery/atlas-*.png`.
+- **To test by a person:** drag, zoom and pan with real input; place, rename and delete waypoints; relog (waypoints survive); die (death waypoint appears, can be hidden); two players on a server; resource pack reload with the map open; window narrower than 640 px; GUI scale 1 in pt_br; Nether, End, Gehena, Threshold tabs; HIGH quality on integrated graphics; 64 waypoints and the cap message; the key `B` in the Hall of Oaths (refused).
+
 ## Atlas 2: compass (20/12/2026, branch wt/atlas)
 
 - **Implemented and passing:** `AtlasCompassTest` (bearing and offset in all four facings, wrap at 0 and 180, source x never leaves the picture, fade monotone, baked strip seam, letters at the four points, pt_br letters, tick lengths, nearest places against brute force).

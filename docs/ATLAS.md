@@ -96,9 +96,9 @@ Not done: fast travel (out of scope on purpose), a texture on the blocks (the co
 
 `AtlasNemesis` reads the Nemesis record read-only: a met Nemesis is a marker where it was last seen, with an uncertainty ring that grows with the age of the sighting (`uncertainty(age)`) and an alpha that falls with it. The Track button of the dossier and the map's menu (click a Nemesis marker: Track on the compass, Stop tracking) send `TRACK` and `UNTRACK`; the server accepts only a Nemesis the player has met and never writes to the Nemesis data (a test checks that the record is untouched). Only the tracked one is on the compass.
 
-## 6. Numbers (observed)
+## 6. Images
 
-See the end of this page; measured by the GameTest (`AtlasBench` lines in the log) and by the capture client (`NOCTIS ATLAS` lines).
+In `docs/gallery`: `atlas-map-relief.png` (low angle block relief), `atlas-map-top-grid.png` (top view with the grid), `atlas-map-quests.png`, `atlas-map-filters.png`, `atlas-map-waypoints.png`, `atlas-map-editor.png`, `atlas-map-pt-quests.png` (Brazilian Portuguese), `atlas-map-gui-scale-1.png`, `atlas-compass-world-markers.png` (compass and the in-world markers). All are real captures from the preview client.
 
 ## 7. Waypoints (implemented, observed)
 
@@ -129,8 +129,31 @@ The Quests panel lists every live quest by group (Main story, Your pact, Faction
 
 ## 10. Numbers
 
-{{NUMBERS}}
+All numbers are **observed**, on one loaded development machine (other Gradle builds and clients were running), in the preview world (natural terrain, seed 7). Two sources: the GameTest `AtlasBench` lines (arithmetic, synthetic rough terrain) and the capture client (`-PnoctisShowcase=atlasbench`, lines `NOCTIS ATLAS ...`). The capture client renders at 30 frames a second (about 33.5 ms a frame, the preview's own limit), so **frame time is not a measure of the map**; the counters below are.
+
+| What | Number |
+|---|---|
+| Block mesh of one tile (128 by 128 blocks, synthetic rough terrain, worker thread) | step 1: 2.60 ms, 56 016 vertices, 28 008 triangles, 1203 KB; step 2: 0.78 ms, 15 220 vertices, 326 KB; step 4: 0.31 ms, 4 488 vertices, 96 KB; step 8: 0.20 ms, 1 104 vertices, 23 KB; flat picture 0.56 ms, 16 KB |
+| Same, real terrain in the client | MEDIUM 1.31 ms a tile on the worker, HIGH 0.92 ms, LOW (flat) 2.88 ms (all cold, first tiles included) |
+| Smooth mesh it replaced (kept for comparison) | step 1: 0.85 ms, 4 485 vertices. The blocks cost more vertices (a wall and a cube per column) and more worker time, for a picture that reads as Minecraft |
+| Draw, CPU side | MEDIUM 0.26 ms and HIGH 0.30 ms a render of the map picture, 37 to 38 draw calls (land and water per visible tile), 52 000 triangles at MEDIUM and 89 000 at HIGH, of 529 tiles considered 459 culled. A still map blits the last picture (one quad) |
+| Tiles | cap 420 flat (LOW), 260 (MEDIUM), 380 meshes (HIGH). Observed: 69 to 169 tiles, 21 to 24 ready (the rest unexplored and drawn as nothing), 2.2 MB on the card at MEDIUM, 4.0 MB at HIGH (15 MB uploaded in total over the run, tiles come and go), 0.4 MB at LOW |
+| Memory held | 280 bytes per explored chunk (about 1 MB a square kilometre); the Java heap kept after a full collection with the map open: LOW +3.7 MB, MEDIUM +0.5 MB, HIGH +3.9 MB; **after closing: +0.4 MB** (the 100 tick sweep frees every buffer, `resident=false`) |
+| Disk | 70 bytes a chunk on synthetic rough terrain; **32 to 37 bytes a chunk on a real world** (557 chunks = 21 KB), so a square kilometre explored is about 9 MB at worst. A full region of 1024 chunks: encode and write 0.7 ms on the disk thread, read and decode 13 ms |
+| Collecting chunks | 46 us a chunk in the preview world; the queue spends at most 1 ms a tick. Reading 960 chunks back from disk: 37.6 us each |
+| Idle cost with the map closed | **55 to 77 ns a tick** (one null check, the capture step, the free check; the sweep every 20th tick included) |
+| Compass (steady state) | 0.8 to 2.6 us a frame for the whole layer with 16 markers, **no allocation** (0.0 bytes), while the map is open (the capture client measures the layer there). Cold, in the first seconds with JIT not warmed up and 26 refreshes: 140 us a frame and 13 KB a frame, refresh 290 us; the GameTest, warmed up, measured 488 ns arithmetic for 16 markers, refresh 5.6 us for 3 of 4096 places, strip bake 56 us (75 KB, once per language) |
+| World markers | 41 us a frame cold (the same first five seconds, including the refresh five times a second); no steady-state figure was taken |
+
+Not measured: a long session, a big explored world (several hundred square kilometres, where the disk cap and the memory cap start to evict), a low-end GPU or integrated graphics, multiplayer latency of the waypoint packets.
 
 ## 11. What is weak or unverified
 
-{{WEAK}}
+- **Nobody has played this for a real session.** Everything above was checked in the GameTest and in a capture client that flies a scripted ring; no human has dragged the map, typed in the search box for a quarter of an hour, or placed 64 waypoints.
+- **The Locator Bar reading.** I removed the vanilla Locator Bar and kept the vanilla experience bar and level. If the owner wants the experience bar gone too, that is one condition in `CompassHud.locator`, but then enchanting and anvils lose their level read-out unless something else shows it.
+- **World markers are a HUD projection, not world geometry.** The camera is approximated with the player's view angles and `options.fov()`; third person is ignored (the layer is off there), a wide FOV or a mod that changes the projection will place them off by some pixels, and a marker is not hidden by terrain (no depth test). In the capture the marker sat in the sky above the horizon because the test waypoints are at ground height far away; a close-up at ground level was not captured.
+- **Compass numbers are not steady-state for the first seconds** (see section 10); the 13 KB a frame seen cold was not reproduced warmed up, but I did not run a long warm profile either.
+- **Block map weak spots seen in captures:** names crowd a dense view (14 labels fit but still clutter near a town), water shows light noisy patches where the translucent sheet meets the opaque deep water, a tile that is still rising can look like a veil over the terrain for a fraction of a second, and the hint bar drops to its shortest form at GUI scale 3.
+- **Untested:** multiplayer (two players, a dedicated server with the 8 changes a second limit under real latency), resource pack reload while the map is open, a very narrow window, GUI scale 1 with pt_br in the Filters panel (scale 1 was captured in English only), a world with 100 000 chunks explored, the disk and memory caps evicting, Nether and End relief in the capture client (the code path is the same, no capture was looked at), other mods that add a screen over the map.
+- **Failure found late and fixed:** tiles with nothing explored were uploaded as zero-size buffers and threw in the render thread (353 failed uploads in one capture run); they now draw nothing and the counter reads 0. `MapTiles.lastError` keeps the last error text for the logs.
+- **Not done:** fast travel (on purpose), block textures on the map, animated water, sharing waypoints with other players, rivers and roads as lines, map notes.
