@@ -57,7 +57,10 @@ PARTY_STEP, PARTY_MAX = const('PARTY_STEP'), int(const('PARTY_MAX'))
 HEAL_BAR_SHARE = const('HEAL_BAR_SHARE')
 DIFF_EASY = float(re.search(r'case EASY -> ([\d.]+);', MIGHT).group(1))
 TIER_AT = [int(x) for x in re.search(r'TIER_AT = \{([\d, ]+)\}', MIGHT).group(1).split(',')]
-SPELL = re.search(r'return 1 \+ ([\d.]+) \+ ([\d.]+) \* \(Math.clamp\(level, 1, MAX_LEVEL\) - 1\) \+ STAGE_DMG', MIGHT).groups()
+SPELL = re.search(r'double base = 1 \+ ([\d.]+) \+ ([\d.]+) \* \(Math.clamp\(level, 1, MAX_LEVEL\) - 1\) \+ STAGE_DMG', MIGHT).groups()
+ART_LEVEL = [float(x) for x in re.search(r'ART_LEVEL = \{([\d., ]+)\}', MIGHT).group(1).split(',')]
+ART_GEAR = [float(x) for x in re.search(r'ART_GEAR = \{([\d., ]+)\}', MIGHT).group(1).split(',')]
+ELITE_HP, ELITE_DMG, ELITE_MAX_CHANCE = const('ELITE_HP'), const('ELITE_DMG'), const('ELITE_MAX_CHANCE')
 MAX_LEVEL = 100
 _zl = re.search(r'ZONE_LEVEL = \{([\d., ]+)\}', MIGHT)
 ZONE_LEVEL = [float(x) for x in _zl.group(1).split(',')] if _zl else [1, 100]
@@ -95,8 +98,17 @@ def gift(pact, level, stage):
     }
 
 
-def spell_mult(level, stage):
-    return 1 + float(SPELL[0]) + float(SPELL[1]) * (max(1, min(MAX_LEVEL, level)) - 1) + STAGE_DMG * (max(1, min(3, stage)) - 1)
+def art_gear(level):
+    return lerp(ART_LEVEL, ART_GEAR, max(1, min(MAX_LEVEL, level)))
+
+
+def spell_mult(level, stage, gear=True):
+    base = 1 + float(SPELL[0]) + float(SPELL[1]) * (max(1, min(MAX_LEVEL, level)) - 1) + STAGE_DMG * (max(1, min(3, stage)) - 1)
+    return base * (art_gear(level) if gear else 1.0)
+
+
+def elite_chance(level):
+    return 0.0 if level <= NATIVE_CAP else min(ELITE_MAX_CHANCE, ELITE_MAX_CHANCE * (min(level, MAX_LEVEL) - NATIVE_CAP) / (MAX_LEVEL - NATIVE_CAP))
 
 
 def mitigation(armor, tough, dmg):
@@ -166,14 +178,24 @@ def web(build, level):
     if key not in _web:
         import rpg_sim
         d = rpg_sim.load('web_audit_after.json')
-        spokes = {b[0].split()[0]: b[1] for b in rpg_sim.BUILDS}[build]
-        kind = {b[0].split()[0]: b[2] for b in rpg_sim.BUILDS}[build]
+        spokes, kind, _ = BUILD_SPECS[build]
         t, _ = rpg_sim.totals(d, rpg_sim.walk(d, level, spokes, rpg_sim.points_of(d, level)))
         _web[key] = (t, kind)
     return _web[key]
 
 
-BUILDS = ['Bruiser', 'Archer', 'Caster']
+# Five builds per pact, by the two spokes of the Blood Web they lean on (Vitality 0, Might 1, Precision 2, Arcana 3, Guard 4, Shadow 5):
+#   Bruiser  Might + Guard        melee damage and armour (the calibration build of every table before the build pass)
+#   Caster   Arcana + Vitality    art power and cooldown, health on top (the damage index of the Web scales the whole kit, as before)
+#   Dodger   Precision + Shadow   crits, speed, lifesteal; it keeps moving: EVADE of the blows that would land miss it, DODGE_COST of its uptime
+#   Tank     Vitality + Guard     health, armour, toughness, regeneration; almost no Web damage
+#   Hybrid   Might + Arcana       melee damage plus art power and cooldown (its arts factor grows with the Arcana it took)
+BUILD_SPECS = {'Bruiser': ((1, 4), 'melee', False), 'Caster': ((3, 0), 'caster', False), 'Dodger': ((2, 5), 'ranged', True),
+               'Tank': ((0, 4), 'melee', False), 'Hybrid': ((1, 3), 'melee', False)}
+BUILDS = list(BUILD_SPECS)
+HEAL_UPTIME = .5                      # in a boss fight a build regenerates about half the time (hits interrupt nothing in the game, but the blows come in bursts)
+EVADE_CAP, DODGE_COST = .25, .15      # a dodger's speed above a mortal's, as a share of blows avoided (at most), and the uptime it gives up for moving
+AOE_SHARE = .35                       # in a party, the share of a boss's blows that hit everyone near instead of one player (the rest go to one)
 
 
 def offence_index(t, kind):
@@ -191,6 +213,7 @@ class Player:
         g = gift(pact, level, self.stage) if not mortal else None
         self.g = g
         t, kind = web(build, level) if build and not mortal else ({}, 'melee')
+        self.t = t
         w = lambda k: t.get(k, 0)
         hearts = ELDER_HEARTS if level >= GATES['ELDERS'] and not mortal else 0
         self.hp = 20 + (g['hp'] if g else 0) + hearts + w('HEALTH')
@@ -208,14 +231,40 @@ class Player:
         self.kind = kind
         # the Web damage index for the build (melee stats are in hit and swings already; ranged and caster scale the same dps)
         self.web_extra = 1.0
-        if build and not mortal and kind != 'melee':
-            self.web_extra = offence_index(t, kind) / max(1e-9, offence_index(t, 'melee'))
-        self.speed = 1 + (g['move'] if g else 0)
+        if build and not mortal and kind == 'ranged':
+            # the player takes the better weapon: at the cap every build owns the whole Web, so the bow is never worse than the blade
+            self.web_extra = max(1.0, offence_index(t, kind) / max(1e-9, offence_index(t, 'melee')))
+        self.speed = 1 + (g['move'] if g else 0) + w('SPEED') / 100
+        spec = BUILD_SPECS.get(build)
+        self.evade = min(EVADE_CAP, max(0.0, self.speed - 1)) if spec and spec[2] else 0.0
+        self.uptime = UPTIME * (1 - DODGE_COST) if spec and spec[2] else UPTIME
         self.reach = g['reach'] if g else 0
         self.night = g['night'] if g else 0
         pact_wolf, pact_hunter = (pact == 2 and g is not None), (pact == 3 and g is not None)
         self.rage = RAGE_BONUS * RAGE_SHARE if pact_wolf else 0
         self.kin_take = KIN_TAKE if pact_hunter else 1.0
+
+    @property
+    def arts_factor(self):
+        """What the arts add in a boss fight: the pacing model's x1.5 for a build with no Arcana; more for the art power and cooldown a build took (the Caster's index is already in its damage)."""
+        if self.build in (None, 'Bruiser') or not self.g:
+            return ARTS_FACTOR
+        idx = lambda t: (1 + t.get('ART_POWER', 0) / 100) / max(.5, 1 - t.get('COOLDOWN', 0) / 100)
+        return 1 + (ARTS_FACTOR - 1) * idx(self.t) / idx(reference(self.pact, self.level, self.gear).t)
+
+    def heal_rel(self):
+        """Health a second this build regenerates beyond the Bruiser of the same level (the pacing model's x1.5 sustain already covers the Bruiser's own healing)."""
+        if self.build in (None, 'Bruiser') or not self.g:
+            return 0.0
+        return HEAL_UPTIME * max(0.0, self.regen - reference(self.pact, self.level, self.gear).regen)
+
+    def guard_rel(self, blow):
+        """How much more or less of a heavy blow reaches this build than the Bruiser of the same level (armour and toughness: the pacing model has no armour term, so it is read relative)."""
+        if self.build in (None, 'Bruiser') or not self.g:
+            return 1.0
+        ref = reference(self.pact, self.level, self.gear)
+        f = lambda q: 1 - mitigation(q.armor, q.tough, blow)
+        return f(self) / f(ref)
 
     def contact(self):
         """Share of the time a player is hitting a foe that kites (ranged foes): the rest is spent closing the gap."""
@@ -240,6 +289,17 @@ class Player:
         d = dmg if magic else dmg * (1 - mitigation(self.armor, self.tough, dmg))
         d *= 1 - kin * (1 - self.kin_take)
         return min(d * (1 - self.ward), MOB_HIT_CAP * self.hp)
+
+
+_ref = {}
+
+
+def reference(pact, level, gear):
+    """The Bruiser of the pact, level and gear: what every other build is measured against in a boss fight."""
+    k = (pact, level, gear)
+    if k not in _ref:
+        _ref[k] = Player(pact, level, 'Bruiser', gear=gear)
+    return _ref[k]
 
 
 MORTAL = lambda level=1, gear=0: Player(1, level, None, gear=gear, mortal=True)
@@ -388,9 +448,9 @@ def boss_fight(p, name, hp, armor, dmg, level, king):
     heavy_cap = HIT_CAP * p.hp
     if king:
         typical = 6 * dmg
-    per = typical * (1 - p.ward) * LAND / 4.0
-    survive = php / per
-    dps = p.dps_raw() * UPTIME * ARTS_FACTOR
+    per = typical * (1 - p.ward) * LAND * (1 - p.evade) * p.guard_rel(typical) / 4.0
+    survive = php / max(per * .2, per - p.heal_rel())
+    dps = p.dps_raw() * p.uptime * p.arts_factor
     ehp = hp / (1 - mitigation(armor, 0, p.hit))
     fight = ehp / dps
     return fight, survive, survive / fight, min(HEAVY * dmg * 1.2 * (1 - p.ward), heavy_cap) / p.hp
@@ -433,6 +493,137 @@ def raid_roster(level):
     """A raid sends more bodies as the player grows: four at the start, the full six from level 24 on, plus the champion."""
     return RAID_PACK[:min(len(RAID_PACK), 3 + level // 8)] if level < 24 else RAID_PACK
 DUELS = [(1, 10), (2, 25), (3, 45), (4, 65), (5, 85), (6, 100)]
+
+# ----------------------------------------------------------------------------------------- five builds, parties, arts, lone enemies
+def party_fight(ps, hp, armor, dmg, king):
+    """A party (a list of Players, the same boss) against one boss: the pacing model per player, the boss health x Might.partyFactor, damage split.
+    Returns (seconds to kill, margin of the player in most danger, survive seconds of that player). The boss's blows go to one target, except
+    AOE_SHARE of them that hit everyone near; so each of n players takes (1 + AOE_SHARE x (n-1)) / n of a solo player's incoming damage."""
+    n = len(ps)
+    factor = 1 + PARTY_STEP * (min(n, PARTY_MAX) - 1)
+    rate = sum(p.dps_raw() * p.uptime * p.arts_factor * (1 - mitigation(armor, 0, p.hit)) for p in ps)
+    fight = hp * factor / rate
+    typical = (6 if king else BOSS_TYPICAL) * dmg
+    spread = (1 + AOE_SHARE * (n - 1)) / n
+    def incoming(p):
+        return typical * (1 - p.ward) * LAND * (1 - p.evade) * p.guard_rel(typical) / 4.0 * spread
+    survive = min(p.hp * SUSTAIN / max(incoming(p) * .2, incoming(p) - p.heal_rel()) for p in ps)
+    return fight, survive / fight, survive
+
+
+BUILD_LEVELS = [10, 30, 60, 100]
+
+
+def stage_boss(level):
+    """The toughest boss a player of this level can have met: the highest level at or under it, then the most health."""
+    ok = [b for b in BOSSES if b[3] <= level]
+    return max(ok, key=lambda b: (b[3], b[1]))
+
+
+# What the energy economy pays for (docs/POWERS.md, docs/MIGHT.md section 5): damage per energy of an art at x1.0 (the median of the innate and
+# pact art tables), the pool a pact owns, what trickles in a second, what a hit pays, and how fast five arts can spend it (cost 16, cooldown 10 s).
+ART_PER_ENERGY, ART_SLOTS_RATE = .75, 5 * 16 / 10.0
+POOL_BASE, POOL_STAGE, POOL_WINS = 80, 20, 20
+PASSIVE_PM = {1: 5.5, 2: 13.0, 3: 14.0}           # per minute, night and day averaged (PassiveEnergy)
+GEAR_PM = [0, 3, 6, 12, 20]                        # per minute from armour and accessories by gear tier (GearEnergy docs: up to 30)
+HIT_ENERGY = [0, .25, .5, 1.0, 1.7]                # per hit by gear tier
+
+
+def arts_check(pact, level, build='Bruiser', gear=True, seconds=100):
+    """Damage the arts really deliver in a boss fight of `seconds`, as a share of what the weapon deals: pool + income, capped by cooldowns."""
+    p = Player(pact, level, build)
+    t = p.t
+    pool = POOL_BASE + POOL_STAGE * p.stage + POOL_WINS + t.get('ENERGY_CAP', 0)
+    gain = 1 + t.get('ENERGY_REGEN', 0) / 100
+    income = ((PASSIVE_PM[pact] + GEAR_PM[p.gear]) / 60.0 + p.swings * HIT_ENERGY[p.gear] * UPTIME) * gain
+    cdscale = max(.5, 1 - t.get('COOLDOWN', 0) / 100)
+    energy = min(pool + income * seconds, ART_SLOTS_RATE / cdscale * seconds)
+    crit = 1 + p.crit * (.5 + p.critDmg)
+    delivered = energy * ART_PER_ENERGY * spell_mult(level, p.stage, gear) * (1 + t.get('ART_POWER', 0) / 100) * crit
+    weapon = p.dps_raw() * seconds * UPTIME
+    return delivered, weapon, delivered / weapon
+
+
+def lone_fight(pact, level, foe_level, hp_x=1.0, dmg_x=1.0, build='Bruiser'):
+    """One native of the Overworld at zone(foe_level) (times hp_x and dmg_x for an Elite) against a player of `level`: (seconds, share of health lost)."""
+    p = Player(pact, level, build)
+    h, d = zone(foe_level, 1.0)
+    foes = horror_pack(0, 1, h * hp_x, d * dmg_x)
+    t, loss, hits = pack_fight(p, foes)
+    return t, loss
+
+
+BAND_BUILD_FIGHT = (35, 220)     # seconds against the stage boss, any build
+BAND_BUILD_MARGIN = (.8, 3.2)    # survive over fight, any build
+BAND_BUILD_SPREAD = 2.0          # at one pact, level and boss the five builds' margins are within this ratio
+BAND_PARTY_TIME = (.45, 1.0)     # a party of four kills a boss in between this share and all of a solo player's time
+BAND_ARTS = .12                  # at level 30 and over the arts deliver at least this share of the weapon's damage in a 100 second fight (a Bruiser)
+BAND_LONE_ELITE = (.03, .45)     # a lone elite at level 50 to 100 costs this share of health; a lone native at the cap costs under BAND_LONE_NATIVE
+BAND_LONE_NATIVE = .02
+ELITE_LEVELS = [30, 50, 70, 100]
+
+
+def evaluate_builds():
+    rows, problems = {}, []
+    stage = []
+    for lv in BUILD_LEVELS:
+        name, hp, armor, blv, dmg, king = stage_boss(lv)
+        for pact in (1, 2, 3):
+            cells = {}
+            for build in BUILDS:
+                p = Player(pact, lv, build)
+                fight, survive, margin, heavy = boss_fight(p, name, hp, armor, dmg, lv, king)
+                cells[build] = (fight, survive, margin, p.rating())
+            stage.append((lv, name, blv, PACTS[pact], cells))
+            mg = [c[2] for c in cells.values()]
+            if max(mg) / min(mg) > BAND_BUILD_SPREAD:
+                problems.append('builds at level %d, %s against %s: margins %s differ by x%.2f (band: within x%.1f)' % (
+                    lv, PACTS[pact], name, ', '.join('%s %.2f' % (b, c[2]) for b, c in cells.items()), max(mg) / min(mg), BAND_BUILD_SPREAD))
+            for b, c in cells.items():
+                if not (BAND_BUILD_FIGHT[0] <= c[0] <= BAND_BUILD_FIGHT[1]) or not (BAND_BUILD_MARGIN[0] <= c[2] <= BAND_BUILD_MARGIN[1]):
+                    problems.append('%s %s at level %d against %s: fight %.0f s, margin x%.2f (band %d to %d s, x%.1f to x%.1f)' % (
+                        PACTS[pact], b, lv, name, c[0], c[2], *BAND_BUILD_FIGHT, *BAND_BUILD_MARGIN))
+    rows['stage'] = stage
+    party = []
+    for lv in (30, 60, 100):
+        name, hp, armor, blv, dmg, king = stage_boss(lv)
+        for pact in (1, 2, 3):
+            solo = {}
+            for build in BUILDS:
+                solo[build] = party_fight([Player(pact, lv, build)], hp, armor, dmg, king)
+            row = {'solo': solo}
+            for n in (2, 3, 4):
+                row[n] = party_fight([Player(pact, lv, b) for b in (BUILDS * 2)[:n]], hp, armor, dmg, king)
+            mixed = party_fight([Player(pact, lv, b) for b in ('Bruiser', 'Caster', 'Dodger', 'Tank')], hp, armor, dmg, king)
+            row['mixed'] = mixed
+            party.append((lv, name, PACTS[pact], row))
+            # a party of four Bruisers against the solo Bruiser
+            four = party_fight([Player(pact, lv, 'Bruiser')] * 4, hp, armor, dmg, king)
+            ratio = four[0] / solo['Bruiser'][0]
+            if not (BAND_PARTY_TIME[0] <= ratio <= BAND_PARTY_TIME[1]) or four[1] < solo['Bruiser'][1] * .95:
+                problems.append('party of four %s Bruisers against %s (level %d): %.0f%% of the solo time, margin x%.2f against x%.2f solo' % (
+                    PACTS[pact], name, lv, ratio * 100, four[1], solo['Bruiser'][1]))
+    rows['party'] = party
+    arts = []
+    for lv in BUILD_LEVELS:
+        for pact in (1, 2, 3):
+            before = arts_check(pact, lv, gear=False)
+            after = arts_check(pact, lv)
+            arts.append((lv, PACTS[pact], before, after))
+            if lv >= 30 and after[2] < BAND_ARTS:
+                problems.append('arts check, %s level %d: the arts deliver %.0f%% of the weapon damage in 100 s (band: at least %.0f%%)' % (PACTS[pact], lv, after[2] * 100, BAND_ARTS * 100))
+    rows['arts'] = arts
+    lone = []
+    for lv in ELITE_LEVELS:
+        for pact in (1, 2, 3):
+            nat = lone_fight(pact, lv, min(lv, NATIVE_CAP))
+            eli = lone_fight(pact, lv, lv, ELITE_HP, ELITE_DMG) if lv > NATIVE_CAP else nat
+            lone.append((lv, PACTS[pact], nat, eli, elite_chance(lv)))
+            if lv >= 50 and not (BAND_LONE_ELITE[0] <= eli[1] <= BAND_LONE_ELITE[1]):
+                problems.append('lone elite at level %d, %s: health lost %.0f%% (band %.0f to %.0f%%)' % (lv, PACTS[pact], eli[1] * 100, BAND_LONE_ELITE[0] * 100, BAND_LONE_ELITE[1] * 100))
+    rows['lone'] = lone
+    return rows, problems
+
 
 
 def evaluate():
@@ -535,6 +726,9 @@ def evaluate():
         if r > BAND_SPREAD:
             problems.append('%s: margins %s differ by x%.2f between the paths (band: within x%.2f)' % (name, ', '.join('%s %.2f' % (k[:3], v) for k, v in m.items()), r, BAND_SPREAD))
     rows['spread'] = spread
+    brows, bprob = evaluate_builds()
+    rows.update(brows)
+    problems += bprob
     return rows, problems
 
 
@@ -674,6 +868,49 @@ def report():
         L.append('| %s | %d | %d | %.2f | %s | %.0f | %.0f | x%.2f | %.0f%% | %.0f / x%.1f | x%.2f | %s / %s |' % (
             b['name'], b['lv'], b['hp'], b['dmg'], b['pact'], b['fight'], b['survive'], b['margin'], b['heavy'] * 100, b['over'][0], b['over'][1], b['under'][2],
             fmt(b['pl']), fmt(b['bpl'])))
+
+    L.append('#### Five builds per pact (the stage boss of the level: the toughest met by a player of that level)')
+    L.append('')
+    L.append('Builds are two spokes of the Blood Web each (see `BUILD_SPECS`): **Bruiser** Might + Guard, **Caster** Arcana + Vitality, **Dodger** Precision + Shadow (it keeps moving: %.0f%% of the blows that would land miss it at most, for %.0f%% of its uptime), **Tank** Vitality + Guard, **Hybrid** Might + Arcana. Gear, Elder Hearts and the pact are the same for all. Each cell is seconds to kill / margin (survive over fight) / Power Level.' % (EVADE_CAP * 100, DODGE_COST * 100))
+    L.append('')
+    L.append('| Level | Boss | Pact | ' + ' | '.join(BUILDS) + ' |')
+    L.append('|---|---|---|' + '---|' * len(BUILDS))
+    for lv, name, blv, pact, cells in rows['stage']:
+        L.append('| %d | %s (%d) | %s | %s |' % (lv, name, blv, pact, ' | '.join('%.0f s / x%.2f / %s' % (cells[b][0], cells[b][2], fmt(cells[b][3])) for b in BUILDS)))
+    L.append('')
+    L.append('#### Parties of one to four against the stage boss (boss health x`Might.partyFactor`, `AOE_SHARE` %.0f%% of blows hit everyone)' % (AOE_SHARE * 100))
+    L.append('')
+    L.append('Seconds to kill / margin of the player in most danger. Parties of 2 to 4 add the builds in the order Bruiser, Caster, Dodger, Tank; "mixed" is one of each. The last column is four Bruisers over a solo Bruiser: the time it takes (a party should be quicker, but never four times as quick) and the margin.')
+    L.append('')
+    L.append('| Level | Boss | Pact | Bruiser solo | 2 | 3 | 4 | Mixed four | Four Bruisers: time / margin |')
+    L.append('|---|---|---|---|---|---|---|---|---|')
+    for lv, name, pact, row in rows['party']:
+        b = row['solo']['Bruiser']
+        four = party_fight([Player({'Vampire': 1, 'Werewolf': 2, 'Hunter': 3}[pact], lv, 'Bruiser')] * 4, *[x for x in stage_boss(lv)[1:3]], stage_boss(lv)[4], stage_boss(lv)[5])
+        L.append('| %d | %s | %s | %.0f s / x%.2f | %s | %s | %.0f%% / x%.2f |' % (
+            lv, name, pact, b[0], b[1], ' | '.join('%.0f s / x%.2f' % (row[n][0], row[n][1]) for n in (2, 3, 4)),
+            '%.0f s / x%.2f' % (row['mixed'][0], row['mixed'][1]), four[0] / b[0] * 100, four[1]))
+    L.append('')
+    L.append('#### Arts check: what the energy economy pays for (a Bruiser, a 100 second boss fight)')
+    L.append('')
+    L.append('The pacing model above credits the arts with +50%% of the weapon (`ARTS_FACTOR`). Arts cost energy: the pool is %d + %d a stage (+%d with all seven wins) plus Web capacity, the income is the passive trickle of the pact, gear and a little a hit, and five arts can spend at most %.1f energy a second. An art deals about %.2f damage an energy at x1.0 (the tables of POWERS.md), times `Might.spellMult`, the Web art power and critical strikes. "Before" is `spellMult` without the gear factor (`Might.ART_GEAR`), "after" is the game now.' % (POOL_BASE, POOL_STAGE, POOL_WINS, ART_SLOTS_RATE, ART_PER_ENERGY))
+    L.append('')
+    L.append('| Level | Pact | spellMult before / after | Art damage in the fight before / after | Weapon damage | Share of the weapon before / after |')
+    L.append('|---|---|---|---|---|---|')
+    for lv, pact, before, after in rows['arts']:
+        pn = {'Vampire': 1, 'Werewolf': 2, 'Hunter': 3}[pact]
+        st = stage_of(lv)
+        L.append('| %d | %s | x%.2f / x%.2f | %s / %s | %s | %.0f%% / %.0f%% |' % (lv, pact, spell_mult(lv, st, False), spell_mult(lv, st), fmt(before[0]), fmt(after[0]), fmt(after[1]), before[2] * 100, after[2] * 100))
+    L.append('')
+    L.append('#### Lone enemies: a native at the cap against an Elite (level %d and over)' % NATIVE_CAP)
+    L.append('')
+    L.append('Natives stop growing at level %d. Past it a share of the natives that spawn near a veteran are Elites, raised to the veteran\'s level and made x%.0f as tough and x%.1f as hard-hitting (`Might.ELITE_HP`, `ELITE_DMG`): %.0f%% of them at level 100, none at %d or under. Seconds to kill one and share of health lost, a Bruiser alone.' % (NATIVE_CAP, ELITE_HP, ELITE_DMG, ELITE_MAX_CHANCE * 100, NATIVE_CAP))
+    L.append('')
+    L.append('| Level | Pact | Native at the cap | Elite | Elite share of spawns |')
+    L.append('|---|---|---|---|---|')
+    for lv, pact, nat, eli, ch in rows['lone']:
+        L.append('| %d | %s | %.1f s, %.1f%% | %.1f s, %.1f%% | %.0f%% |' % (lv, pact, nat[0], nat[1] * 100, eli[0], eli[1] * 100, ch * 100))
+    L.append('')
     L.append('')
     L.append('Bands: ' + '; '.join([
         'fresh turned player kills a zombie in at most %.0f hits and loses under %.0f%% to four vanilla mobs while a mortal in iron loses more than twice that' % (BAND_FRESH_ZOMBIE_HITS, BAND_FRESH_PACK_LOSS * 100),
@@ -682,7 +919,11 @@ def report():
         'at +20 levels it takes under %d percent of that time with a margin at least x%.2f the intended one' % (BAND_OVER[0] * 100, BAND_OVER[1]),
         'at -20 levels the margin is under x%.2f for every path' % BAND_UNDER,
         'the three paths meet a boss within x%.2f of each other' % BAND_SPREAD,
-        'a duel with a named enemy takes %d to %d s and costs at most %d%% of health (the top rank at least %d%%)' % (*BAND_NEMESIS_TIME, BAND_NEMESIS[1] * 100, BAND_NEMESIS_TOP * 100)]) + '.')
+        'a duel with a named enemy takes %d to %d s and costs at most %d%% of health (the top rank at least %d%%)' % (*BAND_NEMESIS_TIME, BAND_NEMESIS[1] * 100, BAND_NEMESIS_TOP * 100),
+        'any of the five builds beats the stage boss in %d to %d s with margin x%.1f to x%.1f, the five within x%.1f of each other' % (*BAND_BUILD_FIGHT, *BAND_BUILD_MARGIN, BAND_BUILD_SPREAD),
+        'four Bruisers take %.0f to %.0f%% of a solo Bruiser\'s time and are at least as safe' % (BAND_PARTY_TIME[0] * 100, BAND_PARTY_TIME[1] * 100),
+        'at level %d and over the arts deliver at least %.0f%% of the weapon\'s damage in a 100 second fight' % (30, BAND_ARTS * 100),
+        'a lone elite at level 50 to 100 costs %.0f to %.0f%% of health' % (BAND_LONE_ELITE[0] * 100, BAND_LONE_ELITE[1] * 100)]) + '.')
     L.append('')
     L.append('#### Rule checks')
     L.append('')

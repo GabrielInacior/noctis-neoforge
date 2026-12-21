@@ -1,5 +1,17 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Spell visuals, legacy arts, Might builds and Elites (21/12/2026, branch wt/spells)
+
+- **Implemented and passing, GameTest:** `SpellTest` 240 checks (section 10: the legacy arts are scaled exactly once, ratio against a hook of x2 is about 2, the production hook is not squared, the cap holds, the seven blunderbuss pellets land, no friendly fire); `MightTest` 1246 checks (`eliteChance` bounds and monotone, `elite` false at level 20, true at level 100 with the tag and the name, health above 3x a native, never twice; `artGear` 1 at level 1, 2.0 at 100, monotone; `spellMult` under 10).
+- **Measured, simulation (`python tools/might_sim.py --check`, passes):** five builds per pact at levels 10/30/60/100, parties of one to four, arts share, lone Elites; tables in BALANCE.md.
+- **Observed, preview client:** the five spell sheets of docs/gallery were recaptured; the bolt and the chain no longer read as red boxes (POWERS section 9 lists what is still weak).
+- **Inferred, not seen:** Elites in a live world (name, health bar, frequency); the Might HUD refreshing when the language is changed in the options screen; the particle cost of the new cues in a four player fight (the per-tick budgets were not changed, the cue budget of 40 still applies).
+- [ ] Cast Blood Bolt, Icicle Lance, Chain Lightning, Crimson Chain on zombies at 8 and 20 blocks in a dark and a bright place: a glowing head, a thinning trail, a flash and a scorch at the end; chains show links (blood) or jagged arcs (storm); nothing remains afterwards.
+- [ ] Set Particles to Decreased and Minimal: the cues thin out and the game does not stall; with the pact power keys held for 30 seconds there is no frame drop.
+- [ ] Change the language in the options while the Might HUD is on screen: the tier and threat texts change at once.
+- [ ] With a level 60 or higher character, spawn zombies around you (night, dark room): about one in ten is "Elite Zombie", tougher and harder hitting, same XP; none appear for a level 30 character.
+- [ ] Dawn lance on a zombie: about double the damage of the same lance on a pig; the Gunwarden blunderbuss on a werewolf is x1.5.
+
 ## Structures phase 9 (20/12/2026, branch wt/structures3)
 
 - **Implemented:** work stations (`tools/stations.py`), bastion roles, werewolf hoard cave rewrite, orphan chair and bed fixes, `tools/audit_patch.py`, cave lectern books, thorn_court `max_wet` 15, castle walker climbs ladders.

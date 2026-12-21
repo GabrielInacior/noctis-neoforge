@@ -319,9 +319,9 @@ final class ArtFx {
     recipe("deathless_sleep", "strigoi_spore_cloud CASTER sz1.2 life40 | strigoi_eye_orbit ORBIT n3 life70");
     recipe("nosferatu", "strigoi_eye_orbit ORBIT n3 more1 life70 | strigoi_plague_bat RINGC n6 more2 r1.8 sz.9 spd.0 life16 | strigoi_talon RINGC n5 r2 sz.8 life18 from3");
     // ===== Lilin Coven: hexes and glyphs
-    recipe("blood_bolt", "lilin_blood_drop SHOT sz1.25 grow.06");
+    recipe("blood_bolt", "lilin_blood_drop SHOT sz1.0 grow.06");
     recipe("hex_of_frailty", "lilin_hex_brand OVER sz1 y.4 life34 | lilin_hex_glyph TARGET r1 life30");
-    recipe("crimson_chain", "lilin_blood_drop SHOT sz1.25 | lilin_hex_glyph HITS r.8 life20");
+    recipe("crimson_chain", "lilin_hex_glyph HITS r.8 life20");
     recipe("sigil_ward", "lilin_ward_rune ORBIT n3 more1 life60 | lilin_hex_glyph CASTER r1.4 life24");
     recipe("boiling_blood", "lilin_boil_orb AIM sz1.2 life16 | lilin_boil_orb RING n5 more1 r2 sz0.59 life14");
     recipe("coven_circle", "lilin_hex_glyph ZONE life200 | !lilin_hex_brand RING n3 more1 sz0.74 y.1 life30");
@@ -419,7 +419,7 @@ final class ArtFx {
     recipe("turret", "gunwarden_smoke CASTER sz.9 life20");
     recipe("ricochet", "gunwarden_bullet SHOT sz1.1 spd2 | gunwarden_impact HITS n3 y1 sz.9 arr1");
     recipe("smoke_and_powder", "gunwarden_smoke CASTER sz.8 life40 | gunwarden_smoke RING n6 more1 r2.6 sz.75 life34 | gunwarden_muzzle_flash CASTER y.3 sz1.1");
-    recipe("deadeye", "gunwarden_muzzle_flash FRONT r.9 y.3 sz.85 | gunwarden_bullet SHOT sz1.4 spd2.6 | gunwarden_impact TARGET y.3 sz1.2 arr1");
+    recipe("deadeye", "gunwarden_muzzle_flash FRONT r.9 y.3 sz.85 | gunwarden_bullet SHOT sz.8 spd2.6 | gunwarden_impact TARGET y.3 sz1.2 arr1");
     recipe("powder_keg", "gunwarden_powder_keg CASTER sz1 life1200 | *gunwarden_blast CASTER sz1.1 life26 | *gunwarden_stave BURST n6 spd.25 sz1.5 life16 | *gunwarden_muzzle_flash CASTER y.3 sz1.2");
     recipe("high_noon", "gunwarden_smoke CASTER sz.8 life30 | gunwarden_casing BURST n6 more2 spd.18 sz.8 life14 | gunwarden_muzzle_flash RINGC n6 r1.2 y1 sz.9");
     // ===== Arcanum: arcane geometry
