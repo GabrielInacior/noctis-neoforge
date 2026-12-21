@@ -11,8 +11,7 @@
 - **Observed.** Preview captures of the discovery title ([castle](docs/gallery/names-castle.png), [chapel in pt_br](docs/gallery/names-chapel-pt.png), [crypt](docs/gallery/names-crypt.png), [camp](docs/gallery/names-camp.png)). The first capture showed a long pt_br name running off the screen; a name over 19 letters now shows only its proper noun in the title.
 - **Not done / weak.** No cartographer NPC (the Gazetteer is a command), places are named when their chunk loads (older chunks gain names as they are revisited), "de Castelo X" in pt_br running text is not contracted, vanilla shipwrecks and mineshafts have no names. Not played in a normal world, not tested with two players.
 
-
-
+
 
 ## pt_BR editorial pass 1, correction: natural gender and fixes from review (20/12/2026, branch wt/ptbr)
 
