@@ -57,7 +57,7 @@ FORT = lambda b, step: [round(b + step * i, 2) for i in range(4)]
 DROPS = {
     # Gehena: richer per block, rarer per chunk, one tool tier up where the vanilla ore would be too easy at level 55.
     'abyssal_coal_ore': ('minecraft:coal', (2, 3), ORE_DROPS, [('noctis:saltpetre', (1, 1), FORT(.12, .03))]),
-    'abyssal_copper_ore': ('minecraft:raw_copper', (4, 7), ORE_DROPS, []),
+    'abyssal_copper_ore': ('minecraft:raw_copper', (3, 5), ORE_DROPS, []),
     'abyssal_iron_ore': ('minecraft:raw_iron', (1, 2), ORE_DROPS, []),
     'abyssal_gold_ore': ('minecraft:raw_gold', (1, 1), ORE_DROPS, [('minecraft:gold_nugget', (2, 5), None)]),
     'abyssal_redstone_ore': ('minecraft:redstone', (5, 7), UNIFORM, []),
@@ -66,12 +66,12 @@ DROPS = {
     'abyssal_emerald_ore': ('minecraft:emerald', (1, 2), ORE_DROPS, []),
     # Limiar: the vanilla yield plus a twist of the realm.
     'gloam_coal_ore': ('minecraft:coal', (1, 1), ORE_DROPS, [('noctis:silver_nugget', (1, 1), FORT(.10, .03))]),
-    'gloam_copper_ore': ('minecraft:raw_copper', (3, 6), ORE_DROPS, []),
+    'gloam_copper_ore': ('minecraft:raw_copper', (2, 5), ORE_DROPS, []),
     'spirit_iron_ore': ('minecraft:raw_iron', (1, 1), ORE_DROPS, [('noctis:moonsteel_nugget', (1, 1), FORT(.12, .03))]),
     'frostgold_ore': ('minecraft:raw_gold', (1, 1), ORE_DROPS, [('minecraft:gold_nugget', (1, 2), None), ('noctis:silver_nugget', (1, 1), FORT(.18, .04))]),
     'moonlit_redstone_ore': ('minecraft:redstone', (4, 6), UNIFORM, [('minecraft:glowstone_dust', (1, 1), FORT(.10, .04))]),
     'silverroot_lapis_ore': ('minecraft:lapis_lazuli', (5, 9), UNIFORM, [('minecraft:amethyst_shard', (1, 1), FORT(.12, .04))]),
-    'silverroot_diamond_ore': ('minecraft:diamond', (1, 1), ORE_DROPS, [('noctis:spirit_quartz', (1, 2), FORT(.25, .07))]),
+    'silverroot_diamond_ore': ('minecraft:diamond', (1, 1), ORE_DROPS, [('noctis:spirit_quartz', (1, 1), FORT(.15, .04))]),
     'cliff_emerald_ore': ('minecraft:emerald', (1, 1), ORE_DROPS, [('noctis:mirror_silver', (1, 1), FORT(.10, .04))]),
     'gloam_bloodstone_ore': ('noctis:bloodstone', (1, 1), ORE_DROPS, []),
     'gloam_moonsteel_ore': ('noctis:raw_moonsteel', (1, 1), ORE_DROPS, []),
@@ -152,14 +152,16 @@ def loot(oid):
 
 
 # ---------------------------------------------------------------- models
-def model(oid):
-    if oid not in GLOWS:
+def model(oid, lit=False):
+    """The block model; `lit` (redstone ores, lit=true) uses the brighter `<ore>_on` faces whose glow layer holds every ore pixel."""
+    tex = oid + ('_on' if lit else '')
+    if oid not in GLOWS and not lit:
         return {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'noctis:block/{oid}'}}
     faces = ('down', 'up', 'north', 'south', 'west', 'east')
-    t = {'particle': f'noctis:block/{oid}'}
+    t = {'particle': f'noctis:block/{tex}'}
     for f in faces:
-        t['f_' + f] = f'noctis:block/{oid}'
-        t['g_' + f] = f'noctis:block/{oid}_glow'
+        t['f_' + f] = f'noctis:block/{tex}'
+        t['g_' + f] = f'noctis:block/{tex}_glow'
     cube = lambda k, **extra: dict({'from': [0, 0, 0], 'to': [16, 16, 16]}, **extra,
                                    faces={f: {'texture': f'#{k}_{f}', 'cullface': f} for f in faces})
     return {'parent': 'minecraft:block/block', 'textures': t,
@@ -169,7 +171,7 @@ def model(oid):
 def blockstate(oid):
     m = {'model': f'noctis:block/{oid}'}
     if BY[oid]['redstone']:
-        return {'variants': {'lit=false': m, 'lit=true': m}}
+        return {'variants': {'lit=false': m, 'lit=true': {'model': f'noctis:block/{oid}_on'}}}
     return {'variants': {'': m}}
 
 
@@ -259,6 +261,9 @@ def features():
                 cnt = str(pl['count'])
             if pl['type'] == 'minecraft:rarity_filter':
                 cnt = f"1 in {pl['chance']}"
+            if pl['type'] == 'minecraft:random_offset' and isinstance(pl.get('y_spread'), dict):
+                ys = pl['y_spread']
+                h = f"under the surface: {-ys['max_inclusive']} to {-ys['min_inclusive']} blocks"
             if pl['type'] == 'minecraft:height_range':
                 hh = pl['height']
                 lo, hi = hh['min_inclusive'], hh['max_inclusive']
@@ -325,46 +330,80 @@ def doc():
         for (pf, cnt, size, disc, h) in feats.get(o['id'], []):
             lines.append(f"| `{o['id']}` | {pf} | {cnt} | {size} | {disc} | {h} |")
     lines += ['', 'Emerald is limited to mountain-like biomes (Gehena: Obsidian Spires, Glacier of Sorrow; Limiar: Glass Cliffs, Shrine Downs), like '
-              'vanilla; every other ore is in every biome of its realm, including the cave biomes. No feature of this list is in an Overworld or Nether '
+              'vanilla, and its veins are placed from the surface heightmap (2 to 10 blocks under it) because the cave biomes own everything under the surface layer: placed by height, as vanilla does, a probe found 3 blocks '
+              'in 16 chunks of the highest spire and none under the highest cliff; every other ore is in every biome of its realm, including the cave biomes. No feature of this list is in an Overworld or Nether '
               'biome or modifier (`tools/ore_check.py` fails on a leak).', '']
-    lines += ["", PROBE.strip(), ""]
+    lines += HOSTS_AND_ECONOMY(), ["", PROBE.strip(), ""]
+    lines = [x for part in lines for x in (part if isinstance(part, list) else [part])]
     (ROOT / 'docs/ORES.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
+def HOSTS_AND_ECONOMY():
+    hosts = lambda t: ', '.join(f"`{v.split(':')[1]}`" for v in read(D / 'tags/block' / t)['values'])
+    return ['', '## Host rock (which blocks an ore vein may replace)', '',
+            f"- Gehena (`gehena_ore_replaceables`): {hosts('gehena_ore_replaceables.json')}. Every rock of every Gehena biome hosts ore, including `flesh_block`, the "
+            "rock of the flesh maw (27 percent of the underground by volume): a first version left it out and a probe found 5 to 10 times less coal, iron and copper under the maw.",
+            f"- Limiar (`limiar_ore_replaceables`): {hosts('limiar_ore_replaceables.json')}. `rooted_loam` is the whole mass of the Silverroot Hollows, so a province of them has ore. "
+            "`gloam_loam` (the topsoil of every surface and the bulk of the Bone Warrens) is NOT a host, so no ore speckles a hillside; the Warrens keep only their cobbled-stone strata "
+            "(about a fifth of the volume) as host: they are the poorest Limiar cave on purpose.",
+            "- Single-rock hosts of the older gear-ladder ores (`gehena_slate_ore_replaceables`, `gehena_rime_ore_replaceables`, `gehena_salt_ore_replaceables`) are unchanged.", '',
+            '## What the ores feed (economy and gear)', '',
+            "The realm brain (`Economy.java`, `Realm`, `Parties`) never reads an ore item: it simulates five abstract goods per settlement and day (food, blood, steel, silver, relics). "
+            "The goods turn into items in exactly two places, and the realm ores feed the same items: a robbed caravan (`Parties.robbed`) drops iron ingots for steel, silver ingots for "
+            "silver and the faction's gem for relics; the truce trade (`Peace.good`) asks the Order for iron ingots. So no ore changes the supply of steel or silver in the simulation "
+            "(`tools/brain_sim.py` is unchanged by this branch: see docs/BALANCE.md); what the ores change is the player's own route to the same items.", '',
+            "| Realm ore | Item | Where the item goes (existing recipes, none added) |", '|---|---|---|',
+            "| Abyssal Iron, Spirit Iron | raw iron, smelts to the vanilla iron ingot | the iron ingot every Noctis recipe, caravan and the Order's trade already use; vanilla tools and armour |",
+            "| Gloam Coal (10%), Frostgold (18%) | silver nugget | 9 nuggets make a Silver Ingot (`silver_ingot_from_nuggets`): Silver Brand, silver shot, silver rings. Far less than the Overworld silver ore (72 raw silver per chunk), so the realms are a supplement, not a shortcut |",
+            "| Spirit Iron (12%), Gloam Moonsteel | moonsteel nugget, raw moonsteel | 9 nuggets make Moonsteel (`moonsteel_from_nuggets`): werewolf Initiate and Adept gear, the same tier as the Overworld ore |",
+            "| Abyssal Diamond (10%) | umbral quartz | the older Gehena quartz: masonry, clasps, the Exalted template duplication (counts as one of the seven Gehena gems) |",
+            "| Silverroot Diamond (15%) | spirit quartz | each Bloodmaw Initiate piece needs one, spirit lamps need four: the dedicated Spirit Quartz Ore stays the main source |",
+            "| Abyssal Coal (12%) | saltpetre | gunpowder (`gunpowder_from_saltpetre`), the same item as the Salt of Ashes ore |",
+            "| Cliff Emerald (10%) | mirror silver | mirror glass (Limiar) |",
+            "| Gloam Bloodstone, Moonsteel, Sunstone | the three pact minerals | the same items as the Overworld ores, so a pact's Initiate and Adept gear can be made from the Limiar alone |", '',
+            "Choices made on review: Gehena copper pays 3 to 5 raw (it was 4 to 7) and Gloam copper 2 to 5 (it was 3 to 6), so the best case with Fortune III is the vanilla 20 raw per block (it was 28); "
+            "the spirit quartz bonus on Limiar diamond is 15 percent of one (it was 25 percent of one or two), so diamonds no longer substitute for the quartz ore. Nothing was added to the "
+            "forge, Foundry or smithing recipes: there is no 'realm ingot' item, and creating one would mean new tiers of gear, which docs/PROGRESSION.md does not have.", '']
 
 
 # Measured by the OreTest GameTest on the real generators (8 x 8 chunks per region, every block read; 20/12/2026): ore blocks found, [lowest..highest y].
 PROBE = """## Generation probe (OreTest, real chunk generation)
 
-Ore blocks found in 64 chunks (8 x 8) of real generation, per region; nothing of the sort was seen outside its realm and no vanilla ore appeared in any region of either realm.
+`OreTest` generates real chunks and reads every block. Default run: windows of 4 x 4 chunks, at most 15 s each, six windows (about 30 s in all): Gehena (chunk 40,40, flesh maw underground), Limiar (40,40), then the highest peak found in each realm (a search over a 64-block grid within 3000 blocks; no chunk is generated by the search) where emerald is asserted. `NOCTIS_ORE_RADIUS=4` makes the first two and the third region 8 x 8 chunks (64 chunks, about 20 s each). Nothing of the sort was seen outside its realm and no vanilla ore appeared in any window.
 
-| Ore | Gehena A (chunk 40,40, flesh maw underground) | Gehena B (-90,130, mountains) | Gehena C (150,-70) |
+Ore blocks in 64 chunks (8 x 8), Gehena. "Before" is the first version of this table (flesh maw rock hosted no ore); "after" is with `flesh_block` in `gehena_ore_replaceables`:
+
+| Ore | Gehena A (chunk 40,40, flesh maw) before | after | Gehena (-46,46) |
 |---|---|---|---|
-| Abyssal Coal | 1837 [0..76] | 15369 [-3..155] | 1973 [26..60] |
-| Abyssal Copper | 847 [-7..76] | 4433 [-16..108] | 1115 [34..60] |
-| Abyssal Iron | 591 [-63..71] | 3914 [-63..70] | 733 [-63..58] |
-| Abyssal Gold | 433 [-63..18] | 992 [-63..22] | 325 [-63..-37] |
-| Abyssal Redstone | 1688 [-63..-38] | 1392 [-63..-34] | 1305 [-63..-38] |
-| Abyssal Lapis | 267 [-63..62] | 1133 [-63..63] | 224 [-63..58] |
-| Abyssal Diamond | 374 [-63..-24] | 456 [-63..10] | 310 [-63..-38] |
-| Abyssal Emerald | 0 | 0 | 0 |
+| Abyssal Coal | 1837 | 8845 | 6147 |
+| Abyssal Copper | 847 | 3889 | 2938 |
+| Abyssal Iron | 591 | 5290 | 4036 |
+| Abyssal Gold | 433 | 2034 | 1832 |
+| Abyssal Redstone | 1688 | 1999 | 1738 |
+| Abyssal Lapis | 267 | 1669 | 1214 |
+| Abyssal Diamond | 374 | 890 | 767 |
 
-| Ore | Limiar (chunk 40,40) |
-|---|---|
-| Gloam Coal | 9634 [-3..71] |
-| Gloam Copper | 4035 [-18..75] |
-| Spirit Iron | 5591 [-63..71] |
-| Frostgold | 2668 [-62..25] |
-| Moonlit Redstone | 2151 [-63..-33] |
-| Silverroot Lapis | 1564 [-63..61] |
-| Silverroot Diamond | 973 [-63..13] |
-| Gloam Bloodstone, Moonsteel, Sunstone | 2826, 2762, 2815 [-57..48] |
-| Cliff Emerald | 0 |
+Gehena A also holds hemolite 4861, royal garnet 3613, gehenite 20 and saltpetre 7; window (-46,46) holds veil silver 3311.
+
+Limiar, 64 chunks (40,40): Gloam Coal 9613 (before 9634), Gloam Copper 4022 (4035), Spirit Iron 5587 (5591), Frostgold 2668, Moonlit Redstone 2151, Silverroot Lapis 1561, Silverroot Diamond 975, Gloam Bloodstone 2821, Gloam Moonsteel 2758, Gloam Sunstone 2815, spirit quartz 2539, mirror silver 1585. The rock there is mostly moonlime, so the rooted loam and cobbled strata added to `limiar_ore_replaceables` change the counts by a handful only.
+
+Default windows (16 chunks) as asserted by the test, final data:
+
+| Window | Coal | Copper | Iron | Gold | Redstone | Lapis | Diamond | Emerald |
+|---|---|---|---|---|---|---|---|---|
+| Gehena (40,40) flesh maw | 2455 | 1051 | 1340 | 558 | 569 | 476 | 277 | 0 (not a mountain) |
+| Gehena peak (Obsidian Spires, surface y 172) | 4583 | 1177 | 920 | 406 | 428 | 273 | 178 | 8 [y 137..167] |
+| Limiar (40,40) | 2470 | 1132 | 1375 | 678 | 536 | 412 | 294 | 0 (not a mountain) |
+| Limiar peak (Glass Cliffs, surface y 243) | 5238 | 1274 | 1339 | 650 | 598 | 386 | 257 | 15 [y 187..244] |
+
+(Limiar iron is Spirit Iron, gold is Frostgold, redstone is Moonlit Redstone, lapis is Silverroot Lapis, diamond is Silverroot Diamond; the Limiar windows also hold bloodstone, moonsteel and sunstone 636 to 721 each, mirror silver 366 to 408 and spirit quartz 654 to 899.)
 
 Reading the probe:
 
-- Emerald was not found in any probed region: it only forms under four biomes (see above), none of which was in these 64-chunk windows. Its placement is proven by data (the feature is in those biome files and `ore_check.py` passes) but NOT yet seen generated. Treat as unverified.
-- Gehena depends heavily on the rock under your feet. Region A sits over the flesh maw cave biome: its rock is `flesh_block`, which hosts no ore by design (`gehena_world.py` removes it from `STONES`), so coal, iron and copper are 5 to 10 times scarcer there (about 29 coal blocks per chunk against 240 in the mountains of region B, and 9 iron against 61). About a quarter of the Gehena underground is flesh maw. A player digging in it finds redstone, diamond and the other deep ores only in the basalt below -24. This is the main thing to watch in a first play: if it feels barren, add `flesh_block` to the ore host tag or give the flesh maw its own vein feature.
-- The Limiar rock (moonlime, gloamstone) hosts everything, and counts follow the nominal vein sizes: coal 150 blocks per chunk, iron 87.
-- Heights follow the feature JSON: deep ores (diamond, redstone, lapis, gold) stay at or under y 22; coal is at y -3 and above (a vein spreads a few blocks from its origin at y 0).
+- Emerald was NOT generated by the first version (3 blocks in 16 chunks of the highest Gehena spire, none under the highest Limiar cliff): the cave biomes own everything under the surface layer, so a vein origin drawn from a height range almost never lands in a mountain biome column. The emerald features now start from the surface heightmap and move 2 to 10 blocks down, two veins a chunk in the four mountain biomes. Now seen: 8 and 15 blocks in 16 chunks of the highest peaks (about 0.5 to 1 a chunk). That is rare by design (vanilla emerald is rarer than diamond) but it is a count of two peak windows only; not seen in play.
+- Gehena rock is not one stone: the flesh maw cave biome is `flesh_block` (27 percent of the underground by the census grid), which first hosted no ore and left coal, iron and copper 5 to 10 times scarcer there. `flesh_block` is now a host (a fleshy ore wall is the look of the realm), so the maw has about as many ores as the other caves.
+- Limiar hosts everything on moonlime and gloamstone; counts follow the nominal vein sizes (coal 150 blocks per chunk, iron 87). The Bone Warrens keep a poor host (about one fifth cobbled strata) and `gloam_loam` is deliberately not a host (topsoil: it would speckle hillsides).
+- Heights follow the feature JSON: deep ores stay under their feature ranges (diamond, redstone and lapis at or under y 13 to 22 origins, gold up to y 32); coal is at y -3 and above (a vein spreads a few blocks from its origin at y 0).
 - The terrain tops out near y 70 outside mountains, so the upper part of the coal, copper and iron ranges (to 192 and 112) only matters under mountains, as in vanilla.
 """
 
@@ -376,6 +415,8 @@ def main():
             oid = o['id']
             put(A / 'blockstates' / f'{oid}.json', blockstate(oid))
             put(A / 'models/block' / f'{oid}.json', model(oid))
+            if o['redstone']:
+                put(A / 'models/block' / f'{oid}_on.json', model(oid, lit=True))
             put(A / 'items' / f'{oid}.json', {'model': {'type': 'minecraft:model', 'model': f'noctis:block/{oid}'}})
             put(D / 'loot_table/blocks' / f'{oid}.json', loot(oid))
         tags()

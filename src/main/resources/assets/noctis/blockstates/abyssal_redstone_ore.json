@@ -4,7 +4,7 @@
       "model": "noctis:block/abyssal_redstone_ore"
     },
     "lit=true": {
-      "model": "noctis:block/abyssal_redstone_ore"
+      "model": "noctis:block/abyssal_redstone_ore_on"
     }
   }
 }

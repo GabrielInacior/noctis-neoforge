@@ -28,7 +28,7 @@ There is no deepslate-style deeper variant: Gehena and the Limiar each have ONE 
 | Ore | Realm | Hardness | Tool | Light | XP | Drops (per block, Fortune applies to the first item) | Glow layer |
 |---|---|---|---|---|---|---|---|
 | Abyssal Coal Ore (`abyssal_coal_ore`) | gehena | 5.0 / 6.0 | stone | 2 | 1-4 | 2-3 coal; saltpetre 12% (Fortune III 21%) | yes |
-| Abyssal Copper Ore (`abyssal_copper_ore`) | gehena | 5.0 / 6.0 | iron | 0 | 0-0 | 4-7 raw copper | no |
+| Abyssal Copper Ore (`abyssal_copper_ore`) | gehena | 5.0 / 6.0 | iron | 0 | 0-0 | 3-5 raw copper | no |
 | Abyssal Iron Ore (`abyssal_iron_ore`) | gehena | 5.0 / 6.0 | iron | 0 | 0-1 | 1-2 raw iron | no |
 | Abyssal Gold Ore (`abyssal_gold_ore`) | gehena | 5.0 / 6.0 | diamond | 2 | 0-2 | raw gold; 2-5 gold nugget always | yes |
 | Abyssal Redstone Ore (`abyssal_redstone_ore`) | gehena | 5.0 / 6.0 | diamond | 2 (lit 9) | 2-6 | 5-7 redstone | yes |
@@ -36,12 +36,12 @@ There is no deepslate-style deeper variant: Gehena and the Limiar each have ONE 
 | Abyssal Diamond Ore (`abyssal_diamond_ore`) | gehena | 5.5 / 6.0 | diamond | 3 | 5-9 | diamond; umbral quartz 10% (Fortune III 22%) | yes |
 | Abyssal Emerald Ore (`abyssal_emerald_ore`) | gehena | 5.5 / 6.0 | diamond | 2 | 5-9 | 1-2 emerald | yes |
 | Gloam Coal Ore (`gloam_coal_ore`) | limiar | 3.5 / 5.0 | wood | 0 | 0-2 | coal; silver nugget 10% (Fortune III 19%) | no |
-| Gloam Copper Ore (`gloam_copper_ore`) | limiar | 3.5 / 5.0 | stone | 0 | 0-0 | 3-6 raw copper | no |
+| Gloam Copper Ore (`gloam_copper_ore`) | limiar | 3.5 / 5.0 | stone | 0 | 0-0 | 2-5 raw copper | no |
 | Spirit Iron Ore (`spirit_iron_ore`) | limiar | 3.5 / 5.0 | stone | 2 | 0-0 | raw iron; moonsteel nugget 12% (Fortune III 21%) | yes |
 | Frostgold Ore (`frostgold_ore`) | limiar | 3.5 / 5.0 | iron | 0 | 0-1 | raw gold; 1-2 gold nugget always; silver nugget 18% (Fortune III 30%) | no |
 | Moonlit Redstone Ore (`moonlit_redstone_ore`) | limiar | 3.5 / 5.0 | iron | 2 (lit 9) | 1-5 | 4-6 redstone; glowstone dust 10% (Fortune III 22%) | yes |
 | Silverroot Lapis Ore (`silverroot_lapis_ore`) | limiar | 3.5 / 5.0 | stone | 1 | 2-5 | 5-9 lapis lazuli; amethyst shard 12% (Fortune III 24%) | yes |
-| Silverroot Diamond Ore (`silverroot_diamond_ore`) | limiar | 4.0 / 5.0 | iron | 3 | 3-7 | diamond; 1-2 spirit quartz 25% (Fortune III 46%) | yes |
+| Silverroot Diamond Ore (`silverroot_diamond_ore`) | limiar | 4.0 / 5.0 | iron | 3 | 3-7 | diamond; spirit quartz 15% (Fortune III 27%) | yes |
 | Cliff Emerald Ore (`cliff_emerald_ore`) | limiar | 4.0 / 5.0 | iron | 1 | 4-8 | emerald; mirror silver 10% (Fortune III 22%) | yes |
 | Gloam Bloodstone Ore (`gloam_bloodstone_ore`) | limiar | 3.5 / 5.0 | iron | 4 | 3-7 | bloodstone | no |
 | Gloam Moonsteel Ore (`gloam_moonsteel_ore`) | limiar | 3.5 / 5.0 | stone | 4 | 0-0 | raw moonsteel | yes |
@@ -68,7 +68,7 @@ Nominal blocks per chunk = veins x size x (1 - discard), before the vein is cut 
 | `abyssal_lapis_ore` | abyssal_lapis_ore_buried | 4 | 7 | 1.0 | uniform bottom+0 to 64 |
 | `abyssal_diamond_ore` | abyssal_diamond_ore | 7 | 8 | 0.5 | trapezoid bottom-80 to bottom+80 |
 | `abyssal_diamond_ore` | abyssal_diamond_ore_large | 1 in 9 | 12 | 0.7 | trapezoid bottom-80 to bottom+80 |
-| `abyssal_emerald_ore` | abyssal_emerald_ore | 6 | 3 | 0.0 | trapezoid -16 to 192 |
+| `abyssal_emerald_ore` | abyssal_emerald_ore | 2 | 3 | 0.0 | under the surface: 2 to 10 blocks |
 | `gloam_coal_ore` | gloam_coal_ore | 18 | 17 | 0.0 | uniform 0 to 160 |
 | `gloam_copper_ore` | gloam_copper_ore | 12 | 10 | 0.0 | trapezoid -16 to 112 |
 | `spirit_iron_ore` | spirit_iron_ore | 10 | 9 | 0.0 | trapezoid -24 to 56 |
@@ -82,46 +82,74 @@ Nominal blocks per chunk = veins x size x (1 - discard), before the vein is cut 
 | `silverroot_lapis_ore` | silverroot_lapis_ore_buried | 4 | 7 | 1.0 | uniform bottom+0 to 64 |
 | `silverroot_diamond_ore` | silverroot_diamond_ore | 7 | 8 | 0.5 | trapezoid bottom-80 to bottom+80 |
 | `silverroot_diamond_ore` | silverroot_diamond_ore_large | 1 in 9 | 12 | 0.7 | trapezoid bottom-80 to bottom+80 |
-| `cliff_emerald_ore` | cliff_emerald_ore | 6 | 3 | 0.0 | trapezoid -16 to 192 |
+| `cliff_emerald_ore` | cliff_emerald_ore | 2 | 3 | 0.0 | under the surface: 2 to 10 blocks |
 | `gloam_bloodstone_ore` | gloam_bloodstone_ore | 10 | 7 | 0.0 | uniform -54 to 48 |
 | `gloam_moonsteel_ore` | gloam_moonsteel_ore | 10 | 7 | 0.0 | uniform -54 to 48 |
 | `gloam_sunstone_ore` | gloam_sunstone_ore | 10 | 7 | 0.0 | uniform -54 to 48 |
 
-Emerald is limited to mountain-like biomes (Gehena: Obsidian Spires, Glacier of Sorrow; Limiar: Glass Cliffs, Shrine Downs), like vanilla; every other ore is in every biome of its realm, including the cave biomes. No feature of this list is in an Overworld or Nether biome or modifier (`tools/ore_check.py` fails on a leak).
+Emerald is limited to mountain-like biomes (Gehena: Obsidian Spires, Glacier of Sorrow; Limiar: Glass Cliffs, Shrine Downs), like vanilla, and its veins are placed from the surface heightmap (2 to 10 blocks under it) because the cave biomes own everything under the surface layer: placed by height, as vanilla does, a probe found 3 blocks in 16 chunks of the highest spire and none under the highest cliff; every other ore is in every biome of its realm, including the cave biomes. No feature of this list is in an Overworld or Nether biome or modifier (`tools/ore_check.py` fails on a leak).
+
+
+## Host rock (which blocks an ore vein may replace)
+
+- Gehena (`gehena_ore_replaceables`): `abyssal_slate`, `ashen_basalt`, `bloodcoral_rock`, `catacomb_slate`, `cinderslate`, `flesh_block`, `gloomglass`, `gravemire`, `hollowstone`, `ivorite`, `nightstone`, `rimeslate`, `rosestone`, `rust_sandstone`, `saltstone`, `spirestone`, `veinrock`. Every rock of every Gehena biome hosts ore, including `flesh_block`, the rock of the flesh maw (27 percent of the underground by volume): a first version left it out and a probe found 5 to 10 times less coal, iron and copper under the maw.
+- Limiar (`limiar_ore_replaceables`): `gloamstone`, `moonlime`, `cobbled_gloamstone`, `polished_gloamstone`, `rooted_loam`. `rooted_loam` is the whole mass of the Silverroot Hollows, so a province of them has ore. `gloam_loam` (the topsoil of every surface and the bulk of the Bone Warrens) is NOT a host, so no ore speckles a hillside; the Warrens keep only their cobbled-stone strata (about a fifth of the volume) as host: they are the poorest Limiar cave on purpose.
+- Single-rock hosts of the older gear-ladder ores (`gehena_slate_ore_replaceables`, `gehena_rime_ore_replaceables`, `gehena_salt_ore_replaceables`) are unchanged.
+
+## What the ores feed (economy and gear)
+
+The realm brain (`Economy.java`, `Realm`, `Parties`) never reads an ore item: it simulates five abstract goods per settlement and day (food, blood, steel, silver, relics). The goods turn into items in exactly two places, and the realm ores feed the same items: a robbed caravan (`Parties.robbed`) drops iron ingots for steel, silver ingots for silver and the faction's gem for relics; the truce trade (`Peace.good`) asks the Order for iron ingots. So no ore changes the supply of steel or silver in the simulation (`tools/brain_sim.py` is unchanged by this branch: see docs/BALANCE.md); what the ores change is the player's own route to the same items.
+
+| Realm ore | Item | Where the item goes (existing recipes, none added) |
+|---|---|---|
+| Abyssal Iron, Spirit Iron | raw iron, smelts to the vanilla iron ingot | the iron ingot every Noctis recipe, caravan and the Order's trade already use; vanilla tools and armour |
+| Gloam Coal (10%), Frostgold (18%) | silver nugget | 9 nuggets make a Silver Ingot (`silver_ingot_from_nuggets`): Silver Brand, silver shot, silver rings. Far less than the Overworld silver ore (72 raw silver per chunk), so the realms are a supplement, not a shortcut |
+| Spirit Iron (12%), Gloam Moonsteel | moonsteel nugget, raw moonsteel | 9 nuggets make Moonsteel (`moonsteel_from_nuggets`): werewolf Initiate and Adept gear, the same tier as the Overworld ore |
+| Abyssal Diamond (10%) | umbral quartz | the older Gehena quartz: masonry, clasps, the Exalted template duplication (counts as one of the seven Gehena gems) |
+| Silverroot Diamond (15%) | spirit quartz | each Bloodmaw Initiate piece needs one, spirit lamps need four: the dedicated Spirit Quartz Ore stays the main source |
+| Abyssal Coal (12%) | saltpetre | gunpowder (`gunpowder_from_saltpetre`), the same item as the Salt of Ashes ore |
+| Cliff Emerald (10%) | mirror silver | mirror glass (Limiar) |
+| Gloam Bloodstone, Moonsteel, Sunstone | the three pact minerals | the same items as the Overworld ores, so a pact's Initiate and Adept gear can be made from the Limiar alone |
+
+Choices made on review: Gehena copper pays 3 to 5 raw (it was 4 to 7) and Gloam copper 2 to 5 (it was 3 to 6), so the best case with Fortune III is the vanilla 20 raw per block (it was 28); the spirit quartz bonus on Limiar diamond is 15 percent of one (it was 25 percent of one or two), so diamonds no longer substitute for the quartz ore. Nothing was added to the forge, Foundry or smithing recipes: there is no 'realm ingot' item, and creating one would mean new tiers of gear, which docs/PROGRESSION.md does not have.
 
 
 ## Generation probe (OreTest, real chunk generation)
 
-Ore blocks found in 64 chunks (8 x 8) of real generation, per region; nothing of the sort was seen outside its realm and no vanilla ore appeared in any region of either realm.
+`OreTest` generates real chunks and reads every block. Default run: windows of 4 x 4 chunks, at most 15 s each, six windows (about 30 s in all): Gehena (chunk 40,40, flesh maw underground), Limiar (40,40), then the highest peak found in each realm (a search over a 64-block grid within 3000 blocks; no chunk is generated by the search) where emerald is asserted. `NOCTIS_ORE_RADIUS=4` makes the first two and the third region 8 x 8 chunks (64 chunks, about 20 s each). Nothing of the sort was seen outside its realm and no vanilla ore appeared in any window.
 
-| Ore | Gehena A (chunk 40,40, flesh maw underground) | Gehena B (-90,130, mountains) | Gehena C (150,-70) |
+Ore blocks in 64 chunks (8 x 8), Gehena. "Before" is the first version of this table (flesh maw rock hosted no ore); "after" is with `flesh_block` in `gehena_ore_replaceables`:
+
+| Ore | Gehena A (chunk 40,40, flesh maw) before | after | Gehena (-46,46) |
 |---|---|---|---|
-| Abyssal Coal | 1837 [0..76] | 15369 [-3..155] | 1973 [26..60] |
-| Abyssal Copper | 847 [-7..76] | 4433 [-16..108] | 1115 [34..60] |
-| Abyssal Iron | 591 [-63..71] | 3914 [-63..70] | 733 [-63..58] |
-| Abyssal Gold | 433 [-63..18] | 992 [-63..22] | 325 [-63..-37] |
-| Abyssal Redstone | 1688 [-63..-38] | 1392 [-63..-34] | 1305 [-63..-38] |
-| Abyssal Lapis | 267 [-63..62] | 1133 [-63..63] | 224 [-63..58] |
-| Abyssal Diamond | 374 [-63..-24] | 456 [-63..10] | 310 [-63..-38] |
-| Abyssal Emerald | 0 | 0 | 0 |
+| Abyssal Coal | 1837 | 8845 | 6147 |
+| Abyssal Copper | 847 | 3889 | 2938 |
+| Abyssal Iron | 591 | 5290 | 4036 |
+| Abyssal Gold | 433 | 2034 | 1832 |
+| Abyssal Redstone | 1688 | 1999 | 1738 |
+| Abyssal Lapis | 267 | 1669 | 1214 |
+| Abyssal Diamond | 374 | 890 | 767 |
 
-| Ore | Limiar (chunk 40,40) |
-|---|---|
-| Gloam Coal | 9634 [-3..71] |
-| Gloam Copper | 4035 [-18..75] |
-| Spirit Iron | 5591 [-63..71] |
-| Frostgold | 2668 [-62..25] |
-| Moonlit Redstone | 2151 [-63..-33] |
-| Silverroot Lapis | 1564 [-63..61] |
-| Silverroot Diamond | 973 [-63..13] |
-| Gloam Bloodstone, Moonsteel, Sunstone | 2826, 2762, 2815 [-57..48] |
-| Cliff Emerald | 0 |
+Gehena A also holds hemolite 4861, royal garnet 3613, gehenite 20 and saltpetre 7; window (-46,46) holds veil silver 3311.
+
+Limiar, 64 chunks (40,40): Gloam Coal 9613 (before 9634), Gloam Copper 4022 (4035), Spirit Iron 5587 (5591), Frostgold 2668, Moonlit Redstone 2151, Silverroot Lapis 1561, Silverroot Diamond 975, Gloam Bloodstone 2821, Gloam Moonsteel 2758, Gloam Sunstone 2815, spirit quartz 2539, mirror silver 1585. The rock there is mostly moonlime, so the rooted loam and cobbled strata added to `limiar_ore_replaceables` change the counts by a handful only.
+
+Default windows (16 chunks) as asserted by the test, final data:
+
+| Window | Coal | Copper | Iron | Gold | Redstone | Lapis | Diamond | Emerald |
+|---|---|---|---|---|---|---|---|---|
+| Gehena (40,40) flesh maw | 2455 | 1051 | 1340 | 558 | 569 | 476 | 277 | 0 (not a mountain) |
+| Gehena peak (Obsidian Spires, surface y 172) | 4583 | 1177 | 920 | 406 | 428 | 273 | 178 | 8 [y 137..167] |
+| Limiar (40,40) | 2470 | 1132 | 1375 | 678 | 536 | 412 | 294 | 0 (not a mountain) |
+| Limiar peak (Glass Cliffs, surface y 243) | 5238 | 1274 | 1339 | 650 | 598 | 386 | 257 | 15 [y 187..244] |
+
+(Limiar iron is Spirit Iron, gold is Frostgold, redstone is Moonlit Redstone, lapis is Silverroot Lapis, diamond is Silverroot Diamond; the Limiar windows also hold bloodstone, moonsteel and sunstone 636 to 721 each, mirror silver 366 to 408 and spirit quartz 654 to 899.)
 
 Reading the probe:
 
-- Emerald was not found in any probed region: it only forms under four biomes (see above), none of which was in these 64-chunk windows. Its placement is proven by data (the feature is in those biome files and `ore_check.py` passes) but NOT yet seen generated. Treat as unverified.
-- Gehena depends heavily on the rock under your feet. Region A sits over the flesh maw cave biome: its rock is `flesh_block`, which hosts no ore by design (`gehena_world.py` removes it from `STONES`), so coal, iron and copper are 5 to 10 times scarcer there (about 29 coal blocks per chunk against 240 in the mountains of region B, and 9 iron against 61). About a quarter of the Gehena underground is flesh maw. A player digging in it finds redstone, diamond and the other deep ores only in the basalt below -24. This is the main thing to watch in a first play: if it feels barren, add `flesh_block` to the ore host tag or give the flesh maw its own vein feature.
-- The Limiar rock (moonlime, gloamstone) hosts everything, and counts follow the nominal vein sizes: coal 150 blocks per chunk, iron 87.
-- Heights follow the feature JSON: deep ores (diamond, redstone, lapis, gold) stay at or under y 22; coal is at y -3 and above (a vein spreads a few blocks from its origin at y 0).
+- Emerald was NOT generated by the first version (3 blocks in 16 chunks of the highest Gehena spire, none under the highest Limiar cliff): the cave biomes own everything under the surface layer, so a vein origin drawn from a height range almost never lands in a mountain biome column. The emerald features now start from the surface heightmap and move 2 to 10 blocks down, two veins a chunk in the four mountain biomes. Now seen: 8 and 15 blocks in 16 chunks of the highest peaks (about 0.5 to 1 a chunk). That is rare by design (vanilla emerald is rarer than diamond) but it is a count of two peak windows only; not seen in play.
+- Gehena rock is not one stone: the flesh maw cave biome is `flesh_block` (27 percent of the underground by the census grid), which first hosted no ore and left coal, iron and copper 5 to 10 times scarcer there. `flesh_block` is now a host (a fleshy ore wall is the look of the realm), so the maw has about as many ores as the other caves.
+- Limiar hosts everything on moonlime and gloamstone; counts follow the nominal vein sizes (coal 150 blocks per chunk, iron 87). The Bone Warrens keep a poor host (about one fifth cobbled strata) and `gloam_loam` is deliberately not a host (topsoil: it would speckle hillsides).
+- Heights follow the feature JSON: deep ores stay under their feature ranges (diamond, redstone and lapis at or under y 13 to 22 origins, gold up to y 32); coal is at y -3 and above (a vein spreads a few blocks from its origin at y 0).
 - The terrain tops out near y 70 outside mountains, so the upper part of the coal, copper and iron ranges (to 192 and 112) only matters under mountains, as in vanilla.
 

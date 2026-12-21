@@ -76,28 +76,17 @@
           "condition": "minecraft:table_bonus",
           "enchantment": "minecraft:fortune",
           "chances": [
-            0.25,
-            0.32,
-            0.39,
-            0.46
+            0.15,
+            0.19,
+            0.23,
+            0.27
           ]
         }
       ],
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "noctis:spirit_quartz",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1.0,
-                "max": 2.0
-              },
-              "add": false
-            }
-          ]
+          "name": "noctis:spirit_quartz"
         }
       ]
     }

@@ -11,7 +11,8 @@ An ore block is any noctis block whose id ends in `_ore`.  For each one the gate
   tags    minecraft:mineable/pickaxe, one needs_*_tool tag (or none for wood tier), c:ores, and its vanilla family tag when it replaces one
   feat    a configured feature that places it, a placed feature of that, and a biome that lists the placed feature
   realm   the biomes that list it belong to ONE realm (overworld / nether / gehena / limiar), never a leak
-  guide   the English display name appears in tools/guide_src
+  guide   the ore has a guide entry: its id (or its item's id) is on an `items:` line of a page of tools/guide_src, or its English name is the first cell
+          of a table row (`R|`) there; the 19 realm ores must be on the `items:` line of the page `ores_realms` itself
 and the static facts the RealmOres GameTest also checks from inside the game.  Orphan check: a texture named *_ore.png
 with no block, a configured feature naming an ore that does not exist, a placed feature nobody uses.
 """
@@ -104,8 +105,25 @@ def realm_of(biomes):
     return out
 
 
-def guide_text():
-    return '\n'.join(p.read_text(encoding='utf-8') for p in (ROOT / 'tools/guide_src').glob('*.txt'))
+def guide_index():
+    """(page id -> ids on its `items:` lines, every table row's first cell lower-cased, every page id) read from tools/guide_src."""
+    items, rows, pages, page = {}, set(), set(), None
+    for f in sorted((ROOT / 'tools/guide_src').glob('*.txt')):
+        for ln in f.read_text(encoding='utf-8').splitlines():
+            if ln.startswith('@page'):
+                page = ln.split('|')[0].split()[1]
+                pages.add(page)
+            elif ln.startswith('items:') and page:
+                items.setdefault(page, set()).update(ln[6:].split())
+            elif ln.startswith('R|'):
+                for cell in ln[2:].split('|')[0].split('¦')[0].split(','):
+                    rows.add(cell.strip().lower())
+    return items, rows, pages
+
+
+def realm_ore_ids():
+    import re
+    return set(re.findall(r'new Ore\("(\w+)"', (ROOT / 'src/main/java/br/noctis/RealmOres.java').read_text(encoding='utf-8')))
 
 
 def audit():
@@ -118,7 +136,9 @@ def audit():
         if p.parent.name == 'ores' or p.name == 'ores.json':
             cores |= tag_values(p)
     cf_of, pf_of, biome_of, mods = feature_index()
-    guide = guide_text().lower()
+    g_items, g_rows, g_pages = guide_index()
+    every_item = set().union(*g_items.values()) if g_items else set()
+    realm_ids = realm_ore_ids()
     rows, problems = [], []
     smelted = set()
     for f in (D / 'recipe').rglob('*.json'):
@@ -148,9 +168,13 @@ def audit():
         for b in mod_biomes:
             realms.add(modifier_realm(b))
         r['realm'] = '+'.join(sorted(realms)) or '-'
-        # display name in the guide (heuristic: the English name appears in any guide source text)
+        # a guide entry: the realm ores by id on the items line of their own page; the older ones by id, by item id or by the name in a table row
         name = en.get(f'block.noctis.{oid}', '').lower()
-        r['guide'] = bool(name) and (name in guide or name.replace(' ore', '') in guide)
+        base = name.removeprefix('deepslate ').removeprefix('blackstone ').removesuffix(' ore')
+        if oid in realm_ids:
+            r['guide'] = 'ores_realms' in g_pages and oid in g_items.get('ores_realms', set())
+        else:
+            r['guide'] = oid in every_item or oid.removesuffix('_ore') in every_item or name in g_rows or base in g_rows
         r['smelt'] = oid in smelted
         rows.append(r)
     return rows

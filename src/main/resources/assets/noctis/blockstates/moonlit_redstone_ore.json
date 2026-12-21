@@ -4,7 +4,7 @@
       "model": "noctis:block/moonlit_redstone_ore"
     },
     "lit=true": {
-      "model": "noctis:block/moonlit_redstone_ore"
+      "model": "noctis:block/moonlit_redstone_ore_on"
     }
   }
 }

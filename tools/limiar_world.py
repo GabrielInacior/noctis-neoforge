@@ -764,7 +764,9 @@ feature('silverroot_lapis_ore', ore('silverroot_lapis_ore', 7), [count(2), SQUAR
 feature('silverroot_lapis_ore_buried', ore('silverroot_lapis_ore', 7, discard=1.0), [count(4), SQUARE, hrange({'above_bottom': 0}, {'absolute': 64}), BIOME])
 feature('silverroot_diamond_ore', ore('silverroot_diamond_ore', 8, discard=0.5), [count(7), SQUARE, trapezoid({'above_bottom': -80}, {'above_bottom': 80}), BIOME])
 feature('silverroot_diamond_ore_large', ore('silverroot_diamond_ore', 12, discard=0.7), [rarity(9), SQUARE, trapezoid({'above_bottom': -80}, {'above_bottom': 80}), BIOME])
-feature('cliff_emerald_ore', ore('cliff_emerald_ore', 3), [count(6), SQUARE, trapezoid({'absolute': -16}, {'absolute': 192}), BIOME])
+# Emerald hangs off the surface of the mountain biomes (2 to 10 blocks under it, two veins a chunk): the cave biomes own everything below the surface layer, so origins picked by
+# height (vanilla's -16 to 480) almost never fall in the mountain biome (a first probe found none in 16 chunks of the highest cliff).
+feature('cliff_emerald_ore', ore('cliff_emerald_ore', 3), [count(2), SQUARE, hmap('OCEAN_FLOOR_WG'), offset(0, UI(-10, -2)), BIOME])
 # the three clan minerals (Ores.MINERAL) are found here, in the rite stone of the borderland
 for _m in ('bloodstone', 'moonsteel', 'sunstone'):
     feature('gloam_' + _m + '_ore', ore('gloam_' + _m + '_ore', 7), [count(10), SQUARE, hrange({'absolute': -54}, {'absolute': 48}), BIOME])

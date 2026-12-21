@@ -374,7 +374,8 @@ CAVE_GROUND = '#noctis:gehena_cave_ground'
 put(D / 'tags/block/gehena_cave_ground.json', {'replace': False, 'values': [mc(x) for x in GROUND]})
 # Ores (abyssal, gem and Gehena) form inside every Gehena stone; springs leak from the same rock.
 ORE_HOST = '#noctis:gehena_ore_replaceables'
-put(D / 'tags/block/gehena_ore_replaceables.json', {'replace': False, 'values': [mc(x) for x in STONES]})
+# The flesh maw is about a quarter of the underground and its rock is flesh_block: it hosts ore like every other Gehena rock (a first probe without it found 5 to 10 times less coal and iron under the maw).
+put(D / 'tags/block/gehena_ore_replaceables.json', {'replace': False, 'values': [mc(x) for x in sorted(STONES + ['flesh_block'])]})
 # Single-rock hosts for the ores whose texture is drawn on that rock (tools/ores.py).
 for _tag, _rock in (('gehena_slate_ore_replaceables', 'abyssal_slate'), ('gehena_rime_ore_replaceables', 'rimeslate'),
                     ('gehena_salt_ore_replaceables', 'saltstone')):
@@ -962,7 +963,9 @@ feature('abyssal_lapis_ore', ore('abyssal_lapis_ore', 7), [count(3), SQUARE, tra
 feature('abyssal_lapis_ore_buried', ore('abyssal_lapis_ore', 7, discard=1.0), [count(4), SQUARE, hrange({'above_bottom': 0}, {'absolute': 64}), BIOME])
 feature('abyssal_diamond_ore', ore('abyssal_diamond_ore', 8, discard=0.5), [count(7), SQUARE, trapezoid({'above_bottom': -80}, {'above_bottom': 80}), BIOME])
 feature('abyssal_diamond_ore_large', ore('abyssal_diamond_ore', 12, discard=0.7), [rarity(9), SQUARE, trapezoid({'above_bottom': -80}, {'above_bottom': 80}), BIOME])
-feature('abyssal_emerald_ore', ore('abyssal_emerald_ore', 3), [count(6), SQUARE, trapezoid({'absolute': -16}, {'absolute': 192}), BIOME])
+# Emerald hangs off the surface of the mountain biomes (2 to 10 blocks under it, two veins a chunk): vanilla's -16 to 480 range assumes a 1D biome map, but here the cave biomes own
+# everything below the surface layer, so origins picked by height almost never fall in the mountain biome (a first probe found 3 blocks in 16 chunks of the highest spire).
+feature('abyssal_emerald_ore', ore('abyssal_emerald_ore', 3), [count(2), SQUARE, hmap('OCEAN_FLOOR_WG'), offset(0, UI(-10, -2)), BIOME])
 feature('ore_ember_gravel', ore('ember_gravel', 33), [count(10), SQUARE, hrange({'above_bottom': 0}, {'below_top': 0}), BIOME])
 # Gear ladder ores (docs/PROGRESSION.md, blocks in br.noctis.Ores, art in tools/ores.py).
 # Gehenite: the Exalted metal, deep in the abyssal slate under every biome that has it, like ancient debris but kinder.

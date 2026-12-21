@@ -102,11 +102,53 @@ final class OreTest {
       System.out.println("NOCTIS ORE LOOT " + o.id() + " hard=" + o.hard() + " fortune0=" + total0 + "/" + ROLLS + " fortune3=" + total3 + "/" + ROLLS + " drops=" + seen);
     }
 
-    // Gehena twice: its underground biomes have different rock (flesh_block hosts no ore by design), so one region says little; the first is asserted, the others are printed
-    probe(test, server.getLevel(Gehena.KEY), "gehena", 40, 40, true);
-    probe(test, server.getLevel(Gehena.KEY), "gehena", -90, 130, false);
-    probe(test, server.getLevel(Gehena.KEY), "gehena", 150, -70, false);
-    probe(test, server.getLevel(Noctis.REALM), "limiar", 40, 40, true);
+    // Real generation, kept small so the shared GameTest run stays fast: 4 x 4 chunks per region and a hard budget of 15 s per region, 60 s for the four (a region that
+    // runs out of budget is cut short; the asserts below only need a few chunks). Under the flesh maw (Gehena A) the host-rock fix is asserted; the mountains
+    // are searched by biome so the emerald veins (mountain biomes only) are asserted too. NOCTIS_ORE_RADIUS=4 gives the 8 x 8 windows used for docs/ORES.md.
+    int radius = 2;
+    try {
+      radius = Math.max(1, Integer.parseInt(System.getenv().getOrDefault("NOCTIS_ORE_RADIUS", "2")));
+    } catch (NumberFormatException ignored) {
+    }
+    long budget = radius > 2 ? 150_000_000_000L : 15_000_000_000L;
+    var gehena = server.getLevel(Gehena.KEY);
+    var limiar = server.getLevel(Noctis.REALM);
+    probe(test, gehena, "gehena", 40, 40, radius, true, budget);
+    probe(test, limiar, "limiar", 40, 40, radius, true, budget);
+    int[] g = mountain(gehena, "obsidian_spires", "glacier_of_sorrow");
+    test.assertTrue(g != null, "A Gehena mountain biome (obsidian_spires or glacier_of_sorrow) exists within 3000 blocks of the origin");
+    probe(test, gehena, "gehena", g[0], g[1], radius, false, budget);
+    int[] l = mountain(limiar, "glass_cliffs", "shrine_downs");
+    test.assertTrue(l != null, "A Limiar mountain biome (glass_cliffs or shrine_downs) exists within 3000 blocks of the origin");
+    probe(test, limiar, "limiar", l[0], l[1], radius, false, budget);
+  }
+
+  /**
+   * The chunk of the HIGHEST column on a 64-block grid within 3000 blocks of the origin whose biome, read just under the real surface (the cave biomes only own the depth
+   * parameter below it), is one of `names`: emerald veins start between y -16 and 192, so only a real peak has rock and the right biome at those heights. Biome and
+   * height lookups only sample noise: no chunk is generated here.
+   */
+  private static int[] mountain(ServerLevel realm, String... names) {
+    var wanted = java.util.Set.of(names);
+    var chunks = realm.getChunkSource();
+    var generator = chunks.getGenerator();
+    var sampler = chunks.randomState().sampler();
+    int[] best = null;
+    int bestTop = Integer.MIN_VALUE;
+    String bestBiome = "";
+    for (int x = -3000; x <= 3000; x += 64)
+      for (int z = -3000; z <= 3000; z += 64) {
+        int top = generator.getBaseHeight(x, z, net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, realm, chunks.randomState());
+        if (top <= bestTop) continue;
+        var key = generator.getBiomeSource().getNoiseBiome(x >> 2, (top - 2) >> 2, z >> 2, sampler).unwrapKey();
+        if (key.isPresent() && wanted.contains(key.get().identifier().getPath())) {
+          best = new int[] {x >> 4, z >> 4};
+          bestTop = top;
+          bestBiome = key.get().identifier().getPath();
+        }
+      }
+    if (best != null) System.out.println("NOCTIS ORE MOUNTAIN " + realm.dimension().identifier().getPath() + " " + bestBiome + " surface y " + bestTop + " at chunk " + best[0] + "," + best[1]);
+    return best;
   }
 
   private static List<ItemStack> roll(ServerLevel level, net.minecraft.world.level.storage.loot.LootTable table, BlockState state, ItemStack tool) {
@@ -139,9 +181,8 @@ final class OreTest {
    * Real generation: a block of chunks far from the spawn is generated in the realm, and every block of it is read once. No vanilla ore may be there; the common realm
    * ores must; every ore stays inside the realm's height range, and the deep ones inside the heights their feature claims.
    */
-  private static void probe(GameTestHelper test, ServerLevel realm, String name, int cx0, int cz0, boolean strict) {
+  private static void probe(GameTestHelper test, ServerLevel realm, String name, int cx0, int cz0, int radius, boolean strict, long budget) {
     test.assertTrue(realm != null, "Realm loaded: " + name);
-    final int radius = 4; // 8 x 8 chunks around (cx0, cz0)
     long start = System.nanoTime();
     Map<String, int[]> counts = new TreeMap<>(); // id -> {count, minY, maxY}
     int chunks = 0;
@@ -151,7 +192,7 @@ final class OreTest {
     int minY = realm.getMinY(), maxY = realm.getMaxY();
     for (int dx = -radius; dx < radius; dx++)
       for (int dz = -radius; dz < radius; dz++) {
-        if (System.nanoTime() - start > 150_000_000_000L) break; // hard stop: the probe must never hold the test run
+        if (System.nanoTime() - start > budget) break; // hard stop: the probe must never hold the test run
         var chunk = realm.getChunk(cx0 + dx, cz0 + dz);
         chunks++;
         var pos = new BlockPos.MutableBlockPos();
@@ -176,7 +217,7 @@ final class OreTest {
               c[2] = Math.max(c[2], y);
             }
       }
-    test.assertTrue(chunks >= 8, "The probe generated enough chunks in " + name + ": " + chunks);
+    test.assertTrue(chunks >= (strict ? 8 : 4), "The probe generated enough chunks in " + name + ": " + chunks);
     StringBuilder line = new StringBuilder("NOCTIS ORE COUNTS " + name + " at chunk " + cx0 + "," + cz0 + " (" + chunks + " chunks, " + (System.nanoTime() - start) / 1_000_000_000L + " s):");
     for (var e : counts.entrySet()) line.append(' ').append(e.getKey()).append('=').append(e.getValue()[0]).append('[').append(e.getValue()[1]).append("..").append(e.getValue()[2]).append(']');
     System.out.println(line);
@@ -197,7 +238,11 @@ final class OreTest {
       var realmOre = java.util.Arrays.stream(RealmOres.ALL).filter(o -> o.id().equals(e.getKey())).findFirst();
       if (realmOre.isPresent()) test.assertTrue(realmOre.get().realm().equals(name), "A " + realmOre.get().realm() + " ore generated in " + name + ": " + id);
     }
-    if (!strict) return;
+    if (!strict) {
+      String emerald = name.equals("gehena") ? "abyssal_emerald_ore" : "cliff_emerald_ore";
+      test.assertTrue(counts.containsKey(emerald), "Emerald is generated under the mountain biome of " + name + ": " + emerald + " in " + chunks + " chunks");
+      return;
+    }
     String[] common = name.equals("gehena")
         ? new String[] {"abyssal_coal_ore", "abyssal_copper_ore", "abyssal_iron_ore", "abyssal_gold_ore", "abyssal_redstone_ore", "abyssal_lapis_ore", "abyssal_diamond_ore"}
         : new String[] {"gloam_coal_ore", "gloam_copper_ore", "spirit_iron_ore", "frostgold_ore", "moonlit_redstone_ore", "silverroot_lapis_ore", "silverroot_diamond_ore", "gloam_bloodstone_ore", "gloam_moonsteel_ore", "gloam_sunstone_ore"};
