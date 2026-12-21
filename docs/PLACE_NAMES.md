@@ -1,8 +1,8 @@
-# Place names (21/12/2026, branch wt/names)
+# Place names (21/12/2026, branch wt/names; second pass 21/12/2026)
 
 Owner request: every village, castle, camp, dungeon and ruin must have a name, so that no two places feel the same. Until now the game knew only the TYPE of a structure (`WorldBrain.siteName("vesper_castle")` is "Vesper Castle" for every castle). Now every instance has its own proper noun, fixed for the life of the world.
 
-**Status.** Implemented: generator (Java and Python mirror), registry, discovery title, use in quests, dialogue, omens, rumours (a rumour now names a place of the faction it is about), Clans World tab and commands, Gazetteer book with in-world access (scholar dialogue, library loot, refresh on open), Portuguese grammar for places in sentences, guide page, tests. Not yet seen in a running client (see TESTING.md). Not implemented: names for vanilla structures other than the 24 listed below, the atlas side is on `wt/atlas` (below: done 21/12/2026).
+**Status.** Implemented: generator (Java and Python mirror), registry, discovery title, use in quests, dialogue, omens, rumours (a rumour now names a place of the faction it is about), Clans World tab and commands, Gazetteer book with in-world access (scholar dialogue, library loot, refresh on open), Portuguese grammar for places in sentences, guide page, tests. Not yet seen in a running client (see TESTING.md). Second pass: the names were re-read at about 330 per culture and the dead and the pack were rebuilt (see "Quality rules"), the 11 vanilla structures that had no name now have one (shipwrecks, buried treasure, mineshafts, igloos, ocean ruins, trail ruins, Nether fossils, and the jungle temple, whose id was wrong), a place with no name yet reads correctly in Brazilian Portuguese after a preposition, and the registry keeps minor places apart so that they cannot use up the room of the castles. Not implemented: the desert well and the fossils of the Overworld are features, not structures, so they have no start in a chunk and cannot be named this way. The atlas side is on `wt/atlas` (below: done 21/12/2026).
 
 ## What a name is
 
@@ -26,11 +26,13 @@ A descriptor has a gender and a number, and a sentence puts a preposition in fro
 2. **Wrapper** (`PlaceNames.in(prep, ...)`, keys `noctis.place.in.<prep>.<o|a|os|as|n>`). For text built in Java with `%s` (omens, quest titles, the chronicle, rumours, caravan arrival, alarms) the template has no preposition of its own in front of the `%s` in Portuguese and the wrapper brings it: `in("de", ...)` is "do %s", "da %s", "dos %s", "das %s" or "de %s" (bare proper noun), by the article class of the descriptor (`art` in the third column of the lexicon pattern rows). `art` gives only the article (for com, até, contra), `start` the article with a capital (a sentence that begins with the place). In English every wrapper is `%s`, the template keeps its "of" and "at". `Realm.prepOf(kind)`, `Director.OMEN_PREP` and the call sites choose the preposition. `tools/place_prep_pt.py` removes the preposition from the existing Portuguese templates (idempotent, `--check` lists any left).
 3. **Founding lines** use `%1$s` (the text form) after a verb and `%4$s` (the proper noun alone, "Vharndale") after "de", "em", "a", "por", so no founding line needs a contraction (`tools/i18n_check.py` accepts `%4$s` where English has `%1$s` in `noctis.place.found.*`).
 
+A place that has no name yet (its chunk has not been seen, or the registry is full) reads correctly in Brazilian Portuguese too: the lexicon carries `siteart`, the article (`o`, `a`) of the Portuguese name of each of the 40 settlement types, read from the translation of the name, so the wrapper puts the article in front of the type name and the dialogue slot `{place}` reads "na Aldeia dos Caçadores", "do Castelo Vesper", "da Última Resistência dos Caçadores" and not "em Aldeia dos Caçadores" (`PlaceNames.typeText`, `PlaceGen.siteArt`; `--check` fails when a settlement type has no Portuguese name).
+
 What is still stiff is listed under "Known weaknesses".
 
 ## Cultures
 
-Seven voices, each with its own lists of syllables and compounds (2369 word parts together; each culture has at least 300):
+Eight voices, each with its own lists of syllables and compounds (2856 word parts together; each culture has at least 300):
 
 | Culture | Used by | Grammar |
 |---|---|---|
@@ -41,16 +43,26 @@ Seven voices, each with its own lists of syllables and compounds (2369 word part
 | `dead` | crypts, catacombs, ruins, dungeons, ancient ruins | `given surname` for the dead of the place (`The Tomb of Aldous Venn`), and old fused syllables |
 | `wild` | circles, shrines, hollows, the monument, swamp huts | `-moor -mere -tarn -dell -carr -gill` with a wild first half |
 | `forge` | Cinder houses, Nether fortresses and bastions | smithing compounds (`stoke`+`wick`, `iron`+`mouth`) and titles of the forges |
+| `sea` | shipwrecks and buried treasure | the name of a ship (`Weeping Heron`, `Saltmaid`) or of a sailor with the nickname the harbour gave them (`Jory Blackfin`); added in the second pass |
 
-The structure to culture and kind table is `tools/place_lex_text.py` (`STRUCT` for the 81 Noctis structures, `VANILLA` for 24 vanilla structure ids: five villages, pillager outpost, mansion, monument, ancient city, trial chambers, stronghold, desert pyramid, jungle temple, swamp hut, seven ruined portals, fortress, bastion remnant, end city). `tools/place_names.py --check` fails when a file of `data/noctis/worldgen/structure` has no entry.
+The structure to culture and kind table is `tools/place_lex_text.py` (`STRUCT` for the 81 Noctis structures, `VANILLA` for all 34 vanilla structure ids of the 26.1.2 jar: five villages, pillager outpost, mansion, monument, ancient city, trial chambers, stronghold, desert pyramid, jungle pyramid, swamp hut, seven ruined portals, fortress, bastion remnant, end city, and the eleven added by the second pass: two shipwrecks, buried treasure, two ocean ruins, two mineshafts, igloo, Nether fossil, trail ruins). `tools/place_names.py --check` fails when a file of `data/noctis/worldgen/structure` has no entry, when a vanilla structure of `VANILLA_IDS` has none, or when `VANILLA` lists an id that is not a structure (the first draft listed `minecraft:jungle_temple`, which does not exist, so jungle temples had no name until the second pass).
 
-71 kinds (hamlet, village, town, city, castle, keep, hold, fort, fortress, citadel, palace, manor, court, cathedral, chapel, abbey, monastery, hospice, shrine, bastion, watchtower, gate, pyre, hideout, spire, observatory, belfry, font, caravan, camp, warcamp, den, warren, grove, circle, moot, lodge, longhouse, mead hall, steading, longship, barrow, crypt, tomb, catacombs, ossuary, necropolis, graveyard, basilica, colosseum, prison, asylum, labyrinth, colossus, sanctum, mine, forge, ruin, landing, dais, hollow, outpost, monument, temple, hut, stronghold, vault, mansion, undercity, stand, portal) each have three to nine patterns. A pattern can be plain (`%s Hamlet`), for a person (`%s's Rest`, `The Tomb of %s`) or for a saint (`Chapel of Saint %s`). A form of the culture grammar is only chosen for a kind that has a pattern of that sort, so a castle is never named after a person and a tomb often is.
+78 kinds (hamlet, village, town, city, castle, keep, hold, fort, fortress, citadel, palace, manor, court, cathedral, chapel, abbey, monastery, hospice, shrine, bastion, watchtower, gate, pyre, hideout, spire, observatory, belfry, font, caravan, camp, warcamp, den, warren, grove, circle, moot, lodge, longhouse, mead hall, steading, longship, barrow, crypt, tomb, catacombs, ossuary, necropolis, graveyard, basilica, colosseum, prison, asylum, labyrinth, colossus, sanctum, mine, forge, ruin, landing, dais, hollow, outpost, monument, temple, hut, stronghold, vault, mansion, undercity, stand, portal, and the seven of the second pass: wreck, hoard, drowned, diggings, igloo, fossil, buried) each have three to nine patterns. A pattern can be plain (`%s Hamlet`), for a person (`%s's Rest`, `The Tomb of %s`) or for a saint (`Chapel of Saint %s`). A form of the culture grammar is only chosen for a kind that has a pattern of that sort, so a castle is never named after a person and a tomb often is.
 
 ## Quality rules
 
 `PlaceGen.ugly` / `ugly()` in Python (identical): a word is 3 to 11 letters, has a vowel, no letter three times in a row, no more than three consonants or two vowels in a row, and is not the same half twice (`mormor`). A fused join drops a doubled letter (`mor`+`ross` is `moross`). A proper noun is at most 26 letters. Draws that fail are redrawn up to 64 times. A blocklist of unfortunate fragments and whole words (`BLOCK_SUBSTR`, `BLOCK_WORD` in `tools/place_lex_words.py`) removes slurs and vulgar words even when they appear across a join. Words that read badly (tool-shop words for the forges, odd Latin) are listed in `PRUNE` in the same file.
 
 The pass over the samples (60 names per culture after the first draft, then 150 per culture twice after the review) removed: three-part compounds of long English words (`Cinderarcoal`, `Hymnbarn`), crop names for villages (`Lentilwick`), doubled-vowel syllables of the dead (`Nureruun`), the saint pattern `Saint %s Chapel` (now `Saint %s's Chapel`), the tool names of the forge (`Wheeltail`), the weak forge and folk words (awl, rasp, pig, bar, bolt, furnace, smithy, chip, dan, cad; the folk and order suffixes -ing, -place, -town, -sted), clumsy h-cluster and q/x/dz syllables of the dead, the fiction and real names (Ravenholm, Dunwich, Cambridge, Lambridge and about 140 real English towns) and the fragment `cnut`. What is still weak is listed under "Known weaknesses".
+
+**Second review (21/12/2026, branch wt/names).** About 330 names per culture were read again with a critical eye, in English and in the Portuguese patterns, plus `python tools/place_names.py --review` (harsh, long and monotonous shares per culture). What was wrong, and what was done:
+
+- **The dead and the pack were assembled from syllables with no rule for how two halves meet.** Examples from the first draft: `Ilxkesh`, `Skululeth`, `Qordros`, `Azhaemir`, `Yrnkoth` (dead); `Dvolspear`, `Bloodlid`, `Coldlag`, `Snobol`, `Hjalmpelt` (pack). Both cultures were rebuilt with a join rule that is only data (no change to the generator): the halves are sorted by the letter they end and start with. The dead now join a consonant ending to a vowel start (`Karoth`, `Venaeth`, `Thulora`) or a vowel ending to a consonant start (`Ossamar`, `Lethedess`, `Nyxawyr`), 125 + 100 syllables; the pack joins an English kenning to an English word (`Frostfang`, `Wolfhowl`), a Norse root to a Norse ending (`Skarnfors`, `Hrimtind`) and the two only through a short list of endings that work in both (`-heim -gard -dal -holt -fell -hold`), so `Bloodlid` can no longer happen. Patronymics (`Eriksson`) are used only after a given name, never as a place by themselves.
+- **Real towns and fiction came through.** `Mortlake` (7 of 21000 draws before), `Ulverston` (15), `Jarrow` (21), `Elminster` (a Forgotten Realms wizard, from `-minster`), `Dunhall`, `Ingland`; the `-chester`, `-minster`, `-ingham`, `-hampton`, `-land` and `-sey` endings of the folk and `-sea`, `-end` of the order and the wild are gone, so no culture is one real English ending repeated. Real persons and TV characters out of the pack names (Ulfric, Lagertha, Leif Eriksson, Ragnar).
+- **Words that read as something else.** `Temperend`, `Unityward`, `Sniperill` (a sniper), `Nightsoil` (a euphemism for sewage), `Squallbell`, the order's `Nunn` and `Meek`, `Fisher Spire` and `Fletcher Hideout` (surname-only places for the order are now only used with a possessive: `Mercer's Chapel`).
+- **Blocklist.** `BLOCK_SUBSTR` and `BLOCK_WORD` in `tools/place_lex_words.py` now carry the slurs and vulgar words of Brazilian Portuguese as well as English (`bosta`, `merda`, `caralh`, `porra`, `puta`, `buceta`, `piroca`, `cacete`, `viado`, `bicha`, `foda`, `arrombad`, `bundao`, `cagar`, `gozar`, `macaco`, `crioulo` and so on, as substrings; `cu`, `pau`, `rola`, `pica`, `pinto`, `teta`, `rabo` as whole words) and a few English ones (`cock`, `dick`, `fart`, `pimp`, `slave`, `gash`, `dong`, `bollock`, `wanker`), plus the names of fiction and the real Scandinavian towns (`dunhall`, `moria`, `bergen`, `oslo`). A blocked draw is redrawn up to 64 times.
+- **Gate.** `--check` fails when more than 1.0 percent of the names of a culture contain a letter group nobody can say (`xh zh jh dz ghl xk ilx yrn tsch`, a `q` not followed by `u`, four consonants in a row of the unvoiced kind). Before the pass, 3.3 percent of the names of the dead had one; now none of them do, and 7 of 6900 names do (0.10 percent) over all cultures.
+- **Variety.** More saints for the order (24 more), more syllables for the dead, more nouns and names for the sea. Raw repeat rate over 5000 draws: 479 (9.6 percent; was 797, 15.9 percent), so the registry has fewer collisions to settle.
 
 Rules of the generator added by the review (Python `title_clash` and Java `PlaceGen.titleClash` are identical):
 
@@ -63,6 +75,10 @@ Rules of the generator added by the review (Python `title_clash` and Java `Place
 `name = f(world seed, structure id, start chunk, attempt)`. The seed is mixed with SplitMix64 from the world seed, the FNV-1a of the structure id and the start chunk; `attempt` is the number of proper nouns already taken. Same seed and position always give the same name, in Java and in Python (forty golden names, `src/gametest/resources/place_names_golden.json`, are compared by `PlaceNamesTest`). The registry gives each place the first attempt (0 to 23) whose lowercase proper noun is not in use, then falls back to a Roman numeral (`Vharndale II`). So no two places of a world share a proper noun. The order of discovery decides which of two colliding places gets attempt 0, and that is then fixed forever by the saved name.
 
 **What is and is not deterministic.** The function is exact for the first attempt: the same seed, structure and start chunk always propose the same name, and the golden file proves Java and Python agree. A later attempt (a collision) depends on which names were already taken, so on the order in which chunks loaded; it is stable once saved but not reproducible from the seed alone. A settlement named by `adopt` (below) has its start chunk taken from its centre, so its name is the one the generator gives for that chunk, not necessarily the one worldgen would have proposed. Nothing in the game needs to recompute a name; the saved one is the truth.
+
+**Minor places.** A shipwreck, a mineshaft, a ruined portal, a buried hoard, an ocean ruin, an igloo, a fossil or a buried road (the `MINOR` kinds in `tools/place_lex_text.py`) are many and small. At most `PlaceNames.MAX_MINOR` = 1024 of the 4096 places are minor; after that `register` returns `null` for a minor place (one warning in the log) and a castle or a village is still named. A Gazetteer that holds more than 96 places drops the minor ones first (`PlaceBook.shown`), keeping the order of discovery.
+
+**Hidden places.** The `HIDDEN` kinds (buried treasure, mineshafts, trail ruins) are discovered only from 12 blocks below to 30 above the lowest block of their bounding box and within 20 blocks across (`Place.reaches`, `Place.trigger`), so walking over a mineshaft or along a beach does not announce what is under the feet. The same rule applies to the atlas probe only through `discoverAt`, which already requires the structure to be found.
 
 **Cap.** A world holds at most 4096 places. Past that `register` returns `null` and logs one warning ("the book of names is full"); structures found from then on keep the name of their type, and the places already named are never evicted (a name must never change under a player who has read it). 4096 is about 40 times the structures a normal world loads in a long game.
 
@@ -120,16 +136,17 @@ All in `PlaceNames` (package `br.noctis`, server thread):
 
 ## Tools
 
-`python tools/place_names.py --build` writes `data/noctis/places/lexicon.json` and the `noctis.place.*` keys of `en_us.json` and `pt_br.json` and the golden file. `--check` (wired into `tools/check.py`) fails on a stale lexicon, a structure without an entry, a pattern without exactly one `%s`, an untranslated pattern, an ugly or blocked name among 20000 draws, a duplicate among 5000 simulated placements, a stale golden file. `--samples N`, `--name SEED SID CX CZ`, `--sheet` (rewrites the block below), `--freq [N]` (word frequency report, cap 0.30 percent; also run by `--check`). `python tools/place_prep_pt.py` removes the preposition from the Portuguese templates that now receive a wrapper (`--check` lists any left). `python tools/i18n_places_pt.py` merges the Portuguese of the Java strings.
+`python tools/place_names.py --build` writes `data/noctis/places/lexicon.json` and the `noctis.place.*` keys of `en_us.json` and `pt_br.json` and the golden file. `--check` (wired into `tools/check.py`) fails on a stale lexicon, a structure without an entry, a pattern without exactly one `%s`, an untranslated pattern, an ugly or blocked name among 20000 draws, a duplicate among 5000 simulated placements, a stale golden file. `--samples N`, `--name SEED SID CX CZ`, `--sheet` (rewrites the block below), `--freq [N]` (word frequency report, cap 0.30 percent; also run by `--check`), `--review [N]` (per culture the share of harsh, long and monotonous names and a dozen of them). `python tools/place_prep_pt.py` removes the preposition from the Portuguese templates that now receive a wrapper (`--check` lists any left). `python tools/i18n_places_pt.py` merges the Portuguese of the Java strings.
 
 ## Known weaknesses
 
 - Nobody has seen a title, a book or a scholar's new option in a running client yet; the loot table is checked by the data loader and `check_books.py` only.
-- A place with no name yet falls back to the type name, which has no gender in the data: after a preposition that fallback reads "de Hunter Village" in English-shaped text and "de Aldeia de Caçadores" in Portuguese. The Java-side wrappers fix named places only; and the few templates that were not on the list of `tools/place_prep_pt.py` (anything added later that puts a `%s` place after a preposition) still read "de Castelo X".
-- The generated names are better than the first draft but not hand-written. Read at 150 per culture after the review, the rest of the weakness is: the dead names are often harsh and alien ("Rheshaezen", "Thornarmar"), the pack names sometimes pile up consonants ("Dvoleland", "Snobol"), the forge has occasional awkward compounds, a few surname-places read like a person with a trade ("Fisher Spire"). Roughly one in twelve draws would not be missed if cut by hand.
+- The fallback of a place with no name yet is fixed for the 40 settlement types, and `tools/place_prep_pt.py --check` finds no template left; a template added later that puts a place after a preposition with no wrapper still reads "de Castelo X". The admin commands (`/noctis world`, `RealmCommand`) print the plain label without an article on purpose.
+- The generated names are better than the first draft but not hand-written. After the second review (330 per culture) what remains: the dead are now melodic but similar to each other (`-oth -eth -ath -orn` are 3.2 to 4.2 percent of their endings each, and `Cynedess`, `Brunadrel` read as one family), the order still leans on virtue and church words (`Faithmoor`, `Psalmbury`, `Vigilwatch`), the wild has some animal plus landform pairs that are comic (`Toadbush`), the folk has `-by -wick -worth` in about a fifth of its names, the forge has `-ell` and `-rth` in one name of nine, and ship names are two words (`Weeping Heron`), which is longer than anything else (half of the sea names have 13 letters or more, so the discovery title shows only the proper noun). Roughly one draw in fifteen would still be cut by hand.
+- Portuguese: a ship or a sailor keeps its English proper noun (`O Naufrágio de Weeping Heron`), with no article of its own, because the gender of an invented English name cannot be known. A mineshaft with a person's name reads "Escavações de Orrin Knucklebone", which is grammatical but plain.
 - Closed-class endings (-mere -ford -wick and the like) repeat at up to 1.4 percent of names by design; only words are capped at 0.30 percent.
 - The founding lines are short, 14 per culture, in the voice of the culture and not of the individual place. About one in fourteen places of a culture will share a template (with a different founder and year).
-- The vanilla structures other than the 24 listed (shipwrecks, ocean ruins, buried treasure, mineshafts, igloos, ocean monument outposts) have no names.
+- The desert well, the Overworld fossils and every other placed feature (as opposed to structure) are not named: a feature leaves no start in a chunk. The 11 vanilla structures of the second pass were checked by the generator, the lang keys and the GameTest, not by walking to them in a client; the hidden-kind discovery rule (12 below, 30 above, 20 across) is a guess that has not been felt in play.
 - A name derived by `adopt` is not the one worldgen would have proposed (see the determinism section); a collision-order name is not reproducible from the seed alone.
 - The scholar writes the book for free. A price, or a house reputation requirement, was not asked for.
 - The raw proper-noun space is about 8000 per culture before collisions (about 15 percent of 5000 draws repeat), which the registry absorbs; a world with thousands of places of one culture will see more `II` numerals.
@@ -142,61 +159,69 @@ Names made for world seed 4242, eight per culture, in English and Brazilian Port
 
 | Culture | Structure | English | Português |
 |---|---|---|---|
-| house | `blood_cathedral` | Cathedral of Sorrelwynd | Catedral de Sorrelwynd |
-| house | `blood_citadel` | Mortlake Citadel of the Gilded Fast | Cidadela de Mortlake do Jejum Dourado |
-| house | `blood_font` | Font of Dovale | Fonte de Dovale |
-| house | `crimson_castle` | Castle Ysolthorne | Castelo Ysolthorne |
-| house | `ivory_keep` | Keep of Lisorose | Fortaleza de Lisorose |
-| house | `lilin_spire` | Spire of Roshurst | Torre de Roshurst |
-| house | `scarlet_belfry` | Belfry of Dellacroix | Campanário de Dellacroix |
-| house | `thorn_capital` | Mirwyck | Mirwyck |
-| pack | `ashen_warcamp` | Warcamp of Kraftvoll | Acampamento de Guerra de Kraftvoll |
-| pack | `ashen_warren` | Olvheim Burrows | Tocas de Olvheim |
-| pack | `bjorn_longship` | Wake of Borkborg | Esteira de Borkborg |
-| pack | `bjornheim_mead_hall` | Bergmoor Hall | Salão de Bergmoor |
-| pack | `bjornheim_steading` | Stormhollow Steading | Aldeia de Stormhollow |
-| pack | `bloodmaw_camp` | Camp of Kveldwynd | Acampamento de Kveldwynd |
-| pack | `fang_hold` | Vargedalr Hold | Reduto de Vargedalr |
-| pack | `frost_longhouse` | Raventind Longhouse | Casa Comprida de Raventind |
-| order | `arcanum_observatory` | Starcliff Orrery | Observatório de Starcliff |
-| order | `capela` | Saint Aldhelm's Chapel | Capela de Santo Aldhelm |
-| order | `dawn_bastion` | Bastion of Wickvale | Bastião de Wickvale |
-| order | `dawn_chapel` | Chapel of Saint Edburga | Capela de Santa Edburga |
-| order | `ember_bastion` | Unitywell Bulwark | Baluarte de Unitywell |
-| order | `gunwarden_watchtower` | Watch of Sundale | Vigia de Sundale |
-| order | `hunter_village` | Village of Quillwick | Vila de Quillwick |
-| order | `hunters_last_stand` | Palethorpe Vigil | Vigília de Palethorpe |
-| folk | `minecraft:mansion` | Abbothurst Hall | Solar de Abbothurst |
-| folk | `minecraft:pillager_outpost` | Outpost of Oldness | Posto de Oldness |
-| folk | `minecraft:village_desert` | Reedford Village | Vila de Reedford |
-| folk | `minecraft:village_plains` | Cherrysey Village | Vila de Cherrysey |
-| folk | `minecraft:village_savanna` | Gilden | Gilden |
-| folk | `minecraft:village_snowy` | Quillworth Village | Vila de Quillworth |
-| folk | `minecraft:village_taiga` | Kelwick Village | Vila de Kelwick |
-| folk | `ferry_landing` | Wystock Landing | Embarcadouro de Wystock |
-| dead | `minecraft:ancient_city` | Buried Kariathar | Cidade Soterrada de Kariathar |
-| dead | `minecraft:desert_pyramid` | Temple of Erevrax | Templo de Erevrax |
-| dead | `minecraft:end_city` | Sylrax Spire | Torre de Sylrax |
-| dead | `minecraft:jungle_temple` | The Lost Temple of Gravesh | O Templo Perdido de Gravesh |
-| dead | `minecraft:ruined_portal` | Broken Gate of Dragast | Portal Partido de Dragast |
-| dead | `minecraft:ruined_portal_desert` | Broken Gate of Tyreth | Portal Partido de Tyreth |
-| dead | `minecraft:ruined_portal_jungle` | Broken Gate of Lethedros | Portal Partido de Lethedros |
-| dead | `minecraft:ruined_portal_mountain` | Broken Gate of Bryntum | Portal Partido de Bryntum |
-| wild | `minecraft:monument` | Sorrowscar Monument | Monumento de Sorrowscar |
-| wild | `minecraft:swamp_hut` | Brackensand Hut | Cabana de Brackensand |
-| wild | `circulo` | Circle of Hazeroot | Círculo de Hazeroot |
+| house | `blood_cathedral` | Ebonfall Cathedral | Catedral de Ebonfall |
+| house | `blood_citadel` | Ellery Citadel of the Gilded Fast | Cidadela de Ellery do Jejum Dourado |
+| house | `blood_font` | Wynvale Font | Fonte de Wynvale |
+| house | `crimson_castle` | Castle Zephmarrow | Castelo Zephmarrow |
+| house | `ivory_keep` | Korsorrow Donjon | Torre de Korsorrow |
+| house | `lilin_spire` | Kendrick Spire | Torre de Kendrick |
+| house | `scarlet_belfry` | Ravtower Belfry | Campanário de Ravtower |
+| house | `thorn_capital` | City of Vance | Cidade de Vance |
+| pack | `minecraft:igloo` | Bjorness Igloo | Iglu de Bjorness |
+| pack | `ashen_warcamp` | Hoarstad Muster | Ponto de Reunião de Hoarstad |
+| pack | `ashen_warren` | Thunderidge Warren | Galeria de Thunderidge |
+| pack | `bjorn_longship` | Wake of Eldwake | Esteira de Eldwake |
+| pack | `bjornheim_mead_hall` | Mead Hall of Bonemoor | Salão de Hidromel de Bonemoor |
+| pack | `bjornheim_steading` | Hrafnvoll Garth | Aldeia de Hrafnvoll |
+| pack | `bloodmaw_camp` | Falkreach Encampment | Acampamento Falkreach |
+| pack | `fang_hold` | Fangden Hold | Reduto de Fangden |
+| order | `arcanum_observatory` | Vigilholm Orrery | Observatório de Vigilholm |
+| order | `capela` | Chapel of Choirmarch | Capela de Choirmarch |
+| order | `dawn_bastion` | Bastion of Psalmbury | Bastião de Psalmbury |
+| order | `dawn_chapel` | Mercer's Chapel | Capela de Mercer |
+| order | `ember_bastion` | Beaconrise Bulwark | Baluarte de Beaconrise |
+| order | `gunwarden_watchtower` | Watch of Faithmoor | Vigia de Faithmoor |
+| order | `hunter_village` | Village of Vigilwatch | Vila de Vigilwatch |
+| order | `hunters_last_stand` | Vesperclose Vigil | Vigília de Vesperclose |
+| folk | `minecraft:mansion` | Wynford Hall | Solar de Wynford |
+| folk | `minecraft:mineshaft` | Old Southford Diggings | Velhas Escavações de Southford |
+| folk | `minecraft:mineshaft_mesa` | Old Bushburn Diggings | Velhas Escavações de Bushburn |
+| folk | `minecraft:pillager_outpost` | Haleborough Outpost | Posto de Haleborough |
+| folk | `minecraft:village_desert` | Duckfield Village | Vila de Duckfield |
+| folk | `minecraft:village_plains` | Oxgate | Oxgate |
+| folk | `minecraft:village_savanna` | Fencross Village | Vila de Fencross |
+| folk | `minecraft:village_snowy` | Village of Newcot | Vila de Newcot |
+| dead | `minecraft:ancient_city` | Undercity of Aeriamere | Cidade Soterrada de Aeriamere |
+| dead | `minecraft:desert_pyramid` | Temple of Venior | Templo de Venior |
+| dead | `minecraft:end_city` | Fioralor Spire | Torre de Fioralor |
+| dead | `minecraft:jungle_pyramid` | The Lost Temple of Oriavel | O Templo Perdido de Oriavel |
+| dead | `minecraft:nether_fossil` | The Bones of Odile Mourne | Os Ossos de Odile Mourne |
+| dead | `minecraft:ocean_ruin_cold` | The Drowned Tomb of Yolande | A Tumba Afogada de Yolande |
+| dead | `minecraft:ocean_ruin_warm` | The Sunken Ruins of Ulvura | As Ruínas Afundadas de Ulvura |
+| dead | `minecraft:ruined_portal` | Broken Gate of Auramor | Portal Partido de Auramor |
+| wild | `minecraft:monument` | Gloamloch Monument | Monumento de Gloamloch |
+| wild | `minecraft:swamp_hut` | Aspenslope Hut | Cabana de Aspenslope |
+| wild | `circulo` | Circle of Kestrelbush | Círculo de Kestrelbush |
 | wild | `mirror_shrine` | Vell's Shrine | Santuário de Vell |
-| wild | `moon_circle` | Waneroot Circle | Círculo de Waneroot |
-| wild | `sovereign_dais` | The Throne of Scrubpool | O Trono de Scrubpool |
-| wild | `minecraft:monument` | Oakweald Monument | Monumento de Oakweald |
-| wild | `minecraft:swamp_hut` | Knotfield Hut | Cabana de Knotfield |
-| forge | `minecraft:bastion_remnant` | Bastion of Blackfell | Bastião de Blackfell |
+| wild | `moon_circle` | Glenhaugh Circle | Círculo de Glenhaugh |
+| wild | `sovereign_dais` | The Throne of Voledge | O Trono de Voledge |
+| wild | `minecraft:monument` | The Deep of Bleakcombe | As Profundezas de Bleakcombe |
+| wild | `minecraft:swamp_hut` | Mirewood Hut | Cabana de Mirewood |
+| forge | `minecraft:bastion_remnant` | Bastion of Tarfell | Bastião de Tarfell |
 | forge | `minecraft:fortress` | Fortress of Kilnworth | Fortaleza de Kilnworth |
-| forge | `cinder_forge` | Forge of Hazehearth | Forja de Hazehearth |
-| forge | `cinder_forge_city` | Brandrift City | Cidade de Brandrift |
-| forge | `cinder_palace` | Leadheap Court | Corte de Leadheap |
-| forge | `minecraft:bastion_remnant` | Fumefall Bastion | Bastião de Fumefall |
-| forge | `minecraft:fortress` | Ochrewharf Fortress | Fortaleza de Ochrewharf |
+| forge | `cinder_forge` | Forge of Leadhearth | Forja de Leadhearth |
+| forge | `cinder_forge_city` | Bloomdrift City | Cidade de Bloomdrift |
+| forge | `cinder_palace` | Tinheap Court | Corte de Tinheap |
+| forge | `minecraft:bastion_remnant` | Clinkerfall Bastion | Bastião de Clinkerfall |
+| forge | `minecraft:fortress` | Fortress of Steamcombe | Fortaleza de Steamcombe |
 | forge | `cinder_forge` | Dross Foundry | Fundição de Dross |
+| sea | `minecraft:buried_treasure` | The Silver Guillemot Hoard | O Tesouro de Silver Guillemot |
+| sea | `minecraft:shipwreck` | The Last Berth of Verity Greybeard | O Último Ancoradouro de Verity Greybeard |
+| sea | `minecraft:shipwreck_beached` | The Wreck of the Noble Pearl | O Naufrágio de Noble Pearl |
+| sea | `minecraft:buried_treasure` | The Sweet Teal Hoard | O Tesouro de Sweet Teal |
+| sea | `minecraft:shipwreck` | The Last Berth of Yvonne Saltpetre | O Último Ancoradouro de Yvonne Saltpetre |
+| sea | `minecraft:shipwreck_beached` | The Wrenglint Wreck | O Naufrágio de Wrenglint |
+| sea | `minecraft:buried_treasure` | The Hoard of Lorne Goldtooth | O Tesouro de Lorne Goldtooth |
+| sea | `minecraft:shipwreck` | The Silver Eider Wreck | O Naufrágio de Silver Eider |
 
 <!-- sample:end -->

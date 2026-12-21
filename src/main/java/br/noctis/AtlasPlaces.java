@@ -41,8 +41,8 @@ final class AtlasPlaces {
       case "town", "city", "village", "hamlet", "lodge", "steading", "landing" -> Atlas.Kind.TOWN;
       case "castle", "citadel", "fort", "fortress", "keep", "palace", "court", "bastion", "cathedral", "mansion", "spire", "hold", "stronghold" -> Atlas.Kind.CASTLE;
       case "crypt", "catacombs", "necropolis", "ossuary", "graveyard", "tomb", "barrow", "basilica", "undercity" -> Atlas.Kind.CRYPT;
-      case "den", "grove", "hideout", "longhouse", "meadhall", "sanctum", "manor", "watchtower", "hollow", "hut" -> Atlas.Kind.LAIR;
-      case "prison", "mine", "labyrinth", "colossus", "colosseum", "asylum", "forge", "vault" -> Atlas.Kind.DUNGEON;
+      case "den", "grove", "hideout", "longhouse", "meadhall", "sanctum", "manor", "watchtower", "hollow", "hut", "igloo" -> Atlas.Kind.LAIR;
+      case "prison", "mine", "labyrinth", "colossus", "colosseum", "asylum", "forge", "vault", "diggings" -> Atlas.Kind.DUNGEON;
       case "portal", "gate" -> Atlas.Kind.PORTAL;
       case "camp", "warcamp", "warren", "caravan", "longship", "moot", "pyre", "outpost" -> Atlas.Kind.CAMP;
       case "shrine", "chapel", "circle", "dais", "font", "belfry", "hospice", "abbey", "monastery", "temple" -> Atlas.Kind.SHRINE;

@@ -61,7 +61,19 @@ LIT = {'abyssal_redstone_ore', 'moonlit_redstone_ore'}
 # value change of the ore pixels, only where the vein would be lost on the rock (shape and hue are the vanilla ones): (luminance split, multiplier
 # below it, multiplier above it).  Coal on Gehena slate: vanilla's deepslate coal is almost as dark as the slate, so the lumps go darker and the
 # few light pixels of the lumps a little lighter.
-TONE = {'abyssal_coal_ore': (60, .5, 1.25)}
+TONE = {}
+# Legibility pass (21/12/2026).  Shape and hue stay the vanilla ones; only the contrast against the realm's rock is raised, for the ores that were soft:
+#   ring  exponent of the shadow ring vanilla paints round a vein (1 = vanilla, above 1 = a darker ring, so the vein stands out of the rock)
+#   gain  multiplier of the value of the ore pixels
+#   sat   saturation of the ore pixels (1 = vanilla)
+TUNE = {'spirit_iron_ore': dict(ring=1.7, gain=1.10, sat=1.30), 'gloam_copper_ore': dict(ring=1.6, gain=1.04, sat=1.20),
+        'silverroot_lapis_ore': dict(ring=1.8, gain=.86, sat=1.35), 'silverroot_diamond_ore': dict(ring=1.4, gain=1.0, sat=1.1),
+        'gloam_moonsteel_ore': dict(ring=1.8, gain=1.0, sat=1.2)}
+# Abyssal coal is the one ore the realm's own rock swallows: vanilla's deepslate coal is black lumps (10 to 42) on a rock of 84, and the abyssal slate is
+# 51.  So its lumps keep the vanilla shape and stay dark, but a cool rim of lifted slate is drawn round them (the ring is inverted: lighter, not darker),
+# the sheen pixels of the lumps are a cool steel instead of the olive of the stone face, and the glow layer is a few ember specks inside the lumps
+# (amber, drawn full bright), not the brightest lump pixels, which were grey.
+COAL_RIM = {'abyssal_coal_ore': dict(rim=(1.6, 1.2), cool=(10., 12., 20.), sheen=(70., 82., 104.), specks=3)}
 
 JARS = [os.environ.get('NOCTIS_CLIENT_JAR', ''),
         str(Path.home() / '.gradle/caches/neoformruntime/artifacts/minecraft_26.1.2_client.jar'),
@@ -136,8 +148,17 @@ def render(name, jar, lit=False):
     mask = ore_mask(kind, stone, face)
     host = host_of(realm)
     img = host.copy()
+    tune = TUNE.get(name, {})
     for (x, y), f in halo(mask, stone).items():
-        img[y, x] = host[y, x] * f
+        img[y, x] = host[y, x] * (f ** tune.get('ring', 1.0))
+    rim = COAL_RIM.get(name)
+    if rim:
+        near4 = {(x, y) for y in range(16) for x in range(16) if not mask[y, x] and any(0 <= y + dy < 16 and 0 <= x + dx < 16 and mask[y + dy, x + dx] for dx, dy in N4)}
+        near8 = {(x, y) for y in range(16) for x in range(16) if not mask[y, x] and any(0 <= y + dy < 16 and 0 <= x + dx < 16 and mask[y + dy, x + dx] for dx, dy in N8)} - near4
+        for (x, y) in near4:
+            img[y, x] = np.clip(host[y, x] * rim['rim'][0] + np.array(rim['cool']), 0, 255)
+        for (x, y) in near8:
+            img[y, x] = np.clip(host[y, x] * rim['rim'][1] + np.array(rim['cool']) * .5, 0, 255)
     ore = face.astype(float)
     if lit:   # one step brighter, as a lit ore is
         ore = np.clip(ore * 1.22 + np.array([34., 6., 6.]), 0, 255)
@@ -149,10 +170,29 @@ def render(name, jar, lit=False):
     if name in TONE:
         cut, lo, hi = TONE[name]
         ore = ore * np.where(lum(ore) > cut, hi, lo)[..., None]
+    if tune:
+        L = lum(ore)[..., None]
+        ore = np.clip(L + (ore - L) * tune.get('sat', 1.0), 0, 255) * tune.get('gain', 1.0)
+    specks = []
+    if rim:
+        # the sheen pixels of the lumps (the lighter ones) are cool steel, not the olive of the stone face
+        light = mask & (lum(ore) > 48)
+        ore[light] = np.array(rim['sheen']) * (lum(ore)[light][:, None] / 90.)
+        # ember specks: three lump pixels spread over the vein, chosen by position only (deterministic)
+        cells = sorted(((x, y) for y in range(16) for x in range(16) if mask[y, x]), key=lambda c: ((c[0] * 7 + c[1] * 13) % 11, c[1], c[0]))
+        for c in cells:
+            if len(specks) < rim['specks'] and all(abs(c[0] - o[0]) + abs(c[1] - o[1]) >= 4 for o in specks):
+                specks.append(c)
+        for k, (x, y) in enumerate(specks):
+            ore[y, x] = np.array([226., 128., 38.]) if k % 2 == 0 else np.array([196., 92., 30.])
     img[mask] = np.clip(ore[mask], 0, 255)
     rgb = np.clip(np.rint(img), 0, 255).astype(np.uint8)
     glow = np.zeros((16, 16, 4), np.uint8)
-    if name in GLOWING:
+    if rim:
+        for (x, y) in specks:
+            glow[y, x, :3] = rgb[y, x]
+            glow[y, x, 3] = 255
+    elif name in GLOWING:
         if lit:
             sel = mask
         else:

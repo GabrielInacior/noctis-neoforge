@@ -7,6 +7,25 @@
 - **To test (not played):** walk the cell hall, asylum rooms, colosseum barracks and the hoard cave and judge whether each group reads as a work station; check that stations do not block doors when the structure is rotated; thorn_court on three more seeds and on a slope; open a bloodmaw cellar hatch by hand; penitent_monastery spawner-room chest at (54,31,13) is still unreachable by the walker; vesper_castle bastion rooms in game (the lectern books on the former lone-chair spots).
 - This closes the earlier line about empty torture and cell-hall floors, the 4 identical bastion rooms and lone armchairs as far as lints can tell; the owner has not seen it.
 
+## Place names, second pass (21/12/2026, branch wt/names)
+
+**Implemented.** See the CHANGELOG entry of the same date and [PLACE_NAMES](PLACE_NAMES.md).
+
+**Observed.**
+- `python tools/place_names.py --check`: 2856 word parts, 78 kinds, 115 structures (34 of 34 vanilla), longest name 22 letters, raw repeats 479 in 5000 draws (was 797), harsh-letter-group share under 0.5 percent in every culture, golden file current. `--review` for the figures per culture.
+- `runGameTestServer`: `PlaceNamesTest` 8491 checks passed (was 7378): the 34 vanilla ids, the 11 new kinds, the minor cap at 1024 while a castle is still named, the hidden reach, `PlaceBook.shown`, the fallback article in both languages.
+- `python tools/ore_check.py`: 39 ores, 0 problems, with the new legibility gate (fewest vein pixels differing from the rock by delta E 20: 39 coal, 44 sunstone, 45 bloodstone).
+- `tools/i18n_check.py` pt_br 0 errors; `guide_check.py` OK; the `tools/place_prep_pt.py --check` finds no template left.
+
+**Inferred, not seen in a client.** The sheets of the realm ores judged at 1x and 8x only; the discovery of a mineshaft (hidden reach 12 below, 30 above, 20 across) is a guess that has not been felt in play.
+
+**Still to test (by hand).**
+1. Swim to a shipwreck and dig up buried treasure in a new world: each gets a name once; the title is not shown from the surface above a mineshaft or a buried chest until you are near it; the Gazetteer lists them after the villages.
+2. Fly over a mineshaft, an igloo, an ocean ruin, a trail ruin and a Nether fossil: names read right in en_us and pt_br ("O Naufrágio de Weeping Heron", "As Ruínas Afundadas de ...").
+3. Generate a very large area (thousands of chunks) and look at `PlaceNames` size in the log: minors stop at 1024 with one warning and castles are still named.
+4. Quest and dialogue line in pt_br at a settlement whose name has not been recorded yet: "na Aldeia dos Caçadores", never "de Aldeia ...".
+5. Gehena: look for coal in a cave in the dark and in a lit tunnel; the embers should glow without making it look like gold or redstone. Spirit iron, gloam copper and silverroot lapis against gloamstone.
+
 ## Place names (21/12/2026, branch wt/names)
 
 **Implemented.** Generator, registry, discovery title, consumers, Gazetteer, guide page, `/noctis places`. See [PLACE_NAMES](PLACE_NAMES.md).

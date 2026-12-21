@@ -94,6 +94,13 @@ KINDS = {
     'undercity': K('A buried city', 'Uma cidade soterrada', '', ('%s Undercity', 'Cidade Soterrada de %s'), ('Undercity of %s', 'Cidade Soterrada de %s'), ('Buried %s', 'Cidade Soterrada de %s')),
     'stand': K('A last stand', 'Um reduto final', '', ('%s Last Stand', 'Último Reduto de %s'), ('Last Stand of %s', 'Último Reduto de %s'), ('%s Vigil', 'Vigília de %s')),
     'portal': K('A ruined portal', 'Um portal em ruínas', '', ('%s Gate', 'Portal de %s'), ('Broken Gate of %s', 'Portal Partido de %s'), ('%s Threshold', 'Limiar de %s')),
+    'wreck': K('A shipwreck', 'Um naufrágio', '', ('The Wreck of the %s', 'O Naufrágio de %s'), ('The %s Wreck', 'O Naufrágio de %s'), ('The Wreck of %s', 'O Naufrágio de %s', 'p'), ('The Last Berth of %s', 'O Último Ancoradouro de %s', 'p')),
+    'hoard': K('A buried hoard', 'Um tesouro enterrado', '', ('The %s Hoard', 'O Tesouro de %s'), ('The Hoard of the %s', 'O Tesouro de %s'), ('The Hoard of %s', 'O Tesouro de %s', 'p'), ('The Cache of %s', 'O Esconderijo de %s', 'p')),
+    'drowned': K('A drowned ruin', 'Uma ruína submersa', '', ('Drowned %s', 'Ruínas Submersas de %s'), ('The Drowned Halls of %s', 'Os Salões Afogados de %s'), ('The Sunken Ruins of %s', 'As Ruínas Afundadas de %s'), ('The Drowned Tomb of %s', 'A Tumba Afogada de %s', 'p')),
+    'diggings': K('Old mine workings', 'Antigas galerias de mina', '', ('%s Workings', 'Galerias de %s'), ('Old %s Diggings', 'Velhas Escavações de %s'), ('The Abandoned Diggings of %s', 'As Escavações Abandonadas de %s'), ('%s\'s Diggings', 'Escavações de %s', 'p')),
+    'igloo': K('An igloo', 'Um iglu', '', ('%s Igloo', 'Iglu de %s'), ('Igloo of %s', 'Iglu de %s'), ('%s Snowhold', 'Refúgio de %s'), ('%s\'s Igloo', 'Iglu de %s', 'p')),
+    'fossil': K('A fossil', 'Um fóssil', '', ('Bones of %s', 'Ossos de %s'), ('%s Bonefield', 'Campo de Ossos de %s'), ('The Remains of %s', 'Os Restos de %s'), ('The Bones of %s', 'Os Ossos de %s', 'p')),
+    'buried': K('A buried ruin', 'Uma ruína soterrada', '', ('Buried Ruins of %s', 'Ruínas Soterradas de %s'), ('The Forgotten Road of %s', 'A Estrada Esquecida de %s'), ('%s Dig', 'Escavação de %s')),
 }
 
 # which structure is which: (culture, kind). Every file in data/noctis/worldgen/structure must be here (tools/place_names.py checks).
@@ -134,13 +141,30 @@ VANILLA = {
     'minecraft:mansion': ('folk', 'mansion'), 'minecraft:monument': ('wild', 'monument'),
     'minecraft:ancient_city': ('dead', 'undercity'), 'minecraft:trial_chambers': ('dead', 'vault'),
     'minecraft:stronghold': ('dead', 'stronghold'), 'minecraft:desert_pyramid': ('dead', 'temple'),
-    'minecraft:jungle_temple': ('dead', 'temple'), 'minecraft:swamp_hut': ('wild', 'hut'),
+    'minecraft:jungle_pyramid': ('dead', 'temple'), 'minecraft:swamp_hut': ('wild', 'hut'),
     'minecraft:ruined_portal': ('dead', 'portal'), 'minecraft:ruined_portal_desert': ('dead', 'portal'),
     'minecraft:ruined_portal_jungle': ('dead', 'portal'), 'minecraft:ruined_portal_mountain': ('dead', 'portal'),
     'minecraft:ruined_portal_nether': ('dead', 'portal'), 'minecraft:ruined_portal_ocean': ('dead', 'portal'),
     'minecraft:ruined_portal_swamp': ('dead', 'portal'), 'minecraft:fortress': ('forge', 'fortress'),
     'minecraft:bastion_remnant': ('forge', 'bastion'), 'minecraft:end_city': ('dead', 'spire'),
+    'minecraft:shipwreck': ('sea', 'wreck'), 'minecraft:shipwreck_beached': ('sea', 'wreck'), 'minecraft:buried_treasure': ('sea', 'hoard'),
+    'minecraft:ocean_ruin_cold': ('dead', 'drowned'), 'minecraft:ocean_ruin_warm': ('dead', 'drowned'),
+    'minecraft:mineshaft': ('folk', 'diggings'), 'minecraft:mineshaft_mesa': ('folk', 'diggings'), 'minecraft:igloo': ('pack', 'igloo'),
+    'minecraft:nether_fossil': ('dead', 'fossil'), 'minecraft:trail_ruins': ('dead', 'buried'),
 }
+# Every structure of the 26.1.2 client jar (data/minecraft/worldgen/structure). tools/place_names.py --check fails when one of them has no
+# entry above, or when an entry names an id that is not here (the old 'jungle_temple' was not a structure and named nothing).
+# The desert well and the fossils of the overworld are features, not structures: they have no start in a chunk and cannot be named this way.
+VANILLA_IDS = '''ancient_city bastion_remnant buried_treasure desert_pyramid end_city fortress igloo jungle_pyramid mansion mineshaft mineshaft_mesa
+  monument nether_fossil ocean_ruin_cold ocean_ruin_warm pillager_outpost ruined_portal ruined_portal_desert ruined_portal_jungle
+  ruined_portal_mountain ruined_portal_nether ruined_portal_ocean ruined_portal_swamp shipwreck shipwreck_beached stronghold swamp_hut
+  trail_ruins trial_chambers village_desert village_plains village_savanna village_snowy village_taiga'''.split()
+
+# Kinds that are many, small and often unseen. At most MINOR_MAX of the 4096 places of a world are minor, so a world full of shipwrecks and
+# mineshafts never leaves a castle with no name. HIDDEN kinds are found only by being near them in all three dimensions (a hoard under
+# the sand, a mineshaft under a hill), so a name never gives away what the player has not found.
+MINOR = ['portal', 'wreck', 'hoard', 'drowned', 'diggings', 'igloo', 'fossil', 'buried']
+HIDDEN = ['hoard', 'diggings', 'buried']
 
 TITLES = {
     'house': [('of the Ashen Court', 'da Corte Cinzenta'), ('of the Crimson Table', 'da Mesa Carmesim'), ('of the Long Night', 'da Noite Longa'),
@@ -169,6 +193,7 @@ SUBTITLE = {
     'dead': ('%s of the forgotten dead', '%s dos mortos esquecidos'),
     'wild': ('%s of the wild places', '%s dos lugares selvagens'),
     'forge': ('%s of the cinder forges', '%s das forjas de cinzas'),
+    'sea': ('%s of the drowned coasts', '%s das costas afogadas'),
 }
 
 
@@ -187,6 +212,8 @@ HEAD = {
     'Reduto': 'o', 'Ruína': 'a', 'Ruínas': 'as', 'Sacrário': 'o', 'Salão': 'o', 'Santuário': 'o', 'Sino': 'o', 'Solar': 'o', 'Templo': 'o',
     'Toca': 'a', 'Tocas': 'as', 'Torre': 'a', 'Travessia': 'a', 'Tribunal': 'o', 'Tumba': 'a', 'Túmulo': 'o', 'Vestígios': 'os', 'Vigia': 'a',
     'Vigília': 'a', 'Vila': 'a', 'Último': 'o',
+    'Galerias': 'as', 'Velhas': 'as', 'Escavações': 'as', 'Escavação': 'a', 'Iglu': 'o', 'Refúgio': 'o', 'Ossos': 'os', 'Hospício': 'o', 'Última': 'a',
+    'Capital': 'a', 'Cidade-Forja': 'a', 'Herdade': 'a', 'Naufrágio': 'o',
 }
 LEADING = {'A': 'a', 'O': 'o', 'As': 'as', 'Os': 'os'}
 
@@ -225,7 +252,7 @@ def text_form(en, pt):
     return ('the ' + en[4:] if en.startswith('The ') else en), p
 
 # the colour of the title, by culture
-HUE = {'house': 0xE0506A, 'pack': 0x8FD0F0, 'order': 0xF0C060, 'folk': 0xD8D0B8, 'dead': 0xB8A8D8, 'wild': 0x90C890, 'forge': 0xF08840}
+HUE = {'house': 0xE0506A, 'pack': 0x8FD0F0, 'order': 0xF0C060, 'folk': 0xD8D0B8, 'dead': 0xB8A8D8, 'wild': 0x90C890, 'forge': 0xF08840, 'sea': 0x58C0D0}
 
 # founding lines: %1$s the name with its article in Portuguese ("o Castelo Vharndale"), %2$s who raised it, %3$s the year of the Compact,
 # %4$s the proper noun alone. Portuguese puts %1$s only after a verb or a preposition that does not contract (com, até, para, sob);
@@ -343,5 +370,20 @@ FOUNDING = {
         ('A slag heap rose at %1$s from the year %3$s. %2$s called it a hill, and now it is one.', 'Um monte de escória cresceu em %4$s a partir do ano %3$s. %2$s o chamou de colina, e hoje é uma.'),
         ('%2$s tallied the ingots of %1$s in the year %3$s and found one too many. The extra is kept in a locked drawer.', '%2$s contou os lingotes de %4$s no ano %3$s e achou um a mais. O excedente fica numa gaveta trancada.'),
         ('The smiths of %1$s elected %2$s master in the year %3$s by hammer count. Nobody has asked for a recount.', 'Os ferreiros de %4$s elegeram %2$s mestre no ano %3$s por contagem de marteladas. Ninguém pediu recontagem.'),
+    ],    'sea': [
+        ('The tide took %2$s in the year %3$s and left %1$s as its receipt.', 'A maré levou %2$s no ano %3$s e deixou %1$s como recibo.'),
+        ('In the year %3$s, %2$s swore the sea would give back %1$s. The sea has not answered yet.', 'No ano %3$s, %2$s jurou que o mar devolveria %1$s. O mar ainda não respondeu.'),
+        ('Gulls have kept %1$s since the year %3$s, when %2$s stopped paying them to look away.', 'As gaivotas guardam %1$s desde o ano %3$s, quando %2$s parou de pagar para elas olharem para o outro lado.'),
+        ('A lantern still hangs over %1$s. %2$s hung it in the year %3$s, and the lamplighter was never found.', 'Uma lanterna ainda pende sobre %1$s. %2$s a pendurou no ano %3$s, e o acendedor nunca foi achado.'),
+        ('In the year %3$s, %2$s drew a map to %1$s, burned it, and drew it again from memory.', 'No ano %3$s, %2$s desenhou um mapa até %1$s, queimou-o e o desenhou de novo de memória.'),
+        ('Before the year %3$s there was nothing here but water. Then %2$s arrived, and the water began to keep %1$s.', 'Antes do ano %3$s só havia água aqui. Então %2$s chegou, e a água passou a guardar %1$s.'),
+        ('In the year %3$s, %2$s walked round %1$s at low tide, counting everything twice and trusting nothing.', 'No ano %3$s, %2$s contornou %1$s na maré baixa, contando tudo duas vezes e sem confiar em nada.'),
+        ('Whoever dives down to %1$s comes back with a story, never with a coin. %2$s tried in the year %3$s and told three.', 'Quem mergulha até %1$s volta com uma história, nunca com uma moeda. %2$s tentou no ano %3$s e contou três.'),
+        ('A bell can be heard under %1$s on still nights. It was %2$s who cast it, in the year %3$s, from somebody else\'s silver.', 'Em noites calmas ouve-se um sino sob %1$s. Foi %2$s quem o fundiu, no ano %3$s, com a prata de outra pessoa.'),
+        ('%2$s left %1$s to the fish in the year %3$s and dropped out of sight, which suits the fish.', '%2$s deixou %1$s para os peixes no ano %3$s e sumiu de vista, o que agrada aos peixes.'),
+        ('In the year %3$s the sea was kind to %2$s and cruel to everyone else. What it kept for itself is %1$s.', 'No ano %3$s o mar foi gentil com %2$s e cruel com todos os outros. O que guardou para si é %1$s.'),
+        ('In the year %3$s, %2$s swore on three bibles that %1$s was only a story, and went back at night with a shovel.', 'No ano %3$s, %2$s jurou sobre três bíblias que %1$s era só uma história e voltou à noite com uma pá.'),
+        ('%2$s was paid in the year %3$s to forget %1$s. The money is gone. The memory is not.', '%2$s recebeu um pagamento no ano %3$s para esquecer %1$s. O dinheiro acabou. A lembrança, não.'),
+        ('The harbour book of the year %3$s has one line about %1$s, in the hand of %2$s, and the line has been cut out with a knife.', 'O livro do porto do ano %3$s tem uma única linha sobre %1$s, na letra de %2$s, e a linha foi cortada a faca.'),
     ],
 }
