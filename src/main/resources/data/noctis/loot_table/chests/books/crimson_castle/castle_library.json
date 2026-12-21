@@ -1,0 +1,205 @@
+{
+ "type": "minecraft:chest",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:loot_table",
+     "value": "noctis:chests/castle/library"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "Linen and Shrouds",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.castle.vol.linen.1"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.linen.2"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.linen.3"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.linen.4"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.linen.5"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.linen.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.castle.vol.linen.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.castle.vol.linen.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Cellar and the Candles",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.castle.vol.cellar.1"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.cellar.2"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.cellar.3"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.cellar.4"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.cellar.5"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.cellar.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.castle.vol.cellar.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.castle.vol.cellar.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Oratory Hours",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.castle.vol.oratory.1"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.oratory.2"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.oratory.3"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.oratory.4"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.oratory.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.castle.vol.oratory.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.castle.vol.oratory.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Chancery Outbook",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.castle.vol.letters.1"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.letters.2"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.letters.3"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.letters.4"
+          },
+          {
+           "translate": "noctis.misc.castle.vol.letters.5"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.castle.vol.letters.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.castle.vol.letters.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

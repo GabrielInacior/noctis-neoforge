@@ -38,6 +38,9 @@ FREE_RE = re.compile(r'(_carpet$|_rug$|^rug|_rug_|_runner$|torch$|_sign$|_wall_s
                      r'(^|_)candle$|candle_cake|lantern$|^flower_pot$|^potted_)')       # candles, lanterns and pots are low (under 0.6 block): a body steps over them
 # vanilla blocks that look free in a name test but stop a body, or do not: (skulls and heads are small blocks with collision, so they are not free)
 SOLID_EXCEPT = re.compile(r'(_head$|_skull$|^barrier$|^water$|^lava$|^fire$|^soul_fire$)')
+# blocks whose top is no place to stand: a candle is under 0.4 of a block, a lantern hangs, a candelabrum, a brazier, a statue or a chair is a prop one walks round (the Java walker reads the collision shape: at least 0.4 high and wide enough for a foot)
+NO_FLOOR = re.compile(r'(^|_)(candle|candles|lantern|candelabra|candelabrum|brazier|sconce|statue|chair|stool|settle|armchair|mirror|globe|chandelier|censer|thurible|skull_candles|flower_pot)($|_)|^potted_')
+PRESS = re.compile(r'(_button$|^lever$|pressure_plate$)')
 WOOD_OPEN = re.compile(r'(_door$|_fence_gate$|_trapdoor$)')
 IRON_NO = re.compile(r'(^iron_door$|^iron_trapdoor$|copper_door|copper_trapdoor)')
 # the blocks one can step onto from a block below without a jump (bottom half or stair), and stand on
@@ -85,6 +88,8 @@ def classify(pal):
             kind.append(0 if FREE_PROPS.search(b) else 1)
         elif b.endswith('_carpet') or b == 'moss_carpet':
             kind.append(0)
+        elif b.endswith('lantern') and props.get('hanging') == 'true':
+            kind.append(1)          # a hanging lantern's body starts a sixteenth above the bottom of its cell: it hits a head and stops a 1-wide passage
         elif FREE_RE.search(b) and not SOLID_EXCEPT.search(b):
             kind.append(0)
         else:
@@ -97,7 +102,9 @@ def standable_floor(pal):
     ok = []
     for full, props in pal:
         b = base(full)
-        if b in AIR or b in LADDER or b.endswith('_carpet') or re.search(r'(torch|sign|banner|button|lever|vine|rail|pane|bars|chain|fence$|_wall$|^cobweb$|^water$|^lava$|flower|grass|fern|bush|plate|_door$|_trapdoor$|_fence_gate$|string)', b):
+        if NO_FLOOR.search(b):
+            ok.append(False)
+        elif b in AIR or b in LADDER or b.endswith('_carpet') or re.search(r'(torch|sign|banner|button|lever|vine|rail|pane|bars|chain|fence$|_wall$|^cobweb$|^water$|^lava$|flower|^(short_|tall_)?grass$|fern|bush|plate|_door$|_trapdoor$|_fence_gate$|string)', b):
             ok.append(False)
         else:
             ok.append(True)
@@ -105,7 +112,7 @@ def standable_floor(pal):
 
 
 class Walker:
-    def __init__(self, grid, pal, ground=1, pad=6):
+    def __init__(self, grid, pal, ground=1, pad=6, fill=False):
         sx, sy, sz = grid.shape
         self.pad = pad
         self.ox, self.oz = pad, pad
@@ -116,6 +123,18 @@ class Walker:
         self.pal = pal
         kind = classify(pal)
         self.kind = kind[g]                                                          # collision kind per cell
+        self.press = np.array([bool(PRESS.search(base(n))) for n, _ in pal] + [False])[g]       # buttons, levers and plates: what opens an iron door
+        iron = np.array([bool(IRON_NO.search(base(n))) and base(n).endswith('door') for n, _ in pal] + [False])[g]
+        if iron.any() and self.press.any():
+            # an iron door opens for whoever can push the button beside it: a button, lever or plate within two cells of either half of the door (the treasury doors of the castle)
+            near = np.zeros_like(self.press)
+            for dx in range(-2, 3):
+                for dy in range(-2, 3):
+                    for dz in range(-2, 3):
+                        near |= np.roll(self.press, (dx, dy, dz), axis=(0, 1, 2))
+            self.kind = np.where(iron & near, 2, self.kind).astype(np.int8)
+        self.cracked = np.array([base(n).startswith('cracked_') and base(n).endswith('bricks') for n, _ in pal] + [False])[g]
+        self.water = np.array([base(n) == 'water' for n, _ in pal] + [False])[g]
         self.floorok = standable_floor(pal)[g]
         # the flat ground all round the footprint (template y < ground is rock); under the template it is whatever the template has
         outside = np.ones((self.sx, self.sz), dtype=bool)
@@ -123,6 +142,12 @@ class Walker:
         for y in range(ground):
             self.kind[:, y, :] = np.where(outside, 1, self.kind[:, y, :])
             self.floorok[:, y, :] = np.where(outside, True, self.floorok[:, y, :])
+        if fill:
+            # a dungeon-engine building keeps no ground in the corners of its box (the `Grounded` feature lays the real terrain there), so every empty cell under the
+            # ground layer is rock, as it is in the world
+            hole = (g[:, :ground, :] == len(pal))
+            self.kind[:, :ground, :] = np.where(hole, 1, self.kind[:, :ground, :])
+            self.floorok[:, :ground, :] = np.where(hole, True, self.floorok[:, :ground, :])
         self.ground = ground
         self.names = [base(n) for n, _ in pal] + ['air']
         self.props = [p for _, p in pal] + [{}]
@@ -172,7 +197,19 @@ class Walker:
         return bool(STEPPY.search(self.names[self.g[x, y - 1, z]]))
 
     # --- the flood -------------------------------------------------------------------------------------------------------------------------------------------------------
-    def flood(self, limit=2_000_000):
+    def flood(self, limit=2_000_000, secret=False):
+        """Cells a person can stand on, from the ground round the footprint. `secret=True` is the second pass of the designed hidden caches: the cracked brick seals of a false wall
+        are broken with a pick, water is swum and a well of up to five blocks is dropped into (the diver's pit of the castle cistern). Nothing else changes."""
+        saved, saved_floor = self.kind, self.floorok
+        if secret:
+            self.kind = np.where(self.cracked, 0, self.kind).astype(np.int8)
+            self.floorok = self.floorok | self.water              # a swimmer floats: water holds a body up (the diver's pit of the castle cistern lies under the water)
+        try:
+            return self._flood(limit, 5 if secret else 3)
+        finally:
+            self.kind, self.floorok = saved, saved_floor
+
+    def _flood(self, limit, maxdrop):
         sx, sy, sz = self.sx, self.sy, self.sz
         seen = np.zeros((sx, sy, sz), dtype=bool)
         self.parent = {}                                  # cell -> the cell it was first reached from (for path_to)
@@ -210,7 +247,7 @@ class Walker:
                 q.append((x, y - 1, z))
             for dx, dz in DIRS:
                 nx, nz = x + dx, z + dz
-                for dy in (1, 0, -1, -2, -3):
+                for dy in (1, 0) + tuple(range(-1, -maxdrop - 1, -1)):
                     ny = y + dy
                     if not self.stand(nx, ny, nz):
                         continue
@@ -274,33 +311,85 @@ def ground_layer(sid):
         return 1
 
 
-def run(sid, ground, pad, verbose):
+def load_stitched(sid, swap=None):
+    """The whole of a dungeon-engine building (start piece plus tiles, jigsaw blocks in their final state) as one grid, in the template frame of tools/stitch_template.py.
+    `swap` maps a tile file name (`t1_0_1.nbt`) to a variant file that replaces it (the pool picks one of them at random in the world)."""
+    import audit_structures as AS
+    sc = AS.Scene(sid)
+    lo = sc.origin
+    pal, index, cells = [], {}, []
+    for o, path, size in sc.pieces:
+        path = Path(path)
+        if swap and path.name in swap:
+            path = swap[path.name]
+        d = nbtlib.load(path)
+        pl = []
+        for p in d['palette']:
+            pl.append((str(p['Name']), {str(k): str(v) for k, v in (p['Properties'].items() if 'Properties' in p else [])}))
+        for b in d['blocks']:
+            name, props = pl[int(b['state'])]
+            nbt = b.get('nbt')
+            if name == 'minecraft:jigsaw' and nbt is not None:
+                base_, _, pr = str(nbt['final_state']).partition('[')
+                name, props = base_, dict(kv.split('=') for kv in pr.rstrip(']').split(',') if '=' in kv)
+            if base(name) in AIR:
+                continue
+            key = (name, tuple(sorted(props.items())))
+            if key not in index:
+                index[key] = len(pal)
+                pal.append((name, props))
+            cells.append((tuple(int(b['pos'][i]) + o[i] - lo[i] for i in range(3)), index[key]))
+    grid = np.full(tuple(sc.size), -1, dtype=np.int32)
+    for (x, y, z), s in cells:
+        if 0 <= x < grid.shape[0] and 0 <= y < grid.shape[1] and 0 <= z < grid.shape[2]:
+            grid[x, y, z] = s
+    return grid, pal
+
+
+def is_building(sid):
+    return (S / 'dungeons' / sid).is_dir()
+
+
+def reach_report(w, seen, seen2):
+    ch = w.chests()
+    foot, pick, lost, shut = [], [], [], []
+    for x, y, z, n in ch:
+        c = (x - w.pad, y, z - w.pad, n)
+        if w.reached(seen, x, y, z):
+            (foot if (w.lid_free(x, y, z) or n == 'barrel') else shut).append(c)
+        elif seen2 is not None and w.reached(seen2, x, y, z):
+            pick.append(c)
+        else:
+            lost.append(c)
+    return len(ch), foot, pick, lost, shut
+
+
+def run(sid, ground, pad, verbose, fill=False, secrets=False, swap=None):
     p = S / (sid + '.nbt')
-    if not p.is_file():
+    if is_building(sid):
+        grid, pal = load_stitched(sid, swap)
+        fill = True                               # a building keeps no ground in the corners of its box: the world's own terrain is there
+    elif not p.is_file():
         print(sid, 'no single template')
         return None
-    grid, pal = load(p)
+    else:
+        grid, pal = load(p)
     if ground is None:
         ground = ground_layer(sid)
-    w = Walker(grid, pal, ground=ground, pad=pad)
+    w = Walker(grid, pal, ground=ground, pad=pad, fill=fill)
     seen = w.flood()
-    ch = w.chests()
-    lost, shut = [], []
-    for x, y, z, n in ch:
-        r = w.reached(seen, x, y, z)
-        o = w.lid_free(x, y, z) or n == 'barrel'
-        if not r:
-            lost.append((x - w.pad, y, z - w.pad, n))
-        elif not o:
-            shut.append((x - w.pad, y, z - w.pad, n))
+    seen2 = w.flood(secret=True) if secrets else None
+    n, foot, pick, lost, shut = reach_report(w, seen, seen2)
     inside = int(seen[w.footprint[0]:w.footprint[1], :, w.footprint[2]:w.footprint[3]].sum())
-    print('%-24s containers %3d  reached %3d  lost %2d  lid_blocked %2d  standing_inside %6d' % (sid, len(ch), len(ch) - len(lost) - len(shut), len(lost), len(shut), inside))
-    if verbose or lost or shut:
+    print('%-24s containers %3d  on foot %3d  by pick or dive %2d  lost %2d  lid_blocked %2d  standing_inside %6d' % (sid + (' (stitched)' if is_building(sid) else ''), n, len(foot), len(pick), len(lost), len(shut), inside))
+    if verbose or lost or shut or pick:
+        for t in pick:
+            print('   by pick or dive', t)
         for t in lost:
             print('   unreached', t)
         for t in shut:
             print('   lid blocked', t)
-    return len(ch), len(lost), len(shut)
+    return n, len(lost), len(shut)
 
 
 def main(argv):
@@ -308,12 +397,19 @@ def main(argv):
     ground = int(argv[argv.index('--ground') + 1]) if '--ground' in argv else None
     pad = int(argv[argv.index('--pad') + 1]) if '--pad' in argv else 6
     verbose = '--verbose' in argv
+    secrets = '--secrets' in argv
     if '--all' in argv:
         dun = {p.name for p in (S / 'dungeons').iterdir() if p.is_dir()} if (S / 'dungeons').is_dir() else set()
         ids = sorted(p.stem for p in S.glob('*.nbt') if p.stem not in dun and not p.stem.startswith('zz_') and not (S / 'towns' / p.stem).is_dir())   # whole buildings only: not a start piece of a jigsaw
     tot = [0, 0, 0]
     for sid in ids:
-        r = run(sid, ground, pad, verbose)
+        r = run(sid, ground, pad, verbose, secrets=secrets)
+        if r and '--variants' in argv and is_building(sid):
+            vd = S / 'dungeons' / sid / 'v'
+            for vf in sorted(vd.glob('*.nbt')) if vd.is_dir() else []:
+                base_tile = vf.name.rsplit('_v', 1)[0] + '.nbt'
+                print('  variant', vf.name, end=' ')
+                run(sid, ground, pad, verbose, secrets=secrets, swap={base_tile: vf})
         if r:
             tot = [a + b for a, b in zip(tot, r)]
     if len(ids) > 1:

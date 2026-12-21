@@ -1082,6 +1082,20 @@ Resumed from two unbuilt WIP commits (783c1a32, 9776fb10). The 84 structure_set 
 
 **Not solved**
 
-- crimson_castle (0 of 3 chests) and witchfinder_spire (0 of 2) fail the natural strict probe; the straight stairs of `building()` in `tools/dungeons.py` are the suspect.
+- crimson_castle (0 of 3 chests) and witchfinder_spire (0 of 2) failed the natural strict probe; solved in the twenty-fourth batch below (the suspect named here was only one of four causes).
 - The restraint room floor is still large and light; the upper storeys of the vesper bastions and the wing barracks are plain.
 - Scattered (191) and the four room_bare findings remain.
+
+## Twenty-fourth batch: structures phase 11, reachability of crimson_castle and witchfinder_spire (21/12/2026)
+
+**Implemented.** The four causes found by reading the stored blocks and walking them (details and numbers in the CHANGELOG entry of the same date): (1) `building()` lays its stair flights at `z1 + 2`, inside the radius of the round corner turrets, whose wall erases the first two steps, so every flight of witchfinder_spire started two blocks above the floor: new parameter `stair_z` (spire 5; the castle keep keeps 2 because `castle_maren.keep_circulation` re-lays its flights); (2) the spire gate towers closed the palisade gap to one block: moved to `cx +- 5`; (3) the crimson_castle road was paint on the crag top, with steps of two or more blocks and a 26-block climb: `grade_road()` lays a causeway (3 wide, at most one block per step, supports, head room, low walls, stair steps) from the ground to the gate, last in the generator and on its own random stream so no other block moves; (4) `rooms.hang_light` hung lamps at the head cell, which stop a one-wide passage (97 in the castle): lamps now hang at floor row + 3 or higher, none in a space under four high.
+
+**Observed.** Whole-structure strict walk: crimson_castle 135 of 138 containers on foot and 3 secrets (two cracked-brick caches, the flooded diver's pit), witchfinder_spire 11 of 12 and 1 secret (the false-wall cache), 0 lost in both. Photographs `docs/gallery/struct-p10b-*.png`.
+
+**Rule learned.** A change to a generator must come last or use its own `random.Random`, otherwise it shifts the shared stream and rewrites unrelated rooms (a first road attempt moved 27 000 blocks). A walker must read collision shapes: hanging lanterns, candles and grass blocks each gave wrong answers in one direction or the other.
+
+**Not solved**
+
+- Other dungeon-engine buildings read 0 on foot in the stitched model (gallows_fort 0 of 75, blood_citadel, cinder_forge, bone_basilica and others) and probably share the `building()` stair defect or have a buried entrance; not investigated.
+- The castle road is functional but narrow and rubble-flanked.
+- Hanging lamps of the other structures are still at head height until they are regenerated.
