@@ -76,6 +76,10 @@ final class Realm extends SavedData {
     CRUSADE(T.n("%1$s called a crusade against %2$s."), true, 0),
     INQUISITION(T.n("The inquest of %1$s purged %3$s."), true, 0),
     MUSTER(T.n("The orders of %1$s muster at %3$s."), true, 0),
+    ULTIMATUM(T.n("%1$s sent an ultimatum to %3$s. The cause: %4$s."), true, 6),
+    SIEGE_CRUSHED(T.n("The host of %1$s was crushed before %3$s."), true, 0),
+    SIEGE_PYRRHIC(T.n("%3$s held against %1$s, and buried many."), true, 0),
+    SIEGE_WITHDRAWN(T.n("The host of %1$s turned away from %3$s."), true, 0),
     COUP(T.n("A coup shook %1$s."), false, 0),
     ASSASSINATION(T.n("The leader of %1$s was murdered. Suspicion falls on %2$s."), false, 0),
     SPY_CAUGHT(T.n("%1$s caught a spy of %2$s near %3$s."), false, 0),
@@ -132,6 +136,8 @@ final class Realm extends SavedData {
     final float[] stock = new float[G];
     /** morale 0..100, unrest 0..100, damage 0..3 (what the structure shows), starve = steps without food, toll percent, occupier faction or -1, shortage mask, step of the last raid. */
     int morale = 70, unrest, damage, starve, toll, occupier = -1, shortage, sick;
+    /** Percent of the people lost to an attack: less is made and prices rise until they come back. */
+    int losses;
     long raided, relieved;
     /** Per-day net flow of the last step. Not saved. */
     final float[] flow = new float[G];
@@ -146,7 +152,7 @@ final class Realm extends SavedData {
       var fl = new ListTag();
       for (float v : stock) fl.add(net.minecraft.nbt.FloatTag.valueOf(v));
       t.put("st", fl);
-      t.putIntArray("v", new int[] {morale, unrest, damage, starve, toll, occupier, shortage, sick});
+      t.putIntArray("v", new int[] {morale, unrest, damage, starve, toll, occupier, shortage, sick, losses});
       t.putLong("r", raided);
       t.putLong("rl", relieved);
       return t;
@@ -167,6 +173,7 @@ final class Realm extends SavedData {
         h.occupier = v[5] >= -1 && v[5] < F ? v[5] : -1;
         h.shortage = v[6] & ((1 << G) - 1);
         h.sick = Math.max(0, v[7]);
+        if (v.length > 8) h.losses = Math.clamp(v[8], 0, 60);
         h.raided = t.getLongOr("r", 0);
         h.relieved = t.getLongOr("rl", 0);
         return h;
@@ -308,8 +315,8 @@ final class Realm extends SavedData {
     }
   }
 
-  static final int MUSTER = 0, MARCH = 1, INVEST = 2, ASSAULT = 3;
-  static final String[] SIEGE_PHASE = {T.n("Mustering"), T.n("Marching"), T.n("Besieging"), T.n("Assault")};
+  static final int MUSTER = 0, MARCH = 1, INVEST = 2, ASSAULT = 3, ULTIMATUM = 4;
+  static final String[] SIEGE_PHASE = {T.n("Mustering"), T.n("Marching"), T.n("Besieging"), T.n("Assault"), T.n("Ultimatum")};
 
   /** A siege: the staged event of 4.3. {@code force} is the attacker's fighting strength, {@code held} the defender's will, both 0..200. */
   static final class Siege {
@@ -317,6 +324,17 @@ final class Realm extends SavedData {
     UUID war, target, party, origin;
     int attacker, defender, phase, force, held, steps;
     long since;
+    // what the attack is about and who has a part in it (Assaults)
+    int cause, flags;
+    UUID blame, commander;
+    String commanderName;
+    final Map<UUID, Long> told = new java.util.LinkedHashMap<>();
+    final Map<UUID, Integer> side = new java.util.LinkedHashMap<>();
+    final java.util.Set<UUID> sabotaged = new java.util.HashSet<>();
+    // the fight, while there is one
+    int wave, waves, breach, foesSent, foesLost, guardsSent, guardsLost;
+    long waveAt;
+    final List<UUID> foes = new ArrayList<>(), guards = new ArrayList<>();
 
     CompoundTag save() {
       var t = new CompoundTag();
@@ -327,6 +345,25 @@ final class Realm extends SavedData {
       if (origin != null) t.putString("o", origin.toString());
       t.putIntArray("v", new int[] {attacker, defender, phase, force, held, steps});
       t.putLong("s", since);
+      t.putIntArray("x", new int[] {cause, flags, wave, waves, breach, foesSent, foesLost, guardsSent, guardsLost});
+      t.putLong("wa", waveAt);
+      if (blame != null) t.putString("bl", blame.toString());
+      if (commander != null) t.putString("cm", commander.toString());
+      if (commanderName != null) t.putString("cn", commanderName);
+      var tl = new ListTag();
+      for (var e : told.entrySet()) {
+        var c = new CompoundTag();
+        c.putString("p", e.getKey().toString());
+        c.putLong("t", e.getValue());
+        tl.add(c);
+      }
+      t.put("told", tl);
+      var sd = new ListTag();
+      for (var e : side.entrySet()) sd.add(net.minecraft.nbt.StringTag.valueOf(e.getKey() + " " + e.getValue()));
+      t.put("side", sd);
+      t.put("sab", uuids(sabotaged));
+      t.put("foes", uuids(foes));
+      t.put("guards", uuids(guards));
       return t;
     }
 
@@ -342,17 +379,51 @@ final class Realm extends SavedData {
         t.getString("o").ifPresent(x -> s.origin = UUID.fromString(x));
         s.attacker = Math.clamp(v[0], 0, F - 1);
         s.defender = Math.clamp(v[1], 0, F - 1);
-        s.phase = Math.clamp(v[2], 0, 3);
         s.force = v[3];
         s.held = v[4];
         s.steps = v[5];
         s.since = t.getLongOr("s", 0);
+        s.phase = Math.clamp(v[2], 0, 4);
+        var x = t.getIntArray("x").orElse(new int[9]);
+        if (x.length >= 9) {
+          s.cause = Math.clamp(x[0], 0, Assaults.CAUSE.length - 1);
+          s.flags = x[1];
+          s.wave = x[2];
+          s.waves = x[3];
+          s.breach = x[4];
+          s.foesSent = x[5];
+          s.foesLost = x[6];
+          s.guardsSent = x[7];
+          s.guardsLost = x[8];
+        }
+        s.waveAt = t.getLongOr("wa", 0);
+        t.getString("bl").ifPresent(u -> s.blame = UUID.fromString(u));
+        t.getString("cm").ifPresent(u -> s.commander = UUID.fromString(u));
+        t.getString("cn").ifPresent(u -> s.commanderName = u);
+        for (var e : t.getListOrEmpty("told")) if (e instanceof CompoundTag c) s.told.put(UUID.fromString(c.getStringOr("p", "")), c.getLongOr("t", 0));
+        for (var e : t.getListOrEmpty("side")) e.asString().ifPresent(str -> s.side.put(UUID.fromString(str.substring(0, 36)), Integer.parseInt(str.substring(37))));
+        readUuids(t, "sab", s.sabotaged);
+        readUuids(t, "foes", s.foes);
+        readUuids(t, "guards", s.guards);
         return s;
       } catch (IllegalArgumentException e) {
         return null;
       }
     }
   }
+
+  static ListTag uuids(java.util.Collection<UUID> ids) {
+    var l = new ListTag();
+    for (var u : ids) l.add(net.minecraft.nbt.StringTag.valueOf(u.toString()));
+    return l;
+  }
+
+  static void readUuids(CompoundTag t, String key, java.util.Collection<UUID> out) {
+    for (var e : t.getListOrEmpty(key)) e.asString().ifPresent(s -> out.add(UUID.fromString(s)));
+  }
+
+  /** A Nemesis that led an attack and how it ended, until the server can tell it. */
+  record Fate(UUID nemesis, Assaults.Tier tier) {}
 
   /** An event the director started. phase 0 omen, 1 active (resolved events are removed and written to the chronicle). */
   static final class Event {
@@ -455,6 +526,15 @@ final class Realm extends SavedData {
   /** The marriages and pacts never start twice in the same step: step of the last diplomacy cycle. */
   boolean inParties;
   long lastEcon = -1, lastDiplo = -1, lastDirector = -1, lastParty = -1, lastTalk = -1;
+  // attacks on settlements (Assaults): cooldowns, scars, the news owed to players, broken treaties
+  final Map<UUID, Long> townCool = new java.util.LinkedHashMap<>(), playerCool = new java.util.LinkedHashMap<>();
+  final Map<Integer, Long> broken = new java.util.LinkedHashMap<>();
+  final ArrayDeque<Assaults.Scar> scars = new ArrayDeque<>();
+  final ArrayDeque<Assaults.News> news = new ArrayDeque<>();
+  final List<Fate> fates = new ArrayList<>();
+  /** Bodies of a fight that ended without their level at hand: removed on the next tick. Not saved (a reload discards them). */
+  final List<UUID> strays = new ArrayList<>();
+  long lastAssault;
   /** Season factor memory: harvest modifier by bloc and day, 0..200 percent, plus the blight/bounty left over from events. */
   final int[] harvest = {100, 100, 100};
   final int[] harvestUntil = new int[3];
@@ -507,6 +587,13 @@ final class Realm extends SavedData {
     java.util.Arrays.fill(eventCool, 0);
     java.util.Arrays.fill(kindCool, 0);
     java.util.Arrays.fill(count, 0);
+    townCool.clear();
+    playerCool.clear();
+    broken.clear();
+    scars.clear();
+    news.clear();
+    fates.clear();
+    lastAssault = 0;
     clock = 0;
     treasured = false;
     lastEvent = 0;
@@ -582,6 +669,7 @@ final class Realm extends SavedData {
     var wh = new ListTag();
     for (var x : r.whispers) wh.add(x.save());
     t.put("whispers", wh);
+    AssaultStore.save(r, t);
     return t;
   }
 
@@ -640,6 +728,7 @@ final class Realm extends SavedData {
       var v = Whisper.load(c1);
       if (v != null) r.whispers.addLast(v);
     }
+    AssaultStore.load(r, t);
     return r;
   }
 
@@ -699,6 +788,7 @@ final class Realm extends SavedData {
   // ------------------------------------------------------------------ the chronicle
 
   void write(long now, Ch kind, int a, int b, int dim, int x, int z, int value, String site) {
+    if (kind == Ch.TREATY_BROKEN || kind == Ch.MARRIAGE_END) broken.put(Assaults.pair(a, b), now);
     if (chronicle.size() >= MAX_CHRONICLE) chronicle.removeFirst();
     chronicle.addLast(new Chron(now, kind, a, b, dim, x, z, value, site));
     setDirty();
@@ -715,7 +805,7 @@ final class Realm extends SavedData {
     Component fb = c.b >= 0 && c.b < F ? Denizens.FACTIONS[c.b].title() : T.tr("nobody");
     String prep = prepOf(c.kind);
     Component place = c.site.isEmpty() ? PlaceNames.inWilds(prep) : PlaceNames.in(prep, c.site, c.x, c.z);
-    Component v = c.kind.arg4 == 4 ? T.tr(GOOD[Math.clamp(c.value, 0, G - 1)]) : c.kind.arg4 == 5 ? T.tr(GOAL_NAME[Math.clamp(c.value, 0, GOAL_NAME.length - 1)]) : Component.literal(Integer.toString(c.value));
+    Component v = c.kind.arg4 == 4 ? T.tr(GOOD[Math.clamp(c.value, 0, G - 1)]) : c.kind.arg4 == 6 ? T.tr(Assaults.CAUSE[Math.clamp(c.value, 0, Assaults.CAUSE.length - 1)]) : c.kind.arg4 == 5 ? T.tr(GOAL_NAME[Math.clamp(c.value, 0, GOAL_NAME.length - 1)]) : Component.literal(Integer.toString(c.value));
     return T.tr(c.kind.template, fa, fb, place, v);
   }
 
@@ -725,10 +815,10 @@ final class Realm extends SavedData {
    */
   static String prepOf(Ch k) {
     return switch (k) {
-      case CARAVAN_LOST, CARAVAN_RAIDED, CARAVAN_ROBBED, INCIDENT, SIEGE_BROKEN, SIEGE_RELIEVED, SPY_CAUGHT, HUNT, MASQUERADE, FLIP, DEED -> "de";
+      case SIEGE_CRUSHED, SIEGE_WITHDRAWN, CARAVAN_LOST, CARAVAN_RAIDED, CARAVAN_ROBBED, INCIDENT, SIEGE_BROKEN, SIEGE_RELIEVED, SPY_CAUGHT, HUNT, MASQUERADE, FLIP, DEED -> "de";
       case MUSTER, DEFECTION, FEAST, MOOT, PLAGUE, PLAGUE_END, FESTIVAL, COURT -> "em";
-      case RELIEF -> "a";
-      case SHORTAGE, SHORTAGE_END, SIEGE_FELL -> "start";
+      case RELIEF, ULTIMATUM -> "a";
+      case SHORTAGE, SHORTAGE_END, SIEGE_FELL, SIEGE_PYRRHIC -> "start";
       default -> "art";
     };
   }
