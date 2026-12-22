@@ -114,6 +114,69 @@ def round2(en, pt, need):
 
 
 
+def round3(en, pt, need):
+    """The third round (tools/gear3.py, GearCraft.java): cape textures, waterskin and Farglass, trophies, trim patterns and templates."""
+    import gear3
+    for i in gear3.all_items():
+        for what, p in (('definition', A / 'items' / f'{i}.json'), ('model', A / 'models/item' / f'{i}.json'), ('icon', A / 'textures/item' / f'{i}.png'), ('recipe', D / 'recipe/gear' / f'{i}.json')):
+            if not p.is_file():
+                err(f'{i}: no {what}')
+        ic = A / 'textures/item' / f'{i}.png'
+        if ic.is_file() and png_size(ic) != (16, 16):
+            err(f'{i}: icon is {png_size(ic)}')
+        if 'item.noctis.' + i not in en or 'item.noctis.' + i not in pt:
+            err(f'{i}: name missing in a language')
+    for s in ('waterskin_two', 'waterskin_one', 'waterskin_empty'):
+        if not (A / 'textures/item' / f'{s}.png').is_file() or not (A / 'models/item' / f'{s}.json').is_file():
+            err(f'{s}: icon or model missing')
+    if png_size(A / 'textures/misc/moon_lens.png') != (256, 256):
+        err('moon_lens.png is not 256x256')
+    for c in ('travelling_cloak', 'wraith_mantle'):
+        if png_size(A / 'textures/entity/cape' / f'{c}.png') != (64, 32):
+            err(f'cape texture of {c} is not 64x32')
+        if png_size(A / 'textures/entity/equipment/humanoid' / f'{c}.png') != (64, 32):
+            err(f'worn layer of {c} is not 64x32')
+    for t in gear3.TROPHIES:
+        b = t['id']
+        for what, p in (('blockstate', A / 'blockstates' / f'{b}.json'), ('floor model', A / 'models/block' / f'{b}.json'), ('wall model', A / 'models/block' / f'{b}_wall.json'),
+                        ('item definition', A / 'items' / f'{b}.json'), ('loot table', D / 'loot_table/blocks' / f'{b}.json')):
+            if not p.is_file():
+                err(f'{b}: no {what}')
+        p = A / 'textures/block' / f'{b}.png'
+        if not p.is_file() or png_size(p) != (32, 32):
+            err(f'{b}: block texture missing or not 32x32')
+        if 'block.noctis.' + b not in en or 'block.noctis.' + b not in pt:
+            err(f'{b}: block name missing')
+        bs = json.loads((A / 'blockstates' / f'{b}.json').read_text(encoding='utf-8'))['variants'] if (A / 'blockstates' / f'{b}.json').is_file() else {}
+        if len(bs) != 8:
+            err(f'{b}: blockstate has {len(bs)} variants, not 8')
+    kinds = sorted(k for t in gear3.TROPHIES for k in t['kinds'])
+    if kinds != list(range(19)):
+        err(f'trophies cover the boss kinds {kinds}, not 0..18 once each')
+    for p in gear3.PATTERNS:
+        i = p['id']
+        for f in (D / 'trim_pattern' / f'{i}.json', A / 'textures/trims/entity/humanoid' / f'{i}.png', A / 'textures/trims/entity/humanoid_leggings' / f'{i}.png',
+                  D / 'recipe/gear' / f"{p['template']}_smithing_trim.json", D / 'recipe/gear' / f"{p['template']}_duplicate.json"):
+            if not f.is_file():
+                err(f'{f.name}: missing')
+        for f in ('humanoid', 'humanoid_leggings'):
+            q = A / 'textures/trims/entity' / f / f'{i}.png'
+            if q.is_file() and png_size(q) != (64, 32):
+                err(f'trim texture {f}/{i} is not 64x32')
+        for k in (f'trim_pattern.noctis.{i}', f"item.noctis.{p['template']}.new"):
+            if k not in en or k not in pt:
+                err(f'lang key {k} missing')
+    atlas = A / 'atlases/armor_trims.json'
+    if not atlas.is_file():
+        err('no armor_trims atlas')
+    else:
+        txt = atlas.read_text(encoding='utf-8')
+        for p in gear3.PATTERNS:
+            if f"noctis:trims/entity/humanoid/{p['id']}" not in txt or f"noctis:trims/entity/humanoid_leggings/{p['id']}" not in txt:
+                err(f"atlas lacks the pattern {p['id']}")
+    print(f"gear_check round 3: {len(gear3.all_items())} items, {len(gear3.TROPHIES)} trophies, {len(gear3.PATTERNS)} trim patterns")
+
+
 def main():
     import gear
     en, pt = load(A / 'lang/en_us.json'), load(A / 'lang/pt_br.json')
@@ -220,6 +283,8 @@ def main():
         for r in refs:
             if isinstance(r, str):
                 need(p.name, r)
+        if j.get('type') == 'minecraft:smithing_trim':
+            continue
         res = j['result']['id']
         need(p.name, res)
     for p in (D / 'recipe/smelting').glob('*gear*.json'):
@@ -243,6 +308,7 @@ def main():
         if f'"{d}:' not in spoils:
             err(f'{d}: no creature in Spoils.java drops it')
     round2(en, pt, need)
+    round3(en, pt, need)
     # no gear id may clash with a bloodline set prefix (Bloodline.lineOf matches prefix + "_")
     lines = set(re.findall(r'"(\w+)"', (ROOT / 'src/main/java/br/noctis/Bloodline.java').read_text(encoding='utf-8')[:6000]))
     for i in ids:

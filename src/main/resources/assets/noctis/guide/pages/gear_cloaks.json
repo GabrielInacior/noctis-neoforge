@@ -1,0 +1,58 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "The Travelling Cloak and the Wraith Mantle are worn in the chest slot, like an elytra, and they are drawn as real capes: a collar on the shoulders and a cloth that hangs down the back, swings when you walk and lifts when you fall. A worn cloak takes the place of a chestplate, so you choose between the armour and the cloak. The cape is seen on armour stands too, and a bloodline chestplate from the Ascendant tier up keeps its own cape."
+  },
+  {
+   "t": "h",
+   "text": "Waterskin"
+  },
+  {
+   "t": "p",
+   "text": "A waterskin holds three swallows. Use it to drink: a swallow puts out fire on you and clears Hunger and Nausea, and restores a little food. To fill it, look at a still water source and use it. It never breaks, and its picture shows how full it is."
+  },
+  {
+   "t": "h",
+   "text": "Moon Farglass"
+  },
+  {
+   "t": "p",
+   "text": "The Moon Farglass is used like a spyglass, with a fivefold zoom and a lens of moonlight. While you look through it, hostile creatures in the middle of the view, up to 48 blocks away, glow, and at night or in dim light you see as with Night Vision. It does not reduce the mouse speed like a vanilla spyglass does."
+  },
+  {
+   "t": "table",
+   "head": [
+    "=Item",
+    "Craft"
+   ],
+   "rows": [
+    [
+     "Waterskin",
+     "Leather, string and a glass bottle"
+    ],
+    [
+     "Moon Farglass",
+     "Amethyst shard, moonsteel and a silver ingot"
+    ]
+   ]
+  },
+  {
+   "t": "items",
+   "ids": [
+    "waterskin",
+    "moon_farglass"
+   ]
+  },
+  {
+   "t": "recipe",
+   "result": "waterskin",
+   "max": 1
+  },
+  {
+   "t": "recipe",
+   "result": "moon_farglass",
+   "max": 1
+  }
+ ]
+}

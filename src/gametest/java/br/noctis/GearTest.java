@@ -265,6 +265,7 @@ final class GearTest {
       ok(test, state.requiresCorrectToolForDrops() == c.tool(), c.id() + " tool requirement matches the table");
     }
     kit(test, enx, ptx);
+    craft(test, enx, ptx);
     System.out.println("NOCTIS GEAR " + checks + " checks passed");
   }
 
@@ -402,6 +403,77 @@ final class GearTest {
     } catch (Exception e) {
       throw new IllegalStateException(e);
     }
+  }
+
+  /** The third round (GearCraft, tools/gear3.py): waterskin, Moon Farglass, boss trophies, trim patterns and templates, cape textures. */
+  private static void craft(GameTestHelper test, com.google.gson.JsonObject en, com.google.gson.JsonObject pt) {
+    var level = test.getLevel();
+    // the waterskin: three swallows kept in the damage, never breaks, full at the start
+    var skin = stack("waterskin");
+    ok(test, !skin.isEmpty() && skin.getMaxDamage() == GearCraft.SIPS && GearCraft.sipsLeft(skin) == GearCraft.SIPS, "A new waterskin holds " + GearCraft.SIPS + " swallows");
+    skin.setDamageValue(1);
+    ok(test, GearCraft.sipsLeft(skin) == GearCraft.SIPS - 1, "A swallow is one point of damage");
+    skin.setDamageValue(GearCraft.SIPS);
+    ok(test, GearCraft.sipsLeft(skin) == 0 && !skin.isEmpty(), "An empty skin is still an item");
+    ok(test, skin.getItem().getUseAnimation(skin) == net.minecraft.world.item.ItemUseAnimation.DRINK && skin.getItem().getUseDuration(skin, null) == GearCraft.SIP_TICKS, "A swallow is a drink of " + GearCraft.SIP_TICKS + " ticks");
+    var drinker = EntityType.ZOMBIE.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+    drinker.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.HUNGER, 600));
+    drinker.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NAUSEA, 600));
+    drinker.setRemainingFireTicks(100);
+    GearCraft.swallow(drinker);
+    ok(test, !drinker.hasEffect(net.minecraft.world.effect.MobEffects.HUNGER) && !drinker.hasEffect(net.minecraft.world.effect.MobEffects.NAUSEA) && !drinker.isOnFire(), "A swallow clears Hunger, Nausea and fire");
+    var skinDef = new com.google.gson.Gson().toJson(recipeJson("assets/noctis/items/waterskin.json"));
+    ok(test, skinDef.contains("minecraft:damage") && skinDef.contains("waterskin_empty") && skinDef.contains("waterskin_two") && skinDef.contains("waterskin_one"), "The waterskin picture follows the swallows left");
+    // the Moon Farglass is a spyglass for arm pose and use time, with a cone of its own
+    var glass = stack("moon_farglass");
+    ok(test, glass.getItem() instanceof net.minecraft.world.item.SpyglassItem && glass.getItem() instanceof GearCraft.Farglass, "The Farglass is a spyglass item");
+    ok(test, glass.getItem().getUseAnimation(glass) == net.minecraft.world.item.ItemUseAnimation.SPYGLASS && glass.getItem().getUseDuration(glass, null) == 1200, "The Farglass is raised like a spyglass for a minute");
+    var eye = new net.minecraft.world.phys.Vec3(0, 0, 0);
+    var north = new net.minecraft.world.phys.Vec3(0, 0, -1);
+    ok(test, GearCraft.inCone(eye, north, new net.minecraft.world.phys.Vec3(0, 0, -30), 48, 9) && GearCraft.inCone(eye, north, new net.minecraft.world.phys.Vec3(3, 0, -30), 48, 9), "A creature ahead is in the cone");
+    ok(test, !GearCraft.inCone(eye, north, new net.minecraft.world.phys.Vec3(10, 0, -30), 48, 9) && !GearCraft.inCone(eye, north, new net.minecraft.world.phys.Vec3(0, 0, 30), 48, 9) && !GearCraft.inCone(eye, north, new net.minecraft.world.phys.Vec3(0, 0, -60), 48, 9), "A creature beside, behind or too far is not");
+    ok(test, GearCraft.FARGLASS_ZOOM < .1f * 3 && GearCraft.FARGLASS_ZOOM > .1f, "The Farglass zooms between a spyglass and the plain view");
+    // trophies: every Dread boss kind leaves exactly one family's trophy, which is a block without an entity
+    ok(test, GearCraft.TROPHIES.length == 7, "Seven trophies");
+    for (int kind = 0; kind < Dread.KINDS.length; kind++) ok(test, GearCraft.trophyFor(kind) != null, "Dread kind " + kind + " leaves a trophy");
+    int total = 0;
+    for (var t : GearCraft.TROPHIES) total += t.kinds().split(",").length;
+    ok(test, total == Dread.KINDS.length, "Each boss kind belongs to one trophy: " + total + " of " + Dread.KINDS.length);
+    var base = new net.minecraft.core.BlockPos(2, 2, 2);
+    for (var t : GearCraft.TROPHIES) {
+      var id = Identifier.fromNamespaceAndPath("noctis", t.id());
+      ok(test, BuiltInRegistries.BLOCK.containsKey(id) && !stack(t.id()).isEmpty(), "Trophy registered: " + t.id());
+      for (String what : new String[] {"assets/noctis/blockstates/" + t.id() + ".json", "assets/noctis/models/block/" + t.id() + ".json", "assets/noctis/models/block/" + t.id() + "_wall.json", "assets/noctis/textures/block/" + t.id() + ".png", "assets/noctis/items/" + t.id() + ".json", "data/noctis/loot_table/blocks/" + t.id() + ".json"})
+        ok(test, has(what), "Trophy file " + what);
+      ok(test, en.has("block.noctis." + t.id()) && pt.has("block.noctis." + t.id()), "Trophy names in both languages: " + t.id());
+      var block = BuiltInRegistries.BLOCK.getValue(id);
+      ok(test, !block.defaultBlockState().hasBlockEntity(), t.id() + " has no block entity");
+      var floor = block.defaultBlockState();
+      var wall = floor.setValue(GearCraft.WALL, true);
+      var abs = test.absolutePos(base);
+      level.setBlock(abs.below(), Blocks.STONE.defaultBlockState(), 3);
+      ok(test, floor.canSurvive(level, abs), t.id() + " stands on stone");
+      level.setBlock(abs.below(), Blocks.AIR.defaultBlockState(), 3);
+      ok(test, !floor.canSurvive(level, abs), t.id() + " does not float over air");
+      level.setBlock(abs.south(), Blocks.STONE.defaultBlockState(), 3);
+      ok(test, wall.canSurvive(level, abs), t.id() + " hangs on a wall behind it (north-facing, wall to the south)");
+      level.setBlock(abs.south(), Blocks.AIR.defaultBlockState(), 3);
+      ok(test, !wall.canSurvive(level, abs), t.id() + " does not hang on air");
+      ok(test, wall.getShape(level, abs).bounds().maxY < 1 && floor.getShape(level, abs) != wall.getShape(level, abs), t.id() + " has a floor shape and a wall shape");
+    }
+    // trim patterns and their templates
+    for (var pat : GearCraft.PATTERNS) {
+      ok(test, !stack(pat.template()).isEmpty(), "Template registered: " + pat.template());
+      asset(test, en, pt, pat.template(), "item");
+      ok(test, has("data/noctis/trim_pattern/" + pat.id() + ".json") && has("data/noctis/recipe/gear/" + pat.template() + "_smithing_trim.json") && has("data/noctis/recipe/gear/" + pat.template() + ".json") && has("data/noctis/recipe/gear/" + pat.template() + "_duplicate.json"), "Pattern data of " + pat.id());
+      ok(test, has("assets/noctis/textures/trims/entity/humanoid/" + pat.id() + ".png") && has("assets/noctis/textures/trims/entity/humanoid_leggings/" + pat.id() + ".png"), "Trim textures of " + pat.id());
+      ok(test, en.has("trim_pattern.noctis." + pat.id()) && pt.has("trim_pattern.noctis." + pat.id()) && en.has("item.noctis." + pat.template() + ".new"), "Trim names of " + pat.id());
+    }
+    ok(test, has("assets/noctis/atlases/armor_trims.json"), "The trim atlas lists the patterns");
+    // the capes of the two cloaks, and the cloak test the renderer uses
+    ok(test, GearKit.isCloak("travelling_cloak") && GearKit.isCloak("wraith_mantle") && !GearKit.isCloak("silver_chestplate"), "Only the two cloaks are capes");
+    for (String c : new String[] {"travelling_cloak", "wraith_mantle"}) ok(test, has("assets/noctis/textures/entity/cape/" + c + ".png") && has("assets/noctis/textures/entity/equipment/humanoid/" + c + ".png"), "Cape and shoulder layer of " + c);
+    ok(test, has("assets/noctis/textures/misc/moon_lens.png"), "The Farglass lens");
   }
 
   /** Item definition, model, texture and both names of one item. */

@@ -1,5 +1,16 @@
 # Changelog
 
+## Plain gear, round three: real capes, waterskin, Moon Farglass, trophies, trim patterns (22/12/2026, branch wt/polish-gear)
+
+Design, tables and weak points: [docs/GEAR.md](docs/GEAR.md) section 2.7.
+
+- **Implemented, capes.** The travelling cloak and the wraith mantle now hang behind the wearer as real capes drawn with the vanilla cape model (lean, flap and sway), also on armour stands (`Mantle`, `Mantle.OnStand`). They stay in the chest slot like the elytra; their worn layer is a shoulder piece only. A worn cloak therefore replaces a chestplate (no back slot exists; the reasons are in GEAR.md). **Observed** on a walking third-person player and on stands (`docs/gallery/gear3_capes.png`, `gear3_stands.png`).
+- **Implemented, `GearCraft`.** The waterskin (three swallows in the stack's damage, refill at still water, model follows the level), the Moon Farglass (a `SpyglassItem` subclass with its own zoom, moon lens overlay, glow on hostile creatures in the cone and Night Vision in the dark; a data-driven scope is impossible because `Player.isScoping` is hard-coded to the vanilla spyglass), seven trophy blocks (floor and wall, no block entity, one guaranteed drop per Dread boss family, every kind 0 to 18 covered) and two armour trim patterns (`crescent`, `talon`) with their smithing templates, duplication and trim recipes and the `armor_trims` atlas entry.
+- **Implemented, art.** Redrawn icons for the silver and spirit-iron whetstones, the rope and the hidewright's kit; new icons for the waterskin (four states), the Farglass and the two templates; seven trophy sheets with their own figures; cape textures; the scope ring; two trim patterns. New generators `tools/gear3.py`, `tools/tex_gear3.py`, `tools/i18n_gear3_pt.py`.
+- **Implemented, docs and checks.** Guide pages `gear_cloaks` and `gear_trims` (English and Portuguese), `GearTest` grew from 2085 to 2238 checks (swallows, drink animation, Farglass cone maths and use time, boss kind coverage, floor and wall survival of all seven trophies, templates, trim files, cape textures), `gear_check.py` round three, `check.py` skips `smithing_trim` recipes.
+- **Scope note.** Armour worn layers and armour item icons were not touched in this round (the chest silhouettes and the boneplate layer are still the weak points listed in GEAR.md section 4).
+- **Not done.** The Farglass does not lower the mouse speed and the trim does not show on the inventory icon. **To test in play:** every new mechanic (see TESTING.md): the waterskin in a real session, the Farglass zoom and overlay (compiled, not looked at in game), a boss dropping its trophy, the smithing table with the templates.
+
 ## Plain gear, round two: edges, ammunition, field gear, potions, refined ore (21/12/2026, branch wt/gear2)
 
 Design, tables and weak points: [docs/GEAR.md](docs/GEAR.md) section 2.6.

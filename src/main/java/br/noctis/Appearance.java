@@ -31,6 +31,9 @@ final class Appearance extends RenderLayer<AvatarRenderState, PlayerModel> {
         renderer.addLayer(new Dressing(renderer));
       }
     }
+    net.minecraft.client.renderer.entity.EntityRenderer<?, ?> standRenderer = e.getRenderer(net.minecraft.world.entity.EntityType.ARMOR_STAND);
+    if (standRenderer instanceof net.minecraft.client.renderer.entity.ArmorStandRenderer stand)
+      stand.addLayer(new Mantle.OnStand(stand, e.getEntityModels()));
   }
 
   public void submit(

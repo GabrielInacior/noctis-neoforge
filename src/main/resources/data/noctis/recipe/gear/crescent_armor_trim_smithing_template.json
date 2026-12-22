@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "noctis:moonsteel",
+    "noctis:silver_ingot",
+    "minecraft:lapis_lazuli"
+  ],
+  "result": {
+    "id": "noctis:crescent_armor_trim_smithing_template",
+    "count": 1
+  }
+}

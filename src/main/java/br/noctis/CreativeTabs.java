@@ -119,6 +119,8 @@ final class CreativeTabs {
           || BREW.matcher(path).matches() || path.endsWith("_seeds")) return Kind.ALCHEMY;
       var kit = GearKit.kind(path);
       if (kit != null) return kit;
+      var craft = GearCraft.kind(path);
+      if (craft != null) return craft;
       if (MATERIAL.matcher(path).matches()) return Kind.MATERIALS;
       if (HERB.matcher(path).matches()) return Kind.ALCHEMY;
       return Kind.MAIN;

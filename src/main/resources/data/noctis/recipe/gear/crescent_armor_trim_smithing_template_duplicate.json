@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+  ],
+  "key": {
+    "#": "noctis:silver_ingot",
+    "S": "noctis:crescent_armor_trim_smithing_template",
+    "C": "minecraft:smooth_stone"
+  },
+  "result": {
+    "id": "noctis:crescent_armor_trim_smithing_template",
+    "count": 2
+  }
+}

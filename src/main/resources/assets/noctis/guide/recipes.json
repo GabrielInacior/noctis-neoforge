@@ -987,6 +987,10 @@
 "coffin": [
 "coffin"
 ],
+"crescent_armor_trim_smithing_template": [
+"gear/crescent_armor_trim_smithing_template",
+"gear/crescent_armor_trim_smithing_template_duplicate"
+],
 "crimson_chandelier": [
 "crimson_chandelier"
 ],
@@ -2932,6 +2936,9 @@
 "mirrorstone_bricks": [
 "mirrorstone_bricks"
 ],
+"moon_farglass": [
+"gear/moon_farglass"
+],
 "moon_tooth_brooch": [
 "moon_tooth_brooch"
 ],
@@ -4084,6 +4091,10 @@
 "sunstone_whetstone": [
 "gear/sunstone_whetstone"
 ],
+"talon_armor_trim_smithing_template": [
+"gear/talon_armor_trim_smithing_template",
+"gear/talon_armor_trim_smithing_template_duplicate"
+],
 "thorn_blood_fountain": [
 "salon/thorn_blood_fountain"
 ],
@@ -4625,6 +4636,9 @@
 ],
 "warding_lantern": [
 "warding_lantern"
+],
+"waterskin": [
+"gear/waterskin"
 ],
 "weapon_rack": [
 "weapon_rack"

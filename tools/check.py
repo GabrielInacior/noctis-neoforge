@@ -74,6 +74,7 @@ for pact in (1,2,3):
 # The vampire lines and Bjornheim Hold (bjorn) have a Grimoire landscape (vista_<line>); the other lines fall back to none.
 for p in recipes:
  recipe=read(p)
+ if recipe.get('type')=='minecraft:smithing_trim':continue  # trim recipes name a pattern, not a result
  ns,rid=recipe['result']['id'].split(':')
  assert ns!='noctis' or rid in items,p
  if 'pattern' in recipe:

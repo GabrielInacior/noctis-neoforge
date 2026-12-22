@@ -1,0 +1,87 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Two trim patterns join the vanilla ones and work at a smithing table with any trimmable armour and any trim material, so they also work on the metal and monster sets of Noctis. The Crescent suits the bright metals and the Talon the monster sets. Duplicate a template with seven of its material and a block of rock."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Template",
+    "Craft",
+    "Duplicate with"
+   ],
+   "rows": [
+    [
+     "Crescent Armor Trim",
+     "Paper, moonsteel, silver ingot, lapis",
+     "Silver ingots and smooth stone"
+    ],
+    [
+     "Talon Armor Trim",
+     "Paper, two werewolf hides, fiend chitin",
+     "Ossified plates and a bone block"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Trophies"
+  },
+  {
+   "t": "p",
+   "text": "Every Dread boss drops one trophy of its family when it falls, always. It stands on the floor or hangs on a wall, and it is plain decoration: it needs a pickaxe to be taken back."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Trophy",
+    "From"
+   ],
+   "rows": [
+    [
+     "Wolf Elder Trophy",
+     "Hrodulf, Fenrath, Bjarnulf and the Elders of the Moonhowl, Bloodmaw and Thornhide"
+    ],
+    [
+     "Vampire Elder Trophy",
+     "Countess Maren, the Gorged One, Baba Rada and Mother Naamah"
+    ],
+    [
+     "Hunter Elder Trophy",
+     "Grandmaster Aldric, Witchfinder Kael, the Marshal, the Magister and the Nightblade Elder"
+    ],
+    [
+     "Steinar's Trophy",
+     "Steinar Unpaid"
+    ],
+    [
+     "Cinder Tyrant's Trophy",
+     "The Tyrant of the Nether"
+    ],
+    [
+     "Shepherd's Trophy",
+     "The Shepherd of the Void"
+    ],
+    [
+     "Seraph's Trophy",
+     "The Hollow Seraph"
+    ]
+   ]
+  },
+  {
+   "t": "items",
+   "ids": [
+    "crescent_armor_trim_smithing_template",
+    "talon_armor_trim_smithing_template",
+    "trophy_wolf",
+    "trophy_fang",
+    "trophy_hunter",
+    "trophy_draugr",
+    "trophy_cinder",
+    "trophy_void",
+    "trophy_seraph"
+   ]
+  }
+ ]
+}
