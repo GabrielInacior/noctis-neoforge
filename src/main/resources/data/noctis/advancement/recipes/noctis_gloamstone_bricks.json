@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:gloamstone_bricks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:limiar/chiseled_gloamstone_from_gloamstone_bricks_stonecutting",
+      "noctis:limiar/gloamstone_bricks_slab",
+      "noctis:limiar/gloamstone_bricks_slab_from_gloamstone_bricks_stonecutting",
+      "noctis:limiar/gloamstone_bricks_stairs",
+      "noctis:limiar/gloamstone_bricks_stairs_from_gloamstone_bricks_stonecutting",
+      "noctis:limiar/gloamstone_bricks_wall",
+      "noctis:limiar/gloamstone_bricks_wall_from_gloamstone_bricks_stonecutting"
+    ]
+  }
+}

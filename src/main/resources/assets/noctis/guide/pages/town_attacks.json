@@ -1,0 +1,72 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "No town is attacked because you walked into it. A host marches only for a war: a broken treaty, land, hunger, an old grudge, a crusade, a Nemesis sworn against someone, or a player the attacker hates. Nothing happens in the first twelve days of a world, at most two attacks run at once, and a town that has been through one is left alone for months."
+  },
+  {
+   "t": "h",
+   "text": "The warning"
+  },
+  {
+   "t": "p",
+   "text": "A messenger cries the ultimatum about a day and a half before the host even musters. Outriders look the town over, its bell rings and the host is shown on the **World** tab. Type `/noctis siege` to hear it again. The message carries the choices:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Stand with the town** or **join the attackers**.",
+    "**Warn them**, in the town: its guard grows and stands ready.",
+    "**Buy them off** with silver, in the town or at the host's home. They may refuse.",
+    "**Sabotage** the host's stores, at its home or beside its column. You may be seen.",
+    "Kill the outriders, cut the column on the road, or do nothing at all."
+   ]
+  },
+  {
+   "t": "h",
+   "text": "The end of it"
+  },
+  {
+   "t": "p",
+   "text": "If you are there, the last day is fought in waves in front of you; if not, strength decides. Either way it ends the same:"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Outcome",
+    "What is left"
+   ],
+   "rows": [
+    [
+     "Attackers crushed",
+     "The war turns against them, often into a truce"
+    ],
+    [
+     "Town held",
+     "A few guards fewer"
+    ],
+    [
+     "Held at a price",
+     "Dead, damage, dearer goods"
+    ],
+    [
+     "Town sacked",
+     "It burns, is abandoned or changes hands; people die and some are carried off"
+    ],
+    [
+     "Withdrawn",
+     "Nothing is lost"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Those who took part get a battle report and a share of silver. A sacked town sells less and dearer until it recovers. Its prisoners wait at the raiders' home: use them to set them free."
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Raiders never break or burn what you built unless the server turns it on. Operators set how often attacks come, or turn them off (`townRaids`, `raidFrequency` and the other `townRaid` options)."
+  }
+ ]
+}

@@ -371,6 +371,11 @@ public final class PactTest {
       test.succeed();
       return;
     }
+    if (System.getProperty("noctis.raidonly") != null) {
+      AssaultTest.run(test);
+      test.succeed();
+      return;
+    }
     if (System.getProperty("noctis.realmonly") != null) {
       RealmTest.run(test, test.makeMockServerPlayerInLevel());
       test.succeed();
@@ -531,10 +536,12 @@ public final class PactTest {
     NpcBrainTest.run(test, p);
     RaidTest.run(test, p);
     RealmTest.run(test, p);
+    AssaultTest.run(test);
     PerfBudget.run(test, p);
     NemesisTest.run(test, p);
     NemesisBodyTest.run(test, p);
     NemesisLifeTest.run(test, p);
+    NemesisLookTest.run(test, p);
     NemesisDepthTest.run(test, p);
     QuestTest.run(test, p);
     DialogueTest.run(test, p);
@@ -551,8 +558,10 @@ public final class PactTest {
     BookLootTest.run(test);
     OreTest.run(test);
     GearTest.run(test);
+    VerbsTest.run(test, p);
     NetworkTest.run(test);
     AtlasTest.run(test, p);
+    FixesTest.run(test);
     var blade = Foundry.item("eternal_vesper_blade").getDefaultInstance();
     test.assertTrue(Runes.sockets(blade) == 3, "Eternal sockets");
     test.assertTrue(Runes.sockets(Foundry.item("vesper_helmet").getDefaultInstance()) == 1, "Adept sockets");

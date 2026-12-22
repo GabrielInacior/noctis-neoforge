@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:orange_wool"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:salon/cinder_carpet",
+      "noctis:salon/cinder_rug_center",
+      "noctis:salon/cinder_rug_corner",
+      "noctis:salon/cinder_rug_edge"
+    ]
+  }
+}

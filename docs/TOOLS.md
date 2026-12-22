@@ -6,12 +6,17 @@
 - Preview scene: `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=ui3` walks every screen and HUD state (`Ui3Showcase.java`, never in the JAR). `run/ui3.txt` lists the passes, one a line: `tag width height guiScale language [groups]`. Shots are `run/screenshots/showcase_ui_<tag>_<name>.png`.
 - `tools/ui.py` no longer writes the old panel and HUD frame sheets.
 
+## Recipe book unlocks (22/12/2026)
+
+`python tools/recipe_unlocks.py` writes `data/noctis/advancement/recipes/*.json` from the recipe folder. Run it after any generator that adds or changes a recipe; `tools/check.py` fails when the files are out of date or when code awards an advancement that has no file.
+
 ## Progression layer (22/12/2026, branch wt/rpg2)
 
 - `python tools/prog_data.py` writes `src/main/resources/data/noctis/progression/{doctrines,glyphs,feats,meta}.json` and the 158 `noctis.prog.*` lines of en_us and pt_br from one table (`--check` validates counts and the Web point cap). Edit the numbers there, never in the JSON.
 - `python tools/prog_pt.py` writes the pt_br lines of the Path screen and its messages (the English text is the key, as in `atlas_pt.py`) and the Controls entry in all nine languages; run `tools/i18n.py` first.
 - `python tools/prog_sim.py` prints the calibration tables (every doctrine option against no doctrine per build, the 27 sets, the Paragon and resonance ceilings, Torment I to X); `--check` exits 1 on a problem, and `might_sim.py --check` runs it too.
 - `python tools/rpg_sim.py --depth` prints the 30 hour audit (hour by hour, dead zones, shared nodes, dominated builds, the three pacts, gear tiers); `--layer` includes the layer, `--depth-report` rewrites the generated block of docs/PROGRESSION.md.
+- Attacks on towns: `runGameTestServer -PnoctisRaidOnly` (only `AssaultTest`, with the year-long frequency report); captures with `runClient -PnoctisPreview -PnoctisShowcase=raids` (`RaidShowcase.java`, never in the JAR); Portuguese: `python tools/i18n_raids_pt.py`.
 - Preview scene: `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=path` (the Path screen, a level 100 and a level 55 character, GUI scales 1 to 3). Shots in `run/screenshots/showcase_path_*.png`.
 
 ## Story tools (22/12/2026, branch wt/story2)
@@ -1285,3 +1290,7 @@ Design in [GEAR.md](GEAR.md) section 3.1. `python tools/tex_armor_gear.py` write
 ## Hall of Oaths
 
 `python tools/hall_build.py [--render]` writes the whole Hall ([HALL](HALL.md)): templates, `plan.json` and, with `--render`, top views in `run/hall`. Run `python tools/prop_lint.py hall/` and `python tools/support_lint.py hall/` after it. Capture with `gradlew runClient -PnoctisPreview -PnoctisShowcase=hall [-PnoctisIds=core,cut,vesper,...]`.
+## Composed bodies (22/12/2026, branch wt/looks)
+
+- `python tools/nemesis_parts.py` writes `assets/noctis/nemesis/parts.json` and `textures/entity/nemesis_parts.png` (and `_glow`). Never edit those by hand. Weapons, faces, hair, garments, marks, trait items and the props of the named voices are all there; the voices themselves are the table in `CastLook.java`.
+- `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=looks > build/client.log`, then `python tools/nemesis_gallery.py build/client.log` writes `docs/gallery/looks-*.png` with each description beside its body.

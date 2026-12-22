@@ -12,7 +12,6 @@ final class FiendRenderer extends MobRenderer<Fiends.Fiend, FiendRenderer.State,
   FiendRenderer(EntityRendererProvider.Context context) {
     super(context, PactModel.CACHE.computeIfAbsent("nightwing_guard0", PactModel::load), .5f);
     addLayer(new RigGlow<>(this));
-    addLayer(new NemesisClient.Scars(this));
   }
 
   @Override
@@ -26,16 +25,18 @@ final class FiendRenderer extends MobRenderer<Fiends.Fiend, FiendRenderer.State,
     String rig = fiend.data().rig();
     state.rig = PactModel.class.getResource("/assets/noctis/rigs/" + rig + ".json") != null ? rig : "nightwing_guard" + (fiend.kind % 3);
     state.attackTime = fiend.getAttackAnim(partial);
+    state.own = NemesisModel.of(NemesisBody.look(fiend.getCustomName()));
+    if (state.own != null) state.rig = NemesisModel.ATLAS;
   }
 
   @Override
   public void submit(State state, com.mojang.blaze3d.vertex.PoseStack pose, net.minecraft.client.renderer.SubmitNodeCollector collector, net.minecraft.client.renderer.state.level.CameraRenderState camera) {
-    this.model = PactModel.CACHE.computeIfAbsent(state.rig, PactModel::load);
+    this.model = state.own != null ? state.own : PactModel.CACHE.computeIfAbsent(state.rig, PactModel::load);
     super.submit(state, pose, collector, camera);
   }
 
   @Override
   public Identifier getTextureLocation(State state) {
-    return PactModel.CACHE.computeIfAbsent(state.rig, PactModel::load).skin;
+    return state.own != null ? state.own.skin : PactModel.CACHE.computeIfAbsent(state.rig, PactModel::load).skin;
   }
 }

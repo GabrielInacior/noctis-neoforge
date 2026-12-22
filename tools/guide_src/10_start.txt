@@ -53,7 +53,7 @@ recipe: presa
 recipe: medalha
 !tip Not sure which one? Read [[pact_choice|the three pacts compared]] first. ¦ Em dúvida? Leia primeiro [[pact_choice|os três pactos comparados]].
 # Breaking a pact ¦ Desfazendo um pacto
-Sneak and use the Elixir of Oblivion to clear your pact, Blood XP, Blood Level, skills, seal, victories and key attunement. Clan standing is kept. ¦ Agache e use o Elixir do Esquecimento para apagar seu pacto, XP de Sangue, Nível de Sangue, habilidades, selo, vitórias e a sintonia da chave. A reputação com os clãs é mantida.
+Sneak and use the Elixir of Oblivion to clear your pact, Blood XP, Blood Level, skills, seal, victories, key attunement, art mastery, Renown, doctrines, glyphs, Paragon, Torment and feats. Clan standing is kept. ¦ Agache e use o Elixir do Esquecimento para apagar seu pacto, XP de Sangue, Nível de Sangue, habilidades, selo, vitórias, sintonia da chave, maestria das artes, Renome, doutrinas, glifos, Paragon, Tormento e façanhas. A reputação com os clãs é mantida.
 recipe: elixir
 
 @page pact_choice | cat=start | icon=ichor | see=pact_vampire,pact_werewolf,pact_hunter
@@ -100,7 +100,7 @@ summary: Every key the mod adds. All of them can be rebound in Controls, categor
 T| Key ¦ Tecla | Action ¦ Ação
 R| `K` | Pact menu (the Grimoire of your pact) ¦ Menu do pacto (o Grimório do seu pacto)
 R| `J` | Blood Web ¦ Teia de Sangue
-R| `L` | Art Library: equip arts and forms ¦ Biblioteca de Artes: equipe artes e formas
+R| `,` | Art Library: equip arts and forms ¦ Biblioteca de Artes: equipe artes e formas
 R| `H` | This Guide ¦ Este Guia
 R| `N` | Journal: your quests, and which of them you follow ¦ Diário: suas missões e quais delas você segue
 R| `M` | World map ¦ Mapa-múndi
@@ -110,7 +110,7 @@ R| Unbound ¦ Sem tecla | Follow or stop following the quest the HUD shows (bind
 R| `V` | Transform into your bound form ¦ Transformar-se na sua forma equipada
 R| `R` | Cast the selected art ¦ Lançar a arte selecionada
 R| `G` | Toggle scroll mode: choose the art with the mouse wheel ¦ Alternar o modo de rolagem: escolha a arte com a roda do mouse
-R| `X` | Quick wheel of the five equipped arts ¦ Roda rápida das cinco artes equipadas
+R| `Z` | Quick wheel of the five equipped arts ¦ Roda rápida das cinco artes equipadas
 R| Keypad `1` to `5` ¦ Teclado numérico, `1` a `5` | Cast equipped slot 1 to 5 directly ¦ Lançar diretamente o espaço equipado de 1 a 5
 R| `Tab` | Cycle tabs in Noctis menus ¦ Alternar abas nos menus de Noctis
 R| `Left` and `Right` ¦ `Esquerda` e `Direita` | Previous or next page in book menus ¦ Página anterior ou seguinte nos menus de livro
@@ -194,7 +194,7 @@ img: hud_vampire | The HUD of a vampire: the Blood bar under the hearts and the 
 - **Art slot:** the selected art, its cost and its cooldown. ¦ **Espaço de arte:** a arte selecionada, seu custo e sua recarga.
 - **Form counter:** while a form is on, the time that is left (or a symbol when mastery makes it endless). ¦ **Contador de forma:** com uma forma ativa, o tempo restante (ou um símbolo quando a maestria a torna infinita).
 - **Blood Level:** shown in the Blood Web and in your pact menu, with the XP to the next level. ¦ **Nível de Sangue:** mostrado na Teia de Sangue e no menu do pacto, com o XP para o próximo nível.
-img: quick_wheel | The quick wheel (`X`) shows the five equipped arts around the centre. ¦ A roda rápida (`X`) mostra as cinco artes equipadas ao redor do centro.
+img: quick_wheel | The quick wheel (`Z`) shows the five equipped arts around the centre. ¦ A roda rápida (`Z`) mostra as cinco artes equipadas ao redor do centro.
 Level-up messages tell you when a point waits in the Web, and a short line at each key level tells you what just opened. ¦ As mensagens de subida de nível avisam quando há um ponto na Teia, e uma linha curta em cada nível importante diz o que acabou de abrir.
 
 @page survival_basics | cat=start | icon=silver_brand | see=pact_vampire,pact_werewolf,pact_hunter

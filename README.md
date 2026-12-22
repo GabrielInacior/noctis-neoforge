@@ -28,7 +28,7 @@ Noctis turns Minecraft into a gothic RPG about blood, packs and orders. You bind
 1. Install NeoForge 26.1.2.130 for Minecraft 26.1.2, then put `noctis-0.3.2.jar` in the instance's `mods` folder. Keep one copy, and use the same file on the client and the server. There is no published release yet: build the JAR from source (see below).
 2. Start a **new world**. Back up older worlds first, and do not open a modded save without its dimension definitions.
 3. Press **K** to open the Grimoire and follow its Journey. Choose a pact by crafting and using its relic, then swear an Oath at the Hall of Oaths. Without an Oath your blood has no school: no form, no powers and no web.
-4. Controls (all rebindable under *Controls → Noctis*): **K** Grimoire, **J** Blood Web, **L** Art Library, **R** quick wheel, **V** form, **F5** to see your form, **F** and **R** inside the web to fit and recentre.
+4. Controls (all rebindable under *Controls → Noctis*): **K** Grimoire, **J** Blood Web, **,** Art Library, **Z** quick arts, **R** quick wheel, **V** form, **F5** to see your form, **F** and **R** inside the web to fit and recentre.
 
 | Pact | First relic | Survival |
 |---|---|---|
@@ -81,4 +81,12 @@ The JAR lands in `build/libs/noctis-0.3.2.jar`. Building uses the committed JSON
 
 ## Credits and license
 
-Noctis is an original project: its art, models, sounds and code are made for it, and no Minecraft asset is distributed in this repository. Minecraft is a trademark of Mojang Studios and Noctis is not affiliated with it. The mod metadata declares **All Rights Reserved**: the source is public so it can be read and followed, and no licence to reuse or redistribute it is granted. The NeoForge MDK template keeps its [original terms](TEMPLATE_LICENSE.txt).
+**Modpacks are welcome.** The [Noctis License](LICENSE) lets anyone put the unmodified mod in a modpack on any platform (reward programmes included), make add-ons, datapacks, resource packs, translations and compatibility mods ([what can be extended](docs/ADDONS.md)), and publish videos and screenshots. Everything else is reserved: no standalone reuploads and no forks passed off as Noctis. Credit is appreciated.
+
+Where the art comes from, plainly:
+
+- The code, models, sounds, structures and most textures were made for this project, much of it by generator scripts written with AI assistance.
+- The 19 ores of Gehena and the Limiar **reuse Minecraft's own ore vein pixels** on the realm's rock (16 of them copy the vanilla vein, 3 use the mod's own Overworld vein). Those pixels are Mojang's and the Noctis License does not cover them. The generator reads them from your own Minecraft client JAR.
+- **Some item icons are AI generated:** 107 non-equipment icons started as candidates from the OpenAI Images API and were cleaned onto the 16x16 grid by `tools/oai_icons.py` (the list is `tools/oai_picks.json`).
+
+Minecraft is a trademark of Mojang Studios and Noctis is not affiliated with it. The files from the NeoForge MDK template keep their [original terms](TEMPLATE_LICENSE.txt).

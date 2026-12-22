@@ -110,7 +110,7 @@ final class Diplomacy {
     sympathies(r, b, now);
     spies(r, b, now);
     mood(r, b, now);
-    wars(r, b, now);
+    wars(server, r, b, now);
     sieges(server, r, b, now);
     declare(r, b, now);
     pacts(r, b, now, day);
@@ -379,7 +379,7 @@ final class Diplomacy {
     for (int f = 0; f < F; f++) {
       var fc = r.fac[f];
       int besieged = 0;
-      for (var s : r.sieges) if (s.defender == f && s.phase >= Realm.INVEST) besieged++;
+      for (var s : r.sieges) if (s.defender == f && (s.phase == Realm.INVEST || s.phase == Realm.ASSAULT)) besieged++;
       int stronger = 0, worst = 0;
       for (int c = 0; c < F; c++) {
         if (c == f || gap(b, f, c) > REACH) continue;
@@ -521,7 +521,7 @@ final class Diplomacy {
 
   // ------------------------------------------------------------------ the war itself
 
-  private static void wars(Realm r, WorldBrain b, long now) {
+  private static void wars(MinecraftServer server, Realm r, WorldBrain b, long now) {
     for (int i = r.wars.size() - 1; i >= 0; i--) {
       var w = r.wars.get(i);
       var fa = b.factions[w.a];
@@ -537,7 +537,7 @@ final class Diplomacy {
       }
       long days = (now - w.start) / Realm.DAY;
       // a war that has a way to a town marches on it: one host at a time
-      if (days >= 1 && r.chance(30)) campaign(r, b, w, now);
+      if (days >= 1 && r.chance(Assaults.percent(30))) campaign(server, r, b, w, now);
       int end = 0; // 1 exhaustion, 2 attacker wins, 3 defender wins
       if (w.score >= 55) end = 2;
       else if (w.score <= -55) end = 3;
@@ -588,9 +588,16 @@ final class Diplomacy {
     return s.garrison + s.walls * 10 + s.tier * 6 + (s.supplies > 30 ? 6 : 0);
   }
 
-  /** Starts a siege for a war, at most one per war, from the aggressor's strongest nearby post to the target that costs the least. */
+  /**
+   * Opens an attack for a war, at most one per war, from the aggressor's strongest nearby post to the target that costs the
+   * least. The attack begins with an ultimatum; the gates that keep attacks rare are in {@link Assaults}.
+   */
   static void campaign(Realm r, WorldBrain b, Realm.War w, long now) {
-    if (r.sieges.size() >= Realm.MAX_SIEGES || r.parties.size() >= Realm.MAX_PARTIES - 6) return;
+    campaign(null, r, b, w, now);
+  }
+
+  static void campaign(MinecraftServer server, Realm r, WorldBrain b, Realm.War w, long now) {
+    if (!Assaults.mayOpen(r, w, now) || r.parties.size() >= Realm.MAX_PARTIES - 6) return;
     for (var s : r.sieges) if (w.id.equals(s.war)) return;
     if (live(b, w.b) <= LAST_HOLDS) return; // the last holds of a faction are bargained for, never stormed
     WorldBrain.Settlement from = null, target = null;
@@ -598,10 +605,11 @@ final class Diplomacy {
     for (var o : b.settlements.values()) {
       if (o.faction != w.a || o.garrison < 14 || o.state >= SState.BESIEGED.ordinal() && o.state != SState.OCCUPIED.ordinal()) continue;
       for (var t : b.settlements.values()) {
-        if (t.faction != w.b || t.dim != o.dim || t.state == SState.FALLEN.ordinal() || r.siegeOf(t.id) != null) continue;
+        if (t.faction != w.b || t.dim != o.dim || t.state == SState.FALLEN.ordinal() || r.siegeOf(t.id) != null || !Assaults.rested(server, r, b, t, now)) continue;
         double d = Math.hypot(o.x - t.x, o.z - t.z);
         if (d > REACH) continue;
-        double cost = d + defence(t) * 6 - o.tier * 20;
+        // a town that has been through it before is the last one a general picks
+        double cost = d + defence(t) * 6 - o.tier * 20 + (r.townCool.containsKey(t.id) ? REACH : 0);
         if (cost < best) {
           best = cost;
           from = o;
@@ -612,22 +620,7 @@ final class Diplomacy {
     if (from == null) return;
     int members = Math.clamp(from.garrison / 3, 4, 14);
     from.garrison -= members;
-    var s = new Realm.Siege();
-    s.war = w.id;
-    s.target = target.id;
-    s.attacker = w.a;
-    s.defender = w.b;
-    s.phase = Realm.MUSTER;
-    s.force = members * 12;
-    s.held = defence(target);
-    s.since = now;
-    s.party = null;
-    s.steps = 0;
-    s.origin = from.id;
-    r.sieges.add(s);
-    r.count(Realm.Stat.SIEGES);
-    r.write(now, Ch.SIEGE_OMEN, w.a, w.b, target, 0);
-    Gossip.start(r, Realm.W_WAR, w.a, w.b, 98, w.a, now);
+    Assaults.open(server, r, b, w, from, target, members * 12, defence(target), now);
   }
 
   private static WorldBrain.Settlement originOf(Realm r, WorldBrain b, Realm.Siege s) {
@@ -661,6 +654,17 @@ final class Diplomacy {
       }
       s.steps++;
       switch (s.phase) {
+        case Realm.ULTIMATUM -> {
+          if (s.steps >= Assaults.warningSteps()) {
+            s.phase = Realm.MUSTER;
+            s.steps = 0;
+            r.write(now, Ch.SIEGE_OMEN, s.attacker, s.defender, t, 0);
+          }
+        }
+        case Realm.ASSAULT -> {
+          // the fight is run by the server tick; if it never is (no server, or a restart far away) the books close it
+          if (server == null || s.steps > 20) Assaults.settle(r, b, s, w, t, Assaults.roll(r, s, w, t), now);
+        }
         case Realm.MUSTER -> {
           if (s.steps >= 6) {
             var from = originOf(r, b, s);
@@ -696,13 +700,13 @@ final class Diplomacy {
           int hit = Math.max(0, (attack - defence(t) / 2) / 20);
           if (t.garrison > 2 && r.rnd(3) == 0) t.garrison = Math.max(2, t.garrison - Math.max(1, hit / 4));
           s.force = Math.max(0, s.force - Math.max(1, defence(t) / 40));
-          s.held = defence(t);
+          s.held = Assaults.defence(s, t);
           if (s.force < 8) {
             breakSiege(r, b, s, now, "broke");
             continue;
           }
           int need = 24 + 3 * t.tier;
-          if (s.steps >= need) assault(server, r, b, s, w, t, now);
+          if (s.steps >= need) Assaults.due(server, r, b, s, w, t, need, now);
         }
         default -> {}
       }
@@ -777,80 +781,12 @@ final class Diplomacy {
       w.score = Math.max(-100, w.score - 18);
       w.battles++;
     }
-    if (t != null && !"peace".equals(how) && !"gone".equals(how) && !"relieved".equals(how)) r.write(now, Ch.SIEGE_BROKEN, s.attacker, s.defender, t, 0);
-    r.setDirty();
-  }
-
-  private static void assault(MinecraftServer server, Realm r, WorldBrain b, Realm.Siege s, Realm.War w, WorldBrain.Settlement t, long now) {
-    int attack = s.force, defend = defence(t);
-    double odds = attack / (double) Math.max(1, attack + defend) + (w.goal == PURGE ? 0.05 : 0);
-    boolean win = r.unit() < Math.clamp(odds * 1.15 - 0.1, 0.05, 0.9);
-    w.battles++;
-    var party = Parties.byId(r, s.party);
-    var from = originOf(r, b, s);
-    int survivors = party == null ? 3 : Math.max(1, party.members * (win ? 3 : 1) / 4);
-    if (win) {
-      r.count(Realm.Stat.FALLS);
-      var hold = r.hold(t);
-      var fa = b.factions[s.attacker];
-      int old = t.faction;
-      switch (w.goal) {
-        case PLUNDER -> {
-          if (hold != null) for (int g = 0; g < G; g++) {
-            Economy.add(fa, g, Math.round(hold.stock[g] * 0.8f));
-            hold.stock[g] *= 0.2f;
-          }
-          t.state = SState.BURNING.ordinal();
-          t.garrison = Math.max(3, t.garrison / 3);
-          if (hold != null) {
-            hold.damage = 3;
-            hold.raided = now;
-          }
-          r.write(now, Ch.SIEGE_FELL, s.attacker, old, t, 0);
-        }
-        case PURGE -> {
-          t.state = SState.FALLEN.ordinal();
-          t.garrison = 0;
-          if (hold != null) {
-            hold.damage = 3;
-            hold.raided = now;
-            for (int g = 0; g < G; g++) hold.stock[g] = 0;
-          }
-          Economy.add(fa, Realm.RELICS, 2 + t.tier);
-          r.write(now, Ch.INQUISITION, s.attacker, old, t, 0);
-        }
-        default -> {
-          // the town is taken: it belongs to the attacker now, and remembers who it was
-          t.faction = s.attacker;
-          t.state = SState.OCCUPIED.ordinal();
-          t.garrison = Math.max(4, survivors * 2);
-          if (hold != null) {
-            hold.occupier = old;
-            hold.raided = now;
-            hold.damage = Math.max(hold.damage, 1);
-            hold.unrest = 60;
-          }
-          b.claim(t.dim, t.x, t.z, s.attacker, now);
-          r.write(now, Ch.SIEGE_FELL, s.attacker, old, t, 0);
-          r.fac[old].grief[s.attacker] = Math.min(100, r.fac[old].grief[s.attacker] + 25);
-        }
-      }
-      w.score = Math.min(100, w.score + 32);
-      r.fac[s.attacker].hope = Math.min(95, r.fac[s.attacker].hope + 8);
-      r.fac[old].fear = Math.min(100, r.fac[old].fear + 12);
-      b.setDirty();
-    } else {
-      r.write(now, Ch.SIEGE_BROKEN, s.attacker, s.defender, t, 0);
-      w.score = Math.max(-100, w.score - 16);
-      t.garrison = Math.max(3, t.garrison - 2);
-      if (t.state == SState.BESIEGED.ordinal()) t.state = SState.STRAINED.ordinal();
+    // however it ended (paid, ambushed, a peace, the town already changed hands), whoever was told hears that it is over
+    if (t != null) Assaults.withdrawn(r, b, s, t, now);
+    else {
+      r.strays.addAll(s.foes);
+      r.strays.addAll(s.guards);
     }
-    r.sieges.remove(s);
-    if (party != null) {
-      party.gone = true;
-      if (!r.inParties) r.parties.remove(party);
-    }
-    if (from != null && from.faction == s.attacker) from.garrison = Math.min(100, from.garrison + survivors / 2);
     r.setDirty();
   }
 

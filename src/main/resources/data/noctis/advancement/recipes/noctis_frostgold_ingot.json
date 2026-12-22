@@ -1,0 +1,37 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:frostgold_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:gear/frostgold_axe",
+      "noctis:gear/frostgold_block",
+      "noctis:gear/frostgold_boots",
+      "noctis:gear/frostgold_chestplate",
+      "noctis:gear/frostgold_helmet",
+      "noctis:gear/frostgold_hoe",
+      "noctis:gear/frostgold_leggings",
+      "noctis:gear/frostgold_nugget_from_frostgold_ingot",
+      "noctis:gear/frostgold_pickaxe",
+      "noctis:gear/frostgold_plating",
+      "noctis:gear/frostgold_shovel",
+      "noctis:smelting/gold_ingot_from_blasting_frostgold_ingot",
+      "noctis:smelting/gold_ingot_from_smelting_frostgold_ingot"
+    ]
+  }
+}

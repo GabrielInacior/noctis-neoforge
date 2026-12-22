@@ -14,7 +14,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 
-final class PactModel extends EntityModel<HumanoidRenderState> {
+class PactModel extends EntityModel<HumanoidRenderState> {
   record Bone(String name, String parent, float[] pivot, float[][] boxes) {}
 
   record Track(String bone, String clip, float duration, float[][] keys) {}

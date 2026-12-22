@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:spirit_quartz"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:bloodmaw_lantern",
+      "noctis:initiate_bloodmaw_blade",
+      "noctis:initiate_bloodmaw_boots",
+      "noctis:initiate_bloodmaw_chestplate",
+      "noctis:initiate_bloodmaw_helmet",
+      "noctis:initiate_bloodmaw_leggings"
+    ]
+  }
+}

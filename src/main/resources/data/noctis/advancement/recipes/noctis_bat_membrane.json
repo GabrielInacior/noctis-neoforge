@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:bat_membrane"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:gear/batskin_boots",
+      "noctis:gear/batskin_chestplate",
+      "noctis:gear/batskin_helmet",
+      "noctis:gear/batskin_leggings",
+      "noctis:gear/batskin_quiver",
+      "noctis:gear/hidewrights_kit",
+      "noctis:gear/membrane_charm",
+      "noctis:gear/nightsight_tonic"
+    ]
+  }
+}

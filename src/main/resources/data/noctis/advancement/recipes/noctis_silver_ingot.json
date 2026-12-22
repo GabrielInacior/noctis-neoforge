@@ -1,0 +1,41 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:silver_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:gear/crescent_armor_trim_smithing_template",
+      "noctis:gear/moon_farglass",
+      "noctis:gear/silver_axe",
+      "noctis:gear/silver_boots",
+      "noctis:gear/silver_chestplate",
+      "noctis:gear/silver_dust",
+      "noctis:gear/silver_helmet",
+      "noctis:gear/silver_hoe",
+      "noctis:gear/silver_leggings",
+      "noctis:gear/silver_pickaxe",
+      "noctis:gear/silver_plating",
+      "noctis:gear/silver_shears",
+      "noctis:gear/silver_shovel",
+      "noctis:salon/dawn_hanging_sign",
+      "noctis:silver_block",
+      "noctis:silver_brand_from_silver",
+      "noctis:silver_nugget_from_silver_ingot"
+    ]
+  }
+}

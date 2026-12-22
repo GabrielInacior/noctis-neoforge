@@ -49,6 +49,7 @@ final class RaidTest {
     try {
       Raids.override = true;
       RaidForces.RING = 16;
+      Assaults.griefOverride = true;
       tables();
       gating(test);
       trigger(test);
@@ -72,6 +73,7 @@ final class RaidTest {
     } finally {
       Raids.override = null;
       RaidForces.RING = ring;
+      Assaults.griefOverride = null;
       cleanup(test);
       WorldBrain.get(s).reset();
       Raids.book(s).reset();

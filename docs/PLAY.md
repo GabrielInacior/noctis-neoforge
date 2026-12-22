@@ -10,7 +10,7 @@ A boss lair signals its awakening with a shrinking particle ring. All eligible p
 
 ## Arts of another bloodline
 
-Scholars of other houses sell Art Scrolls. Earn standing with the house, then ask a scholar to see its wares. If it has nothing for you yet, it says what is missing. Right-click a scroll to read it and open the Art Library (**L**): the art waits under Foreign arts. It binds and casts like your own, for half again as much energy and a third longer cooldown. An Elixir of Oblivion makes you forget it.
+Scholars of other houses sell Art Scrolls. Earn standing with the house, then ask a scholar to see its wares. If it has nothing for you yet, it says what is missing. Right-click a scroll to read it and open the Art Library (the Arts tab of the Pact Menu, **K**): the art waits under Foreign arts. It binds and casts like your own, for half again as much energy and a third longer cooldown. An Elixir of Oblivion makes you forget it.
 
 ## Building with glass
 

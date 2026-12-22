@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:bloodmaw_bricks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:bloodmaw_brazier",
+      "noctis:bloodmaw_brick_slab",
+      "noctis:bloodmaw_brick_stairs",
+      "noctis:bloodmaw_crest",
+      "noctis:bloodmaw_inlay",
+      "noctis:bloodmaw_pinnacle"
+    ]
+  }
+}

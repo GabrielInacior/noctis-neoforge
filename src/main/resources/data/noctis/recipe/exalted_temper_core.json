@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "T": "noctis:exalted_upgrade_template",
+    "V": "noctis:vermilion_ingot",
+    "H": "noctis:cinder_heart"
+  },
+  "pattern": [
+    " V ",
+    "HTH",
+    " V "
+  ],
+  "result": {
+    "id": "noctis:exalted_temper_core"
+  }
+}

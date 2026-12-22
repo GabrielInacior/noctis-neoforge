@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:strigoi_bricks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:strigoi_brazier",
+      "noctis:strigoi_brick_slab",
+      "noctis:strigoi_brick_stairs",
+      "noctis:strigoi_crest",
+      "noctis:strigoi_inlay",
+      "noctis:strigoi_pinnacle"
+    ]
+  }
+}

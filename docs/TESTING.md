@@ -14,6 +14,15 @@ Implemented and checked by machine: generator walk and floating checks, `support
 - [ ] First entry right after a server start on a slow machine (the Hall may still be placing).
 - [ ] The Vault door at the centre seal, and the Vault's way back.
 - [ ] Frame rate in the rotunda looking down a wing.
+## Nemesis and named voice bodies (22/12/2026, branch wt/looks)
+
+- **Implemented and passing, GameTest** (`NemesisLookTest`, inside `pactos`): every composed part exists and is painted, all thirty weapons have a model, 20000 random looks wear what they claim, the look survives the name, a glaive reaches further, every named voice has a distinct body.
+- **Observed, preview client** (`-PnoctisShowcase=looks`): thirty weapon cases, all marks front and back, mid-blows, the thirty-two voices, the dossier portrait.
+- **Inferred, not observed:** frame cost with many Nemeses at once (meshes are cached; not measured), animation while walking and fighting at speed.
+- [ ] Fight one of each grip: the blow reads and the longer reach feels fair.
+- [ ] Meet Wenna on a first night: the name plate shows and she walks and talks as before.
+- [ ] Invisibility, glowing outline and F3+B hitboxes on a Nemesis and on Wenna.
+- [ ] A crowded raid with several Nemeses: frame time.
 
 ## UI design system (22/12/2026, branch wt/ui3)
 
@@ -40,6 +49,22 @@ Implemented and checked by machine: generator walk and floating checks, `support
 - [ ] Limiar (Blood Level 20, after the lamp's flame there): stand quietly; the Ferryman asks for glass; carry 4 amethyst shards; hold the ford (3 waves); die once and check it returns.
 - [ ] Gehena (55): the ledger question, the collectors, the golden apple, the Steward.
 - [ ] Talk to Dawn residents after saving the ferry or hiding deserters: some greetings mention it; prices move.
+## Audit fixes (22/12/2026, branch wt/fixes1)
+
+- **Implemented and passing, GameTest:** `FixesTest` (inside `pactos`): a torch-lit room spawns no Noctis monster and a dark one does; no form key survives a death clone; `vharn`, `nyx`, `blood_50` load; every Noctis recipe has an unlock; a lair survives the waking of its boss and an abandoned boss heals in full; the Elixir clears Blood Level, the progression layer, mastery and forms.
+- **Reproduced before the fix:** the same test against the previous code (the light, death, advancement, recipe, lair and Elixir parts).
+- **Not observed (needs a person):**
+- [ ] New world, mortal, first three nights: a few zombies, archers and bats of Noctis, no Grave Champion, Grave Herald or Feral Brute near spawn; a torch-lit house and a village stay clear; nothing spawns under trees by day.
+- [ ] After day 12, or far from spawn: the full roster appears.
+- [ ] Die in an innate form, in Bat Form and in an art form: the respawned body is normal and cannot fly.
+- [ ] Pick up an ingot, a garlic and a silver item: the matching recipes appear in the green book, not all of them at once.
+- [ ] Wake a lair boss, run 60 blocks away: it stays; come back after 20 seconds: full health. Stand on a pillar: a warning, then it drags you down. Shoot from outside the arena: no damage.
+- [ ] `/kill` a lair boss: the lair wakes it again about two minutes later. Kill it yourself: it does not.
+- [ ] Kill Nyx over the void: the Void Eye is in your inventory.
+- [ ] A night hunter still follows you.
+- [ ] Controls screen: no red conflict on the Art Library (`,`) or Quick Arts (`Z`).
+- [ ] Drink the Elixir at a high level: Blood Level 1, the Path screen empty, no leftover bonus hearts or speed.
+- [ ] Put the JAR in a launcher: the mod list shows the new licence text.
 
 ## Final optimization round (22/12/2026, branch wt/opt3)
 
@@ -2017,3 +2042,33 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] In a client, find a Limiar and a Gehena area by flying: the terrain, strata bands in the Glass Cliffs and the cavern floors look the same as before (the rewrite is proved equal block by block in `surface_balance.py`, not seen).
 - [ ] With two players near each other, one a vampire: the other sees the form at once on joining and after a dimension change; the HUD bars still move when energy changes; the Nemesis plate still appears, updates when the fight changes it, and clears when you walk away.
 - [ ] With the harness off, check the game log has no `[Perf]` lines.
+
+## Verbs, Guard spoke, Trials, tempering, grafts (22/12/2026, branch wt/verbs)
+
+Automated (VerbsTest inside the required test): every verb's trigger and effect on live zombies; all nine glyphs; Guard spoke formulas; temper stages, sockets, attributes and recipes; graft offer/take/drop; the three trials' wards and victory; the three Ultimate Arts.
+
+For a person, in game (none observed yet):
+
+- [ ] Swear a tier II and a tier III doctrine on each pact; the card shows the verb line, chat explains it.
+- [ ] Sprint and tap sneak: Night Step, Apex Pounce, Trip Charge fire and feel reliable; no accidental triggers when stopping.
+- [ ] Stances: Moonwell and Vigil start when still, stop on a step.
+- [ ] Telegraphs (overlay line, sound, particles) are readable and not noisy in a long fight.
+- [ ] Order: alternate sword and crossbow; the smite arrives.
+- [ ] Refuse Death against a boss blow; the 90 s rest is respected.
+- [ ] Guard build against a caster boss: Grit message and sound at five stacks.
+- [ ] Each Capstone Trial at 90, 95, 100: ring, slam warning, pact mechanic, death and leaving fail it, the champion's health feels right.
+- [ ] Sneak and swap hands fires the Ultimate Art and does not swap items.
+- [ ] Temper a sword and a chestplate on an anvil; enchantments kept; sockets accept runes.
+- [ ] Kill a Nemesis; click a graft line; clan members hit harder.
+- [ ] Two players on a dedicated server: verbs, trials and grafts never cross players.
+## Attacks on towns (22/12/2026, branch wt/raids)
+
+Automated: `AssaultTest` (arrival repro, gates, choices, four outcomes, recovery, prisoners, live fight, block safety, a year on three seeds). By a person:
+
+- [ ] New world: visit towns by day and night for several days; nobody is attacked.
+- [ ] Past day 12, wait near a town (or speed time) for an ultimatum: the cause, the days left and the five buttons read well; `/noctis siege` repeats them.
+- [ ] Click each choice in its right and wrong place; sabotage and pay say what happened.
+- [ ] Stay in the town through the assault on each side: waves, guards, no hunting by your own side, the report and the silver.
+- [ ] Ignore one: the report arrives later, the town is changed (banner, burnt or occupied, prices), prisoners can be freed at the raiders' home, and the town recovers over days.
+- [ ] Leave in the middle of a fight, and quit and reload during one: no stray attackers remain.
+- [ ] With a claim mod or `mobGriefing false` and `raidGriefing true`: nothing protected is broken.

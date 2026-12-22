@@ -42,6 +42,10 @@ final class Showcase {
       PerfShowcase.tick(mc, time);
       return;
     }
+    if (mode.equals("looks")) {
+      LookShowcase.tick(mc, time);
+      return;
+    }
     if (mode.equals("nemesis2")) {
       Nemesis2Showcase.tick(mc, time);
       return;
@@ -52,6 +56,10 @@ final class Showcase {
     }
     if (mode.equals("nemesis")) {
       NemesisShowcase.tick(mc, time);
+      return;
+    }
+    if (mode.equals("raids")) {
+      RaidShowcase.tick(mc, time);
       return;
     }
     if (mode.equals("realm")) {
@@ -98,6 +106,7 @@ final class Showcase {
     else if (mode.equals("might")) MightShowcase.tick(mc, time);
     else if (mode.equals("path")) PathShowcase.tick(mc, time);
     else if (mode.equals("ui3")) Ui3Showcase.tick(mc, time);
+    else if (mode.equals("verbs")) VerbsShowcase.tick(mc, time);
     else if (mode.equals("traits")) traits(mc, time);
     else if (mode.equals("sky")) SkyShowcase.sky(mc, time);
     else if (mode.equals("hud")) hud(mc, time);

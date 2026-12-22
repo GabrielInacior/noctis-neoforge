@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:lilin_bricks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:lilin_brazier",
+      "noctis:lilin_brick_slab",
+      "noctis:lilin_brick_stairs",
+      "noctis:lilin_crest",
+      "noctis:lilin_inlay",
+      "noctis:lilin_pinnacle"
+    ]
+  }
+}

@@ -97,7 +97,7 @@ final class NemesisBodyTest {
     n.scars = 2;
     var look = NemesisBody.look(NemesisBody.title(n));
     check(look != null, "a Nemesis name carries its look");
-    if (look != null) check(look[0] == 0 && look[1] == 4 && look[2] == 2 && look[3] == (n.seed & 0xffff) && look[4] == 0b101, "the look is faction, rank, scars, seed and traits");
+    if (look != null) check(look[0] == 0 && look[1] == 4 && look[2] == 2 && look[3] == NemesisLook.seed(n) && (look[3] & 0xffff) == (n.seed & 0xffff) && look[4] == 0b101, "the look is faction, rank, scars, seed and traits");
     check(NemesisBody.look(net.minecraft.network.chat.Component.literal("Bob")) == null, "an ordinary name has no look");
     check(NemesisBody.look(net.minecraft.network.chat.Component.literal("x").withStyle(s -> s.withInsertion(NemesisBody.INSERT + "1:nope"))) == null, "a damaged look is no look");
     for (int rank = 1; rank <= 6; rank++) {

@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:ichor"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:armory/dawn_pavise",
+      "noctis:armory/vesper_aegis",
+      "noctis:blank_rune",
+      "noctis:cinder_charm",
+      "noctis:pact_altar",
+      "noctis:runeforge",
+      "noctis:veilglass_lens"
+    ]
+  }
+}
