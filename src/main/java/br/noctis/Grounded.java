@@ -261,7 +261,7 @@ final class Grounded extends Structure {
     return false;
   }
 
-  static final int MAX_PAD = 16, TERRACE = 2;
+  static final int MAX_PAD = 16, TERRACE = 2, DROWNED = 70; // max_wet from here up: built to stand in the water
   static final double APRON_SLOPE = 1.4;
 
   /** Template layers round the floor that make a column part of the building at ground level. */
@@ -447,6 +447,8 @@ final class Grounded extends Structure {
     int[] sorted = tops.clone();
     java.util.Arrays.sort(sorted);
     int floor = sorted[Math.min(n - 1, Math.max(0, Math.round(rules.quantile() * (n - 1))))];
+    // a wet site is floored at the water line (piers go down to the bed), unless the structure is meant to stand drowned
+    if (wet * 10 > n && floor < sea - 1 && rules.maxWet() < DROWNED) floor = sea - 1;
     int shift = floor - floor0;
     int[] fills = new int[n], cuts = new int[n];
     for (int k = 0; k < n; k++) {
@@ -626,7 +628,7 @@ final class Grounded extends Structure {
       if (mat.getBlock() instanceof net.minecraft.world.level.block.FallingBlock) mat = fb;
       for (int y = bottom - 1, n = 0; y >= minY && n < depth; y--, n++) {
         pos.set(x, y, z);
-        if (solid(level.getBlockState(pos))) break;
+        if (earth(level.getBlockState(pos))) break; // a trunk or a canopy already grown under the floor is not a foundation
         level.setBlock(pos, mat, 2);
       }
     }

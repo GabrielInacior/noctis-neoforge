@@ -12,7 +12,7 @@
   "terrain_adaptation": "none",
   "use_expansion_hack": false,
   "start_height": {
-    "absolute": 12
+    "absolute": 23
   },
   "liquid_settings": "ignore_waterlogging",
   "ground": {

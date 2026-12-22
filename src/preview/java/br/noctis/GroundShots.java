@@ -26,11 +26,12 @@ final class GroundShots {
   private GroundShots() {}
 
   static final List<JsonObject> LIST = new ArrayList<>();
-  static final int SETTLE = 150, VIEW = 70;
+  static final int SETTLE = 150, VIEW = 150;
   static int views;
 
   static void tick(Minecraft mc, int time) {
     mc.options.hideGui = true;
+    mc.options.renderDistance().set(16);
     if (LIST.isEmpty()) {
       try {
         for (String l : Files.readAllLines(Path.of(System.getenv("NOCTIS_GROUND")))) if (l.startsWith("{")) LIST.add(JsonParser.parseString(l).getAsJsonObject());
@@ -64,7 +65,7 @@ final class GroundShots {
         level.getChunk(chunk.get(0).getAsInt(), chunk.get(1).getAsInt(), ChunkStatus.FULL);
         double cx = (x0 + x1 + 1) / 2.0, cz = (z0 + z1 + 1) / 2.0;
         double wide = Math.max(x1 - x0, z1 - z0);
-        double dist = Math.min(wide * 0.62 + 22, 120);
+        double dist = Math.min(wide * 0.62 + 22, level.dimensionType().hasCeiling() ? 42 : 90);
         double bearing = view == 0 ? 35 : view == 1 ? 215 : 125;
         double px = cx + Math.cos(Math.toRadians(bearing)) * dist, pz = cz + Math.sin(Math.toRadians(bearing)) * dist;
         level.getChunk((int) Math.floor(px) >> 4, (int) Math.floor(pz) >> 4, ChunkStatus.FULL);
@@ -74,6 +75,8 @@ final class GroundShots {
         // low: about the height of the floor, so a gap under the walls is visible
         double py = view == 2 ? floor + dist * 0.8 : Math.max(floor + 5, ground + 2);
         if (roof) py = floor + 8;
+        // a hill between the camera and the walls hides everything: climb until the near part of the line is clear
+        for (int tries = 0; tries < 22 && blocked(level, px, py, pz, cx, ty, cz); tries++) py += 4;
         double dx = cx - px, dz = cz - pz, hd = Math.hypot(dx, dz);
         float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz)), pitch = (float) Math.toDegrees(Math.atan2(py - ty, hd));
         p.teleportTo(level, px, py - 1.6, pz, Set.of(), yaw, pitch, true);
@@ -82,6 +85,13 @@ final class GroundShots {
     if (ph >= SETTLE && (ph - SETTLE) % VIEW == VIEW - 5 || view == 0 && ph == SETTLE - 2) {
       if (ph != SETTLE - 2) Showcase.shot(mc, "ground_" + id + "_" + view);
     }
+  }
+
+  static boolean blocked(net.minecraft.server.level.ServerLevel level, double px, double py, double pz, double tx, double ty, double tz) {
+    for (double t = 0; t < 0.6; t += 0.02)
+      if (level.getBlockState(BlockPos.containing(px + (tx - px) * t, py + (ty - py) * t, pz + (tz - pz) * t)).isSolid()
+          || level.getBlockState(BlockPos.containing(px + (tx - px) * t, py + (ty - py) * t, pz + (tz - pz) * t)).is(net.minecraft.tags.BlockTags.LEAVES)) return true;
+    return false;
   }
 
   static String dim(String d) {

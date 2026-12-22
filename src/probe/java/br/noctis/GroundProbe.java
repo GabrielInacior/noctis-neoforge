@@ -393,7 +393,7 @@ final class GroundProbe {
         if (x != walk.minX() && x != walk.maxX() && z != walk.minZ() && z != walk.maxZ()) continue;
         for (int y = Math.min(walk.maxY(), floorY + 30); y >= walk.minY(); y--) {
           BlockPos p = new BlockPos(x, y, z);
-          if (stands(level, p)) {
+          if (stands(level, p) && !vegetation(level.getBlockState(p.below()))) {
             seen.add(p);
             q.add(p);
             break;
