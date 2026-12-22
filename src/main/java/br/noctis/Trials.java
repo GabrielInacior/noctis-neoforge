@@ -32,7 +32,10 @@ final class Trials {
 
   static final String TAG = "noctis_trial", PENDING = "trialPending", NEXT = "trialAt";
   static final int RANGE = 56;
-  static final long LIMIT = 6000, AGAIN = 1200;
+  static final long LIMIT = 6000, AGAIN = 1200, SOON = 600;
+  static final String FROM = "trialFrom";
+  /** The road trials meet the player on the way: this far from where they were asked for. */
+  static final int ROAD = 48;
 
   record Foe(EntityType<? extends Mob> type, String name, int count, double health) {}
 
@@ -92,7 +95,13 @@ final class Trials {
     var t = all().get(id);
     if (t == null || won(p, id)) return;
     Noctis.data(p).putString(PENDING, id);
-    if (inPlace(p, t)) start(p, t, p.blockPosition());
+    // the first night is staged around its mentor; the others come later, when the player has gone on
+    if (id.equals("prologue")) {
+      if (inPlace(p, t)) start(p, t, p.blockPosition());
+    } else {
+      p.getPersistentData().putLong(NEXT, p.level().getGameTime() + SOON);
+      p.getPersistentData().putLong(FROM, p.blockPosition().asLong());
+    }
   }
 
   static boolean won(ServerPlayer p, String id) {
@@ -135,6 +144,7 @@ final class Trials {
         Noctis.data(p).remove(PENDING);
         return;
       }
+      if (id.equals("crd_collectors") && BlockPos.of(p.getPersistentData().getLongOr(FROM, 0L)).distSqr(p.blockPosition()) < ROAD * ROAD) return;
       if (inPlace(p, t) && p.isAlive() && !p.isSpectator() && !SceneTalk.busy(p) && SceneTalk.calm(p)) start(p, t, p.blockPosition());
       return;
     }
@@ -169,7 +179,7 @@ final class Trials {
       for (int k = 0; k < f.count(); k++, i++) {
         var m = f.type().create(l, EntitySpawnReason.EVENT);
         if (m == null) continue;
-        double a = turn + Math.PI * 2 * i / total, d = 8 + rng.nextInt(3);
+        double a = turn + Math.PI * 2 * i / total, d = 14 + rng.nextInt(5);
         var at = ground(l, r.center.offset((int) Math.round(Math.cos(a) * d), 0, (int) Math.round(Math.sin(a) * d)), r.center);
         m.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5, rng.nextFloat() * 360, 0);
         m.addTag(TAG);
@@ -199,7 +209,7 @@ final class Trials {
     return fallback;
   }
 
-  private static void win(ServerPlayer p, Run r) {
+  static void win(ServerPlayer p, Run r) {
     RUNS.remove(p.getUUID());
     Noctis.data(p).remove(PENDING);
     var s = Quests.server(p);

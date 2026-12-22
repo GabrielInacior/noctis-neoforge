@@ -7,10 +7,9 @@
   {
    "t": "ul",
    "items": [
-    "Coins you pick up go straight into your **wallet**; opening a counter pays in any you still carry.",
-    "Coins from chests: use them to pay them in; sneak and use to pay in every coin you carry.",
+    "Coins go straight into your **wallet**, whether you pick them up or take them from a chest. There is nothing to carry.",
     "`/noctis money` tells you the balance. The wallet survives death.",
-    "To take coins out, click the wallet at a counter (or press W), or use `/noctis money withdraw`."
+    "`/noctis money pay <player> <amount>` hands pennies to another player."
    ]
   },
   {

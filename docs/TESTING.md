@@ -13,6 +13,39 @@
 - [ ] A dedicated server with two players in two towns: tick time.
 - [ ] Known failing now and then, from the commerce code already in main: `TradeTest` "profit" (a different item each time; it failed in 3 of the runs made here and passed in the last ones).
 
+## Targeted quests and open searches (22/12/2026, branch wt/hunts)
+
+- **Implemented and passing, GameTest** (`HuntTest`, inside `pactos`): every quest template is driven to completion; an open cull summons and marks nothing and counts any kill; a nest raises nothing at acceptance, waits for night, rises once on arrival, keeps progress, gathers again and is cleared on abandon; every creature a cull may name spawns in some biome; a lost relic returns.
+- **Not observed:** nothing was seen in a client. Sites in real terrain (cliffs, forests, Gehena, the Limiar) were not inspected.
+- [ ] Take a nest: walk to the mark, see the smoke, check nothing pops into view; repeat looking straight at the camp from a hill.
+- [ ] A nest in the Overworld by day says they stir after dark; wait and see them.
+- [ ] Hunt and relic in Gehena and the Limiar: the site is reachable and something rises there.
+- [ ] Quit and reload with a pack alive; die near it; finish from far away.
+- [ ] Two players with nests at once.
+- [ ] The offer text and journal lines fit their panels in en_us and pt_br at scale 3.
+- [ ] Lantern vigil and the collectors on the road start at a sensible moment.
+## The Road of Realms (22/12/2026, branch wt/realms2)
+
+- **Automated:** `RoadTest` (GameTest) and `tools/road_check.py` (in `check.py`).
+- **Observed in a client:** nothing.
+- **Not observed (needs a person):**
+- [ ] First crossing of each realm with each pact: title and subtitle readable at 854x480, pt_br too.
+- [ ] Journal: the road chapter first, legible with all eight steps; the Atlas entry beside the story.
+- [ ] Vharn's heart with no Sovereign fallen: message, heart kept; after a Sovereign, the key attunes.
+- [ ] Craft Profane Obsidian with Mirror Silver and open a gate.
+- [ ] Tithe: is 10 to 12 kills a day a fair return trip in each realm.
+## Title screen (22/12/2026, branch wt/title)
+
+- **Observed, preview client** (`-PnoctisShowcase=title`): 854x480 (GUI 2), 1280x720 (GUI 1, 3), 1920x1080 (GUI 2, 3, 4), 2560x1080 (GUI 4), mouse at two corners, a forced lightning strike, the Options screen (blurred scene), the toggle off.
+- **Measured:** about 0.2 to 0.3 ms of CPU a frame to build the scene (development client, one machine). GPU time was not measured. Frames stay at the 60 the game caps menus to.
+- **Not observed (needs a person):**
+- [ ] Watch the title for a minute: motion, flicker and lightning feel calm, nothing shimmers.
+- [ ] Cold start: the fade from the Mojang loading screen looks right.
+- [ ] Options, Singleplayer, Multiplayer, Mods and back; change language and resource packs on the way.
+- [ ] `titleScene = false` gives the plain Minecraft title.
+- [ ] Ultrawide beyond 21:9 and 4:3 windows (only the maths covers them).
+- [ ] With other mods that add title buttons or their own title screen.
+
 ## Keys and menu flow (22/12/2026, branch wt/ui3)
 
 - **Automated:** `PactTest.menus` (the gate for every screen, pact and bloodline).
@@ -53,31 +86,30 @@
 - [ ] Meet Wenna on a first night: the name plate shows and she walks and talks as before.
 - [ ] Invisibility, glowing outline and F3+B hitboxes on a Nemesis and on Wenna.
 - [ ] A crowded raid with several Nemeses: frame time.
+## Hall of Oaths, compact (branch wt/hall)
 
-## Hall of Oaths cathedral (22/12/2026, branch wt/hall)
+Checked by the generator and `HallTest`: every altar, lectern and the return stone reachable on foot, rigs, particles, sounds, the organ. Seen in preview captures: the views in docs/HALL.md. **Not done by a person:**
 
-Implemented and checked by machine: generator walk and floating checks, `support_lint`/`prop_lint` on `hall/`, `HallTest` (altars walkable from the door on the placed world, rigs, sounds, particles, lecterns, return stone). Observed: preview captures (`docs/gallery/hall2-*.png`). Not tested by a person:
+- [ ] Arrive: the rotunda and the doors are in front of you; turn round, the organ is under the rose.
+- [ ] Climb the three flights and walk the balcony; go down the red stair to Bloodmaw and back.
+- [ ] Enter each of the thirteen doors; check the welcome line answers only for the altar on your floor.
+- [ ] Swear at one upper and one lower altar; residents appear and leave; lectern books open.
+- [ ] Fall from the balcony: no way to get stuck.
+- [ ] Vault door and return stone still work.
 
-- [ ] Bind each pact: you arrive in the nave looking at the Corona, the subtitle points to your wing, and you can find your altar without help.
-- [ ] Walk every one of the thirteen domains: no place to get stuck (Bloodmaw pit stair, Gunwarden ladders, Lilin bridges, Brood causeway).
-- [ ] Each domain's welcome line, sound and effect on first approach; the oath effect when swearing (it may be cut short by the return home).
-- [ ] Residents move and look at you, vanish when you leave, and do not pile up after several visits or a relog.
-- [ ] Lectern books open and read well in English and Portuguese.
-- [ ] Sounds are not too loud or too frequent after five minutes in one domain.
-- [ ] Two players of different pacts in the Hall at once: each sees their own Corona sockets.
-- [ ] First entry right after a server start on a slow machine (the Hall may still be placing).
-- [ ] The Vault door at the centre seal, and the Vault's way back.
-- [ ] Frame rate in the rotunda looking down a wing.
-- [ ] Turn round at the arrival: the organ stands over you, under the rose window; walk under the loft without bumping.
-- [ ] Climb and descend every threshold stair without jumping; try both stairs into the deep and the four bridges.
-- [ ] Fall off a bridge or balustrade: no damage, and you can walk back up.
-- [ ] The balcony thrones are scenery (no way up): check that this does not read as a bug.
 ## Commerce (22/12/2026, branch wt/trade)
+
+- **GameTest** (`TradeTest.departments`, `loops`, `acquire`): each house is first in its own trade; every rotating line comes round; the exploit search still finds nothing with blocks, ores and seeds on sale; coins paid in by bags, off hand, chest (shift-click, cursor, swap, drag), full bags and ground, never twice; hoppers and creative players are not credited.
+- [ ] Walk a town of each faction and check the specialist's counter; scroll and search a long shelf.
+- **GameTest** (`TradeTest.gates`): no shelf, the back room included, carries a boss, key or Gehenite item or an Eternal blade; no recipe from bought goods reaches one; Limiar and Nether goods open only after the visit (the visit is recorded through `Market.visit`, not by travelling).
+- [ ] Cross to the Limiar and the Nether in play and check the locks open; the lock text on screen.
+- [ ] The inventory wallet with JEI, the recipe book and potion effects open, at GUI scales 1 to 4.
+- [ ] Is a mined ore worth the walk? Recipe ceilings now hold 251 sale values down.
 
 - **Implemented and passing, GameTest** (`TradeTest`, inside `pactos`): catalogue integrity; no recipe, station or villager trade followed by any sale, order, fence or gather contract yields silver; wallet; a purse that falls short buys nothing; price paid equals price shown; stock falls; made-up requests move nothing; saturation; buy back at the same price; a deal from across the map is refused. `LessonsTest`, `NpcBrainTest`, `RaidTest`, `DialogueTest`, `PactTest` and `PolishTest` moved from emeralds and merchant offers to the counter.
 - **Implemented and passing, GameTest** (`TradeTest.money`): farm guard; who carries a purse (spawner and beast carry none); only a player's kill drops it; treasury and vanilla chests hold coins and blocks do not; a Strongbox empties once; a one-time reward is paid once. Quest, dialogue and assault tests now check the wallet.
 - **Simulated** (`tools/income_sim.py`): income per hour against prices, on assumed activity.
-- **Not covered by a test:** story thread, chapter, trial, capstone, Sovereign, Elder, Nemesis and raid payments.
+- **GameTest** (`TradeTest.deeds`, `RaidTest`): story thread, chapter, trial, capstone, Sovereign rule (full once, nothing inside three days, then 20% and 10% with no hoard), Elder, Nemesis and a raid turned away. The Sovereign rule and the chapter are called directly, not through a killed body or a clicked conversation.
 - **Observed, preview client** (`-PnoctisPreview -PnoctisShowcase=trade`): `docs/gallery/trade-*.png`, flat world.
 - **Inferred, not seen:** prices over many in-game days of a living realm; two players at one counter.
 - **To test (needs a person):**

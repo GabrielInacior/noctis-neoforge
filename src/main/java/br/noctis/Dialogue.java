@@ -651,7 +651,7 @@ final class Dialogue {
     s.page = () -> scenePage(p, d, s, sc, n, shown);
   }
 
-  private static void finish(ServerPlayer p, Script sc) {
+  static void finish(ServerPlayer p, Script sc) {
     var b = book(p);
     b.resume.remove(sc.id());
     if (!sc.has("kind:teacher") && b.seen.size() < QuestData.SEEN) b.seen.add(sc.id());

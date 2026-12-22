@@ -237,15 +237,17 @@ final class Hall {
   }
 
   /**
-   * Which music the listener stands in ({@code HallMusic}): 0 the nave and the rotunda, 1, 2 or 3 the wing of that pact (west,
+   * Which music the listener stands in ({@code HallMusic}): 0 the rotunda and the arrival, 1, 2 or 3 the rooms of that pact (west,
    * north, east), -1 outside the Hall itself (the Seats and the Vault share the dimension, far to the east). Read from the plan's
    * compass rather than its blocks, with a little give around {@code last} so that a threshold does not flap.
    */
-  static int musicAt(double x, double z, int last) {
+  static int musicAt(double x, double y, double z, int last) {
     if (Math.abs(x) > 1000 || Math.abs(z) > 1000) return -1;
+    // the werewolf den lies under the arrival, on the far side of the compass: only its depth tells it apart
+    if (y < FLOOR - 1 && z > (last == 2 ? 14 : 16)) return 2;
     int wing = -z >= Math.abs(x) ? 2 : Math.abs(x) > Math.abs(z) ? x < 0 ? 1 : 3 : 0;
     if (wing == 0) return 0;
-    return Math.max(Math.abs(x), -z) > (wing == last ? 22 : 26) ? wing : 0;
+    return Math.max(Math.abs(x), -z) > (wing == last ? 14 : 16) ? wing : 0;
   }
 
   // ------------------------------------------------------------------ travel

@@ -417,7 +417,8 @@ def load_loot_sources():
     for f in glob.glob(DATA + '/loot_modifiers/*.json'):
         d = load(f)
         tables = set(re.findall(r'"loot_table_id": "(noctis:[a-z0-9_/]+)"', json.dumps(d)))
-        mods[d['table']] = tables
+        if 'table' in d:  # the coin modifier adds money by table tier and carries no chest table of its own
+            mods[d['table']] = tables
     # injects: vanilla chests
     for tier, f in (('tier1', 1), ('tier2', 2), ('tier3', 3), ('tier4', 4)):
         pass
@@ -478,6 +479,11 @@ def load_natural():
         if d['type'] != 'neoforge:add_features':
             continue
         b = str(d['biomes'])
+        if b.startswith('#noctis:'):
+            # a tag of our own: the dimension is that of the biomes it lists
+            tag = os.path.join(DATA, 'tags/worldgen/biome', b.split(':')[1] + '.json')
+            b = json.dumps(load(tag)) if os.path.exists(tag) else b
+            b = b.replace('basalt_deltas', 'nether').replace('soul_sand_valley', 'nether')
         dim = 'nether' if 'nether' in b else 'end' if 'is_end' in b else 'overworld'
         feats = d['features'] if isinstance(d['features'], list) else [d['features']]
         for pf in feats:
@@ -626,7 +632,7 @@ def boss_sources():
          ['minecraft:ender_eye', 'minecraft:chorus_fruit', 'minecraft:chorus_fruit', 'ichor', 'noctis:pact_altar'],
          ['void_eye', 'ectoplasm', 'eclipse_shard', 'blank_rune', 'exalted_upgrade_template'], 3)
     boss('seraph', 'Hollow Seraph (Gehena, Blood Level 90)', 6, ['Blood Level 90 Seraph (Gehena)'],
-         ['noctis:eclipse_shard', 'noctis:eclipse_shard', 'noctis:gehenite_ingot', 'ichor', 'noctis:pact_altar'],
+         ['noctis:eclipse_shard', 'noctis:eclipse_shard', 'noctis:gehenite_ingot', 'noctis:spirit_pearl', 'ichor', 'noctis:pact_altar'],
          ['primordial_core', 'eclipse_shard', 'last_night', 'eclipse_handcannon', 'starfall_bow', 'eclipse_ward',
           'seraph_feather', 'inquisitor_rosary', 'eternal_upgrade_template'], 4)
     # Sovereigns of the Threshold (Blood Level 28) and kings of Gehena (70): ender eye + clan mineral

@@ -14,6 +14,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
 
@@ -42,6 +44,9 @@ final class Coins {
     }
     var bus = NeoForge.EVENT_BUS;
     bus.addListener(Coins::pickup);
+    bus.addListener(Coins::tick);
+    bus.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) -> SENT.remove(e.getEntity().getUUID()));
+    bus.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent e) -> SENT.remove(e.getEntity().getUUID()));
     bus.addListener(Coins::commands);
   }
 
@@ -82,12 +87,53 @@ final class Coins {
     return sum;
   }
 
-  /** Takes coins out of the wallet as items (to give, to keep in a chest). {@code amount} is in pennies. */
-  static boolean withdraw(ServerPlayer p, long amount) {
-    // never more than three full stacks of the largest coin at once
-    if (amount <= 0 || amount > 3 * 64 * WORTH[0] || !pay(p, amount)) return false;
-    for (var stack : stacks(amount)) if (!p.getInventory().add(stack)) p.drop(stack, false);
+  /** One player pays another from the wallet. Never oneself, never more than is held. */
+  static boolean give(ServerPlayer from, ServerPlayer to, long amount) {
+    if (from == to || amount <= 0 || wallet(to) > MAX - amount || !pay(from, amount)) return false;
+    add(to, amount);
+    say(from, T.tr("§7You pay %s to %s • wallet: %s", words(amount), to.getDisplayName(), words(wallet(from))));
+    say(to, T.tr("§6%s pays you %s • wallet: %s", from.getDisplayName(), words(amount), words(wallet(to))));
     return true;
+  }
+
+  /**
+   * Coins never stay in the bags: whatever way one arrives (a chest, a command, another mod), it is in the wallet within half a second.
+   * Creative players are left alone, so that a map maker can still put coins in a chest.
+   */
+  private static void tick(PlayerTickEvent.Post e) {
+    if (!(e.getEntity() instanceof ServerPlayer p)) return;
+    sweep(p);
+    // the client only ever reads the sum: send it when it has changed
+    if (p.tickCount % 10 == 0 || !SENT.containsKey(p.getUUID())) {
+      long now = wallet(p);
+      if (!Long.valueOf(now).equals(SENT.put(p.getUUID(), now))) PacketDistributor.sendToPlayer(p, new TradeNet.Wallet(now));
+    }
+  }
+
+  private static final java.util.Map<java.util.UUID, Long> SENT = new java.util.HashMap<>();
+
+  /** Pays in every coin the player holds: the bags, the armour and off hand, and the one on the cursor of an open window. */
+  static void sweep(ServerPlayer p) {
+    if (!takes(p)) return;
+    long w = deposit(p);
+    var menu = p.containerMenu;
+    long held = menu == null ? 0 : worth(menu.getCarried());
+    if (held > 0) {
+      add(p, held);
+      menu.setCarried(ItemStack.EMPTY);
+      w += held;
+    }
+    if (w > 0) paidIn(p, w);
+  }
+
+  /** Creative players keep coins as items (map makers fill chests with them); the dead and spectators take nothing. */
+  static boolean takes(ServerPlayer p) {
+    return p.isAlive() && !p.isSpectator() && !p.getAbilities().instabuild;
+  }
+
+  private static void paidIn(ServerPlayer p, long w) {
+    p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, .5f, 1.6f);
+    p.sendSystemMessage(T.tr("§7+%s • wallet: %s", words(w), words(wallet(p))), true);
   }
 
   /** A sum as stacks of coins, the largest first. */
@@ -130,13 +176,12 @@ final class Coins {
     if (!(e.getPlayer() instanceof ServerPlayer p)) return;
     var item = e.getItemEntity();
     long w = worth(item.getItem());
-    if (w == 0 || item.hasPickUpDelay() || item.getTarget() != null && !item.getTarget().equals(p.getUUID())) return;
+    if (w == 0 || !takes(p) || item.hasPickUpDelay() || item.getTarget() != null && !item.getTarget().equals(p.getUUID())) return;
     add(p, w);
     p.take(item, item.getItem().getCount());
     item.discard();
     e.setCanPickup(net.minecraft.util.TriState.FALSE);
-    p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, .5f, 1.6f);
-    p.sendSystemMessage(T.tr("§7+%s • wallet: %s", words(w), words(wallet(p))), true);
+    paidIn(p, w);
   }
 
   private static void commands(RegisterCommandsEvent e) {
@@ -146,18 +191,15 @@ final class Coins {
           say(p, T.tr("§6Wallet: %s", words(wallet(p))));
           return 1;
         })
-        .then(Commands.literal("deposit").executes(c -> {
-          var p = c.getSource().getPlayerOrException();
-          say(p, T.tr("§7+%s • wallet: %s", words(deposit(p)), words(wallet(p))));
-          return 1;
-        }))
-        .then(Commands.literal("withdraw").then(Commands.argument("pennies", com.mojang.brigadier.arguments.LongArgumentType.longArg(1)).executes(c -> {
-          var p = c.getSource().getPlayerOrException();
-          long n = com.mojang.brigadier.arguments.LongArgumentType.getLong(c, "pennies");
-          if (withdraw(p, n)) say(p, T.tr("§7You take %s out • wallet: %s", words(n), words(wallet(p))));
-          else say(p, T.tr("§cYour wallet does not hold that much."));
-          return 1;
-        })))
+        .then(Commands.literal("pay")
+            .then(Commands.argument("player", net.minecraft.commands.arguments.EntityArgument.player())
+                .then(Commands.argument("pennies", com.mojang.brigadier.arguments.LongArgumentType.longArg(1)).executes(c -> {
+                  var p = c.getSource().getPlayerOrException();
+                  var to = net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "player");
+                  long n = com.mojang.brigadier.arguments.LongArgumentType.getLong(c, "pennies");
+                  if (!give(p, to, n)) say(p, T.tr("§cYou cannot pay that."));
+                  return 1;
+                }))))
         .then(Commands.literal("add").requires(s -> s.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
             .then(Commands.argument("pennies", com.mojang.brigadier.arguments.LongArgumentType.longArg()).executes(c -> {
               var p = c.getSource().getPlayerOrException();
@@ -201,26 +243,9 @@ final class Coins {
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
-      if (player instanceof ServerPlayer p) {
-        var stack = p.getItemInHand(hand);
-        long w;
-        if (p.isShiftKeyDown()) w = deposit(p);
-        else {
-          w = worth(stack);
-          add(p, w);
-          stack.setCount(0);
-        }
-        level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, .6f, 1.4f);
-        p.sendSystemMessage(T.tr("§7+%s • wallet: %s", words(w), words(wallet(p))), true);
-      }
-      return InteractionResult.SUCCESS;
-    }
-
-    @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext ctx, net.minecraft.world.item.component.TooltipDisplay display,
         java.util.function.Consumer<Component> out, net.minecraft.world.item.TooltipFlag flag) {
-      out.accept(T.tr("§7Use to pay into your wallet. Sneak to pay in every coin you carry."));
+      out.accept(T.tr("§7Goes into your wallet as soon as you carry it."));
     }
   }
 }

@@ -1,5 +1,10 @@
 # Build and art tools
 
+## Title scene (22/12/2026, branch wt/title)
+
+- `python tools/title_art.py` writes `textures/gui/title/*.png` (layers, sprites, wordmark) and `scene.json` (layer places, lit windows). Seeded, so the same script gives the same art. `--mock DIR` also renders stand-in screens at several window sizes without the game; `--mock DIR --comp b` or `c` shows the two rejected compositions.
+- `./gradlew runClient -PnoctisPreview -PnoctisShowcase=title` stays on the title screen, walks the window sizes and GUI scales, measures the draw time and quits (`TitleShowcase.java`, never in the JAR). Shots are `run/screenshots/showcase_title_*.png`. A fresh `run/options.txt` needs `onboardAccessibility:false`.
+
 ## UI kit (22/12/2026, branch wt/ui3)
 
 - `python tools/ui_kit.py` writes `textures/gui/ui/{mortal,vampire,werewolf,hunter}.png` (window, button, card, well, pane, tab, chip, keycap, check, lock, close, slot) and the tooltip sprites. Grids are in the script, colours are read from `Skin.java`. `--sheet` rewrites `docs/gallery/ui3-stylesheet.png`, `--mock FILE` draws a mock of the Path screen, `--check` (wired into `tools/check.py`) fails on stale sheets. See [UI.md](UI.md).
@@ -1319,7 +1324,7 @@ Design in [GEAR.md](GEAR.md) section 3.1. `python tools/tex_armor_gear.py` write
 `python tools/hall_build.py [--render]` writes the whole Hall ([HALL](HALL.md)): templates, `plan.json` and, with `--render`, top views in `run/hall`. Run `python tools/prop_lint.py hall/` and `python tools/support_lint.py hall/` after it. Capture with `gradlew runClient -PnoctisPreview -PnoctisShowcase=hall [-PnoctisIds=core,cut,vesper,...]`.
 ## Commerce
 
-- `python tools/trade_data.py` writes `data/noctis/trade/trade.json` (values and catalogues; `--check` is in `check.py`).
+- `python tools/trade_data.py` writes `data/noctis/trade/trade.json` (values and catalogues; `--check` is in `check.py`). It reads `tools/trade_catalog.py` (blocks by name, specialties, unsold list) and `Gear.java`; it fails on a mod block, seed or ore that is neither sold nor listed as unsold.
 - `python tools/coin_loot.py` turns emerald entries of chest loot into silver: **run it after any loot generator** (`check.py` fails if one is left).
 - `python tools/coin_art.py` draws the three coins and the three treasures (`--sheet` for review).
 - `python tools/income_sim.py --table` compares income per hour with prices (`--check` is in `check.py`).

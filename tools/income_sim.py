@@ -67,7 +67,7 @@ SET = ('helmet', 'chestplate', 'leggings', 'boots', 'blade')
 GOALS = {
     'early (level 1-20)': ('the initiate set and blade', sum(v('initiate_vesper_' + p) for p in SET)),
     'middle (level 20-60)': ('the ascendant set and blade', sum(v('ascendant_vesper_' + p) for p in SET)),
-    'late (level 60-100)': ('the eternal blade and all five lessons', v('eternal_vesper_blade') + 240 + 640 + 1440 + 2340 + 3600),
+    'late (level 60-100)': ('the exalted blade and all five lessons', v('exalted_vesper_blade') + 240 + 640 + 1440 + 2340 + 3600),
 }
 # hours of play that the goal should cost, at least and at most
 BAND = {'early (level 1-20)': (.5, 2.5), 'middle (level 20-60)': (.8, 3), 'late (level 60-100)': (1.2, 5)}

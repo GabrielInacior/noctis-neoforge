@@ -58,6 +58,7 @@ final class Estate {
   static final String[] BOUNTY = {
     "", T.n("Zombies"), T.n("Skeletons"), T.n("Spiders"), T.n("Creepers"), T.n("Endermen"), T.n("Witches"), T.n("Phantoms"), T.n("Drowned")
   };
+  static final String[] BOUNTY_MOB = {"", "minecraft:zombie", "minecraft:skeleton", "minecraft:spider", "minecraft:creeper", "minecraft:enderman", "minecraft:witch", "minecraft:phantom", "minecraft:drowned"};
   static final int[] BOUNTY_COUNT = {0, 8, 8, 6, 4, 3, 2, 4, 6};
 
   static void init() {
@@ -394,9 +395,13 @@ final class Estate {
         put(p, "bounty", kind);
         put(p, "bountyLeft", BOUNTY_COUNT[kind]);
         say(p, T.tr("§6Contract • Slay %s %s.", BOUNTY_COUNT[kind], T.tr(BOUNTY[kind])));
+        say(p, T.tr("Open search. %s", Hunt.vanilla(BOUNTY_MOB[kind])));
         say(p, T.tr("§7It pays %s.", Coins.words(Rewards.BOUNTY_BOARD)));
       } else if (get(p, "bountyLeft") > 0)
+      {
         say(p, T.tr("§7Contract • %s %s remain.", get(p, "bountyLeft"), T.tr(BOUNTY[kind])));
+        say(p, T.tr("Open search. %s", Hunt.vanilla(BOUNTY_MOB[kind])));
+      }
       else {
         put(p, "bounty", 0);
         put(p, "bounties", get(p, "bounties") + 1);

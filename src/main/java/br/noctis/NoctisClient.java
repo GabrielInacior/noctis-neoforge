@@ -64,6 +64,7 @@ public class NoctisClient {
     bus.addListener(NemesisClient::hud);
     bus.addListener(MightClient::hud);
     MightClient.init();
+    WalletHud.init();
     bus.addListener(NemesisClient::modifiers);
     NemesisClient.init();
     bus.addListener(Appearance::layers);
@@ -113,6 +114,7 @@ public class NoctisClient {
     NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) -> {PlaceNet.clear(); ProgressNet.state = null;});
     NeoForge.EVENT_BUS.addListener(QuickCast::scroll);
     SkyClient.init();
+    TitleScene.init(bus);
     SoundLoops.init();
     NeoForge.EVENT_BUS.addListener(this::fog);
     NeoForge.EVENT_BUS.addListener(SpellShake::camera);
@@ -184,6 +186,7 @@ public class NoctisClient {
     e.register(ProgressNet.State.TYPE, (msg, ctx) -> ProgressNet.state = msg);
     DialogueClient.register(e);
     e.register(TradeNet.View.TYPE, (msg, ctx) -> ShopScreen.receive(msg));
+    e.register(TradeNet.Wallet.TYPE, (msg, ctx) -> WalletHud.receive(msg));
     NemesisClient.register(e);
     MightClient.register(e);
   }

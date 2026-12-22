@@ -72,19 +72,30 @@ R| Merchant ¦ Mercador | Supplies, food, blood, the minerals and gems of the ho
 R| Smith ¦ Ferreiro | Blades and armour of the house line, ammunition, metals ¦ Lâminas e armaduras da linhagem da casa, munição, metais | Metals, gear, ammunition ¦ Metais, equipamento, munição
 R| Alchemist ¦ Alquimista | Seeds and the brews of the tradition ¦ Sementes e as poções da tradição | Herbs, brews, monster drops ¦ Ervas, poções, restos de monstros
 R| Scholar ¦ Erudito | Codex, Oaths, runes, lessons ¦ Codex, Juramentos, runas, lições | Runes, charms, curios ¦ Runas, amuletos, curiosidades
-R| Noble ¦ Nobre | Trophies, relics, Eternal blades ¦ Troféus, relíquias, lâminas Eternas | Relics and gems ¦ Relíquias e gemas
+R| Noble ¦ Nobre | Amulets, relics and gems ¦ Amuletos, relíquias e gemas | Relics and gems ¦ Relíquias e gemas
 A ware can be **sealed**: by the pact it is made for, by your Blood Level, by your standing with the faction (25 for each tier above the first) or by the rank of the resident. The padlock says which when you point at it. ¦ Uma mercadoria pode estar **selada**: pelo pacto a que se destina, pelo seu Nível de Sangue, pela sua reputação com a facção (25 para cada nível acima do primeiro) ou pelo posto do morador. O cadeado diz qual ao apontar para ele.
 Each house sells the gear and Oaths of its **patron bloodline** and of the lines with no house of their own, so no two counters are alike. ¦ Cada casa vende o equipamento e os Juramentos da sua **linhagem patrona** e das linhagens sem casa própria, então nenhum balcão é igual a outro.
 Shelves hold a limited number and restock with the days. The fewer are left, the dearer they are. War, tolls, shortages, an attack on the town and your own standing move the price; the card of a ware lists every reason and draws the last days. ¦ As prateleiras têm quantidade limitada e se repõem com os dias. Quanto menos sobra, mais caro. Guerra, pedágios, escassez, um ataque à cidade e a sua reputação mexem no preço; a ficha da mercadoria lista cada motivo e desenha os últimos dias.
+# Each house has its trade ¦ Cada casa tem seu ofício
+T| Faction ¦ Facção | Known for ¦ Conhecida por | Ask the ¦ Procure o
+R| House Vesper ¦ Vesper | Furniture ¦ Móveis | scholar ¦ erudito
+R| Frostfang ¦ Presa Gélida | Furs and the hunt ¦ Peles e caça | merchant ¦ mercador
+R| Dawn Order ¦ Ordem da Alvorada | Arms and armour ¦ Armas e armaduras | smith ¦ ferreiro
+R| Court of Thorns ¦ Corte dos Espinhos | Brews and herbs ¦ Poções e ervas | alchemist ¦ alquimista
+R| Pale Dynasty ¦ Dinastia Pálida | Relics and curios ¦ Relíquias e curiosidades | noble ¦ nobre
+R| Cinder Pact ¦ Pacto de Cinzas | Ores and metals ¦ Minérios e metais | smith ¦ ferreiro
+R| Ashen Pack ¦ Matilha Cinzenta | Provisions ¦ Provisões | merchant ¦ mercador
+R| Penitent Order ¦ Ordem Penitente | Seeds and gardens ¦ Sementes e jardins | merchant ¦ mercador
+R| Bjornheim Hold ¦ Fortaleza de Bjornheim | Building stone and timber ¦ Pedra e madeira de construção | merchant ¦ mercador
+A house sells its own trade cheaper, in larger stock and in far greater variety; the others carry only the basics, so it is worth the journey. Long shelves turn over every two days. ¦ Cada casa vende seu ofício mais barato, em maior estoque e com muito mais variedade; as outras só têm o básico, então a viagem compensa. Prateleiras longas mudam a cada dois dias.
 
 @page silver_money | cat=factions | icon=silver_crown | see=npc_trading,selling_goods
 title: Silver Money ¦ Dinheiro de prata
 summary: Pennies, Crowns and Regals, and the wallet that carries them without filling the bags. ¦ Vinténs, Coroas e Régios, e a carteira que os guarda sem encher a mochila.
 The factions deal in silver, not in emeralds. A **Silver Crown** is 100 **Pennies** and a **Silver Regal** is 100 Crowns. ¦ As facções negociam em prata, não em esmeraldas. Uma **Coroa de Prata** vale 100 **Vinténs** e um **Régio de Prata** vale 100 Coroas.
-- Coins you pick up go straight into your **wallet**; opening a counter pays in any you still carry. ¦ Moedas que você apanha vão direto para a **carteira**; abrir um balcão deposita as que ainda estiverem com você.
-- Coins from chests: use them to pay them in; sneak and use to pay in every coin you carry. ¦ Moedas de baús: use para depositar; agachado, use para depositar todas.
+- Coins go straight into your **wallet**, whether you pick them up or take them from a chest. There is nothing to carry. ¦ As moedas vão direto para a **carteira**, apanhadas do chão ou tiradas de um baú. Não há nada para carregar.
 - `/noctis money` tells you the balance. The wallet survives death. ¦ `/noctis money` mostra o saldo. A carteira sobrevive à morte.
-- To take coins out, click the wallet at a counter (or press W), or use `/noctis money withdraw`. ¦ Para sacar, clique na carteira em um balcão (ou aperte W), ou use `/noctis money withdraw`.
+- `/noctis money pay <player> <amount>` hands pennies to another player. ¦ `/noctis money pay <jogador> <valor>` entrega vinténs a outro jogador.
 Quests, story chapters, contracts, trials, bosses and Nemeses pay silver; the offer says how much. It also lies in chests, in purses, strongboxes and hoards, and in the pockets of the people and house soldiers you kill. Beasts carry none. ¦ Missões, capítulos da história, contratos, provações, chefes e Nêmesis pagam prata; a oferta diz quanto. Ela também está em baús, em bolsas, cofres e tesouros, e nos bolsos das pessoas e soldados das casas que você mata. Feras não carregam nada.
 Killing in one place for long, or many in one day, fills less and less of each purse, and spawner creatures carry nothing. It goes on wares, lessons, mending, wagers and tribute. ¦ Matar muito tempo no mesmo lugar, ou muitos num só dia, rende cada vez menos por bolsa, e criaturas de geradores não carregam nada. A prata vai em mercadorias, lições, consertos, apostas e tributos.
 

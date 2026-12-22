@@ -19,8 +19,12 @@ final class TradeData {
   /** {@code buy}: what a shop asks is built on it. {@code sell}: what a shop pays is built on it (never above buy). */
   record Value(double buy, double sell, String group) {}
 
-  /** One line of a shop: a bundle of {@code n}, {@code stock} bundles that come back {@code restock} at a time every {@code every} days. */
-  record Ware(String item, int n, int stock, int restock, int every, int tier, int level, String cost, int costCount, int pact) {}
+  /**
+   * One line of a shop: a bundle of {@code n}, {@code stock} bundles that come back {@code restock} at a time every {@code every} days.
+   * {@code rot} 1 to 4 is a line that is only on the shelf one turn in four (0: always); {@code spec} is the house's own trade.
+   */
+  record Ware(String item, int n, int stock, int restock, int every, int tier, int level, String cost, int costCount, int pact, int rot,
+      boolean spec) {}
 
   record Shop(String key, List<Ware> wares, List<String> wants, List<String> favour, List<String> taboo) {}
 
@@ -50,7 +54,8 @@ final class TradeData {
   private static Ware ware(JsonObject o) {
     return new Ware(full(o.get("item").getAsString()), o.get("n").getAsInt(), o.get("stock").getAsInt(), o.get("restock").getAsInt(), o.get("every").getAsInt(),
         o.get("tier").getAsInt(), o.get("level").getAsInt(), o.has("cost") ? full(o.get("cost").getAsString()) : null,
-        o.has("costCount") ? o.get("costCount").getAsInt() : 0, o.has("pact") ? o.get("pact").getAsInt() : 0);
+        o.has("costCount") ? o.get("costCount").getAsInt() : 0, o.has("pact") ? o.get("pact").getAsInt() : 0,
+        o.has("rot") ? o.get("rot").getAsInt() : 0, o.has("spec") && o.get("spec").getAsBoolean());
   }
 
   private static List<String> strings(JsonObject o, String key, boolean items) {
