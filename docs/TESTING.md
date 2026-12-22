@@ -12,6 +12,18 @@ player build and a live addition, top and far views, Nether, Gehena, Limiar, End
 **To test:** a dedicated server with two players; a long session (memory, disk cap, eviction); GUI scales and pt_br of the two new options;
 resource pack reload with the map open; changing dimension with the map open; waypoints and quest rings over tall builds; the Nether seen
 from two very different heights; a weak graphics card.
+## The people of the towns (22/12/2026, branch wt/people)
+
+- **Automated:** `PopulaceTest` (inside the required `pactos` test): spots read from built blocks (none in a sealed box or on a roof), townsfolk by size, keepers for the five trades, guards, everyone on a free floor, no block changed, nothing saved, the dead and vacancies across a save, fallen town empties and refills slowly, same people on waking, barks by state, four towns inside the tick budget.
+- **Observed, preview client** (`./gradlew runClient -PnoctisPreview -PnoctisShowcase=people -PnoctisNatural -PnoctisNormal`, world seed 26012026): Vesper town, Dawn bastion, Frostfang lodge, Bjornheim steading and a hunter village by day and night, `docs/gallery/people-day.png` and `people-night.png`. People at stalls, streets, yards and walls with varied bodies and tools; none seen inside a block (the run counted 0 suffocating). Weak points seen: large towns still read as thinly peopled from above, several camera angles are blocked by walls or roofs, the Frostfang day overview was taken while the server was still generating terrain, and at the hunter village some stand on the narrow bank outside the wall.
+- **Not observed (needs a person):**
+- [ ] Walk into a town of each faction in an old world: people appear, nobody inside walls, in the air or on roofs.
+- [ ] Stay for a full day: vampire towns stir at dusk, hunter towns empty at night, wolves gather at dusk.
+- [ ] Trade with a keeper, leave, come back: same name, shop and stock.
+- [ ] Kill townsfolk and a guard, let a siege hit: fewer people, then slowly back.
+- [ ] Listen for the barks (right click and in passing) in both languages; are they too frequent?
+- [ ] A dedicated server with two players in two towns: tick time.
+- [ ] Known failing now and then, from the commerce code already in main: `TradeTest` "profit" (a different item each time; it failed in 3 of the runs made here and passed in the last ones).
 
 ## Targeted quests and open searches (22/12/2026, branch wt/hunts)
 

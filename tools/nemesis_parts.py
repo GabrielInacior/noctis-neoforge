@@ -1054,6 +1054,17 @@ def voice_parts():
     W_('bone', [B(-.5, -12, -.5, 1, 15, 1, solid(BONE, .08)), B(-2, -14, -1, 4, 3, 2, solid(BONE, .08)), B(-1.5, 2, -1, 3, 2, 2, solid(BONE, .08))])
     W_('book', [Box('weaponL', -3, -6, -1.5, 6, 7, 2, book(rgb('#5a1c24'))), Box('weaponL', -2.5, -5.5, .5, 5, 6, 1, solid(rgb('#e8dcc0'), .04))])
     W_('ashbook', [Box('weaponL', -3, -6, -1.5, 6, 7, 2, book(rgb('#3a3432'))), Box('weaponL', -2.5, -5.5, .5, 5, 6, 1, solid(rgb('#a8a09a'), .2))])
+    # the tools of the ordinary people (TownLook)
+    W_('pickaxe', [B(-.5, -13, -.5, 1, 18, 1, staff(WOOD)), B(-.5, -15, -5, 1, 2, 10, solid(IRON, .1)), B(-.5, -13, -5, 1, 2, 1, solid(STEEL)), B(-.5, -13, 4, 1, 2, 1, solid(STEEL))])
+    W_('hoe', [B(-.5, -16, -.5, 1, 24, 1, staff(WOOD)), B(-.5, -17, -3.5, 1, 1, 4, solid(IRON, .1)), B(-1.5, -17, -4.5, 3, 3, 1, solid(IRON, .12))])
+    W_('fork', [B(-.5, -14, -.5, 1, 22, 1, staff(WOOD)), B(-2, -15, -.5, 4, 1, 1, solid(IRON)), B(-2, -20, -.5, 1, 5, 1, solid(IRON)), B(-.5, -20, -.5, 1, 5, 1, solid(IRON)), B(1, -20, -.5, 1, 5, 1, solid(IRON))])
+    straw = lambda f: (f.material(rgb('#b8914c'), .16), [f.rect(0, y, f.w, y + 1, rgb('#7a5a2a')) for y in range(1, f.h, 2)], f.rect(0, 0, f.w, 1, rgb('#d8b878')))
+    W_('broom', [B(-.5, -10, -.5, 1, 22, 1, staff(WOOD)), B(-1.5, 12, -1, 3, 2, 2, solid(LEATHER)), B(-2.5, 14, -1.5, 5, 5, 3, straw)])
+    W_('basket', [Box('weaponL', -3, 0, -3, 6, 4, 6, straw), Box('weaponL', -3, -3, -.5, 1, 3, 1, solid(LEATHER)), Box('weaponL', 2, -3, -.5, 1, 3, 1, solid(LEATHER)),
+                  Box('weaponL', -3, -4, -.5, 6, 1, 1, solid(LEATHER)), Box('weaponL', -2, -1, -2, 4, 1, 4, solid(rgb('#8a2a24'), .35))])
+    pail = lambda f: (f.material(WOOD, .12), f.rect(0, 0, f.w, 1, IRON), f.rect(0, f.h - 2, f.w, f.h - 1, IRON))
+    for side, bone in (('bucket', 'weapon'), ('bucket.left', 'weaponL')):
+        W_(side, [Box(bone, -2.5, 2, -2.5, 5, 5, 5, pail), Box(bone, -2, 2, -2, 4, 1, 4, solid(rgb('#4a7ab0'), .12)), Box(bone, -.5, -1, -.5, 1, 3, 1, solid(IRON))])
     # worn on the head and the body
     W_('spectacles', [decal('head', -3, -5, 6, 3, art(['gg..gg', 'g.gg.g', 'gg..gg'], {'g': GOLD}))])
     W_('wrinkles', [decal('head', -4, -7, 8, 7, art(['.d.dd.d.', '........', '........', 'd......d', '.d....d.', '........', '.d....d.'], {'d': rgb('#7a5a52')}))])

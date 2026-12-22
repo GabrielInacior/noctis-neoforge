@@ -919,6 +919,7 @@ final class NpcBrain {
     if (!(l instanceof ServerLevel sl)) return 0;
     int n = 0;
     for (var d : sl.getEntitiesOfClass(Denizens.Denizen.class, p.getBoundingBox().inflate(12), e -> e.isAlive() && !e.isSleeping() && e.hasLineOfSight(p))) n++;
+    for (var f : sl.getEntitiesOfClass(TownFolk.class, p.getBoundingBox().inflate(12), e -> e.isAlive() && e.hasLineOfSight(p))) n++;
     return n;
   }
 
