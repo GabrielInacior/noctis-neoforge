@@ -4830,6 +4830,10 @@ def emit(t, meta, variants=None):
     reach_o = max(slo[0], t.sx - slo[0], slo[2], t.sz - slo[2])
     # 26.1: horizontal distance plus the terrain adaptation padding (12 unless none) must stay <= 128
     limit = 128 - (0 if meta['terrain'] == 'none' else 12)
+    # every tile must lie inside the distance box as a whole, the ones left and north of the footprint too (negative grid index)
+    for k in nonempty:
+        lo, hi = bounds(k)
+        reach_h = max(reach_h, cxs - lo[0], hi[0] + 1 - cxs, czs - lo[2], hi[2] + 1 - czs)
     hdist = int(math.ceil(reach_h)) + 4
     assert hdist <= limit and reach_o <= 124, (sid, hdist, limit, reach_o)
     mdc = {'horizontal': hdist, 'vertical': ymax + 16}
