@@ -148,6 +148,9 @@ final class Waypoints {
       int d = q.param("dim").isEmpty() ? here : Atlas.dim(q.param("dim"));
       return new Target(d, num(q.param("x")), -1, num(q.param("z")), Math.max(0, num(q.param("radius"))));
     }
+    // an open search marks nothing; a delivery marks its recipient once there is something to hand over
+    if (o.kind == Kind.KILL_MOB || o.kind == Kind.FEED || o.kind == Kind.BREW || o.kind == Kind.CRAFT) return null;
+    if (o.kind == Kind.DELIVER_ITEM && Quests.count(p, o.key) == 0) return null;
     UUID npc = NemesisData.uuid(o.npc);
     var at = where(s, npc, q.settlement);
     if (at == null && q.giver != null) at = where(s, q.giver, q.settlement);

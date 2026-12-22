@@ -126,7 +126,11 @@ final class Journals {
 
   private static Entry entry(ServerPlayer p, Quest q, long now) {
     var goals = new ArrayList<Goal>();
-    for (var o : q.objectives) goals.add(new Goal(DialogueQuests.describe(q, o), o.progress, o.goal, q.listens(o)));
+    for (var o : q.objectives) {
+      var hint = q.listens(o) ? Hunt.hint(p, q, o) : null;
+      var line = DialogueQuests.describe(q, o);
+      goals.add(new Goal(hint == null ? line : Component.empty().append(line).append(". ").append(hint), o.progress, o.goal, q.listens(o)));
+    }
     List<Component> choices = new ArrayList<>();
     for (var c : q.choices) {
       int i = c.indexOf(':');
@@ -140,7 +144,7 @@ final class Journals {
           case ABANDONED -> DialogueQuests.text(q, "abandon");
           default -> Component.empty();
         };
-    var danger = q.state.live() ? Quests.danger(q.power, Quests.playerPower(p)).text() : Component.empty();
+    var danger = q.state.live() ? Component.empty().append(Quests.danger(q.power, Quests.playerPower(p)).text()).append(" · ").append(Hunt.label(q)) : Component.empty();
     return new Entry(
         q.id.toString(),
         q.state.ordinal(),

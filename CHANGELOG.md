@@ -1,5 +1,16 @@
 # Changelog
 
+## Quests that lead somewhere real (22/12/2026, branch wt/hunts)
+
+Every quest is now either **targeted** (a marked place or person; what waits there appears only when you travel to it) or an **open search** (nothing spawned, nothing marked, any kill counts, the journal says where). Table: [docs/QUESTS.md](docs/QUESTS.md). Status: implemented, GameTest green; **no person has played it**.
+
+- Some culls offered by guards and elders are now nests: a marked area far off, a pack with a leader that gathers when you arrive (night creatures only after dark).
+- Hunt, bounty and relic sites are farther from the giver, on dry land away from homes and settlements; the Nemesis and the relic's guards are never raised next to you.
+- House contracts and the Bounty Board say where to look. A Gehena or Limiar cull or contract only names creatures that spawn in that realm.
+- Offers and the journal show the kind, and say how to do each step. Open culls no longer put a marker on the giver.
+- Escort ambushes, siege waves and the two realm trials no longer appear beside the player or on the spot where they were asked for.
+- Fixed: a relic lost before the turn-in is laid again (the quest could not be finished). Fixed: a siege wave forgot its third and later attackers (the list was cut at 96 characters).
+
 ## Bodies that match the words: Nemeses and named voices (22/12/2026, branch wt/looks)
 
 Design: [docs/NEMESIS.md](docs/NEMESIS.md) section 13. Status: implemented, GameTest green, captured in the preview client; **no person has played or fought them**.

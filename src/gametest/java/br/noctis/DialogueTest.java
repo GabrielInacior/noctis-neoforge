@@ -51,6 +51,7 @@ final class DialogueTest {
       Nemesis.speedOverride = 1.0;
       RaidTest.fresh(test);
       QuestData.of(s).reset();
+      Hunt.nestOverride = false;
       data();
       conditions(test);
       selection(test);
@@ -77,6 +78,7 @@ final class DialogueTest {
       Quests.enabledOverride = null;
       Nemesis.enabledOverride = null;
       Nemesis.speedOverride = null;
+      Hunt.nestOverride = null;
       Quests.DEAD.clear();
       QuestData.of(s).reset();
       Raids.override = null;
@@ -550,6 +552,7 @@ final class DialogueTest {
     q.param("z", Integer.toString((int) z + 200));
     DialogueQuests.tickPlayer(s, p, b, Quests.clock(s));
     check(mark.entity == null, "Far from the place nothing appears");
+    for (int cx = -3; cx <= 3; cx++) for (int cz = -3; cz <= 3; cz++) test.getLevel().getChunk(((int) x >> 4) + cx, ((int) z >> 4) + cz);
     q.param("x", Integer.toString((int) x + 3));
     q.param("z", Integer.toString((int) z + 3));
     DialogueQuests.tickPlayer(s, p, b, Quests.clock(s));

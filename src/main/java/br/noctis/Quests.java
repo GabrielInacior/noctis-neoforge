@@ -278,6 +278,7 @@ final class Quests {
 
   /** Done with a quest that reached a finished state: the cooldown of its template, the cap of fifty finished, a save. */
   private static void closed(Book b, Quest q, long now) {
+    Hunt.dismiss(q);
     var tpl = QuestTemplates.get(q.template);
     if (q.state == State.COMPLETED && tpl != null) b.cool.put(q.template, now + tpl.cooldown * DAY);
     if (q.state == State.ABANDONED) b.cool.put(q.template, now + ABANDON_COOL);
@@ -644,7 +645,7 @@ final class Quests {
   /** A player killed something: KILL_MOB objectives count it (in the place the objective names, if any). */
   static void onKill(ServerPlayer p, LivingEntity dead) {
     if (!enabled()) return;
-    each(p, Kind.KILL_MOB, (q, o) -> mobMatches(o.key, dead) && inPlace(o, (ServerLevel) dead.level(), dead.getX(), dead.getY(), dead.getZ()) ? 1 : 0);
+    each(p, Kind.KILL_MOB, (q, o) -> mobMatches(o.key, dead) && (Hunt.member(dead, q) || inPlace(o, (ServerLevel) dead.level(), dead.getX(), dead.getY(), dead.getZ())) ? 1 : 0);
   }
 
   /** A player fed on a victim (Feeding). */
