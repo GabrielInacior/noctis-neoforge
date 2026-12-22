@@ -36,8 +36,8 @@ SCENES.append(S('witness_market_1', 'witness_market', {
     'start': N(t('I gutted herring twenty-six years, love, I know what comes out of a throat. And I know what I saw coming out of that one behind my stall, and whose face was on top of it.',
                  'Destripei arenque vinte e seis anos, meu bem, sei o que sai de uma garganta. E sei o que vi sair daquela atrás da minha banca, e de quem era a cara por cima.'), [
         O(t('You saw a drunk man and poor light.', 'Você viu um bêbado e pouca luz.'), 'lamp'),
-        O(t('[10 Emeralds] What does forgetting cost?', '[10 Esmeraldas] Quanto custa esquecer?'), 'bought', if_=['item:minecraft:emerald*10'], show=True,
-          why=t('[Emeralds] you carry fewer than ten', '[Esmeraldas] você traz menos de dez'), do=['take:minecraft:emerald*10', 'flag:masq_witness_silenced', 'flag:witness_market_silenced'], weight='major'),
+        O(t('[2 Crowns] What does forgetting cost?', '[2 Coroas] Quanto custa esquecer?'), 'bought', if_=['item:noctis:silver*200'], show=True,
+          why=t('[Silver] you carry less than two crowns', '[Prata] você traz menos de duas coroas'), do=['take:noctis:silver*200', 'flag:masq_witness_silenced', 'flag:witness_market_silenced'], weight='major'),
         O(t('[Dominate] You closed early that night.', '[Dominar] Você fechou cedo naquela noite.'), 'dominated', if_=['art:dominate'], show=True,
           why=t('[Dominate] you need the art', '[Dominar] você precisa da arte'), do=['flag:masq_witness_silenced', 'flag:witness_market_silenced', 'conscience:+1'], weight='major'),
         O(t('Then you saw it. Go home, Marged.', 'Então você viu. Vá para casa, Marged.'), 'freed', do=['flag:masq_witness_freed', 'flag:witness_market_freed', 'ripple:3d:witness_talks', 'conscience:-1'], weight='major'),
@@ -77,8 +77,8 @@ SCENES.append(S('witness_market_2b', 'witness_market', {
     'start': N(t('Herring, three a penny. Do I know you? My daughter says I drop the knife whenever somebody like you comes near, and I tell her it is the cold.',
                  'Arenque, três por um tostão. A gente se conhece? A minha filha diz que deixo cair a faca toda vez que alguém como você chega perto, e eu digo a ela que é o frio.'), [
         O(t('It is the cold.', 'É o frio.'), 'cold', do=['conscience:+1']),
-        O(t('Buy the whole barrel. Take the day off.', 'Comprar o barril inteiro. Tire o dia de folga.'), 'barrel', if_=['item:minecraft:emerald*5'], show=True,
-          why=t('[Emeralds] you carry fewer than five', '[Esmeraldas] você traz menos de cinco'), do=['take:minecraft:emerald*5', 'conscience:-1']),
+        O(t('Buy the whole barrel. Take the day off.', 'Comprar o barril inteiro. Tire o dia de folga.'), 'barrel', if_=['item:noctis:silver*100'], show=True,
+          why=t('[Silver] you carry less than a crown', '[Prata] você traz menos de uma coroa'), do=['take:noctis:silver*100', 'conscience:-1']),
         O(t('No. We have never met.', 'Não. Nunca nos vimos.'), 'never'),
     ]),
     'cold': N(t('It is the middle of July, love, and the ice on the fish is running. But yes. I expect it is the cold.',

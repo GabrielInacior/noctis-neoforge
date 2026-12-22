@@ -773,7 +773,7 @@ final class RaidTest {
       var u = p.getUUID();
       b.reset();
       book.reset();
-      Peace.take(p, Items.EMERALD, 999);
+      Coins.pay(p, Coins.wallet(p));
       town(test, f, 20, 20);
       // an emissary
       b.setGrudge(u, p.getPlainTextName(), f, 60, now);
@@ -886,9 +886,9 @@ final class RaidTest {
     town(test, f, 20, 20);
     b.setGrudge(u, p.getPlainTextName(), f, 70, now);
     check(Peace.duel(l, p, f, now) == Peace.Result.NO_WAGER, "A duel needs a wager");
-    Peace.give(p, Items.EMERALD, 8);
+    Coins.add(p, Peace.WAGER - Coins.wallet(p));
     p.getAbilities().invulnerable = false; // an invulnerable player is not a valid mob target
-    check(Peace.duel(l, p, f, now) == Peace.Result.OK && Peace.count(p, Items.EMERALD) == 0, "The wager is staked");
+    check(Peace.duel(l, p, f, now) == Peace.Result.OK && Coins.wallet(p) == 0, "The wager is staked");
     var duel = data.duelOf(u);
     check(duel != null && l.getEntity(duel.champion) instanceof Mob, "A named champion enters the ring: " + (duel == null ? "" : duel.name));
     check(Peace.duel(l, p, f, now) == Peace.Result.ACTIVE, "One duel at a time");
@@ -897,19 +897,19 @@ final class RaidTest {
     var cm = (Mob) l.getEntity(duel.champion);
     check(cm.getTarget() == p, "The champion fights the duellist");
     cm.hurtServer(l, l.damageSources().playerAttack(p), 100000f);
-    check(duel.done && b.grudge(u, f) == 25 && Peace.count(p, Items.EMERALD) == 16, "A win: grudge 70 to 25, the wager doubled: " + b.grudge(u, f) + ", " + Peace.count(p, Items.EMERALD));
+    check(duel.done && b.grudge(u, f) == 25 && Coins.wallet(p) == 2 * Peace.WAGER, "A win: grudge 70 to 25, the wager doubled: " + b.grudge(u, f) + ", " + Coins.wallet(p));
     check(data.duelOf(u) == null && data.duelsWon == 1, "The duel is over");
     // a draw
-    Peace.take(p, Items.EMERALD, 16);
-    Peace.give(p, Items.EMERALD, 8);
+    Coins.pay(p, Coins.wallet(p));
+    Coins.add(p, Peace.WAGER - Coins.wallet(p));
     b.setGrudge(u, p.getPlainTextName(), f, 70, now);
     check(Peace.duel(l, p, f, now) == Peace.Result.OK, "Another duel");
     duel = data.duelOf(u);
     Peace.duelTick(l, duel, p, now + Peace.DUEL_TIMEOUT + 5);
-    check(duel.done && b.grudge(u, f) == 70 && Peace.count(p, Items.EMERALD) == 8, "A duel that runs out is a draw: the wager comes back");
+    check(duel.done && b.grudge(u, f) == 70 && Coins.wallet(p) == Peace.WAGER, "A duel that runs out is a draw: the wager comes back");
     // fleeing forfeits
-    Peace.take(p, Items.EMERALD, 8);
-    Peace.give(p, Items.EMERALD, 8);
+    Coins.pay(p, Coins.wallet(p));
+    Coins.add(p, Peace.WAGER - Coins.wallet(p));
     check(Peace.duel(l, p, f, now) == Peace.Result.OK, "A third duel");
     duel = data.duelOf(u);
     var home = p.position();
@@ -917,7 +917,7 @@ final class RaidTest {
     Peace.duelTick(l, duel, p, now + 20);
     check(!duel.done, "Leaving the ring is a warning first");
     Peace.duelTick(l, duel, p, now + 200);
-    check(duel.done && b.grudge(u, f) == 76 && Peace.count(p, Items.EMERALD) == 0, "Fleeing loses: grudge 70 to 76 and the wager: " + b.grudge(u, f));
+    check(duel.done && b.grudge(u, f) == 76 && Coins.wallet(p) == 0, "Fleeing loses: grudge 70 to 76 and the wager: " + b.grudge(u, f));
     var lastDuel = duel;
     check(book.roster.stream().anyMatch(c -> c.name.equals(lastDuel.name) && c.rank >= 2), "The champion who won is remembered with a higher rank");
     p.snapTo(home.x, home.y, home.z, 0, 0);

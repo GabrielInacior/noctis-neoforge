@@ -11,6 +11,26 @@ Every quest is now either **targeted** (a marked place or person; what waits the
 - Escort ambushes, siege waves and the two realm trials no longer appear beside the player or on the spot where they were asked for.
 - Fixed: a relic lost before the turn-in is laid again (the quest could not be finished). Fixed: a siege wave forgot its third and later attackers (the list was cut at 96 characters).
 
+## Fewer keys, one gate for menus (22/12/2026, branch wt/ui3)
+
+Status: implemented, gate covered by the GameTest, captured in the preview client; **not used by a person in play**.
+
+- **Six default keys** (K pact hub, M world hub, R cast, Z wheel, V form, G scroll). The rest are unbound but bindable. Existing `options.txt` files keep their old bindings until reset in Controls.
+- **Removed** the Web's S, B, N and the map's Q, G, W, L, P, T, R, F, H shortcuts (each has a button; F1 still lists the keys). Shift+H is gone; the hints bar is a map option.
+- **Pact Menu** tabs are its own pages only; Web, Arts and Path are in the bar. **Map, Journal and Factions** share a tab strip.
+- **Gating** (`Menus.allowed`): locked screens are not drawn, cycled to, hotkeyed or offered in the inventory, which gains an Accessories button.
+- **The Guide belongs to its book** (owner decision): no key, tab, cycle step or button opens it, and it has no menu bar. A lost Noctis Atlas is crafted from a book and black dye (recipe unlocks on picking up black dye).
+- Messages, JEI and guide text print the bound key instead of a letter.
+
+## Interface, second pass: nothing cut, the HUD in the kit, portraits (22/12/2026, branch wt/ui3)
+
+Status: implemented and captured in the preview client; **not used by a person in play**.
+
+- **No cut text.** Ellipses removed: text wraps, cards grow, panes scroll or go to one column (Path, glyphs, feats, Journal, Guide, Clans, map lists); where a single line must fit it is scaled, never cut. Runeforge, Sanguine Anvil and Accessories windows are 232 px wide. Quest titles on the map fill their `{place}` marker (`AtlasNet.Info` now carries the slots; same jar on both sides).
+- **HUD.** Compass, map frame, hotbar art plate (old `plate_*.png` and `tools/hud.py` removed), Nemesis plate and tracker use the kit. The mod's standing boons (no particles, ambient or renewed within 30 s) no longer draw effect squares on the HUD or inventory. Above 20 health the hearts stay one row (client option `compactHealth`, on by default). Titles wider than the screen are scaled to fit.
+- **Blood Web and Art Library.** Node frames, seals and links redrawn by `tools/ui_kit.py`; empty art slots use the kit; the build summary is a window with its own scroll.
+- **Portraits.** A speaker with no body shows a hand-composed bust (`tools/ui_portraits.py`, table in `Portraits.java`, hooded stranger as fallback); the empty diamond is gone. The confirmation box before a defining answer never leaves the screen.
+- **Also.** Composed empty states on Clans; higher contrast for muted and faint text; Pact Menu header rearranged; narrow Blood Web bar; pause-menu button no longer clipped in pt_br; map zoom buttons clear of the position line; "An ambusher" article.
 ## Bodies that match the words: Nemeses and named voices (22/12/2026, branch wt/looks)
 
 Design: [docs/NEMESIS.md](docs/NEMESIS.md) section 13. Status: implemented, GameTest green, captured in the preview client; **no person has played or fought them**.
@@ -33,6 +53,27 @@ Design and the thirteen domains: [docs/HALL.md](docs/HALL.md). Status: implement
 - **Changed for players.** You arrive in the nave; the way to your altars is named on arrival; in the Hall only altars, the return stone, lecterns and doors answer a right click. The Vault door is the seal at the centre.
 - **Light.** The `noctis:hall` dimension has neutral moonlight and green foliage now (this also changes the look of the Vault and the Seat arenas, which share it).
 - **Removed.** `OathVault.java`, `StarHall.java` and the old builder in `Hall.java`. No save migration (the mod is unreleased).
+## Commerce: silver, counters and a living price (22/12/2026, branch wt/trade)
+
+Design, numbers and the exploit argument: [docs/TRADE.md](docs/TRADE.md). Status: implemented and GameTest; screen captured in the preview client (`docs/gallery/trade-*.png`); **no person has played it**.
+
+- **Money:** Silver Penny, Crown (100) and Regal (100 crowns) with a wallet; coins picked up are paid in. No resident, contract, chest, duel, bribe or story scene pays or asks emeralds any more.
+- **Counters:** the vanilla trading screen of the residents is replaced by the mod's own: buy, sell, buy back, orders, repair (smith), back room and fence (merchant at night), with a basket, price reasons, a week's price chart, comparison with what is worn and sealed goods that say how to open them.
+- **Catalogues:** 9 factions x 5 roles from data (`tools/trade_data.py`), with limited stock, restock, demand, saturation, and prices that follow war, tolls, shortages, attacks on towns, standing and past choices.
+- **Vanilla villagers** are vanilla again: the mod's added villager trades are gone (including the enchanted books and the dungeon map).
+- **Network:** registrar `21`.
+
+## Attacks on towns: rare, caused, announced, with consequences (22/12/2026, branch wt/raids)
+
+Design and numbers: [docs/FACTION_AI.md](docs/FACTION_AI.md) section 15. Status: implemented, GameTest and a headless year on three seeds, and observed in the preview client (`docs/gallery/raids-*.png`, flat world with stand-in houses, sacked outcome); **not yet played by a person**.
+
+- **Fixed:** walking into a town at night started a raid every time. The war posts of `Clans.tick` spawned rival raiders on arrival, with no war and no cause. They now only man the posts.
+- **Attacks** come only from wars, with an ultimatum about a day and a half before the muster, outriders, a grace period, a cap, and saved per-town and per-player pauses.
+- **Choices:** `/noctis siege` (defend, attack, warn, pay, sabotage), also as clickable text.
+- **Consequences:** five outcomes; ownership and banners, garrison, production, prices and stock, dead and prisoners to free, standing, war score, truces, Nemesis fates, chronicle and rumours, a battle report and pay.
+- **Safety:** raiders (town and hearth raids) break and burn nothing unless `raidGriefing` is set; then `mobGriefing` and NeoForge events still apply.
+- **Config:** `townRaids`, `raidFrequency`, `townRaidMaxActive`, `townRaidGraceDays`, `townRaidCooldownDays`, `townRaidWarningDays`, `raidGriefing`.
+- **Network:** unchanged (`'20'`). Guide page "Attacks on Towns" (en and pt_br); `tools/i18n_raids_pt.py`.
 
 ## One design system for the whole interface (22/12/2026, branch wt/ui3)
 

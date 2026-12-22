@@ -123,11 +123,14 @@ final class UiKit {
    * frame. {@code alpha} is the plate's opacity (0-255).
    */
   static void hud(GuiGraphicsExtractor g, int x, int y, int w, int h, int accent, int alpha) {
-    int c = Skin.alpha(Skin.of(NoctisClient.current == null ? 0 : NoctisClient.current.path()).outline(), alpha);
-    g.fill(x + 1, y, x + w - 1, y + h, c);
-    g.fill(x, y + 1, x + 1, y + h - 1, c);
-    g.fill(x + w - 1, y + 1, x + w, y + h - 1, c);
-    if (accent != 0) g.fill(x + 1, y + 1, x + 3, y + h - 1, accent);
+    var s = Skin.of(NoctisClient.current == null ? 0 : NoctisClient.current.path());
+    int c = Skin.alpha(s.outline(), alpha), rim = Skin.alpha(s.metalDark(), alpha);
+    g.fill(x + 1, y + 1, x + w - 1, y + h - 1, c);
+    g.fill(x + 1, y, x + w - 1, y + 1, rim);
+    g.fill(x + 1, y + h - 1, x + w - 1, y + h, rim);
+    g.fill(x, y + 1, x + 1, y + h - 1, rim);
+    g.fill(x + w - 1, y + 1, x + w, y + h - 1, rim);
+    if (accent != 0) g.fill(x + 1, y + 2, x + 2, y + h - 2, accent);
   }
 
   /** A recessed content area. */
@@ -167,12 +170,19 @@ final class UiKit {
       g.text(font, label, x + (w - tw + 1) / 2, y + (h - 8) / 2, color, false);
       return;
     }
-    float k = Math.max(.75f, room / (float) tw);
-    String shown = fit(font, label, (int) (room / k));
+    float k = room / (float) tw;
+    // a tall enough widget takes two lines before the words get small
+    if (k < .75f && h >= 18) {
+      var rows = split(font, label, room);
+      if (rows.size() == 2) {
+        for (int i = 0; i < 2; i++) g.text(font, rows.get(i), x + (w - font.width(rows.get(i))) / 2, y + (h - 18) / 2 + i * 9, color, false);
+        return;
+      }
+    }
     g.pose().pushMatrix();
     g.pose().translate(x + w / 2f, y + h / 2f);
     g.pose().scale(k, k);
-    g.text(font, shown, -font.width(shown) / 2, -4, color, false);
+    g.text(font, label, -tw / 2, -4, color, false);
     g.pose().popMatrix();
   }
 
@@ -278,7 +288,7 @@ final class UiKit {
 
   /** A section heading: the accent colour and a short rule under it. Returns the y of the first line below. */
   static int heading(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, Skin s, String text, int x, int y, int w) {
-    g.text(font, fit(font, text, w), x, y, s.accent(), false);
+    shrunk(g, font, text, x, y, w, s.accent());
     rule(g, s, x, y + 10, w);
     return y + 14;
   }
@@ -298,25 +308,35 @@ final class UiKit {
     tooltip(g, font, s, java.util.List.of(net.minecraft.network.chat.Component.literal(text)), mx, my);
   }
 
-  static final String[] NAV = {T.n("Pact Menu"), T.n("Blood Web"), T.n("Arts"), T.n("Guide"), T.n("Path")};
+  static final String[] NAV = {T.n("Pact Menu"), T.n("Blood Web"), T.n("Arts"), T.n("Path")};
 
   static net.minecraft.client.KeyMapping navKey(int i) {
-    return i == 0 ? NoctisClient.BOOK : i == 1 ? NoctisClient.WEB : i == 2 ? NoctisClient.LIBRARY : i == 3 ? NoctisClient.GUIDE : NoctisClient.PATH;
+    return i == 0 ? NoctisClient.BOOK : i == 1 ? NoctisClient.WEB : i == 2 ? NoctisClient.LIBRARY : NoctisClient.PATH;
+  }
+
+  private static boolean offered(int i) {
+    var l = NoctisClient.current;
+    return Menus.allowed(i, l == null ? 0 : l.path(), l == null ? -1 : l.line());
+  }
+
+  private static String keyName(net.minecraft.client.KeyMapping key) {
+    return key.isUnbound() ? "" : key.getTranslatedKeyMessage().getString();
   }
 
   /** Width of the shared navigation bar, for layouts that need to leave room for it. */
   static int navWidth(net.minecraft.client.gui.Font font) {
     int w = 0;
-    for (int i = 0; i < NAV.length; i++) w += tabWidth(font, i) + 2;
+    for (int i = 0; i < NAV.length; i++) if (offered(i)) w += tabWidth(font, i) + 2;
     return w - 2;
   }
 
   static int tabWidth(net.minecraft.client.gui.Font font, int i) {
-    return font.width(TC.s(NAV[i])) + keyWidth(font, navKey(i).getTranslatedKeyMessage().getString()) + 13;
+    String key = keyName(navKey(i));
+    return font.width(TC.s(NAV[i])) + (key.isEmpty() ? 10 : keyWidth(font, key) + 13);
   }
 
   /**
-   * The bar of shortcuts shared by the Grimoire, Blood Web, Art Library, Guide and Path: one quiet strip, the screen you are on raised, each
+   * The bar of shortcuts shared by the Grimoire, Blood Web, Art Library and Path: one quiet strip, the screen you are on raised, each
    * with its key on a keycap. Returns the entry under the mouse, or -1.
    */
   static int nav(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, int pact, int current, int mx, int my, int x, int y) {
@@ -324,42 +344,80 @@ final class UiKit {
     int hot = -1;
     well(g, s, x - 2, y - 2, navWidth(font) + 4, 19);
     for (int i = 0; i < NAV.length; i++) {
+      if (!offered(i)) continue;
       int w = tabWidth(font, i);
       boolean over = inside(mx, my, x, y, w, 15);
       if (over) hot = i;
       if (i == current) card(g, s, x, y, w, 15, true, false);
       else if (over) card(g, s, x, y, w, 15, false, true);
       g.text(font, TC.s(NAV[i]), x + 5, y + 4, i == current || over ? s.bright() : s.muted(), false);
-      String key = navKey(i).getTranslatedKeyMessage().getString();
-      keycap(g, font, s, key, x + w - keyWidth(font, key) - 3, y + 2);
+      String key = keyName(navKey(i));
+      if (!key.isEmpty()) keycap(g, font, s, key, x + w - keyWidth(font, key) - 3, y + 2);
       x += w + 2;
     }
     return hot;
   }
 
-  /** Opens one of the four Noctis screens (the Pact Menu, Blood Web, Art Library and the Guide). */
+  /** Opens one of the Noctis screens of the bar (never the Guide: that is the book's own). */
   static void go(int target, int pact) {
     var mc = Minecraft.getInstance();
     if (target == 0) {
       mc.setScreen(null);
       NoctisClient.command("");
     } else if (target == 1) mc.setScreen(new WebScreen());
-    else if (target == 3) GuideScreen.open(null);
-    else if (target == 4) mc.setScreen(new ProgressScreen(pact));
+    else if (target == 3) mc.setScreen(new ProgressScreen(pact));
     else mc.setScreen(new ArtScreen(pact));
+  }
+
+  static final String[] WORLD = {T.n("Map"), T.n("Journal"), T.n("Factions")};
+
+  static int worldWidth(net.minecraft.client.gui.Font font) {
+    int w = 0;
+    for (var t : WORLD) w += font.width(TC.s(t)) + 12;
+    return w - 2;
+  }
+
+  /** The tabs of the world side (the map key opens it). Returns the entry under the mouse, or -1. */
+  static int worldNav(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, int pact, int current, int mx, int my, int x, int y) {
+    var s = Skin.of(pact);
+    int hot = -1;
+    well(g, s, x - 2, y - 2, worldWidth(font) + 4, 19);
+    for (int i = 0; i < WORLD.length; i++) {
+      int w = font.width(TC.s(WORLD[i])) + 10;
+      boolean over = inside(mx, my, x, y, w, 15);
+      if (over) hot = i;
+      if (i == current) card(g, s, x, y, w, 15, true, false);
+      else if (over) card(g, s, x, y, w, 15, false, true);
+      g.text(font, TC.s(WORLD[i]), x + 5, y + 4, i == current || over ? s.bright() : s.muted(), false);
+      x += w + 2;
+    }
+    return hot;
+  }
+
+  static void goWorld(int target) {
+    var mc = Minecraft.getInstance();
+    if (target == 0) mc.setScreen(new MapScreen());
+    else {
+      // the server sends the pages and the client opens them when no screen is in the way
+      mc.setScreen(null);
+      if (target == 1) DialogueClient.open();
+      else NemesisClient.open();
+    }
   }
 
   /** Switches screens when one of the three shortcut keys is pressed; true if handled. */
   static boolean navKey(net.minecraft.client.input.KeyEvent e, int current, int pact) {
     for (int i = 0; i < NAV.length; i++)
-      if (navKey(i).matches(e)) {
+      if (offered(i) && navKey(i).matches(e)) {
         if (i == current) Minecraft.getInstance().setScreen(null);
         else go(i, pact);
         return true;
       }
     if (NoctisClient.CYCLE.matches(e)) {
-      // The cycle key moves through the four screens.
-      go((current + 1) % NAV.length, pact);
+      // The cycle key moves through the screens of the bar.
+      int next = (current + 1) % NAV.length;
+      while (!offered(next)) next = (next + 1) % NAV.length;
+      go(next, pact);
       return true;
     }
     return false;
@@ -387,12 +445,16 @@ final class UiKit {
     g.fill(x, ky, x + 2, ky + knob - 1, s.metal());
   }
 
-  /** Cuts text to a pixel width and marks the cut with an ellipsis, so a long title never just stops mid-word. */
-  static String fit(net.minecraft.client.gui.Font font, String s, int w) {
-    if (font.width(s) <= w) return s;
-    int e = font.width("...");
-    return font.plainSubstrByWidth(s, Math.max(0, w - e)) + "...";
+  /** One line set smaller when it is wider than its room. Nothing is cut. */
+  static void shrunk(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, String s, int x, int y, int room, int color) {
+    float k = Math.min(1f, room / (float) Math.max(1, font.width(s)));
+    g.pose().pushMatrix();
+    g.pose().translate(x, y + (1 - k) * 4);
+    g.pose().scale(k, k);
+    g.text(font, s, 0, 0, color, false);
+    g.pose().popMatrix();
   }
+
 
   /** The well behind a text box. The box itself is a vanilla EditBox drawn without its own border. */
   static void searchBox(GuiGraphicsExtractor g, Skin s, int x, int y, int w, int h, boolean focused) {
@@ -401,7 +463,7 @@ final class UiKit {
 
   /**
    * A simple table of single-line cells: a header row in gold, zebra rows, columns of the given widths.
-   * Returns the height used. Longer text is cut to fit its column.
+   * Returns the height used. Longer text is set smaller to fit its column.
    */
   static int table(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, Skin s, int x, int y, int[] widths, String[] head, java.util.List<String[]> rows) {
     int total = 0;
@@ -411,7 +473,7 @@ final class UiKit {
       g.fill(x, yy, x + total, yy + 12, Skin.alpha(s.metal(), 0x30));
       int cx = x;
       for (int c = 0; c < widths.length; c++) {
-        g.text(font, fit(font, head[c], widths[c] - 6), cx + 3, yy + 2, s.accent(), false);
+        shrunk(g, font, head[c], cx + 3, yy + 2, widths[c] - 6, s.accent());
         cx += widths[c];
       }
       yy += 12;
@@ -421,7 +483,7 @@ final class UiKit {
       if (n++ % 2 == 0) g.fill(x, yy, x + total, yy + 12, Skin.alpha(s.bright(), 0x0c));
       int cx = x;
       for (int c = 0; c < widths.length; c++) {
-        g.text(font, fit(font, row[c], widths[c] - 6), cx + 3, yy + 2, s.text(), false);
+        shrunk(g, font, row[c], cx + 3, yy + 2, widths[c] - 6, s.text());
         cx += widths[c];
       }
       yy += 12;

@@ -91,6 +91,8 @@ final class ClansScreen extends Screen {
     scroll = 0;
   }
 
+  private int hoverWorld = -1;
+
   @Override
   public boolean isPauseScreen() {
     return false;
@@ -110,9 +112,9 @@ final class ClansScreen extends Screen {
     MUTED = skin.muted();
     FAINT = skin.faint();
     w = Math.min(width - 8, 620);
-    h = Math.min(height - 8, 340);
+    h = Math.min(height - 30, 340);
     x0 = (width - w) / 2;
-    y0 = (height - h) / 2;
+    y0 = (height - h) / 2 + 10;
     wide = w >= 430;
     rail = wide ? Math.min(132, w / 4) : 26;
     cx = x0 + rail + 14;
@@ -156,11 +158,12 @@ final class ClansScreen extends Screen {
     hits.clear();
     tip = null;
     UiKit.window(g, skin, x0, y0, w, h);
+    hoverWorld = UiKit.worldNav(g, font, pact, 2, mx, my, (width - UiKit.worldWidth(font)) / 2, y0 - 19);
     factions(g, mx, my);
     UiKit.pane(g, skin, cx - 6, cy - 7, cw + 12, y0 + h - 8 - (cy - 7));
     int f = pages.faction();
     String title = names()[f];
-    g.text(font, UiKit.fit(font, title, cw), cx, y0 + 12, color(f), false);
+    UiKit.shrunk(g, font, title, cx, y0 + 12, cw, color(f));
     String standing = TC.s("Esteem %s  ·  Grudge %s", pages.esteem(), pages.grudge());
     int tw = font.width(title);
     if (tw + font.width(standing) + 16 < cw) g.text(font, standing, cx + cw - font.width(standing), y0 + 12, pages.grudge() >= 40 ? RED : MUTED, false);
@@ -195,7 +198,7 @@ final class ClansScreen extends Screen {
       String initial = initials[f];
       g.centeredText(font, Component.literal(initial), x + 2 + size / 2, y + (size - 8) / 2, c);
       if (wide) {
-        g.text(font, UiKit.fit(font, name, rail - size - 16), x + size + 7, y + (size - 8) / 2, on ? skin.bright() : over ? TEXT : MUTED, false);
+        UiKit.shrunk(g, font, name, x + size + 7, y + (size - 8) / 2, rail - size - 16, on ? skin.bright() : over ? TEXT : MUTED);
       } else if (over) tip = List.of(Component.literal(name));
       int id = f;
       hits.add(new Hit(x - 2, y - 2, rail - 2, step, () -> {
@@ -497,7 +500,7 @@ final class ClansScreen extends Screen {
         }
       }
       for (int i = 0; i < labels.size(); i++) {
-        String label = UiKit.fit(font, labels.get(i), tw - 16);
+        String label = labels.get(i);
         if (any && bx > tx && bx + font.width(label) + 16 > tx + tw) {
           bx = tx;
           by += 21;
@@ -566,7 +569,7 @@ final class ClansScreen extends Screen {
   }
 
   private int button(GuiGraphicsExtractor g, int mx, int my, String label, int x, int y, Runnable run) {
-    int bw = font.width(label) + 16;
+    int bw = Math.min(font.width(label) + 16, cw - 4);
     boolean on = my >= cy && my < cy + ch;
     UiKit.button(g, font, skin, label, x, y, bw, 18, on ? mx : -1, my, true);
     if (y >= cy - 9 && y < cy + ch - 9) hits.add(new Hit(x, y, bw, 18, run));
@@ -580,9 +583,41 @@ final class ClansScreen extends Screen {
 
   // ------------------------------------------------------------------ land, feuds, chronicle
 
+  /** A composed empty page: the house's emblem, what belongs here and how it gets filled. */
+  private void empty(GuiGraphicsExtractor g, String title, String body, String how) {
+    int tw = Math.min(cw - 24, 240), x = cx + (cw - tw) / 2;
+    var about = UiKit.split(font, body, tw - 16);
+    var tip = UiKit.split(font, how, tw - 16);
+    int size = ch >= 120 ? 32 : 0, hh = (size > 0 ? size + 8 : 0) + 18 + about.size() * 10 + 8 + tip.size() * 10 + 10;
+    int y = cy + Math.max(2, (ch - hh) / 2);
+    UiKit.card(g, skin, x, y - 4, tw, hh + 4, false, false);
+    y += 4;
+    if (size > 0) {
+      emblem(g, x + (tw - size) / 2, y, size, color(pages.faction()));
+      g.centeredText(font, Component.literal(initials[pages.faction()]), x + tw / 2, y + (size - 8) / 2, color(pages.faction()));
+      y += size + 8;
+    }
+    g.centeredText(font, Component.literal(title), x + tw / 2, y, GOLD);
+    y += 14;
+    for (var row : about) {
+      g.text(font, row, x + (tw - font.width(row)) / 2, y, TEXT, false);
+      y += 10;
+    }
+    UiKit.rule(g, skin, x + 24, y + 2, tw - 48);
+    y += 8;
+    for (var row : tip) {
+      g.text(font, row, x + (tw - font.width(row)) / 2, y, MUTED, false);
+      y += 10;
+    }
+    scrollMax = 0;
+  }
+
   private void land(GuiGraphicsExtractor g) {
     int y = cy + 6 - scroll, top = y;
-    if (pages.places().isEmpty()) y = paragraph(g, TC.s("No settlement of theirs has been found yet."), cx, y, cw, FAINT);
+    if (pages.places().isEmpty()) {
+      empty(g, TC.s("No land known"), TC.s("No settlement of theirs has been found yet."), TC.s("Walk near one of their towns. Every one you find is listed here with its state."));
+      return;
+    }
     for (var p : pages.places()) {
       y = paragraph(g, p.name().getString(), cx, y, cw - 6, TEXT);
       y = paragraph(g, TC.s("%s  ·  near %s, %s", p.state().getString(), p.x(), p.z()), cx + 6, y, cw - 12, MUTED) + 6;
@@ -596,7 +631,7 @@ final class ClansScreen extends Screen {
       String name = Denizens.FACTIONS[t.faction()].title().getString();
       String state = t.state().getString();
       int sw = font.width(state);
-      g.text(font, UiKit.fit(font, name, cw - sw - 16), cx, y, color(t.faction()), false);
+      UiKit.shrunk(g, font, name, cx, y, cw - sw - 16, color(t.faction()));
       g.text(font, state, cx + cw - 6 - sw, y, t.value() < 0 ? RED : MUTED, false);
       int bw = cw - 6, mid = cx + bw / 2;
       UiKit.bar(g, skin, cx, y + 11, bw, 3, 0, RED);
@@ -611,7 +646,10 @@ final class ClansScreen extends Screen {
 
   private void chronicle(GuiGraphicsExtractor g) {
     int y = cy + 6 - scroll, top = y;
-    if (pages.chronicle().isEmpty()) y = paragraph(g, TC.s("Nothing has been written about them yet."), cx, y, cw, FAINT);
+    if (pages.chronicle().isEmpty()) {
+      empty(g, TC.s("An unwritten page"), TC.s("Nothing has been written about them yet."), TC.s("Their wars, treaties and what you do to them are written here as they happen."));
+      return;
+    }
     for (var line : pages.chronicle()) y = paragraph(g, line.getString(), cx, y, cw - 6, TEXT) + 5;
     scrollMax = Math.max(0, y - top - ch + 12);
   }
@@ -631,8 +669,7 @@ final class ClansScreen extends Screen {
     var s = RealmNet.last;
     int y = cy + 4 - scroll, top = y;
     if (s == null) {
-      paragraph(g, TC.s("Reading the lay of the land..."), cx, y, cw, FAINT);
-      scrollMax = 0;
+      empty(g, TC.s("The realm"), TC.s("Reading the lay of the land..."), TC.s("Who holds the ground around you, their armies and caravans, appears here."));
       return;
     }
     // the map: the ground around you, 64 blocks to a cell
@@ -670,6 +707,16 @@ final class ClansScreen extends Screen {
       g.fill(px - 1, py - 2, px + 1, py + 2, col);
       g.fill(px - 2, py - 1, px + 2, py + 1, col);
     }
+    boolean banners = !s.marks().isEmpty();
+    for (byte v : s.grid()) banners |= (v & 31) != 0;
+    if (!banners) {
+      // an empty map still says why it is empty
+      int ly = oy + size / 2 + 8;
+      for (var row : UiKit.split(font, TC.s("No banners fly within sight."), size - 8)) {
+        g.text(font, row, ox + (size - font.width(row)) / 2, ly, MUTED, false);
+        ly += 10;
+      }
+    }
     int mid = ox + RealmNet.RADIUS * cell + cell / 2, midy = oy + RealmNet.RADIUS * cell + cell / 2;
     g.fill(mid - 3, midy, mid + 4, midy + 1, 0xffffffff);
     g.fill(mid, midy - 3, mid + 1, midy + 4, 0xffffffff);
@@ -678,8 +725,7 @@ final class ClansScreen extends Screen {
     int ty = y;
     if (sw > 60) {
       if (s.here() >= 0) {
-        g.text(font, UiKit.fit(font, TC.s("Here: %s", Denizens.FACTIONS[s.here()].title().getString()), sw), sx, ty, color(s.here()), false);
-        ty += 12;
+        ty = side(g, TC.s("Here: %s", Denizens.FACTIONS[s.here()].title().getString()), sx, ty, sw, color(s.here())) + 2;
         ty = side(g, TC.s("Tolls %s%%  ·  prices %s%%", s.toll(), s.price()), sx, ty, sw, s.toll() >= 10 ? GOLD : MUTED);
         ty = side(g, s.rung() >= 3 ? TC.s("They are hunting you here.") : s.rung() >= 1 ? TC.s("They watch you here.") : TC.s("They have no quarrel with you."), sx, ty, sw, s.rung() >= 3 ? RED : MUTED);
       } else {
@@ -699,7 +745,7 @@ final class ClansScreen extends Screen {
     y += 12;
     for (int f = 0; f < s.rows().size(); f++) {
       var r = s.rows().get(f);
-      g.text(font, UiKit.fit(font, Denizens.FACTIONS[f].title().getString(), 120), cx, y, color(f), false);
+      UiKit.shrunk(g, font, Denizens.FACTIONS[f].title().getString(), cx, y, 120, color(f));
       int x = cx + 126;
       g.text(font, TC.s("%s towns", r.holds()), x, y, MUTED, false);
       x += 54;
@@ -713,7 +759,9 @@ final class ClansScreen extends Screen {
       x += 8;
       String mood = WorldBrain.Stance.values()[Math.clamp(r.stance(), 0, WorldBrain.Stance.values().length - 1)].label;
       String line = TC.s(mood) + (r.wars() > 0 ? TC.s(" · at war") : "") + (r.toll() >= 10 ? TC.s(" · tolls %s%%", r.toll()) : "");
-      if (x < cx + cw) g.text(font, UiKit.fit(font, line, cx + cw - x - 6), x, y, r.wars() > 0 ? RED : MUTED, false);
+      // the mood sits at the end of the row when it fits, under it when it does not
+      if (font.width(line) <= cx + cw - x - 6) g.text(font, line, x, y, r.wars() > 0 ? RED : MUTED, false);
+      else y = side(g, line, cx + 12, y + 10, cw - 18, r.wars() > 0 ? RED : MUTED) - 10;
       y += 11;
     }
     y += 6;
@@ -815,7 +863,7 @@ final class ClansScreen extends Screen {
     // the filters
     int bx = cx;
     for (int i = 0; i < GROUP_NAME.length; i++) {
-      String label = UiKit.fit(font, TC.s(GROUP_NAME[i]), cw - 30);
+      String label = TC.s(GROUP_NAME[i]);
       int bw = font.width(label) + 24;
       if (bx > cx && bx + bw > cx + cw) {
         bx = cx;
@@ -956,7 +1004,7 @@ final class ClansScreen extends Screen {
       for (int s = 0; s < slot; s++) {
         int r = slotRow[s];
         var text = r < Nemesis.MAX_RANK ? Nemesis.rankName(bloc, Nemesis.MAX_RANK - r).getString() : r == Nemesis.MAX_RANK ? TC.s("Elsewhere") : TC.s("Clans");
-        g.text(font, UiKit.fit(font, text, labelW - 4), cx, gy + s * (size + gap) + (size - 8) / 2, MUTED, false);
+        UiKit.shrunk(g, font, text, cx, gy + s * (size + gap) + (size - 8) / 2, labelW - 4, MUTED);
       }
     }
     y = bottom + 4;
@@ -965,7 +1013,7 @@ final class ClansScreen extends Screen {
     for (var k : vis) seen.add(k.kind());
     int lx = cx;
     for (int kind : seen) {
-      String label = UiKit.fit(font, TC.s(Rel.of(kind).label), cw - 14);
+      String label = TC.s(Rel.of(kind).label);
       int lw = font.width(label) + 16;
       if (lx > cx && lx + lw > cx + cw) {
         lx = cx;
@@ -1023,6 +1071,10 @@ final class ClansScreen extends Screen {
 
   @Override
   public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
+    if (event.button() == 0 && hoverWorld >= 0 && hoverWorld != 2) {
+      UiKit.goWorld(hoverWorld);
+      return true;
+    }
     for (int i = hits.size() - 1; i >= 0; i--) {
       var hit = hits.get(i);
       if (inside(event.x(), event.y(), hit.x, hit.y, hit.w, hit.h)) {
@@ -1041,7 +1093,7 @@ final class ClansScreen extends Screen {
 
   @Override
   public boolean keyPressed(KeyEvent e) {
-    if (NemesisClient.CLANS.matches(e)) {
+    if (NemesisClient.CLANS.matches(e) || AtlasMod.MAP.matches(e)) {
       onClose();
       return true;
     }

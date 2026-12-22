@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.item.trading.MerchantOffer;
 
 /**
  * What the world remembers of a choice (docs/DIALOGUE_FLAGS.md, "Echoes"): the table tools/echo_data.py gives each remembered flag an owner
@@ -46,16 +45,5 @@ final class Echoes {
   static Component remark(ServerPlayer p, int faction, java.util.Random rng) {
     var all = heard(p, faction);
     return all.isEmpty() ? null : Component.translatable(all.get(rng.nextInt(all.size())).key());
-  }
-
-  /** Called after the standing reprice: good regard is a discount, bad regard a surcharge. */
-  static void reprice(ServerPlayer p, Denizens.Denizen d) {
-    int r = regard(p, d.faction());
-    if (r == 0) return;
-    for (MerchantOffer o : d.getOffers()) {
-      int diff = Math.round(o.getBaseCostA().getCount() * r * STEP / 100f);
-      if (diff == 0 && Math.abs(r) >= 2 && o.getBaseCostA().getCount() > 1) diff = Integer.signum(r);
-      o.addToSpecialPriceDiff(-diff);
-    }
   }
 }

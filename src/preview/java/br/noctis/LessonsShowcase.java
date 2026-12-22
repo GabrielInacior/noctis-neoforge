@@ -11,16 +11,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.client.gui.screens.inventory.MerchantScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.contents.TranslatableContents;
-import net.minecraft.network.protocol.game.ServerboundSelectTradePacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.lwjgl.glfw.GLFW;
@@ -144,6 +141,10 @@ final class LessonsShowcase {
     });
   }
 
+  private static TradeNet.Row lesson(ShopScreen s) {
+    return s.view.tabs().getFirst().rows().stream().filter(r -> r.key().startsWith("lesson:")).findFirst().orElse(null);
+  }
+
   private static void build(Minecraft mc) {
     int chain = Arts.index("crimson_chain");
     server(mc, 1, p -> {
@@ -166,7 +167,7 @@ final class LessonsShowcase {
       QuestData.of(p.level().getServer()).books.remove(p.getUUID());
       var inv = p.getInventory();
       inv.clearContent();
-      inv.setItem(9, new ItemStack(Items.EMERALD, 64));
+      Coins.add(p, 5000);
       inv.setItem(10, new ItemStack(Foundry.item("ichor"), 16));
       Web.sync(p);
       Arts.sync(p);
@@ -197,9 +198,9 @@ final class LessonsShowcase {
     });
     after(15, () -> {
       mc.options.keyShift.setDown(false);
-      boolean scrolls = mc.screen instanceof MerchantScreen m && m.getMenu().getOffers().stream().anyMatch(Lessons::isScroll);
+      boolean scrolls = mc.screen instanceof ShopScreen m && lesson(m) != null;
       log("too young: screen=" + (mc.screen == null ? "none" : mc.screen.getClass().getSimpleName()) + " scrolls offered=" + scrolls);
-      if (mc.screen != null) mc.player.closeContainer();
+      if (mc.screen != null) mc.setScreen(null);
     });
     shot(mc, 15, "refusal");
 
@@ -215,36 +216,24 @@ final class LessonsShowcase {
     });
     answer(mc, 70, "Show me what you have.");
     after(30, () -> {
-      if (mc.screen instanceof MerchantScreen m) {
-        var offers = m.getMenu().getOffers();
-        for (int i = 0; i < offers.size(); i++)
-          if (Lessons.isScroll(offers.get(i))) log("offer " + i + " " + Lessons.art(offers.get(i).getResult()).id() + " for " + offers.get(i).getCostA() + " + " + offers.get(i).getCostB());
-      } else log("trade did not open: " + mc.screen);
+      if (mc.screen instanceof ShopScreen m && lesson(m) != null) log("offer " + lesson(m).key() + " for " + lesson(m).totals().getFirst() + " pennies");
+      else log("trade did not open: " + mc.screen);
     });
-    hover(mc, 5, 276, 166, 81, 67);
     shot(mc, 15, "trade");
-    unhover(mc, 3);
     after(5, () -> {
-      if (mc.screen instanceof MerchantScreen m) {
-        m.getMenu().setSelectionHint(2);
-        m.getMenu().tryMoveItems(2);
-        mc.getConnection().send(new ServerboundSelectTradePacket(2));
-      }
+      if (mc.screen instanceof ShopScreen m && lesson(m) != null)
+        net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new TradeNet.Act("deal", java.util.List.of(new TradeNet.Line("buy", lesson(m).key(), 1))));
     });
     after(15, () -> {
-      if (mc.screen instanceof MerchantScreen m) mc.gameMode.handleContainerInput(m.getMenu().containerId, 2, 0, ContainerInput.QUICK_MOVE, mc.player);
-    });
-    after(15, () -> {
-      if (mc.screen != null) mc.player.closeContainer();
+      if (mc.screen != null) mc.setScreen(null);
     });
     server(mc, 15, p -> {
       var inv = p.getInventory();
-      int found = -1, emeralds = 0;
+      int found = -1;
       for (int i = 0; i < inv.getContainerSize(); i++) {
         if (Lessons.art(inv.getItem(i)) != null) found = i;
-        if (inv.getItem(i).is(Items.EMERALD)) emeralds += inv.getItem(i).getCount();
       }
-      log("bought " + (found < 0 ? "nothing" : Lessons.art(inv.getItem(found)).id()) + ", emeralds left " + emeralds);
+      log("bought " + (found < 0 ? "nothing" : Lessons.art(inv.getItem(found)).id()) + ", wallet left " + Coins.wallet(p));
       ItemStack bought = found < 0 ? Lessons.scroll(Arts.ALL.get(chain)) : inv.removeItemNoUpdate(found);
       inv.setItem(0, bought);
       inv.setItem(1, Lessons.scroll(Arts.ALL.get(Arts.index("ice_hide"))));

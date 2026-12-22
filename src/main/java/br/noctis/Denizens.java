@@ -29,7 +29,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
@@ -147,87 +146,16 @@ final class Denizens {
   }
 
   // ------------------------------------------------------------------ trades
+  // The wares are data (data/noctis/trade/trade.json, tools/trade_data.py); Market sells them (docs/TRADE.md).
 
   static Item it(String id) {
     return id.contains(":") ? net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(Identifier.parse(id)) : Foundry.item(id);
   }
 
-  record Trade(int tier, String buy, int buyCount, String buy2, int buy2Count, String sell, int sellCount, int uses) {}
-
-  static List<Trade> trades(int faction, int role) {
-    var f = FACTIONS[faction];
-    int c = f.clan;
-    String gem = f.gem, mineral = Foundry.METALS[c - 1];
-    String set = Foundry.SETS[(c - 1) * 4];
-    var t = new ArrayList<Trade>();
-    switch (role) {
-      case 0 -> { // merchant: staples and local goods
-        t.add(new Trade(1, "minecraft:emerald", 1, null, 0, "blood_vial", 2, 12));
-        t.add(new Trade(1, mineral, 4, null, 0, "minecraft:emerald", 1, 16));
-        t.add(new Trade(1, "minecraft:emerald", 2, null, 0, c == 1 ? "nightshade_seeds" : c == 2 ? "wolfsbane_seeds" : "garlic", 3, 12));
-        t.add(new Trade(2, "minecraft:emerald", 3, null, 0, "ichor", 2, 8));
-        t.add(new Trade(2, "minecraft:emerald", 6, null, 0, gem, 2, 8));
-        t.add(new Trade(3, "minecraft:emerald", 12, null, 0, "gehenite_ingot", 1, 4));
-        t.add(new Trade(4, "minecraft:emerald", 24, "eclipse_shard", 1, "primordial_core", 1, 2));
-      }
-      case 1 -> { // smith: gear of the faction
-        t.add(new Trade(1, "minecraft:emerald", 4, mineral, 2, "initiate_" + set + "_blade", 1, 3));
-        t.add(new Trade(1, "minecraft:emerald", 3, null, 0, c == 3 ? "silver_shot" : "blank_rune", c == 3 ? 16 : 2, 12));
-        t.add(new Trade(2, "minecraft:emerald", 10, mineral, 4, set + "_chestplate", 1, 2));
-        t.add(new Trade(2, "minecraft:emerald", 8, null, 0, c == 1 ? "sanguine_scythe" : c == 2 ? "bone_recurve" : "pepperbox_revolver", 1, 2));
-        t.add(new Trade(3, "minecraft:emerald", 20, "gehenite_ingot", 2, c == 1 ? "gehenite_reaper" : c == 2 ? "gehenite_warbow" : "ember_pistol", 1, 1));
-        t.add(new Trade(4, "minecraft:emerald", 32, "primordial_core", 1, c == 1 ? "last_night" : c == 2 ? "starfall_bow" : "eclipse_handcannon", 1, 1));
-      }
-      case 2 -> { // alchemist: their tradition's products
-        String[] mine = c == 1 ? new String[] {"vintage_noble", "vintage_eclipse", "vintage_mist", "sigil_mist"}
-            : c == 2 ? new String[] {"beast_draught", "moon_draught", "barkskin_salve", "rootstone"}
-            : new String[] {"mender_decoction", "vampire_oil", "beast_oil", "silver_dust_bomb"};
-        t.add(new Trade(1, "minecraft:emerald", 2, null, 0, "moonpetal_seeds", 2, 12));
-        t.add(new Trade(1, "minecraft:emerald", 3, null, 0, "mandrake_seeds", 2, 12));
-        for (int i = 0; i < mine.length; i++) t.add(new Trade(1 + i, "minecraft:emerald", 4 + 3 * i, null, 0, mine[i], 1, 6));
-      }
-      case 3 -> { // scholar: runes, oaths and the guide
-        t.add(new Trade(1, "minecraft:emerald", 1, "minecraft:book", 1, Codex.BOOKS[c], 1, 4));
-        t.add(new Trade(1, "minecraft:emerald", 4, null, 0, "blank_rune", 2, 12));
-        for (int ln : Bloodline.linesOf(c)) t.add(new Trade(2, "minecraft:emerald", 6, null, 0, "oath_" + Bloodline.LINES[ln].id(), 1, 1));
-        String[] runes = {"vitae", "fang", "aegis", "gale", "leech", "ember", "rime", "thorn", "umbra", "haste", "ward", "fortune"};
-        for (int i = 0; i < runes.length; i += 3) t.add(new Trade(2 + i / 4, "minecraft:emerald", 8 + i, "blank_rune", 1, "rune_" + runes[i], 1, 3));
-        t.add(new Trade(4, "minecraft:emerald", 20, "ichor", 4, "rune_" + new String[] {"", "sanguis", "lupus", "sol"}[c], 1, 2));
-      }
-      default -> { // noble: rare goods at high standing
-        t.add(new Trade(2, "minecraft:emerald", 16, null, 0, new String[] {"", "vesper_heart", "fang_crown", "dawn_sigil"}[c], 1, 1));
-        t.add(new Trade(3, "minecraft:emerald", 24, null, 0, "elder_heart", 1, 1));
-        t.add(new Trade(4, "minecraft:emerald", 40, "eclipse_shard", 2, "eternal_" + set + "_blade", 1, 1));
-      }
-    }
-    t.addAll(EXTRA.getOrDefault(f.id + "/" + role, List.of()));
-    return t;
-  }
-
-  /** Wares only one faction sells, keyed "faction/role". Data only: add a line to give another faction local goods. */
-  static final Map<String, List<Trade>> EXTRA = Map.of(
-      "bjorn/0", List.of(
-          new Trade(1, "minecraft:emerald", 1, null, 0, "minecraft:honey_bottle", 3, 12),
-          new Trade(1, "minecraft:honeycomb", 8, null, 0, "minecraft:emerald", 2, 12),
-          new Trade(2, "minecraft:emerald", 4, null, 0, "beast_pelt", 2, 8)),
-      "bjorn/1", List.of(
-          new Trade(1, "minecraft:emerald", 4, "moonsteel", 2, "initiate_bjorn_blade", 1, 3),
-          new Trade(1, "minecraft:emerald", 5, null, 0, "minecraft:iron_axe", 1, 4),
-          new Trade(2, "minecraft:emerald", 10, "moonsteel", 4, "bjorn_chestplate", 1, 2),
-          new Trade(3, "minecraft:emerald", 20, "gehenite_ingot", 2, "exalted_bjorn_blade", 1, 1)),
-      "bjorn/2", List.of(
-          new Trade(1, "minecraft:honey_bottle", 2, null, 0, "minecraft:emerald", 1, 12),
-          new Trade(2, "minecraft:emerald", 6, "minecraft:honeycomb", 4, "barkskin_salve", 1, 4)),
-      "bjorn/3", List.of(
-          new Trade(2, "minecraft:emerald", 8, "blank_rune", 1, "rune_aegis", 1, 3),
-          new Trade(2, "minecraft:emerald", 8, "blank_rune", 1, "rune_ward", 1, 3)),
-      "bjorn/4", List.of(
-          new Trade(4, "minecraft:emerald", 40, "eclipse_shard", 2, "eternal_bjorn_blade", 1, 1)));
-
   /** Wares that skip a rung of the ladder if standing alone could buy them: Blood Level they wait for. */
   static final Map<String, Integer> WARE_LEVEL = Map.of("gehenite_ingot", 55, "primordial_core", 70, "elder_heart", 28);
 
-  /** Blood Level a customer needs before this ware is shown: the level the item asks to be worn, or its own entry. */
+  /** Blood Level a customer needs before this ware is sold: the level the item asks to be worn, or its own entry. */
   static int wareLevel(String id, ItemStack sell) {
     return Math.max(WARE_LEVEL.getOrDefault(id, 1), Exclusive.levelOf(sell));
   }
@@ -258,6 +186,14 @@ final class Denizens {
       default -> new String[] {"blood_vial", "ichor", f.gem, "garlic", "wolfsbane", "moonpetal", "hemolite", "bloodrose_petal",
           "vampire_fang", "beast_pelt", "grave_dust", "ectoplasm", "cursed_bone", "ember_core", "rime_heart", "zealot_sigil"};
     };
+  }
+
+  /** Every item a gathering contract can ask for, anywhere. */
+  static java.util.Set<String> gatherTargets() {
+    var out = new java.util.TreeSet<String>();
+    for (var f : FACTIONS)
+      for (String realm : new String[] {"", "limiar", "gehena"}) java.util.Collections.addAll(out, wants(realm, f));
+    return out;
   }
 
   static Quest roll(ServerLevel l, int faction, int rank, RandomSource r) {
@@ -380,14 +316,24 @@ final class Denizens {
     put(p, "rep" + f.clan, Math.min(120, get(p, "rep" + f.clan) + 8 + 3 * rank));
     put(p, "xp", get(p, "xp") + 1 + rank);
     Web.gainXp(p, Math.min(60 * rank, Web.need(Web.level(p)) / 3));
-    Foundry.reward(p, Items.EMERALD);
-    for (int i = 0; i < 2 + rank * 2; i++) Foundry.reward(p, Items.EMERALD);
+    int pay = contractPay(type, q.getStringOr("target", ""), need, rank);
+    Coins.add(p, pay);
     if (p.getRandom().nextInt(4) < rank) Foundry.reward(p, Foundry.item(rank >= 4 ? "eclipse_shard" : rank >= 3 ? "gehenite_ingot" : "blank_rune"));
     put(p, "contracts", get(p, "contracts") + 1);
     p.level().playSound(null, p.blockPosition(), Sounds.get("rite.complete"), net.minecraft.sounds.SoundSource.PLAYERS, 1, 1.2f);
-    out.accept(T.tr("%s §7• Contract fulfilled. Standing +%s, emeralds and Blood XP.", f.title(), 8 + 3 * rank));
+    out.accept(T.tr("%s §7• Contract fulfilled. Standing +%s, %s and Blood XP.", f.title(), 8 + 3 * rank, Coins.words(pay)));
     Deeds.award(p, "contract");
     Ladder.contractDone(p, faction, rank);
+  }
+
+  /**
+   * What a contract pays in pennies. A gathering contract pays less than the goods cost to buy, so buying them to deliver never pays
+   * (docs/TRADE.md); the others pay by the rank of the noble.
+   */
+  static int contractPay(int type, String target, int need, int rank) {
+    if (type != 2) return (3 + 2 * rank) * 20;
+    var v = TradeData.VALUES.get(TradeData.full(target));
+    return v == null ? (3 + 2 * rank) * 20 : (int) Math.floor(need * v.sell() * Market.CONTRACT);
   }
 
   /** Kills count toward contracts. */
@@ -418,9 +364,6 @@ final class Denizens {
     static final EntityDataAccessor<Integer> FACTION = SynchedEntityData.defineId(Denizen.class, EntityDataSerializers.INT);
     static final EntityDataAccessor<Integer> ROLE = SynchedEntityData.defineId(Denizen.class, EntityDataSerializers.INT);
     static final EntityDataAccessor<Integer> RANK = SynchedEntityData.defineId(Denizen.class, EntityDataSerializers.INT);
-    int offeredTier = 0;
-    /** Blood Level of the last customer; wares above it stay on the shelf. */
-    int offeredLevel = 0;
     /** Home, post, needs and memory of the resident (docs/FACTION_AI.md 4.4). Saved with the entity. */
     NpcBrain.Mind mind = new NpcBrain.Mind();
 
@@ -484,6 +427,7 @@ final class Denizens {
       NpcBrain.step(this, level, level.getGameTime());
       // somebody is talking to this resident: stand and face them
       var listener = Dialogue.listener(this);
+      if (listener == null) listener = Market.customer(this);
       if (listener != null) {
         getNavigation().stop();
         getLookControl().setLookAt(listener, 30, 30);
@@ -515,7 +459,7 @@ final class Denizens {
 
     @Override
     public InteractionResult mobInteract(Player player, InteractionHand hand) {
-      if (hand != InteractionHand.MAIN_HAND || isTrading() || !isAlive()) return super.mobInteract(player, hand);
+      if (hand != InteractionHand.MAIN_HAND || !isAlive()) return super.mobInteract(player, hand);
       if (!(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
       if (Raids.guestTalk(p, this) || Peace.parley(p, this)) return InteractionResult.SUCCESS;
       // Talking opens the dialogue screen (Dialogue). Sneaking goes straight to the wares, as it always did.
@@ -543,53 +487,21 @@ final class Denizens {
       return InteractionResult.SUCCESS;
     }
 
-    /** Opens the trading screen for a customer the resident has agreed to serve. */
+    /** Opens the shop for a customer the resident has agreed to serve (docs/TRADE.md). */
     void trade(ServerPlayer p) {
       var f = FACTIONS[faction()];
-      int tier = tier(p, faction());
-      if (tier < 0 || isTrading()) return;
-      int blood = Web.level(p);
-      if (tier != offeredTier || blood != offeredLevel) {
-        getOffers().clear();
-        offeredTier = tier;
-        offeredLevel = blood;
-        updateTrades((ServerLevel) level());
-      }
-      // A scholar's lessons depend on who is asking, so they are laid out again for every customer.
+      if (!Market.willing(p, this)) return;
+      // a scholar says which lessons are open and what stands before the next one
       for (var line : Lessons.prepare(this, p)) say(p, line);
-      if (getOffers().isEmpty()) {
-        say(p, T.tr("§7Earn more standing with %s to trade here.", f.title()));
-        return;
-      }
-      Ladder.reprice(p, this);
-      Echoes.reprice(p, this);
-      setTradingPlayer(p);
-      openTradingScreen(p, getDisplayName(), Math.min(5, tier + 1));
+      Market.open(p, this);
     }
 
+    // No vanilla merchant offers: the residents never open the villager trading screen.
     @Override
-    protected void updateTrades(ServerLevel level) {
-      var offers = getOffers();
-      for (var t : trades(faction(), role())) {
-        if (t.tier > Math.max(1, offeredTier) || t.tier > rank() + 1) continue;
-        var sell = new ItemStack(it(t.sell), t.sellCount);
-        if (sell.isEmpty() || Math.max(1, offeredLevel) < wareLevel(t.sell, sell)) continue;
-        var cost = new ItemCost(it(t.buy), t.buyCount);
-        Optional<ItemCost> second = t.buy2 == null ? Optional.empty() : Optional.of(new ItemCost(it(t.buy2), t.buy2Count));
-        offers.add(new MerchantOffer(cost, second, sell, t.uses, 2 + t.tier * 3, .05f));
-      }
-    }
+    protected void updateTrades(ServerLevel level) {}
 
     @Override
-    protected void rewardTradeXp(MerchantOffer offer) {
-      if (getTradingPlayer() instanceof ServerPlayer p) {
-        int c = FACTIONS[faction()].clan;
-        if (p.getRandom().nextInt(4) == 0) put(p, "rep" + c, Math.min(120, Noctis.get(p, "rep" + c) + 1));
-        mind.remember(NpcBrain.Mem.TRADED, p.getUUID(), level().getGameTime(), 5);
-        Ladder.traded(p, faction());
-      }
-      level().addFreshEntity(new ExperienceOrb(level(), getX(), getY() + .5, getZ(), 2 + offer.getXp()));
-    }
+    protected void rewardTradeXp(MerchantOffer offer) {}
 
     @Override
     public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob other) {

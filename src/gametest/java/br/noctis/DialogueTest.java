@@ -396,11 +396,10 @@ final class DialogueTest {
     check(session.view.slots().containsKey("fact"), "with a fact to put in it");
     say(p, session, "Continue.");
     Noctis.put(p, "blevel", 100);
-    d.setTradingPlayer(null);
+    Market.SESSIONS.remove(p.getUUID());
     check(say(p, session, "Show me what you have.") == Result.OK, "Trade is reachable from the conversation");
-    check(d.getTradingPlayer() == p && !d.getOffers().isEmpty() && !Dialogue.SESSIONS.containsKey(p.getUUID()), "It opens the merchant's offers and ends the conversation");
-    d.setTradingPlayer(null);
-    p.closeContainer();
+    check(Market.SESSIONS.containsKey(p.getUUID()) && Market.SESSIONS.get(p.getUUID()).npc().equals(d.getUUID()) && !Dialogue.SESSIONS.containsKey(p.getUUID()), "It opens the merchant's counter and ends the conversation");
+    Market.SESSIONS.remove(p.getUUID());
 
     var enemy = npc(test, p, 2, 4);
     session = Dialogue.open(p, enemy, true);
@@ -505,7 +504,7 @@ final class DialogueTest {
     check(q != null, "Amends are offered");
     if (q == null) return;
     Quests.accept(p, q);
-    p.getInventory().add(new ItemStack(Items.EMERALD, 64));
+    p.getInventory().add(new ItemStack(Foundry.item("silver_ingot"), 64));
     var session = Dialogue.open(p, d, true);
     check(say(p, session, "I brought what you asked for.") == Result.OK && q.state == State.ACTIVE, "The tribute is the first half");
     session = Dialogue.open(p, d, true);

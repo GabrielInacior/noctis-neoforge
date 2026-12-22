@@ -463,7 +463,7 @@ final class Progress {
     if (hist.length < 10) hist = java.util.Arrays.copyOf(hist, 10);
     hist[slot] = now[0];
     pg(p).putIntArray("hist", hist);
-    play(p, T.tr("§6Blood Level %s", level), was.length == 5 && was[0] > 0 ? T.tr("§7Power Level %s → %s (+%s%%)", was[0], now[0], Math.round(100.0 * (now[0] - was[0]) / was[0])) : T.tr("§7Power Level %s", now[0]), 1f + level / 200f);
+    play(p, T.tr("§6Blood Level %s", level), was.length == 5 && was[0] > 0 ? T.tr("§7Power Level %s → %s (%s%%)", was[0], now[0], String.format(java.util.Locale.ROOT, "%+d", Math.round(100.0 * (now[0] - was[0]) / was[0]))) : T.tr("§7Power Level %s", now[0]), 1f + level / 200f);
     if (was.length == 5)
       say(p, T.tr("§6✦ Power spike §7• health %s → %s • damage a hit %s → %s • speed %s%% → %s%%", was[1], now[1], was[2] / 10.0, now[2] / 10.0, was[3], now[3]));
     Feats.set(p, "resonance", "", java.util.Arrays.stream(resonance(p)).max().orElse(0));

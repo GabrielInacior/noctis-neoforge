@@ -99,7 +99,8 @@ final class CompassHud {
     if (focusIndex >= 0) marker(g, focusIndex, yaw, px, pz, x0, y0, w);
     // the notch at the middle
     int cx = x0 + w / 2;
-    int nc = AtlasOptions.fade(0xff, op) << 24 | 0xffffff;
+    var kit = Skin.of(NoctisClient.current == null ? 0 : NoctisClient.current.path());
+    int nc = AtlasOptions.fade(0xff, op) << 24 | kit.metalLight() & 0xffffff;
     g.fill(cx - 2, y0 - 3, cx + 3, y0 - 2, nc);
     g.fill(cx - 1, y0 - 2, cx + 2, y0 - 1, nc);
     g.fill(cx, y0 - 1, cx + 1, y0, nc);
@@ -139,21 +140,29 @@ final class CompassHud {
     int sx = CompassMath.sourceX(yaw, w);
     int sl = CompassMath.FADE / CompassMath.SLICES;
     int mid = w - 2 * CompassMath.FADE;
+    var kit = Skin.of(NoctisClient.current == null ? 0 : NoctisClient.current.path());
+    int ground = kit.outline() & 0xffffff, rule = kit.metal() & 0xffffff;
     for (int s = 0; s < CompassMath.SLICES; s++) {
       int a = CompassMath.edgeAlpha(s);
       int bx = x0 + s * sl, ex = x0 + w - (s + 1) * sl;
       a = AtlasOptions.fade(a, op);
-      int band = (a * 0x80 / 255) << 24;
+      int band = (a * 0xc0 / 255) << 24 | ground;
+      int line = (a * 0xc0 / 255) << 24 | rule;
+      for (int ex2 : new int[] {bx, ex}) {
+        g.fill(ex2, y0, ex2 + sl, y0 + 1, line);
+        g.fill(ex2, y0 + H - 1, ex2 + sl, y0 + H, line);
+      }
       g.fill(bx, y0 + 1, bx + sl, y0 + H - 1, band);
       g.fill(ex, y0 + 1, ex + sl, y0 + H - 1, band);
       int tint = a << 24 | 0xffffff;
       g.blit(RenderPipelines.GUI_TEXTURED, STRIP, bx, y0, sx + s * sl, 0, sl, H, CompassMath.TEX_W, H, tint);
       g.blit(RenderPipelines.GUI_TEXTURED, STRIP, ex, y0, sx + w - (s + 1) * sl, 0, sl, H, CompassMath.TEX_W, H, tint);
     }
-    g.fill(x0 + CompassMath.FADE, y0 + 1, x0 + CompassMath.FADE + mid, y0 + H - 1, AtlasOptions.fade(0x80, op) << 24);
+    g.fill(x0 + CompassMath.FADE, y0 + 1, x0 + CompassMath.FADE + mid, y0 + H - 1, AtlasOptions.fade(0xc0, op) << 24 | ground);
     g.blit(RenderPipelines.GUI_TEXTURED, STRIP, x0 + CompassMath.FADE, y0, sx + CompassMath.FADE, 0, mid, H, CompassMath.TEX_W, H, AtlasOptions.fade(255, op) << 24 | 0xffffff);
-    // a thin rule under the ticks, so the strip reads over snow and sky
-    g.fill(x0 + CompassMath.FADE, y0 + H - 1, x0 + CompassMath.FADE + mid, y0 + H, AtlasOptions.fade(0x80, op) << 24 | 0xc8c8c8);
+    // the two brass rules of the kit, so the strip reads over snow and sky
+    g.fill(x0 + CompassMath.FADE, y0, x0 + CompassMath.FADE + mid, y0 + 1, AtlasOptions.fade(0xc0, op) << 24 | rule);
+    g.fill(x0 + CompassMath.FADE, y0 + H - 1, x0 + CompassMath.FADE + mid, y0 + H, AtlasOptions.fade(0xc0, op) << 24 | rule);
   }
 
   private static void marker(GuiGraphicsExtractor g, int i, float yaw, double px, double pz, int x0, int y0, int w) {

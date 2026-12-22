@@ -221,8 +221,8 @@ SCENES.append(S('cecily_teach', 'cecily', {
         O(t('Another lesson.', 'Outra lição.'), 'start'),
         O(t('That will do for today.', 'Por hoje chega.'), 'end'),
     ]),
-    'bounty': N(t('The Bounty Board gives hunters one kill at a time, so many of a kind, and pays in emeralds and Ichor. Every third paper carries a Blank Rune. Do not take the ones for children.',
-                  'O Quadro de Recompensas dá aos caçadores uma caçada por vez, tantos de uma espécie, e paga em esmeraldas e Ícor. A cada três papéis vem uma Runa em Branco. Não aceite os de crianças.'), [
+    'bounty': N(t('The Bounty Board gives hunters one kill at a time, so many of a kind, and pays in silver and Ichor. Every third paper carries a Blank Rune. Do not take the ones for children.',
+                  'O Quadro de Recompensas dá aos caçadores uma caçada por vez, tantos de uma espécie, e paga em prata e Ícor. A cada três papéis vem uma Runa em Branco. Não aceite os de crianças.'), [
         O(t('Another lesson.', 'Outra lição.'), 'start'),
         O(t('That will do for today.', 'Por hoje chega.'), 'end'),
     ]),

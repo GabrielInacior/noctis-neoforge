@@ -11,6 +11,6 @@ final class PolishJei {
     NoctisJei.info(r, "antivenom_vial", T.n("Cures Silver Poison and Bleeding. Rosewater cures Garlic Burn and a Feverfew Tincture cures Blood Fever and Moon Madness."));
     NoctisJei.info(r, "alchemist_satchel", T.n("Carries nine bottles, brews and vials. Use it to open it."));
     for (var piece : Accessories.NEW)
-      NoctisJei.info(r, piece.id(), T.n("An accessory. Use it to attune it to a free slot of its kind, or sneak and use to open the Accessories screen (Y). Needs the Blood Level and pact shown on its tooltip."));
+      NoctisJei.info(r, piece.id(), T.n("An accessory. Use it to attune it to a free slot of its kind, or sneak and use to open the Accessories screen. Needs the Blood Level and pact shown on its tooltip."));
   }
 }

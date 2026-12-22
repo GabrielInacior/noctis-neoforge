@@ -47,6 +47,8 @@ BASE_SPEAKERS = {'giver', 'npc', 'nemesis', 'narrator', 'player'}
 KNOWN_RIPPLES = {'nemesis_returns', 'succession_resolves', 'witness_talks', 'young_remember'}
 # Items another job is adding; not an error yet.
 PENDING_ITEMS = {'nemesis_trophy', 'funeral_urn'}
+# silver from the wallet, counted in pennies (not an item: Quests.count, take and give read the wallet)
+MONEY = 'silver'
 MINECRAFT = {
     'emerald', 'iron_ingot', 'gold_ingot', 'diamond', 'bone', 'rotten_flesh', 'bread', 'cooked_beef', 'beef', 'wheat', 'honeycomb',
     'honey_bottle', 'candle', 'paper', 'book', 'feather', 'coal', 'charcoal', 'glass_bottle', 'gunpowder', 'string', 'leather',
@@ -105,7 +107,7 @@ def check_item(where, ref):
         if name not in MINECRAFT:
             err(f'{where}: minecraft:{name} is not in the allow-list of dialogue_check.py')
     elif ns == 'noctis':
-        if name not in ITEM_IDS and name not in PENDING_ITEMS:
+        if name not in ITEM_IDS and name not in PENDING_ITEMS and name != MONEY:
             err(f'{where}: noctis:{name} does not exist in assets/noctis/items')
     else:
         err(f'{where}: unknown namespace {ns!r}')

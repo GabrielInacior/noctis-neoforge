@@ -522,7 +522,11 @@ final class Quests {
     if (!stack.isEmpty()) p.drop(stack, false);
   }
 
+  /** Not an item: "noctis:silver" in a script or a quest means pennies from the wallet (docs/TRADE.md). */
+  static final String MONEY = "noctis:silver";
+
   static int count(ServerPlayer p, String key) {
+    if (norm(key).equals(MONEY)) return (int) Math.min(Coins.wallet(p), Integer.MAX_VALUE);
     int n = 0;
     var inv = p.getInventory();
     for (int i = 0; i < inv.getContainerSize(); i++) {
@@ -535,6 +539,7 @@ final class Quests {
   /** Takes up to n of an item from the inventory (not from a creative player). Returns how many. */
   static int take(ServerPlayer p, String key, int n) {
     if (p.isCreative()) return n;
+    if (norm(key).equals(MONEY)) return Coins.pay(p, n) ? n : 0;
     int left = n;
     var inv = p.getInventory();
     for (int i = 0; i < inv.getContainerSize() && left > 0; i++) {

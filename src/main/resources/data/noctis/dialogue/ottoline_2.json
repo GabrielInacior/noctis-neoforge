@@ -109,7 +109,7 @@
     {
      "do": [
       "flag:ottoline_hard_terms",
-      "give:minecraft:emerald*6",
+      "give:noctis:silver*100",
       "esteem:vesper:-2"
      ],
      "go": "promise",

@@ -12,6 +12,26 @@
 - [ ] The offer text and journal lines fit their panels in en_us and pt_br at scale 3.
 - [ ] Lantern vigil and the collectors on the road start at a sensible moment.
 
+## Keys and menu flow (22/12/2026, branch wt/ui3)
+
+- **Automated:** `PactTest.menus` (the gate for every screen, pact and bloodline).
+- **Observed, preview client** (`flow` step of the `ui3` showcase): book in hand, hub, map, journal, factions, inventory, mortal and vampire, pt_br at 854x480. `docs/gallery/ui5-flow.png`.
+- **Not observed (needs a person):**
+- [ ] With a fresh `options.txt`: only K, M, R, Z, V, G are bound under Noctis, none marked as a conflict.
+- [ ] Bind Web, Arts and Path as a mortal: the keys open the Pact Menu, not the screen.
+- [ ] Click Map, Journal and Factions from each of the three at GUI scales 1 to 4.
+- [ ] Esc from the compass options returns to the map.
+
+## UI second pass (22/12/2026, branch wt/ui3)
+
+- **Observed, preview client** (`-PnoctisShowcase=ui3`): vampire, werewolf, hunter and neutral characters in en_us at 1280x800; pt_br at 854x480 scale 2; en_us at GUI scale 1; story portraits, the confirmation box and a long title. Captures in `docs/gallery/ui4-*.png`.
+- **Automated:** `python tools/ui_kit.py --check`, `i18n_check.py pt_br`, `ptbr_lint.py`.
+- **Not observed (needs a person):**
+- [ ] With the story branch merged: talk to Wenna Sallow and Hallam Wick; their busts appear, never an empty frame.
+- [ ] Take more than 10 hearts of damage with a deep build: one row, number at its left, absorption as gold "+N", poison and wither change the hearts. Turn `compactHealth` off: vanilla rows come back.
+- [ ] Night vision and the Web boons run without squares on screen; a potion you drink still shows its square.
+- [ ] Runeforge and Anvil: shift-click and hover every slot at the new width.
+- [ ] Click through the Path screen at GUI scale 3 and 4: glyph list and detail scroll separately.
 ## Nemesis and named voice bodies (22/12/2026, branch wt/looks)
 
 - **Implemented and passing, GameTest** (`NemesisLookTest`, inside `pactos`): every composed part exists and is painted, all thirty weapons have a model, 20000 random looks wear what they claim, the look survives the name, a glaive reaches further, every named voice has a distinct body.
@@ -35,6 +55,17 @@ Implemented and checked by machine: generator walk and floating checks, `support
 - [ ] First entry right after a server start on a slow machine (the Hall may still be placing).
 - [ ] The Vault door at the centre seal, and the Vault's way back.
 - [ ] Frame rate in the rotunda looking down a wing.
+## Commerce (22/12/2026, branch wt/trade)
+
+- **Implemented and passing, GameTest** (`TradeTest`, inside `pactos`): catalogue integrity; no recipe, station or villager trade followed by any sale, order, fence or gather contract yields silver; wallet; a purse that falls short buys nothing; price paid equals price shown; stock falls; made-up requests move nothing; saturation; buy back at the same price; a deal from across the map is refused. `LessonsTest`, `NpcBrainTest`, `RaidTest`, `DialogueTest`, `PactTest` and `PolishTest` moved from emeralds and merchant offers to the counter.
+- **Observed, preview client** (`-PnoctisPreview -PnoctisShowcase=trade`): `docs/gallery/trade-*.png`, flat world.
+- **Inferred, not seen:** prices over many in-game days of a living realm; two players at one counter.
+- **To test (needs a person):**
+- [ ] Buy, sell, buy back, deliver an order and repair with mouse and with keys (1 to 4, Tab, arrows, Enter, Space) at GUI scale 1 to 4.
+- [ ] Is money too scarce or too plentiful in the first hours? Orders, contracts and chests against the price of a first weapon.
+- [ ] A merchant at night: back room and fence; a town after an attack: bare shelves and surcharge.
+- [ ] Two players buy the last of a ware; walk away with the screen open.
+- [ ] Gamepad-less accessibility: every action reachable from the keyboard.
 
 ## UI design system (22/12/2026, branch wt/ui3)
 
@@ -61,6 +92,7 @@ Implemented and checked by machine: generator walk and floating checks, `support
 - [ ] Limiar (Blood Level 20, after the lamp's flame there): stand quietly; the Ferryman asks for glass; carry 4 amethyst shards; hold the ford (3 waves); die once and check it returns.
 - [ ] Gehena (55): the ledger question, the collectors, the golden apple, the Steward.
 - [ ] Talk to Dawn residents after saving the ferry or hiding deserters: some greetings mention it; prices move.
+
 ## Audit fixes (22/12/2026, branch wt/fixes1)
 
 - **Implemented and passing, GameTest:** `FixesTest` (inside `pactos`): a torch-lit room spawns no Noctis monster and a dark one does; no form key survives a death clone; `vharn`, `nyx`, `blood_50` load; every Noctis recipe has an unlock; a lair survives the waking of its boss and an abandoned boss heals in full; the Elixir clears Blood Level, the progression layer, mastery and forms.

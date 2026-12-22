@@ -406,12 +406,11 @@ final class Estate {
         put(p, "bounties", get(p, "bounties") + 1);
         put(p, "xp", get(p, "xp") + 3);
         gain(p, 40);
-        Foundry.reward(p, Items.EMERALD);
-        Foundry.reward(p, Items.EMERALD);
+        Coins.add(p, 40);
         Foundry.reward(p, Foundry.item("ichor"));
         if (get(p, "bounties") % 3 == 0) Foundry.reward(p, Foundry.item("blank_rune"));
         level.playSound(null, pos, SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, .8f, 1.2f);
-        say(p, T.tr("§6Contract paid • +3 Blood XP, 40 Focus, 2 emeralds and Ichor"));
+        say(p, T.tr("§6Contract paid • +3 Blood XP, 40 Focus, %s and Ichor", Coins.words(40)));
         Deeds.award(p, "bounty");
       }
       return InteractionResult.SUCCESS;

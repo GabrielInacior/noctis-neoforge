@@ -99,7 +99,7 @@
    "options": [
     {
      "do": [
-      "take:minecraft:emerald*6",
+      "take:noctis:silver*100",
       "conscience:-1",
       "quest.start:funeral"
      ],

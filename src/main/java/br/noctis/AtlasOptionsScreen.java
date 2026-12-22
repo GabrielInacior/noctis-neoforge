@@ -160,7 +160,7 @@ final class AtlasOptionsScreen extends Screen {
   public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
     layout();
     UiKit.window(g, MapUi.skin(), px, py, pw, ph);
-    g.text(font, MapUi.fit(font, TC.s("Compass and map options"), pw - 18), px + 9, py + 8, GOLD, false);
+    UiKit.shrunk(g, font, TC.s("Compass and map options"), px + 9, py + 8, pw - 18, GOLD);
     UiKit.rule(g, MapUi.skin(), px + 9, py + 18, pw - 18);
     g.enableScissor(px + 1, listTop - 2, px + pw - 1, listBottom);
     int cx = px + pw - 10 - CW;
@@ -176,12 +176,12 @@ final class AtlasOptionsScreen extends Screen {
       }
       boolean over = r.kind() != 0 && r.kind() != 4 && mx >= px + 4 && mx < px + pw - 8 && my >= y && my < y + RH && my >= listTop && my < listBottom;
       if (r.kind() == 0) {
-        g.text(font, MapUi.fit(font, TC.s(r.label()), pw - 24), px + 8, y + 3, GOLD, false);
+        UiKit.shrunk(g, font, TC.s(r.label()), px + 8, y + 3, pw - 24, GOLD);
         UiKit.rule(g, MapUi.skin(), px + 8, y + RH - 2, pw - 16);
         continue;
       }
       if (over) UiKit.row(g, MapUi.skin(), px + 4, y, pw - 12, RH, false, true);
-      g.text(font, MapUi.fit(font, TC.s(r.label()), cx - px - 14), px + 10, y + 3, over ? INK : MapUi.skin().text(), false);
+      UiKit.shrunk(g, font, TC.s(r.label()), px + 10, y + 3, cx - px - 14, over ? INK : MapUi.skin().text());
       int v = r.get() == null ? 0 : r.get().getAsInt();
       switch (r.kind()) {
         case 1 -> MapUi.box(g, cx + CW - 9, y + 2, v == 1, over);
@@ -196,9 +196,9 @@ final class AtlasOptionsScreen extends Screen {
         case 3 -> {
           MapUi.button(g, cx, y + 1, CW, RH - 2, over, false);
           String name = TC.s(r.names()[Math.clamp(v, 0, r.names().length - 1)]);
-          g.centeredText(font, MapUi.fit(font, name, CW - 8), cx + CW / 2, y + 3, over ? INK : MUTED);
+          UiKit.caption(g, font, name, cx, y, CW, 14, over ? INK : MUTED);
         }
-        default -> g.text(font, MapUi.fit(font, r.names()[0], CW), cx + CW - Math.min(CW, font.width(r.names()[0])), y + 3, MUTED, false);
+        default -> UiKit.shrunk(g, font, r.names()[0], cx + CW - Math.min(CW, font.width(r.names()[0])), y + 3, CW, MUTED);
       }
     }
     g.disableScissor();
@@ -206,9 +206,9 @@ final class AtlasOptionsScreen extends Screen {
     int by = py + ph - 20, bw = (pw - 24) / 2;
     boolean o1 = mx >= px + 8 && mx < px + 8 + bw && my >= by && my < by + 16, o2 = mx >= px + 16 + bw && mx < px + 16 + 2 * bw && my >= by && my < by + 16;
     MapUi.button(g, px + 8, by, bw, 16, o1, false);
-    g.centeredText(font, MapUi.fit(font, TC.s("Restore the defaults"), bw - 6), px + 8 + bw / 2, by + 4, o1 ? INK : MUTED);
+    UiKit.caption(g, font, TC.s("Restore the defaults"), px + 8, by, bw, 16, o1 ? INK : MUTED);
     MapUi.button(g, px + 16 + bw, by, bw, 16, o2, false);
-    g.centeredText(font, MapUi.fit(font, TC.s("Done"), bw - 6), px + 16 + bw + bw / 2, by + 4, o2 ? INK : MUTED);
+    UiKit.caption(g, font, TC.s("Done"), px + 16 + bw, by, bw, 16, o2 ? INK : MUTED);
   }
 
   // ------------------------------------------------------------------ previews

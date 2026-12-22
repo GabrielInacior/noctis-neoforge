@@ -208,7 +208,7 @@ final class DialogueQuests {
       }
       case "amends" -> {
         if (brain.grudge(p.getUUID(), f) <= 0) return null;
-        ctx = ctx.item("minecraft:emerald", 2 + 2 * cap).npc(d.getUUID(), "");
+        ctx = ctx.item("noctis:silver_ingot", 2 + 2 * cap).npc(d.getUUID(), "");
       }
       case "relic" -> {
         var realm = Denizens.realm(d.level());

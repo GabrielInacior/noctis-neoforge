@@ -41,7 +41,9 @@ final class Grimoire extends Screen {
     {18, 31, 171},
     {19, 167, 171}
   };
-  static final String[] TABS = {T.n("Pact"), T.n("Blood Web"), T.n("Arts"), T.n("Oaths"), T.n("Journey")};
+  /** The book's own pages; the Web, the Arts, the Guide and the Path are in the bar above it. */
+  static final String[] TABS = {T.n("Pact"), T.n("Oaths"), T.n("Journey")};
+  private static final int[] PAGES = {0, 3, 4};
   static final String[] RECIPE = {
     "",
     T.n("Bowl, redstone dust, spider eye."),
@@ -292,12 +294,12 @@ final class Grimoire extends Screen {
     UiKit.pane(g, skin, 13, 181, 290, 45);
     if (!any) {
       center(g, l.line() >= 0 ? TC.s("You know no arts yet") : TC.s("No school yet"), 158, 190, hue());
-      center(g, l.line() >= 0 ? TC.s("Take one in the Blood Web (J), then equip it in the Art Library (K, Arts tab)") : TC.s("Swear an Oath to learn arts"), 158, 203, PALE);
-      center(g, TC.s("K   Pact Menu"), 158, 214, MUTED);
+      center(g, l.line() >= 0 ? TC.s("Take one in the Blood Web, then equip it in the Art Library") : TC.s("Swear an Oath to learn arts"), 158, 203, PALE);
+      center(g, TC.s("%s   Pact Menu", key(NoctisClient.BOOK)), 158, 214, MUTED);
     } else if (hover < 0) {
       center(g, TC.s("QUICK ARTS   /   %s %s", energy(f()), l.energy()), 158, 188, hue());
-      center(g, TC.s("Choose an art or press 1 - 5"), 158, 201, PALE);
-      center(g, TC.s("V   %s    /    K   Pact Menu", formName(f())), 158, 212, MUTED);
+      center(g, TC.s("Choose an art or press %s - %s", key(NoctisClient.PICK[0]), key(NoctisClient.PICK[4])), 158, 201, PALE);
+      center(g, TC.s("%s   %s    /    %s   Pact Menu", key(NoctisClient.FORM), formName(f()), key(NoctisClient.BOOK)), 158, 212, MUTED);
     } else {
       int slot = Powers.ACTIVE[hover];
       var lib = ArtScreen.art(hover);
@@ -333,36 +335,29 @@ final class Grimoire extends Screen {
 
   void book(GuiGraphicsExtractor g, int x, int y) {
     UiKit.window(g, skin, 0, 0, 316, 226);
+    // the header is two quiet lines on the left (who you are) and two matching buttons on the right
+    int tx = 14;
     if (l.line() >= 0) {
       tex(g, seal(), 12, 8, 20, 20);
-      String house = Bloodline.LINES[l.line()].label();
-      float k = Math.min(1f, 70f / font.width(house));
-      g.pose().pushMatrix();
-      g.pose().translate(36, 14 + (1 - k) * 4);
-      g.pose().scale(k, k);
-      label(g, house, 0, 0, PALE);
-      g.pose().popMatrix();
+      tx = 37;
     }
-    center(
-        g,
-        pactName(f()) + (f() == 0 ? "" : " " + new String[] {"", "I", "II", "III"}[stage()]),
-        149,
-        14,
-        hue());
-    // right of the pact's name and left of the keyboard glyph; a long translation uses the short form
+    String pact = pactName(f()) + (f() == 0 ? "" : " " + new String[] {"", "I", "II", "III"}[stage()]);
     String level = TC.s("Blood Level %s", WebScreen.web == null ? 1 : WebScreen.web.level());
-    if (font.width(level) > 76) level = TC.s("Lv %s", WebScreen.web == null ? 1 : WebScreen.web.level());
-    g.text(font, level, KEYS_X - 5 - font.width(level), 14, TEXT, false);
-    UiKit.cross(g, skin, 297, 13);
-    if (within(x, y, 289, 6, 20, 19)) g.fill(297, 22, 304, 23, GOLD);
+    if (l.line() >= 0) {
+      UiKit.shrunk(g, font, Bloodline.LINES[l.line()].label(), tx, 9, KEYS_X - 8 - tx, PALE);
+      label(g, pact, tx, 20, hue());
+      label(g, level, tx + font.width(pact) + 10, 20, MUTED);
+    } else {
+      label(g, pact, tx, 9, hue());
+      label(g, level, tx, 20, MUTED);
+    }
+    boolean overClose = within(x, y, CLOSE_X, KEYS_Y, 18, 14);
+    UiKit.part(g, skin, overClose ? UiKit.Part.BUTTON_HOVER : UiKit.Part.BUTTON, CLOSE_X, KEYS_Y, 18, 14);
+    UiKit.cross(g, skin, CLOSE_X + 6, KEYS_Y + 3);
     UiKit.pane(g, skin, 9, 30 + UiKit.TAB_H - 2, 298, 146);
     tabWidths();
-    for (int i = 0; i < 5; i++) {
-      // Blood Web and Arts are doors to their own screens, drawn as tabs that are never selected.
-      boolean open = f() != 0 || i == 0 || i >= 3;
-      UiKit.tab(g, font, skin, TC.s(TABS[i]), tabX[i], 30, tabW[i], i == page, open && within(x, y, tabX[i], 30, tabW[i], 14));
-      if (!open) g.fill(tabX[i] + tabW[i] / 2 - 4, 41, tabX[i] + tabW[i] / 2 + 4, 42, skin.faint());
-    }
+    for (int i = 0; i < TABS.length; i++)
+      UiKit.tab(g, font, skin, TC.s(TABS[i]), tabX[i], 30, tabW[i], PAGES[i] == page, within(x, y, tabX[i], 30, tabW[i], 14));
     if(page==3)relations(g,x,y);else if(page==0)sworn(g,x,y);
     else if (page == 4) journey(g);
     else tree(g, x, y);
@@ -382,16 +377,16 @@ final class Grimoire extends Screen {
     } else center(g, "Craft a relic, then use it to bind your soul.", 158, 201, GOLD);
   }
 
-  private final int[] tabX = new int[5], tabW = new int[5];
+  private final int[] tabX = new int[3], tabW = new int[3];
 
-  /** The five tabs share the strip in proportion to their labels, so a long translation keeps its word. */
+  /** The tabs share the strip in proportion to their labels, so a long translation keeps its word. */
   private void tabWidths() {
     int total = 0;
     for (var t : TABS) total += font.width(TC.s(t)) + 10;
     int x = 11;
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < TABS.length; i++) {
       tabX[i] = x;
-      tabW[i] = i == 4 ? 305 - x : Math.round(294f * (font.width(TC.s(TABS[i])) + 10) / total);
+      tabW[i] = i == TABS.length - 1 ? 305 - x : Math.round(294f * (font.width(TC.s(TABS[i])) + 10) / total);
       x += tabW[i];
     }
   }
@@ -635,7 +630,11 @@ final class Grimoire extends Screen {
 
   int hoverNav = -1;
 
-  static final int KEYS_X = 266, KEYS_Y = 7;
+  private static String key(net.minecraft.client.KeyMapping k) {
+    return k.getTranslatedKeyMessage().getString();
+  }
+
+  static final int KEYS_X = 270, CLOSE_X = 291, KEYS_Y = 8;
   int screenX, screenY, screenBookX, screenBookY;
 
   /** A small keyboard glyph beside the close mark: opens Minecraft's key binds, where Noctis has its own section. */
@@ -653,16 +652,11 @@ final class Grimoire extends Screen {
 
   /** The shortcut bar shows on the book (not the quick wheel) once a pact is bound. */
   boolean nav() {
-    return !wheel && f() != 0;
+    return !wheel;
   }
 
   boolean ready() {
     return f() != 0 && l.line() >= 0 && ticks >= l.cooldown() && l.energy() >= cost();
-  }
-
-  void library(boolean web) {
-    if (l.line()<0) {page=0;return;}
-    minecraft.setScreen(web ? new WebScreen() : new ArtScreen(f()));
   }
 
   int local(double pos, int origin) {
@@ -676,7 +670,7 @@ final class Grimoire extends Screen {
       return true;
     }
     if (hoverNav > 0) {
-      library(hoverNav == 1);
+      UiKit.go(hoverNav, f());
       return true;
     }
     if (nav() && within(x, y, KEYS_X, KEYS_Y, 18, 14)) {
@@ -698,21 +692,17 @@ final class Grimoire extends Screen {
       else onClose();
       return true;
     }
-    if (within(x, y, 289, 6, 20, 19)) {
+    if (within(x, y, CLOSE_X, KEYS_Y, 18, 14)) {
       onClose();
       return true;
     }
     if (within(x, y, 11, 30, 296, 14)) {
       tabWidths();
       int next = 0;
-      while (next < 4 && x >= tabX[next + 1]) next++;
-      if (next == 1 || next == 2) {
-        if (f() != 0) library(next == 1);
-      } else {
-        page = next;
-        selected = 0;
-        confirm = false;
-      }
+      while (next < TABS.length - 1 && x >= tabX[next + 1]) next++;
+      page = PAGES[next];
+      selected = 0;
+      confirm = false;
     } else if (f() != 0 && within(x, y, 100, 196, 91, 16)) {
       if (ready()) {
         onClose();
@@ -737,10 +727,7 @@ final class Grimoire extends Screen {
       confirm = false;
       return true;
     }
-    if (!wheel && f() != 0 && (NoctisClient.WEB.matches(e) || NoctisClient.LIBRARY.matches(e) || NoctisClient.CYCLE.matches(e))) {
-      library(NoctisClient.WEB.matches(e) || NoctisClient.CYCLE.matches(e));
-      return true;
-    }
+    if (!wheel && !NoctisClient.BOOK.matches(e) && UiKit.navKey(e, 0, f())) return true;
     if (wheel && NoctisClient.pick(e) >= 0) {
       if (filled(NoctisClient.pick(e))) cast(NoctisClient.pick(e));
       return true;

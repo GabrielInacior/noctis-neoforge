@@ -4,7 +4,7 @@ Status: implemented and checked by tools (`tools/guide_check.py`, `GuideTest`); 
 
 ## What the player gets
 
-- A full-screen screen opened with `H` (rebindable, category Noctis), `/noctis guide`, the Noctis Atlas (`grimorio`) or any Codex (`codex_vesper`, `codex_frost`, `codex_dawn`). The three Codex books open on the start page of their pact; the Atlas resumes where you left off.
+- A full-screen screen opened only from a book item: the Noctis Atlas (`grimorio`; lost ones are crafted again from a book and black dye) or any Codex (`codex_vesper`, `codex_frost`, `codex_dawn`). No key, menu tab or button opens it, and it has no navigation to other menus. The three Codex books open on the start page of their pact; the Atlas resumes where you left off.
 - A tree of 20 chapters on the left (240 pages, including the Lore chapter), a breadcrumb, previous and next arrows, back and forward history, a search box over every page (title and text, in the language in use), up to 8 bookmarks and the 6 pages read last. Bookmarks and history live on the client in `config/noctis-guide.json`.
 - Pages with prose, lists, tables, pictures, real crafting recipes, rotating item and creature showcases, a progress checklist that follows the player's advancements, spoiler gating and links.
 - The navigation bar of the other menus (Pact Menu K, Blood Web J, Art Library L) has a fourth tab for the Guide.
@@ -26,7 +26,7 @@ tools/guide_src/gen_text.py                       assets/noctis/guide/recipes.js
 | `GuideScreen` | client | Frame, tree, search, history, bookmarks, scrolling, lock screen, the page cache |
 | `GuideState` | client | Bookmarks, recently read, last page (`config/noctis-guide.json`) |
 | `UiKit` | client | Shared helpers: `panel`, `scrollbar`, `button`, `keycap`, `searchBox`, `table`, and the navigation bar. Written so the other menus can use them in the later full-screen pass |
-| `Ledger`, `NoctisClient`, `Noctis`, `Codex` | | Register `Guide.Sync`, the `H` key, `/noctis guide`, and make the Atlas and Codex books open the screen |
+| `Ledger`, `NoctisClient`, `Noctis`, `Codex` | | Register `Guide.Sync`, `/noctis guide` (progress only), and make the Atlas and Codex books open the screen |
 
 `CodexScreen` and the chapters of `Codex.java` are the old guide: they are kept only as a source of facts and are no longer opened.
 

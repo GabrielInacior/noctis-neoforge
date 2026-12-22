@@ -139,7 +139,7 @@ final class NemesisQuirks {
     var tag = Noctis.data(p);
     if (tag.getIntOr("nemHint", 0) == 1) return;
     tag.putInt("nemHint", 1);
-    Noctis.say(p, T.tr("§7Some of them have names, and remember you. Press %s to open the Clans.", Component.keybind("key.noctis.clans")));
+    Noctis.say(p, T.tr("§7Some of them have names, and remember you. Open the map (%s) and choose Factions.", net.minecraft.network.chat.Component.keybind("key.noctis.map")));
   }
 
   /** Why this one has come for this player, from the newest thing between them. */
