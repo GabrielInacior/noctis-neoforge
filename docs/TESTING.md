@@ -52,25 +52,17 @@
 - [ ] Meet Wenna on a first night: the name plate shows and she walks and talks as before.
 - [ ] Invisibility, glowing outline and F3+B hitboxes on a Nemesis and on Wenna.
 - [ ] A crowded raid with several Nemeses: frame time.
+## Hall of Oaths, compact (branch wt/hall)
 
-## Hall of Oaths cathedral (22/12/2026, branch wt/hall)
+Checked by the generator and `HallTest`: every altar, lectern and the return stone reachable on foot, rigs, particles, sounds, the organ. Seen in preview captures: the views in docs/HALL.md. **Not done by a person:**
 
-Implemented and checked by machine: generator walk and floating checks, `support_lint`/`prop_lint` on `hall/`, `HallTest` (altars walkable from the door on the placed world, rigs, sounds, particles, lecterns, return stone). Observed: preview captures (`docs/gallery/hall2-*.png`). Not tested by a person:
+- [ ] Arrive: the rotunda and the doors are in front of you; turn round, the organ is under the rose.
+- [ ] Climb the three flights and walk the balcony; go down the red stair to Bloodmaw and back.
+- [ ] Enter each of the thirteen doors; check the welcome line answers only for the altar on your floor.
+- [ ] Swear at one upper and one lower altar; residents appear and leave; lectern books open.
+- [ ] Fall from the balcony: no way to get stuck.
+- [ ] Vault door and return stone still work.
 
-- [ ] Bind each pact: you arrive in the nave looking at the Corona, the subtitle points to your wing, and you can find your altar without help.
-- [ ] Walk every one of the thirteen domains: no place to get stuck (Bloodmaw pit stair, Gunwarden ladders, Lilin bridges, Brood causeway).
-- [ ] Each domain's welcome line, sound and effect on first approach; the oath effect when swearing (it may be cut short by the return home).
-- [ ] Residents move and look at you, vanish when you leave, and do not pile up after several visits or a relog.
-- [ ] Lectern books open and read well in English and Portuguese.
-- [ ] Sounds are not too loud or too frequent after five minutes in one domain.
-- [ ] Two players of different pacts in the Hall at once: each sees their own Corona sockets.
-- [ ] First entry right after a server start on a slow machine (the Hall may still be placing).
-- [ ] The Vault door at the centre seal, and the Vault's way back.
-- [ ] Frame rate in the rotunda looking down a wing.
-- [ ] Turn round at the arrival: the organ stands over you, under the rose window; walk under the loft without bumping.
-- [ ] Climb and descend every threshold stair without jumping; try both stairs into the deep and the four bridges.
-- [ ] Fall off a bridge or balustrade: no damage, and you can walk back up.
-- [ ] The balcony thrones are scenery (no way up): check that this does not read as a bug.
 ## Commerce (22/12/2026, branch wt/trade)
 
 - **Implemented and passing, GameTest** (`TradeTest`, inside `pactos`): catalogue integrity; no recipe, station or villager trade followed by any sale, order, fence or gather contract yields silver; wallet; a purse that falls short buys nothing; price paid equals price shown; stock falls; made-up requests move nothing; saturation; buy back at the same price; a deal from across the map is refused. `LessonsTest`, `NpcBrainTest`, `RaidTest`, `DialogueTest`, `PactTest` and `PolishTest` moved from emeralds and merchant offers to the counter.

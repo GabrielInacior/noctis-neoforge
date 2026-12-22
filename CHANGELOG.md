@@ -10,6 +10,13 @@ Every quest is now either **targeted** (a marked place or person; what waits the
 - Offers and the journal show the kind, and say how to do each step. Open culls no longer put a marker on the giver.
 - Escort ambushes, siege waves and the two realm trials no longer appear beside the player or on the spot where they were asked for.
 - Fixed: a relic lost before the turn-in is laid again (the quest could not be finished). Fixed: a siege wave forgot its third and later attackers (the list was cut at 96 characters).
+## Hall of Oaths, third round: compact and direct (22/12/2026, branch wt/hall)
+
+[docs/HALL.md](docs/HALL.md). Owner feedback: too big and long. Status: implemented, captured in the preview client; **no person has walked it**.
+
+- Galleries and wings removed. One rotunda with thirteen doors: six on the floor, six on a balcony, one den under the arrival.
+- Rooms are fifteen by fifteen with the set piece behind the altar. The longest walk from the centre fell from 149 to 34 blocks; about 43,000 blocks instead of 190,000.
+- The organ moved to the back of the arrival. The wing generators are replaced by `tools/hall_rooms.py`.
 
 ## Fewer keys, one gate for menus (22/12/2026, branch wt/ui3)
 
