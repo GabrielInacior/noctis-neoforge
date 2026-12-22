@@ -1,0 +1,80 @@
+{
+ "id": "w_pane_2",
+ "nodes": {
+  "given": {
+   "end": true,
+   "line": "noctis.dlg.w_pane_2.given",
+   "speaker": "narrator"
+  },
+  "see": {
+   "line": "noctis.dlg.w_pane_2.see",
+   "options": [
+    {
+     "do": [
+      "flag:w_pane_2"
+     ],
+     "go": "slain",
+     "if": [
+      "flag:story_major_slain"
+     ],
+     "text": "noctis.dlg.w_pane_2.see.o1"
+    },
+    {
+     "do": [
+      "flag:w_pane_2"
+     ],
+     "go": "stolen",
+     "if": [
+      "flag:story_major_stolen"
+     ],
+     "text": "noctis.dlg.w_pane_2.see.o2"
+    },
+    {
+     "do": [
+      "flag:w_pane_2"
+     ],
+     "go": "given",
+     "if": [
+      "flag:story_major_given"
+     ],
+     "text": "noctis.dlg.w_pane_2.see.o3"
+    },
+    {
+     "go": "start",
+     "text": "noctis.dlg.w_pane_2.see.o4"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "slain": {
+   "end": true,
+   "line": "noctis.dlg.w_pane_2.slain",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.w_pane_2.start",
+   "options": [
+    {
+     "go": "see",
+     "text": "noctis.dlg.w_pane_2.start.o1"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "stolen": {
+   "end": true,
+   "line": "noctis.dlg.w_pane_2.stolen",
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "narrator",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "where:hall",
+  "wired:story",
+  "arc:3",
+  "thread:pane",
+  "needs:flag:story_tess_2"
+ ]
+}

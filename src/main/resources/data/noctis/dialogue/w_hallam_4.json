@@ -1,0 +1,50 @@
+{
+ "id": "w_hallam_4",
+ "nodes": {
+  "count": {
+   "line": "noctis.dlg.w_hallam_4.count",
+   "options": [
+    {
+     "do": [
+      "flag:w_lamp_lit"
+     ],
+     "go": "lit",
+     "text": "noctis.dlg.w_hallam_4.count.o1"
+    }
+   ]
+  },
+  "lit": {
+   "end": true,
+   "line": "noctis.dlg.w_hallam_4.lit"
+  },
+  "start": {
+   "line": "noctis.dlg.w_hallam_4.start",
+   "options": [
+    {
+     "do": [
+      "flag:w_lamp_lit"
+     ],
+     "go": "lit",
+     "text": "noctis.dlg.w_hallam_4.start.o1"
+    },
+    {
+     "go": "count",
+     "text": "noctis.dlg.w_hallam_4.start.o2"
+    }
+   ]
+  }
+ },
+ "speaker": "hallam",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "where:town",
+  "wired:story",
+  "char:hallam",
+  "arc:4",
+  "thread:witness_road",
+  "needs:flag:w_shard_over",
+  "needs:flag:w_shard_limiar",
+  "needs:flag:w_shard_gehena"
+ ]
+}

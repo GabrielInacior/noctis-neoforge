@@ -1,0 +1,79 @@
+{
+ "id": "hos_1",
+ "nodes": {
+  "no": {
+   "end": true,
+   "line": "noctis.dlg.hos_1.no"
+  },
+  "start": {
+   "line": "noctis.dlg.hos_1.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:defence",
+      "flag:hos_night_asked",
+      "esteem:dawn:+6"
+     ],
+     "go": "yes",
+     "text": "noctis.dlg.hos_1.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:hos_refused",
+      "conscience:-1",
+      "esteem:dawn:-3"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.hos_1.start.o2"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.hos_1.start.o3"
+    }
+   ]
+  },
+  "why": {
+   "line": "noctis.dlg.hos_1.why",
+   "options": [
+    {
+     "do": [
+      "quest.start:defence",
+      "flag:hos_night_asked",
+      "esteem:dawn:+6"
+     ],
+     "go": "yes",
+     "text": "noctis.dlg.hos_1.why.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:hos_refused",
+      "conscience:-1",
+      "esteem:dawn:-3"
+     ],
+     "go": "no",
+     "text": "noctis.dlg.hos_1.why.o2"
+    }
+   ]
+  },
+  "yes": {
+   "end": true,
+   "line": "noctis.dlg.hos_1.yes"
+  }
+ },
+ "speaker": "cecily",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "char:cecily",
+  "where:site:lantern_hospice",
+  "faction:dawn",
+  "arc:1",
+  "thread:hospice_night",
+  "needs:flag:w_lamp_given",
+  "needs:!flag:hos_night_asked",
+  "needs:!flag:hos_refused"
+ ]
+}

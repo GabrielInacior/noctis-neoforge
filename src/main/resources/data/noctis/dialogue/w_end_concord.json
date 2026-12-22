@@ -1,0 +1,62 @@
+{
+ "id": "w_end_concord",
+ "nodes": {
+  "book": {
+   "end": true,
+   "line": "noctis.dlg.w_end_concord.book",
+   "speaker": "narrator"
+  },
+  "last": {
+   "line": "noctis.dlg.w_end_concord.last",
+   "options": [
+    {
+     "do": [
+      "chronicle",
+      "flag:w_chronicle_read"
+     ],
+     "go": "book",
+     "text": "noctis.dlg.w_end_concord.last.o1"
+    },
+    {
+     "go": "out",
+     "text": "noctis.dlg.w_end_concord.last.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "out": {
+   "end": true,
+   "line": "noctis.dlg.w_end_concord.out",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.w_end_concord.start",
+   "options": [
+    {
+     "go": "last",
+     "text": "noctis.dlg.w_end_concord.start.o1"
+    },
+    {
+     "do": [
+      "chronicle",
+      "flag:w_chronicle_read"
+     ],
+     "go": "book",
+     "text": "noctis.dlg.w_end_concord.start.o2"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "narrator",
+ "tags": [
+  "kind:ending",
+  "trigger:story",
+  "where:town",
+  "thread:door",
+  "wired:story",
+  "arc:9",
+  "needs:flag:vault_reign",
+  "needs:flag:story_epithet_concord"
+ ]
+}

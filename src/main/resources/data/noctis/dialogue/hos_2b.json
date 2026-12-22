@@ -1,0 +1,43 @@
+{
+ "id": "hos_2b",
+ "nodes": {
+  "carry": {
+   "end": true,
+   "line": "noctis.dlg.hos_2b.carry",
+   "speaker": "cecily"
+  },
+  "start": {
+   "line": "noctis.dlg.hos_2b.start",
+   "options": [
+    {
+     "do": [
+      "flag:hos_named",
+      "conscience:-1"
+     ],
+     "go": "carry",
+     "text": "noctis.dlg.hos_2b.start.o1"
+    },
+    {
+     "go": "carry",
+     "text": "noctis.dlg.hos_2b.start.o2"
+    }
+   ],
+   "speaker": "cecily"
+  }
+ },
+ "speaker": "cecily",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "char:cecily",
+  "where:site:lantern_hospice",
+  "faction:dawn",
+  "arc:2b",
+  "thread:hospice_night",
+  "needs:flag:hos_night_asked",
+  "needs:quest:defence=FAILED",
+  "needs:!flag:hos_held",
+  "needs:!flag:hos_named"
+ ]
+}

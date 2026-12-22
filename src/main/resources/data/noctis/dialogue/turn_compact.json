@@ -1,0 +1,50 @@
+{
+ "id": "turn_compact",
+ "nodes": {
+  "fear": {
+   "end": true,
+   "line": "noctis.dlg.turn_compact.fear",
+   "speaker": "echo"
+  },
+  "start": {
+   "line": "noctis.dlg.turn_compact.start",
+   "options": [
+    {
+     "do": [
+      "flag:turn_compact_whole",
+      "conscience:-1"
+     ],
+     "go": "whole",
+     "text": "noctis.dlg.turn_compact.start.o1"
+    },
+    {
+     "do": [
+      "flag:turn_compact_fear",
+      "conscience:+1"
+     ],
+     "go": "fear",
+     "text": "noctis.dlg.turn_compact.start.o2"
+    }
+   ],
+   "speaker": "echo"
+  },
+  "whole": {
+   "end": true,
+   "line": "noctis.dlg.turn_compact.whole",
+   "speaker": "echo"
+  }
+ },
+ "speaker": "echo",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "thread:turns",
+  "where:hall",
+  "arc:9",
+  "needs:level>=20",
+  "needs:flag:w_pane_2",
+  "needs:!flag:turn_compact_whole",
+  "needs:!flag:turn_compact_fear"
+ ]
+}

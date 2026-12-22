@@ -12,7 +12,7 @@ in the source files and regenerate. Status: **text written and validated, engine
    `seen_`. Variants (`arc:4a`, `arc:4b`) have mutually exclusive `needs:` tags: this is how an NPC reacts to earlier choices
    (a node has one line; the reaction lives in the variant scene).
 3. **Automatic flags.** `seen_<scene id>` is set when a scene reaches an end. `boss_<id>_slain` is set on the first kill of a boss
-   (ids: gorged_one, fenrath, kael, maren, hrodulf, aldric, bjarnulf, lysenne, skoll, morrow, vharn, nyx, ilyra, vael, sareth, seraph).
+   (ids: gorged_one, dagan, oona, hesper, fenrath, kael, maren, hrodulf, aldric, bjarnulf, lysenne, skoll, morrow, vharn, nyx, ilyra, vael, sareth, seraph, rada, naamah, steinar, dorcas, quell, lamb).
 4. **Generic ripples.** `ripple:Nd:set_<flag>` sets `<flag>` N game days later (once, survives restarts); `clear_<flag>` clears it.
    The named ripples below need their own handlers.
 5. **Rumours.** `rumour:<id>` makes NPCs of nearby settlements able to tell it as the `{fact}` of their gossip. The retellings are
@@ -60,8 +60,11 @@ The engine fills only these slots in the quest texts of each family (`{player}` 
 | cassian | Cassian Thorne, Reeve | vesper | hearty, generous, a man who remembers your birthday; sells his own people to the Dawn Order |
 | cecily | Sister Cecily Fenn, Apothecary | dawn | Gentle, clinical and bright, warns that it will sting; tests a false cure for vampirism on captives. Teaches hunter alchemy. |
 | cormac | Cormac Embers, Archivist | cinder | Burns the names of the dead into ashbooks so they are kept, and recites a name whenever death is spoken of. His oldest book lists those King Sareth had burned alive. |
+| dagan | Dagan the Lean, Elder of the Bloodmaw Ravagers | none | has not eaten in forty-one years, on purpose; very soft, very polite, always asks what you ate today; waiting to find the thing that ate his children |
+| dorcas | Marshal Dorcas Reed, Elder of the Gunwardens | none | frontier dry, counts cartridges and words alike; carries one silver ball with her wife's name cut into it and has not fired it in thirty-one years |
 | double | The Mirror Double | none | Speaks in your voice with your habits of speech; never lies and never stops being disappointed; wants the life you did not take. |
 | drunk | Old Barnaby Fitch | dawn | The town drunk: courtly, rambling, exact. He is right about everything and nobody has believed him in forty years, and his wife was the first one taken. |
+| echo | The Echo of the Hall | none | the voice the Hall lends to your Elder: patient, courteous, and careful never to promise |
 | edmund | Edmund Pike, lamplighter | none | your mortal friend; plain-spoken, stubborn, funny when frightened; lights ninety-one lamps a night |
 | edric | Sergeant Edric Marsh | dawn | Gruff drill-master, secretly kind. |
 | eirik | Eirik Honeybeard, Mead-brewer | bjorn | jolly, toasts everything, drink first and talk after; the mead he sends under the hall keeps a mad bear asleep, and the dose is running out |
@@ -72,28 +75,37 @@ The engine fills only these slots in the quest texts of each family (`{player}` 
 | gideon | Brother Gideon Kestrel, Confessor | penitent | gentle questions, go on, a very comfortable chair; he writes down every confession he hears in a locked book that the Inquisition wants |
 | gorged_one | The Gorged One | vesper | a vampire who fed until nothing was left but the feeding; speaks as a list of meals |
 | gunnhild | Gunnhild Oathsinger, Skald | bjorn | kennings and alliteration, hear it as it was sung; she improves the sagas, and the founder of the Hold died running away; teaches Gehena and the Nemesis |
+| hallam | Hallam Wick, Lampwright | none | a mortal lamp-mender who mends for every House and takes no side; dry, kind, and wary of anything that burns brighter than a lamp |
 | helena | Inquisitor Helena Voss | dawn | Courteous, tireless, pours her own tea; believes mercy is a leak in a ship and has drowned people to prove it. |
+| hesper | Hesper Rootbound, Elder of the Thornhide Circle | none | a druid who sat down on a mass grave and let the tree take her; slow, horticultural, cheerfully merciless; wants something planted wherever people were killed |
 | hrodulf | Hrodulf, Alpha of Frostfang | frostfang | stern, tired, counts his dead in stones; has outlived every war he started and every son he sent to them |
 | hush | Hush, the Seer | ashen | Never speaks, writes in frost and ash in lower-case fragments; the last of a pack the Ashen ate, and she has seen how Skarn dies. |
 | ilyra | Ilyra the First, King of the Court of Thorns | thorns | bored of eternity in eleven languages; cruel with sweetness; prunes people the way she prunes roses |
 | isaure | Isaure Quill, Bladewright | thorns | mortal-born thrall smith; servile cheer over a steel core, my lady of course; forges keys into thorn brooches to free the garden thralls |
+| isbet | Isbet Corrow, the Fourteenth | none | a ferry-keeper widow chosen by lot to remember for the Compact; blunt, practical, and tired in a way that has stopped asking to be noticed |
 | isidor | Isidor Vell, Bladewright | pale | Measured smith of the Pale Dynasty; says 'the grain says' and 'Again.' A curse from Vael's mirror is taking his hands, and he hides it from his apprentice. |
 | kael | Witchfinder Kael | dawn | the best student the Order ever had; burns the innocent with perfect procedure |
 | kethra | Kethra Ashfall, Forgemistress | cinder | Hoarse, spits in the coals before she answers, says 'What burns, remains.' Keeps a burnt-out king standing with Draugr rites and holds House Vesper's debts. |
+| lamb | Mister Lamb, Elder of the Nightblades | none | cheerful, ordinary, hard to remember, makes small talk about weather and knees while being the most dangerous man alive; keeps one contract on himself |
 | lucan | Lucan Ravenscar, your sire | vesper | patient, witty and tired; jokes like a man balancing accounts; loves you and uses you, and admits both |
 | lysenne | Lysenne, the Red Abbess | vesper | first of Vesper, an abbess who fed through a plague year and did not stop when it ended; speaks as to a novice at confession |
 | maelis | Maelis Dusk, Vesper emissary | vesper | clever, frightened, funny under pressure; asks guest-right of wolves and is lying about at least one thing |
 | maren | Countess Maren, Elder of House Vesper | vesper | patient, courtly, keeps a plaster cast of every face that ever mattered to her; the one empty frame is her own |
 | morrow | Morrow, the Last Dawn | dawn | the promised morning of the Order; gentle, radiant and entirely without a concept of enough |
 | mothkeeper | Marigold Dunmore | none | A dead lamplighter who keeps the lantern moths of the Threshold; kind, odd, relentlessly practical about grief and darning. |
+| naamah | Mother Naamah, Elder of the Lilin Coven | none | a grammarian in blood; precise, amused, corrects the listener; has spent nine hundred years writing one sentence addressed to the sun and lacks its verb |
 | nyx | Nyx, Shepherd of the Void | none | speaks like a night nurse on a full ward; gathered everyone who ever fell out of the world and sings them to sleep |
 | nyx_alto | The second alto of the Hollow Choir | none | a soul left without a part to sing; polite, lost, was a schoolmistress before the fall |
+| odile | Odile Pryce, chancery clerk | vesper | keeps the Register of Lamps at Vesper Manor; exact, tired, and loyal to the ledger rather than the House |
+| oona | Oona Who Answers, Elder of the Moonhowl Pack | none | speaks as we, with the pack's dead interrupting her mid-sentence and being told off by name; warm, noisy, the loneliest being in the Hall |
 | orsolya | Dowager Orsolya the Unhurried | pale | Slow declaratives, no contractions, calls everyone child. Vael's mate and heir, drained and put to sleep; awake now, and patient. |
 | ottoline | Ottoline Vane, Seneschal of House Vesper | vesper | Perfect courtesy, never asks, threats phrased as thanks. She has sold the debts of her House to the Cinder Pact. |
 | pell | Pell the Chandler | cinder | A nervous candle-seller who talks weight and wick and counts under his breath. He looks twenty and is not; he lights the sacrificial pyres of the Cinder and wants out. |
+| quell | Magister Quell, Elder of the Arcanum | none | delighted pedant with flexible ethics, footnotes himself aloud; Quell is not his name, he hid his real one so that nothing could make him kneel, and has since mislaid it |
+| rada | Baba Rada, Elder of the Strigoi Brood | none | an old woman who lived three centuries under the floorboards of her own descendants; proverbs, soup, earthy jokes, a census of everyone she has outlived |
 | ragnvald | Jarl Ragnvald Bearclaw | bjorn | booming, warm, swears by his father's axe; his father is the mad bear chained under the Mead Hall, and he rules in that name |
 | roland | Brother Roland the Scourged, Armorer | penitent | terse, names his sin before he answers, measures everything by weight; he keeps a vampire woman called Livia in a salt cell and loves her |
-| sabine | Mother Sabine, Prior of the Salt | penitent | soft, circling, calls everyone child, forgives like a sentence passed; she was a vampire's thrall for nine years and founded the Order as her penance |
+| sabine | Mother Sabine | penitent | abbess of the Penitent Monastery; gentle, stubborn, and owed a great many silences |
 | sareth | Sareth the Unburnt, King of the Cinder Pact | cinder | hoarse, short, too tired to threaten well; kept upright by rites long after he wanted to lie down |
 | sareth_cupbearer | Oren, cupbearer of Sareth | cinder | old servant with burnt fingertips who held the king his water for ninety years and does not know what to do with his hands |
 | scribe | Ambrose Pennington of The Evening Lamp | dawn | A penny-paper man, ink to the elbows, who speaks in headlines and pays for his own funeral in instalments; he has a story that will get him killed. |
@@ -103,6 +115,7 @@ The engine fills only these slots in the quest texts of each family (`{player}` 
 | sigrun | Sigrun Redmaw, mentor | frostfang | rough, very funny, lost a litter of four to silver; teaches by insult and feeds you by hand |
 | skarn | Skarn the Unfed, Packleader | ashen | Clipped, possessive, bangs a bone on the table; he holds a starving pack together with a king in the ice he knows is dead. |
 | skoll | Skoll, the Winter King | frostfang | first of the wolves, waiting to eat a sun that never finishes setting; vast, amused, bored |
+| steinar | Steinar Unpaid, Elder of the Draugr Host | none | a farmer who refused to die because a neighbour owes him a horse; terse, litigious, saga-dry, terrified of ever being paid |
 | tallow | Rag-and-Bone Tallow, trader | ashen | Hawker patter, half-sentences, a bad cough, says genuine; a sack of fake relics and one shard of the Pale crown that is real. |
 | tansy | Tansy, page of the Thorn Court | thorns | a child servant who counts fallen petals aloud and remembers every name Ilyra pruned |
 | thaddeus | Thaddeus Mourne, the Quiet Merchant | pale | Whispers, counts in years, writes his prices in breath on glass. He ferries deserters out of the Pale Dynasty. |
@@ -114,6 +127,7 @@ The engine fills only these slots in the quest texts of each family (`{player}` 
 | verbena | Lady Verbena of the Seventh Petal | thorns | noble; purring, sensory, calls everyone 'sweet thing', compliments with barbs; rose-rot is turning her to petals |
 | vharn | Vharn, the Cinder Tyrant | none | loud, funny in the way of a man kicking a dog; holds every slight ever done him like banked coals |
 | vharn_stoker | Mab, stoker of the citadel | none | shade of a woman chained to his bellows for two centuries; practical, profane, wants her name said once |
+| wilf | Private Wilf Ashby | dawn | a deserter of the Order who is more frightened of his own conscience than of the rope |
 | witness_child | Posy Amberly, aged nine | dawn | A literal, unafraid child who saw the player in the churchyard and has drawn a picture of it. |
 | witness_market | Marged Pike, fishwife | dawn | Blunt, funny, smells of herring; saw the player at their worst behind her stall and wants to know what it is worth. |
 | witness_priest | Father Lucan Frye | dawn | A tired parish priest who saw what the player is and finds he would very much like to be wrong. |
@@ -128,8 +142,9 @@ Choices tab) or reserved for the next writing pass.
 | aldric_blessed | Grandmaster Aldric blessed the player and entered their name on the roll of the Dawn | aldric_audience | aldric_pre |
 | aldric_ledger_read | after the Challenge the player had Aldric's ledger of burnings read in the open | aldric_post | (nobody yet) |
 | aldric_martyr | after the Challenge the player let the Order keep Aldric as a spotless martyr | aldric_post | (nobody yet) |
+| aldric_owed | the player said which line of the ledger was wrong and was given Aldric's Tessera (Bond 3) | aldric_audience | (nobody yet) |
 | aldric_parley | before the Challenge the player promised Aldric that his ledger would be read aloud | aldric_pre | aldric_post |
-| aldric_read_name | the player read the name of Alys Marrable, an innocent girl burned on Aldric's signature | aldric_audience | aldric_pre, kael_pre, morrow_pre |
+| aldric_read_name | the player read the name of Alys Marrable, an innocent girl burned on Aldric's signature | aldric_audience | aldric_audience, aldric_pre, kael_pre, morrow_pre |
 | anselm_cut | The player takes a share of Draycott skimmed silver as the price of silence. | anselm_3 | anselm_4c |
 | anselm_exposed | The player handed Draycott ledger to the Chapter auditors. | anselm_3 | anselm_4b |
 | anselm_girl_named | The player asked the name of the thrall girl Draycott bought (Tilde) and wrote it down. | anselm_3 | (nobody yet) |
@@ -156,6 +171,11 @@ Choices tab) or reserved for the next writing pass.
 | beatrix_reported | The player reported Captain Hale and her brother to the Chapter. | beatrix_3 | beatrix_4c |
 | beatrix_vengeance | Captain Hale has had time to decide what she owes the player for reporting her brother (set by ripple). | beatrix_4c | (nobody yet) |
 | beatrix_watched | Days after the warning, someone in Hale's company is watching the Hospice cellar (set by ripple). | beatrix_4b | (nobody yet) |
+| bell_heard | The player heard the bell of the Penitent Monastery ring with nobody at the rope. | bell_1 | bell_2 |
+| bell_mercy | The player kept the ringer of the bell a secret. | bell_2 | (nobody yet) |
+| bell_solved | The player named the ringer of the Penitent Monastery bell correctly. | bell_2 | bell_1, bell_2 |
+| bell_told | The player told the abbess who the ringer was. | bell_2 | (nobody yet) |
+| bell_wrong | The player named the wrong ringer of the Penitent Monastery bell. | bell_2 | bell_1, bell_2 |
 | bellamy_asked_labels | The player asked Bellamy why his bottles carry names. | bellamy_1 | (nobody yet) |
 | bellamy_bread_paid | After closing the cellar, the player paid the bread money of the families themselves. | bellamy_4a | (nobody yet) |
 | bellamy_carried_crates | The player agreed to bring Bellamy's shipment through, knowing what was in it or not. | bellamy_2 | (nobody yet) |
@@ -170,6 +190,7 @@ Choices tab) or reserved for the next writing pass.
 | bjarnulf_chain_kept | after the fight the player kept Bjarnulf's chain as a trophy | bjarnulf_post | (nobody yet) |
 | bjarnulf_is_his_father | Shared hook: the player knows that the chained bear under the Mead Hall is Bjarnulf the Elder, Ragnvald's father. | ragnvald_2, ragnvald_3 | bjarnulf_audience, eirik_3, gunnhild_3 |
 | bjarnulf_mocked | the player baited or mocked the chained Jarl | bjarnulf_audience, bjarnulf_pre | (nobody yet) |
+| bjarnulf_owed_asked | (undocumented) | bjarnulf_audience | (nobody yet) |
 | bjarnulf_spared_speech | the player talked with Bjarnulf as with a king and heard him to the end of his one lucid speech | bjarnulf_audience | bjarnulf_pre |
 | bjarnulf_word_for_son | Bjarnulf gave the player a message to carry up to Ragnvald in the hall | bjarnulf_audience | (nobody yet) |
 | brenna_bought_orm | The player paid Orm's blood-price in pelts and he lived. | brenna_2 | (nobody yet) |
@@ -273,6 +294,29 @@ Choices tab) or reserved for the next writing pass.
 | chw_ulfgar_confessed | The player gave Ulfgar the night to confess himself, and he did. | chw_6a | (nobody yet) |
 | chw_ulfgar_quiet | The player kept the truth of Tove's death quiet to keep the pack whole. | chw_6a | (nobody yet) |
 | chw_warned | The player warned Maelis Dusk and broke the hunt so that she could live. | chw_4 | chw_5b |
+| compact_arcanum_bond1 | engine: the player took Quell's one-question examination (Bond 1 of the Compact with the Arcanum) | (engine) | quell_audience |
+| compact_arcanum_bond2 | engine: the player brought Quell a word that fits him (Bond 2) | (engine) | quell_audience |
+| compact_bjorn_bond1 | engine: the player raised an empty horn to the Jarl as the hall does overhead (Bond 1 of the Compact with the Bjorn) | (engine) | bjarnulf_audience |
+| compact_bloodmaw_bond1 | engine: the player came to Dagan fed (Bond 1 of the Compact with the Bloodmaw) | (engine) | dagan_audience |
+| compact_bloodmaw_bond2 | engine: the player fed Dagan's Hunt four haunches and watched (Bond 2) | (engine) | dagan_audience |
+| compact_dawn_bond1 | engine: the player read a sentence twice with Aldric (Bond 1 of the Compact with the Dawn Order) | (engine) | aldric_audience |
+| compact_dawn_bond2 | engine: the player lit a candle for Alys Marrable in the chapel (Bond 2) | (engine) | aldric_audience |
+| compact_draugr_bond1 | engine: the player stated the case of the horse correctly (Bond 1 of the Compact with the Draugr) | (engine) | steinar_audience |
+| compact_draugr_bond2 | engine: the player brought the saddle for the horse (Bond 2) | (engine) | steinar_audience |
+| compact_frost_bond2 | engine: the player agreed to carry the truth about the glove down to the longhouse (Bond 2) | (engine) | hrodulf_audience |
+| compact_gunwarden_bond1 | engine: the player sat out a long silence with Dorcas on the north watch (Bond 1 of the Compact with the Gunwardens) | (engine) | dorcas_audience |
+| compact_gunwarden_bond2 | engine: the player left an arrow unfired on the sill (Bond 2) | (engine) | dorcas_audience |
+| compact_lilin_bond1 | engine: the player said the object of Naamah's sentence back to her (Bond 1 of the Compact with the Lilin) | (engine) | naamah_audience |
+| compact_lilin_bond2 | engine: the player read three sentences with Naamah (Bond 2) | (engine) | naamah_audience |
+| compact_moonhowl_bond1 | engine: the player answered Oona's first question (Bond 1 of the Compact with the Moonhowl) | (engine) | oona_audience |
+| compact_moonhowl_bond2 | engine: the player sang back Oona's answers (Bond 2) | (engine) | oona_audience |
+| compact_nightblade_bond1 | engine: the player passed Mister Lamb the potatoes and said nothing (Bond 1 of the Compact with the Nightblades) | (engine) | lamb_audience |
+| compact_nightblade_bond2 | engine: the player told Lamb honestly whether he seems to enjoy it (Bond 2) | (engine) | lamb_audience |
+| compact_strigoi_bond1 | engine: the player named the bread on the step (Bond 1 of the Compact with the Strigoi) | (engine) | rada_audience |
+| compact_strigoi_bond2 | engine: the player held the hatch against three waves (Bond 2) | (engine) | rada_audience |
+| compact_thornhide_bond1 | engine: the player asked Hesper what she would do if she could move (Bond 1 of the Compact with the Thornhide) | (engine) | hesper_audience |
+| compact_thornhide_bond2 | engine: the player carried water to the roots (Bond 2) | (engine) | hesper_audience |
+| compact_vesper_bond1 | engine: the player described Maren to herself (Bond 1 of the Compact with Vesper); also raised by the bond: effect | (engine) | maren_audience |
 | cormac_ashbook_known | The player knows that Cormac's ashbook holds the true names of those King Sareth ordered burned alive. | cormac_2 | cormac_3, kethra_3, sareth_pre |
 | cormac_book_closed | The player persuaded or forced Cormac to keep the ashbook shut. | cormac_3 | cormac_4b |
 | cormac_book_copied | The player made a second copy of the ashbook and carries it. | cormac_2 | cormac_4b |
@@ -281,8 +325,21 @@ Choices tab) or reserved for the next writing pass.
 | cormac_read_aloud | The player stood with Cormac while he read the burned aloud to the Cinder. | cormac_3, cormac_4b | cormac_4a |
 | court_seat | The Prince promised the player a seat at the next court. | audience_prince | (nobody yet) |
 | court_servant | The player took service with the Prince through the Seneschal. | audience_prince | (nobody yet) |
+| cradle_clause | The player wrote a reading-back clause into the donors contract in Gehena. | cradle_1 | cradle_1 |
+| cradle_left | The player left the donors of the Cradle as they were. | cradle_1 | cradle_1 |
+| cradle_told | The player told the donors of the Cradle what is taken from them. | cradle_1 | cradle_1 |
+| dagan_fed | the player told Dagan the Lean that they came fed and would not eat his meat (Bond 1) | dagan_audience | (nobody yet) |
+| dagan_owed | the player answered what a famine is owed and was given Dagan's Tessera (Bond 3) | dagan_audience | (nobody yet) |
+| dagan_parley | before the siege the player promised Dagan that his Hunt would eat first | dagan_pre | (nobody yet) |
 | defend_target_leader | In a defence the player promised to kill the raid leader personally. | defence_warning | (nobody yet) |
+| des_delivered | The deserters reached the Penitent Monastery alive. | des_2 | des_3 |
+| des_hid | The player agreed to carry four deserters out of the Order. | des_1 | des_1, des_2 |
+| des_lied | The player lied to the Order about the four men. | des_3 | des_3 |
+| des_reported | The player reported Private Wilf Ashby to the Order. | des_1 | des_1 |
+| des_sent_away | The player turned the deserters away. | des_1 | des_1 |
+| des_told | The player told the Order where the four men went. | des_3 | des_3 |
 | dominated_witness | The player erased a Masquerade witness's memory with Dominate. | masquerade_witness | gideon_confession |
+| dorcas_parley | before the siege the player promised Dorcas one clean shot at the end | dorcas_pre | (nobody yet) |
 | double_broken | The player broke the Mirror Double's glass. | double_1 | double_2, double_3a, double_3b |
 | double_looked | The player looked through the Mirror Double at the life they did not take. | double_1 | (nobody yet) |
 | double_reconciled | The player and their Mirror Double parted as friends. | double_3a, double_3b | (nobody yet) |
@@ -311,11 +368,16 @@ Choices tab) or reserved for the next writing pass.
 | fenwick_tested | The player let Fenwick test a poison on them at the first meeting. | fenwick_1 | fenwick_teach |
 | fenwick_wine_docile | The player knows that Fenwick doses the Court wine on Ilyra's order to keep the nobles docile. | fenwick_3 | isaure_3, verbena_3 |
 | ferryman_bought_back | The player bought their toll back from the Ferryman at a heavier price. | ferryman_3 | (nobody yet) |
+| ferryman_kept | The player did not tell the Ferryman of the Limiar the word. | ferryman_4 | ferryman_5 |
 | ferryman_paid_memory | The hunter of the Threshold paid the Ferryman with the memory of their first home. | ferryman_1 | (nobody yet) |
 | ferryman_paid_name | The player paid the Ferryman with a name and can no longer say it. | ferryman_1 | ferryman_3 |
 | ferryman_paid_regret | The player paid the Ferryman with a regret and no longer feels it. | ferryman_1 | (nobody yet) |
 | ferryman_refused | The player refused the Ferryman and walked the shallows instead. | ferryman_1 | (nobody yet) |
+| ferryman_released | The player told the Ferryman of the Limiar the word, and he lowered the oar. | ferryman_4, ferryman_5 | ferryman_4, ferryman_5 |
 | ferryman_took_oar | The player promised to hold the Ferryman's oar when their own time comes. | ferryman_3 | (nobody yet) |
+| gehena_crusade | a hunter stepped out of the Crimson Gate for the first time | gehena_crusade | (nobody yet) |
+| gehena_expedition | a wolf stepped out of the Crimson Gate for the first time | gehena_expedition | (nobody yet) |
+| gehena_homecoming | a vampire stepped out of the Crimson Gate for the first time and was greeted by the Cradle | gehena_homecoming | (nobody yet) |
 | gideon_burned | The player had Gideon burn his book of confessions. | gideon_3 | gideon_4a, gideon_4b |
 | gideon_carried | The player carried Gideon's locked book out of the monastery during the Inquisition's visit. | gideon_2 | (nobody yet) |
 | gideon_ink_seen | The player noticed fresh ink on the cuff of a confessor who is forbidden to write. | gideon_1 | (nobody yet) |
@@ -329,7 +391,14 @@ Choices tab) or reserved for the next writing pass.
 | gunnhild_kept_saga | The player left the saga of Hallvard as Gunnhild had improved it. | gunnhild_3 | gunnhild_4b |
 | gunnhild_sang_true | The player had Gunnhild sing that the founder Hallvard died running. | gunnhild_3 | gunnhild_4a |
 | gunnhild_shield_turned | The player turned Hallvard's shield over and saw the arrow scars on its back. | gunnhild_2 | (nobody yet) |
+| gunwarden_owed | the player said what a deputy is owed and was given Dorcas's Tessera (Bond 3) | dorcas_audience | (nobody yet) |
+| hesper_watered | the player carried water to Hesper's roots (Bond 2) | hesper_audience | (nobody yet) |
+| hos_held | The hospice stood through the night the player guarded it. | hos_2 | hos_2, hos_2b |
+| hos_named | The player named the dead of the hospice night aloud. | hos_2, hos_2b | hos_2b |
+| hos_night_asked | The player agreed to guard the Lantern Hospice for a night. | hos_1 | hos_1, hos_2, hos_2b |
+| hos_refused | The player refused Sister Cecily a night of guard. | hos_1 | hos_1 |
 | hrodulf_blooded | Hrodulf marked the player with his own blood at the cairns: the player owes Frostfang one winter | hrodulf_audience | hrodulf_pre |
+| hrodulf_owed | the player named what Hrodulf is owed: a stone laid flat, and the pack told the truth | hrodulf_audience | (nobody yet) |
 | hrodulf_pelt_taken | after the Challenge the player skinned Hrodulf for a trophy | hrodulf_post | (nobody yet) |
 | hrodulf_stone_laid | after the Challenge the player laid Hrodulf's stone beside his sons | hrodulf_post | (nobody yet) |
 | hrodulf_stone_promised | before the Challenge the player promised to lay Hrodulf's cairn stone | hrodulf_pre | hrodulf_post |
@@ -383,6 +452,12 @@ Choices tab) or reserved for the next writing pass.
 | kethra_paper_burnt | The player put House Vesper's debt into Kethra's coals. | kethra_2 | (nobody yet) |
 | kethra_sareth_burnt | The player ended the Draugr rites and let King Sareth, long hollow, finally burn down. | kethra_3 | cormac_3, kethra_4a, sareth_post |
 | kethra_sareth_propped | The player helps Kethra keep the hollow king standing. | kethra_3 | kethra_4b |
+| lamb_owed | the player said what a man like Lamb is owed and was given his Tessera (Bond 3) | lamb_audience | (nobody yet) |
+| lamb_parley | before the siege the player told Lamb that his contract on himself stands | lamb_pre | (nobody yet) |
+| lb_burned | The player let the Order burn the unregistered ferry at Seraph Gate. | lb_1 | lb_1 |
+| lb_pole | The player took the ferry pole themselves and crossed the river with the turned. | lb_1 | (nobody yet) |
+| lb_saved | The player saved the unregistered ferry at Seraph Gate and was marked by the Order for it. | lb_1 | lb_1, lb_2 |
+| lb_token | The player holds the ferry token that came after the Last Boat. | lb_2 | lb_2 |
 | lied_witness | The player talked a Masquerade witness into doubting their own eyes. | masquerade_witness | gideon_confession |
 | lysenne_absolved | after the fight the player gave Lysenne the absolution she never received | lysenne_post | (nobody yet) |
 | lysenne_condemned | after the fight the player refused Lysenne absolution | lysenne_post | (nobody yet) |
@@ -409,6 +484,9 @@ Choices tab) or reserved for the next writing pass.
 | mothkeeper_read_letter | The player opened Marigold's letter before delivering it. | mothkeeper_2 | mothkeeper_3 |
 | mothkeeper_stays | Marigold Dunmore chose to keep the moths a while longer, at the player's asking. | mothkeeper_3 | (nobody yet) |
 | murdered_witness | The player killed a mortal witness to keep the Masquerade. | masquerade_witness | ferryman_2, gideon_confession, seraph_pre |
+| naamah_parley | before the siege the player promised Mother Naamah to finish her sentence | naamah_pre | (nobody yet) |
+| naamah_scorned | before the siege the player told Mother Naamah her sentence would never be read | naamah_pre | (nobody yet) |
+| naamah_wrote | the player gave Mother Naamah the verb of her sentence | naamah_audience | (nobody yet) |
 | nem_house_broken | A werewolf player broke a captive House Nemesis. | nem_captive_house | (nobody yet) |
 | nem_house_converted | A hunter player turned a captive House Nemesis into an agent of the Order. | nem_captive_house | (nobody yet) |
 | nem_house_courted | The player accepted a House Nemesis's invitation to be enemies on formal terms. | nem_meet_house | (nobody yet) |
@@ -448,9 +526,23 @@ Choices tab) or reserved for the next writing pass.
 | nyx_heard_choir | The player stood still and heard the Hollow Choir sing before fighting Nyx. | nyx_pre | (nobody yet) |
 | nyx_offered_self | The player offered themselves to the fold of Nyx in exchange for the Void Eye. | nyx_pre | (nobody yet) |
 | nyx_promised_flock | The player promised Nyx that the Choir would not be left alone in the dark. | nyx_pre | nyx_post |
+| oath_arcanum_refused | the player stood before Magister Quell in the Hall of Oaths and walked away without swearing | oath_arcanum_first | oath_arcanum_return |
+| oath_bjorn_refused | the player stood before Jarl Bjarnulf in the Hall of Oaths and walked away without swearing | oath_bjorn_first | oath_bjorn_return |
+| oath_bloodmaw_refused | the player stood before Dagan the Lean in the Hall of Oaths and walked away without swearing | oath_bloodmaw_first | oath_bloodmaw_return |
 | oath_creed | The player swore the chapter oath by the creed. | chapter_oath | chh_1, gideon_confession_2 |
+| oath_dawn_refused | the player stood before Grandmaster Aldric in the Hall of Oaths and walked away without swearing | oath_dawn_first | oath_dawn_return |
+| oath_draugr_refused | the player stood before Steinar Unpaid in the Hall of Oaths and walked away without swearing | oath_draugr_first | oath_draugr_return |
+| oath_frost_refused | the player stood before Hrodulf in the Hall of Oaths and walked away without swearing | oath_frost_first | oath_frost_return |
+| oath_gunwarden_refused | the player stood before Marshal Dorcas Reed in the Hall of Oaths and walked away without swearing | oath_gunwarden_first | oath_gunwarden_return |
+| oath_lilin_refused | the player stood before Mother Naamah in the Hall of Oaths and walked away without swearing | oath_lilin_first | oath_lilin_return |
 | oath_mercy | The player swore the chapter oath by mercy where it is deserved. | chapter_oath | chh_8b, gideon_confession_2 |
+| oath_moonhowl_refused | the player stood before Oona Who Answers in the Hall of Oaths and walked away without swearing | oath_moonhowl_first | oath_moonhowl_return |
+| oath_nightblade_refused | the player stood before Mister Lamb in the Hall of Oaths and walked away without swearing | oath_nightblade_first | oath_nightblade_return |
 | oath_results | The player swore the chapter oath by results. | chapter_oath | gideon_confession_2 |
+| oath_strigoi_refused | the player stood before Baba Rada in the Hall of Oaths and walked away without swearing | oath_strigoi_first | oath_strigoi_return |
+| oath_thornhide_refused | the player stood before Hesper Rootbound in the Hall of Oaths and walked away without swearing | oath_thornhide_first | oath_thornhide_return |
+| oath_vesper_refused | the player stood before Countess Maren in the Hall of Oaths and walked away without swearing | oath_vesper_first | oath_vesper_return |
+| oona_named | the player said the name Oona had lost, and was given her Tessera (Bond 3) | oona_audience | (nobody yet) |
 | orsolya_betrayed | The player sold the waking Dowager to Vael. | orsolya_3 | orsolya_4b |
 | orsolya_buried | Days after the betrayal, Orsolya was put back in her tomb under iron. | orsolya_3 | (nobody yet) |
 | orsolya_keeper_hanged | The player robbed her tomb the quick way and let old Benedek hang for it. | orsolya_2 | (nobody yet) |
@@ -480,6 +572,12 @@ Choices tab) or reserved for the next writing pass.
 | pell_pyres_known | The player knows that Pell is the one who lights the sacrificial pyres of the Cinder. | pell_2 | pell_3 |
 | pell_returned | The player sent Pell back to his torch. | pell_2 | pell_4b |
 | pell_wick_owed | The player let Pell give them a candle for nothing, which he says is how friends start. | pell_1 | (nobody yet) |
+| quell_owed | the player said what a teacher is owed and was given Quell's Tessera (Bond 3) | quell_audience | (nobody yet) |
+| quell_parley | before the siege the player told Quell the answer to his one question | quell_pre | (nobody yet) |
+| rada_crust | the player told Baba Rada about the heel of bread on the cellar step (Bond 1) | rada_audience | (nobody yet) |
+| rada_paid | the player answered what Baba Rada is owed and was given her Tessera (Bond 3) | rada_audience | (nobody yet) |
+| rada_parley | before the siege the player promised Baba Rada that her people upstairs would be left alone | rada_pre | (nobody yet) |
+| rada_scorned | before the siege the player told Baba Rada her house would be dug up | rada_pre | (nobody yet) |
 | ragnvald_bought | The player sold Ragnvald their silence for silver. | ragnvald_2 | ragnvald_4b |
 | ragnvald_claims | The player persuaded Ragnvald to claim the high seat openly in his own name. | ragnvald_3 | ragnvald_4b, ragnvald_4c |
 | ragnvald_drank | The player drank the full horn at Ragnvald's table on first meeting. | ragnvald_1 | (nobody yet) |
@@ -488,6 +586,14 @@ Choices tab) or reserved for the next writing pass.
 | ragnvald_heard_knock | The player asked Ragnvald about the knocking under the hall floor. | ragnvald_1 | (nobody yet) |
 | ragnvald_lied | The player lied to the Hold, swearing that Bjarnulf is sane and rules. | ragnvald_3 | (nobody yet) |
 | ragnvald_sworn | The player swore silence to Ragnvald about the bear in the cellar. | ragnvald_2 | (nobody yet) |
+| reg_burned | The player burned the Register of Lamps. | reg_2 | reg_3 |
+| reg_copied | The player copied the page of the Register and left it whole. | reg_2 | reg_3 |
+| reg_in | The player is inside the chancery of Vesper Manor. | reg_1 | reg_2 |
+| reg_in_apron | The player entered the Vesper chancery in a clerk apron. | reg_1 | (nobody yet) |
+| reg_in_cellar | The player entered the Vesper chancery by the cellar. | reg_1 | (nobody yet) |
+| reg_in_mask | The player entered the Vesper chancery under the Mask. | reg_1 | (nobody yet) |
+| reg_in_writ | The player entered the Vesper chancery on an Order writ. | reg_1 | (nobody yet) |
+| reg_taken | The player took the page out of the Register of Lamps. | reg_2 | reg_3 |
 | roland_ended_her | The player gave Livia the death she asked for. | roland_3 | roland_4b |
 | roland_freed_her | The player opened the salt cell and Livia left alive. | roland_3 | roland_4a, roland_4b |
 | roland_letter | Set six days after the player fed Livia and sent her west: a letter from her has reached the monastery. | roland_3 | (nobody yet) |
@@ -538,6 +644,20 @@ Choices tab) or reserved for the next writing pass.
 | spared_nemesis | The player has spared a Nemesis at least once. | mercy_at_the_stake, nem_beg_house, nem_beg_order, nem_beg_pack (+1) | chh_8c, ferryman_2, gideon_confession_3, hunt_report (+1) |
 | stag_followed | The player followed the Silver Stag to what it wanted them to see. | stag_1 | (nobody yet) |
 | stag_let_go | The player let the Silver Stag go and did not follow. | stag_1 | (nobody yet) |
+| steinar_parley | before the siege the player promised Steinar that the debt would be entered in the record | steinar_pre | (nobody yet) |
+| steinar_scorned | before the siege the player told Steinar nobody owes him a horse | steinar_pre | (nobody yet) |
+| story_corona | (undocumented) | (engine) | ferryman_5, w_testimony_a, w_testimony_b |
+| story_enough_2 | (undocumented) | (engine) | w_testimony_a |
+| story_epithet_concord | (undocumented) | (engine) | w_end_concord |
+| story_epithet_hidden | (undocumented) | (engine) | w_end_hidden |
+| story_epithet_tyrant | (undocumented) | (engine) | w_end_tyrant |
+| story_major_given | (undocumented) | (engine) | w_pane_1, w_pane_2, w_pane_3 |
+| story_major_slain | (undocumented) | (engine) | w_pane_1, w_pane_2, w_pane_3 |
+| story_major_stolen | (undocumented) | (engine) | w_pane_1, w_pane_2, w_pane_3 |
+| story_sworn | (undocumented) | (engine) | w_vow_hunter, w_vow_vampire, w_vow_werewolf |
+| story_tess_1 | (undocumented) | (engine) | w_pane_1 |
+| story_tess_2 | (undocumented) | (engine) | w_pane_2 |
+| story_tess_3 | (undocumented) | (engine) | w_pane_3 |
 | tallow_fake_bought | The player bought a relic from Tallow that is plainly a goat. | tallow_1 | (nobody yet) |
 | tallow_met | The player has been pitched to by Tallow. | tallow_1 | (nobody yet) |
 | tallow_shard_buried | The player and Tallow put the crown shard where nobody will wear it. | tallow_3 | (nobody yet) |
@@ -555,6 +675,20 @@ Choices tab) or reserved for the next writing pass.
 | thaddeus_owed_year | The player paid for his first ware with a remembered year instead of coin. | thaddeus_1 | (nobody yet) |
 | thaddeus_partner | The player took an oar in the ferrying. | thaddeus_2 | thaddeus_3 |
 | told_truth | The player told a Masquerade witness the truth. | masquerade_witness | ferryman_2, gideon_confession, seraph_post |
+| turn_compact_fear | The Compact answered the player before their Corona was whole, and was afraid. | turn_compact | turn_compact |
+| turn_compact_whole | The Compact answered the player before their Corona was whole, and kept faith. | turn_compact | turn_compact |
+| turn_dawn_hunted | The Dawn Order decided to hunt the player. | turn_dawn | turn_dawn |
+| turn_dawn_open | The Dawn Order decided to open its gates to the player. | turn_dawn | turn_dawn |
+| turn_dawn_shut | The Dawn Order decided to close its gates to the player. | turn_dawn | turn_dawn |
+| turn_gehena_banned | The Courts of Gehena closed their gates to the player. | turn_gehena | turn_gehena |
+| turn_gehena_court | The Courts of Gehena seated the player at table. | turn_gehena | turn_gehena |
+| turn_gehena_tolerated | The Courts of Gehena tolerate the player. | turn_gehena | turn_gehena |
+| turn_pack_guest | The Packs call the player a guest, and no more. | turn_pack | turn_pack |
+| turn_pack_kin | The Packs call the player kin. | turn_pack | turn_pack |
+| turn_pack_outcast | The Packs call the player outcast. | turn_pack | turn_pack |
+| turn_vesper_ally | House Vesper decided to be the ally of the player. | turn_vesper | turn_vesper |
+| turn_vesper_debtor | House Vesper decided to treat the player as a debtor. | turn_vesper | turn_vesper |
+| turn_vesper_enemy | House Vesper decided to be the enemy of the player. | turn_vesper | turn_vesper |
 | ulf_blind_run | The player drove Ulf's sledge to the landing without opening the barrels. | ulf_2 | (nobody yet) |
 | ulf_bought_out | The player paid for Frostfang's winter grain so Ulf could stop selling to Vesper. | ulf_3 | ulf_4b |
 | ulf_cut | The player took a tenth of Ulf's Vesper trade for their silence. | ulf_3 | (nobody yet) |
@@ -576,6 +710,9 @@ Choices tab) or reserved for the next writing pass.
 | vamp_ending_throne | Chain ending: the player serves the Prince and keeps the Masquerade by terror. | chv_7 | chv_7, chv_8a, seraph_pre |
 | vamp_ending_unmasked | Chain ending: the player broke the Masquerade and showed the city what rules it. | chv_7 | chv_7, chv_8b |
 | vamp_initiated | The player has passed the first night with their sire and accepted the Quiet Rule. | chv_1 | (nobody yet) |
+| vault_mend | the player covered the throne of the fourteenth seat and shut the Vault: the Elders sleep | (engine) | w_end_mend |
+| vault_reign | the player sat on the throne of the fourteenth seat and became the Judge of the Compact | (engine) | w_end_concord, w_end_hidden, w_end_tyrant |
+| vault_release | the player left the throne of the fourteenth seat empty and unbound the curse of their pact | (engine) | w_end_release |
 | verbena_drank | The player drank the cup Verbena offered at the first meeting. | verbena_1 | (nobody yet) |
 | verbena_heir | The player accepted Verbena's last patronage: her seat in the Court in name, her enemies in fact. | verbena_3 | verbena_4a |
 | verbena_kept_girl | The player refused to give Verbena the name of the thrall girl, or gave her a false one. | verbena_2 | (nobody yet) |
@@ -596,6 +733,36 @@ Choices tab) or reserved for the next writing pass.
 | vouched_cold | The player justified a spared Nemesis as more useful alive. | hunt_report | gideon_confession_3 |
 | vouched_mercy | The player justified a spared Nemesis by mercy. | hunt_report | gideon_confession_3 |
 | vouched_stranger | At a pack moot the player vouched for the stranger and answers for his bite. | pack_moot | gideon_confession_3 |
+| vow_deferred | In the Hall the player would not vow yet. | w_vow_hunter, w_vow_vampire, w_vow_werewolf | (nobody yet) |
+| vow_endure | In the Hall the player vowed to endure the curse and ask nothing. | w_vow_hunter, w_vow_vampire, w_vow_werewolf | (nobody yet) |
+| vow_forget | In the Hall the player vowed not to look back at what the curse takes. | w_vow_hunter, w_vow_vampire, w_vow_werewolf | (nobody yet) |
+| vow_remember | In the Hall the player vowed to keep the names of those the curse takes. | w_vow_hunter, w_vow_vampire, w_vow_werewolf | (nobody yet) |
+| w_chronicle_read | The player has taken the Chronicle of their reign. | w_end_concord, w_end_hidden, w_end_mend, w_end_release (+1) | (nobody yet) |
+| w_enough_gehena | In Gehena the player took only what was offered. | w_trial_gehena | (nobody yet) |
+| w_enough_limiar | In the Limiar the player gave the bound moth back to the dark. | w_trial_limiar | (nobody yet) |
+| w_enough_over | In the Lantern Hospice the player said enough and did not take the roll. | w_trial_over | (nobody yet) |
+| w_excess_gehena | In Gehena the player took all of what was offered. | w_trial_gehena | (nobody yet) |
+| w_excess_limiar | In the Limiar the player kept the moth in their own lantern. | w_trial_limiar | (nobody yet) |
+| w_excess_over | In the Lantern Hospice the player took the roll of the recovered. | w_trial_over | (nobody yet) |
+| w_hallam_asked | Hallam Wick asked the player to find the three registers that name the woman. | w_hallam_1 | reg_1, w_hallam_2 |
+| w_hallam_met | The player showed a Tessera to Hallam Wick, who knew the cut of the glass. | w_hallam_1 | (nobody yet) |
+| w_lamp_given | Hallam gave the player the Corrow lamp and named the three places it must be lit. | w_hallam_3 | hos_1, w_trial_gehena, w_trial_limiar, w_trial_over |
+| w_lamp_lit | Hallam relit the Corrow lamp from the three flames. | w_hallam_4 | (nobody yet) |
+| w_name_false | The player wrote the Fourteenth name wrongly and carries a false one. | w_hallam_2 | w_hallam_2 |
+| w_name_true | The player wrote the Fourteenth name correctly: Isbet Corrow. | w_hallam_2 | ferryman_4, ferryman_5, w_hallam_2, w_hallam_3 (+2) |
+| w_pane_1 | The player looked through the first Tessera: a hand holding a lit lamp. | w_pane_1 | w_hallam_1 |
+| w_pane_2 | The player looked through the second Tessera: the lamp is fed with something that is not oil. | w_pane_2 | turn_compact |
+| w_pane_3 | The player looked through the third Tessera: the lamp on the floor and a door ajar. | w_pane_3 | (nobody yet) |
+| w_register_read | The player read the Register of Lamps: a lamp of thirteen panes, ground by Wick and Sons. | reg_2 | reg_1, reg_2, reg_3, turn_vesper |
+| w_shard_gehena | The Gehena shard of the Witness Road is done (the cup). | w_trial_gehena | cradle_1, turn_gehena, w_hallam_4, w_trial_gehena |
+| w_shard_limiar | The Limiar shard of the Witness Road is done (the moths). | w_trial_limiar | turn_pack, w_hallam_4, w_trial_limiar |
+| w_shard_over | The Overworld shard of the Witness Road is done (the hospice). | w_trial_over | turn_dawn, w_hallam_4, w_trial_over |
+| w_stance_mend | The player told the Fourteenth they mean to put the lamp out. | w_testimony_a | (nobody yet) |
+| w_stance_reign | The player told the Fourteenth they mean to sit in the chair. | w_testimony_a | (nobody yet) |
+| w_stance_release | The player told the Fourteenth they mean to let the Compact remember. | w_testimony_a | (nobody yet) |
+| w_stance_teach | The player told the Fourteenth they mean to teach the thirteen to say enough. | w_testimony_a | (nobody yet) |
+| w_testimony_heard | The player heard the Fourteenth testimony in the Hall. | w_testimony_a, w_testimony_b | ferryman_4 |
+| w_word_known | In Gehena the player saw the Fourteenth lips make the word she called back over her shoulder. | w_trial_gehena | w_testimony_a |
 | witness_child_emptied | The player took from Posy everything about that night, including her last memory of her father. | witness_child_1 | witness_child_2b |
 | witness_child_freed | Posy Amberly kept her drawing and her memory of the player. | witness_child_1 | witness_child_2a |
 | witness_child_silenced | Posy Amberly was made to forget what she saw in the churchyard. | witness_child_1 | witness_child_2b |
@@ -647,6 +814,9 @@ Choices tab) or reserved for the next writing pass.
 | ilyra_scullion_court | They have given the Thorn Court to the kitchen maids, God help us, and the bread has never been better. | ilyra_post.seed.o1 |
 | ilyra_thorn_brooches | The brooches the garden thralls wear open locks, and the locks have started opening. | ilyra_pre.keys.o1 |
 | kings_bargain | Someone went up to a throne in Gehena with a sword and came down with an agreement. I preferred the sword. | (not used by a scene) |
+| lampwright_asks | A lampwright has been asking the Houses who cut the old Compact glass. He pays in oil, and he does not say why. | w_hallam_1.see.o1 |
+| last_boat_burned | The unregistered ferry at Seraph Gate burned at dawn. The Order says it was a lawful act. Nobody on the bank wanted to be the first to say it was not. | lb_1.start.o3 |
+| last_boat_saved | A ferry that was meant to burn at Seraph Gate crossed in the night with all its passengers. The Order has a very long list of suspects, and they are all tall. | lb_1.start.o1, lb_1.start.o2 |
 | maren_pledge | There is a new face in the Countess's gallery, they say, and the one it belongs to is still walking about. | maren_audience.sitting.o1 |
 | masq_drunk_tales | Old Barnaby says the dead keep appointments in this town. You laugh, and then you notice you have walked home the long way. | drunk_1.start.o3, drunk_3.start.o1, drunk_4b.start.o2 |
 | masq_scribe_story | The Evening Lamp ran forty names on the front page, every one gone missing on a market night. They are selling it at twopence now. | scribe_3.aloud.o1, scribe_3.war.o1 |
@@ -664,6 +834,7 @@ Choices tab) or reserved for the next writing pass.
 | player_mercy | There is somebody walking around Gehena who lets people live. Nobody knows what to charge them. | aldric_post.kept.o1, beatrix_4a.name.o1, gideon_4a.start.o1, gideon_confession_3.start.o1 (+10) |
 | prior_thrall | The Prior wears her wimple to the collarbone even in the baths, and an old sister says she counted the marks once: they go round like a rosary. | sabine_3.happy.o2, sabine_3.start.o2 |
 | quartermaster_ransoms | The Dawn quartermaster buys a great many candles, and a great many girls with bitten necks have gone home to their mothers. | anselm_3.audit.o1 |
+| register_burned | They say somebody burned the Register of Lamps in the chancery at Vesper Manor, and that the clerk was found sitting beside the ashes, calmly, with her pen. | reg_2.book.o3 |
 | salt_cell | A brother of the Salt buys lamp oil for two and bread for one; ask yourself who sits with him in the dark and does not eat. | roland_3.start.o3, sabine_3.mirror.o2 |
 | sareth_hollow | They say the king of the Cinder has not blinked at court in a year, and that the Forgemistress answers before he is asked. | kethra_3.ask.o1, kethra_3.long.o1, kethra_3.long.o3 |
 | sareth_names_read | They say someone stood in the Cinder Palace and read the burned their own names, and the king sat still until it was done. | sareth_pre.names.o1 |

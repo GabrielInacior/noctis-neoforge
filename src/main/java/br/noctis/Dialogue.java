@@ -165,7 +165,16 @@ final class Dialogue {
 
   static Component characterName(String slug) {
     var en = NAMES.get(slug);
-    return en == null ? Component.literal(slug) : T.tr(en);
+    if (en != null) return T.tr(en);
+    var story = Story.name(slug);
+    return story != null ? story : Component.literal(slug);
+  }
+
+  /** Is this character the resident of a role in some faction (the ones Dialogue.nextScene opens)? */
+  static boolean isResident(String slug) {
+    if (slug.isEmpty()) return false;
+    for (var row : RESIDENTS.values()) for (var s : row) if (s.equals(slug)) return true;
+    return false;
   }
 
   /**
@@ -644,7 +653,7 @@ final class Dialogue {
   private static Page scenePage(ServerPlayer p, Denizen d, Session s, Script sc, Node n, Component note) {
     var who = n.speaker().isEmpty() ? sc.speaker() : n.speaker();
     boolean narrator = who.equals("narrator");
-    Component speaker = narrator ? Component.empty() : NAMES.containsKey(who) ? characterName(who) : null;
+    Component speaker = narrator ? Component.empty() : NAMES.containsKey(who) || Story.name(who) != null ? characterName(who) : null;
     var acts = new ArrayList<Act>();
     boolean anyOpen = false;
     for (int i = 0; i < n.options().size(); i++) {
@@ -766,6 +775,10 @@ final class Dialogue {
       } else if (e.startsWith("rumour:")) {
         if (b.heard.size() < QuestData.HEARD) b.heard.add(e.substring(7));
       } else if (e.startsWith("teach:")) Quests.teach(p, b, e.substring(6));
+      else if (Story.handles(e)) {
+        var shown = Story.effect(p, e);
+        if (shown != null) notes.add(shown);
+      }
     }
     Quests.dirty(Quests.server(p));
     Journals.changed(p);

@@ -1,0 +1,87 @@
+{
+ "id": "bell_2",
+ "nodes": {
+  "mercy": {
+   "end": true,
+   "line": "noctis.dlg.bell_2.mercy",
+   "speaker": "gideon"
+  },
+  "right": {
+   "line": "noctis.dlg.bell_2.right",
+   "options": [
+    {
+     "do": [
+      "flag:bell_told",
+      "esteem:penitent:+6",
+      "conscience:-1"
+     ],
+     "go": "told",
+     "text": "noctis.dlg.bell_2.right.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:bell_mercy",
+      "conscience:+1",
+      "esteem:penitent:+4"
+     ],
+     "go": "mercy",
+     "text": "noctis.dlg.bell_2.right.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "gideon"
+  },
+  "start": {
+   "line": "noctis.dlg.bell_2.start",
+   "options": [
+    {
+     "do": [
+      "flag:bell_wrong"
+     ],
+     "go": "wrong",
+     "text": "noctis.dlg.bell_2.start.o1"
+    },
+    {
+     "do": [
+      "flag:bell_wrong"
+     ],
+     "go": "wrong",
+     "text": "noctis.dlg.bell_2.start.o2"
+    },
+    {
+     "do": [
+      "flag:bell_solved"
+     ],
+     "go": "right",
+     "text": "noctis.dlg.bell_2.start.o3"
+    }
+   ],
+   "speaker": "gideon"
+  },
+  "told": {
+   "end": true,
+   "line": "noctis.dlg.bell_2.told",
+   "speaker": "gideon"
+  },
+  "wrong": {
+   "end": true,
+   "line": "noctis.dlg.bell_2.wrong",
+   "speaker": "gideon"
+  }
+ },
+ "speaker": "gideon",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "char:gideon",
+  "where:site:penitent_monastery",
+  "faction:penitent",
+  "arc:2",
+  "thread:bell",
+  "needs:flag:bell_heard",
+  "needs:!flag:bell_solved",
+  "needs:!flag:bell_wrong"
+ ]
+}

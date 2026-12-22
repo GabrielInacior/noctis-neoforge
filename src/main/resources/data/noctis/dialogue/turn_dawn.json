@@ -1,0 +1,74 @@
+{
+ "id": "turn_dawn",
+ "nodes": {
+  "hunted": {
+   "end": true,
+   "line": "noctis.dlg.turn_dawn.hunted",
+   "speaker": "beatrix"
+  },
+  "open": {
+   "end": true,
+   "line": "noctis.dlg.turn_dawn.open",
+   "speaker": "beatrix"
+  },
+  "shut": {
+   "end": true,
+   "line": "noctis.dlg.turn_dawn.shut",
+   "speaker": "beatrix"
+  },
+  "start": {
+   "line": "noctis.dlg.turn_dawn.start",
+   "options": [
+    {
+     "do": [
+      "flag:turn_dawn_open",
+      "esteem:dawn:+10"
+     ],
+     "go": "open",
+     "if": [
+      "esteem>=25"
+     ],
+     "show": true,
+     "text": "noctis.dlg.turn_dawn.start.o1",
+     "why": "noctis.dlg.turn_dawn.start.o1.why"
+    },
+    {
+     "do": [
+      "flag:turn_dawn_shut",
+      "esteem:dawn:-4"
+     ],
+     "go": "shut",
+     "text": "noctis.dlg.turn_dawn.start.o2"
+    },
+    {
+     "do": [
+      "flag:turn_dawn_hunted",
+      "esteem:dawn:-15",
+      "grudge:+10",
+      "realm:dawn:vesper:+4"
+     ],
+     "go": "hunted",
+     "text": "noctis.dlg.turn_dawn.start.o3",
+     "weight": "major"
+    }
+   ],
+   "speaker": "beatrix"
+  }
+ },
+ "speaker": "beatrix",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "thread:turns",
+  "char:beatrix",
+  "where:site:dawn_bastion",
+  "faction:dawn",
+  "arc:9",
+  "needs:level>=35",
+  "needs:flag:w_shard_over",
+  "needs:!flag:turn_dawn_open",
+  "needs:!flag:turn_dawn_shut",
+  "needs:!flag:turn_dawn_hunted"
+ ]
+}

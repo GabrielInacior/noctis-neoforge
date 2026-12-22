@@ -267,3 +267,94 @@ Status: **canon-proposed, not owner-approved.** The structure passes of phases 3
 **Pt-br names used in the notices:** Hoste (Host), Ancião (Elder), Penitentes (Penitents), Intendente (Quartermaster), Camareira (Chamberlain), Grão-Mestre (Grandmaster), Regente (Regent), Portão (Gate), Marechal (Marshal). A notice may not mix the two languages on screen.
 
 **Contradictions found and fixed in phase 6:** (1) Sergeant Tove spoke with Steinar as if awake; (2) "Ask Steinar what he is owed" and "Grey hoof-prints? Tell Steinar" now name the Regent; (3) the Frost Longhouse said Hrodulf was out hunting, but he is the awake boss of that hall: now "Hrodulf hears insults on Mondays"; (4) the vigil's nine candles against Aldric's 3,008; (5) "Warden Isak" wrote for two sites in two worlds (the Nether citadel's is now Warden Eskil); (6) a Portuguese line that said "Nobody saw it" with no English; (7) Mother Naamah "writes" while the Elders sleep: "writes in her sleep". Open questions for the owner: the Red Abbey's history; whether the Penitent Order is the Arcanum's school or a sect of it; whether the Elders of Gehena may be spoken of as awake at all.
+
+## 14. Story depth round (22/12/2026, branch wt/story2)
+
+Status legend: **implemented** (in the tree and covered by a tool or a GameTest), **observed** (seen in a capture or a run), **inferred** (reasoned from the code, not seen), **to test** (needs a person).
+
+### 14.1 Audit: what the campaign was before this round
+
+Measured with `tools/dialogue_check.py --registry` and a scene-reachability fixpoint (`tools/dialogue_check.py`, `tools/story_check.py --audit`).
+
+| Finding | Number before | Cause | Fixed by |
+|---|---|---|---|
+| Scenes that could never be opened | 85 (17 pact-chain guests, 18 Masquerade street scenes, legacy family scenes, boss scenes mis-flagged) | Their speakers are not residents of any town, and nothing but `Dialogue.nextScene` opened scenes | `Story` driver delivers a `kind:chain` or `kind:masq` scene whose `char:` is not a resident (36 scenes), plus `wired:story` scenes; 15 legacy scenes stay in `reach_pending.txt` |
+| Flags set and never read (choices without consequences) | 343 | Choices wrote a flag and nothing consumed it | About 100 are now read by the Chronicle table (`CHRON`), the rest by the reckonings, the trials and the testimonies |
+| Acts | none, only a Hall visit then a long Nemesis chase | No spine between the Hall and the Vault | Six acts (14.2) |
+| Gehena and Limiar side stories | 3 arrival scenes, 4 Limiar haunts | | `w_trial_limiar`, `w_trial_gehena`, `cradle_1`, `ferryman_4`, `ferryman_5` |
+| Finale | Vault deed plus epithet changed one line each | Epilogues did not read the choices | Five distinct epilogue scenes, a Chronicle written from the stored history |
+| Investigations | none (every quest was fetch or kill) | | Register of Lamps (`reg_*`), the three-question deduction (`w_hallam_2`), the bell (`bell_*`), clue volumes in four structures |
+
+Still thin after the round (candid): scene text is longer than the "short natural lines" target (about 800 dialogue-lint warnings, mostly sentence count above three); the Journal tab is still named "Compact"; the Limiar and Gehena chains have one to three steps each; roughly 240 flags are still never read by anything.
+
+### 14.2 The spine: six acts and the shared secret
+
+The secret the campaign turns on (original, nothing taken from another work): the Compact never bound the three curses. It lent the *remembering* of what the thirteen did to a mortal witness, **Isbet Corrow**, a ferry-keeper's widow of the Mere road chosen by lot, who kept the fourteenth chair and the lamp of thirteen panes. A child knocked at the mortal door one night; she rose to answer it, walked into the noon laughing and called back one word: **"Enough."** The Cracking is the remembering coming back to the thirteen. The Tesserae are the panes. The Limiar Ferryman is her husband, who went into the river before the lot was drawn.
+
+| Act | Name | Where it opens | Throughline per pact |
+|---|---|---|---|
+| I | The Oath | Hall (`w_vow_*`), then your House, Pack or Order (`house_*`) | Vampire: **The Hunger Remembers**. Werewolf: **The Moon Keeps the Count**. Hunter: **The Rule Reads Twice**. Each starts with a Vow (remember, endure, forget or defer) |
+| II | The House | Faction towns (`town`), first Tessera (`pane`, `w_pane_*`, `w_hallam_1`) | A first Tessera shows a pane with a name scratched on it |
+| III | The Witness | Vesper Manor (`register`), Lantern Hospice (`hospice_night`), Dawn Bastion (`deserters`), Hall (`w_hallam_2..4`), witnesses at markets and chapels | Who the fourteenth was; the lampwright asks you to choose the name (true or false) |
+| IV | The Three Realms | Overworld hospice, Limiar, Gehena (`w_trial_*`); Seraph Gate (`last_boat`), Penitent Monastery (`bell`), Reckonings (`turn_*`) | Three trials with "enough" or "excess" answers; two moral choices that cost either way; five faction Reckonings that move the realm |
+| V | The Cradle | Gehena (`cradle_1`), Limiar fords (`ferryman_4`, `ferryman_5`) | The rent of the Cradle, and the last crossing |
+| VI | The Fourteenth | Hall, when the Corona is whole (`w_testimony_a`/`b`, `w_end_*`) | The last testimony, the Vault, the ending |
+
+### 14.3 Cast (named and with an arc)
+
+| Name | Role | Arc |
+|---|---|---|
+| The Echo of the Hall | Voice of the Compact | Vows in Act I; lets you retake a Vow once |
+| Hallam Wick, Lampwright | Hall, Acts II to VI | Glass-grinder of the ninth generation; teaches the panes; his three-question deduction decides whether you carry the true name or a thin copy |
+| Isbet Corrow, the Fourteenth | Act VI (testimony) | Speaks only once the Corona is whole; her stance (reign, release, mend, teach) sets which epilogue can open |
+| Calliope (Vesper host), Odile Pryce, Chancery Clerk | Vesper Manor | Calliope opens four ways in; Odile copies the Register of Lamps eleven times; you copy, take or burn it |
+| Private Wilf Ashby | Dawn Bastion | Escort quest; the report decides whether four deserters hang |
+| Mother Sabine | Penitent Monastery | Receives the escorted men or does not |
+| Tansy, Page of the Thorn Court | Gehena | Trial, then the Cradle's rent |
+| Sister Cecily | Lantern Hospice | The defence of the hospice, and the lanterns |
+| Brother Gideon, Brother Osric (bursar), Brother Cuthbert (guest-master), novice Piers | Penitent Monastery | The bell that rings itself at the third hour (Piers signs the visitors' book as his late mother) |
+| The unregistered ferryman | Seraph Gate | Two defining choices, then a token |
+| Beatrix (Dawn), Ottoline, Sigrun Redmaw, Seraphine Black, Edmund Pike and the other chain guests | Reckonings and pact chains | Their scenes now reach the player through the Story driver |
+
+### 14.4 Threads and quests (16 threads, 60 steps)
+
+Types: investigation with clues in books (register, witness_road, hospice clue volumes), infiltration (register: four ways in, some by pact), escort (deserters), siege defence (hospice_night), trial of three realms (witness_road: hospice, Limiar, Gehena), moral choice with loss either way (last_boat), haunted-place mystery (bell), heist (register: take the Register; reg_3), faction storylines with consequences (turns), deduction (pane), side-chains (cradle, last_crossing).
+
+| Thread (id) | Act | Steps | Branch points that persist |
+|---|---|---|---|
+| A Name in the Roll (`first_light`) | I | 3 | Vow: remember, endure, forget, deferred (flags `vow_*`) |
+| The Quiet Rule, Law of the Hunt, Silver Rule (`house_vampire|wolf|hunter`) | I | 6 each | Chain endings read by the Chronicle and by Seraph |
+| What the Town Saw (`town`) | II | 3 | Witness at a market, a chapel, a child |
+| A Pane of Glass (`pane`) | II | 4 | True or false name (`w_name_true`, `w_name_false`) |
+| The Register of Lamps (`register`) | III | 4 | Copy, take or burn; esteem with Vesper; Dawn and Vesper trust |
+| The Three Flames (`witness_road`) | III | 5 | "enough" or "excess" per realm (`story_enough_1..3`) |
+| A Lantern for Each (`hospice_night`) | III | 2 | Defence won or lost, lantern lit |
+| Four Men, One Road (`deserters`) | III | 3 | Dawn and Penitents friends or enemies |
+| The Last Boat (`last_boat`) | IV | 2 | Standing with the Order or conscience |
+| The Bell That Rings Itself (`bell`) | IV | 3 | One of two quiet endings |
+| Reckonings (`turns`) | IV | 5 | `realm:` shifts between factions |
+| The Cradle's Rent (`cradle`) | V | 1 | Thorn Court and Pale regard |
+| The Last Crossing (`last_crossing`) | V | 3 | `ferryman_kept` read by the finale |
+| The Fourteenth Chair (`door`) | VI | 4 | Stance and ending |
+
+### 14.5 Endings (five)
+
+Offered by `Story` from the Vault deed (`vault_reign|release|mend`, set by `Hall`/`OathVault`) and the epithet derived from how the Tesserae were won (`story_epithet_tyrant|hidden|concord`, derived by `Story.sync` from the verdict ending).
+
+| Ending | Needs | Epilogue scene |
+|---|---|---|
+| The Tyrant | reign + tyrant epithet | `w_end_tyrant` |
+| The Hidden Hand | reign + hidden epithet | `w_end_hidden` |
+| The Concord | reign + concord epithet | `w_end_concord` |
+| The Unbound Night | release | `w_end_release` |
+| The Long Sleep | mend | `w_end_mend` |
+
+Each epilogue offers the **Chronicle of your reign** (effect `chronicle`): a written book told from stored history: Vow, House chain endings, each Elder's fate, the true or false name, the three trials, the Reckonings, the epithet. 100 lines in five sections (`CHRON`), up to 2 per page, hard cap 90 pages; deterministic for a given history.
+
+### 14.6 Flags the story reads and writes
+
+Source of truth: `tools/story_data.py` `CHRON` (what the Chronicle reads) and the `FLAGS` dicts in `tools/dialogue_src/scenes_story_spine.py` and `scenes_story_threads.py`. The generated registry is in [DIALOGUE_FLAGS.md](DIALOGUE_FLAGS.md). Engine-derived flags (`Story.sync`): `story_sworn`, `story_tess_1..3`, `story_major_slain|stolen|given`, `story_corona`, `story_epithet_*`, `story_enough_1..3`. Scene flags: `vow_*`, `w_name_*`, `w_stance_*`, `w_chronicle_read`, `reg_*`, `hos_*`, `des_*`, `lb_*`, `bell_*`, `cradle_*`, `ferryman_kept`, `turn_*`. Rule kept: every flag a story scene sets is read by another scene, a thread step or the Chronicle (`story_check.py`).
+
+### 14.7 How the driver works
+
+`Story.step` runs every 60 ticks from `SceneTalk.onPlayerTick`. It picks the eligible story scene for the player (a thread's current step, a `needs:` condition, a `where:` place), waits 2400 ticks after a scene ends (6000 if the player walked away), and opens it through `SceneTalk`. `where:` is `hall`, `town`, `site:<structure id>` or `realm:limiar|gehena|overworld`. Scenes keep the existing format: [DIALOGUE.md](DIALOGUE.md). The Journal shows every thread as a chapter in the Compact tab (`Story.chapters`, read cap 16 to 48, no wire change; the Ledger registrar stays at '19'). Data tools: `tools/story_data.py` to `tools/story_build.py` to `story.json` and `noctis.story.*` keys; check with `tools/story_check.py` (also run by `tools/check.py`).

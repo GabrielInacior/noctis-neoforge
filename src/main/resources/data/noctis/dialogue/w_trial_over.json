@@ -1,0 +1,82 @@
+{
+ "id": "w_trial_over",
+ "nodes": {
+  "enough": {
+   "end": true,
+   "line": "noctis.dlg.w_trial_over.enough",
+   "speaker": "narrator"
+  },
+  "excess": {
+   "end": true,
+   "line": "noctis.dlg.w_trial_over.excess",
+   "speaker": "narrator"
+  },
+  "light": {
+   "line": "noctis.dlg.w_trial_over.light",
+   "options": [
+    {
+     "do": [
+      "flag:w_excess_over",
+      "flag:w_shard_over",
+      "conscience:+2"
+     ],
+     "go": "excess",
+     "text": "noctis.dlg.w_trial_over.light.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:w_enough_over",
+      "flag:w_shard_over",
+      "conscience:-2"
+     ],
+     "go": "enough",
+     "text": "noctis.dlg.w_trial_over.light.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.w_trial_over.start",
+   "options": [
+    {
+     "go": "light",
+     "text": "noctis.dlg.w_trial_over.start.o1"
+    },
+    {
+     "do": [
+      "flag:w_excess_over",
+      "flag:w_shard_over",
+      "conscience:+2"
+     ],
+     "go": "excess",
+     "text": "noctis.dlg.w_trial_over.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:w_enough_over",
+      "flag:w_shard_over",
+      "conscience:-2"
+     ],
+     "go": "enough",
+     "text": "noctis.dlg.w_trial_over.start.o3",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "narrator",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "where:site:lantern_hospice",
+  "arc:1",
+  "thread:witness_road",
+  "needs:flag:w_lamp_given",
+  "needs:!flag:w_shard_over"
+ ]
+}

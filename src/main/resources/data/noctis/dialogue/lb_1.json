@@ -1,0 +1,81 @@
+{
+ "id": "lb_1",
+ "nodes": {
+  "burn": {
+   "end": true,
+   "line": "noctis.dlg.lb_1.burn",
+   "speaker": "narrator"
+  },
+  "forge": {
+   "end": true,
+   "line": "noctis.dlg.lb_1.forge",
+   "speaker": "narrator"
+  },
+  "pole": {
+   "end": true,
+   "line": "noctis.dlg.lb_1.pole",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.lb_1.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.lb_1.start.o1.confirm",
+     "do": [
+      "flag:lb_pole",
+      "flag:lb_saved",
+      "esteem:dawn:-12",
+      "conscience:+3",
+      "rumour:last_boat_saved",
+      "realm:dawn:vesper:-5"
+     ],
+     "go": "pole",
+     "text": "noctis.dlg.lb_1.start.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:lb_saved",
+      "esteem:dawn:-6",
+      "conscience:-1",
+      "rumour:last_boat_saved"
+     ],
+     "go": "forge",
+     "if": [
+      "esteem>=25"
+     ],
+     "show": true,
+     "text": "noctis.dlg.lb_1.start.o2",
+     "weight": "major",
+     "why": "noctis.dlg.lb_1.start.o2.why"
+    },
+    {
+     "confirm": "noctis.dlg.lb_1.start.o3.confirm",
+     "do": [
+      "flag:lb_burned",
+      "esteem:dawn:+10",
+      "conscience:-4",
+      "rumour:last_boat_burned"
+     ],
+     "go": "burn",
+     "text": "noctis.dlg.lb_1.start.o3",
+     "weight": "defining"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "narrator",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "where:site:seraph_gate",
+  "faction:dawn",
+  "arc:1",
+  "thread:last_boat",
+  "needs:level>=30",
+  "needs:!flag:lb_saved",
+  "needs:!flag:lb_burned"
+ ]
+}

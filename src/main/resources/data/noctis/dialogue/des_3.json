@@ -1,0 +1,71 @@
+{
+ "id": "des_3",
+ "nodes": {
+  "defiant": {
+   "end": true,
+   "line": "noctis.dlg.des_3.defiant",
+   "speaker": "wilf"
+  },
+  "lie": {
+   "end": true,
+   "line": "noctis.dlg.des_3.lie",
+   "speaker": "wilf"
+  },
+  "start": {
+   "line": "noctis.dlg.des_3.start",
+   "options": [
+    {
+     "do": [
+      "flag:des_lied",
+      "esteem:dawn:-2",
+      "conscience:-1",
+      "esteem:penitent:+2"
+     ],
+     "go": "lie",
+     "text": "noctis.dlg.des_3.start.o1"
+    },
+    {
+     "do": [
+      "flag:des_told",
+      "esteem:dawn:+10",
+      "esteem:penitent:-12",
+      "conscience:-3",
+      "realm:dawn:penitent:-8"
+     ],
+     "go": "told",
+     "text": "noctis.dlg.des_3.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "esteem:dawn:-8",
+      "conscience:+1",
+      "flag:des_lied"
+     ],
+     "go": "defiant",
+     "text": "noctis.dlg.des_3.start.o3"
+    }
+   ],
+   "speaker": "wilf"
+  },
+  "told": {
+   "end": true,
+   "line": "noctis.dlg.des_3.told",
+   "speaker": "wilf"
+  }
+ },
+ "speaker": "wilf",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "char:wilf",
+  "where:site:dawn_bastion",
+  "faction:dawn",
+  "arc:3",
+  "thread:deserters",
+  "needs:flag:des_delivered",
+  "needs:!flag:des_lied",
+  "needs:!flag:des_told"
+ ]
+}

@@ -121,7 +121,7 @@ final class Journals {
     var made = new ArrayList<Made>();
     for (var d : b.decisions) made.add(new Made(d.time / Quest.DAY + 1, d.weight.ordinal(), Component.translatable(d.option), outcome(b, d)));
     java.util.Collections.reverse(made);
-    return new Journal(open, b.pinned, b.conscience, Quests.conscienceName(b.conscience), entries, made, Compact.chapters(p));
+    return new Journal(open, b.pinned, b.conscience, Quests.conscienceName(b.conscience), entries, made, chapters(p));
   }
 
   private static Entry entry(ServerPlayer p, Quest q, long now) {
@@ -168,5 +168,12 @@ final class Journals {
       case "knife" -> T.tr("It came back with a knife.");
       default -> T.tr("Its consequences have arrived.");
     };
+  }
+
+  /** The chapters of the Compact tab: the threads of the story (the road in front of the player), then the Elders of the player's pact. */
+  private static java.util.List<DialogueNet.Chapter> chapters(ServerPlayer p) {
+    var out = new ArrayList<DialogueNet.Chapter>(Story.chapters(p));
+    out.addAll(Compact.chapters(p));
+    return out;
   }
 }

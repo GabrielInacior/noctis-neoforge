@@ -291,7 +291,7 @@ def _eff_ids(where, e, flags, rumours):
 
 
 def check_flags(flags, scene_ids, documented, whole):
-    engine = re.compile(r'^(boss_(%s)_slain|compact_[a-z]+_bond[1-3])$' % '|'.join(BOSSES))
+    engine = re.compile(r'^(boss_(%s)_slain|compact_[a-z]+_bond[1-3]|story_[a-z0-9_]+|vault_(reign|release|mend))$' % '|'.join(BOSSES))
     seen = re.compile(r'^seen_([a-z0-9_]+)$')
     for f, where in sorted(flags['read'].items()):
         m = seen.match(f)
@@ -510,8 +510,12 @@ def unreachable(scripts):
             continue
         if kind == 'teacher':
             ok = char in people
-        elif kind in ('boss', 'nemesis'):
+        elif kind == 'boss':
+            ok = any(t.startswith('boss:') for t in tags)  # SceneTalk.bossScene opens it when the fight begins, ends or is left
+        elif kind == 'nemesis':
             ok = False
+        elif kind in ('chain', 'masq') and char not in people and any(t.startswith('faction:') for t in tags):
+            ok = True  # delivered by Story.step when the player is in a settlement of that faction
         elif trigger and trigger != 'talk':
             ok = False
         else:

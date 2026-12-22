@@ -1,0 +1,74 @@
+{
+ "id": "turn_pack",
+ "nodes": {
+  "guest": {
+   "end": true,
+   "line": "noctis.dlg.turn_pack.guest",
+   "speaker": "sigrun"
+  },
+  "kin": {
+   "end": true,
+   "line": "noctis.dlg.turn_pack.kin",
+   "speaker": "sigrun"
+  },
+  "outcast": {
+   "end": true,
+   "line": "noctis.dlg.turn_pack.outcast",
+   "speaker": "sigrun"
+  },
+  "start": {
+   "line": "noctis.dlg.turn_pack.start",
+   "options": [
+    {
+     "do": [
+      "flag:turn_pack_kin",
+      "esteem:frostfang:+12"
+     ],
+     "go": "kin",
+     "if": [
+      "esteem>=25"
+     ],
+     "show": true,
+     "text": "noctis.dlg.turn_pack.start.o1",
+     "why": "noctis.dlg.turn_pack.start.o1.why"
+    },
+    {
+     "do": [
+      "flag:turn_pack_guest",
+      "esteem:frostfang:+2"
+     ],
+     "go": "guest",
+     "text": "noctis.dlg.turn_pack.start.o2"
+    },
+    {
+     "do": [
+      "flag:turn_pack_outcast",
+      "esteem:frostfang:-20",
+      "grudge:+12",
+      "realm:frostfang:vesper:+5"
+     ],
+     "go": "outcast",
+     "text": "noctis.dlg.turn_pack.start.o3",
+     "weight": "major"
+    }
+   ],
+   "speaker": "sigrun"
+  }
+ },
+ "speaker": "sigrun",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "thread:turns",
+  "char:sigrun",
+  "where:town",
+  "faction:frostfang",
+  "arc:9",
+  "needs:level>=35",
+  "needs:flag:w_shard_limiar",
+  "needs:!flag:turn_pack_kin",
+  "needs:!flag:turn_pack_guest",
+  "needs:!flag:turn_pack_outcast"
+ ]
+}

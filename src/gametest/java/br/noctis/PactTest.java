@@ -536,6 +536,7 @@ public final class PactTest {
     NemesisLifeTest.run(test, p);
     QuestTest.run(test, p);
     DialogueTest.run(test, p);
+    StoryTest.run(test, p);
     BacklogTest.run(test);
     ElderTest.run(test);
     GuideTest.run(test, p);

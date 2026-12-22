@@ -1,5 +1,24 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Story depth (22/12/2026, branch wt/story2)
+
+- **Implemented and passing, GameTest:** `StoryTest` runs 484 checks with 0 failures: data bounds (16 threads, 60 steps, 100 Chronicle lines), the three pacts walked end to end with fixed option picks (Vow, House chain, Tesserae and panes, the Hallam deduction on the wrong name path, the Register, the three trials, the Reckonings, the Corona, the testimony), each of the five endings offered only in its own state and nowhere else, the driver (spacing 2400 ticks, 6000 after an abandoned scene, `where:` places, realm effect, chronicle effect), the Chronicle (bounds, determinism, content) and the bounded save (every flag set at once, chapters at most 20, tag under 400 000 bytes, round trip).
+- **Implemented and passing, tools:** `tools/story_check.py` (0 errors, 75 of 75 delivered scenes reachable), `tools/dialogue_check.py` (0 errors), `tools/check.py`, `i18n_check.py` pt_br 0 errors, `ptbr_lint.py` 0 problems, `guide_check.py`, `check_books.py`, `check_dungeons.py`, `coherence_lint.py --check`.
+- **Inferred, not observed:** the Journal rendering of story chapters at GUI scales 1, 2 and 4, a chapter list longer than one screen, and the Chronicle pages after the first.
+- **Observed, captures** (`-PnoctisShowcase=story`): `docs/gallery/story2-*.png`, in English and Portuguese: a scene of Hallam Wick, the Journal Compact tab with the story chapters, the first page of the Chronicle. The Compact tab lists the story first and then the Elders; only the first three chapters were looked at in the capture.
+- Person test, per act (take notes of any line that does not make sense out of order):
+  - [ ] Act I: bind each of the three pacts in a fresh world, speak to the Echo in the Hall, take a Vow (remember, endure, forget, deferred). The Journal Compact tab shows "A Name in the Roll" with a done step.
+  - [ ] Act I: walk to a town of your faction and wait until calm; the first scene of your House, Pack or Order chain arrives by itself. Walk away mid-scene: it returns after about five minutes, not at once.
+  - [ ] Act II: win a first Tessera, return to the Hall: the pane scene, then Hallam Wick. Answer the three questions right once and wrong once on another character; the Chronicle later says "true" or "thin copy" accordingly.
+  - [ ] Act III: Vesper Manor (Calliope, then Odile). Try each way in, copy, take and burn the Register. Read the three clue volumes (hospice roll, manor lamp account, the longhouse tally post). Check Dawn and Vesper esteem afterwards.
+  - [ ] Act III: Lantern Hospice night (defence quest, lose it once, win it once); Dawn Bastion (Wilf, the escort), then Penitent Monastery (Sabine).
+  - [ ] Act IV: the trial scenes at the hospice, in the Limiar and in Gehena (level 20 and 55 gates). Answer enough in two and excess in one. The Last Boat at Seraph Gate: both defining choices. The bell: read the candle ledger, the visitors' book and the founder's diary before you speak to Gideon.
+  - [ ] Act IV: the five Reckonings, once each outcome, and check the Realm map (World tab) shows the shifts.
+  - [ ] Act V: the Cradle (Gehena), and the Ferryman's last crossing in the Limiar (tell the word, or keep it).
+  - [ ] Act VI: with the Corona whole, enter the Hall: testimony, then pick a stance, then the Vault deed. Play all five endings in different worlds (reign with each epithet, release, mend). Take the Chronicle and read it in English and Portuguese: no mixed language, no blank page, no more than about 90 pages.
+  - [ ] Journal: story chapters are listed with done steps and one next step; close and reopen at GUI scale 1 and 3.
+  - [ ] Relog and death in the middle of a thread: the chapter and the next scene survive; the driver does not open two scenes at once.
+
 ## Atlas polish (22/12/2026, branch wt/polish-atlas)
 
 - **Implemented and passing, GameTest:** `AtlasTest` runs 22 240 checks with 0 failures (21 358 in `MinisTest`: models have at most 24 columns, at most six runs a cell and valid boxes, at least 800 thin runs, the five villages and the seven portals are different plans, a surface model is hidden without a pose, label slots, priority, clash and leader lines; `AtlasOptionsTest`: plate positions at 640 wide for both hands, `followTarget`, the map icons; `AtlasCompassTest.xpWatch`; `AtlasTest.waypoints`: the death-mark preference round trip and `fell`). Run `runGameTestServer`; the task prints FAILED with exit value 1 even when "All 4 required tests passed :)" is shown (observed, normal for this harness). `WorldBrainTest` has a timing budget that can fail on a loaded machine and hides the Atlas checks (seen once: rerun).

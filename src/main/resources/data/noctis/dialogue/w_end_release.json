@@ -1,0 +1,61 @@
+{
+ "id": "w_end_release",
+ "nodes": {
+  "book": {
+   "end": true,
+   "line": "noctis.dlg.w_end_release.book",
+   "speaker": "narrator"
+  },
+  "last": {
+   "line": "noctis.dlg.w_end_release.last",
+   "options": [
+    {
+     "do": [
+      "chronicle",
+      "flag:w_chronicle_read"
+     ],
+     "go": "book",
+     "text": "noctis.dlg.w_end_release.last.o1"
+    },
+    {
+     "go": "out",
+     "text": "noctis.dlg.w_end_release.last.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "out": {
+   "end": true,
+   "line": "noctis.dlg.w_end_release.out",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.w_end_release.start",
+   "options": [
+    {
+     "go": "last",
+     "text": "noctis.dlg.w_end_release.start.o1"
+    },
+    {
+     "do": [
+      "chronicle",
+      "flag:w_chronicle_read"
+     ],
+     "go": "book",
+     "text": "noctis.dlg.w_end_release.start.o2"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "narrator",
+ "tags": [
+  "kind:ending",
+  "trigger:story",
+  "where:town",
+  "thread:door",
+  "wired:story",
+  "arc:9",
+  "needs:flag:vault_release"
+ ]
+}

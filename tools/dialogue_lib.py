@@ -20,6 +20,7 @@ Effects (run in order when the option is taken):
     esteem:+N | esteem:<faction>:+N   grudge:+N   conscience:+N
     give:<item>*N  take:<item>*N   flag:<id>  unflag:<id>   rumour:<id>   ripple:<N>d:<id>
     teach:<art id>   trade   end
+    chronicle   (gives the Chronicle of the player's reign)   realm:<faction>:<faction>:+N|-N   (shifts how two realms regard each other)
     oath:<bloodline>   (only in the Elder scenes of the Hall of Oaths; defining, with a confirm text)
 Targets (`go`): a node id of the same script, or `end`.
 Slots usable in any text: {npc} {player} {place} {near} {nemesis} {rank} {faction} {item} {count} {days} {reward} {fact}
@@ -43,7 +44,7 @@ COND = [re.compile(p) for p in (
 EFF = [re.compile(p) for p in (
     r'^quest\.(start|advance|fail|complete):[a-z_]+$', r'^esteem:([a-z_]+:)?[+-]\d+$', r'^grudge:[+-]\d+$', r'^conscience:[+-]\d+$',
     r'^(give|take):[a-z0-9_:]+\*\d+$', r'^(un)?flag:[a-z0-9_]+$', r'^rumour:[a-z_]+$', r'^ripple:\d+d:[a-z_]+$', r'^teach:[a-z_]+$', r'^oath:[a-z_]+$', r'^trade$', r'^end$',
-    r'^bond:[a-z_]+:[1-3]$', r'^tessera:[a-z_]+:(slain|stolen|given)$', r'^fight$', r'^heist$', r'^(heir|steal|rouse|lull|read|vigil)$', r'^verdict:(kill|betray|befriend)$')]
+    r'^bond:[a-z_]+:[1-3]$', r'^tessera:[a-z_]+:(slain|stolen|given)$', r'^fight$', r'^heist$', r'^(heir|steal|rouse|lull|read|vigil)$', r'^verdict:(kill|betray|befriend)$', r'^chronicle$', r'^realm:[a-z]+:[a-z]+:[+-]\d+$')]
 
 
 class T(tuple):

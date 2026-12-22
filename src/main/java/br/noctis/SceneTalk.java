@@ -340,6 +340,10 @@ final class SceneTalk {
       } else if (e.startsWith("rumour:")) {
         if (b.heard.size() < QuestData.HEARD) b.heard.add(e.substring(7));
       } else if (e.startsWith("teach:")) Quests.teach(p, b, e.substring(6));
+      else if (Story.handles(e)) {
+        var shown = Story.effect(p, e);
+        if (shown != null) note.append(shown);
+      }
     }
     Quests.dirty(server);
     Journals.changed(p);
@@ -644,6 +648,7 @@ final class SceneTalk {
     long now = p.level().getGameTime();
     if (parley(p, now)) return;
     if (p.tickCount % 40 == 0 && due(p, now)) return;
+    if (p.tickCount % 60 == 0 && Story.step(p, now)) return;
     if (p.tickCount % 100 == 0) wander(p, now);
   }
 

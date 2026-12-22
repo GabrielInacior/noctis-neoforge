@@ -1,0 +1,51 @@
+{
+ "id": "w_hallam_3",
+ "nodes": {
+  "start": {
+   "line": "noctis.dlg.w_hallam_3.start",
+   "options": [
+    {
+     "do": [
+      "flag:w_lamp_given"
+     ],
+     "go": "take",
+     "text": "noctis.dlg.w_hallam_3.start.o1",
+     "weight": "major"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.w_hallam_3.start.o2"
+    }
+   ]
+  },
+  "take": {
+   "end": true,
+   "line": "noctis.dlg.w_hallam_3.take"
+  },
+  "why": {
+   "line": "noctis.dlg.w_hallam_3.why",
+   "options": [
+    {
+     "do": [
+      "flag:w_lamp_given"
+     ],
+     "go": "take",
+     "text": "noctis.dlg.w_hallam_3.why.o1",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "hallam",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "where:town",
+  "wired:story",
+  "char:hallam",
+  "arc:3",
+  "thread:witness_road",
+  "needs:flag:w_name_true",
+  "needs:level>=20"
+ ]
+}

@@ -168,6 +168,54 @@
        }
       }
      ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Roll of the Walked-Out",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.roll.1"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.roll.2"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.roll.3"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.roll.4"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.roll.5"
+          },
+          {
+           "translate": "noctis.misc.lantern_hospice.vol.roll.6"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.lantern_hospice.vol.roll.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.lantern_hospice.vol.roll.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
     }
    ]
   }
