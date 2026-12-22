@@ -1696,8 +1696,6 @@ final class Raids extends SavedData {
 
   /** The raiders take what lies in the nearest container of the home: at most three stacks. Returns how many. */
   int loot(ServerLevel l, Raid r) {
-    // taking from chests is griefing too: it obeys the mobGriefing gamerule and whatever claim mod answers for it
-    if (!net.neoforged.neoforge.event.EventHooks.canEntityGrief(l, null)) return 0;
     var c = r.target();
     var pos = new BlockPos.MutableBlockPos();
     for (int dy = -2; dy <= 3; dy++)

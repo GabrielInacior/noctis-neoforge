@@ -17,7 +17,7 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.NeoForge;
 
-/** The audit fixes of 22/12/2026 (docs/TESTING.md "Audit fixes"): spawning, death, raids, discovery data, bosses and the Elixir. */
+/** The audit fixes of 22/12/2026 (docs/TESTING.md "Audit fixes"): spawning, death, discovery data, bosses and the Elixir. */
 final class FixesTest {
   private FixesTest() {}
 
@@ -32,7 +32,6 @@ final class FixesTest {
         java.util.Map.entry("light", () -> litRooms(test, level, new BlockPos((at.getX() & ~15) + 8 + 320, at.getY() + 30, (at.getZ() & ~15) + 8 + 320))),
         java.util.Map.entry("death", () -> death(test)),
         java.util.Map.entry("advancements", () -> advancements(test)),
-        java.util.Map.entry("raids", () -> raids(test, level, at.offset(400, 30, 0))),
         java.util.Map.entry("lairs", () -> lairs(test, level, at.above(30))),
         java.util.Map.entry("elixir", () -> elixir(test)));
     try {
@@ -120,21 +119,6 @@ final class FixesTest {
       if (!unlocked.contains(id.toString())) missing.add(id.getPath());
     }
     test.assertTrue(total > 500 && missing.isEmpty(), "every recipe has an unlock: " + missing.size() + " of " + total + " lack one, e.g. " + missing.stream().limit(5).toList());
-  }
-
-  /** By default a raid neither breaks nor burns anything. */
-  private static void raids(GameTestHelper test, ServerLevel level, BlockPos pos) {
-    level.getChunk(pos.getX() >> 4, pos.getZ() >> 4);
-    var raid = new Raids.Raid();
-    level.setBlock(pos.below(), Blocks.DIRT.defaultBlockState(), 2);
-    level.setBlock(pos, Blocks.OAK_FENCE.defaultBlockState(), 2);
-    RaidForces.act(level, raid, pos, 1, RaidForces.Defences.FENCE);
-    test.assertTrue(level.getBlockState(pos).is(Blocks.OAK_FENCE), "a raid does not break a fence by default");
-    level.setBlock(pos, Blocks.OAK_PLANKS.defaultBlockState(), 2);
-    RaidForces.act(level, raid, pos, 2, RaidForces.Defences.TIMBER);
-    test.assertTrue(level.getBlockState(pos.above()).isAir(), "a raid does not set fire by default");
-    level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
-    level.setBlock(pos.below(), Blocks.AIR.defaultBlockState(), 2);
   }
 
   /** A lair survives the waking of its boss, and an abandoned boss returns to full health. */

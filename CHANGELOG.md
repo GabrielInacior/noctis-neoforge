@@ -52,10 +52,6 @@ Status: implemented, unit-tested and simulated; **not played by a person**. Deta
 - Glyph numbers rebalanced and tested on live creatures; `tools/verb_sim.py` joins `might_sim.py --check`.
 - No new payload; the registrar stays `'20'`. No screen, UiKit or GUI texture was edited.
 
-## Raids leave buildings alone (22/12/2026, branch wt/fixes1, separate commit)
-
-Implemented, GameTest; not observed in a real raid. Raiders no longer break or burn blocks unless the config `raidBlockDamage` is on (default off); with it on they obey mobGriefing and post NeoForge break and place events. Saboteurs still open doors. Looting chests and Nemesis graves obey mobGriefing. The raid system is being redesigned on another branch, which may replace this.
-
 ## Audit fixes: spawning, death, bosses, discovery, keys and licence (22/12/2026, branch wt/fixes1)
 
 Status: implemented, GameTest (`FixesTest` inside `pactos`) and lints; **not played by a person**.

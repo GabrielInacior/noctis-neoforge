@@ -622,8 +622,7 @@ final class RaidForces {
     var d = r.known;
     int pick = -1, seen = 0;
     for (int i = 0; i < d.spots; i++) {
-      // without block damage a saboteur only opens doors
-      if (!wanted(bloc, d.kind[i]) || d.kind[i] != Defences.DOOR && !mayDamage(l, m)) continue;
+      if (!wanted(bloc, d.kind[i])) continue;
       if (pick < 0 || (seen++ + m.getId()) % 3 == 0) pick = i;
     }
     boolean indoors = p != null && p.distanceToSqr(c.getX(), c.getY(), c.getZ()) < 18 * 18 && !l.canSeeSky(p.blockPosition());
@@ -634,45 +633,20 @@ final class RaidForces {
     var at = BlockPos.of(d.spot[pick]);
     walk(m, at.getX() + .5, at.getY(), at.getZ() + .5, 1.05, now);
     if (m.distanceToSqr(at.getX() + .5, at.getY(), at.getZ() + .5) > 3.4 * 3.4 || !due(now, m, indoors ? 20 : 40)) return;
-    if (act(l, r, at, bloc, d.kind[pick], m)) {
+    if (act(l, r, at, bloc, d.kind[pick])) {
       d.kind[pick] = -1;
       r.edits++;
     }
   }
 
-  /** Raiders touch blocks only when the config allows it and nothing (the mobGriefing gamerule, another mod) forbids this mob. */
-  static boolean mayDamage(ServerLevel l, Mob m) {
-    return Config.raidBlockDamage() && net.neoforged.neoforge.event.EventHooks.canEntityGrief(l, m);
-  }
-
-  /** Breaks a block for a raider, unless a claim mod cancels the break event. */
-  private static boolean smash(ServerLevel l, BlockPos at, Mob by) {
-    if (!mayDamage(l, by) || by != null && !net.neoforged.neoforge.event.EventHooks.onEntityDestroyBlock(by, at, l.getBlockState(at))) return false;
-    return l.destroyBlock(at, false, by);
-  }
-
-  /** Sets a fire for a raider, unless a claim mod cancels the placement. */
-  private static boolean ignite(ServerLevel l, BlockPos at, Mob by) {
-    if (!mayDamage(l, by)) return false;
-    var before = net.neoforged.neoforge.common.util.BlockSnapshot.create(l.dimension(), l, at);
-    l.setBlock(at, Blocks.FIRE.defaultBlockState(), 3);
-    if (!net.neoforged.neoforge.event.EventHooks.onBlockPlace(by, before, net.minecraft.core.Direction.UP)) return true;
-    before.restore();
-    return false;
-  }
-
   /** One bounded sabotage on one block. Returns true when something changed. */
   static boolean act(ServerLevel l, Raids.Raid r, BlockPos at, int bloc, int kind) {
-    return act(l, r, at, bloc, kind, null);
-  }
-
-  static boolean act(ServerLevel l, Raids.Raid r, BlockPos at, int bloc, int kind, Mob by) {
     var s = l.getBlockState(at);
     if (s.isAir()) return false;
     switch (bloc) {
       case 0 -> {
         if (kind == Defences.LIGHT) {
-          if (!smash(l, at, by)) return false;
+          l.destroyBlock(at, false);
           l.playSound(null, at, SoundEvents.FIRE_EXTINGUISH, SoundSource.HOSTILE, 1f, .6f);
           l.sendParticles(ParticleTypes.SMOKE, at.getX() + .5, at.getY() + .5, at.getZ() + .5, 8, .2, .2, .2, .01);
         } else if (s.hasProperty(BlockStateProperties.OPEN) && !s.getValue(BlockStateProperties.OPEN)) {
@@ -681,14 +655,15 @@ final class RaidForces {
         } else return false;
       }
       case 1 -> {
-        if (!smash(l, at, by)) return false;
+        l.destroyBlock(at, false);
         l.sendParticles(ParticleTypes.CLOUD, at.getX() + .5, at.getY() + .5, at.getZ() + .5, 6, .3, .3, .3, .02);
       }
       default -> {
         var above = at.above();
         if (kind == Defences.CROP) {
-          if (l.getBlockState(at.below()).isAir() || !ignite(l, at, by)) return false;
-        } else if (!l.getBlockState(above).isAir() || r.burned >= MAX_FIRES || !ignite(l, above, by)) return false;
+          if (!l.getBlockState(at.below()).isAir()) l.setBlock(at, Blocks.FIRE.defaultBlockState(), 3);
+        } else if (l.getBlockState(above).isAir() && r.burned < MAX_FIRES) l.setBlock(above, Blocks.FIRE.defaultBlockState(), 3);
+        else return false;
         r.burned++;
         l.playSound(null, at, SoundEvents.FIRECHARGE_USE, SoundSource.HOSTILE, 1f, .8f);
       }
@@ -719,7 +694,7 @@ final class RaidForces {
   // ---- rams
 
   private static void ram(ServerLevel l, Raids.Raid r, Mob m, long now, int bloc) {
-    if (bloc == 0 || r.edits >= EDIT_BUDGET || !due(now, m, 40) || !mayDamage(l, m)) return;
+    if (bloc == 0 || r.edits >= EDIT_BUDGET || !due(now, m, 40)) return;
     var at = m.blockPosition();
     var pos = new BlockPos.MutableBlockPos();
     for (int dy = 0; dy <= 1; dy++)
@@ -730,7 +705,7 @@ final class RaidForces {
           if (s.isAir() || s.getDestroySpeed(l, pos) > 3f || s.getDestroySpeed(l, pos) < 0) continue;
           boolean breakable = s.getBlock() instanceof DoorBlock || s.getBlock() instanceof FenceGateBlock || s.is(BlockTags.PLANKS) || s.is(BlockTags.FENCES) || s.is(BlockTags.WOODEN_DOORS) || s.is(Blocks.GLASS) || s.is(BlockTags.WOODEN_TRAPDOORS);
           if (!breakable) continue;
-          if (!smash(l, pos.immutable(), m)) continue;
+          l.destroyBlock(pos, false);
           l.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.HOSTILE, 1.4f, .6f);
           r.edits++;
           return;

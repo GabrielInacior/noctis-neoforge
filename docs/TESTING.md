@@ -47,11 +47,6 @@
 - [ ] Gehena (55): the ledger question, the collectors, the golden apple, the Steward.
 - [ ] Talk to Dawn residents after saving the ferry or hiding deserters: some greetings mention it; prices move.
 
-## Raid block damage (22/12/2026, branch wt/fixes1, separate commit)
-
-- **GameTest:** `FixesTest`: with the default config a raid breaks no fence and lights no fire. Failed before the change.
-- [ ] Run a raid on a wooden house with the default config: nothing is broken or burned. With `raidBlockDamage=true`: it is, except where `mobGriefing false` or a claim mod forbids it.
-
 ## Audit fixes (22/12/2026, branch wt/fixes1)
 
 - **Implemented and passing, GameTest:** `FixesTest` (inside `pactos`): a torch-lit room spawns no Noctis monster and a dark one does; no form key survives a death clone; `vharn`, `nyx`, `blood_50` load; every Noctis recipe has an unlock; a lair survives the waking of its boss and an abandoned boss heals in full; the Elixir clears Blood Level, the progression layer, mastery and forms.

@@ -43,11 +43,6 @@
   {
    "t": "callout",
    "kind": "tip",
-   "text": "Raiders do not break or burn your blocks: they fight, open doors and, if the home falls and mobGriefing is on, loot chests. A server can turn block damage on with `raidBlockDamage`; it still obeys mobGriefing and claim mods."
-  },
-  {
-   "t": "callout",
-   "kind": "tip",
    "text": "Walls, traps and a defender at the hearth matter most. A faction can also be turned from the plan: pay [[peace_routes|tribute or a truce]] before the march."
   }
  ]
