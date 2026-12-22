@@ -1,10 +1,6 @@
 {
   "structures": [
     {
-      "structure": "noctis:vesper_town",
-      "weight": 3
-    },
-    {
       "structure": "noctis:frostfang_lodge",
       "weight": 3
     },
@@ -13,18 +9,14 @@
       "weight": 3
     },
     {
-      "structure": "noctis:vesper_castle",
-      "weight": 2
-    },
-    {
       "structure": "noctis:bjornheim_steading",
       "weight": 3
     }
   ],
   "placement": {
     "type": "noctis:spread",
-    "spacing": 83,
-    "separation": 38,
+    "spacing": 56,
+    "separation": 26,
     "salt": 51740001,
     "exclusions": [
       {

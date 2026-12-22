@@ -1,6 +1,17 @@
 # Changelog
 
-<<<<<<< HEAD
+## Structures on real ground, second round (22/12/2026, branch wt/ground)
+
+Status: implemented; **measured** with the headless probe, mostly on seed 26012026; **not tested in survival play**. Only newly generated chunks change. Details in [docs/GENERATION.md](docs/GENERATION.md) "Second round".
+
+- Vesper Town and Vesper Castle moved to their own set (`vesper_dominion`) and more dark biomes; `dominions` spacing 83 to 56. Locate now succeeds for them, Frostfang Lodge, Dawn Bastion and Bjornheim Steading on seeds 26012026, 777 and 31337.
+- Nether and End buildings get a forecourt at their walking level (the netherrack in yards and rooms is taken out) and the End ones a causeway to land.
+- Astral Observatory: lower (absolute 42) and only generated where its dome door faces land.
+- Neighbouring chunks' trees are swept out of rooms (`GroundClean`).
+- Deep dungeon tiles beyond the walls now get their piers (the voids under Werewolf Den, Glacial Catacombs and Silver Mine).
+- Banks are broken into spurs and gullies, with rock outcrops and plants.
+- Fixed: the previous merge commit had left conflict markers in this file.
+
 ## Structures on real ground (22/12/2026, branch wt/ground)
 
 Status: implemented, measured with a headless worldgen probe and looked at in preview screenshots; **not tested in survival play**. Details: [docs/GENERATION.md](docs/GENERATION.md) "Real-terrain pass". Only newly generated chunks change.
@@ -10,7 +21,7 @@ Status: implemented, measured with a headless worldgen probe and looked at in pr
 - Nether and End structures got piers and crags instead of hanging over lava or the void; the Bone Basilica stands higher.
 - Lanterns at head height were raised or recessed.
 - New tools: `ground_probe.py`, `repair_jigsaws.py`, `fix_lamps.py`; preview scene `ground`. Map models rebaked.
-=======
+
 ## Fewer keys, one gate for menus (22/12/2026, branch wt/ui3)
 
 Status: implemented, gate covered by the GameTest, captured in the preview client; **not used by a person in play**.
@@ -144,7 +155,6 @@ Design and numbers: [docs/FACTION_AI.md](docs/FACTION_AI.md) section 15. Status:
 - **Safety:** raiders (town and hearth raids) break and burn nothing unless `raidGriefing` is set; then `mobGriefing` and NeoForge events still apply.
 - **Config:** `townRaids`, `raidFrequency`, `townRaidMaxActive`, `townRaidGraceDays`, `townRaidCooldownDays`, `townRaidWarningDays`, `raidGriefing`.
 - **Network:** unchanged (`'20'`). Guide page "Attacks on Towns" (en and pt_br); `tools/i18n_raids_pt.py`.
->>>>>>> main
 
 ## Final optimization round (22/12/2026, branch wt/opt3)
 

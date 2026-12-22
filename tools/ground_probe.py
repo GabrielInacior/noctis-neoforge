@@ -39,6 +39,8 @@ def run(a):
         target = out / f'seed_{seed}.jsonl'
         cmd = [str(ROOT / ('gradlew.bat' if os.name == 'nt' else 'gradlew')), 'runServer', '--console=plain', f'-PnoctisProbe={target.as_posix()}',
                f'-PnoctisProbePer={a.per}', f'-PnoctisProbeRadius={a.radius}']
+        if a.locate:
+            cmd.append('-PnoctisProbeLocate')
         if a.ids:
             cmd.append(f'-PnoctisProbeIds={a.ids}')
         log = out / f'seed_{seed}.log'
@@ -121,6 +123,7 @@ def main():
     r.add_argument('--per', type=int, default=2)
     r.add_argument('--radius', type=int, default=900)
     r.add_argument('--ids', default='')
+    r.add_argument('--locate', action='store_true', help='only find each structure (the "located" lines, with the distance of the first one)')
     r.add_argument('--out', default='build/probe/run')
     t = sub.add_parser('table')
     t.add_argument('folder')

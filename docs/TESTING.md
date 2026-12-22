@@ -1,5 +1,14 @@
 # Testing • Noctis 0.3 (alpha)
 
+
+## Structure access and placement, second round (22/12/2026)
+
+- [x] Probe on seed 26012026: chests reachable on foot in the Nether, End and dungeon sites listed in GENERATION.md "Second round" (astral_observatory 10/13).
+- [x] Locate on seeds 26012026, 777, 31337 for the Vesper pair and the `dominions` structures.
+- [ ] Survival: walk a causeway into each End structure and reach a Nether forecourt from the wild.
+- [ ] Look at newly generated Nether sites in person (forecourt shape over lava seas).
+- [ ] Probe the second round on more seeds and on every structure again.
+
 ## Structures on real ground (22/12/2026, branch wt/ground)
 
 - [x] Probe, seed 26012026, all structures, before and after; seed 777 after.

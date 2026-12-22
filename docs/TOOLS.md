@@ -23,6 +23,7 @@
 The lints read templates; these read the world. Design and numbers: [GENERATION.md](GENERATION.md) "Real-terrain pass".
 
 - `python tools/ground_probe.py run --seeds 26012026,777 --per 2 --out build/probe/after` starts a dedicated server per seed (run directory `run-probe/`, ignored by git, world thrown away; needs `JAVA_HOME`), finds up to `--per` instances of every Noctis structure in every dimension within `--radius` chunks (default 900), generates them with the real generator and writes one JSON line per instance. About 5 s per instance plus the search; a two-seed run takes about an hour. `--ids a,b` limits it.
+- `--locate` only searches (no generation): use it to check that every structure still occurs after a change to biomes or spacing. A search over several seeds takes about 15 minutes.
 - `python tools/ground_probe.py table <dir> [--before <dir>]` prints the per-structure table (markdown); `worst <dir>` prints the worst instance of each structure as input for the photographs.
 - The Java side is `src/probe/java/br/noctis/GroundProbe.java`, compiled only with `-PnoctisProbe=<file>` (never in the jar).
 - Photographs: `NOCTIS_GROUND=<worst.jsonl> ./gradlew.bat runClient -PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisSeed=<seed> -PnoctisShowcase=ground` (`src/preview/java/br/noctis/GroundShots.java`): two low views per structure from opposite corners, `run/screenshots/showcase_ground_<id>_<n>.png`.

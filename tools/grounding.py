@@ -62,8 +62,23 @@ ANCHOR = {'basalt_prison': 'minecraft:blackstone', 'blood_citadel': 'minecraft:b
 WET = {'sunken_cathedral', 'bjorn_longship', 'ferry_landing'}
 
 
+# the walking level inside, in template layers above the bottom of the start piece (strict_walk: with a floor round the walls at this level
+# every chest is reached, but for a few sealed rooms); the End ones also get a causeway to the nearest island
+DOOR = {'basalt_prison': 9, 'blood_citadel': 9, 'bone_basilica': 21, 'cinder_forge': 9, 'hunters_last_stand': 1, 'vesper_blood_shrine': 1,
+        'vharn_citadel': 4, 'astral_observatory': 41, 'end_ossuary': 49, 'nyx_sanctum': 14, 'void_cathedral': 31, 'void_observatory': 10}
+BRIDGE = {'astral_observatory', 'end_ossuary', 'nyx_sanctum', 'void_cathedral', 'void_observatory'}
+
+
+# [x, z, dx, dz] in the start template, where the outermost wall is not the way in (the observatory's dome door, between two islands)
+GATE = {'astral_observatory': [18, 35, 0, 1]}
+
+
 def anchored(d, name):
-    g = dict(layer=0, depth=40 if d.get('start_height', {}).get('absolute', 0) < 30 else 32, fallback=ANCHOR[name], anchor=True)
+    g = dict(layer=0, depth=40 if d.get('start_height', {}).get('absolute', 0) < 30 else 32, fallback=ANCHOR[name], anchor=True, door=DOOR[name])
+    if name in BRIDGE:
+        g['bridge'] = True
+    if name in GATE:
+        g['gate'] = GATE[name]
     out = dict(d)
     out['type'] = 'noctis:grounded'
     out['terrain_adaptation'] = 'none'
