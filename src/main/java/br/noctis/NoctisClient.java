@@ -112,6 +112,7 @@ public class NoctisClient {
     NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) -> {PlaceNet.clear(); ProgressNet.state = null;});
     NeoForge.EVENT_BUS.addListener(QuickCast::scroll);
     SkyClient.init();
+    TitleScene.init(bus);
     SoundLoops.init();
     NeoForge.EVENT_BUS.addListener(this::fog);
     NeoForge.EVENT_BUS.addListener(SpellShake::camera);
