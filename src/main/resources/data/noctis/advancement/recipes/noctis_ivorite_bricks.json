@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:ivorite_bricks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:ivorite_brick_slab",
+      "noctis:ivorite_brick_stairs",
+      "noctis:salon/pale_mortuary_slab",
+      "noctis:salon/pale_reliquary_niche",
+      "noctis:survival/ivorite_brick_wall"
+    ]
+  }
+}

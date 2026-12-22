@@ -1,0 +1,80 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:sunstone"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:amber_masonry",
+      "noctis:arcanum_banner",
+      "noctis:arcanum_lantern",
+      "noctis:arcanum_stained_glass",
+      "noctis:blunderbuss",
+      "noctis:dawn_banner",
+      "noctis:dawn_lantern",
+      "noctis:dawn_stained_glass",
+      "noctis:gear/sunstone_axe",
+      "noctis:gear/sunstone_boots",
+      "noctis:gear/sunstone_chestplate",
+      "noctis:gear/sunstone_helmet",
+      "noctis:gear/sunstone_hoe",
+      "noctis:gear/sunstone_leggings",
+      "noctis:gear/sunstone_pickaxe",
+      "noctis:gear/sunstone_shard_from_sunstone",
+      "noctis:gear/sunstone_shovel",
+      "noctis:gore/hunter_brazier",
+      "noctis:gunwarden_banner",
+      "noctis:gunwarden_lantern",
+      "noctis:gunwarden_stained_glass",
+      "noctis:holy_water_font",
+      "noctis:initiate_arcanum_blade",
+      "noctis:initiate_arcanum_boots",
+      "noctis:initiate_arcanum_chestplate",
+      "noctis:initiate_arcanum_helmet",
+      "noctis:initiate_arcanum_leggings",
+      "noctis:initiate_dawn_blade",
+      "noctis:initiate_dawn_boots",
+      "noctis:initiate_dawn_chestplate",
+      "noctis:initiate_dawn_helmet",
+      "noctis:initiate_dawn_leggings",
+      "noctis:initiate_gunwarden_blade",
+      "noctis:initiate_gunwarden_boots",
+      "noctis:initiate_gunwarden_chestplate",
+      "noctis:initiate_gunwarden_helmet",
+      "noctis:initiate_gunwarden_leggings",
+      "noctis:initiate_nightblade_blade",
+      "noctis:initiate_nightblade_boots",
+      "noctis:initiate_nightblade_chestplate",
+      "noctis:initiate_nightblade_helmet",
+      "noctis:initiate_nightblade_leggings",
+      "noctis:iron_crucifix",
+      "noctis:nightblade_banner",
+      "noctis:nightblade_lantern",
+      "noctis:nightblade_stained_glass",
+      "noctis:oath_arcanum",
+      "noctis:oath_dawn",
+      "noctis:oath_gunwarden",
+      "noctis:oath_nightblade",
+      "noctis:reliquary",
+      "noctis:sun_lectern",
+      "noctis:sun_tiles",
+      "noctis:sunstone_block",
+      "noctis:wall_crucifix",
+      "noctis:warding_lantern"
+    ]
+  }
+}

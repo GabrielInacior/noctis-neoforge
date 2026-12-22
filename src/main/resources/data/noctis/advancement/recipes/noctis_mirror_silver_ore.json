@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:mirror_silver_ore"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:smelting/mirror_silver_from_blasting_mirror_silver_ore",
+      "noctis:smelting/mirror_silver_from_smelting_mirror_silver_ore"
+    ]
+  }
+}

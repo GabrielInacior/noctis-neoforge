@@ -1,0 +1,49 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:bjorn_inlay"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:bjorn_armchair",
+      "noctis:bjorn_capital",
+      "noctis:bjorn_corbel",
+      "noctis:bjorn_curtain",
+      "noctis:bjorn_desk",
+      "noctis:bjorn_hutch",
+      "noctis:bjorn_pendant",
+      "noctis:bjorn_pew_left",
+      "noctis:bjorn_pew_middle",
+      "noctis:bjorn_pew_right",
+      "noctis:bjorn_pillar",
+      "noctis:bjorn_plinth",
+      "noctis:bjorn_roof_cross",
+      "noctis:bjorn_runner",
+      "noctis:bjorn_sconce",
+      "noctis:bjorn_screen",
+      "noctis:bjorn_settle",
+      "noctis:bjorn_tent_pole",
+      "noctis:bjorn_tent_ridge",
+      "noctis:bjorn_tent_roof",
+      "noctis:bjorn_torch",
+      "noctis:bjorn_trunk",
+      "noctis:bjorn_valance",
+      "noctis:bjorn_votives",
+      "noctis:bjorn_wares"
+    ]
+  }
+}

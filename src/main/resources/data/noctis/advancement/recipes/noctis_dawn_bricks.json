@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:dawn_bricks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:dawn_brazier",
+      "noctis:dawn_brick_slab",
+      "noctis:dawn_brick_stairs",
+      "noctis:dawn_crest",
+      "noctis:dawn_inlay",
+      "noctis:dawn_pinnacle"
+    ]
+  }
+}

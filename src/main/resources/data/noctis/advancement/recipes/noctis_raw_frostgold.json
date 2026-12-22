@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:raw_frostgold"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:gear/purified_frostgold",
+      "noctis:gear/raw_frostgold_block",
+      "noctis:smelting/frostgold_ingot_from_blasting_raw_frostgold",
+      "noctis:smelting/frostgold_ingot_from_smelting_raw_frostgold"
+    ]
+  }
+}

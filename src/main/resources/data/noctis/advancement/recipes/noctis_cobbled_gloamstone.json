@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:cobbled_gloamstone"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:limiar/cobbled_gloamstone_slab",
+      "noctis:limiar/cobbled_gloamstone_slab_from_cobbled_gloamstone_stonecutting",
+      "noctis:limiar/cobbled_gloamstone_stairs",
+      "noctis:limiar/cobbled_gloamstone_stairs_from_cobbled_gloamstone_stonecutting",
+      "noctis:limiar/cobbled_gloamstone_wall",
+      "noctis:limiar/cobbled_gloamstone_wall_from_cobbled_gloamstone_stonecutting",
+      "noctis:limiar/gloamstone_from_smelting"
+    ]
+  }
+}

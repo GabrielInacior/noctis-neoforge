@@ -1,0 +1,61 @@
+Noctis License, version 1.0
+
+Copyright (c) 2026 the Noctis authors. All rights reserved except as granted below.
+
+"Noctis" means this project: its code, data, text, textures, models, sounds and
+other files, and the JAR built from them.
+
+1. Modpacks
+Anyone may include the unmodified Noctis JAR in any modpack, on any platform,
+without asking. Earning money through the platform's normal reward programmes is
+allowed.
+
+2. Add-ons
+Anyone may create, publish and distribute add-ons, datapacks, resource packs,
+translations and compatibility mods that depend on or extend Noctis, using its
+public identifiers, data formats and programming interfaces. They must not bundle
+Noctis's own files, except what a pack needs to override a single asset or data
+file (a modified copy of that one file). An add-on that needs Noctis must get it
+as a separate download or through a modpack.
+
+3. Videos, streams and screenshots
+Anyone may record, stream and screenshot Noctis and publish the result, with or
+without monetisation.
+
+4. Everything else
+All other rights are reserved. In particular, you may not reupload Noctis as a
+standalone download, or publish a copy or fork of it presented as Noctis.
+
+5. Credit
+Credit is requested: name "Noctis" and link to
+https://github.com/GabrielInacior/noctis-neoforge
+
+6. Material that is not ours
+Some textures (the realm ores) contain ore vein pixels derived from Minecraft's
+own textures. That material belongs to Mojang Studios / Microsoft, is not licensed
+by this file, and its use is subject to the Minecraft EULA and usage guidelines.
+The files that come from the NeoForge mod development kit keep their own terms
+(TEMPLATE_LICENSE.txt).
+
+Noctis is not an official Minecraft product. It is not approved by or associated
+with Mojang Studios or Microsoft.
+
+7. No warranty
+Noctis is provided "as is", without warranty of any kind. The authors are not
+liable for any damage, including lost or broken worlds, arising from its use.
+
+---
+
+Resumo em português (só um resumo; vale o texto em inglês acima)
+
+- Qualquer modpack pode incluir o Noctis sem modificações, em qualquer
+  plataforma, sem pedir permissão, inclusive com os programas normais de
+  recompensa da plataforma.
+- Qualquer pessoa pode criar e distribuir add-ons, datapacks, resource packs,
+  traduções e mods de compatibilidade que dependam do Noctis, sem embutir os
+  arquivos do mod (além do necessário para substituir um arquivo específico).
+- Vídeos, transmissões e capturas de tela são permitidos.
+- Todo o resto é reservado: nada de reenviar o mod como download avulso nem de
+  publicar cópias ou forks se passando por Noctis.
+- Pedimos crédito. Os pixels de veios de minério derivados do Minecraft são da
+  Mojang e não são licenciados aqui. O projeto não é afiliado à Mojang.

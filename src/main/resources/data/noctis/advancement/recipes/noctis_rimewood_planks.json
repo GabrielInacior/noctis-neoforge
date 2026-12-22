@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:rimewood_planks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:antler_chandelier",
+      "noctis:rimewood_slab",
+      "noctis:rimewood_stairs",
+      "noctis:salon/frost_bookcase",
+      "noctis:salon/frost_fur_pallet",
+      "noctis:salon/frost_hanging_sign",
+      "noctis:salon/frost_library_wall",
+      "noctis:salon/frost_market_stall",
+      "noctis:salon/frost_well",
+      "noctis:wolf_skull_trophy"
+    ]
+  }
+}

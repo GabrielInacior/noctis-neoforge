@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:raw_spirit_iron"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:gear/purified_spirit_iron",
+      "noctis:gear/raw_spirit_iron_block",
+      "noctis:smelting/spirit_iron_ingot_from_blasting_raw_spirit_iron",
+      "noctis:smelting/spirit_iron_ingot_from_smelting_raw_spirit_iron"
+    ]
+  }
+}

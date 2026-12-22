@@ -2,7 +2,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "Press `L`. The library lists the arts you have learned."
+   "text": "Open the Arts tab of the Pact Menu (`K`), or press `,`. The library lists the arts you have learned."
   },
   {
    "t": "ul",

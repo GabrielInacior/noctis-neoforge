@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:deepslate_bloodstone_ore"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:smelting/bloodstone_from_blasting_deepslate_bloodstone_ore",
+      "noctis:smelting/bloodstone_from_smelting_deepslate_bloodstone_ore"
+    ]
+  }
+}

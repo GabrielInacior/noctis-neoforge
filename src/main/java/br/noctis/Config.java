@@ -122,7 +122,65 @@ final class Config {
               "When true, a spell hurts a player only if both players are flagged duellists (Spellcraft.duel) and vanilla PvP allows it.")
           .define("spellPvp", false);
 
+  static final ModConfigSpec.DoubleValue OVERWORLD_SPAWNS =
+      B.comment(
+              "Share of the Overworld spawn attempts the Noctis monsters keep, from 0 (none) to 1 (the designed rate).",
+              "They follow the vanilla light rules there in any case (docs/BALANCE.md).")
+          .defineInRange("overworldSpawnScale", 1.0, 0.0, 1.0);
+
+  static final ModConfigSpec.BooleanValue GENTLE_START =
+      B.comment(
+              "Hold the stronger Noctis monsters back in a young world near its spawn point. The full roster returns with whichever",
+              "comes first: gentleStartDays of world time, 2000 blocks from spawn, or a nearby player at Blood Level 18.")
+          .define("gentleStart", true);
+
+  static final ModConfigSpec.DoubleValue GENTLE_DAYS =
+      B.comment("In-game days until the gentle start is over everywhere.").defineInRange("gentleStartDays", 12.0, 0.0, 200.0);
+
+  static final ModConfigSpec.BooleanValue RAID_DAMAGE =
+      B.comment(
+              "Whether raiders may break blocks and set fires (lights, fences, crops, planks, doors, glass). Off by default: a raid",
+              "fights and opens doors but leaves what you built. When on, it still obeys the mobGriefing gamerule, and every break",
+              "and fire is posted as a NeoForge event that claim mods can cancel. Fire then spreads by the game's own fire rules.")
+          .define("raidBlockDamage", false);
+
   static final ModConfigSpec SPEC = B.build();
+
+  static double overworldSpawnScale() {
+    try {
+      return OVERWORLD_SPAWNS.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 1.0;
+    }
+  }
+
+  static boolean gentleStart() {
+    try {
+      return GENTLE_START.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
+  static double gentleStartDays() {
+    try {
+      return GENTLE_DAYS.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 12.0;
+    }
+  }
+
+  /** Test seam for the GameTest: a non-null value replaces the config. */
+  static volatile Boolean raidDamageTest;
+
+  static boolean raidBlockDamage() {
+    if (raidDamageTest != null) return raidDamageTest;
+    try {
+      return RAID_DAMAGE.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return false;
+    }
+  }
 
   /** Test seam for the GameTest: a non-null value replaces the config. */
   static volatile Boolean spellPvpTest;

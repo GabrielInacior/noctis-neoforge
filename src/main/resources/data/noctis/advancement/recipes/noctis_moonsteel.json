@@ -1,0 +1,69 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:moonsteel"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:bjorn_banner",
+      "noctis:bjorn_lantern",
+      "noctis:bjorn_stained_glass",
+      "noctis:bloodmaw_banner",
+      "noctis:bloodmaw_stained_glass",
+      "noctis:frost_banner",
+      "noctis:frost_lantern",
+      "noctis:frost_stained_glass",
+      "noctis:frost_tiles",
+      "noctis:gear/moonsteel_axe",
+      "noctis:gear/moonsteel_boots",
+      "noctis:gear/moonsteel_chestplate",
+      "noctis:gear/moonsteel_helmet",
+      "noctis:gear/moonsteel_hoe",
+      "noctis:gear/moonsteel_leggings",
+      "noctis:gear/moonsteel_pickaxe",
+      "noctis:gear/moonsteel_shovel",
+      "noctis:gear/moonsteel_tiles",
+      "noctis:gear/moonsteel_whetstone",
+      "noctis:gore/moonfire_brazier",
+      "noctis:howl_stone",
+      "noctis:hunting_spoils",
+      "noctis:initiate_bjorn_blade",
+      "noctis:initiate_bjorn_boots",
+      "noctis:initiate_bjorn_chestplate",
+      "noctis:initiate_bjorn_helmet",
+      "noctis:initiate_bjorn_leggings",
+      "noctis:initiate_frost_blade",
+      "noctis:initiate_frost_boots",
+      "noctis:initiate_frost_chestplate",
+      "noctis:initiate_frost_helmet",
+      "noctis:initiate_frost_leggings",
+      "noctis:moonhowl_banner",
+      "noctis:moonhowl_stained_glass",
+      "noctis:moonsteel_block",
+      "noctis:moonsteel_nugget_from_moonsteel",
+      "noctis:oath_bjorn",
+      "noctis:oath_bloodmaw",
+      "noctis:oath_frost",
+      "noctis:oath_moonhowl",
+      "noctis:oath_thornhide",
+      "noctis:rimewood_log",
+      "noctis:silver_brand",
+      "noctis:thornhide_banner",
+      "noctis:thornhide_stained_glass"
+    ]
+  }
+}

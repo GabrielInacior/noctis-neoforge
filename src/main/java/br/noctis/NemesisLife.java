@@ -367,7 +367,7 @@ final class NemesisLife {
 
   /** A grave for a Nemesis that died where a body can be put: a block of dark stone and a candle. Returns whether it was placed. */
   static boolean bury(ServerLevel l, Rec n, BlockPos at) {
-    if (n.graveDim >= 0) return false;
+    if (n.graveDim >= 0 || !net.neoforged.neoforge.event.EventHooks.canEntityGrief(l, null)) return false;
     int x = at.getX(), z = at.getZ();
     int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
     var base = new BlockPos(x, y, z);

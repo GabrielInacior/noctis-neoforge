@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:moonsteel_nugget"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:gear/armourers_kit",
+      "noctis:gear/moonsteel_arrow",
+      "noctis:gear/moonsteel_lamp",
+      "noctis:moonsteel_from_nuggets"
+    ]
+  }
+}

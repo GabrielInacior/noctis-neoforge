@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:cinderslate"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:cinderslate_bricks",
+      "noctis:salon/cinder_anvil_stand",
+      "noctis:salon/cinder_crucible",
+      "noctis:salon/cinder_forge_hearth"
+    ]
+  }
+}

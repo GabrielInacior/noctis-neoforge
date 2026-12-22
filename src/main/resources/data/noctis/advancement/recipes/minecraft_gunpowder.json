@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:gunpowder"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:salon/dawn_ammunition_crates",
+      "noctis:salon/dawn_bastion_cannon",
+      "noctis:salon/dawn_gunsmith_bench",
+      "noctis:silver_shot"
+    ]
+  }
+}

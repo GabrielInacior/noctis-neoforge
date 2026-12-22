@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:draugr_bricks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:draugr_brazier",
+      "noctis:draugr_brick_slab",
+      "noctis:draugr_brick_stairs",
+      "noctis:draugr_crest",
+      "noctis:draugr_inlay",
+      "noctis:draugr_pinnacle"
+    ]
+  }
+}

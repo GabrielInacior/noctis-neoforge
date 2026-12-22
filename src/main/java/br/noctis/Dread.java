@@ -277,6 +277,7 @@ final class Dread {
           && get(candidate,"path") != 0 && candidate.distanceToSqr(a)<=196);
     var state = a.getPersistentData();
     var seatOf = Seat.ofKind(kind);
+    if (seatOf == null && BossGuard.busy(a, l)) return;
     if (seatOf != null && !visitors.isEmpty()) {
       // The Seat stirs only for those it can be taken from; for the rest it says why it is silent, once a second.
       var fit = visitors.stream().filter(v -> Seat.mayWake(v, seatOf)).toList();
@@ -314,7 +315,7 @@ final class Dread {
     }
     for (var other : l.players())
       if (other.distanceToSqr(a) < 4096) say(other, T.tr("§5%s wakes in its lair.", KINDS[kind].title()));
-    a.discard();
+    BossGuard.claim(a, boss);
   }
 
   // Sampled once per second. A gap after a chunk unload starts a fresh warning.
@@ -360,7 +361,8 @@ final class Dread {
       var pos = Veil.near(l, p, 10, 6);
       if (pos == null) return;
       data(p).putLong("elder" + f, now(p) + 24000);
-      spawn(l, pos, f, p);
+      var hunter = spawn(l, pos, f, p);
+      if (hunter != null) hunter.getPersistentData().putInt(BossGuard.ROAM, 1);
       say(p, T.tr("%s §7has marked you for death. §f%s §7is here.", Clans.house(f), KINDS[f].title()));
       return;
     }
@@ -377,6 +379,8 @@ final class Dread {
     BlockPos home;
     int attack, clock, rest = 40, eclipses;
     double orbit;
+    /** Ticks without anyone to fight, and ticks with nobody it can reach ({@link BossGuard}). */
+    int idle, outOfReach;
     final List<Vec3> marks = new ArrayList<>();
     Vec3 dive = Vec3.ZERO;
     /** Horizontal heading of the running signature attack, fixed when it begins. */
@@ -478,12 +482,14 @@ final class Dread {
     protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
       super.addAdditionalSaveData(out);
       out.putInt("DreadKind", kind());
+      if (home != null) out.putLong("DreadHome", home.asLong());
     }
 
     @Override
     protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
       super.readAdditionalSaveData(in);
       int kind = in.getIntOr("DreadKind", 0);
+      in.getLong("DreadHome").ifPresent(at -> home = BlockPos.of(at));
       entityData.set(KIND, kind);
       setNoGravity(KINDS[kind].flying);
     }
@@ -551,6 +557,7 @@ final class Dread {
         return false;
       }
       boolean kill = source.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL);
+      if (!kill && !BossGuard.allows(this, source)) return false;
       // Health past the game's limit is paid for with tougher skin, and a party takes a bigger bite out of it (Might.partyFactor).
       float resolve = (float) (Math.min(1, 1024f / kindData().hp()) / Might.partyFactor(this));
       return super.hurtServer(level, source, kill ? damage : Seat.ward(this, source, Math.min(damage, HURT_CAP) * resolve));
@@ -1304,6 +1311,7 @@ final class Dread {
         Seat.siegeTick(this, l);
         return;
       }
+      BossGuard.tick(this, l);
       bar().setProgress(getHealth() / getMaxHealth());
       var foes = foes(l);
       SeatKit.tick(this, l, foes);
@@ -1407,21 +1415,23 @@ final class Dread {
 
     @Override
     public void die(DamageSource source) {
+      if (level() instanceof ServerLevel server) BossGuard.overVoid(this, server);
       super.die(source);
       if (bar != null) bar.removeAllPlayers();
       if (!(level() instanceof ServerLevel l)) return;
       int kind = kind();
       Seat.fell(this, l, source);
+      BossGuard.slain(this, l, source);
       if (kind == 0) {
         drop(l, "primordial_core", 3);
         drop(l, "eclipse_shard", 4);
       } else if (kind == 7) {
-        drop(l, "cinder_heart", 1);
+        BossGuard.grant(this, l, source, "cinder_heart");
         drop(l, "ember_core", 4);
         drop(l, "ichor", 4);
         drop(l, "blank_rune", 2);
       } else if (kind == 8) {
-        drop(l, "void_eye", 1);
+        BossGuard.grant(this, l, source, "void_eye");
         drop(l, "ectoplasm", 4);
         drop(l, "eclipse_shard", 2);
         drop(l, "blank_rune", 2);

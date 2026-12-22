@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:frost_bricks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:frost_brazier",
+      "noctis:frost_brick_slab",
+      "noctis:frost_brick_stairs",
+      "noctis:frost_crest",
+      "noctis:frost_inlay",
+      "noctis:frost_pinnacle"
+    ]
+  }
+}

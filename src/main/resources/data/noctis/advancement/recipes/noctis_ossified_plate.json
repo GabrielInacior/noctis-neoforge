@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:ossified_plate"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:gear/bone_plating",
+      "noctis:gear/bone_ring",
+      "noctis:gear/bonebinder_salve",
+      "noctis:gear/boneplate_boots",
+      "noctis:gear/boneplate_chestplate",
+      "noctis:gear/boneplate_helmet",
+      "noctis:gear/boneplate_leggings"
+    ]
+  }
+}

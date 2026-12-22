@@ -1,0 +1,53 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:mournwood_planks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:mournwood_slab",
+      "noctis:mournwood_stairs",
+      "noctis:salon/library_globe",
+      "noctis:salon/library_map_table",
+      "noctis:salon/library_orrery",
+      "noctis:salon/library_scroll_rack",
+      "noctis:salon/street_park_bench",
+      "noctis:salon/vesper_bookcase",
+      "noctis:salon/vesper_canopy_bed",
+      "noctis:salon/vesper_gramophone",
+      "noctis:salon/vesper_grandfather_clock",
+      "noctis:salon/vesper_hanging_sign",
+      "noctis:salon/vesper_harpsichord",
+      "noctis:salon/vesper_library_ladder",
+      "noctis:salon/vesper_library_wall",
+      "noctis:salon/vesper_market_stall",
+      "noctis:salon/vesper_notice_board",
+      "noctis:salon/vesper_reading_lectern",
+      "noctis:salon/vesper_standing_mirror",
+      "noctis:salon/vesper_tea_table",
+      "noctis:salon/vesper_upright_piano",
+      "noctis:salon/vesper_wardrobe",
+      "noctis:salon/vesper_well",
+      "noctis:survival/mournwood_button",
+      "noctis:survival/mournwood_door",
+      "noctis:survival/mournwood_fence",
+      "noctis:survival/mournwood_fence_gate",
+      "noctis:survival/mournwood_pressure_plate",
+      "noctis:survival/mournwood_trapdoor"
+    ]
+  }
+}

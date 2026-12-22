@@ -1,0 +1,76 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:bloodstone"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:blood_basin",
+      "noctis:blood_press",
+      "noctis:bloodstone_block",
+      "noctis:coffin",
+      "noctis:crimson_chandelier",
+      "noctis:draugr_banner",
+      "noctis:draugr_lantern",
+      "noctis:draugr_stained_glass",
+      "noctis:gear/bloodstone_axe",
+      "noctis:gear/bloodstone_boots",
+      "noctis:gear/bloodstone_chestplate",
+      "noctis:gear/bloodstone_helmet",
+      "noctis:gear/bloodstone_hoe",
+      "noctis:gear/bloodstone_leggings",
+      "noctis:gear/bloodstone_pickaxe",
+      "noctis:gear/bloodstone_shovel",
+      "noctis:gloom_bricks",
+      "noctis:gore/bloodfire_brazier",
+      "noctis:gothic_candelabra",
+      "noctis:initiate_draugr_blade",
+      "noctis:initiate_draugr_boots",
+      "noctis:initiate_draugr_chestplate",
+      "noctis:initiate_draugr_helmet",
+      "noctis:initiate_draugr_leggings",
+      "noctis:initiate_lilin_blade",
+      "noctis:initiate_lilin_boots",
+      "noctis:initiate_lilin_chestplate",
+      "noctis:initiate_lilin_helmet",
+      "noctis:initiate_lilin_leggings",
+      "noctis:initiate_strigoi_blade",
+      "noctis:initiate_strigoi_boots",
+      "noctis:initiate_strigoi_chestplate",
+      "noctis:initiate_strigoi_helmet",
+      "noctis:initiate_strigoi_leggings",
+      "noctis:initiate_vesper_blade",
+      "noctis:initiate_vesper_boots",
+      "noctis:initiate_vesper_chestplate",
+      "noctis:initiate_vesper_helmet",
+      "noctis:initiate_vesper_leggings",
+      "noctis:lilin_banner",
+      "noctis:lilin_lantern",
+      "noctis:lilin_stained_glass",
+      "noctis:oath_draugr",
+      "noctis:oath_lilin",
+      "noctis:oath_strigoi",
+      "noctis:oath_vesper",
+      "noctis:strigoi_banner",
+      "noctis:strigoi_lantern",
+      "noctis:strigoi_stained_glass",
+      "noctis:vesper_banner",
+      "noctis:vesper_lantern",
+      "noctis:vesper_stained_glass"
+    ]
+  }
+}
