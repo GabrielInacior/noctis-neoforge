@@ -34,6 +34,8 @@ final class AtlasData extends SavedData {
     final it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap poses = new it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap();
     /** The Nemesis being tracked, a UUID text, or empty. */
     String tracked = "";
+    /** The player's setting "mark where I fall" (the client sends it at login and when it changes): when it is off the server makes no death waypoint. */
+    boolean deathMark = true;
     /** The player's own waypoints, at most {@link Marks#CAP}. */
     final ArrayList<Marks.Mark> marks = new ArrayList<>();
     long touch;
@@ -128,6 +130,7 @@ final class AtlasData extends SavedData {
       t.putLongArray("poseKeys", pk);
       t.putIntArray("poseValues", pv);
       t.putString("track", tracked);
+      t.putBoolean("deathMark", deathMark);
       var c = new ListTag();
       for (var m : marks) {
         var x = new CompoundTag();
@@ -156,6 +159,7 @@ final class AtlasData extends SavedData {
       int[] pv = t.getIntArray("poseValues").orElse(new int[0]);
       for (int i = 0; i < Math.min(pk.length, pv.length) && i < Atlas.MAX_FOUND; i++) if (e.found.contains(pk[i])) e.poses.put(pk[i], pv[i]);
       e.tracked = Quest.clip(t.getStringOr("track", ""));
+      e.deathMark = t.getBooleanOr("deathMark", true);
       for (var x : t.getListOrEmpty("marks")) {
         if (!(x instanceof CompoundTag c) || e.marks.size() >= Marks.CAP) continue;
         int[] at = c.getIntArray("at").orElse(new int[0]);

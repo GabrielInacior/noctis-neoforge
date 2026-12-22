@@ -22,7 +22,10 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 final class AtlasOptionsScreen extends Screen {
   private static final int RH = 14, CW = 96, INK = MapUi.INK, MUTED = MapUi.MUTED, DIM = MapUi.DIM, GOLD = MapUi.GOLD;
 
-  /** One line of the table. kind: 0 section heading, 1 switch, 2 slider, 3 choice, 4 information (a value text, no control). */
+  /**
+   * One line of the table. kind: 0 section heading, 1 switch, 2 slider, 3 choice, 4 information (a value text, no control), 5 a slice of a preview (label names the
+   * preview, {@code min} is the slice, {@code max} the number of slices: a preview is several rows tall, drawn in pieces so the table keeps one height for every row).
+   */
   private record Row(int kind, String label, IntSupplier get, IntConsumer set, int min, int max, int step, String unit, String[] names, Runnable reset) {}
 
   private final Screen parent;
@@ -58,6 +61,15 @@ final class AtlasOptionsScreen extends Screen {
         () -> AtlasConfig.filters(AtlasConfig.filters() & ~(1L << bit) | (AtlasFilter.DEFAULT & 1L << bit)));
   }
 
+  private static List<Row> preview(String id, int rows) {
+    var l = new ArrayList<Row>();
+    for (int i = 0; i < rows; i++) l.add(new Row(5, id, null, null, i, rows, 0, "", null, null));
+    return l;
+  }
+
+  /** Rows of the beacon preview and of the plate preview. */
+  static final int BEACON_ROWS = 5, PLATE_ROWS = 2;
+
   private static Row key(String label, net.minecraft.client.KeyMapping k) {
     return new Row(4, label, null, null, 0, 0, 0, "", new String[] {k.getTranslatedKeyMessage().getString()}, null);
   }
@@ -85,6 +97,10 @@ final class AtlasOptionsScreen extends Screen {
     rows.add(sw(T.n("Waypoint beacons"), AtlasConfig.WORLD_MARKS));
     rows.add(slider(T.n("Beacons at once"), AtlasConfig.WORLD_MARKS_MAX, 1, 16, 1, ""));
     rows.add(slider(T.n("Beacons fade out by"), AtlasConfig.WORLD_MARKS_FADE, 300, 5000, 100, " m"));
+    rows.addAll(preview("beacons", BEACON_ROWS));
+    rows.add(sw(T.n("Make a waypoint where you fall"), AtlasConfig.DEATH_MARK));
+    rows.add(choice(T.n("Pact power plate"), AtlasConfig.POWER_PLATE, AtlasOptions.Plate.values(), T.n("Left"), T.n("Right"), T.n("Off")));
+    rows.addAll(preview("plate", PLATE_ROWS));
     rows.add(sw(T.n("Keep the vanilla bars"), AtlasConfig.VANILLA_BARS));
     rows.add(sw(T.n("Hide the experience bar"), AtlasConfig.HIDE_XP));
     rows.add(head(T.n("Map")));
@@ -102,6 +118,7 @@ final class AtlasOptionsScreen extends Screen {
     rows.add(key(T.n("Open the map"), AtlasMod.MAP));
     rows.add(key(T.n("Show or hide the compass"), AtlasMod.COMPASS));
     rows.add(key(T.n("Waypoint where you stand"), AtlasMod.MARK));
+    rows.add(key(T.n("Follow or unfollow quest"), AtlasMod.FOLLOW));
     rows.add(key(T.n("These options"), AtlasMod.OPTIONS));
   }
 
@@ -151,6 +168,12 @@ final class AtlasOptionsScreen extends Screen {
       int y = listTop + i * RH - scroll;
       if (y + RH < listTop - 2 || y > listBottom) continue;
       var r = rows.get(i);
+      if (r.kind() == 5) {
+        g.enableScissor(px + 1, Math.max(y, listTop), px + pw - 1, Math.min(y + RH, listBottom));
+        preview(g, r.label(), px + 8, y - r.min() * RH, pw - 16, r.min());
+        g.disableScissor();
+        continue;
+      }
       boolean over = r.kind() != 0 && r.kind() != 4 && mx >= px + 4 && mx < px + pw - 8 && my >= y && my < y + RH && my >= listTop && my < listBottom;
       if (r.kind() == 0) {
         g.text(font, MapUi.fit(font, TC.s(r.label()), pw - 24), px + 8, y + 3, GOLD, false);
@@ -186,6 +209,59 @@ final class AtlasOptionsScreen extends Screen {
     g.centeredText(font, MapUi.fit(font, TC.s("Restore the defaults"), bw - 6), px + 8 + bw / 2, by + 4, o1 ? INK : MUTED);
     MapUi.button(g, px + 16 + bw, by, bw, 16, o2, false);
     g.centeredText(font, MapUi.fit(font, TC.s("Done"), bw - 6), px + 16 + bw + bw / 2, by + 4, o2 ? INK : MUTED);
+  }
+
+  // ------------------------------------------------------------------ previews
+
+  /**
+   * A preview drawn in slices: this is slice {@code part} of the block whose top left is ({@code x}, {@code y0}); the scissor of the list cuts what does not belong
+   * to the row. The beacons are drawn by the same code as in the world ({@link WorldMarks#beacon}) with the fade of the setting; the plate by a hotbar drawn small.
+   */
+  private void preview(GuiGraphicsExtractor g, String id, int x, int y0, int w, int part) {
+    if (id.equals("beacons")) beacons(g, x, y0, w);
+    else plate(g, x, y0, w);
+  }
+
+  private void beacons(GuiGraphicsExtractor g, int x, int y0, int w) {
+    int h = BEACON_ROWS * RH - 2;
+    g.fillGradient(x, y0, x + w, y0 + h, 0xff1c1a34, 0xff0d0b18);
+    int ground = y0 + 54;
+    g.fill(x, ground, x + w, ground + 1, 0xff3a2e48);
+    int to = AtlasOptions.clampFade(AtlasConfig.worldMarksFade()), from = AtlasOptions.fadeFrom(to);
+    int[] dist = {60, (from + to) / 2, to};
+    int[] icon = {Atlas.I_CUSTOM, Atlas.I_QUEST, Atlas.I_CUSTOM};
+    int[] col = {0xff6fe0c0, 0xffffd86a, 0xff6fe0c0};
+    boolean on = AtlasConfig.worldMarks();
+    for (int i = 0; i < 3; i++) {
+      int sx = x + w * (2 * i + 1) / 6, sy = y0 + 10;
+      int alpha = WorldMarks.fade(dist[i], from, to);
+      WorldMarks.beacon(g, sx, sy, ground, y0 + 1, ground, icon[i], col[i], alpha);
+      if (i == 1) WorldMarks.plate(g, font, sx, sy, TC.s("Waypoint"), MapUi.distance(dist[i]), alpha);
+      g.centeredText(font, MapUi.distance(dist[i]), sx, ground + 4, i == 1 ? MUTED : DIM);
+    }
+    if (!on) {
+      g.fill(x, y0, x + w, y0 + h, 0xb0100a14);
+      g.centeredText(font, TC.s("Off"), x + w / 2, y0 + h / 2 - 4, MUTED);
+    }
+  }
+
+  private void plate(GuiGraphicsExtractor g, int x, int y0, int w) {
+    int h = PLATE_ROWS * RH - 2;
+    g.fill(x, y0, x + w, y0 + h, 0xff100c1c);
+    int cx = x + w / 2, bw = 91, by = y0 + h / 2 - 5;
+    g.fill(cx - bw / 2 - 1, by - 1, cx + bw / 2 + 1, by + 11, 0xff4a3e5a);
+    g.fill(cx - bw / 2, by, cx + bw / 2, by + 10, 0xff241c30);
+    for (int i = 1; i < 9; i++) g.fill(cx - bw / 2 + i * bw / 9, by, cx - bw / 2 + i * bw / 9 + 1, by + 10, 0xff4a3e5a);
+    var side = AtlasConfig.plate();
+    if (side == AtlasOptions.Plate.OFF) {
+      g.text(font, TC.s("Off"), cx + bw / 2 + 8, by + 1, DIM, false);
+      return;
+    }
+    int px0 = side == AtlasOptions.Plate.LEFT ? cx - bw / 2 - 4 - 28 : cx + bw / 2 + 4;
+    g.fill(px0 - 1, by - 1, px0 + 29, by + 11, 0xffb89878);
+    g.fill(px0, by, px0 + 28, by + 10, 0xff3a1424);
+    g.fill(px0 + 3, by + 3, px0 + 17, by + 7, 0xffd03a52);
+    g.fill(px0 + 19, by + 3, px0 + 25, by + 7, 0xffe3ad66);
   }
 
   // ------------------------------------------------------------------ input

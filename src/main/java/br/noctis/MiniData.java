@@ -9,21 +9,27 @@ import java.util.Map;
 /**
  * The baked structure miniatures of the world map (docs/ATLAS.md section 13): the reader of {@code assets/noctis/atlas/minis.bin} that
  * {@code tools/atlas_minis.py} writes. Pure data, no client imports, so a GameTest runs it. Each miniature is a grid of cells of {@code c} by {@code c}
- * blocks; a cell is up to four stacked runs (empty space, wall, roof, spire) (a top height in blocks above the plane the miniature stands on, a map colour id, a flag for a run
- * narrower than its cell: a spire). A run whose colour is {@link #GAP} is empty space under what is above it.
+ * blocks; a cell is up to {@link #MAX_RUNS} stacked runs (empty space, wall, roof, a thin wall or ridge or tower standing on them): a top height in blocks above the plane the miniature
+ * stands on, a map colour id, and the bounds of the run inside its cell (fifteenths of the cell, x0 x1 z0 z1), so a one block wall is drawn as a one block wall and not
+ * as a cell wide pillar. A run whose colour is {@link #GAP} is empty space under what is above it.
  */
 final class MiniData {
   private MiniData() {}
 
   static final int GAP = 63;
-  static final int MAX_RUNS = 4;
+  static final int MAX_RUNS = 6;
+  /** The widest miniature in cells (tools/atlas_minis.py MAX_COLS). */
+  static final int MAX_COLS = 24;
+  /** The bounds of a run that fills its cell. */
+  static final char FULL_BOX = (char) 0xf0f0;
+  static final int VERSION = 2;
 
   /**
    * One miniature. {@code start[k]} to {@code start[k + 1]} index the runs of cell {@code k} (cell {@code j * cols + i}) in {@code top} (heights, blocks), {@code color} (map
-   * colour id) and {@code narrow}. {@code anchorX} and {@code anchorZ} are blocks from the north west corner: the point the structure's rotation turns about. {@code ground} is the template
+   * colour id) and {@code box} (the bounds of the run in its cell, see {@link #x0}). {@code anchorX} and {@code anchorZ} are blocks from the north west corner: the point the structure's rotation turns about. {@code ground} is the template
    * layer the miniature stands on. {@code surface} is set when the server's height applies (the others stand on the relief).
    */
-  record Mini(String id, boolean surface, int c, int cols, int rows, int anchorX, int anchorZ, int ground, int[] start, byte[] top, byte[] color, boolean[] narrow, int maxHeight, int cells,
+  record Mini(String id, boolean surface, int c, int cols, int rows, int anchorX, int anchorZ, int ground, int[] start, byte[] top, byte[] color, char[] box, int maxHeight, int cells,
       int blockColor, int blockHeight, int slot) {
     /** Number of runs of a cell. */
     int runs(int cell) {
@@ -33,6 +39,28 @@ final class MiniData {
     /** Blocks of the long side. */
     int extent() {
       return Math.max(cols, rows) * c;
+    }
+
+    /** Bounds of a run inside its cell, in fifteenths of the cell: x0, x1, z0, z1 (a full run is 0, 15, 0, 15). */
+    static int x0(char b) {
+      return b & 15;
+    }
+
+    static int x1(char b) {
+      return b >> 4 & 15;
+    }
+
+    static int z0(char b) {
+      return b >> 8 & 15;
+    }
+
+    static int z1(char b) {
+      return b >> 12 & 15;
+    }
+
+    /** Whether a run fills its cell. */
+    static boolean full(char b) {
+      return b == FULL_BOX;
     }
 
     /** The height of a run in blocks. */
@@ -83,7 +111,7 @@ final class MiniData {
     try {
       if (data.length < 7 || b.get() != 'N' || b.get() != 'M' || b.get() != 'I' || b.get() != 'N') throw new IllegalArgumentException("magic");
       int version = b.get() & 255, count = b.getShort() & 0xffff;
-      if (version != 1) throw new IllegalArgumentException("version " + version);
+      if (version != VERSION) throw new IllegalArgumentException("version " + version);
       var map = new HashMap<String, Mini>();
       for (int n = 0; n < count; n++) {
         int len = b.get() & 255;
@@ -91,12 +119,12 @@ final class MiniData {
         b.get(raw);
         String id = new String(raw, StandardCharsets.US_ASCII);
         int flags = b.get() & 255, c = b.get() & 255, cols = b.get() & 255, rows = b.get() & 255, ax = b.getShort() & 0xffff, az = b.getShort() & 0xffff, g = b.getShort();
-        if (c < 1 || cols < 1 || rows < 1 || cols > 64 || rows > 64) throw new IllegalArgumentException("size of " + id);
+        if (c < 1 || cols < 1 || rows < 1 || cols > 64 || rows > 64 || c > 15) throw new IllegalArgumentException("size of " + id);
         int cells = cols * rows;
         int[] start = new int[cells + 1];
-        // the runs: at most three a cell
+        // the runs: at most MAX_RUNS a cell
         byte[] top = new byte[cells * MAX_RUNS], color = new byte[cells * MAX_RUNS];
-        boolean[] narrow = new boolean[cells * MAX_RUNS];
+        char[] box = new char[cells * MAX_RUNS];
         int k = 0, maxH = 0, filled = 0;
         var votes = new int[64];
         long hsum = 0;
@@ -106,11 +134,12 @@ final class MiniData {
           if (runs > MAX_RUNS) throw new IllegalArgumentException("runs of " + id);
           int last = 0;
           for (int r = 0; r < runs; r++) {
-            int h = b.get() & 255, cc = b.get() & 255;
+            int h = b.get() & 255, cc = b.get() & 255, bv = b.getShort() & 0xffff;
             if (h <= last) throw new IllegalArgumentException("height order of " + id);
+            if ((bv & 15) >= (bv >> 4 & 15) || (bv >> 8 & 15) >= (bv >> 12 & 15)) throw new IllegalArgumentException("bounds of " + id);
             top[k] = (byte) h;
             color[k] = (byte) (cc & 63);
-            narrow[k] = (cc & 0x80) != 0;
+            box[k] = (char) bv;
             last = h;
             k++;
           }
@@ -129,7 +158,7 @@ final class MiniData {
           best = i;
         }
         int mean = filled == 0 ? 2 : (int) Math.max(2, hsum / filled);
-        map.put(id, new Mini(id, (flags & 1) != 0, c, cols, rows, ax, az, g, start, java.util.Arrays.copyOf(top, k), java.util.Arrays.copyOf(color, k), java.util.Arrays.copyOf(narrow, k), maxH, filled, best, mean, n));
+        map.put(id, new Mini(id, (flags & 1) != 0, c, cols, rows, ax, az, g, start, java.util.Arrays.copyOf(top, k), java.util.Arrays.copyOf(color, k), java.util.Arrays.copyOf(box, k), maxH, filled, best, mean, n));
       }
       if (b.hasRemaining()) throw new IllegalArgumentException("trailing bytes");
       return new Library(map);

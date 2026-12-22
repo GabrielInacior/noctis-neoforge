@@ -256,9 +256,13 @@ final class AtlasNet {
     }
   }
 
-  /** What the player asks: to track or stop tracking a Nemesis, to follow a quest, or the full list of places again. */
+  /**
+   * What the player asks: to track or stop tracking a Nemesis, to follow a quest, the full list of places again, or to set a preference the server must honour
+   * ({@code PREF}: {@code id} names it, {@code x} is 0 or 1; the only one is {@link #PREF_DEATH}, whether to make a waypoint where the player falls).
+   */
   record Act(int action, String id, int dim, int x, int z) implements CustomPacketPayload {
-    static final int TRACK = 2, UNTRACK = 3, SITES = 4, FOLLOW = 5;
+    static final int TRACK = 2, UNTRACK = 3, SITES = 4, FOLLOW = 5, PREF = 6;
+    static final String PREF_DEATH = "death";
     static final Type<Act> TYPE = tid("atlas_act");
     static final StreamCodec<ByteBuf, Act> CODEC =
         StreamCodec.composite(
@@ -269,7 +273,7 @@ final class AtlasNet {
     }
   }
 
-  /** Called by the Ledger registrar (network version "17"): one registrar for the whole mod. */
+  /** Called by the Ledger registrar (network version "19"): one registrar for the whole mod. */
   static void register(net.neoforged.neoforge.network.registration.PayloadRegistrar r) {
     r.playToClient(State.TYPE, State.CODEC).playToClient(Sites.TYPE, Sites.CODEC).playToClient(Found.TYPE, Found.CODEC).playToClient(MarkList.TYPE, MarkList.CODEC).playToServer(Act.TYPE, Act.CODEC, (msg, ctx) -> {
       if (ctx.player() instanceof ServerPlayer p) AtlasServer.act(p, msg);

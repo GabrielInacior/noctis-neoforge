@@ -29,6 +29,12 @@ public final class AtlasMod {
   /** Opens the options of the compass and the map; no default key, so it never takes one from the player. */
   static final KeyMapping OPTIONS = new KeyMapping("key.noctis.atlas_options", GLFW.GLFW_KEY_UNKNOWN, NoctisClient.CATEGORY);
 
+  /** Stops following the quest the HUD focuses on, or (when none is followed) follows the first live quest, from the world; no default key. */
+  static final KeyMapping FOLLOW = new KeyMapping("key.noctis.follow_quest", GLFW.GLFW_KEY_UNKNOWN, NoctisClient.CATEGORY);
+
+  /** The death-mark setting the server last heard (see {@link #prefs}); -1 until it was sent in this session. */
+  private static int sentDeathMark = -1;
+
   public AtlasMod(IEventBus bus, ModContainer container) {
     container.registerConfig(ModConfig.Type.CLIENT, AtlasConfig.SPEC, "noctis-atlas.toml");
     container.registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class, (mod, parent) -> new AtlasOptionsScreen(parent));
@@ -47,6 +53,33 @@ public final class AtlasMod {
     e.register(MAP);
     e.register(MARK);
     e.register(OPTIONS);
+    e.register(FOLLOW);
+  }
+
+  /**
+   * Tells the server the settings it must honour (the death mark): at the first tick of a session and whenever the player changes them. One packet per change.
+   * Returns whether a packet went out.
+   */
+  static boolean prefs(Minecraft mc) {
+    if (mc.player == null || mc.getConnection() == null) return false;
+    int now = AtlasConfig.deathMark() ? 1 : 0;
+    if (now == sentDeathMark) return false;
+    sentDeathMark = now;
+    AtlasClient.ask(new AtlasNet.Act(AtlasNet.Act.PREF, AtlasNet.Act.PREF_DEATH, 0, now, 0));
+    return true;
+  }
+
+  private static void follow(Minecraft mc) {
+    var st = AtlasClient.state;
+    var t = AtlasOptions.followTarget(st);
+    if (t == null) {
+      mc.player.sendOverlayMessage(T.tr("You have no quests to follow."));
+      return;
+    }
+    Component title = Component.empty();
+    for (var q : st.quests()) if (q.id().equals(t[0])) title = q.title();
+    AtlasClient.ask(new AtlasNet.Act(AtlasNet.Act.FOLLOW, t[0], 0, 0, 0));
+    mc.player.sendOverlayMessage(t[1].equals("stop") ? T.tr("Stopped following %s", title) : T.tr("Following %s", title));
   }
 
   /** A small button on the pause menu (top right, clear of the menu's own buttons) that opens the options of the compass and the map. */
@@ -59,6 +92,7 @@ public final class AtlasMod {
   }
 
   static void layers(RegisterGuiLayersEvent e) {
+    CompassHud.selfCheck();
     e.registerAboveAll(Identifier.fromNamespaceAndPath("noctis", "atlas_compass"), CompassHud::draw);
     e.registerAboveAll(Identifier.fromNamespaceAndPath("noctis", "atlas_world_marks"), WorldMarks::draw);
   }
@@ -75,12 +109,18 @@ public final class AtlasMod {
   static void out(ClientPlayerNetworkEvent.LoggingOut e) {
     CompassHud.reset();
     WorldMarks.reset();
+    sentDeathMark = -1;
     if (MapScreen.resident()) MapScreen.idle(Long.MAX_VALUE);
   }
 
   static void tick(ClientTickEvent.Post e) {
     var mc = Minecraft.getInstance();
     if (mc.level != null) MapScreen.idle(mc.level.getGameTime());
+    prefs(mc);
+    while (FOLLOW.consumeClick()) {
+      if (mc.player == null || mc.level == null || mc.screen != null) continue;
+      follow(mc);
+    }
     while (MAP.consumeClick()) {
       if (mc.player == null || mc.level == null || mc.screen != null) continue;
       if (Atlas.dim(mc.level) >= Atlas.HALL) mc.player.sendOverlayMessage(T.tr("The Hall of Oaths is on no map."));

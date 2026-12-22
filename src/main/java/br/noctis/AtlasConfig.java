@@ -37,6 +37,12 @@ final class AtlasConfig {
       B.comment("Distance under the compass markers: OFF, FOCUS (only the followed quest, the default) or ALL (every marker).").defineEnum("compassDistances", AtlasOptions.Distances.FOCUS);
 
   static final ModConfigSpec.BooleanValue COMPASS_QUESTS = B.comment("Show quest places on the compass.").define("compassQuests", true);
+  static final ModConfigSpec.EnumValue<AtlasOptions.Plate> POWER_PLATE =
+      B.comment("Where the pact's power plate (energy and the selected art) is drawn: LEFT of the hotbar (the default), RIGHT of it, or OFF. The shapeshift timer stays either way.").defineEnum("powerPlate", AtlasOptions.Plate.LEFT);
+
+  static final ModConfigSpec.BooleanValue DEATH_MARK =
+      B.comment("Put a waypoint where you fall. The server honours it: with this off no death waypoint is made (the setting is sent to the server when you join and when you change it).").define("deathMark", true);
+
   static final ModConfigSpec.BooleanValue COMPASS_PLACES = B.comment("Show the nearest discovered places on the compass.").define("compassPlaces", true);
   static final ModConfigSpec.BooleanValue COMPASS_NEMESIS = B.comment("Show the tracked Nemesis on the compass.").define("compassNemesis", true);
   static final ModConfigSpec.BooleanValue COMPASS_MARKS = B.comment("Show your waypoints on the compass.").define("compassWaypoints", true);
@@ -221,6 +227,14 @@ final class AtlasConfig {
 
   static boolean dot() {
     return get(COMPASS_DOT, false);
+  }
+
+  static AtlasOptions.Plate plate() {
+    return get(POWER_PLATE, AtlasOptions.Plate.LEFT);
+  }
+
+  static boolean deathMark() {
+    return get(DEATH_MARK, true);
   }
 
   static AtlasOptions.Side bloodLevel() {

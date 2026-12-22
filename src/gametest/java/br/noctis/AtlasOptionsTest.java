@@ -12,6 +12,47 @@ final class AtlasOptionsTest {
     gates();
     fades();
     icons();
+    plate();
+    follow();
+    mapIcons();
+  }
+
+  private static void plate() {
+    check(AtlasConfig.POWER_PLATE.getDefault() == AtlasOptions.Plate.LEFT && AtlasConfig.DEATH_MARK.getDefault(), "The power plate stays left of the hotbar and the death mark is on by default");
+    // 640 wide: the hotbar spans 229..411; the plate is 56 wide
+    check(AtlasOptions.plateX(640, AtlasOptions.Plate.LEFT, 0, 0, false) == 169, "Left: right against the hotbar when the offhand slot is empty");
+    check(AtlasOptions.plateX(640, AtlasOptions.Plate.LEFT, 30, 0, false) == 139, "Left: past the offhand slot of a right-handed player");
+    check(AtlasOptions.plateX(640, AtlasOptions.Plate.RIGHT, 30, 24, false) == 441, "Right: past the attack indicator of a right-handed player");
+    check(AtlasOptions.plateX(640, AtlasOptions.Plate.RIGHT, 30, 0, true) == 447, "Right: past the offhand slot of a left-handed player");
+    check(AtlasOptions.plateX(300, AtlasOptions.Plate.LEFT, 30, 0, false) == -1 && AtlasOptions.plateX(300, AtlasOptions.Plate.RIGHT, 30, 24, false) == -1, "A narrow window has no room beside the hotbar: the plate moves up");
+    for (int w = 200; w < 1000; w += 7)
+      for (var side : new AtlasOptions.Plate[] {AtlasOptions.Plate.LEFT, AtlasOptions.Plate.RIGHT}) {
+        int x = AtlasOptions.plateX(w, side, 30, 24, false);
+        check(x == -1 || x >= 3 && x + 56 <= w - 3, "The plate is on the screen at width " + w + " " + side);
+      }
+  }
+
+  private static void follow() {
+    var none = AtlasNet.State.none();
+    check(AtlasOptions.followTarget(none) == null, "Nothing to follow, nothing to do");
+    var two = new AtlasNet.State(java.util.List.of(), java.util.List.of(new AtlasNet.Info("a", 1), new AtlasNet.Info("b", 2)), "", java.util.List.of());
+    var t = AtlasOptions.followTarget(two);
+    check(t != null && t[0].equals("a") && t[1].equals("start"), "With none followed the key follows the first live quest");
+    var one = new AtlasNet.State(java.util.List.of("b", "a"), two.quests(), "", java.util.List.of());
+    t = AtlasOptions.followTarget(one);
+    check(t != null && t[0].equals("b") && t[1].equals("stop"), "With some followed the key stops following the focused one (the first)");
+  }
+
+  private static void mapIcons() {
+    var cathedral = Atlas.place(Atlas.type("noctis", "blood_cathedral"));
+    var mine = Atlas.place(Atlas.type("noctis", "silver_mine"));
+    var town = Atlas.place(Atlas.type("noctis", "vesper_town"));
+    check(Atlas.mapIconFor(cathedral, 0) == Atlas.V_CATHEDRAL && Atlas.art(Atlas.V_CATHEDRAL) == Atlas.A_CATHEDRAL, "A cathedral has its own picture on the map");
+    check(Atlas.mapIconFor(mine, -1) == Atlas.V_MINE && Atlas.art(Atlas.V_MINE) == Atlas.A_MINE, "A mine has its own picture on the map");
+    check(Atlas.mapIconFor(town, 0) == Atlas.iconFor(town, 0), "Other places keep the icon of their kind");
+    check(Atlas.iconFor(cathedral, 0) < Atlas.I_COUNT && Atlas.iconFor(mine, -1) < Atlas.I_COUNT, "The compass keeps icons that have a cell on its sheet");
+    check(Atlas.V_CATHEDRAL >= Atlas.I_COUNT && Atlas.V_MINE >= Atlas.I_COUNT, "The map-only icons cannot be mistaken for a compass icon");
+    check(Atlas.A_CATHEDRAL < Atlas.A_COUNT && Atlas.A_MINE < Atlas.A_COUNT && Atlas.A_FLAG < Atlas.A_COUNT && Atlas.A_LAYERS < Atlas.A_COUNT && Atlas.A_SEARCH < Atlas.A_COUNT, "Every picture is a cell of the sheet");
   }
 
   private static void defaults() {

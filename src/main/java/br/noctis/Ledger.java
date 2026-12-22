@@ -74,7 +74,7 @@ record Ledger(
   }
 
   static void register(RegisterPayloadHandlersEvent e) {
-    var r = e.registrar("18");
+    var r = e.registrar("19");
     DialogueNet.register(r);
     NemesisNet.register(r);
     RealmNet.register(r);

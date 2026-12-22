@@ -40,6 +40,10 @@
      "Drop a waypoint where you stand (in the world and on the map)"
     ],
     [
+     "Unbound",
+     "Follow or stop following the quest the HUD shows (bind it in Controls: *Follow or stop following the quest*). With none followed it follows the first live quest."
+    ],
+    [
      "=`V`",
      "Transform into your bound form"
     ],

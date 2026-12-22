@@ -15,9 +15,12 @@ c by c blocks (c chosen so the long side is at most 18 cells) and every cell bec
 
   * the BODY, up to the cap, in the colour of the outside walls (the vertical faces that touch the open air, found by flooding the air from outside);
   * the CAP (a roof, a battlement, a dome) in the colour of what is seen from above, one to four blocks thick, when it differs from the wall;
-  * a SPIRE, narrower than the cell, when a thin tall part (a tower roof, a steeple) stands well over the rest of the cell.
+  * LAYERS: what rises over the rest of the cell (a one block wall, a ridge, a tower on a roof, a steeple) is a layer of its own that keeps its own
+    footprint (the bounds of the blocks that stand there), so a thin wall stays a thin wall; open air under a floor, a bridge or a lintel is a GAP run.
 
-Heights are the highest block of the cell (max pooling), so towers and spires keep their height. Colours are ids of the vanilla map colour table
+A cell is stacked from at most three layers of nested footprints (the base up to the 40th percentile of the heights of what stands in it, then what rises
+above it, then what rises above that); the top of the last layer is the highest block of the cell, so towers and spires keep their height; a soft knee
+keeps a tall town from becoming a slab (heights above 0.6 of the footprint rise at 0.55). Colours are ids of the vanilla map colour table
 (net.minecraft.world.level.material.MapColor, 0 to 63), the same table the terrain of the map uses, so a stone keep and a grass field are the colours
 the player already reads on the relief. A block of this mod takes the map colour nearest to the mean colour of its texture.
 
@@ -25,15 +28,17 @@ Vanilla structures (villages, an outpost, a mansion, a pyramid ...) have no temp
 one per type, and baked by the same rules.
 
 The file (assets/noctis/atlas/minis.bin), little endian:
-    "NMIN", u8 version (1), u16 count, then per miniature
+    "NMIN", u8 version (2), u16 count, then per miniature
     u8 length + id ("noctis:vesper_castle"), u8 flags (bit 0: stands on the surface at the height the server sends; clear: an entrance that
     stands on the relief), u8 c (blocks per cell), u8 cols, u8 rows, u16 anchor x, u16 anchor z (blocks from the north west corner of the body:
     the centre of the start piece, the point the structure's rotation turns about), s16 ground layer G (template y of the floor the miniature stands on,
     its top face is the plane y = 0 of the miniature), then cols * rows cells in the order z then x: u8 runs (0 to 3), then per run u8 top height
-    (blocks above the plane) and u8 colour | 0x80 when the run is narrower than its cell (a spire).
+    (blocks above the plane), u8 colour (0 to 63; 63 is a gap) and u16 bounds of the run inside its cell, in fifteenths of the cell: x0, x1, z0, z1, four bits
+    each (a run that fills its cell is 0, 15, 0, 15). Up to six runs a cell.
 """
 import argparse
 import json
+import math
 import re
 import struct
 import sys
@@ -49,10 +54,10 @@ STRUCT = RES / 'data/noctis/structure'
 WORLDGEN = RES / 'data/noctis/worldgen/structure'
 OUT = RES / 'assets/noctis/atlas/minis.bin'
 COLORS = HERE / 'atlas_blockcolors.json'
-MAX_COLS = 18          # cells on the long side
+MAX_COLS = 24          # cells on the long side
 MAX_H = 120            # tallest run, in blocks
 MAX_BYTES = 600 * 1024  # the file must stay under this
-VERSION = 1
+VERSION = 2
 
 
 # ------------------------------------------------------------------ colours
@@ -306,14 +311,76 @@ def load_body(sid):
 # ------------------------------------------------------------------ the reduction
 
 GAP = 63  # the colour id of a run that is not drawn: the empty space under a floor, a bridge or a lintel
+FULL = (0, 15, 0, 15)   # the bounds of a run that fills its cell: x0, x1, z0, z1 in fifteenths of the cell (the run is drawn between them)
 
 
-def reduce_body(grid, names, ground, anchor, c=None, scale=1, min_h=2):
-    """The cells of a miniature from a block grid. Returns (c, cols, rows, anchor, G, cells) where cells[j][i] is a list of (height, colour, narrow).
+def bounds_of(mask, c):
+    """The bounding box of the True cells of a c by c mask (axis 0 is x, axis 1 is z) as four fifteenths of the cell: x0, x1, z0, z1 (x1 and z1 exclusive)."""
+    xs = np.where(mask.any(axis=1))[0]
+    zs = np.where(mask.any(axis=0))[0]
+    x0, x1, z0, z1 = int(xs[0]), int(xs[-1]) + 1, int(zs[0]), int(zs[-1]) + 1
+    q = lambda v: int(round(v * 15.0 / c))
+    bx0, bx1, bz0, bz1 = q(x0), q(x1), q(z0), q(z1)
+    if bx1 <= bx0:
+        bx1 = min(15, bx0 + 1)
+        bx0 = bx1 - 1
+    if bz1 <= bz0:
+        bz1 = min(15, bz0 + 1)
+        bz0 = bz1 - 1
+    return (bx0, bx1, bz0, bz1)
+
+
+def span(b):
+    """(width, depth) of bounds in fifteenths."""
+    return b[1] - b[0], b[3] - b[2]
+
+
+def layers_of(h, c):
+    """The stacked layers of one cell, nested footprints, from a c by c array of heights (0 where nothing stands): a list of (floor, top, bounds, mask).
+
+    The base layer covers everything that stands, up to the 40th percentile of the heights; what rises above it is the next layer, drawn only where it stands
+    (so a one block wall, a ridge, a tower on a roof keeps its own thin footprint instead of fattening to the cell); a layer that would cover nearly the same
+    ground as the one under it is joined to it. At most three layers."""
+    occ = h > 0
+    out = []
+    floor = 0
+    mask = occ
+    while mask.any() and len(out) < 3:
+        hs = np.sort(h[mask])
+        top = int(hs[int(0.4 * (len(hs) - 1))])
+        top = max(top, floor + 1)
+        nxt = mask & (h > top)
+        if nxt.any() and (len(out) == 2 or int(h[nxt].max()) - top < 2):
+            top = int(h[mask].max())    # the last layer, or a rise of one block: absorbed
+            nxt = np.zeros_like(mask)
+        if nxt.any():
+            bm, bn = bounds_of(mask, c), bounds_of(nxt, c)
+            wm, dm = span(bm)
+            wn, dn = span(bn)
+            if nxt.sum() >= 0.6 * mask.sum() and wn >= 0.8 * wm and dn >= 0.8 * dm:
+                top = int(h[mask].max())    # nearly the same ground: one layer
+                nxt = np.zeros_like(mask)
+        out.append((floor, top, bounds_of(mask, c), mask))
+        if not nxt.any():
+            break
+        floor = top
+        mask = nxt
+    return out
+
+
+def knee(h, ext, k=0.6, slope=0.55):
+    """Soft cap of the heights: up to k of the footprint they are as built, above it they rise slowly (a town of towers keeps its skyline and stops being a slab)."""
+    lim = k * ext
+    return h if h <= lim else lim + (h - lim) * slope
+
+
+def reduce_body(grid, names, ground, anchor, c=None, scale=1, min_h=2, max_cols=None, tall_ok=False):
+    """The cells of a miniature from a block grid. Returns (c, cols, rows, anchor, G, cells) where cells[j][i] is a list of (height, colour, bounds).
 
     {@code scale} blocks of the world stand for one block of the grid (the hand-made generic miniatures are drawn small and scaled up), so the cells are
     {@code c * scale} blocks wide and the heights are multiplied by 0.8 of the scale."""
     from scipy import ndimage
+    max_cols = max_cols or MAX_COLS
     sx, sy, sz = grid.shape
     solid_of = np.array([False] + [is_solid(n) for n in names])
     col_of = np.array([0] + [block_color(n) for n in names], dtype=np.int32)
@@ -321,7 +388,7 @@ def reduce_body(grid, names, ground, anchor, c=None, scale=1, min_h=2):
     colr = col_of[grid + 1]
     if c is None:
         c = 1
-        while (max(sx, sz) + c - 1) // c > MAX_COLS:
+        while (max(sx, sz) + c - 1) // c > max_cols:
             c += 1
     cols, rows = (sx + c - 1) // c, (sz + c - 1) // c
     G = ground
@@ -345,11 +412,11 @@ def reduce_body(grid, names, ground, anchor, c=None, scale=1, min_h=2):
     side &= solid
     ys = np.arange(sy)[None, :, None]
     top = np.max(np.where(solid, ys, -1), axis=1)  # top block y of each column, -1 when none
-    above = solid & (ys > G)
-    bottom = np.min(np.where(above, ys, 10 ** 6), axis=1)  # lowest solid block above the ground layer
     H = np.where(top > G, top - G, 0)
     topcol = np.zeros((sx, sz), dtype=np.int32)
     thick = np.zeros((sx, sz), dtype=np.int32)
+    vtop = np.full((sx, sz), -1, dtype=np.int32)    # lowest block of the topmost solid stretch of a column whose underside is open air, -1 when it is not
+    vsup = np.zeros((sx, sz), dtype=np.int32)       # the highest solid block under that open air (G when there is none)
     for x in range(sx):
         for z in range(sz):
             t = top[x, z]
@@ -361,47 +428,83 @@ def reduce_body(grid, names, ground, anchor, c=None, scale=1, min_h=2):
             while t - k > G and solid[x, t - k, z] and colr[x, t - k, z] == col:
                 k += 1
             thick[x, z] = k
+            tb = t
+            while tb - 1 > G and solid[x, tb - 1, z]:
+                tb -= 1
+            if tb - 1 > G and outside[x, tb - 1, z]:
+                u = tb - 1
+                while u > G and outside[x, u, z]:
+                    u -= 1
+                if tb - u - 1 >= 2:
+                    vtop[x, z] = tb
+                    vsup[x, z] = max(u, G)
     hs = 0.8 * scale if scale > 1 else 1.0
+    ext_blocks = max(cols, rows) * c * max(1, scale)
+    # the cells are c by c, but the grid is cut to whole cells: pad the arrays so every cell is a full c by c window
+    pw, pd = cols * c - sx, rows * c - sz
+    Hp = np.pad(H, ((0, pw), (0, pd)))
+    TCp = np.pad(topcol, ((0, pw), (0, pd)))
+    TKp = np.pad(thick, ((0, pw), (0, pd)))
+    VTp = np.pad(vtop, ((0, pw), (0, pd)), constant_values=-1)
+    VSp = np.pad(vsup, ((0, pw), (0, pd)))
     cells = []
     for j in range(rows):
         row = []
         for i in range(cols):
-            x0, x1, z0, z1 = i * c, min(sx, (i + 1) * c), j * c, min(sz, (j + 1) * c)
-            h = H[x0:x1, z0:z1]
-            hmax = int(h.max()) if h.size else 0
+            x0, x1, z0, z1 = i * c, (i + 1) * c, j * c, (j + 1) * c
+            h = Hp[x0:x1, z0:z1]
+            hmax = int(h.max())
             if hmax < min_h:
                 row.append([])
                 continue
-            hh = h[h > 0]
-            hbody = int(np.median(hh))
-            tc = topcol[x0:x1, z0:z1]
-            tk = thick[x0:x1, z0:z1]
-            # the roof colour: what the tall part of the cell shows from above
-            tall = h >= max(1, hmax - 3)
-            cap_col = int(np.bincount(tc[tall].ravel(), minlength=64).argmax())
-            cap_t = int(max(1, min(4, round(float(tk[tall & (tc == cap_col)].mean()))))) if (tall & (tc == cap_col)).any() else 1
-            # the wall colour: the outside vertical faces in the lower part of the cell
+            tc = TCp[x0:x1, z0:z1]
+            tk = TKp[x0:x1, z0:z1]
             ytop = G + max(2, int(hmax * 0.6))
-            sd = side[x0:x1, G + 1:ytop + 1, z0:z1]
-            cc = colr[x0:x1, G + 1:ytop + 1, z0:z1]
-            wall_col = int(np.bincount(cc[sd].ravel(), minlength=64).argmax()) if sd.any() else cap_col
+            sd = side[x0:min(sx, x1), G + 1:ytop + 1, z0:min(sz, z1)]
+            cc = colr[x0:min(sx, x1), G + 1:ytop + 1, z0:min(sz, z1)]
+            wall_col = int(np.bincount(cc[sd].ravel(), minlength=64).argmax()) if sd.any() else 0
             runs = []
-            # empty space under the cell (a floor on stilts, a bridge): the lowest solid block of the cell
-            gap = int(bottom[x0:x1, z0:z1][h > 0].min()) - G - 1
-            if gap >= 2:
-                runs.append((gap, GAP, False))
-            spire = hmax - hbody >= 6 and (h >= hbody + 3).sum() * 3 < h.size
-            hb = hbody if spire else hmax
-            lo = gap if gap >= 2 else 0
-            if hb - cap_t >= lo + 1 and wall_col != cap_col:
-                runs.append((hb - cap_t, wall_col, False))
-                runs.append((hb, cap_col, False))
-            else:
-                runs.append((hb, cap_col if hb <= cap_t else wall_col if wall_col != 0 else cap_col, False))
-            if spire:
-                runs.append((hmax, cap_col, True))
-            row.append([(max(1, min(MAX_H, int(round(r[0] * hs)))), r[1], r[2]) for r in runs])
+            # open air under what stands in most of the cell (a floor on stilts, a bridge, the opening of an arch, a lintel): a support, the gap, then the rest
+            vt = VTp[x0:x1, z0:z1]
+            vs = VSp[x0:x1, z0:z1]
+            vm = (vt >= 0) & (h > 0)
+            gap = 0
+            if vm.any() and vm.sum() * 2 >= (h > 0).sum():
+                sup = int(np.median(vs[vm])) - G
+                gtop = int(np.median(vt[vm])) - G - 1
+                if gtop - sup >= 2 and gtop < hmax:
+                    gap = gtop
+                    if sup > 0:
+                        runs.append((sup, wall_col if wall_col else int(np.bincount(tc[h > 0].ravel(), minlength=64).argmax()), FULL))
+                    runs.append((gap, GAP, FULL))
+            lays = layers_of(h, c)
+            for li, (lo, hi, bnd, mask) in enumerate(lays):
+                lo = max(lo, gap)
+                if hi <= lo:
+                    continue
+                tcm = tc[mask & (h >= hi - 1)]
+                cap_col = int(np.bincount(tcm.ravel(), minlength=64).argmax()) if tcm.size else 0
+                sel = mask & (h >= hi - 1) & (tc == cap_col)
+                cap_t = int(max(1, min(4, round(float(tk[sel].mean()))))) if sel.any() else 1
+                wc = wall_col if wall_col else cap_col
+                last = li == len(lays) - 1
+                tall_layer = hi - lo >= (8 if last and li > 0 else 5)
+                if li == 0 or tall_layer:
+                    # wall up to the cap, then the cap (the roof, the battlement, the dome): two colours only when the layer is tall enough to show both
+                    if wc != cap_col and hi - cap_t >= lo + 1 and (hi - lo) >= 3:
+                        runs.append((hi - cap_t, wc, bnd))
+                        runs.append((hi, cap_col, bnd))
+                    else:
+                        runs.append((hi, cap_col if hi - lo <= cap_t else wc, bnd))
+                else:
+                    runs.append((hi, cap_col, bnd))
+            row.append(runs)
         cells.append(row)
+    # the soft cap of the heights, then the scaling to the world
+    for row in cells:
+        for ci, cell in enumerate(row):
+            row[ci] = [(r[0] * hs if tall_ok else knee(r[0] * hs, ext_blocks), r[1], r[2]) for r in cell]
+    cells = [[[(max(1, min(MAX_H, int(round(r[0])))), r[1], r[2]) for r in cell] for cell in row] for row in cells]
     cells = despeckle(cells, cols, rows, min_h)
     # strictly rising tops after the scaling
     for row in cells:
@@ -481,6 +584,27 @@ class Canvas:
             self.box(x0 + k, y + k, z0 + k, x1 - k, y + k + 1, z1 - k, name)
             k += 1
 
+    def disc(self, cx, cz, r, y0, y1, name, hollow=False):
+        """A round slab of radius r (half blocks allowed) centred on the block (cx, cz), from y0 up to y1 (exclusive)."""
+        w, h, d = self.size
+        nid = self._id(name)
+        for x in range(w):
+            for z in range(d):
+                dd = (x + 0.5 - cx - 0.5) ** 2 + (z + 0.5 - cz - 0.5) ** 2
+                if dd <= r * r and not (hollow and dd <= (r - 1.2) ** 2):
+                    self.grid[x, max(0, y0):min(h, y1), z] = nid
+
+    def dome(self, cx, cz, r, y, name, hollow=True):
+        """A half sphere: a disc of radius r at y, one block smaller for every block up (the walls are one block thick when hollow)."""
+        k = 0
+        while r - k * 0.9 >= 0.8:
+            rr = math.sqrt(max(0.0, r * r - (k * 1.0) ** 2))
+            self.disc(cx, cz, rr, y + k, y + k + 1, name, hollow=hollow and k < r - 1)
+            k += 1
+
+    def pole(self, x, z, y0, y1, name):
+        self.box(x, y0, z, x + 1, y1, z + 1, name)
+
 
 def house(cv, x, z, w, d, hgt, wall, roof, base, along='x'):
     cv.box(x, 0, z, x + w, 1, z + d, base)
@@ -488,33 +612,207 @@ def house(cv, x, z, w, d, hgt, wall, roof, base, along='x'):
     cv.gable(x, z, x + w, z + d, 1 + hgt, roof, along)
 
 
-def village(wall, roof, base, tower_roof, flat=False, water='water'):
-    """Six small houses round a square with a well and a church tower, on a cross of paths; 18 by 18 canvas blocks."""
-    cv = Canvas(18, 12, 18, 3)
-    cv.box(0, 0, 8, 18, 1, 10, 'dirt_path')
-    cv.box(8, 0, 0, 10, 1, 18, 'dirt_path')
-    for (x, z, w, d, h, al) in [(1, 1, 5, 4, 2, 'x'), (11, 1, 5, 4, 2, 'x'), (1, 13, 4, 4, 2, 'z'), (6, 12, 5, 5, 2, 'x'), (12, 12, 5, 4, 2, 'x'), (2, 6, 3, 3, 2, 'z')]:
-        if flat:
-            cv.box(x, 0, z, x + w, 1, z + d, base)
-            cv.hollow(x, 1, z, x + w, 1 + h, z + d, wall)
-            cv.box(x, 1 + h, z, x + w, 2 + h, z + d, roof)
-        else:
-            house(cv, x, z, w, d, h, wall, roof, base, al)
-    cv.box(12, 0, 7, 15, 2, 10, base)       # the well
-    cv.box(13, 2, 8, 14, 3, 9, water)
-    cv.hollow(6, 1, 6, 9, 8, 9, wall)       # the church tower
-    cv.pyramid(6, 6, 9, 9, 8, tower_roof)
+def flat_house(cv, x, z, w, d, hgt, wall, roof, base, lip=0):
+    """A flat roofed house (desert, savanna): walls and a slab roof that may overhang by {@code lip} blocks."""
+    cv.box(x, 0, z, x + w, 1, z + d, base)
+    cv.hollow(x, 1, z, x + w, 1 + hgt, z + d, wall)
+    cv.box(x - lip, 1 + hgt, z - lip, x + w + lip, 2 + hgt, z + d + lip, roof)
+
+
+def plot(cv, x, z, w, d, soil='farmland', edge='oak_planks', water=True):
+    """A farm plot: a low bed with a rim, a water strip down the middle."""
+    cv.box(x, 0, z, x + w, 1, z + d, edge)
+    cv.box(x + 1, 0, z + 1, x + w - 1, 1, z + d - 1, soil)
+    if water:
+        cv.box(x + w // 2, 0, z + 1, x + w // 2 + 1, 1, z + d - 1, 'dirt_path')
+
+
+def well(cv, x, z, base, water='water', pit=False):
+    if pit:
+        cv.box(x, 0, z, x + 3, 1, z + 3, base)
+        cv.box(x + 1, 0, z + 1, x + 2, 1, z + 2, water)
+        return
+    cv.box(x, 0, z, x + 3, 2, z + 3, base)
+    cv.box(x + 1, 2, z + 1, x + 2, 3, z + 2, water)
+    for (dx, dz) in ((0, 0), (2, 0), (0, 2), (2, 2)):
+        cv.pole(x + dx, z + dz, 2, 5, 'oak_log')
+    cv.box(x, 5, z, x + 3, 6, z + 3, 'oak_planks')
+
+
+def church(cv, x, z, wall, roof, base):
+    """A nave with a gable and a square bell tower with a pyramid roof at one end."""
+    cv.box(x, 0, z, x + 5, 1, z + 9, base)
+    cv.hollow(x, 1, z + 4, x + 5, 4, z + 9, wall)
+    cv.gable(x, z + 4, x + 5, z + 9, 4, roof, 'z')
+    cv.hollow(x, 1, z, x + 4, 9, z + 4, wall)
+    cv.pyramid(x, z, x + 4, z + 4, 9, roof)
+
+
+def village_plains():
+    """A cross of paths, gabled oak houses, a church with a tall tower, a well in the square and two farm plots."""
+    cv = Canvas(24, 14, 24, 2)
+    cv.box(0, 0, 11, 24, 1, 13, 'dirt_path')
+    cv.box(11, 0, 0, 13, 1, 24, 'dirt_path')
+    house(cv, 1, 2, 6, 5, 3, 'oak_planks', 'spruce_planks', 'cobblestone', 'x')
+    house(cv, 15, 1, 6, 6, 3, 'oak_planks', 'spruce_planks', 'cobblestone', 'z')
+    house(cv, 3, 15, 6, 5, 2, 'cobblestone', 'spruce_planks', 'cobblestone', 'x')
+    church(cv, 15, 14, 'cobblestone', 'cobblestone', 'cobblestone')
+    plot(cv, 1, 8, 8, 3, 'grass_block')
+    plot(cv, 14, 8, 8, 3, 'grass_block')
+    well(cv, 9, 9, 'cobblestone')
     return cv
+
+
+def village_desert():
+    """A dense huddle of flat roofed sandstone houses of different heights round a plaza with a pit well and a tall bell house."""
+    cv = Canvas(22, 14, 22, 2)
+    cv.box(0, 0, 0, 22, 1, 22, 'sandstone')
+    rows = [(1, 1, 5, 5, 2, 'cut_sandstone'), (7, 1, 4, 4, 3, 'smooth_sandstone'), (13, 2, 6, 5, 2, 'cut_sandstone'), (1, 8, 4, 5, 3, 'cut_sandstone'),
+            (14, 10, 5, 4, 2, 'smooth_sandstone'), (2, 15, 5, 5, 2, 'smooth_sandstone'), (9, 16, 5, 4, 3, 'cut_sandstone'), (16, 16, 4, 5, 2, 'cut_sandstone')]
+    for (x, z, w, d, h, wall) in rows:
+        flat_house(cv, x, z, w, d, h, wall, 'smooth_sandstone', 'sandstone')
+    # the bell house: the tallest, a roof of orange terracotta over a narrow lantern
+    cv.hollow(7, 1, 7, 11, 10, 11, 'cut_sandstone')
+    cv.box(6, 10, 6, 12, 11, 12, 'orange_terracotta')
+    well(cv, 12, 8, 'sandstone', pit=True)
+    cv.box(4, 6, 6, 5, 7, 8, 'cut_sandstone')
+    return cv
+
+
+def village_savanna():
+    """Acacia houses with wide flat roofs that overhang like mushrooms, set round a long hall, with two granaries."""
+    cv = Canvas(24, 14, 24, 2)
+    cv.box(8, 0, 9, 16, 1, 15, 'coarse_dirt')
+    for (x, z, w, d, h) in [(1, 2, 5, 5, 3), (9, 1, 6, 5, 3), (18, 3, 5, 5, 3), (1, 14, 5, 6, 3), (18, 13, 5, 6, 3)]:
+        flat_house(cv, x, z, w, d, h, 'acacia_planks', 'acacia_planks', 'cobblestone', lip=1)
+    cv.hollow(8, 1, 15, 17, 4, 20, 'acacia_planks')      # the long hall
+    cv.box(7, 4, 14, 18, 5, 21, 'red_terracotta')
+    for (x, z) in ((5, 9), (19, 10)):                  # granaries on stilts
+        cv.box(x, 0, z, x + 1, 3, z + 1, 'dark_oak_planks')
+        cv.box(x + 2, 0, z, x + 3, 3, z + 1, 'dark_oak_planks')
+        cv.box(x - 1, 3, z - 1, x + 4, 5, z + 3, 'acacia_planks')
+        cv.box(x - 1, 5, z - 1, x + 4, 6, z + 3, 'orange_terracotta')
+    cv.box(11, 0, 6, 13, 2, 8, 'cobblestone')
+    return cv
+
+
+def village_taiga():
+    """Few houses with steep spruce roofs strung along a path that runs corner to corner, a mossy well and a log watchtower."""
+    cv = Canvas(24, 16, 24, 2)
+    for k in range(24):
+        cv.box(k, 0, max(0, min(22, k - 1)), min(24, k + 2), 1, max(0, min(22, k - 1)) + 2, 'coarse_dirt')
+    for (x, z, w, d, al) in [(1, 8, 6, 5, 'x'), (6, 1, 5, 6, 'z'), (14, 13, 6, 5, 'x'), (17, 5, 5, 5, 'z'), (3, 17, 5, 5, 'z')]:
+        cv.box(x, 0, z, x + w, 1, z + d, 'mossy_cobblestone')
+        cv.hollow(x, 1, z, x + w, 3, z + d, 'spruce_log' if (x + z) % 2 else 'spruce_planks')
+        cv.gable(x, z, x + w, z + d, 3, 'spruce_planks', al)
+        cv.gable(x + 1, z + 1, x + w - 1, z + d - 1, 5, 'spruce_log', al) if min(w, d) >= 5 else None
+    well(cv, 11, 8, 'mossy_cobblestone')
+    cv.box(10, 0, 17, 14, 1, 21, 'mossy_cobblestone')       # the watchtower
+    cv.hollow(11, 1, 18, 13, 11, 20, 'spruce_log')
+    cv.box(10, 11, 17, 14, 12, 21, 'spruce_planks')
+    cv.pyramid(10, 17, 14, 21, 12, 'spruce_planks')
+    return cv
+
+
+def village_snowy():
+    """Spruce houses under heavy snow roofs and a domed barn, round a frozen pond of packed ice, a lamp post at each corner."""
+    cv = Canvas(24, 14, 24, 2)
+    cv.disc(12, 12, 5, 0, 1, 'packed_ice')
+    cv.disc(12, 12, 3, 0, 1, 'blue_ice')
+    for (x, z, w, d, al) in [(1, 1, 7, 5, 'x'), (15, 1, 6, 6, 'z'), (1, 17, 6, 5, 'z'), (16, 16, 6, 6, 'x')]:
+        cv.box(x, 0, z, x + w, 1, z + d, 'packed_ice')
+        cv.hollow(x, 1, z, x + w, 3, z + d, 'spruce_planks')
+        cv.gable(x, z, x + w, z + d, 3, 'snow_block', al)
+    cv.dome(4, 11, 3.6, 0, 'snow_block')
+    for (x, z) in ((8, 8), (16, 8), (8, 16), (16, 16)):
+        cv.pole(x, z, 0, 4, 'spruce_log')
+        cv.box(x, 4, z, x + 1, 5, z + 1, 'snow_block')
+    cv.box(10, 0, 0, 14, 1, 24, 'snow_block')
+    return cv
+
+
+def portal_frame(cv, x, z, y=1, legs=(5, 5), top=True, bottom=False, name='obsidian', lintel='crying_obsidian', width=4, d=1):
+    """A portal frame standing in the x direction: two legs of the given heights, a lintel and a sill."""
+    cv.box(x, y, z, x + 1, y + legs[0], z + d, name)
+    cv.box(x + width - 1, y, z, x + width, y + legs[1], z + d, name)
+    if top:
+        cv.box(x, y + 4, z, x + width, y + 5, z + d, lintel)
+    if bottom:
+        cv.box(x + 1, y, z, x + width - 1, y + 1, z + d, name)
+
+
+def portals():
+    """The seven ruined portals, each with its own plan: id suffix -> Canvas."""
+    out = {}
+    # the plain one: an arch half fallen, the lintel lying in the rubble beside it
+    cv = Canvas(13, 9, 8, 1)
+    cv.box(0, 0, 0, 13, 1, 8, 'netherrack')
+    portal_frame(cv, 2, 2, legs=(5, 3), top=False)
+    cv.box(2, 5, 2, 5, 6, 4, 'crying_obsidian')
+    cv.box(8, 1, 4, 11, 2, 6, 'crying_obsidian')
+    cv.box(7, 1, 2, 9, 2, 3, 'obsidian')
+    out[''] = cv
+    # desert: swallowed by a dune, only the head of the frame and one leg show
+    cv = Canvas(15, 9, 11, 1)
+    cv.pyramid(0, 0, 15, 11, 0, 'sand')
+    cv.box(4, 4, 4, 6, 7, 6, 'obsidian')
+    cv.box(4, 6, 4, 10, 7, 6, 'crying_obsidian')
+    cv.box(9, 4, 4, 10, 6, 6, 'obsidian')
+    out['_desert'] = cv
+    # jungle: green with moss, the frame whole on one side, leaves and moss over the rubble
+    cv = Canvas(13, 9, 9, 1)
+    cv.box(0, 0, 0, 13, 1, 9, 'mossy_cobblestone')
+    portal_frame(cv, 3, 3, legs=(5, 2), top=False, bottom=False)
+    cv.box(3, 5, 3, 6, 6, 5, 'obsidian')
+    cv.box(0, 1, 1, 3, 3, 4, 'jungle_leaves')
+    cv.box(8, 1, 5, 12, 3, 8, 'jungle_leaves')
+    cv.box(4, 6, 3, 8, 7, 5, 'jungle_leaves')
+    out['_jungle'] = cv
+    # mountain: the frame stands whole on a stone ledge above a drop
+    cv = Canvas(12, 11, 9, 1)
+    cv.box(0, 0, 0, 12, 4, 6, 'stone')
+    cv.box(0, 0, 6, 12, 2, 9, 'gravel')
+    portal_frame(cv, 4, 2, y=4, legs=(5, 5))
+    cv.box(8, 4, 1, 11, 5, 3, 'cobblestone')
+    out['_mountain'] = cv
+    # nether: a wide platform of netherrack and magma, a tall frame with a gold lintel stone and a broken ring of blocks
+    cv = Canvas(15, 10, 11, 1)
+    cv.box(0, 0, 0, 15, 1, 11, 'netherrack')
+    cv.box(2, 1, 2, 13, 2, 9, 'netherrack')
+    cv.box(5, 1, 3, 9, 2, 5, 'magma_block')
+    portal_frame(cv, 5, 5, y=2, legs=(5, 5), lintel='gold_block')
+    cv.box(1, 2, 8, 3, 3, 10, 'crying_obsidian')
+    cv.box(12, 2, 1, 14, 3, 3, 'crying_obsidian')
+    out['_nether'] = cv
+    # ocean: the frame lies flat on the seabed like a rectangular ring, one leg on its side
+    cv = Canvas(13, 6, 11, 1)
+    cv.box(0, 0, 0, 13, 1, 11, 'sand')
+    cv.box(3, 1, 2, 8, 2, 4, 'obsidian')
+    cv.box(3, 1, 4, 5, 2, 9, 'obsidian')
+    cv.box(6, 1, 4, 8, 2, 9, 'crying_obsidian')
+    cv.box(3, 1, 8, 8, 2, 9, 'obsidian')
+    cv.box(9, 1, 3, 12, 3, 5, 'gravel')
+    out['_ocean'] = cv
+    # swamp: sunk in mud under a leaf crown, a leg and the lintel left, one leg fallen across
+    cv = Canvas(13, 10, 9, 1)
+    cv.box(0, 0, 0, 13, 1, 9, 'mud')
+    cv.box(2, 1, 1, 11, 2, 8, 'moss_block')
+    portal_frame(cv, 3, 3, y=2, legs=(5, 1), top=False, bottom=False)
+    cv.box(3, 6, 3, 8, 7, 5, 'crying_obsidian')
+    cv.box(7, 2, 2, 10, 3, 4, 'obsidian')
+    cv.box(2, 7, 2, 9, 9, 6, 'oak_leaves')
+    out['_swamp'] = cv
+    return out
 
 
 def vanilla_structures():
     """id -> Canvas for every vanilla structure the atlas and the place names know."""
     out = {}
-    out['minecraft:village_plains'] = village('oak_planks', 'spruce_planks', 'cobblestone', 'cobblestone')
-    out['minecraft:village_desert'] = village('cut_sandstone', 'smooth_sandstone', 'sandstone', 'orange_terracotta', flat=True)
-    out['minecraft:village_savanna'] = village('acacia_planks', 'red_terracotta', 'cobblestone', 'dark_oak_planks')
-    out['minecraft:village_snowy'] = village('spruce_planks', 'snow_block', 'cobblestone', 'snow_block')
-    out['minecraft:village_taiga'] = village('spruce_planks', 'spruce_log', 'mossy_cobblestone', 'spruce_planks')
+    out['minecraft:village_plains'] = village_plains()
+    out['minecraft:village_desert'] = village_desert()
+    out['minecraft:village_savanna'] = village_savanna()
+    out['minecraft:village_snowy'] = village_snowy()
+    out['minecraft:village_taiga'] = village_taiga()
     # a pillager outpost: the tall timber tower on a cobble plinth, two grey tents
     cv = Canvas(16, 20, 16, 3)
     cv.box(4, 0, 4, 12, 2, 12, 'cobblestone')
@@ -611,15 +909,6 @@ def vanilla_structures():
     cv.box(3, 6, 3, 9, 9, 11, 'mossy_cobblestone')
     cv.box(4, 9, 4, 8, 10, 10, 'cobblestone')
     out['minecraft:jungle_temple'] = cv
-    # a ruined portal: an obsidian arch (two legs and a broken lintel, the gap between them left open), half fallen, in a patch of netherrack
-    cv = Canvas(11, 9, 7, 1)
-    cv.box(0, 0, 0, 11, 1, 7, 'netherrack')
-    cv.box(2, 1, 2, 4, 6, 4, 'obsidian')
-    cv.box(7, 1, 2, 9, 4, 4, 'obsidian')
-    cv.box(2, 6, 2, 8, 8, 4, 'crying_obsidian')
-    cv.box(8, 4, 2, 9, 5, 4, 'obsidian')
-    cv.box(5, 1, 4, 7, 2, 6, 'obsidian')
-    out['minecraft:ruined_portal'] = cv
     # a swamp hut: a spruce hut on stilts under a dark oak roof
     cv = Canvas(10, 10, 10, 3)
     for (x, z) in ((1, 1), (8, 1), (1, 8), (8, 8)):
@@ -629,18 +918,19 @@ def vanilla_structures():
     cv.gable(1, 1, 9, 9, 7, 'dark_oak_stairs', 'x')
     out['minecraft:swamp_hut'] = cv
     out['minecraft:jungle_pyramid'] = out['minecraft:jungle_temple']
-    # buried treasure: a low mound of sand and gravel with the chest lid showing
-    cv = Canvas(9, 5, 9, 2)
-    cv.pyramid(0, 0, 9, 9, 0, 'sand')
-    cv.box(3, 2, 3, 6, 3, 6, 'gravel')
-    cv.box(4, 3, 4, 5, 4, 5, 'chest')
+    # buried treasure: a low rounded dune of sand with a ring of gravel and the chest lid showing at the crest
+    cv = Canvas(11, 5, 11, 1)
+    cv.disc(5, 5, 5.2, 0, 1, 'sand')
+    cv.disc(5, 5, 3.6, 1, 2, 'sand')
+    cv.disc(5, 5, 2.2, 2, 3, 'gravel')
+    cv.box(4, 3, 4, 7, 4, 6, 'chest')
     out['minecraft:buried_treasure'] = cv
-    # an igloo: a dome of snow blocks with an ice doorway
-    cv = Canvas(9, 7, 9, 2)
-    cv.box(0, 0, 0, 9, 1, 9, 'snow_block')
-    cv.hollow(1, 1, 1, 8, 4, 8, 'snow_block')
-    cv.pyramid(1, 1, 8, 8, 4, 'snow_block')
-    cv.box(3, 1, 0, 5, 3, 1, 'packed_ice')
+    # an igloo: a round dome of snow blocks with a tunnel and an ice doorway on one side
+    cv = Canvas(15, 7, 11, 1)
+    cv.disc(5, 5, 5.4, 0, 1, 'snow_block')
+    cv.dome(5, 5, 4.6, 1, 'snow_block')
+    cv.box(10, 1, 4, 14, 3, 7, 'snow_block')
+    cv.box(13, 1, 5, 14, 2, 6, 'packed_ice')
     out['minecraft:igloo'] = cv
     # a mineshaft: a timber head frame over the shaft in a stone mound, a shed (the surface face of the tunnels)
     for suffix, ground, beam in (('', 'stone', 'oak_planks'), ('_mesa', 'red_sandstone', 'dark_oak_planks')):
@@ -697,8 +987,8 @@ def vanilla_structures():
     cv.hollow(7, 1, 6, 11, 7, 10, 'brown_terracotta')
     cv.box(7, 7, 6, 9, 8, 8, 'white_terracotta')
     out['minecraft:trail_ruins'] = cv
-    for suffix in ('desert', 'jungle', 'mountain', 'nether', 'ocean', 'swamp'):
-        out['minecraft:ruined_portal_' + suffix] = out['minecraft:ruined_portal']
+    for suffix, cvp in portals().items():
+        out['minecraft:ruined_portal' + suffix] = cvp
     return out
 
 
@@ -759,12 +1049,12 @@ def bake_one(fid, vanilla, entr=None):
     """The reduced miniature of one id: (flags, c, cols, rows, anchor, G, cells). flags bit 0: stands at the height the server sends."""
     if fid.startswith('minecraft:'):
         cv = vanilla[fid]
-        c, cols, rows, anchor, G, cells = reduce_body(cv.grid, cv.names, 0, (cv.size[0] / 2.0, cv.size[2] / 2.0), c=1, scale=cv.scale, min_h=1)
+        c, cols, rows, anchor, G, cells = reduce_body(cv.grid, cv.names, -1, (cv.size[0] / 2.0, cv.size[2] / 2.0), c=1, scale=cv.scale, min_h=1, tall_ok=True)
         return 0, c, cols, rows, anchor, G, cells
     sid = fid.split(':', 1)[1]
     if sid in ENTRANCE_IDS:
         cv = (entr or entrances())[sid]
-        c, cols, rows, anchor, _g, cells = reduce_body(cv.grid, cv.names, 0, (cv.size[0] / 2.0, cv.size[2] / 2.0), c=1, scale=cv.scale, min_h=1)
+        c, cols, rows, anchor, _g, cells = reduce_body(cv.grid, cv.names, 0, (cv.size[0] / 2.0, cv.size[2] / 2.0), c=1, scale=cv.scale, min_h=1, tall_ok=True)
         return 1, c, cols, rows, anchor, start_ground(sid), cells
     grid, names, anchor = load_body(sid)
     share = np.array([False] + [is_solid(n) for n in names])[grid + 1].mean(axis=(0, 2))
@@ -776,6 +1066,34 @@ def bake_one(fid, vanilla, entr=None):
     return 1, c, cols, rows, anchor, G2, cells
 
 
+def pack_bounds(b):
+    return b[0] | b[1] << 4 | b[2] << 8 | b[3] << 12
+
+
+def unpack_bounds(v):
+    return (v & 15, v >> 4 & 15, v >> 8 & 15, v >> 12 & 15)
+
+
+MAX_RUNS = 6          # runs a cell can hold in the file (MiniData.MAX_RUNS)
+
+
+def limit_runs(cell, cap=MAX_RUNS):
+    """A cell with more runs than the file allows loses its flattest ones: the run with the smallest step in height (a gap is never dropped, nor the top), the lowest first."""
+    cell = list(cell)
+    while len(cell) > cap:
+        best, step = None, None
+        for i in range(len(cell) - 1):
+            if cell[i][1] == GAP:
+                continue
+            st = cell[i][0] - (cell[i - 1][0] if i else 0)
+            if step is None or st < step:
+                best, step = i, st
+        if best is None:
+            best = 0
+        del cell[best]
+    return cell
+
+
 def encode(entries):
     out = bytearray(b'NMIN')
     out += struct.pack('<BH', VERSION, len(entries))
@@ -785,9 +1103,10 @@ def encode(entries):
         out += struct.pack('<BBBBHHh', flags, c, cols, rows, int(round(anchor[0])), int(round(anchor[1])), G)
         for row in cells:
             for cell in row:
+                cell = limit_runs(cell)
                 out += struct.pack('<B', len(cell))
-                for h, col, narrow in cell:
-                    out += struct.pack('<BB', h, col | (0x80 if narrow else 0))
+                for h, col, bnd in cell:
+                    out += struct.pack('<BBH', h, col, pack_bounds(bnd))
     return bytes(out)
 
 
@@ -811,9 +1130,9 @@ def decode(data):
                 p += 1
                 cell = []
                 for _r in range(k):
-                    h, cc = data[p], data[p + 1]
-                    p += 2
-                    cell.append((h, cc & 63, bool(cc & 0x80)))
+                    h, cc, bv = struct.unpack_from('<BBH', data, p)
+                    p += 4
+                    cell.append((h, cc & 63, unpack_bounds(bv)))
                 row.append(cell)
             cells.append(row)
         out[fid] = dict(flags=flags, c=c, cols=cols, rows=rows, anchor=(ax, az), G=G, cells=cells)
@@ -881,14 +1200,13 @@ def render_iso(m, scale=4, size=None, turn=0):
         for i in range(cols):
             cell = m['cells'][j][i]
             lo = 0
-            for h_, col, narrow in cell:
+            for h_, col, bnd in cell:
                 if col != GAP:
-                    boxes.append((i, j, lo, h_, col, narrow))
+                    boxes.append((i, j, lo, h_, col, bnd))
                 lo = h_
     boxes.sort(key=lambda b: ((b[1] - b[0]), b[2]))
-    for i, j, lo, hi, col, narrow in boxes:
-        inset = c * 0.3 if narrow else 0.0
-        x0, x1, z0, z1 = i * c + inset, (i + 1) * c - inset, j * c + inset, (j + 1) * c - inset
+    for i, j, lo, hi, col, bnd in boxes:
+        x0, x1, z0, z1 = i * c + bnd[0] * c / 15.0, i * c + bnd[1] * c / 15.0, j * c + bnd[2] * c / 15.0, j * c + bnd[3] * c / 15.0
         base = graded(col)
         dr.polygon([proj(x0, hi, z0), proj(x1, hi, z0), proj(x1, hi, z1), proj(x0, hi, z1)], fill=shade(base, 1.04))
         dr.polygon([proj(x0, lo, z1), proj(x1, lo, z1), proj(x1, hi, z1), proj(x0, hi, z1)], fill=shade(base, 0.52))   # south
@@ -938,21 +1256,28 @@ def check():
         assert n >= 6, (fid, 'almost empty', n)
         for row in v['cells']:
             for cell in row:
+                assert len(cell) <= MAX_RUNS, (fid, 'too many runs in a cell', len(cell))
                 last = 0
-                for h, col, narrow in cell:
-                    assert 0 < h <= MAX_H and h > last and 0 <= col < 64, (fid, h, col)
+                for h, col, bnd in cell:
+                    assert 0 < h <= MAX_H and bnd[0] < bnd[1] and bnd[2] < bnd[3] and h > last and 0 <= col < 64, (fid, h, col)
                     last = h
         assert 0 <= v['anchor'][0] <= v['cols'] * v['c'] and 0 <= v['anchor'][1] <= v['rows'] * v['c'], (fid, 'anchor')
     # determinism and agreement with the templates: bake a few ids again and compare the bytes of each entry
     vanilla_defs = vanilla_structures()
-    sample = ['noctis:capela', 'noctis:vesper_manor', 'noctis:moon_circle', 'minecraft:village_plains', 'minecraft:mansion', 'minecraft:swamp_hut']
+    # the variants are different drawings: the five villages and the seven ruined portals are not one plan in several palettes
+    for group in (['minecraft:village_' + b for b in ('plains', 'desert', 'savanna', 'snowy', 'taiga')], ['minecraft:ruined_portal' + b for b in ('', '_desert', '_jungle', '_mountain', '_nether', '_ocean', '_swamp')]):
+        shapes = {json.dumps([[[(h, b) for h, _c, b in cell] for cell in row] for row in m[g]['cells']]) for g in group}
+        assert len(shapes) == len(group), ('variants share a plan', group)
+    thin = sum(1 for v in m.values() for row in v['cells'] for cell in row for h, col, b in cell if col != GAP and b != FULL)
+    assert thin >= 800, ('thin features are kept as thin runs', thin)
+    sample = ['noctis:capela', 'noctis:vesper_manor', 'noctis:moon_circle', 'minecraft:village_plains', 'minecraft:village_desert', 'minecraft:ruined_portal_nether', 'minecraft:igloo', 'minecraft:mansion', 'minecraft:swamp_hut']
     for fid in sample:
         a = encode([(fid, bake_one(fid, vanilla_defs))])
         b = encode([(fid, bake_one(fid, vanilla_defs))])
         assert a == b, ('not deterministic', fid)
         one = decode(a)[fid]
         assert one == m[fid], ('the committed file is stale for', fid)
-    print(f'{len(m)} miniatures, {len(data) // 1024} KB, ids complete, sizes bounded, {len(sample)} re-baked identical. OK')
+    print(f'{len(m)} miniatures, {len(data) // 1024} KB, ids complete, sizes bounded, variants distinct, {thin} thin runs, {len(sample)} re-baked identical. OK')
 
 
 def main():

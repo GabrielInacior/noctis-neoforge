@@ -6,7 +6,21 @@ import static br.noctis.AtlasTest.check;
 final class AtlasCompassTest {
   private AtlasCompassTest() {}
 
+  /** The experience flash when the vanilla method is gone (docs/ATLAS.md section 2). */
+  private static void xpWatch() {
+    var w = new CompassMath.XpWatch();
+    check(!w.sample(1000, 50, 3), "The first sample after a login is not a change");
+    check(!w.sample(1001, 50, 3), "No change, no flash");
+    check(w.sample(1002, 60, 3) && w.sample(1050, 60, 3) && w.sample(1101, 60, 3), "A change shows the experience bar for five seconds");
+    check(!w.sample(1102, 60, 3), "and then the locator comes back");
+    check(w.sample(1200, 60, 4), "A level up flashes again");
+    w.reset();
+    check(!w.sample(2000, 0, 0) && !w.sample(2001, 0, 0), "A reset forgets the old samples");
+    check(!w.sample(5, 0, 0), "A clock that goes back (another world) with the same experience does not flash");
+  }
+
   static void run() {
+    xpWatch();
     math();
     bake();
     nearest();
