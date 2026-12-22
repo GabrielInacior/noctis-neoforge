@@ -8,6 +8,12 @@
 - Preview scene: `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=ui3` walks every screen and HUD state (`Ui3Showcase.java`, never in the JAR). `run/ui3.txt` lists the passes, one a line: `tag width height guiScale language [groups]`. Shots are `run/screenshots/showcase_ui_<tag>_<name>.png`.
 - `tools/ui.py` no longer writes the old panel and HUD frame sheets.
 
+## UI kit (22/12/2026, branch wt/ui3)
+
+- `python tools/ui_kit.py` writes `textures/gui/ui/{mortal,vampire,werewolf,hunter}.png` (window, button, card, well, pane, tab, chip, keycap, check, lock, close, slot) and the tooltip sprites. Grids are in the script, colours are read from `Skin.java`. `--sheet` rewrites `docs/gallery/ui3-stylesheet.png`, `--mock FILE` draws a mock of the Path screen, `--check` (wired into `tools/check.py`) fails on stale sheets. See [UI.md](UI.md).
+- Preview scene: `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=ui3` walks every screen and HUD state (`Ui3Showcase.java`, never in the JAR). `run/ui3.txt` lists the passes, one a line: `tag width height guiScale language [groups]`. Shots are `run/screenshots/showcase_ui_<tag>_<name>.png`.
+- `tools/ui.py` no longer writes the old panel and HUD frame sheets.
+
 ## Recipe book unlocks (22/12/2026)
 
 `python tools/recipe_unlocks.py` writes `data/noctis/advancement/recipes/*.json` from the recipe folder. Run it after any generator that adds or changes a recipe; `tools/check.py` fails when the files are out of date or when code awards an advancement that has no file.
@@ -1288,3 +1294,8 @@ Design in [GEAR.md](GEAR.md) section 3.1. `python tools/tex_armor_gear.py` write
 ## Story third round
 
 `tools/echo_data.py` (remarks and regard of past choices) is compiled by `story_build.py`. After editing Java strings of `Guidance`, `Prologue` or `Trials`: `python tools/i18n.py`, then `python tools/i18n_story3_pt.py`. Capture of the first night: `-PnoctisPreview -PnoctisShowcase=prologue` (`PrologueShowcase.java`, never in the JAR).
+
+## Composed bodies (22/12/2026, branch wt/looks)
+
+- `python tools/nemesis_parts.py` writes `assets/noctis/nemesis/parts.json` and `textures/entity/nemesis_parts.png` (and `_glow`). Never edit those by hand. Weapons, faces, hair, garments, marks, trait items and the props of the named voices are all there; the voices themselves are the table in `CastLook.java`.
+- `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=looks > build/client.log`, then `python tools/nemesis_gallery.py build/client.log` writes `docs/gallery/looks-*.png` with each description beside its body.

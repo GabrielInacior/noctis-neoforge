@@ -99,7 +99,7 @@ final class NemesisPersona {
     T.n("a scar across the cheek"), T.n("a ruined eye"), T.n("a split brow"), T.n("a ring of marks at the throat"), T.n("a long scar across the chest"), T.n("a scarred arm"), T.n("a mangled hand"), T.n("a limp it hides badly")
   };
 
-  /** The colour of the sash, in the order of the bits of {@link NemesisClient}'s sash palette. */
+  /** The colour of the sash: the index of the sash part ({@code tools/nemesis_parts.py}). */
   static final int SASHES = 12;
 
   // ------------------------------------------------------------------ the profile
@@ -132,6 +132,8 @@ final class NemesisPersona {
     int secret = r.nextInt(SECRETS.length);
     int sash = r.nextInt(SASHES);
     if (n.weapon >= 0) weapon = n.weapon % WEAPONS[bloc].length;
+    // a marksman of the Orders is known by its crossbow (the body shoots one: an inherited weapon rides on its back instead)
+    else if (bloc == 2 && (n.traits & 1 << 5) != 0) weapon = NemesisLook.CROSSBOW;
     return new Profile(voice, weapon, style, fear, love, a, b, origin, turn, ambition, secret, sash);
   }
 
@@ -145,10 +147,8 @@ final class NemesisPersona {
 
   static MutableComponent style(Rec n) {
     var p = of(n);
-    var style = T.tr(STYLES[n.bloc()][p.style]);
-    var trait = T.tr(STYLE_TEXT[p.style]);
-    // the only style that opens with a vowel
-    return STYLES[n.bloc()][p.style].equals("ambusher") ? T.tr("An %s. %s", style, trait) : T.tr("A %s. %s", style, trait);
+    var name = T.tr(STYLES[n.bloc()][p.style]);
+    return p.style == AMBUSHER ? T.tr("An %s. %s", name, T.tr(STYLE_TEXT[p.style])) : T.tr("A %s. %s", name, T.tr(STYLE_TEXT[p.style]));
   }
 
   /** The lines of its history: where it came from, what turned it, what it wants, whose it is. {@code place} is where it was born. */
@@ -204,10 +204,10 @@ final class NemesisPersona {
 
   // ------------------------------------------------------------------ the look (what the client draws)
 
-  /** The sash, the scar sites and the trophies, packed as the client reads them. */
+  /** The sash, the scar sites, the trophies, the weapon, the style and the temper, packed as the client reads them (NemesisLook). */
   static int look(Rec n) {
     int trophies = Math.min(7, n.trophies.size());
-    return (n.scarMask & 0xff) | (of(n).sash & 15) << 8 | trophies << 12 | NemesisArc.look(n);
+    return (n.scarMask & 0xff) | (of(n).sash & 15) << 8 | trophies << 12 | NemesisArc.look(n) | NemesisLook.bits(n);
   }
 
   /** The site a blow leaves a mark on, by what dealt it: fire burns the face, a blade the face or the chest, an arrow the arm. */

@@ -20,6 +20,15 @@
 - [ ] Night vision and the Web boons run without squares on screen; a potion you drink still shows its square.
 - [ ] Runeforge and Anvil: shift-click and hover every slot at the new width.
 - [ ] Click through the Path screen at GUI scale 3 and 4: glyph list and detail scroll separately.
+## Nemesis and named voice bodies (22/12/2026, branch wt/looks)
+
+- **Implemented and passing, GameTest** (`NemesisLookTest`, inside `pactos`): every composed part exists and is painted, all thirty weapons have a model, 20000 random looks wear what they claim, the look survives the name, a glaive reaches further, every named voice has a distinct body.
+- **Observed, preview client** (`-PnoctisShowcase=looks`): thirty weapon cases, all marks front and back, mid-blows, the thirty-two voices, the dossier portrait.
+- **Inferred, not observed:** frame cost with many Nemeses at once (meshes are cached; not measured), animation while walking and fighting at speed.
+- [ ] Fight one of each grip: the blow reads and the longer reach feels fair.
+- [ ] Meet Wenna on a first night: the name plate shows and she walks and talks as before.
+- [ ] Invisibility, glowing outline and F3+B hitboxes on a Nemesis and on Wenna.
+- [ ] A crowded raid with several Nemeses: frame time.
 
 ## UI design system (22/12/2026, branch wt/ui3)
 
