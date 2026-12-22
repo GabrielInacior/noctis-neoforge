@@ -379,8 +379,8 @@ final class NemesisVerbs {
           case EXECUTE -> null;
           case SPARE -> T.tr("§7%s gets up slowly, and does not look back until the trees.", name);
           case HUMILIATE -> T.tr("§7%s leaves without their rank. They will want it back from you.", name);
-          case CAPTURE -> T.tr("§6%s is your prisoner. Press %s for the Clans screen to question or ransom them.", name, Component.keybind("key.noctis.clans"));
-          case TURN -> T.tr("§6%s is yours now. They will send word, and come when you call them from the Clans screen (%s).", name, Component.keybind("key.noctis.clans"));
+          case CAPTURE -> T.tr("§6%s is your prisoner. Open the map (%s) and choose Factions to question or ransom them.", name, net.minecraft.network.chat.Component.keybind("key.noctis.map"));
+          case TURN -> T.tr("§6%s is yours now. They will send word, and come when you call them from the Factions screen (map, %s).", name, net.minecraft.network.chat.Component.keybind("key.noctis.map"));
           case RANSOM -> T.tr("§6%s of silver changes hands, and a door is left open.", ransomSilver(n));
           case INTERROGATE -> T.tr("§6%s talks. Their file in the Clans screen is complete.", name);
           case DISMISS -> T.tr("§7%s walks out of both your life and their clan's.", name);

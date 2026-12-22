@@ -43,7 +43,7 @@ final class DialogueScreen extends Screen {
   private boolean skipped, waiting, finished, opened, suspended;
   private long sentAt;
   private int focus = -1, confirmFocus = 0;
-  private int textScroll, textMax, optScroll, optMax;
+  private int textScroll, textMax, optScroll, optMax, askScroll, askMax;
   // layout
   private int x0, y0, w, h, side, cx, cw, headH, textY, textH, optY, optH;
   private int[] confirmBox = new int[4];
@@ -61,6 +61,7 @@ final class DialogueScreen extends Screen {
     view = next;
     waiting = false;
     confirmFocus = 0;
+    askScroll = 0;
     if (!sameText) {
       typedFrom = System.currentTimeMillis();
       skipped = backFromConfirm;
@@ -176,8 +177,8 @@ final class DialogueScreen extends Screen {
     if (side == 0 && !view.narrator()) {
       String sub = TextFill.fill(view.faction(), view.slots());
       String head = who + (sub.isBlank() ? "" : "  ·  " + sub);
-      g.text(font, UiKit.fit(font, head, nameW), cx, y0 + 11, skin.accent(), false);
-    } else if (!who.isBlank()) g.text(font, UiKit.fit(font, who, nameW), cx, y0 + 11, skin.accent(), false);
+      UiKit.shrunk(g, font, head, cx, y0 + 11, nameW, skin.accent());
+    } else if (!who.isBlank()) UiKit.shrunk(g, font, who, cx, y0 + 11, nameW, skin.accent());
     UiKit.rule(g, skin, cx, y0 + 22, cw);
 
     // the line, typed out
@@ -207,7 +208,7 @@ final class DialogueScreen extends Screen {
     UiKit.divider(g, skin, cx, optY - 4, cw);
     answers(g, mx, my);
     String hint = skipped ? TC.s("1-9 or click to answer  ·  Esc to leave") : TC.s("Click or Space to skip");
-    g.text(font, UiKit.fit(font, hint, w - 24), x0 + w - 12 - Math.min(font.width(hint), w - 24), y0 + h - 15, skin.muted(), false);
+    UiKit.shrunk(g, font, hint, x0 + w - 12 - Math.min(font.width(hint), w - 24), y0 + h - 15, w - 24, skin.muted());
     if (view.confirmIndex() >= 0) confirmation(g, mx, my);
   }
 
@@ -253,17 +254,7 @@ final class DialogueScreen extends Screen {
       }
       InventoryScreen.renderEntityInInventoryFollowsAngle(g, px + 4, py + 4, px + pw - 4, py + ph - 4, size, lift, -.25f, -.05f, e);
     }
-    else {
-      // a speaker with no body (a throne, a voice): a sigil of nested diamonds in the frame, not a black hole
-      int cx0 = px + pw / 2, cy0 = py + ph / 2;
-      for (int r = 8; r <= 28; r += 10)
-        for (int dy = -r; dy <= r; dy++) {
-          int dx = r - Math.abs(dy);
-          g.fill(cx0 + dx, cy0 + dy, cx0 + dx + 1, cy0 + dy + 1, skin.metal());
-          g.fill(cx0 - dx - 1, cy0 + dy, cx0 - dx, cy0 + dy + 1, skin.metal());
-        }
-      g.fill(cx0 - 1, cy0 - 1, cx0 + 1, cy0 + 1, skin.accent());
-    }
+    else Portraits.draw(g, view.name().getString().isBlank() ? view.speaker() : view.name(), px + 2, py + 2, pw - 4, ph - 3);
     int y = py + ph + 6, bottom = y0 + h - 10;
     y = block(g, TextFill.fill(view.name(), view.slots()), px, y, pw, bottom, skin.bright());
     y = block(g, TextFill.fill(view.title(), view.slots()), px, y + 2, pw, bottom, skin.text());
@@ -361,21 +352,27 @@ final class DialogueScreen extends Screen {
 
   private void confirmation(GuiGraphicsExtractor g, int mx, int my) {
     g.fill(0, 0, width, height, 0xa0050308);
-    int bw = Math.min(width - 16, 320);
+    int bw = Math.min(width - 16, height < 260 ? 400 : 320);
     int i = view.confirmIndex();
     String option = i < view.options().size() ? TextFill.fill(view.options().get(i).text(), view.slots()) : "";
     if (option.startsWith("[") && option.indexOf(']') > 0) option = option.substring(option.indexOf(']') + 1).strip();
     var head = font.split(Component.literal(TC.s("This choice cannot be taken back")), bw - 28);
     var quote = font.split(Component.literal(option), bw - 28);
     var body = font.split(Component.literal(TextFill.fill(view.confirm(), view.slots())), bw - 28);
-    int bh = 16 + head.size() * 10 + 8 + quote.size() * 10 + 8 + body.size() * 10 + 40;
+    int full = quote.size() * 10 + 8 + body.size() * 10;
+    int bh = Math.min(height - 8, 16 + head.size() * 10 + 8 + full + 40);
     int bx = (width - bw) / 2, by = Math.max(4, (height - bh) / 2);
     confirmBox = new int[] {bx, by, bw, bh};
     UiKit.window(g, skin(), bx, by, bw, bh);
-    int y = by + 14;
-    y = paragraph(g, head, bx + 14, y, DEFINING) + 8;
-    y = paragraph(g, quote, bx + 14, y, skin().accent()) + 8;
-    paragraph(g, body, bx + 14, y, skin().text());
+    int y = paragraph(g, head, bx + 14, by + 14, DEFINING) + 8;
+    int room = by + bh - 34 - y;
+    askMax = Math.max(0, full - room);
+    askScroll = Math.min(askScroll, askMax);
+    g.enableScissor(bx + 14, y, bx + bw - 14, y + room);
+    int ty = paragraph(g, quote, bx + 14, y - askScroll, skin().accent()) + 8;
+    paragraph(g, body, bx + 14, ty, skin().text());
+    g.disableScissor();
+    UiKit.scrollbar(g, skin(), bx + bw - 10, y, room, askScroll, askMax, room);
     int btn = (bw - 36) / 2, yy = by + bh - 28;
     if (over(mx, my, bx + 12, yy, btn, 20)) confirmFocus = 0;
     if (over(mx, my, bx + 24 + btn, yy, btn, 20)) confirmFocus = 1;
@@ -460,7 +457,8 @@ final class DialogueScreen extends Screen {
   @Override
   public boolean mouseScrolled(double mx, double my, double sx, double sy) {
     int by = (int) Math.round(-sy * 12);
-    if (my >= optY - 4) optScroll = Math.clamp(optScroll + by, 0, optMax);
+    if (view.confirmIndex() >= 0) askScroll = Math.clamp(askScroll + by, 0, askMax);
+    else if (my >= optY - 4) optScroll = Math.clamp(optScroll + by, 0, optMax);
     else textScroll = Math.clamp(textScroll + by, 0, textMax);
     return true;
   }

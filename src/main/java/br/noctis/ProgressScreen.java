@@ -24,7 +24,7 @@ final class ProgressScreen extends Screen {
   private final int GOLD, TEXT, DIM, FAINT;
   private static final int RED = Skin.BAD, GREEN = Skin.GOOD;
   private static final int TOP = 39;
-  int tab = lastTab, scroll, maxScroll, art = -1, slot, hoverNav = -1;
+  int tab = lastTab, scroll, maxScroll, art = -1, slot, hoverNav = -1, glyphScroll, glyphMax, listRight;
   private final List<Hit> hits = new ArrayList<>();
   private int lastMx, lastMy;
 
@@ -66,8 +66,9 @@ final class ProgressScreen extends Screen {
     return w == null ? 1 : w.level();
   }
 
-  void text(GuiGraphicsExtractor g, String s, int x, int y, int w, int color) {
-    g.text(font, UiKit.fit(font, s, w), x, y, color, false);
+  /** Lines a text takes when wrapped to {@code w}. Nothing on this screen is ever cut: boxes grow to what they hold. */
+  int lines(String s, int w) {
+    return UiKit.split(font, s, w).size();
   }
 
   /** Wrapped text; returns the y after it. Stops at {@code limit} so nothing is drawn over the border. */
@@ -88,7 +89,7 @@ final class ProgressScreen extends Screen {
     hits.clear();
     lastMx = mx;
     lastMy = my;
-    hoverNav = UiKit.nav(g, font, pact, 4, mx, my, 6, 5);
+    hoverNav = UiKit.nav(g, font, pact, 3, mx, my, 6, 5);
     var s = st();
     int rank = s == null ? 0 : s.rank();
     String head = s == null ? "" : TC.s("Renown %s", s.renown());
@@ -138,7 +139,8 @@ final class ProgressScreen extends Screen {
   // ------------------------------------------------------------------ sheet
 
   void sheet(GuiGraphicsExtractor g, ProgressNet.State s, int x, int y, int w, int bottom) {
-    int col = Math.max(120, (w - 14) / 2), x2 = x + col + 14, y0 = y;
+    boolean one = w < 400;
+    int col = one ? w : (w - 14) / 2, x2 = one ? x : x + col + 14, rw = one ? w : w - col - 14, y0 = y;
     var pulse = MightClient.pulse;
     int rank = s.rank();
     // rank
@@ -152,12 +154,10 @@ final class ProgressScreen extends Screen {
     bar(g, x, y, col, frac, GOLD);
     y += 9;
     if (rank + 1 < ProgData.RANKS.size()) {
-      text(g, TC.s("%s more Renown for %s", ProgData.RANKS.get(rank + 1).need() - s.life(), ProgData.str("rank", Integer.toString(rank + 1), "")), x, y, col, DIM);
-      y += 11;
+      y = wrap(g, TC.s("%s more Renown for %s", ProgData.RANKS.get(rank + 1).need() - s.life(), ProgData.str("rank", Integer.toString(rank + 1), "")), x, y, col, DIM, bottom + 400) + 1;
     }
-    y = wrap(g, TC.s("To spend: %s Renown  •  free respecs: %s", s.renown(), s.free()), x, y, col, TEXT, height) + 1;
-    text(g, TC.s("A respec now costs %s Renown", ProgData.respecCost(level())), x, y, col, DIM);
-    y += 14;
+    y = wrap(g, TC.s("To spend: %s Renown  •  free respecs: %s", s.renown(), s.free()), x, y, col, TEXT, bottom + 400) + 1;
+    y = wrap(g, TC.s("A respec now costs %s Renown", ProgData.respecCost(level())), x, y, col, DIM, bottom + 400) + 4;
     // numbers
     g.text(font, TC.s("Your numbers"), x, y, GOLD, false);
     y += 12;
@@ -177,7 +177,7 @@ final class ProgressScreen extends Screen {
         }
         y += 10;
       }
-      y = wrap(g, TC.s("Green: growth since your last milestone"), x, y + 2, col, DIM, height) + 4;
+      y = wrap(g, TC.s("Green: growth since your last milestone"), x, y + 2, col, DIM, bottom + 400) + 4;
     }
     // doctrines worn
     g.text(font, TC.s("Sworn"), x, y, GOLD, false);
@@ -188,15 +188,13 @@ final class ProgressScreen extends Screen {
       int o = ProgData.pick(s.doctrine(), t);
       if (o < 0 || level() < ProgData.DOC_LEVEL[t]) continue;
       any = true;
-      text(g, TC.s("Tier %s: %s", ProgData.roman(t + 1), ProgData.str("doc", ProgData.DOCTRINE[pactNo][t][o].id(), "name")), x, y, col, TEXT);
-      y += 10;
+      y = wrap(g, TC.s("Tier %s: %s", ProgData.roman(t + 1), ProgData.str("doc", ProgData.DOCTRINE[pactNo][t][o].id(), "name")), x, y, col, TEXT, bottom + 400);
     }
     if (!any) {
-      text(g, TC.s("Nothing yet. The first doctrine opens at Blood Level %s.", ProgData.DOC_LEVEL[0]), x, y, col, FAINT);
-      y += 10;
+      y = wrap(g, TC.s("Nothing yet. The first doctrine opens at Blood Level %s.", ProgData.DOC_LEVEL[0]), x, y, col, FAINT, bottom + 400);
     }
     // right column
-    int y2 = y0;
+    int y2 = one ? y + 8 : y0;
     g.text(font, TC.s("Power by Blood Level"), x2, y2, GOLD, false);
     y2 += 12;
     int max = 1;
@@ -215,17 +213,18 @@ final class ProgressScreen extends Screen {
     y2 = base + 16;
     g.text(font, TC.s("Resonance"), x2, y2, GOLD, false);
     y2 += 12;
-    y2 = wrap(g, TC.s("Arts, Callings and worn sets of one spoke. The best two spokes pay."), x2, y2, w - col - 14, FAINT, y2 + 60) + 2;
+    y2 = wrap(g, TC.s("Arts, Callings and worn sets of one spoke. The best two spokes pay."), x2, y2, rw, FAINT, y2 + 400) + 2;
     int[] rp = s.resonance();
     var bonus = ProgData.resonance(rp);
     for (int sp = 0; sp < 6; sp++) {
       int pts = sp < rp.length ? rp[sp] : 0, step = ProgData.resonanceStep(pts);
-      int cx = x2;
-      g.text(font, TC.s(Web.SPOKES[sp]), cx, y2, step > 0 ? TEXT : DIM, false);
-      UiKit.pips(g, skin, cx + 70, y2 + 1, step, 3, GOLD);
+      g.text(font, TC.s(Web.SPOKES[sp]), x2, y2, step > 0 ? TEXT : DIM, false);
+      UiKit.pips(g, skin, x2 + 70, y2 + 1, step, 3, GOLD);
       double val = bonus[ProgData.RES_STAT[sp].ordinal()];
       String line = val > 0 ? ProgData.line(ProgData.RES_STAT[sp], val) : TC.s("%s points", pts);
-      text(g, line, cx + 98, y2, Math.max(20, w - col - 14 - 98), val > 0 ? GREEN : FAINT);
+      // beside the pips when it fits there, on its own indented line when it does not
+      if (font.width(line) <= rw - 98) g.text(font, line, x2 + 98, y2, val > 0 ? GREEN : FAINT, false);
+      else y2 = wrap(g, line, x2 + 8, y2 + 10, rw - 8, val > 0 ? GREEN : FAINT, y2 + 400) - 10;
       y2 += 11;
     }
     // Wearing a rank title
@@ -234,12 +233,12 @@ final class ProgressScreen extends Screen {
       int ti = ProgData.FEATS.size() + rank;
       boolean worn = s.title() == ti;
       String label = worn ? TC.s("Title worn: %s", ProgData.str("rank", Integer.toString(rank), "")) : TC.s("Wear the title %s", ProgData.str("rank", Integer.toString(rank), ""));
-      int bw2 = Math.min(w - col - 14, font.width(label) + 14);
+      int bw2 = Math.min(rw, font.width(label) + 14);
       UiKit.button(g, font, skin, label, x2, y2, bw2, 15, lastMx, lastMy, true);
       hits.add(new Hit(x2, y2, bw2, 15, () -> act(ProgressNet.OP_TITLE, worn ? -1 : ti, 0, 0), null));
       y2 += 16;
     }
-    maxScroll = Math.max(0, Math.max(y, y2) - y0 - (bottom - y0 - 10));
+    maxScroll = Math.max(0, Math.max(y, y2) - y0 - (bottom - y0 - 10) + 4);
   }
 
   // ------------------------------------------------------------------ doctrine
@@ -249,40 +248,50 @@ final class ProgressScreen extends Screen {
     String[] roman = {"I", "II", "III"};
     y = wrap(g, TC.s("Three oaths of the blood, one at each age. Each gives and takes: pick the one that fits how you fight."), x, y, w, DIM, y + 400);
     y = wrap(g, TC.s("Swearing the first time is free. Changing a sworn doctrine costs Renown."), x, y, w, FAINT, y + 400) + 4;
-    int gap = 6, cw = (w - gap * 2) / 3, lines = cw < 170 ? 4 : 2, ch = 19 + 10 * lines + 4 + 10 * 5 + 8;
+    int gap = 6, cols = (w - gap * 2) / 3 >= 120 ? 3 : 1, cw = (w - gap * (cols - 1)) / cols;
     for (int t = 0; t < 3; t++) {
       boolean open = lv >= ProgData.DOC_LEVEL[t], prev = t == 0 || ProgData.pick(s.doctrine(), t - 1) >= 0;
-      g.text(font, TC.s("Tier %s", roman[t]) + "  " + (open ? "" : TC.s("opens at Blood Level %s", ProgData.DOC_LEVEL[t])), x, y, open ? GOLD : FAINT, false);
+      String head = TC.s("Tier %s", roman[t]) + (open ? "" : "  " + TC.s("opens at Blood Level %s", ProgData.DOC_LEVEL[t]));
+      String cost = open ? TC.s("Change: %s Renown", ProgData.DOC_COST[t]) : "";
+      g.text(font, head, x, y, open ? GOLD : FAINT, false);
       if (open) {
-        String cost = TC.s("Change: %s Renown", ProgData.DOC_COST[t]);
+        if (font.width(head) + font.width(cost) + 8 > w) y += 10;
         g.text(font, cost, x + w - font.width(cost), y, DIM, false);
       }
       y += 11;
       int picked = ProgData.pick(s.doctrine(), t);
+      // every card of a tier takes the height of the fullest one
+      int ch = 0;
+      for (int o = 0; o < 3; o++) ch = Math.max(ch, doctrineHeight(ProgData.DOCTRINE[pactNo][t][o], cw));
       for (int o = 0; o < 3; o++) {
-        int cx = x + o * (cw + gap);
+        int cx = x + (o % cols) * (cw + gap), cy = y + (o / cols) * (ch + 4);
         var d = ProgData.DOCTRINE[pactNo][t][o];
         boolean mine = picked == o, usable = open && prev;
-        boolean over = usable && mx >= cx && mx < cx + cw && my >= y && my < y + ch && my < bottom;
-        UiKit.card(g, skin, cx, y, cw, ch, mine, over);
-        String sworn = TC.s("Sworn");
-        text(g, ProgData.str("doc", d.id(), "name"), cx + 7, y + 7, cw - 14, usable ? skin.bright() : FAINT);
-        wrap(g, ProgData.str("doc", d.id(), "text"), cx + 7, y + 19, cw - 14, usable ? DIM : FAINT, y + 19 + 10 * lines);
-        int ty = y + 19 + 10 * lines + 4;
+        boolean over = usable && mx >= cx && mx < cx + cw && my >= cy && my < cy + ch && my < bottom;
+        UiKit.card(g, skin, cx, cy, cw, ch, mine, over);
+        int ty = wrap(g, ProgData.str("doc", d.id(), "name"), cx + 7, cy + 7, cw - 14, usable ? skin.bright() : FAINT, cy + ch) + 2;
+        ty = wrap(g, ProgData.str("doc", d.id(), "text"), cx + 7, ty, cw - 14, usable ? DIM : FAINT, cy + ch) + 4;
         for (var stat : Web.Stat.values()) {
           double v = d.stats()[stat.ordinal()];
           if (v == 0) continue;
-          ty = wrap(g, ProgData.line(stat, v), cx + 7, ty, cw - 14, !usable ? FAINT : v > 0 ? GREEN : RED, y + ch - 14);
+          ty = wrap(g, ProgData.line(stat, v), cx + 7, ty, cw - 14, !usable ? FAINT : v > 0 ? GREEN : RED, cy + ch);
         }
-        if (mine) g.text(font, sworn, cx + cw - 7 - font.width(sworn), y + ch - 13, GOLD, false);
+        String sworn = TC.s("Sworn");
+        if (mine) g.text(font, sworn, cx + cw - 7 - font.width(sworn), cy + ch - 13, GOLD, false);
         if (usable && !mine) {
           final int tier = t, opt = o;
-          hits.add(new Hit(cx, y, cw, ch, () -> act(ProgressNet.OP_DOCTRINE, tier, opt, 0), null));
+          hits.add(new Hit(cx, cy, cw, ch, () -> act(ProgressNet.OP_DOCTRINE, tier, opt, 0), null));
         }
       }
-      y += ch + 8;
+      y += (3 + cols - 1) / cols * (ch + 4) + 4;
     }
     maxScroll = Math.max(0, y - y0 - (bottom - y0 - 10));
+  }
+
+  private int doctrineHeight(ProgData.Doctrine d, int cw) {
+    int n = lines(ProgData.str("doc", d.id(), "name"), cw - 14) + lines(ProgData.str("doc", d.id(), "text"), cw - 14);
+    for (var stat : Web.Stat.values()) if (d.stats()[stat.ordinal()] != 0) n += lines(ProgData.line(stat, d.stats()[stat.ordinal()]), cw - 14);
+    return 7 + n * 10 + 6 + 13;
   }
 
   // ------------------------------------------------------------------ glyphs
@@ -307,68 +316,84 @@ final class ProgressScreen extends Screen {
       return;
     }
     if (art < 0 || !arts.contains(art)) art = arts.get(0);
-    int rowH = 17, listH = bottom - y - 8, per = Math.max(1, listH / rowH), first = Math.clamp(scroll / rowH, 0, Math.max(0, arts.size() - per));
+    int rowH = 24, listH = bottom - y - 8, per = Math.max(1, listH / rowH), first = Math.clamp(scroll / rowH, 0, Math.max(0, arts.size() - per));
     maxScroll = Math.max(0, (arts.size() - per) * rowH);
+    split = Math.max(130, Math.min(w * 2 / 5, 220));
+    listRight = x + split;
     for (int k = first; k < Math.min(arts.size(), first + per); k++) {
       int ai = arts.get(k), ry = y + (k - first) * rowH;
       var a = Arts.ALL.get(ai);
       boolean sel = ai == art, over = mx >= x && mx < x + split && my >= ry && my < ry + rowH - 1;
       UiKit.row(g, skin, x, ry, split, rowH - 1, sel, over);
-      UiKit.art(g, ai, x + 1, ry, ArtScreen.kindColor(a.kind()));
-      text(g, a.label(), x + 20, ry + 4, split - 62, sel ? skin.bright() : TEXT);
+      UiKit.art(g, ai, x + 2, ry + 3, ArtScreen.kindColor(a.kind()));
+      var name = UiKit.split(font, a.label(), split - 58);
+      int ny = ry + (name.size() > 1 ? 2 : 7);
+      for (int n = 0; n < Math.min(2, name.size()); n++) g.text(font, name.get(n), x + 21, ny + n * 10, sel ? skin.bright() : TEXT, false);
       int rk = masteryRank(ai), pk = s.glyphsOf(ai);
       for (int sl = 0; sl < 2; sl++)
-        if (sl < Glyphs.slots(rk)) UiKit.pips(g, skin, x + split - 34 + sl * 8, ry + 5, Glyphs.at(pk, sl) >= 0 ? 1 : 0, 1, GOLD);
+        if (sl < Glyphs.slots(rk)) UiKit.pips(g, skin, x + split - 32 + sl * 8, ry + 9, Glyphs.at(pk, sl) >= 0 ? 1 : 0, 1, GOLD);
       String r = Integer.toString(rk);
-      g.text(font, r, x + split - 12, ry + 4, rk >= 5 ? GOLD : DIM, false);
+      g.text(font, r, x + split - 3 - font.width(r), ry + 8, rk >= 5 ? GOLD : DIM, false);
       final int target = ai;
-      hits.add(new Hit(x, ry, split, rowH - 1, () -> art = target, null));
+      hits.add(new Hit(x, ry, split, rowH - 1, () -> {
+        art = target;
+        glyphScroll = 0;
+      }, null));
     }
-    // detail
-    int dx = x + split + 12, dw = w - split - 12, dy = y;
+    // detail: it scrolls on its own, so no glyph is ever squeezed or left out
+    int dx = x + split + 10, dw = w - split - 10, dy = y - glyphScroll, top0 = y;
     var a = Arts.ALL.get(art);
     int rk = masteryRank(art), pk = s.glyphsOf(art), open = Glyphs.slots(rk);
-    g.text(font, a.label(), dx, dy, skin.bright(), false);
-    dy += 11;
-    text(g, TC.s("Mastery rank %s of %s", rk, Mastery.MAX) + "  •  " + ArtScreen.kindName(a.kind()), dx, dy, dw, DIM);
-    dy += 13;
-    if (open == 0) {
-      dy = wrap(g, TC.s("Reach mastery rank %s with this art to open its first glyph slot.", ProgData.GLYPH_RANK[0]), dx, dy, dw, FAINT, bottom);
+    g.enableScissor(dx - 2, top0 - 1, dx + dw + 2, bottom - 3);
+    dy = wrap(g, a.label(), dx, dy, dw, skin.bright(), bottom + 900) + 1;
+    dy = wrap(g, TC.s("Mastery rank %s of %s", rk, Mastery.MAX) + "  •  " + ArtScreen.kindName(a.kind()), dx, dy, dw, DIM, bottom + 900) + 3;
+    if (open == 0) dy = wrap(g, TC.s("Reach mastery rank %s with this art to open its first glyph slot.", ProgData.GLYPH_RANK[0]), dx, dy, dw, FAINT, bottom + 900) + 3;
+    boolean stack = dw < 220;
+    int sw = stack ? dw : Math.min(dw / 2 - 3, 150), sh = 22;
+    String[] labels = new String[2];
+    for (int sl = 0; sl < 2; sl++) {
+      int gi = Glyphs.at(pk, sl);
+      labels[sl] = sl >= open ? TC.s("Slot %s: rank %s", sl + 1, ProgData.GLYPH_RANK[sl]) : gi < 0 ? TC.s("Slot %s: empty", sl + 1) : ProgData.str("glyph", ProgData.GLYPHS.get(gi).id(), "name");
+      sh = Math.max(sh, lines(labels[sl], sw - 12) * 10 + 12);
     }
     for (int sl = 0; sl < 2; sl++) {
       boolean on = sl < open, sel = slot == sl;
       int gi = Glyphs.at(pk, sl);
-      int sw = Math.min(dw / 2 - 3, 150), sx = dx + sl * (sw + 6);
-      UiKit.card(g, skin, sx, dy, sw, 22, on && sel, on && UiKit.inside(mx, my, sx, dy, sw, 22));
-      String label = !on ? TC.s("Slot %s: rank %s", sl + 1, ProgData.GLYPH_RANK[sl]) : gi < 0 ? TC.s("Slot %s: empty", sl + 1) : ProgData.str("glyph", ProgData.GLYPHS.get(gi).id(), "name");
-      text(g, label, sx + 6, dy + 7, sw - 12, !on ? FAINT : gi < 0 ? DIM : GOLD);
-      if (on) {
+      int sx = stack ? dx : dx + sl * (sw + 6), sy2 = stack ? dy + sl * (sh + 3) : dy;
+      UiKit.card(g, skin, sx, sy2, sw, sh, on && sel, on && UiKit.inside(mx, my, sx, sy2, sw, sh));
+      wrap(g, labels[sl], sx + 6, sy2 + 7, sw - 12, !on ? FAINT : gi < 0 ? DIM : GOLD, sy2 + sh);
+      if (on && sy2 >= top0 - 4 && sy2 < bottom - 8) {
         final int slotNo = sl;
-        hits.add(new Hit(sx, dy, sw, 22, () -> slot = slotNo, () -> act(ProgressNet.OP_GLYPH, art, slotNo, -1)));
+        hits.add(new Hit(sx, sy2, sw, sh, () -> slot = slotNo, () -> act(ProgressNet.OP_GLYPH, art, slotNo, -1)));
       }
     }
-    dy += 28;
+    dy += (stack ? 2 * (sh + 3) : sh) + 6;
     if (open > 0) {
-      text(g, TC.s("Click a glyph to set it in the chosen slot. Right-click a slot to empty it. Changing a filled slot costs %s Renown a rank.", ProgData.GLYPH_REBIND), dx, dy, dw, FAINT);
-      dy += 12;
-      int gh = dw > 380 ? 24 : 24 + 10;
-      for (int i = 0; i < ProgData.GLYPHS.size() && dy + gh <= bottom - 4; i++) {
+      dy = wrap(g, TC.s("Click a glyph to set it in the chosen slot. Right-click a slot to empty it. Changing a filled slot costs %s Renown a rank.", ProgData.GLYPH_REBIND), dx, dy, dw, FAINT, bottom + 900) + 4;
+      for (int i = 0; i < ProgData.GLYPHS.size(); i++) {
         var gl = ProgData.GLYPHS.get(i);
         boolean fits = Glyphs.allowed(a, gl), worn = Glyphs.at(pk, 0) == i || Glyphs.at(pk, 1) == i;
-        boolean over = fits && mx >= dx && mx < dx + dw && my >= dy && my < dy + gh - 1;
+        String name = ProgData.str("glyph", gl.id(), "name"), desc = ProgData.str("glyph", gl.id(), "text"), kind = gl.attack() ? TC.s("Attacks only") : TC.s("Any art");
+        boolean beside = font.width(name) + font.width(kind) + 16 <= dw;
+        int gh = 6 + (lines(name, dw - 10) + lines(desc, dw - 10) + (beside ? 0 : 1)) * 10;
+        boolean over = fits && my >= top0 && my < bottom - 3 && mx >= dx && mx < dx + dw && my >= dy && my < dy + gh - 1;
         UiKit.row(g, skin, dx, dy, dw, gh - 1, worn, over);
-        int nameW = Math.min(90, dw / 3);
-        text(g, ProgData.str("glyph", gl.id(), "name"), dx + 5, dy + 3, nameW, !fits ? FAINT : worn ? GOLD : TEXT);
-        wrap(g, ProgData.str("glyph", gl.id(), "text"), dx + 5 + nameW + 4, dy + 3, dw - nameW - 14, fits ? DIM : FAINT, dy + gh - 1);
-        text(g, gl.attack() ? TC.s("Attacks only") : TC.s("Any art"), dx + 5, dy + 13, nameW, FAINT);
-        if (UiKit.inside(mx, my, dx, dy, dw, gh - 1) && my < bottom) UiKit.tooltip(g, font, skin, ProgData.str("glyph", gl.id(), "text"), mx, my);
-        if (fits) {
+        int ty = wrap(g, name, dx + 5, dy + 3, dw - 10, !fits ? FAINT : worn ? GOLD : TEXT, dy + gh);
+        if (beside) g.text(font, kind, dx + dw - 5 - font.width(kind), dy + 3, FAINT, false);
+        else ty = wrap(g, kind, dx + 5, ty, dw - 10, FAINT, dy + gh);
+        wrap(g, desc, dx + 5, ty, dw - 10, fits ? DIM : FAINT, dy + gh + 2);
+        if (fits && dy + gh > top0 && dy < bottom - 3) {
           final int gi = i;
-          hits.add(new Hit(dx, dy, dw, gh - 1, () -> act(ProgressNet.OP_GLYPH, art, slot, gi), null));
+          int hy = Math.max(dy, top0), hh = Math.min(dy + gh - 1, bottom - 3) - hy;
+          if (hh > 0) hits.add(new Hit(dx, hy, dw, hh, () -> act(ProgressNet.OP_GLYPH, art, slot, gi), null));
         }
         dy += gh;
       }
     }
+    g.disableScissor();
+    glyphMax = Math.max(0, dy + glyphScroll - top0 - (bottom - top0 - 6));
+    glyphScroll = Math.min(glyphScroll, glyphMax);
+    UiKit.scrollbar(g, skin, dx + dw + 1, top0, bottom - top0 - 4, glyphScroll, glyphMax, bottom - top0);
   }
 
   // ------------------------------------------------------------------ feats
@@ -381,40 +406,57 @@ final class ProgressScreen extends Screen {
     if (left + font.width(pts) + 8 <= w) g.text(font, pts, x + w - font.width(pts), y, DIM, false);
     else y = wrap(g, pts, x, y + 11, w, DIM, bottom) - 10;
     y += 14;
-    int cols = w >= 330 ? 2 : 1, gap = 6, cw = (w - gap * (cols - 1)) / cols, ch = 40;
+    int cols = w >= 380 ? 2 : 1, gap = 6, cw = (w - gap * (cols - 1)) / cols;
     List<Integer> order = new ArrayList<>();
     for (int i = 0; i < ProgData.FEATS.size(); i++) if (!s.done(i)) order.add(i);
     for (int i = 0; i < ProgData.FEATS.size(); i++) if (s.done(i)) order.add(i);
-    for (int k = 0; k < order.size(); k++) {
-      int i = order.get(k), cx = x + (k % cols) * (cw + gap), cy = y + (k / cols) * (ch + 4);
-      if (cy + ch < y0 - 100 || cy > bottom + 40) continue;
-      var f = ProgData.FEATS.get(i);
-      boolean ok = s.done(i), worn = s.title() == i;
-      boolean over = ok && f.title() && mx >= cx && mx < cx + cw && my >= cy && my < cy + ch;
-      UiKit.card(g, skin, cx, cy, cw, ch, false, over);
-      if (ok) g.fill(cx + 1, cy + 2, cx + 3, cy + ch - 2, GREEN);
-      text(g, ProgData.str("feat", f.id(), "name"), cx + 7, cy + 5, cw - 14 - (f.title() ? 40 : 0), ok ? skin.bright() : TEXT);
-      if (f.title()) {
-        String tag = worn ? TC.s("Worn") : TC.s("Title");
-        g.text(font, tag, cx + cw - 7 - font.width(tag), cy + 5, worn ? GREEN : over ? skin.bright() : GOLD, false);
-      }
-      text(g, ProgData.str("feat", f.id(), "text"), cx + 7, cy + 16, cw - 14, ok ? DIM : FAINT);
-      int cnt = Math.min(s.count(i), f.target());
-      String pay = (f.points() > 0 ? TC.s("%s point", f.points()) + "  " : "") + f.renown() + " " + TC.s("Renown");
-      String prog = ok ? TC.s("Done") : cnt + "/" + f.target();
-      String right = prog + "  •  " + pay;
-      int rw = Math.min(font.width(right), cw / 2 + 10);
-      bar(g, cx + 7, cy + 29, cw - 14 - rw - 8, ok ? 1 : cnt / (double) f.target(), ok ? GREEN : skin.metal());
-      g.text(font, UiKit.fit(font, right, rw), cx + cw - 7 - rw, cy + 27, ok ? GREEN : DIM, false);
-      if (UiKit.inside(mx, my, cx, cy, cw, ch) && my >= y0 && my < bottom)
-        UiKit.tooltip(g, font, skin, List.of(Component.literal(ProgData.str("feat", f.id(), "name")), Component.literal(ProgData.str("feat", f.id(), "text")).withColor(TEXT & 0xffffff), Component.literal(right).withColor(DIM & 0xffffff)), mx, my);
-      if (ok && f.title()) {
-        final int ti = i;
-        hits.add(new Hit(cx, cy, cw, ch, () -> act(ProgressNet.OP_TITLE, worn ? -1 : ti, 0, 0), null));
-      }
+    // a card holds its whole name, goal and reward; the two cards of a row share the taller height
+    for (int k = 0; k < order.size(); k += cols) {
+      int ch = 0;
+      for (int c = 0; c < cols && k + c < order.size(); c++) ch = Math.max(ch, featHeight(s, order.get(k + c), cw));
+      if (y + ch >= y0 - 20 && y <= bottom + 20)
+        for (int c = 0; c < cols && k + c < order.size(); c++) featCard(g, s, order.get(k + c), x + c * (cw + gap), y, cw, ch, y0, bottom, mx, my);
+      y += ch + 4;
     }
-    y += (order.size() + cols - 1) / cols * (ch + 4);
     maxScroll = Math.max(0, y - y0 - (bottom - y0 - 10));
+  }
+
+  private String featPay(ProgressNet.State s, int i) {
+    var f = ProgData.FEATS.get(i);
+    int cnt = Math.min(s.count(i), f.target());
+    String pay = (f.points() > 0 ? TC.s("%s point", f.points()) + "  " : "") + f.renown() + " " + TC.s("Renown");
+    return (s.done(i) ? TC.s("Done") : cnt + "/" + f.target()) + "  •  " + pay;
+  }
+
+  private int featTag(ProgressNet.State s, int i) {
+    return ProgData.FEATS.get(i).title() ? font.width(s.title() == i ? TC.s("Worn") : TC.s("Title")) + 6 : 0;
+  }
+
+  private int featHeight(ProgressNet.State s, int i, int cw) {
+    var f = ProgData.FEATS.get(i);
+    int n = lines(ProgData.str("feat", f.id(), "name"), cw - 14 - featTag(s, i)) + lines(ProgData.str("feat", f.id(), "text"), cw - 14) + lines(featPay(s, i), cw - 14);
+    return 5 + n * 10 + 1 + 8 + 4;
+  }
+
+  private void featCard(GuiGraphicsExtractor g, ProgressNet.State s, int i, int cx, int cy, int cw, int ch, int y0, int bottom, int mx, int my) {
+    var f = ProgData.FEATS.get(i);
+    boolean ok = s.done(i), worn = s.title() == i;
+    boolean over = ok && f.title() && mx >= cx && mx < cx + cw && my >= cy && my < cy + ch;
+    UiKit.card(g, skin, cx, cy, cw, ch, false, over);
+    if (ok) g.fill(cx + 1, cy + 2, cx + 3, cy + ch - 2, GREEN);
+    if (f.title()) {
+      String tag = worn ? TC.s("Worn") : TC.s("Title");
+      g.text(font, tag, cx + cw - 7 - font.width(tag), cy + 5, worn ? GREEN : over ? skin.bright() : GOLD, false);
+    }
+    int ty = wrap(g, ProgData.str("feat", f.id(), "name"), cx + 7, cy + 5, cw - 14 - featTag(s, i), ok ? skin.bright() : TEXT, cy + ch) + 1;
+    ty = wrap(g, ProgData.str("feat", f.id(), "text"), cx + 7, ty, cw - 14, ok ? DIM : FAINT, cy + ch);
+    int cnt = Math.min(s.count(i), f.target());
+    bar(g, cx + 7, ty + 1, cw - 14, ok ? 1 : cnt / (double) f.target(), ok ? GREEN : skin.metal());
+    wrap(g, featPay(s, i), cx + 7, ty + 8, cw - 14, ok ? GREEN : DIM, cy + ch + 2);
+    if (ok && f.title() && cy + ch > y0 && cy < bottom) {
+      final int ti = i;
+      hits.add(new Hit(cx, cy, cw, ch, () -> act(ProgressNet.OP_TITLE, worn ? -1 : ti, 0, 0), null));
+    }
   }
 
   // ------------------------------------------------------------------ torment and paragon
@@ -450,8 +492,7 @@ final class ProgressScreen extends Screen {
         TC.s("Renown and Paragon from kills: %s%%", Math.round(ProgData.reward(t) * 100)),
         TC.s("Elites among natives: +%s%% a tier", Math.round(ProgData.T_ELITE * 100))};
       for (var l : lines) {
-        text(g, l, x, y, w, t > 0 ? TEXT : DIM);
-        y += 10;
+        y = wrap(g, l, x, y, w, t > 0 ? TEXT : DIM, bottom + 900);
       }
     }
     y += 10;
@@ -461,20 +502,21 @@ final class ProgressScreen extends Screen {
       y = wrap(g, TC.s("At Blood Level %s all experience turns to Paragon ranks. Each rank is one point for the tracks below, small and capped.", Web.MAX_LEVEL), x, y, w, FAINT, bottom + 400);
     } else {
       int cost = ProgData.paragonCost(s.paragon() + 1);
-      text(g, TC.s("Paragon rank %s  •  %s of %s experience", s.paragon(), s.paragonXp(), cost), x, y, w, TEXT);
-      y += 10;
+      y = wrap(g, TC.s("Paragon rank %s  •  %s of %s experience", s.paragon(), s.paragonXp(), cost), x, y, w, TEXT, bottom + 900);
       bar(g, x, y, Math.min(w, 220), s.paragonXp() / (double) cost, Skin.ARCANE);
       y += 10;
       int left = ProgData.paragonPoints(s.paragon()) - ProgData.spentOn(s.tracks());
-      text(g, TC.s("Points to spend: %s. Taking one back costs 5 Renown.", left), x, y, w, DIM);
-      y += 13;
+      y = wrap(g, TC.s("Points to spend: %s. Taking one back costs 5 Renown.", left), x, y, w, DIM, bottom + 900) + 3;
       for (int i = 0; i < ProgData.TRACKS.size(); i++) {
         var tr = ProgData.TRACKS.get(i);
         int r = i < s.tracks().length ? s.tracks()[i] : 0;
         g.text(font, ProgData.str("track", tr.id(), ""), x, y + 3, TEXT, false);
         UiKit.pips(g, skin, x + 90, y + 4, r, ProgData.TRACK_MAX, Skin.ARCANE);
         String val = ProgData.line(tr.stat(), tr.per() * r);
-        text(g, r == 0 ? ProgData.line(tr.stat(), tr.per()) + " " + TC.s("a rank") : val, x + 90 + ProgData.TRACK_MAX * 9 + 8, y + 3, Math.max(30, w - 90 - ProgData.TRACK_MAX * 9 - 50), r == 0 ? FAINT : GREEN);
+        String worth = r == 0 ? ProgData.line(tr.stat(), tr.per()) + " " + TC.s("a rank") : val;
+        int vx = x + 90 + ProgData.TRACK_MAX * 9 + 8, extra = 0;
+        if (font.width(worth) <= x + w - 40 - vx) g.text(font, worth, vx, y + 3, r == 0 ? FAINT : GREEN, false);
+        else extra = wrap(g, worth, x + 8, y + 15, w - 8, r == 0 ? FAINT : GREEN, bottom + 900) - y - 15;
         final int ti = i;
         int bx = x + w - 34;
         boolean plus = left > 0 && r < ProgData.TRACK_MAX, minus = r > 0;
@@ -482,7 +524,7 @@ final class ProgressScreen extends Screen {
         UiKit.button(g, font, skin, "-", bx + 17, y, 15, 14, mx, my, minus);
         if (plus) hits.add(new Hit(bx, y, 15, 14, () -> act(ProgressNet.OP_TRACK, ti, 1, 0), null));
         if (minus) hits.add(new Hit(bx + 17, y, 15, 14, () -> act(ProgressNet.OP_TRACK, ti, -1, 0), null));
-        y += 17;
+        y += 17 + extra;
       }
     }
     maxScroll = Math.max(0, y - y0 - (bottom - y0 - 10));
@@ -492,7 +534,7 @@ final class ProgressScreen extends Screen {
 
   public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
     if (hoverNav >= 0) {
-      if (hoverNav != 4) UiKit.go(hoverNav, pact);
+      if (hoverNav != 3) UiKit.go(hoverNav, pact);
       return true;
     }
     for (int i = hits.size() - 1; i >= 0; i--) {
@@ -508,12 +550,13 @@ final class ProgressScreen extends Screen {
   }
 
   public boolean mouseScrolled(double x, double y, double sx, double sy) {
-    scroll = Math.clamp(scroll - (int) (sy * 24), 0, maxScroll);
+    if (tab == 2 && x > listRight) glyphScroll = Math.clamp(glyphScroll - (int) (sy * 24), 0, glyphMax);
+    else scroll = Math.clamp(scroll - (int) (sy * 24), 0, maxScroll);
     return true;
   }
 
   public boolean keyPressed(KeyEvent e) {
-    if (UiKit.navKey(e, 4, pact)) return true;
+    if (UiKit.navKey(e, 3, pact)) return true;
     return super.keyPressed(e);
   }
 }
