@@ -1,0 +1,33 @@
+@page gear_cloaks | cat=gear | icon=travelling_cloak | see=gear_field,gear_edges,gear_trims
+title: Cloaks, the Waterskin and the Moon Farglass ¦ Capas, o Odre e a Luneta Lunar
+summary: Two capes that hang from the shoulders and move, a flask that holds three swallows, and a spyglass that sees the dark. ¦ Duas capas que pendem dos ombros e se movem, um frasco de três goles e uma luneta que enxerga no escuro.
+The Travelling Cloak and the Wraith Mantle are worn in the chest slot, like an elytra, and they are drawn as real capes: a collar on the shoulders and a cloth that hangs down the back, swings when you walk and lifts when you fall. A worn cloak takes the place of a chestplate, so you choose between the armour and the cloak. The cape is seen on armour stands too, and a bloodline chestplate from the Ascendant tier up keeps its own cape. ¦ A Capa de Viagem e o Manto Espectral vão no espaço do peitoral, como uma elytra, e são desenhados como capas de verdade: um colar nos ombros e um pano que pende pelas costas, balança ao andar e sobe ao cair. Uma capa usada ocupa o lugar de um peitoral, então você escolhe entre a armadura e a capa. A capa aparece também em suportes de armadura, e um peitoral de linhagem a partir do nível Ascendente mantém a sua própria capa.
+# Waterskin ¦ Odre
+A waterskin holds three swallows. Use it to drink: a swallow puts out fire on you and clears Hunger and Nausea, and restores a little food. To fill it, look at a still water source and use it. It never breaks, and its picture shows how full it is. ¦ Um odre guarda três goles. Use para beber: um gole apaga o fogo em você, remove Fome e Náusea e restaura um pouco de comida. Para encher, olhe para uma fonte de água parada e use. Ele nunca quebra, e a imagem mostra o quanto está cheio.
+# Moon Farglass ¦ Luneta Lunar
+The Moon Farglass is used like a spyglass, with a fivefold zoom and a lens of moonlight. While you look through it, hostile creatures in the middle of the view, up to 48 blocks away, glow, and at night or in dim light you see as with Night Vision. It does not reduce the mouse speed like a vanilla spyglass does. ¦ A Luneta Lunar é usada como uma luneta, com zoom de cinco vezes e uma lente de luar. Enquanto você olha por ela, criaturas hostis no meio da vista, até 48 blocos de distância, brilham, e à noite ou na penumbra você enxerga como com Visão Noturna. Ela não reduz a velocidade do mouse como a luneta vanilla.
+T| Item ¦ Item | Craft ¦ Receita
+R| Waterskin ¦ Odre | Leather, string and a glass bottle ¦ Couro, linha e uma garrafa de vidro
+R| Moon Farglass ¦ Luneta Lunar | Amethyst shard, moonsteel and a silver ingot ¦ Fragmento de ametista, aço-lunar e um lingote de prata
+items: waterskin moon_farglass
+recipe: waterskin 1
+recipe: moon_farglass 1
+
+@page gear_trims | cat=gear | icon=crescent_armor_trim_smithing_template | see=gear_cloaks,gear_templates,gear_mob_armor
+title: Armour Trims and Boss Trophies ¦ Adornos de armadura e troféus de chefe
+summary: Two new trim patterns with their smithing templates, and one trophy block for each family of Dread bosses. ¦ Dois novos padrões de adorno com seus moldes de ferraria, e um bloco de troféu para cada família de chefes do Pavor.
+Two trim patterns join the vanilla ones and work at a smithing table with any trimmable armour and any trim material, so they also work on the metal and monster sets of Noctis. The Crescent suits the bright metals and the Talon the monster sets. Duplicate a template with seven of its material and a block of rock. ¦ Dois padrões de adorno se juntam aos vanilla e funcionam numa mesa de ferraria com qualquer armadura adornável e qualquer material de adorno, então valem também para os conjuntos de metal e de monstros de Noctis. O Crescente combina com os metais claros e a Garra com os conjuntos de monstros. Duplique um molde com sete do seu material e um bloco de rocha.
+T| Template ¦ Molde | Craft ¦ Receita | Duplicate with ¦ Duplicar com
+R| Crescent Armor Trim ¦ Adorno de Armadura Crescente | Paper, moonsteel, silver ingot, lapis ¦ Papel, aço-lunar, lingote de prata, lápis-lazúli | Silver ingots and smooth stone ¦ Lingotes de prata e pedra lisa
+R| Talon Armor Trim ¦ Adorno de Armadura Garra | Paper, two werewolf hides, fiend chitin ¦ Papel, dois couros de lobisomem, quitina demoníaca | Ossified plates and a bone block ¦ Placas ossificadas e um bloco de osso
+# Trophies ¦ Troféus
+Every Dread boss drops one trophy of its family when it falls, always. It stands on the floor or hangs on a wall, and it is plain decoration: it needs a pickaxe to be taken back. ¦ Todo chefe do Pavor larga um troféu da sua família ao cair, sempre. Ele fica no chão ou pendurado numa parede, e é só decoração: precisa de uma picareta para ser recolhido.
+T| Trophy ¦ Troféu | From ¦ De
+R| Wolf Elder Trophy ¦ Troféu do Ancião dos Lobos | Hrodulf, Fenrath, Bjarnulf and the Elders of the Moonhowl, Bloodmaw and Thornhide ¦ Hrodulf, Fenrath, Bjarnulf e os Anciões de Moonhowl, Bloodmaw e Thornhide
+R| Vampire Elder Trophy ¦ Troféu do Ancião Vampiro | Countess Maren, the Gorged One, Baba Rada and Mother Naamah ¦ Condessa Maren, o Empanturrado, Baba Rada e Mãe Naamah
+R| Hunter Elder Trophy ¦ Troféu do Ancião dos Caçadores | Grandmaster Aldric, Witchfinder Kael, the Marshal, the Magister and the Nightblade Elder ¦ Grão-Mestre Aldric, Caça-Bruxas Kael, o Marechal, o Magister e o Ancião dos Nightblades
+R| Steinar's Trophy ¦ Troféu de Steinar | Steinar Unpaid ¦ Steinar Sem Pagamento
+R| Cinder Tyrant's Trophy ¦ Troféu do Tirano de Cinzas | The Tyrant of the Nether ¦ O Tirano do Nether
+R| Shepherd's Trophy ¦ Troféu do Pastor | The Shepherd of the Void ¦ O Pastor do Vazio
+R| Seraph's Trophy ¦ Troféu do Serafim | The Hollow Seraph ¦ O Serafim Oco
+items: crescent_armor_trim_smithing_template talon_armor_trim_smithing_template trophy_wolf trophy_fang trophy_hunter trophy_draugr trophy_cinder trophy_void trophy_seraph

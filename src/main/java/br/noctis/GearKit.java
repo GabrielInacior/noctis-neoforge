@@ -638,6 +638,11 @@ final class GearKit {
   }
 
   // ================================================================== worn effects
+  /** The two cloaks hang from the shoulders as a cape (Mantle.java draws it on players and armour stands). */
+  static boolean isCloak(String id) {
+    return id.equals("travelling_cloak") || id.equals("wraith_mantle");
+  }
+
   static String wornId(ItemStack s) {
     return s.isEmpty() ? "" : BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();
   }

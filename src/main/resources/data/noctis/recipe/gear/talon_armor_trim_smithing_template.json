@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "noctis:werewolf_hide",
+    "noctis:werewolf_hide",
+    "noctis:fiend_chitin"
+  ],
+  "result": {
+    "id": "noctis:talon_armor_trim_smithing_template",
+    "count": 1
+  }
+}

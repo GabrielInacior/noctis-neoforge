@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,wall=false": {
+      "model": "noctis:block/trophy_draugr"
+    },
+    "facing=north,wall=true": {
+      "model": "noctis:block/trophy_draugr_wall"
+    },
+    "facing=east,wall=false": {
+      "model": "noctis:block/trophy_draugr",
+      "y": 90
+    },
+    "facing=east,wall=true": {
+      "model": "noctis:block/trophy_draugr_wall",
+      "y": 90
+    },
+    "facing=south,wall=false": {
+      "model": "noctis:block/trophy_draugr",
+      "y": 180
+    },
+    "facing=south,wall=true": {
+      "model": "noctis:block/trophy_draugr_wall",
+      "y": 180
+    },
+    "facing=west,wall=false": {
+      "model": "noctis:block/trophy_draugr",
+      "y": 270
+    },
+    "facing=west,wall=true": {
+      "model": "noctis:block/trophy_draugr_wall",
+      "y": 270
+    }
+  }
+}

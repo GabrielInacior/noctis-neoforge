@@ -19,6 +19,7 @@ ITEM = ROOT / 'src/main/resources/assets/noctis/textures/item'
 BLOCK = ROOT / 'src/main/resources/assets/noctis/textures/block'
 EFFECT = ROOT / 'src/main/resources/assets/noctis/textures/mob_effect'
 EQ = ROOT / 'src/main/resources/assets/noctis/textures/entity/equipment'
+CAPE = ROOT / 'src/main/resources/assets/noctis/textures/entity/cape'
 
 
 def rgb(h):
@@ -72,20 +73,75 @@ def pal(**kw):
 
 
 # ---------------------------------------------------------------- whetstones: five shapes, so none is a recolour of another
+def _outline(cells, out, size=16):
+    full = dict(cells)
+    for (x, y) in list(cells):
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nb = (x + dx, y + dy)
+            if nb not in cells and 0 <= nb[0] < size and 0 <= nb[1] < size:
+                full[nb] = out
+    im = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    for (x, y), c in full.items():
+        if 0 <= x < size and 0 <= y < size:
+            im.putpixel((x, y), tuple(c) + (255,))
+    return im
+
+
+def _hash(x, y, k=0):
+    v = (x * 73856093) ^ (y * 19349663) ^ (k * 83492791)
+    return ((v >> 4) & 255) / 255.0
+
+
 def whet_spirit_iron():
-    # a slab of grey stone with a pale green wrap tied round the middle
-    return grid([
-        "................", "................", "................", "......aaaaaaaa..", "....aabbbbbbbc..", "...abbbbbbbbbcd.", "..abbbGgbbbbccd.", "..abbbGgbbbccdd.",
-        "..acccGgcccddee.", "..ccdcGgdddeee..", "..cddddGgdeee...", "...eeeeGgeee....", "................", "................", "................", "................"],
-        pal(G='#bdeedd', g='#4a9884', O='#14302a'))
+    # a rough-hewn bar of grey stone lying on the diagonal like a tool, bound at the middle with a green spirit cord and a knot, with one glowing rune chip
+    ramp = [rgb(h) for h in ('#d6dad8', '#aab2b0', '#7e8886', '#566260', '#38433f')]
+    cells = {}
+    for y in range(16):
+        for x in range(16):
+            u, v = x + y - 15, x - y          # u across the bar, v along it
+            hw = 3.9 if abs(v) < 9 else 0
+            if abs(u) <= hw and -8 <= v <= 8:
+                if abs(v) >= 7 and abs(u) > 2.4:
+                    continue                  # chamfered ends
+                k = int(round(.6 + (u + hw) / (2 * hw) * 3.0))   # lit side at u < 0
+                k += 1 if _hash(x, y) > .8 else 0
+                cells[(x, y)] = ramp[min(4, max(0, k))]
+    for (x, y) in list(cells):
+        u, v = x + y - 15, x - y
+        if -1 <= v <= 1 and abs(u) <= 4:        # the spirit cord
+            cells[(x, y)] = rgb('#7fe0c0') if (u + v) % 2 == 0 else rgb('#2f8a74')
+    for pos in ((4, 11), (11, 4), (6, 6), (9, 9)):   # rune chips
+        if pos in cells:
+            cells[pos] = rgb('#c8fff0')
+    for pos in ((9, 8), (10, 9)):            # the knot's loose end
+        cells[pos] = rgb('#2f8a74')
+    return _outline(cells, rgb('#14302a'))
 
 
 def whet_silver():
-    # a fat block of pale stone with a bright silver inlay line along the top and dust specks
-    return grid([
-        "................", "................", "................", "....aaaaaaaaa...", "...aSSSSSSSSSb..", "..abbbbbbbbbbbc.", "..abbbbbbbbbbcd.", "..abbbbbbbbbccd.",
-        "..acccccccccdd..", "..cddddddddddee.", "..cdeeeeeeeeee..", "...eeeeeeeee....", "................", "................", "................", "................"],
-        pal(S='#ffffff', s='#dfe8f2', a='#e8eaf0', b='#c2c6d0', c='#9aa0ae', d='#767c8a', e='#565c6a', O='#232b3c'))
+    # a slab of pale stone in three quarter view: a lit top with a worn hollow, a front face and a dark side, silver dust in the hollow
+    top = [rgb(h) for h in ('#f4f6fa', '#dfe3ea')]
+    front = [rgb(h) for h in ('#b8bfcc', '#98a0b0', '#7a8294')]
+    side = [rgb(h) for h in ('#6a7284', '#505768')]
+    cells = {}
+    for y in range(4, 8):                     # the top: a parallelogram leaning to the right
+        for x in range(2 + (7 - y), 12 + (7 - y)):
+            cells[(x, y)] = top[0] if y < 6 else top[1]
+    for y in range(8, 13):                    # the front
+        for x in range(2, 12):
+            k = 0 if y == 8 else (1 if y < 11 else 2)
+            cells[(x, y)] = front[k]
+    for y in range(8, 13):                    # the side
+        for i in range(3):
+            if y - 8 - i >= -1 and y - i <= 12:
+                cells[(12 + i, y - i - 1)] = side[0] if i < 2 else side[1]
+    for x in range(5, 10):                    # the hollow worn into the top and the silver dust in it
+        cells[(x + 1, 5)] = rgb('#c4cad6')
+    for x, y in ((6, 5), (8, 5), (7, 6), (9, 6)):
+        cells[(x, y)] = rgb('#ffffff')
+    for x, y in ((4, 10), (9, 9), (7, 11)):   # pores in the stone
+        cells[(x, y)] = front[2] if y < 11 else front[1]
+    return _outline(cells, rgb('#232b3c'))
 
 
 def whet_moonsteel():
@@ -122,11 +178,36 @@ def armourers_kit():
 
 
 def hidewrights_kit():
-    # a curved bone needle threaded with sinew over a folded scrap of hide
-    return grid([
-        "................", "................", "........hhhh....", "......hhhhhh....", ".....hh.........", "....hh..........", "....hh...aaaa...", "....hh..abbbbc..",
-        ".....h.abbbbbcd.", "......hhabbBBbcd", ".......hcbbbbcdd", "........cccccdd.", ".........dddd...", "................", "................", "................"],
-        dict(O='#2a1c10', h='#efe6cc', a='#d2b48c', b='#a07a56', B='#76563c', c='#76563c', d='#4a3426'))
+    # a pelt scrap with ragged legs and a notched edge, a dashed sinew seam, and a long bone needle laid across it trailing a loop of thread
+    hide = [rgb(h) for h in ('#d9a66a', '#b9824a', '#94603a', '#6a4228')]
+    rows = {4: (4, 6), 5: (3, 12), 6: (2, 13), 7: (2, 13), 8: (1, 13), 9: (2, 13), 10: (2, 12), 11: (2, 13), 12: (3, 13), 13: (3, 5), 14: (3, 4)}
+    cells = {}
+    for y, (x0, x1) in rows.items():
+        for x in range(x0, x1 + 1):
+            k = 0 if y < 7 else (1 if y < 9 else (2 if y < 12 else 3))
+            if _hash(x, y, 3) > .8:
+                k = min(3, k + 1)
+            elif _hash(x, y, 5) > .9:
+                k = max(0, k - 1)
+            cells[(x, y)] = hide[k]
+    for x, y in ((9, 5), (10, 5), (11, 5), (12, 5), (13, 6), (9, 4), (10, 4), (11, 4), (12, 5), (11, 13), (12, 13), (13, 12), (7, 13), (8, 13), (9, 13)):   # a second leg and a notched hem
+        if y == 4 or y == 13:
+            cells[(x, y)] = hide[2] if y == 13 else hide[0]
+        else:
+            cells[(x, y)] = hide[0]
+    for x in range(3, 13, 2):                 # the dashed seam
+        cells[(x, 11)] = rgb('#2a1608')
+    bone = [rgb('#ffffff'), rgb('#efe6cc'), rgb('#b8a880')]
+    for i in range(0, 11):                    # the needle, lower left to upper right
+        x, y = 1 + i, 13 - i
+        cells[(x, y)] = bone[0]
+        cells[(x + 1, y)] = bone[1] if i % 3 else bone[2]
+    cells[(11, 3)] = rgb('#2a1608')           # the eye, and the thread dropping from it
+    for pos in ((12, 2), (13, 2), (14, 2)):
+        cells[pos] = bone[0]
+    for pos in ((12, 3), (13, 4), (13, 5)):
+        cells[pos] = rgb('#f4f0e0')
+    return _outline(cells, rgb('#2a1c10'))
 
 
 # ---------------------------------------------------------------- arrows: a shaft on the diagonal (u = x + y = 15), a head along it, three vane pairs at the tail
@@ -231,11 +312,30 @@ def herb_pouch():
 
 # ---------------------------------------------------------------- rope and the hook
 def rope():
-    # a coil: two turns of twisted fibre seen from the side, a loose end
-    return grid([
-        "................", "................", "....ffffff......", "..ffFFFFFFff....", ".fFFfffffFFf....", ".fFf.....fFf....", ".fFf.....fFf....", ".fFFf...fFFf....",
-        "..fFFFfFFFff....", "...ffFFFFfff.ff.", "....ffffff..fFf.", "..........fFff..", "..........ffF...", "................", "................", "................"],
-        dict(O='#4a3a24', F='#d8c08a', f='#a88858'))
+    # a coil seen from above: a thick ring of twisted fibre, the strands showing as slanted light and dark runs, and a loose end trailing off with a whipped tip
+    import math
+    cells = {}
+    cx, cy = 6.5, 6.5
+    for y in range(16):
+        for x in range(16):
+            dx, dy = x - cx, y - cy
+            r = math.hypot(dx, dy)
+            if 2.9 <= r <= 6.2:
+                ang = math.atan2(dy, dx)
+                t = int(((ang / (2 * math.pi)) * 22 + r * 1.2) % 2)
+                lit = (-dx - dy) / (r * 1.4)
+                col = ('#f0dca0', '#d2b878') if t == 0 else ('#b49458', '#8a6c3a')
+                c = rgb(col[0 if lit > -.1 else 1])
+                if r > 5.4 and lit < 0:
+                    c = rgb('#6e5428')
+                cells[(x, y)] = c
+    for i, (x, y) in enumerate(((9, 12), (10, 13), (11, 13), (12, 13), (13, 12), (14, 11))):   # the loose end curls out from the foot of the coil
+        cells[(x, y)] = rgb('#d2b878') if i % 2 == 0 else rgb('#a8884c')
+        if i < 5:
+            cells[(x, y + 1)] = rgb('#8a6c3a')
+    cells[(14, 11)] = rgb('#ffffff')              # the whipping at the tip
+    cells[(15, 10)] = rgb('#ffffff')
+    return _outline(cells, rgb('#3e2e16'))
 
 
 def grappling_hook():
@@ -356,49 +456,173 @@ def miners_headlamp():
         dict(O='#1c2030', h='#aab2c2', H='#7d8698', B='#4a5062', d='#3a4052', y='#6a5a28', Y='#ffd84a', W='#ffffff'))
 
 
-# ---------------------------------------------------------------- worn layers (humanoid, 64x32): cloth with folds across body and arms; a lamp on a cap
-def _cloth(img, box, hi, mid, lo, fold, trim=None, trim_rows=2):
+# ---------------------------------------------------------------- the two cloaks: a real cape (Mantle.java hangs it from the shoulders) and a shoulder layer
+# Cape texture 64x32 on the vanilla cape model (box 10 x 16 x 1 at 0,0): the outer face is (1,1)-(11,17), the lining (12,1)-(22,17), the side edges
+# (0,1) and (11,1), the top (1,0) and the bottom (11,0). Armour layer 64x32: the body faces are rows 20..32 at x 16..40 (right 16..20, front 20..28, left
+# 28..32, back 32..40), the arms rows 20..32 at x 40..56, the tops (20..28, 16..20) and (44..48, 16..20).
+def _px(im, x, y, c, a=255):
+    c = rgb(c) if isinstance(c, str) else tuple(c)
+    im.putpixel((x, y), c + (a,))
+
+
+def travelling_cape():
+    import random
+    rng = random.Random('travelling_cape')
+    im = Image.new('RGBA', (64, 32), (0, 0, 0, 0))
+    hide = ['#4a3220', '#5e4028', '#76522f', '#8e6a40', '#a8845a', '#c4a276']  # six tones of worn hide, dark to light
+    fur = ['#6a5a48', '#8a7862', '#a8947a', '#c8b698', '#e2d4b8']
+    lining = ['#2a2f2a', '#363d36', '#424a40']
+    W, H = 10, 16
+    holes = set()
+    for x in range(W):  # a ragged hem: each column ends at its own height
+        for k in range(rng.choice([0, 0, 1, 1, 2, 3])):
+            holes.add((x, H - 1 - k))
+    face = {}
+    for y in range(H):
+        for x in range(W):
+            lv = [3, 4, 3, 2, 3, 4, 3, 2, 3, 3][x] - (y > 10) - (y > 13)  # vertical folds, darker toward the hem
+            if x == W - 1:
+                lv -= 1
+            face[(x, y)] = hide[max(0, min(5, lv))]
+    for x in range(W):  # fur collar over the shoulders, two rows deep and tufted
+        for y in range(3):
+            face[(x, y)] = fur[[3, 2, 1][y] + (1 if (x + y) % 3 == 0 else 0) - (1 if y == 2 and x % 2 else 0)]
+    for (x, y) in ((4, 3), (5, 3)):  # the clasp and its two straps
+        face[(x, y)] = '#e8c040' if x == 4 else '#b88a20'
+    for y in range(4, 9):
+        face[(4, y)] = hide[1]
+        face[(5, y)] = hide[2]
+    for x, y in ((1, 9), (2, 9), (3, 9), (1, 10), (2, 10), (3, 10), (1, 11), (2, 11), (3, 11)):  # a sewn patch, a shade off
+        face[(x, y)] = hide[4] if (x, y) != (2, 10) else hide[3]
+    for x, y in ((1, 9), (3, 9), (1, 11), (3, 11)):
+        face[(x, y)] = hide[2]
+    for x in range(W):  # stitched hem line
+        if (x, H - 3) not in holes and x % 2 == 0:
+            face[(x, H - 3)] = hide[1]
+    for y in range(H):
+        for x in range(W):
+            if (x, y) in holes:
+                continue
+            _px(im, 1 + x, 1 + y, face[(x, y)])
+            _px(im, 12 + (W - 1 - x), 1 + y, lining[(x % 3 == 0) + (y < 3)])
+    for y in range(H):
+        _px(im, 0, 1 + y, hide[1])
+        _px(im, 11, 1 + y, hide[1])
+    for x in range(W):
+        _px(im, 1 + x, 0, fur[3])
+        _px(im, 11 + x, 0, lining[0])
+    return im
+
+
+def wraith_cape():
+    import random
+    rng = random.Random('wraith_cape')
+    im = Image.new('RGBA', (64, 32), (0, 0, 0, 0))
+    mist = ['#5e82a8', '#7aa0c6', '#98bedc', '#b8d8ee', '#d8eefa', '#f2fbff']
+    W, H = 10, 16
+    ends = [rng.choice([16, 15, 13, 11, 14, 16, 12, 15, 10, 14]) for _ in range(W)]  # wisps: every column trails to its own length
+    ends[2], ends[7] = 16, 16
+    for y in range(H):
+        for x in range(W):
+            if y >= ends[x]:
+                continue
+            lv = [3, 4, 3, 2, 3, 4, 3, 2, 3, 3][x] + (1 if y < 2 else 0) - (1 if y > 9 else 0)
+            if (x * 3 + y * 5) % 11 == 0:
+                lv += 1  # a lit thread
+            lv = max(0, min(5, lv))
+            fade = 1.0 if y < 8 else max(.28, 1 - (y - 7) / (ends[x] - 5 + 1.5))  # the cloth thins toward the hem
+            a = int(235 * fade)
+            if y == ends[x] - 1:
+                a = min(a, 120)
+            _px(im, 1 + x, 1 + y, mist[lv], a)
+            _px(im, 12 + (W - 1 - x), 1 + y, mist[max(0, lv - 2)], int(a * .8))
+    for x, y in ((4, 3), (5, 3), (4, 4), (5, 4)):  # a cold clasp of ectoplasm at the throat
+        _px(im, 1 + x, 1 + y, '#4ad0e0' if y == 3 else '#2a90b0', 255)
+    for y in range(1, 10):  # two faint ghost-lines down the cloth
+        for x in (2, 7):
+            if y % 3 != 0:
+                _px(im, 1 + x, 1 + y, '#c6f4ff', 150)
+    for y in range(H):
+        _px(im, 0, 1 + y, mist[1], 180 if y < 9 else 80)
+        _px(im, 11, 1 + y, mist[1], 180 if y < 9 else 80)
+    for x in range(W):
+        _px(im, 1 + x, 0, mist[4], 220)
+        _px(im, 11 + x, 0, mist[1], 200)
+    return im
+
+
+def _mark(img, box, fn):
     x0, y0, x1, y1 = box
     for y in range(y0, y1):
         for x in range(x0, x1):
-            col = mid
-            k = (x * 7 + y // 3) % 5
-            if k == 0:
-                col = hi
-            elif k == 3:
-                col = lo
-            if fold and (x - x0) % fold == 0:
-                col = lo
-            if trim and y >= y1 - trim_rows:
-                col = trim[(x + y) % len(trim)]
-            img.putpixel((x, y), rgb(col) + (255,))
+            c = fn(x - x0, y - y0)
+            if c is not None:
+                _px(img, x, y, c)
 
 
-def cloak_layer(hi, mid, lo, trim, clasp):
+def travelling_layer():
+    """The shoulder layer: a tufted fur collar over the neck and shoulders, a leather cord with the gold clasp at the throat, a belt round the waist.
+    Everything else is clear, so the wearer's own body and arms show under the cloak."""
     im = Image.new('RGBA', (64, 32), (0, 0, 0, 0))
-    for box in ((16, 20, 40, 32), (40, 20, 56, 32)):
-        _cloth(im, box, hi, mid, lo, 4, trim)
-    for box in ((20, 16, 36, 20), (44, 16, 52, 20)):
-        _cloth(im, box, hi, mid, lo, 0)
-    for x, y in ((23, 21), (24, 21), (23, 22), (24, 22)):
-        im.putpixel((x, y), rgb(clasp) + (255,))
-    im.putpixel((23, 21), (255, 255, 255, 255))
+    fur = ['#6a5a48', '#8a7862', '#a8947a', '#c8b698', '#e2d4b8']
+    strap = ['#3a2616', '#5a3e28', '#7a5636']
+
+    for x0, x1 in ((16, 20), (20, 28), (28, 32), (32, 40)):  # body: collar rows 20..23, belt rows 28..29
+        for y in range(20, 24):
+            for x in range(x0, x1):
+                k = 3 - (y - 20) + (1 if (x * 7 + y) % 4 == 0 else 0) - (1 if y == 23 and x % 2 else 0)
+                _px(im, x, y, fur[max(0, min(4, k))])
+        for x in range(x0, x1):
+            _px(im, x, 28, strap[1])
+            _px(im, x, 29, strap[0] if x % 4 else strap[2])
+    for x in range(20, 28):  # the top of the shoulders and the neck
+        for y in range(16, 20):
+            _px(im, x, y, fur[2 + ((x + y) % 2)])
+    for x in (23, 24):  # clasp on the front, two cords down
+        _px(im, x, 23, '#e8c040')
+        _px(im, x, 24, '#b88a20')
+    for y in range(25, 28):
+        _px(im, 22, y, strap[1])
+        _px(im, 25, y, strap[1])
+    _px(im, 23, 29, '#e8c040')
+    _px(im, 24, 29, '#b88a20')
+    for x0, x1 in ((40, 44), (44, 48), (48, 52), (52, 56)):  # shoulder caps on the arms
+        for y in range(20, 23):
+            for x in range(x0, x1):
+                k = 3 - (y - 20) + (1 if (x * 5 + y) % 3 == 0 else 0)
+                _px(im, x, y, fur[max(0, min(4, k))])
+    for x in range(44, 48):
+        for y in range(16, 20):
+            _px(im, x, y, fur[2 + ((x + y) % 2)])
     return im
 
 
 def wraith_layer():
-    im = cloak_layer('#e6f4ff', '#b6d4ec', '#88acd0', ['#6a8cb0', '#88acd0', '#b6d4ec'], '#4ab0c8')
-    # the hem fades: every second pixel of the last rows is dropped
-    for box in ((16, 28, 40, 32), (40, 28, 56, 32)):
-        for y in range(box[1], box[3]):
-            for x in range(box[0], box[2]):
-                if (x + y) % 2 == 0:
-                    im.putpixel((x, y), (0, 0, 0, 0))
+    """Shroud over the shoulders: a pale, torn collar with wisps hanging past the shoulder line and a cyan clasp."""
+    im = Image.new('RGBA', (64, 32), (0, 0, 0, 0))
+    mist = ['#5e82a8', '#7aa0c6', '#98bedc', '#b8d8ee', '#d8eefa']
+    for x0, x1 in ((16, 20), (20, 28), (28, 32), (32, 40)):
+        for x in range(x0, x1):
+            reach = 3 + (x * 5) % 4  # rows of cloth below the neck, different on every column
+            for y in range(20, 20 + reach):
+                k = 4 - (y - 20) // 2 + (1 if (x * 3 + y) % 5 == 0 else 0)
+                if y == 19 + reach and (x + y) % 2 == 0:
+                    continue  # a torn edge
+                _px(im, x, y, mist[max(0, min(4, k))])
+    for x in range(20, 28):
+        for y in range(16, 20):
+            _px(im, x, y, mist[3 + ((x + y) % 2)])
+    for x in (23, 24):
+        _px(im, x, 23, '#4ad0e0')
+        _px(im, x, 24, '#2a90b0')
+    for x0, x1 in ((40, 44), (44, 48), (48, 52), (52, 56)):
+        for x in range(x0, x1):
+            for y in range(20, 20 + 2 + (x * 3) % 3):
+                _px(im, x, y, mist[3 - (y - 20)])
+    for x in range(44, 48):
+        for y in range(16, 20):
+            _px(im, x, y, mist[3 + ((x + y) % 2)])
     return im
-
-
-def travelling_layer():
-    return cloak_layer('#b08a62', '#8c6a46', '#5a3e28', ['#5a3e28', '#6a4a30', '#8c6a46'], '#e8c040')
 
 
 def headlamp_layer():
@@ -608,6 +832,9 @@ if __name__ == '__main__':
     EFFECT.mkdir(parents=True, exist_ok=True)
     for k, im in effects().items():
         im.save(EFFECT / (k + '.png'))
+    CAPE.mkdir(parents=True, exist_ok=True)
+    travelling_cape().save(CAPE / 'travelling_cloak.png')
+    wraith_cape().save(CAPE / 'wraith_mantle.png')
     cloak_layer_files = {'travelling_cloak': travelling_layer, 'wraith_mantle': wraith_layer, 'miners_headlamp': headlamp_layer}
     for k, f in cloak_layer_files.items():
         out = EQ / 'humanoid' / (k + '.png')

@@ -1155,6 +1155,28 @@
       "gear_metals",
       "gear_brews"
      ]
+    },
+    {
+     "id": "gear_cloaks",
+     "icon": "travelling_cloak",
+     "title": "Cloaks, the Waterskin and the Moon Farglass",
+     "summary": "Two capes that hang from the shoulders and move, a flask that holds three swallows, and a spyglass that sees the dark.",
+     "see": [
+      "gear_field",
+      "gear_edges",
+      "gear_trims"
+     ]
+    },
+    {
+     "id": "gear_trims",
+     "icon": "crescent_armor_trim_smithing_template",
+     "title": "Armour Trims and Boss Trophies",
+     "summary": "Two new trim patterns with their smithing templates, and one trophy block for each family of Dread bosses.",
+     "see": [
+      "gear_cloaks",
+      "gear_templates",
+      "gear_mob_armor"
+     ]
     }
    ]
   },

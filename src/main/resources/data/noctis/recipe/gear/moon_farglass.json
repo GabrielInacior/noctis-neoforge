@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "A",
+    "M",
+    "S"
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "M": "noctis:moonsteel",
+    "S": "noctis:silver_ingot"
+  },
+  "result": {
+    "id": "noctis:moon_farglass",
+    "count": 1
+  }
+}

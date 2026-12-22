@@ -111,6 +111,8 @@ public class NoctisClient {
     NeoForge.EVENT_BUS.addListener(this::fog);
     NeoForge.EVENT_BUS.addListener(SpellShake::camera);
     NeoForge.EVENT_BUS.addListener(SpellShake::fov);
+    NeoForge.EVENT_BUS.addListener(FarglassClient::fov);
+    bus.addListener(FarglassClient::hud);
     NeoForge.EVENT_BUS.addListener(this::tick);
     NeoForge.EVENT_BUS.addListener(Vitals::food);
     NeoForge.EVENT_BUS.addListener(PactModel::render);

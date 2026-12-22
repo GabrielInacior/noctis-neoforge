@@ -564,6 +564,13 @@
     "noctis:forge_bench",
     "noctis:silver_lantern",
     "noctis:moonsteel_lantern",
-    "noctis:sunstone_lantern"
+    "noctis:sunstone_lantern",
+    "noctis:trophy_wolf",
+    "noctis:trophy_fang",
+    "noctis:trophy_hunter",
+    "noctis:trophy_draugr",
+    "noctis:trophy_cinder",
+    "noctis:trophy_void",
+    "noctis:trophy_seraph"
   ]
 }
