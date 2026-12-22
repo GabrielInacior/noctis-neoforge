@@ -20,8 +20,31 @@
     {
      "go": "carry",
      "text": "noctis.dlg.hos_2b.start.o2"
+    },
+    {
+     "go": "true",
+     "text": "noctis.dlg.hos_2b.start.o3"
+    },
+    {
+     "do": [
+      "take:minecraft:lantern*1",
+      "flag:hos_named",
+      "conscience:-1"
+     ],
+     "go": "carry",
+     "if": [
+      "item:minecraft:lantern*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hos_2b.start.o4",
+     "why": "noctis.dlg.hos_2b.start.o4.why"
     }
    ],
+   "speaker": "cecily"
+  },
+  "true": {
+   "end": true,
+   "line": "noctis.dlg.hos_2b.true",
    "speaker": "cecily"
   }
  },

@@ -291,7 +291,7 @@ def _eff_ids(where, e, flags, rumours):
 
 
 def check_flags(flags, scene_ids, documented, whole):
-    engine = re.compile(r'^(boss_(%s)_slain|compact_[a-z]+_bond[1-3]|story_[a-z0-9_]+|vault_(reign|release|mend))$' % '|'.join(BOSSES))
+    engine = re.compile(r'^(boss_(%s)_slain|compact_[a-z]+_bond[1-3]|story_[a-z0-9_]+|vault_(reign|release|mend)|won_[a-z_]+)$' % '|'.join(BOSSES))
     seen = re.compile(r'^seen_([a-z0-9_]+)$')
     for f, where in sorted(flags['read'].items()):
         m = seen.match(f)
@@ -303,8 +303,15 @@ def check_flags(flags, scene_ids, documented, whole):
             continue
         if f not in flags['set'] and whole:
             err(f'flag {f}: read but never set (read in {where[0]}); an author set it elsewhere or it needs the engine')
+    echoed = set(importlib.import_module('echo_data').ECHOES)
+    for f in sorted(echoed - set(flags['set'])):
+        if whole:
+            err(f'flag {f}: has an echo in echo_data.py but no scene sets it')
+    story = importlib.import_module('story_data')
+    for cond in [c for t in story.THREADS for c in t['start'] + [c for st in t['steps'] for c in st['done']]] + [e[2] for e in story.CHRON]:
+        echoed |= {a.lstrip('!')[5:] for a in cond.split('|') if 'flag:' in a}
     for f, where in sorted(flags['set'].items()):
-        if f not in flags['read'] and whole:
+        if f not in flags['read'] and f not in echoed and whole and not any(f'"{f}"' in p.read_text(encoding='utf-8') for p in JAVA.glob('*.java')):
             warn(f'flag {f}: set but never read (set in {where[0]})')
         if f not in documented:
             warn(f'flag {f}: not documented in any FLAGS dict (set in {where[0]})')

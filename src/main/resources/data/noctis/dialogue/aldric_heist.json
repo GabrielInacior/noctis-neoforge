@@ -28,6 +28,19 @@
      ],
      "go": "candle",
      "text": "noctis.dlg.aldric_heist.start.o2"
+    },
+    {
+     "do": [
+      "esteem:dawn:+2",
+      "conscience:+1"
+     ],
+     "go": "candle",
+     "if": [
+      "art:consecrate"
+     ],
+     "show": true,
+     "text": "noctis.dlg.aldric_heist.start.o3",
+     "why": "noctis.dlg.aldric_heist.start.o3.why"
     }
    ]
   }

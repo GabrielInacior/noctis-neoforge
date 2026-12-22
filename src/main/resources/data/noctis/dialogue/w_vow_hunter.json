@@ -1,6 +1,10 @@
 {
  "id": "w_vow_hunter",
  "nodes": {
+  "answer": {
+   "end": true,
+   "line": "noctis.dlg.w_vow_hunter.answer"
+  },
   "endure": {
    "end": true,
    "line": "noctis.dlg.w_vow_hunter.endure"
@@ -10,8 +14,22 @@
    "line": "noctis.dlg.w_vow_hunter.forget"
   },
   "later": {
-   "end": true,
-   "line": "noctis.dlg.w_vow_hunter.later"
+   "line": "noctis.dlg.w_vow_hunter.later",
+   "options": [
+    {
+     "go": "end",
+     "text": "noctis.dlg.w_vow_hunter.later.o1"
+    },
+    {
+     "go": "answer",
+     "if": [
+      "level>=20"
+     ],
+     "show": true,
+     "text": "noctis.dlg.w_vow_hunter.later.o2",
+     "why": "noctis.dlg.w_vow_hunter.later.o2.why"
+    }
+   ]
   },
   "remember": {
    "end": true,

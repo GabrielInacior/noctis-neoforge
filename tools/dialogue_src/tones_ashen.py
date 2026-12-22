@@ -15,7 +15,7 @@ TONES = {
             ("Daylight visitor. Good. The ones who come after dark are usually supper.",
              "Visita de dia. Melhor. Os que chegam de noite costumam ser o jantar."),
             ("Welcome. It is an old word, we found it on a corpse and kept it.",
-             "Seja bem-vindo. É uma palavra velha: achamos num cadáver e ficamos com ela."),
+             "Boas-vindas. É uma expressão velha: achamos num cadáver e ficamos com ela."),
         ],
         'farewell': [
             ("Go on. Drop a glove on the way out and it has a new father by dark.",

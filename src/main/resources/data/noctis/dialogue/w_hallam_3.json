@@ -15,12 +15,29 @@
     {
      "go": "why",
      "text": "noctis.dlg.w_hallam_3.start.o2"
+    },
+    {
+     "do": [
+      "flag:w_lamp_given"
+     ],
+     "go": "take",
+     "if": [
+      "level>=40"
+     ],
+     "show": true,
+     "text": "noctis.dlg.w_hallam_3.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.w_hallam_3.start.o3.why"
     }
    ]
   },
   "take": {
    "end": true,
    "line": "noctis.dlg.w_hallam_3.take"
+  },
+  "wary": {
+   "end": true,
+   "line": "noctis.dlg.w_hallam_3.wary"
   },
   "why": {
    "line": "noctis.dlg.w_hallam_3.why",
@@ -32,6 +49,13 @@
      "go": "take",
      "text": "noctis.dlg.w_hallam_3.why.o1",
      "weight": "major"
+    },
+    {
+     "do": [
+      "flag:w_lamp_given"
+     ],
+     "go": "wary",
+     "text": "noctis.dlg.w_hallam_3.why.o2"
     }
    ]
   }

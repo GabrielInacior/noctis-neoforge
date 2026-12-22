@@ -12,6 +12,10 @@
     {
      "go": "books",
      "text": "noctis.dlg.bell_1.seen.o1"
+    },
+    {
+     "go": "vigil",
+     "text": "noctis.dlg.bell_1.seen.o2"
     }
    ],
    "speaker": "gideon"
@@ -32,8 +36,25 @@
      ],
      "go": "books",
      "text": "noctis.dlg.bell_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:bell_heard"
+     ],
+     "go": "seen",
+     "if": [
+      "level>=30"
+     ],
+     "show": true,
+     "text": "noctis.dlg.bell_1.start.o3",
+     "why": "noctis.dlg.bell_1.start.o3.why"
     }
    ],
+   "speaker": "gideon"
+  },
+  "vigil": {
+   "end": true,
+   "line": "noctis.dlg.bell_1.vigil",
    "speaker": "gideon"
   }
  },

@@ -24,6 +24,19 @@
      ],
      "go": "stone",
      "text": "noctis.dlg.hrodulf_heist.start.o2"
+    },
+    {
+     "do": [
+      "esteem:frostfang:+2",
+      "conscience:+1"
+     ],
+     "go": "stone",
+     "if": [
+      "art:ice_hide"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hrodulf_heist.start.o3",
+     "why": "noctis.dlg.hrodulf_heist.start.o3.why"
     }
    ]
   },

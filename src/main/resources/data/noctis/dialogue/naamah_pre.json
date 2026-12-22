@@ -39,6 +39,21 @@
      "go": "scorn",
      "text": "noctis.dlg.naamah_pre.start.o3",
      "weight": "major"
+    },
+    {
+     "do": [
+      "flag:naamah_parley",
+      "esteem:thorns:+3",
+      "conscience:-1"
+     ],
+     "go": "kept",
+     "if": [
+      "level>=30"
+     ],
+     "show": true,
+     "text": "noctis.dlg.naamah_pre.start.o4",
+     "weight": "major",
+     "why": "noctis.dlg.naamah_pre.start.o4.why"
     }
    ]
   }

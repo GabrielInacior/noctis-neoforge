@@ -74,13 +74,13 @@ SCENES.append(S('chv_5', 'lucan', {
     'edmund': N(t("Then it is settled in the way you wished it settled, and I shall not ask what you do about it. I will only observe that guilty men rarely keep the same round the night after.",
                   "Então está resolvido do jeito que você queria que estivesse, e não vou perguntar o que fará. Só observo que um culpado raramente mantém a mesma ronda na noite seguinte."), end=True),
     'cassian': N(t("Cassian pours for you himself and weeps in the right places. Leave everything to me, he says, you have been through enough, and it is the last part that ought to have frightened you.",
-                   "Cassian serve você com as próprias mãos e chora nos lugares certos. Deixe tudo comigo, diz, você já passou por muito, e é essa última parte que devia tê-lo assustado."), end=True, speaker='narrator'),
+                   "Cassian serve você com as próprias mãos e chora nos lugares certos. Deixe tudo comigo, diz, você já passou por muito, e é essa última parte que devia ter lhe dado medo."), end=True, speaker='narrator'),
 }, tags=['kind:chain', 'faction:vesper', 'char:lucan', 'arc:5', 'needs:pact:vampire', 'needs:flag:seen_chv_4']))
 
 # ------------------------------------------------------------------ 6a. the accounting, with proof
 SCENES.append(S('chv_6a', 'cassian', {
     'start': N(t("You came to my birthday. Sit by me, I had them save you the chair with arms; two hundred and six today, and you are the only one at this table who has not asked me for anything.",
-                 "Você veio ao meu aniversário. Sente-se comigo, mandei guardar a cadeira de braços; duzentos e seis hoje, e você é o único nesta mesa que não me pediu nada."), [
+                 "Você veio ao meu aniversário. Sente-se comigo, mandei guardar a cadeira de braços; duzentos e seis hoje, e só você nesta mesa não me pediu nada."), [
         O(t("Put the writ on his plate.", "Pôr o mandado no prato dele."), 'writ'),
         O(t("Ask him why, quietly, before anyone hears.", "Perguntar por quê, baixinho, antes que alguém ouça."), 'why'),
         O(t("Come round the table and open his throat.", "Dar a volta na mesa e abrir a garganta dele."), 'dead', do=['flag:chv_cassian_dead', 'flag:chv_accounted', 'conscience:+2', 'grudge:+3'], weight='major'),
@@ -98,14 +98,14 @@ SCENES.append(S('chv_6a', 'cassian', {
     'writ': N(t("He looks at the green wax for a long time, then cuts his cake around it. Well, he says, what does a clever young thing want for this?",
                 "Ele olha a cera verde por muito tempo, depois corta o bolo em volta dela. Bem, diz, o que uma coisinha esperta quer por isto?"), [
         O(t("The Prince's justice. Article by article.", "A justiça do Príncipe. Artigo por artigo."), 'given', do=['flag:chv_cassian_given', 'flag:chv_accounted', 'esteem:vesper:+5'], weight='major'),
-        O(t("You. Alive, and mine, for as long as I keep this dry.", "Você. Vivo, e meu, enquanto eu mantiver isto seco."), 'owned', do=['flag:chv_cassian_owned', 'flag:chv_accounted', 'conscience:+1'], weight='major'),
+        O(t("You. Alive, and mine, for as long as I keep this dry.", "Você. Com vida, e sob a minha posse, enquanto eu mantiver isto seco."), 'owned', do=['flag:chv_cassian_owned', 'flag:chv_accounted', 'conscience:+1'], weight='major'),
         O(t("[Dominate] Read it aloud to your guests.", "[Dominar] Leia em voz alta para os convidados."), 'aloud',
           if_=['art:dominate'], show=True, why=t("[Dominate] you need the art", "[Dominar] você precisa da arte"), do=['flag:chv_cassian_given', 'flag:chv_accounted', 'esteem:vesper:+7'], weight='major'),
     ], speaker='cassian'),
     'aloud': N(t("He stands and reads it in his after-dinner voice, price included, while the string quartet falters one instrument at a time. At the end, from habit, he thanks them all for coming.",
                  "Ele se levanta e lê com a voz dos brindes, preço incluído, enquanto o quarteto de cordas vai parando um instrumento por vez. No fim, por hábito, agradece a todos a presença."), end=True, speaker='narrator'),
     'given': N(t("They take him before the candles are blown out, so he blows them out first. I hope, he says to you at the door, that you are never loved by a man who is good at arithmetic.",
-                 "Levam-no antes que soprem as velas, então ele as sopra antes. Espero, diz a você na porta, que nunca seja amado por um homem bom de aritmética."), end=True),
+                 "Levam-no antes que soprem as velas, então ele as sopra antes. Espero, diz a você na porta, que nenhum homem bom de aritmética jamais ame você."), end=True),
     'owned': N(t("Every Reeve's key, every letter, every whisper in his district, yours by breakfast. He raises his glass to you, and his hand is perfectly steady, and that is the part to worry about.",
                  "Cada chave de Reeve, cada carta, cada sussurro do distrito, seus até o café da manhã. Ele ergue a taça a você, a mão perfeitamente firme, e é essa a parte com que se preocupar."), end=True, speaker='narrator'),
     'ran': N(t("He goes without his coat. Lucan watches the door for some time after it has shut, and then asks a footman, very politely, to take away the chair with arms.",
@@ -171,7 +171,7 @@ SCENES.append(S('chv_7', 'seraphine', {
                     "Você guardará a Máscara pelo terror, como a mão da Príncipe, e caberá a você encher as gavetas. Isso não pode ser desfeito.")),
         O(t("Every card goes to Fish Street. Let them know.", "Todas as fichas vão para a Rua do Peixe. Que eles saibam."), 'unmask', do=['flag:vamp_ending_unmasked', 'conscience:-2', 'esteem:vesper:-25', 'grudge:+10'], weight='defining',
           confirm=t("The city will learn what rules it, and your own kind will never forgive you for it. This cannot be undone.",
-                    "A cidade saberá o que a governa, e os seus jamais vão perdoá-lo por isso. Isso não pode ser desfeito.")),
+                    "A cidade saberá o que a governa, e os seus jamais vão lhe perdoar isso. Isso não pode ser desfeito.")),
         O(t("Bring the oil.", "Tragam o óleo."), 'ashes', do=['flag:vamp_ending_ashes', 'conscience:+1', 'esteem:vesper:-15', 'rumour:vamp_prince_fell'], weight='defining',
           confirm=t("The court, its Prince and every secret in these drawers will burn, the merciful ones included. This cannot be undone.",
                     "A corte, a Príncipe e todos os segredos destas gavetas vão queimar, inclusive os misericordiosos. Isso não pode ser desfeito.")),

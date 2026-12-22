@@ -6,6 +6,10 @@ A condition is one of the dialogue conditions (docs/DIALOGUE.md); several joined
 
 # slug: (english, portuguese)
 NAMES = {
+    'wenna': ('Wenna Sallow, Lamp-Warden', 'Wenna Sallow, Guardiã das Lamparinas'),
+    'steward': ('Varo, Steward of the Cradle', 'Varo, Intendente do Berço'),
+    'well_witness': ('A Woman from the Well', 'Uma Mulher do Poço'),
+    'ferryman': ('The Ferryman', 'O Balseiro'),
     'echo': ('The Echo of the Hall', 'O Eco do Salão'),
     'hallam': ('Hallam Wick, Lampwright', 'Hallam Wick, Lampista'),
     'isbet': ('Isbet Corrow, the Fourteenth', 'Isbet Corrow, a Décima Quarta'),
@@ -124,17 +128,26 @@ THREADS = [
         step('books', ('Read the monastery books: the candle ledger, the visitors book, the founder diary.', 'Ler os livros do mosteiro: o registro de velas, o livro de visitas, o diário do fundador.'), 'flag:bell_solved|flag:bell_wrong'),
         step('mercy', ('Decide what to do with the answer.', 'Decidir o que fazer com a resposta.'), 'flag:bell_told|flag:bell_mercy|flag:bell_wrong'),
     ]),
-    thread('cradle', 5, ("The Cradle's Rent", 'O Aluguel do Berço'),
-           ('In Gehena the donors sign a paper and forget why. Tansy counts the petals.', 'Em Gehena os doadores assinam um papel e esquecem por quê. Tansy conta as pétalas.'),
+    thread('cradle', 5, ("The Donor's Paper", 'O Papel da Doadora'),
+           ('In Gehena the donors sign a paper and forget why. One of them has stopped coming down to the cup.', 'Em Gehena os doadores assinam um papel e esquecem por quê. Uma delas parou de descer para o cálice.'),
            ['flag:w_shard_gehena'], [
         step('choice', ('Decide what the donors of the Cradle are told.', 'Decidir o que os doadores do Berço ouvirão.'), 'flag:cradle_told|flag:cradle_clause|flag:cradle_left'),
+        step('ledger', ('Find the forged name in the ledger of the Cradle.', 'Achar o nome falso no livro do Berço.'), 'flag:crd_ledger'),
+        step('road', ('Hold the road against the collectors.', 'Segurar a estrada contra os cobradores.'), 'flag:won_crd_collectors'),
+        step('bread', ('Bring the donor in hiding a golden apple.', 'Levar uma maçã dourada à doadora escondida.'), 'flag:crd_fed'),
+        step('steward', ('Settle her paper with the Steward.', 'Acertar o papel dela com o Intendente.'), 'flag:crd_end'),
+        step('after', ('Hear from Tansy what came of it.', 'Ouvir de Tansy no que deu.'), 'flag:crd_said'),
     ]),
-    thread('last_crossing', 5, ('The Last Crossing', 'A Última Travessia'),
-           ('The Ferryman of the Limiar has asked every traveller for a name since the world went to noon.', 'O Balseiro do Limiar pede um nome a cada viajante desde que o mundo foi para o meio-dia.'),
-           ['flag:seen_ferryman_3'], [
-        step('name', ('Learn the name of the woman who left the chair.', 'Descobrir o nome da mulher que deixou a cadeira.'), 'flag:w_name_true'),
-        step('hear', ('Hear her testimony in the Hall, at the Corona.', 'Ouvir o testemunho dela no Salão, na Corona.'), 'flag:w_testimony_heard'),
-        step('say', ('Tell the Ferryman her name, and the word.', 'Dizer ao Balseiro o nome dela, e a palavra.'), 'flag:ferryman_released'),
+    thread('last_crossing', 5, ('The Drowned Names', 'Os Nomes Afogados'),
+           ('The Ferryman of the Limiar has a ford full of names nobody read, and one he has waited six hundred years to hear.', 'O Balseiro do Limiar tem um vau cheio de nomes que ninguém leu, e um que ele espera ouvir há seiscentos anos.'),
+           ['flag:w_shard_limiar'], [
+        step('asked', ('Answer the Ferryman at the water.', 'Responder ao Balseiro junto à água.'), 'flag:lim_asked'),
+        step('glass', ('Carry four amethyst shards to the water of the Limiar.', 'Levar quatro fragmentos de ametista à água do Limiar.'), 'flag:lim_glass'),
+        step('vigil', ('Hold the ford while the drowned surface.', 'Segurar o vau enquanto os afogados sobem.'), 'flag:won_lim_vigil'),
+        step('first', ('Choose the first name the water gives back.', 'Escolher o primeiro nome que a água devolve.'), 'flag:lim_named'),
+        step('toll', ('Settle the toll of the last crossing.', 'Acertar o pedágio da última travessia.'), 'flag:lim_toll'),
+        step('hear', ('Learn her name, and hear her testimony in the Hall.', 'Descobrir o nome dela e ouvir o testemunho no Salão.'), 'flag:w_testimony_heard|flag:ferryman_released'),
+        step('say', ('Return to the Ferryman and decide whether he rests.', 'Voltar ao Balseiro e decidir se ele descansa.'), 'flag:ferryman_released|flag:ferryman_kept'),
     ]),
     thread('turns', 4, ('Reckonings', 'Ajustes de Contas'),
            ('Every power in the world is deciding what you are to it.', 'Cada poder do mundo está decidindo o que você é para ele.'),
@@ -162,6 +175,27 @@ THREADS = [
     ]),
 ]
 
+# ---------------------------------------------------------------------------------------------------------------- where
+# The place of every step, for the guide (br.noctis.Guidance): hall, realm:x, site:x, faction:x or any; @n is the Blood Level it needs.
+WHERE = {
+    'first_light': {'oath': 'hall', 'vow': 'hall', 'house': 'any'},
+    'house_vampire': {s: 'faction:vesper' for s in ('lesson', 'breach', 'edmund', 'cassian', 'throne', 'end')},
+    'house_wolf': {s: 'faction:frostfang' for s in ('lesson', 'ulfgar', 'maelis', 'judged', 'reckoned', 'end')},
+    'house_hunter': {s: 'faction:dawn' for s in ('lesson', 'article', 'tomas', 'helena', 'testimony', 'end')},
+    'pane': {'look': 'hall', 'hallam': 'hall', 'registers': 'site:lantern_hospice', 'name': 'hall'},
+    'register': {'in': 'site:vesper_manor', 'read': 'site:vesper_manor', 'choose': 'site:vesper_manor', 'after': 'faction:vesper'},
+    'witness_road': {'lamp': 'hall', 'over': 'site:lantern_hospice', 'limiar': 'realm:limiar@20', 'gehena': 'realm:gehena@55', 'lit': 'hall'},
+    'hospice_night': {'asked': 'site:lantern_hospice', 'held': 'site:lantern_hospice'},
+    'deserters': {'choice': 'site:dawn_bastion', 'road': 'site:penitent_monastery', 'question': 'site:dawn_bastion'},
+    'last_boat': {'choice': 'site:seraph_gate', 'after': 'site:seraph_gate'},
+    'bell': {'heard': 'site:penitent_monastery', 'books': 'site:penitent_monastery', 'mercy': 'site:penitent_monastery'},
+    'cradle': {s: 'realm:gehena@55' for s in ('choice', 'ledger', 'road', 'bread', 'steward', 'after')},
+    'last_crossing': {'asked': 'realm:limiar@20', 'glass': 'realm:limiar@20', 'vigil': 'realm:limiar@20', 'first': 'realm:limiar@20', 'toll': 'realm:limiar@20', 'hear': 'hall', 'say': 'realm:limiar@20'},
+    'turns': {'compact': 'hall', 'dawn': 'site:dawn_bastion', 'pack': 'site:winter_moot', 'vesper': 'site:vesper_manor', 'gehena': 'realm:gehena@55'},
+    'town': {s: 'any' for s in ('scribe', 'drunk', 'witness')},
+    'door': {'corona': 'any', 'testimony': 'hall', 'deed': 'hall', 'chronicle': 'hall'},
+}
+
 # ---------------------------------------------------------------------------------------------------------------- the Chronicle
 # Sections in the order of the book: (id, heading). Entries: (section, id, condition, english, portuguese). The sentence is told in the
 # second person and speaks of what the player did, not of what the game did. An entry appears only when its condition holds.
@@ -173,6 +207,20 @@ SECTIONS = [
     ('glass', ('The Glass', 'O Vidro')),
 ]
 CHRON = [
+    ('realms', 'lim_child', 'flag:lim_name_child', 'The first name you gave back from the ford was a child who was afraid of geese.', 'O primeiro nome que você devolveu do vau foi o de uma criança com medo de gansos.'),
+    ('realms', 'lim_soldier', 'flag:lim_name_soldier', 'The first name you gave back from the ford was a soldier of nobody, who asked if the people got across.', 'O primeiro nome que você devolveu do vau foi o de um soldado de ninguém, que perguntou se o povo atravessou.'),
+    ('realms', 'lim_drowner', 'flag:lim_name_drowner', 'The first name you gave back from the ford was the man who drowned her, so that he would hear hers.', 'O primeiro nome que você devolveu do vau foi o do homem que a afogou, para que ele ouvisse o dela.'),
+    ('realms', 'lim_paid', 'flag:lim_paid', 'You paid the Ferryman with a memory, and you still know there was something.', 'Você pagou o Balseiro com uma lembrança, e ainda sabe que havia algo.'),
+    ('realms', 'lim_refused', 'flag:lim_refused', 'You refused the Ferryman his toll, and crossed slowly.', 'Você recusou o pedágio do Balseiro e atravessou devagar.'),
+    ('realms', 'lim_haggled', 'flag:lim_haggled', 'You paid the Ferryman with a promise, and he took it.', 'Você pagou o Balseiro com uma promessa, e ele aceitou.'),
+    ('realms', 'crd_found', 'flag:crd_found', 'You found the forged name in the ledger of the Cradle.', 'Você achou o nome falso no livro do Berço.'),
+    ('realms', 'crd_wrong', 'flag:crd_wrong', 'You named an honest signature as false, and the Steward heard you.', 'Você chamou de falsa uma assinatura honesta, e o Intendente ouviu.'),
+    ('realms', 'crd_burned', 'flag:crd_burned', "You burned a donor's paper in front of the man who keeps them.", 'Você queimou o papel de uma doadora diante de quem os guarda.'),
+    ('realms', 'crd_bought', 'flag:crd_bought', "You bought a donor's paper and told her to go home.", 'Você comprou o papel de uma doadora e mandou que ela fosse para casa.'),
+    ('realms', 'crd_stood', 'flag:crd_stood', 'You signed the Cradle in the place of another.', 'Você assinou o Berço no lugar de outra pessoa.'),
+    ('glass', 'pro_blood', 'flag:prologue_vampire', 'The first night, a lamp-warden gave you a chalice.', 'Na primeira noite, uma guardiã de lamparinas lhe deu um cálice.'),
+    ('glass', 'pro_moon', 'flag:prologue_werewolf', "The first night, a lamp-warden gave you a wolf's fang.", 'Na primeira noite, uma guardiã de lamparinas lhe deu uma presa de lobo.'),
+    ('glass', 'pro_silver', 'flag:prologue_hunter', "The first night, a lamp-warden gave you a hunter's medal.", 'Na primeira noite, uma guardiã de lamparinas lhe deu uma medalha de caçador.'),
     ('house', 'chv_def', 'flag:chv_defiant_first', 'You answered your House with defiance the first time it called.', 'Você respondeu à sua Casa com desafio na primeira vez em que ela chamou.'),
     ('house', 'chv_grat', 'flag:chv_grateful_first', 'You answered your House with gratitude the first time it called.', 'Você respondeu à sua Casa com gratidão na primeira vez em que ela chamou.'),
     ('house', 'chv_animal', 'flag:chv_fed_animal', 'You fed on animals before you fed on people.', 'Você se alimentou de animais antes de se alimentar de gente.'),

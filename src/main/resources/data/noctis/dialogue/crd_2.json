@@ -1,0 +1,71 @@
+{
+ "id": "crd_2",
+ "nodes": {
+  "right": {
+   "end": true,
+   "line": "noctis.dlg.crd_2.right"
+  },
+  "start": {
+   "line": "noctis.dlg.crd_2.start",
+   "options": [
+    {
+     "do": [
+      "flag:crd_ledger",
+      "flag:crd_found",
+      "conscience:-1"
+     ],
+     "go": "right",
+     "text": "noctis.dlg.crd_2.start.o1"
+    },
+    {
+     "do": [
+      "flag:crd_ledger",
+      "flag:crd_wrong"
+     ],
+     "go": "wrong",
+     "text": "noctis.dlg.crd_2.start.o2"
+    },
+    {
+     "do": [
+      "flag:crd_ledger",
+      "flag:crd_wrong"
+     ],
+     "go": "wrong",
+     "text": "noctis.dlg.crd_2.start.o3"
+    },
+    {
+     "do": [
+      "flag:crd_ledger",
+      "flag:crd_found",
+      "conscience:-1"
+     ],
+     "go": "right",
+     "if": [
+      "esteem>=10"
+     ],
+     "show": true,
+     "text": "noctis.dlg.crd_2.start.o4",
+     "why": "noctis.dlg.crd_2.start.o4.why"
+    }
+   ]
+  },
+  "wrong": {
+   "end": true,
+   "line": "noctis.dlg.crd_2.wrong"
+  }
+ },
+ "speaker": "tansy",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "where:realm:gehena",
+  "thread:cradle",
+  "faction:thorns",
+  "char:tansy",
+  "arc:2",
+  "needs:flag:seen_cradle_1",
+  "needs:!flag:crd_ledger",
+  "needs:level>=55"
+ ]
+}

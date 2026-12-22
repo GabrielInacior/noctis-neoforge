@@ -29,7 +29,5 @@ FLAGS = {
     'sat_throne': 'The player sat on the Prince\'s throne in open court.',
     'spared_nemesis': 'The player spared a Nemesis on its knees; nemesis_returns is scheduled.',
     'told_truth': 'The player told a Masquerade witness the truth.',
-    'vouched_cold': 'The player justified a spared Nemesis as more useful alive.',
-    'vouched_mercy': 'The player justified a spared Nemesis by mercy.',
     'vouched_stranger': 'At a pack moot the player vouched for the stranger and answers for his bite.',
 }

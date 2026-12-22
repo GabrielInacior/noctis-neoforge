@@ -358,3 +358,13 @@ Source of truth: `tools/story_data.py` `CHRON` (what the Chronicle reads) and th
 ### 14.7 How the driver works
 
 `Story.step` runs every 60 ticks from `SceneTalk.onPlayerTick`. It picks the eligible story scene for the player (a thread's current step, a `needs:` condition, a `where:` place), waits 2400 ticks after a scene ends (6000 if the player walked away), and opens it through `SceneTalk`. `where:` is `hall`, `town`, `site:<structure id>` or `realm:limiar|gehena|overworld`. Scenes keep the existing format: [DIALOGUE.md](DIALOGUE.md). The Journal shows every thread as a chapter in the Compact tab (`Story.chapters`, read cap 16 to 48, no wire change; the Ledger registrar stays at '19'). Data tools: `tools/story_data.py` to `tools/story_build.py` to `story.json` and `noctis.story.*` keys; check with `tools/story_check.py` (also run by `tools/check.py`).
+
+## 15. Story third round (22/12/2026, branch wt/story3)
+
+**The first night.** `Prologue` waits about a minute of night (or five minutes of day) for a mortal, then: bell tolls, a per-player storm, souls drifting inward, Wenna Sallow (lamp-warden, a wandering trader body) under a visual-only bolt, scene `pro_1` (she lends her brother's sword), the trial `prologue` (2 then 3 Unremembered), `pro_2` (the thirteen lords paid to forget; the keeping is breaking) and `pro_3` (the chalice, the fang, the medal, or none). The relic still has to be used, so the pact is taken by two deliberate acts.
+
+**The guide.** `Guidance` picks one next step: the prologue, then the relic, then the first unfinished step of the earliest act (town witnesses and reckonings last). `story_data.WHERE` gives each step a place: `hall`, `realm:x`, `site:x`, `faction:x` or `any`, with `@n` for a Blood Level. A site is the nearest settlement the world knows, else the nearest structure, searched once from the overworld.
+
+**The Drowned Names** (thread `last_crossing`): glass for the Ferryman, the vigil at the ford, which name comes back first, the toll (a memory, a refusal or a promise), her testimony, and whether he rests. **The Donor's Paper** (thread `cradle`): the existing choice, the forged signature (a deduction with a wrong answer), the collectors on the road, a golden apple for the donor, the Steward (burn, buy, or sign in her place) and what came of it. New: Varo, Steward of the Cradle.
+
+**Echoes.** Every flag a choice sets is read by a scene, a thread, the Chronicle, the code or `tools/echo_data.py`; `story_check.py` fails otherwise.

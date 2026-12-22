@@ -410,6 +410,10 @@ final class Dialogue {
     else if (night && moon(p) == MoonPhase.FULL_MOON && s.rng.nextInt(2) == 0) topic = "moon_full";
     else if (night && s.rng.nextInt(3) == 0) topic = "night";
     else topic = "greet";
+    if ((topic.equals("greet") || topic.equals("night")) && s.rng.nextInt(3) == 0) {
+      var remembered = Echoes.remark(p, d.faction(), s.rng);
+      if (remembered != null) return remembered;
+    }
     return line(s, tone(d, topic), "Yes?");
   }
 

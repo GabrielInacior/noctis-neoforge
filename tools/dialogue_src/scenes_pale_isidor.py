@@ -48,7 +48,7 @@ SCENES.append(S('isidor_1', 'isidor', {
     'fit': N(t("Come when the girl Jutka has gone to bed. She does the striking now; I do the listening. It is a perfectly ordinary arrangement and you will not remark on it.",
                "Venha quando a menina Jutka já tiver ido dormir. Agora é ela que bate; eu escuto. É um arranjo perfeitamente comum e você não vai fazer comentários."), end=True),
     'buy': N(t("Then buy. A bought blade will keep you alive, and it will never once love you. Some people prefer that in a blade and in a spouse.",
-               "Então compre. Uma lâmina comprada mantém você vivo e nunca vai gostar de você. Há quem prefira assim, nas lâminas e nos casamentos."), end=True),
+               "Então compre. Uma lâmina comprada salva a sua vida e nunca vai gostar de você. Há quem prefira assim, nas lâminas e nos casamentos."), end=True),
     'out': N(t("Then go. The door sticks. Lift it as you pull, and notice that even the door wants technique.",
                "Então vá. A porta emperra. Levante enquanto puxa, e repare que até a porta exige técnica."), end=True),
 }, tags=['char:isidor', 'faction:pale', 'arc:1', 'kind:arc', 'needs:level>=55']))

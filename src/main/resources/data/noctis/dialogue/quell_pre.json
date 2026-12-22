@@ -31,6 +31,20 @@
     {
      "go": "come",
      "text": "noctis.dlg.quell_pre.start.o3"
+    },
+    {
+     "do": [
+      "flag:quell_parley",
+      "conscience:-1"
+     ],
+     "go": "answer",
+     "if": [
+      "line:arcanum"
+     ],
+     "show": true,
+     "text": "noctis.dlg.quell_pre.start.o4",
+     "weight": "major",
+     "why": "noctis.dlg.quell_pre.start.o4.why"
     }
    ]
   },

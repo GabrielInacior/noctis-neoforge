@@ -47,6 +47,23 @@
      ],
      "go": "away",
      "text": "noctis.dlg.des_1.start.o3"
+    },
+    {
+     "do": [
+      "quest.start:escort",
+      "flag:des_hid",
+      "esteem:dawn:-6",
+      "esteem:penitent:+6",
+      "realm:dawn:penitent:-3"
+     ],
+     "go": "carry",
+     "if": [
+      "level>=30"
+     ],
+     "show": true,
+     "text": "noctis.dlg.des_1.start.o4",
+     "weight": "major",
+     "why": "noctis.dlg.des_1.start.o4.why"
     }
    ]
   }

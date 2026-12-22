@@ -24,6 +24,19 @@
      ],
      "go": "fear",
      "text": "noctis.dlg.turn_compact.start.o2"
+    },
+    {
+     "do": [
+      "flag:turn_compact_whole",
+      "conscience:-1"
+     ],
+     "go": "whole",
+     "if": [
+      "level>=45"
+     ],
+     "show": true,
+     "text": "noctis.dlg.turn_compact.start.o3",
+     "why": "noctis.dlg.turn_compact.start.o3.why"
     }
    ],
    "speaker": "echo"

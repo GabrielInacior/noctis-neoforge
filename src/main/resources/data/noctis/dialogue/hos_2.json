@@ -28,6 +28,21 @@
      "go": "named",
      "text": "noctis.dlg.hos_2.start.o2",
      "weight": "major"
+    },
+    {
+     "do": [
+      "flag:hos_named",
+      "flag:hos_held",
+      "conscience:-1"
+     ],
+     "go": "named",
+     "if": [
+      "conscience<=-3"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hos_2.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.hos_2.start.o3.why"
     }
    ]
   }

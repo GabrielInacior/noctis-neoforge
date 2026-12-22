@@ -34,8 +34,8 @@ SCENES.append(S('aldric_audience', 'aldric', {
         O(t("You know what I am, and you have not drawn.", "O senhor sabe o que eu sou, e não sacou a espada."), 'beast'),
         O(t("A warrant lies on the table beside the book, face up.", "Um mandado jaz sobre a mesa ao lado do livro, de face para cima."), 'table'),
     ]),
-    'table': N(t("He has laid it there for the clerk, three lines in the clerk's best hand, and the book beside it with a ribbon in the broken spine. \"Read what you like,\" he says. \"Article One.\"",
-                 "Ele a pôs ali para o escrivão, três linhas na melhor letra do escrivão, e o livro ao lado com uma fita na lombada partida. \"Leia o que quiser\", diz. \"Artigo Primeiro.\""), [
+    'table': N(t("He has laid it there for the clerk, three lines in the clerk's best hand, and the book beside it with a ribbon in the broken spine. Read what you like, he says. Article One.",
+                 "Ele a pôs ali para o escrivão, três linhas na melhor letra do escrivão, e o livro ao lado com uma fita na lombada partida. Leia o que quiser, diz. Artigo Primeiro."), [
         O(t("[Read the sentence aloud, and then read it again.]", "[Ler a sentença em voz alta, e depois lê-la de novo.]"), 'twice', do=['bond:dawn:1', 'esteem:dawn:+5']),
         O(t("I lit a candle in the chapel for Alys Marrable.", "Acendi uma vela na capela para Alys Marrable."), 'candle', if_=['flag:compact_dawn_bond1', 'flag:aldric_read_name'], show=True,
           why=t("[Bond] read a sentence twice with him, and know her name, first", "[Laço] leia primeiro uma sentença duas vezes com ele, e saiba o nome dela")),
@@ -43,8 +43,8 @@ SCENES.append(S('aldric_audience', 'aldric', {
           why=t("[Bond] light a candle for Alys Marrable first", "[Laço] acenda primeiro uma vela para Alys Marrable")),
         O(t("What is the book under your hand?", "Que livro é esse debaixo da sua mão?"), 'ledger'),
     ], speaker='narrator'),
-    'twice': N(t("The sentence is a warrant, three lines, in the clerk's best hand: guilty of walking at night. You read it, and then you read it again, and on the second reading you stop at the word \"night\" and look up. He has been watching your face. \"Yes,\" he says. \"That. Nobody has ever stopped there. Sit.\"",
-                 "A sentença é um mandado, três linhas, na melhor letra do escrivão: culpada de andar à noite. O senhor a lê, e então a lê de novo, e na segunda leitura para na palavra \"noite\" e ergue os olhos. Ele vinha observando o seu rosto. \"Sim\", diz. \"Isso. Ninguém jamais parou ali. Sente.\""), [
+    'twice': N(t("The sentence is a warrant, three lines, in the clerk's best hand: guilty of walking at night. You read it, and then you read it again, and on the second reading you stop at the word night and look up. He has been watching your face. Yes, he says. That. Nobody has ever stopped there. Sit.",
+                 "A sentença é um mandado, três linhas, na melhor letra do escrivão: culpada de andar à noite. Você a lê, e então a lê de novo, e na segunda leitura para na palavra noite e ergue os olhos. Ele vinha observando o seu rosto. Sim, diz. Isso. Ninguém jamais parou ali. Sente."), [
         O(t("Why do you burn them?", "Por que o senhor os queima?"), 'why'),
         O(t("What is the book under your hand?", "Que livro é esse debaixo da sua mão?"), 'ledger'),
     ], speaker='narrator'),
@@ -54,7 +54,7 @@ SCENES.append(S('aldric_audience', 'aldric', {
         O(t("Not tonight.", "Hoje não."), 'expelled'),
     ]),
     'owed': N(t("A Grandmaster. The Rule says obedience, a stipend and a stone in the crypt. I will tell you the fourth thing, if you can say it without looking at your hands: what is owed to the man who signed, from those who watched him sign?",
-                "Um Grão-Mestre. A Regra diz obediência, um estipêndio e uma pedra na cripta. Digo-lhe a quarta coisa, se o senhor conseguir dizê-la sem olhar para as mãos: o que é devido a quem assinou, por parte de quem o viu assinar?"), [
+                "Um Grão-Mestre. A Regra diz obediência, um estipêndio e uma pedra na cripta. Digo-lhe a quarta coisa, se você conseguir dizê-la sem olhar para as mãos: o que é devido a quem assinou, por parte de quem o viu assinar?"), [
         O(t("That somebody should read it twice, and then tell him which line was wrong.", "Que alguém o leia duas vezes e depois lhe diga qual linha estava errada."), 'gift', do=['flag:aldric_owed', 'bond:dawn:3', 'tessera:dawn:given'], weight='major'),
         O(t("A stone in the crypt, and a good funeral.", "Uma pedra na cripta e um bom funeral."), 'wrong', do=['esteem:dawn:-4']),
         O(t("Forgiveness.", "Perdão."), 'wrong', do=['esteem:dawn:-8']),
@@ -66,7 +66,7 @@ SCENES.append(S('aldric_audience', 'aldric', {
     'wrong': N(t("No. That is what the Rule would have given me, and the Rule is why we are here. Read another page, and ask me again.",
                  "Não. É o que a Regra me teria dado, e a Regra é a razão de estarmos aqui. Leia outra página e me pergunte de novo."), end=True),
     'draw': N(t("Article Ten has been satisfied and Article Six has been heard. Then there is only the Light, and the Light has never once asked what I thought. The knights close the doors. Your name will be read twice, before you are.",
-                "O Artigo Décimo foi cumprido e o Artigo Sexto foi ouvido. Resta apenas a Luz, e a Luz jamais perguntou o que eu pensava. Os cavaleiros fecham as portas. O seu nome será lido duas vezes, antes do senhor."), [
+                "O Artigo Décimo foi cumprido e o Artigo Sexto foi ouvido. Resta apenas a Luz, e a Luz jamais perguntou o que eu pensava. Os cavaleiros fecham as portas. O seu nome será lido duas vezes, antes de você."), [
         O(t("[Draw your blade.]", "[Desembainhar a lâmina.]"), 'end', do=['fight'], weight='major'),
         O(t("Not yet.", "Ainda não."), 'start'),
     ]),

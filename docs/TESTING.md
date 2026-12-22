@@ -21,6 +21,21 @@ a)
 - [ ] Sheet tab of Path: the five tabs answer the mouse; the Feats and Glyphs cards show their full text on hover.
 - [ ] A werewolf and a hunter character: the material changes everywhere, text stays readable.
 - [ ] Frame time on the Clans and Journal screens is as before (PanelBake).
+## Story third round (22/12/2026, branch wt/story3)
+
+- **Implemented and passing, GameTest** (`StoryTest`, inside `pactos`): the prologue walk (bell, warden, hunt, both talks, the chalice, the guide afterwards; none for a sworn player), the guide (next step, Atlas entry, follow toggle, HUD line, a place for every step), the Drowned Names and the Donor's Paper from first to last step with both fights, the echoes.
+- **Observed, preview client** (`-PnoctisPreview -PnoctisShowcase=prologue`): `docs/gallery/story3-*.png` (flat world, night).
+- **Inferred, not seen:** the structure search for a place not yet found (GameTest runs without structures); the storm on a real server with two players; the fights in the Limiar and Gehena themselves.
+- **To test (needs a person):**
+- [ ] New survival world, English: wait for night. Bell, darkness, title; Wenna appears in front of you; her words open; take the sword; two waves; she explains; choose the chalice; use it; the Hall opens. Is the pace right? Is the storm gone afterwards?
+- [ ] Same, but die in the hunt: it starts again after respawn; walk 60 blocks away: Wenna comes to you. Log out mid-scene and back: no orphan husks or second Wenna.
+- [ ] Choose "none yet": she leaves, the guide asks for a relic.
+- [ ] Portuguese: the same, and read the lines for gender.
+- [ ] After the oath, open the Journal, the map (M) and look at the compass: the guide says where; unfollow it with the follow key; follow it again.
+- [ ] A step at a place you have not found: does the search hitch the server, and is the place right?
+- [ ] Limiar (Blood Level 20, after the lamp's flame there): stand quietly; the Ferryman asks for glass; carry 4 amethyst shards; hold the ford (3 waves); die once and check it returns.
+- [ ] Gehena (55): the ledger question, the collectors, the golden apple, the Steward.
+- [ ] Talk to Dawn residents after saving the ferry or hiding deserters: some greetings mention it; prices move.
 
 ## Final optimization round (22/12/2026, branch wt/opt3)
 

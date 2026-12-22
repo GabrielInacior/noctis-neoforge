@@ -1,0 +1,62 @@
+{
+ "id": "lim_1b",
+ "nodes": {
+  "gentle": {
+   "end": true,
+   "line": "noctis.dlg.lim_1b.gentle"
+  },
+  "given": {
+   "end": true,
+   "line": "noctis.dlg.lim_1b.given"
+  },
+  "start": {
+   "line": "noctis.dlg.lim_1b.start",
+   "options": [
+    {
+     "do": [
+      "take:minecraft:amethyst_shard*4",
+      "flag:lim_glass"
+     ],
+     "go": "given",
+     "text": "noctis.dlg.lim_1b.start.o1"
+    },
+    {
+     "do": [
+      "take:minecraft:amethyst_shard*4",
+      "flag:lim_glass",
+      "conscience:-1"
+     ],
+     "go": "gentle",
+     "text": "noctis.dlg.lim_1b.start.o2"
+    },
+    {
+     "do": [
+      "take:minecraft:amethyst_shard*4",
+      "flag:lim_glass",
+      "conscience:-1"
+     ],
+     "go": "gentle",
+     "if": [
+      "conscience<=-2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.lim_1b.start.o3",
+     "why": "noctis.dlg.lim_1b.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "ferryman",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "where:realm:limiar",
+  "thread:last_crossing",
+  "char:ferryman",
+  "arc:2",
+  "needs:flag:lim_asked",
+  "needs:!flag:lim_glass",
+  "needs:item:minecraft:amethyst_shard*4"
+ ]
+}

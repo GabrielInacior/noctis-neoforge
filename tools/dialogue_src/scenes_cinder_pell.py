@@ -34,7 +34,7 @@ SCENES.append(S('pell_1', 'pell', {
     ]),
     'dodge': N(t("Other lights. Larger orders. Have a candle, no charge, a short one, people should have something in the house that goes out when it is told to.",
                  "Outras luzes. Encomendas maiores. Leve uma vela, por conta da casa, uma curta, as pessoas deviam ter em casa alguma coisa que se apaga quando mandam."), [
-        O(t("Thank you, Pell.", "Obrigado, Pell."), 'friend', do=['give:minecraft:candle*1', 'flag:pell_wick_owed', 'conscience:-1']),
+        O(t("Thank you, Pell.", "Agradeço, Pell."), 'friend', do=['give:minecraft:candle*1', 'flag:pell_wick_owed', 'conscience:-1']),
         O(t("I pay for what I take.", "Eu pago pelo que levo."), 'sell', do=['esteem:cinder:+1']),
     ]),
     'wax': N(t("Oh, that is clean wax. That has only ever been flowers. Do you know how long it has been since I held something that had only ever been flowers?",
@@ -126,7 +126,7 @@ SCENES.append(S('pell_4a', 'pell', {
         O(t("Yes. It should be.", "É. Tem que ser."), 'should', do=['conscience:+1']),
     ]),
     'should': N(t("Yes. Good. I was afraid you would be kind about it, and then I would have had to do all of that part myself.",
-                  "É. Bom. Eu estava com medo de você ser gentil, e aí eu ia ter que fazer essa parte sozinho."), end=True),
+                  "É. Bom. Eu estava com medo de você pegar leve comigo, e aí eu ia ter que fazer essa parte sem ajuda."), end=True),
 }, tags=['char:pell', 'faction:cinder', 'arc:4a', 'kind:arc', 'needs:flag:seen_pell_3', 'needs:flag:pell_free']))
 
 SCENES.append(S('pell_4b', 'pell', {
