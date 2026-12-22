@@ -10,8 +10,25 @@
    "line": "noctis.dlg.reg_3.copied"
   },
   "nothing": {
-   "end": true,
-   "line": "noctis.dlg.reg_3.nothing"
+   "line": "noctis.dlg.reg_3.nothing",
+   "options": [
+    {
+     "go": "end",
+     "text": "noctis.dlg.reg_3.nothing.o1"
+    },
+    {
+     "do": [
+      "flag:reg_copied"
+     ],
+     "go": "copied",
+     "if": [
+      "line:vesper"
+     ],
+     "show": true,
+     "text": "noctis.dlg.reg_3.nothing.o2",
+     "why": "noctis.dlg.reg_3.nothing.o2.why"
+    }
+   ]
   },
   "start": {
    "line": "noctis.dlg.reg_3.start",

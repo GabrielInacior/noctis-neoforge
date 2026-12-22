@@ -63,9 +63,16 @@
    "line": "noctis.dlg.pack_moot.young"
   }
  },
- "speaker": "giver",
+ "speaker": "sigrun",
  "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
   "moot",
-  "werewolf"
+  "char:sigrun",
+  "faction:frostfang",
+  "where:town",
+  "needs:pact:werewolf",
+  "needs:level>=12"
  ]
 }

@@ -28,7 +28,7 @@ A = ['char:ulf', 'faction:frostfang', 'kind:arc']
 
 SCENES.append(S('ulf_1', 'ulf', {
     'start': N(t('Ulf cuts a notch in a stick without raising his head. Ninth stranger this winter: four bought, three lied, one died in my privy, which I still resent. Which column are you?',
-                 'Ulf faz um entalhe numa vara sem erguer a cabeça. Nono forasteiro deste inverno: quatro compraram, três mentiram, um morreu na minha latrina, o que ainda me ofende. Em que coluna eu ponho você?'), [
+                 'Ulf faz um entalhe numa vara sem erguer a cabeça. Nona visita de fora neste inverno: quatro compraram, três mentiram, um morreu na minha latrina, o que ainda me ofende. Em que coluna eu ponho você?'), [
         O(t('The first. Show me what you have.', 'Na primeira. Mostre o que tem.'), 'goods', do=['flag:ulf_met']),
         O(t('What are all the sticks for?', 'Para que todas essas varas?'), 'sticks', do=['flag:ulf_met']),
         lock(t('[Vampire] I am buying on behalf of a house in the south.', '[Vampiro] Estou comprando em nome de uma casa do sul.'), 'still', 'pact:vampire',

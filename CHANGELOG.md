@@ -9,6 +9,16 @@ Rules and components: [docs/UI.md](docs/UI.md). Status: implemented and captured
 - **Converted.** Pact Menu and quick wheel, Blood Web chrome, Art Library, Guide, Path, Clans, Journal, dialogue and Hall of Oaths, map and compass options, accessories, Runeforge and Sanguine Anvil, inventory tabs, quest tracker, Power and threat readouts, Nemesis plate, form counter and scroll hint. The Codex keeps its parchment; the hotbar plate keeps its bloodline art; item tooltips and the pause menu button stay vanilla.
 - **Layout fixes found on the way.** The Path tabs did not receive clicks; accessory set names and the Runeforge rune name were cut; half-size slot labels were unreadable (now tooltips or full size); the Blood Web build summary ran off small windows; long Path lines were cut.
 - **Removed.** `textures/gui/panel_*.png` and `hud_*.png` and the extra diamond frame around whole screens. No save format or network change.
+## Story third round: the first night, the guide, the two realms (22/12/2026, branch wt/story3)
+
+Design: [docs/LORE.md](docs/LORE.md) section 15. Status: implemented, GameTest green, first hour observed in the preview client; **no person has played it**.
+
+- **The first night** (`Prologue`): a bell, a storm only that player sees, Wenna Sallow the lamp-warden, a two-wave first hunt and the choice of the pact (chalice, fang, medal, or none). Sworn players are never interrupted; `/noctis prologue skip|start`.
+- **The guide** (`Guidance`): one next step with its place for every story step, sent through the existing Atlas state (entry, followed id, compass and map marker), the HUD tracker when nothing is pinned and the Journal chapters; a chat line when the step changes and a chime on arriving. No screen code and no new payload (registrar stays '20').
+- **Limiar and Gehena**: the Drowned Names (7 steps) and the Donor's Paper (6 steps), with deliveries, a deduction, two staged fights (`Trials`, effect `trial:`) that come back after a defeat, and consequences in the Chronicle.
+- **Consequences** (`Echoes`, `tools/echo_data.py`): 255 choices that nothing read now have a remark a resident can greet you with and move that faction's prices by up to 15 percent.
+- **Text**: node lines shortened, 123 gated options added, Portuguese made gender neutral; `dialogue_check` warnings 796 -> 22. Legacy scenes: 4 wired, 11 removed, none unreachable. `story_check` now fails on any unreachable scene, on any set-but-unread flag and on a step without a place.
+- **Also fixed:** the four `check_books` errors (two long Portuguese pages in the Werewolf Den, the "Por O Sineiro" byline). Captures of the first night: `docs/gallery/story3-*.png`.
 
 ## Final optimization round (22/12/2026, branch wt/opt3)
 

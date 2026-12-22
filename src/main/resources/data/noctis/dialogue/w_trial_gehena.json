@@ -64,6 +64,22 @@
     {
      "go": "lamp",
      "text": "noctis.dlg.w_trial_gehena.start.o3"
+    },
+    {
+     "do": [
+      "take:minecraft:golden_apple*1",
+      "flag:w_enough_gehena",
+      "flag:w_shard_gehena",
+      "conscience:-2"
+     ],
+     "go": "enough",
+     "if": [
+      "item:minecraft:golden_apple*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.w_trial_gehena.start.o4",
+     "weight": "major",
+     "why": "noctis.dlg.w_trial_gehena.start.o4.why"
     }
    ],
    "speaker": "tansy"

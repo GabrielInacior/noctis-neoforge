@@ -1,0 +1,88 @@
+{
+ "id": "crd_5",
+ "nodes": {
+  "burn": {
+   "end": true,
+   "line": "noctis.dlg.crd_5.burn"
+  },
+  "buy": {
+   "end": true,
+   "line": "noctis.dlg.crd_5.buy"
+  },
+  "sign": {
+   "end": true,
+   "line": "noctis.dlg.crd_5.sign"
+  },
+  "start": {
+   "line": "noctis.dlg.crd_5.start",
+   "options": [
+    {
+     "do": [
+      "flag:crd_end",
+      "flag:crd_burned",
+      "esteem:thorns:-15",
+      "esteem:pale:+8",
+      "realm:thorns:pale:-6"
+     ],
+     "go": "burn",
+     "text": "noctis.dlg.crd_5.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "take:minecraft:emerald*16",
+      "flag:crd_end",
+      "flag:crd_bought",
+      "esteem:thorns:+6"
+     ],
+     "go": "buy",
+     "text": "noctis.dlg.crd_5.start.o2",
+     "weight": "major"
+    },
+    {
+     "confirm": "noctis.dlg.crd_5.start.o3.confirm",
+     "do": [
+      "flag:crd_end",
+      "flag:crd_stood",
+      "conscience:-3",
+      "esteem:thorns:+10"
+     ],
+     "go": "sign",
+     "text": "noctis.dlg.crd_5.start.o3",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:crd_end",
+      "flag:crd_burned",
+      "esteem:thorns:-15",
+      "esteem:pale:+8",
+      "realm:thorns:pale:-6"
+     ],
+     "go": "burn",
+     "if": [
+      "item:minecraft:torch*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.crd_5.start.o4",
+     "weight": "major",
+     "why": "noctis.dlg.crd_5.start.o4.why"
+    }
+   ]
+  }
+ },
+ "speaker": "steward",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "where:realm:gehena",
+  "thread:cradle",
+  "faction:thorns",
+  "char:steward",
+  "arc:5",
+  "needs:flag:crd_fed",
+  "needs:!flag:crd_end",
+  "needs:level>=55"
+ ]
+}

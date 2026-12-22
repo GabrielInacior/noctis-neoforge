@@ -289,7 +289,10 @@ def by_line(author_en, author_pt):
     """The lore line under a book's name: 'By X' / 'Por X' (an unsigned book says so)."""
     if author_en == 'Unsigned':
         return ('Unsigned', 'Sem assinatura')
-    return (f'By {author_en}', f'Por {author_pt}')
+    # Portuguese contracts the article: "Por O Sineiro" is "Pelo Sineiro"
+    head, _, rest = author_pt.partition(' ')
+    by = {'O': 'Pelo', 'A': 'Pela', 'o': 'Pelo', 'a': 'Pela'}.get(head)
+    return (f'By {author_en}', f'{by} {rest}' if by and rest else f'Por {author_pt}')
 
 
 def keys(src):

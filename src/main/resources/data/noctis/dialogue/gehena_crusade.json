@@ -28,6 +28,18 @@
      ],
      "go": "plain",
      "text": "noctis.dlg.gehena_crusade.start.o2"
+    },
+    {
+     "do": [
+      "flag:gehena_crusade"
+     ],
+     "go": "office",
+     "if": [
+      "art:consecrate"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gehena_crusade.start.o3",
+     "why": "noctis.dlg.gehena_crusade.start.o3.why"
     }
    ],
    "speaker": "narrator"

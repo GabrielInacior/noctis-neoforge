@@ -1,0 +1,63 @@
+{
+ "id": "pro_2",
+ "nodes": {
+  "keep": {
+   "end": true,
+   "line": "noctis.dlg.pro_2.keep"
+  },
+  "start": {
+   "line": "noctis.dlg.pro_2.start",
+   "options": [
+    {
+     "go": "things",
+     "text": "noctis.dlg.pro_2.start.o1"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.pro_2.start.o2"
+    },
+    {
+     "go": "keep",
+     "if": [
+      "item:minecraft:bread*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.pro_2.start.o3",
+     "why": "noctis.dlg.pro_2.start.o3.why"
+    }
+   ]
+  },
+  "things": {
+   "line": "noctis.dlg.pro_2.things",
+   "options": [
+    {
+     "go": "keep",
+     "text": "noctis.dlg.pro_2.things.o1"
+    },
+    {
+     "go": "tired",
+     "text": "noctis.dlg.pro_2.things.o2"
+    }
+   ]
+  },
+  "tired": {
+   "end": true,
+   "line": "noctis.dlg.pro_2.tired"
+  },
+  "why": {
+   "line": "noctis.dlg.pro_2.why",
+   "options": [
+    {
+     "go": "keep",
+     "text": "noctis.dlg.pro_2.why.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "wenna",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:prologue"
+ ]
+}

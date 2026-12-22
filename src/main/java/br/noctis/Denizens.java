@@ -548,6 +548,7 @@ final class Denizens {
         return;
       }
       Ladder.reprice(p, this);
+      Echoes.reprice(p, this);
       setTradingPlayer(p);
       openTradingScreen(p, getDisplayName(), Math.min(5, tier + 1));
     }

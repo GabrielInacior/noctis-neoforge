@@ -21,7 +21,7 @@
      ],
      "go": "elda",
      "if": [
-      "flag:backed_elda"
+      "flag:des_hid"
      ],
      "text": "noctis.dlg.gideon_confession_3.chose.o2"
     },
@@ -31,7 +31,7 @@
      ],
      "go": "marta",
      "if": [
-      "flag:backed_marta"
+      "flag:des_reported"
      ],
      "text": "noctis.dlg.gideon_confession_3.chose.o3"
     },
@@ -91,7 +91,7 @@
      ],
      "go": "soft",
      "if": [
-      "flag:vouched_mercy"
+      "flag:lb_saved"
      ],
      "text": "noctis.dlg.gideon_confession_3.start.o2"
     },
@@ -102,7 +102,7 @@
      ],
      "go": "cold",
      "if": [
-      "flag:vouched_cold"
+      "flag:lb_burned"
      ],
      "text": "noctis.dlg.gideon_confession_3.start.o3"
     },

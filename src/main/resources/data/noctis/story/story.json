@@ -1,6 +1,90 @@
 {
  "chronicle": [
   {
+   "id": "lim_child",
+   "key": "noctis.story.chron.lim_child",
+   "section": "realms",
+   "when": "flag:lim_name_child"
+  },
+  {
+   "id": "lim_soldier",
+   "key": "noctis.story.chron.lim_soldier",
+   "section": "realms",
+   "when": "flag:lim_name_soldier"
+  },
+  {
+   "id": "lim_drowner",
+   "key": "noctis.story.chron.lim_drowner",
+   "section": "realms",
+   "when": "flag:lim_name_drowner"
+  },
+  {
+   "id": "lim_paid",
+   "key": "noctis.story.chron.lim_paid",
+   "section": "realms",
+   "when": "flag:lim_paid"
+  },
+  {
+   "id": "lim_refused",
+   "key": "noctis.story.chron.lim_refused",
+   "section": "realms",
+   "when": "flag:lim_refused"
+  },
+  {
+   "id": "lim_haggled",
+   "key": "noctis.story.chron.lim_haggled",
+   "section": "realms",
+   "when": "flag:lim_haggled"
+  },
+  {
+   "id": "crd_found",
+   "key": "noctis.story.chron.crd_found",
+   "section": "realms",
+   "when": "flag:crd_found"
+  },
+  {
+   "id": "crd_wrong",
+   "key": "noctis.story.chron.crd_wrong",
+   "section": "realms",
+   "when": "flag:crd_wrong"
+  },
+  {
+   "id": "crd_burned",
+   "key": "noctis.story.chron.crd_burned",
+   "section": "realms",
+   "when": "flag:crd_burned"
+  },
+  {
+   "id": "crd_bought",
+   "key": "noctis.story.chron.crd_bought",
+   "section": "realms",
+   "when": "flag:crd_bought"
+  },
+  {
+   "id": "crd_stood",
+   "key": "noctis.story.chron.crd_stood",
+   "section": "realms",
+   "when": "flag:crd_stood"
+  },
+  {
+   "id": "pro_blood",
+   "key": "noctis.story.chron.pro_blood",
+   "section": "glass",
+   "when": "flag:prologue_vampire"
+  },
+  {
+   "id": "pro_moon",
+   "key": "noctis.story.chron.pro_moon",
+   "section": "glass",
+   "when": "flag:prologue_werewolf"
+  },
+  {
+   "id": "pro_silver",
+   "key": "noctis.story.chron.pro_silver",
+   "section": "glass",
+   "when": "flag:prologue_hunter"
+  },
+  {
    "id": "chv_def",
    "key": "noctis.story.chron.chv_def",
    "section": "house",
@@ -601,16 +685,1552 @@
    "when": "flag:lb_pole"
   }
  ],
+ "echoes": [
+  {
+   "flag": "aldric_owed",
+   "key": "noctis.story.echo.aldric_owed",
+   "owner": "dawn",
+   "valence": 1
+  },
+  {
+   "flag": "anselm_girl_named",
+   "key": "noctis.story.echo.anselm_girl_named",
+   "owner": "dawn",
+   "valence": 1
+  },
+  {
+   "flag": "anselm_purse_carried",
+   "key": "noctis.story.echo.anselm_purse_carried",
+   "owner": "dawn",
+   "valence": -1
+  },
+  {
+   "flag": "anselm_saw_candles",
+   "key": "noctis.story.echo.anselm_saw_candles",
+   "owner": "dawn",
+   "valence": 1
+  },
+  {
+   "flag": "aud_met",
+   "key": "noctis.story.echo.aud_met",
+   "owner": "frostfang",
+   "valence": 0
+  },
+  {
+   "flag": "beatrix_crate_unopened",
+   "key": "noctis.story.echo.beatrix_crate_unopened",
+   "owner": "dawn",
+   "valence": 1
+  },
+  {
+   "flag": "beatrix_met_as_equal",
+   "key": "noctis.story.echo.beatrix_met_as_equal",
+   "owner": "dawn",
+   "valence": 1
+  },
+  {
+   "flag": "beatrix_name_carved",
+   "key": "noctis.story.echo.beatrix_name_carved",
+   "owner": "dawn",
+   "valence": 1
+  },
+  {
+   "flag": "beatrix_vengeance",
+   "key": "noctis.story.echo.beatrix_vengeance",
+   "owner": "dawn",
+   "valence": -1
+  },
+  {
+   "flag": "beatrix_watched",
+   "key": "noctis.story.echo.beatrix_watched",
+   "owner": "dawn",
+   "valence": 0
+  },
+  {
+   "flag": "bellamy_asked_labels",
+   "key": "noctis.story.echo.bellamy_asked_labels",
+   "owner": "vesper",
+   "valence": 0
+  },
+  {
+   "flag": "bellamy_bread_paid",
+   "key": "noctis.story.echo.bellamy_bread_paid",
+   "owner": "vesper",
+   "valence": 1
+  },
+  {
+   "flag": "bellamy_carried_crates",
+   "key": "noctis.story.echo.bellamy_carried_crates",
+   "owner": "vesper",
+   "valence": 1
+  },
+  {
+   "flag": "bellamy_leverage",
+   "key": "noctis.story.echo.bellamy_leverage",
+   "owner": "vesper",
+   "valence": -1
+  },
+  {
+   "flag": "bjarnulf_axe_given",
+   "key": "noctis.story.echo.bjarnulf_axe_given",
+   "owner": "bjorn",
+   "valence": 1
+  },
+  {
+   "flag": "bjarnulf_chain_kept",
+   "key": "noctis.story.echo.bjarnulf_chain_kept",
+   "owner": "bjorn",
+   "valence": -1
+  },
+  {
+   "flag": "bjarnulf_mocked",
+   "key": "noctis.story.echo.bjarnulf_mocked",
+   "owner": "bjorn",
+   "valence": -1
+  },
+  {
+   "flag": "bjarnulf_owed_asked",
+   "key": "noctis.story.echo.bjarnulf_owed_asked",
+   "owner": "bjorn",
+   "valence": 1
+  },
+  {
+   "flag": "bjarnulf_word_for_son",
+   "key": "noctis.story.echo.bjarnulf_word_for_son",
+   "owner": "bjorn",
+   "valence": 1
+  },
+  {
+   "flag": "brenna_bought_orm",
+   "key": "noctis.story.echo.brenna_bought_orm",
+   "owner": "frostfang",
+   "valence": 1
+  },
+  {
+   "flag": "brenna_met",
+   "key": "noctis.story.echo.brenna_met",
+   "owner": "frostfang",
+   "valence": 0
+  },
+  {
+   "flag": "brenna_walked_orm",
+   "key": "noctis.story.echo.brenna_walked_orm",
+   "owner": "frostfang",
+   "valence": 1
+  },
+  {
+   "flag": "calliope_corrected",
+   "key": "noctis.story.echo.calliope_corrected",
+   "owner": "vesper",
+   "valence": 0
+  },
+  {
+   "flag": "calliope_girl_reported",
+   "key": "noctis.story.echo.calliope_girl_reported",
+   "owner": "vesper",
+   "valence": 1
+  },
+  {
+   "flag": "calliope_sister_named",
+   "key": "noctis.story.echo.calliope_sister_named",
+   "owner": "vesper",
+   "valence": 1
+  },
+  {
+   "flag": "cecily_knows_bellamy",
+   "key": "noctis.story.echo.cecily_knows_bellamy",
+   "owner": "dawn",
+   "valence": 1
+  },
+  {
+   "flag": "cecily_nathaniel",
+   "key": "noctis.story.echo.cecily_nathaniel",
+   "owner": "dawn",
+   "valence": -1
+  },
+  {
+   "flag": "cecily_patient",
+   "key": "noctis.story.echo.cecily_patient",
+   "owner": "dawn",
+   "valence": 1
+  },
+  {
+   "flag": "cecily_sample",
+   "key": "noctis.story.echo.cecily_sample",
+   "owner": "dawn",
+   "valence": 1
+  },
+  {
+   "flag": "cecily_saw_ward",
+   "key": "noctis.story.echo.cecily_saw_ward",
+   "owner": "dawn",
+   "valence": 0
+  },
+  {
+   "flag": "chh_edric_date",
+   "key": "noctis.story.echo.chh_edric_date",
+   "owner": "dawn",
+   "valence": 0
+  },
+  {
+   "flag": "chh_edric_pension",
+   "key": "noctis.story.echo.chh_edric_pension",
+   "owner": "dawn",
+   "valence": -1
+  },
+  {
+   "flag": "chh_finished_hem",
+   "key": "noctis.story.echo.chh_finished_hem",
+   "owner": "dawn",
+   "valence": 0
+  },
+  {
+   "flag": "chh_named_first",
+   "key": "noctis.story.echo.chh_named_first",
+   "owner": "dawn",
+   "valence": 0
+  },
+  {
+   "flag": "chh_told_helena",
+   "key": "noctis.story.echo.chh_told_helena",
+   "owner": "dawn",
+   "valence": 1
+  },
+  {
+   "flag": "chh_voss_marked",
+   "key": "noctis.story.echo.chh_voss_marked",
+   "owner": "dawn",
+   "valence": -1
+  },
+  {
+   "flag": "chv_breach_bought",
+   "key": "noctis.story.echo.chv_breach_bought",
+   "owner": "vesper",
+   "valence": 1
+  },
+  {
+   "flag": "chv_framed_edmund",
+   "key": "noctis.story.echo.chv_framed_edmund",
+   "owner": "vesper",
+   "valence": 0
+  },
+  {
+   "flag": "chv_letter_answered",
+   "key": "noctis.story.echo.chv_letter_answered",
+   "owner": "vesper",
+   "valence": -1
+  },
+  {
+   "flag": "chv_letter_burned",
+   "key": "noctis.story.echo.chv_letter_burned",
+   "owner": "vesper",
+   "valence": 1
+  },
+  {
+   "flag": "chv_trusted_cassian",
+   "key": "noctis.story.echo.chv_trusted_cassian",
+   "owner": "vesper",
+   "valence": 0
+  },
+  {
+   "flag": "chv_unmasked_answered",
+   "key": "noctis.story.echo.chv_unmasked_answered",
+   "owner": "vesper",
+   "valence": -1
+  },
+  {
+   "flag": "chw_ulfgar_quiet",
+   "key": "noctis.story.echo.chw_ulfgar_quiet",
+   "owner": "frostfang",
+   "valence": 1
+  },
+  {
+   "flag": "cormac_name_added",
+   "key": "noctis.story.echo.cormac_name_added",
+   "owner": "cinder",
+   "valence": 1
+  },
+  {
+   "flag": "cormac_name_given",
+   "key": "noctis.story.echo.cormac_name_given",
+   "owner": "cinder",
+   "valence": 1
+  },
+  {
+   "flag": "court_seat",
+   "key": "noctis.story.echo.court_seat",
+   "owner": "house",
+   "valence": 1
+  },
+  {
+   "flag": "court_servant",
+   "key": "noctis.story.echo.court_servant",
+   "owner": "house",
+   "valence": 1
+  },
+  {
+   "flag": "dagan_fed",
+   "key": "noctis.story.echo.dagan_fed",
+   "owner": "ashen",
+   "valence": 0
+  },
+  {
+   "flag": "dagan_owed",
+   "key": "noctis.story.echo.dagan_owed",
+   "owner": "ashen",
+   "valence": 1
+  },
+  {
+   "flag": "dagan_parley",
+   "key": "noctis.story.echo.dagan_parley",
+   "owner": "ashen",
+   "valence": 1
+  },
+  {
+   "flag": "dorcas_parley",
+   "key": "noctis.story.echo.dorcas_parley",
+   "owner": "dawn",
+   "valence": 0
+  },
+  {
+   "flag": "double_refused_life",
+   "key": "noctis.story.echo.double_refused_life",
+   "owner": "pale",
+   "valence": 0
+  },
+  {
+   "flag": "drunk_bought_round",
+   "key": "noctis.story.echo.drunk_bought_round",
+   "owner": "dawn",
+   "valence": 1
+  },
+  {
+   "flag": "drunk_knows_wife",
+   "key": "noctis.story.echo.drunk_knows_wife",
+   "owner": "dawn",
+   "valence": 0
+  },
+  {
+   "flag": "drunk_told_lie",
+   "key": "noctis.story.echo.drunk_told_lie",
+   "owner": "dawn",
+   "valence": -1
+  },
+  {
+   "flag": "eirik_bear_dreams",
+   "key": "noctis.story.echo.eirik_bear_dreams",
+   "owner": "bjorn",
+   "valence": 0
+  },
+  {
+   "flag": "eirik_bear_loud",
+   "key": "noctis.story.echo.eirik_bear_loud",
+   "owner": "bjorn",
+   "valence": -1
+  },
+  {
+   "flag": "eirik_brew_known",
+   "key": "noctis.story.echo.eirik_brew_known",
+   "owner": "bjorn",
+   "valence": 0
+  },
+  {
+   "flag": "eirik_keeps_dosing",
+   "key": "noctis.story.echo.eirik_keeps_dosing",
+   "owner": "bjorn",
+   "valence": 0
+  },
+  {
+   "flag": "eirik_third_cup",
+   "key": "noctis.story.echo.eirik_third_cup",
+   "owner": "bjorn",
+   "valence": 0
+  },
+  {
+   "flag": "fenrath_answered",
+   "key": "noctis.story.echo.fenrath_answered",
+   "owner": "pack",
+   "valence": 1
+  },
+  {
+   "flag": "fenrath_baited",
+   "key": "noctis.story.echo.fenrath_baited",
+   "owner": "pack",
+   "valence": -1
+  },
+  {
+   "flag": "fenwick_met",
+   "key": "noctis.story.echo.fenwick_met",
+   "owner": "thorns",
+   "valence": 0
+  },
+  {
+   "flag": "fenwick_partner",
+   "key": "noctis.story.echo.fenwick_partner",
+   "owner": "thorns",
+   "valence": 1
+  },
+  {
+   "flag": "fenwick_supplied",
+   "key": "noctis.story.echo.fenwick_supplied",
+   "owner": "thorns",
+   "valence": 1
+  },
+  {
+   "flag": "ferryman_bought_back",
+   "key": "noctis.story.echo.ferryman_bought_back",
+   "owner": "penitent",
+   "valence": 0
+  },
+  {
+   "flag": "ferryman_paid_memory",
+   "key": "noctis.story.echo.ferryman_paid_memory",
+   "owner": "order",
+   "valence": 0
+  },
+  {
+   "flag": "ferryman_paid_regret",
+   "key": "noctis.story.echo.ferryman_paid_regret",
+   "owner": "penitent",
+   "valence": 0
+  },
+  {
+   "flag": "ferryman_refused",
+   "key": "noctis.story.echo.ferryman_refused",
+   "owner": "penitent",
+   "valence": 0
+  },
+  {
+   "flag": "gideon_carried",
+   "key": "noctis.story.echo.gideon_carried",
+   "owner": "penitent",
+   "valence": 1
+  },
+  {
+   "flag": "gideon_ink_seen",
+   "key": "noctis.story.echo.gideon_ink_seen",
+   "owner": "penitent",
+   "valence": -1
+  },
+  {
+   "flag": "gorged_fed",
+   "key": "noctis.story.echo.gorged_fed",
+   "owner": "vesper",
+   "valence": 1
+  },
+  {
+   "flag": "gorged_name_returned",
+   "key": "noctis.story.echo.gorged_name_returned",
+   "owner": "vesper",
+   "valence": 1
+  },
+  {
+   "flag": "gunnhild_hall_asks",
+   "key": "noctis.story.echo.gunnhild_hall_asks",
+   "owner": "bjorn",
+   "valence": 0
+  },
+  {
+   "flag": "gunnhild_has_lie",
+   "key": "noctis.story.echo.gunnhild_has_lie",
+   "owner": "bjorn",
+   "valence": 0
+  },
+  {
+   "flag": "gunnhild_shield_turned",
+   "key": "noctis.story.echo.gunnhild_shield_turned",
+   "owner": "bjorn",
+   "valence": -1
+  },
+  {
+   "flag": "gunwarden_owed",
+   "key": "noctis.story.echo.gunwarden_owed",
+   "owner": "dawn",
+   "valence": 1
+  },
+  {
+   "flag": "hesper_watered",
+   "key": "noctis.story.echo.hesper_watered",
+   "owner": "thorns",
+   "valence": 1
+  },
+  {
+   "flag": "hrodulf_owed",
+   "key": "noctis.story.echo.hrodulf_owed",
+   "owner": "frostfang",
+   "valence": 1
+  },
+  {
+   "flag": "hush_met",
+   "key": "noctis.story.echo.hush_met",
+   "owner": "ashen",
+   "valence": 0
+  },
+  {
+   "flag": "ilyra_amused",
+   "key": "noctis.story.echo.ilyra_amused",
+   "owner": "thorns",
+   "valence": 1
+  },
+  {
+   "flag": "ilyra_garden_answered",
+   "key": "noctis.story.echo.ilyra_garden_answered",
+   "owner": "thorns",
+   "valence": 0
+  },
+  {
+   "flag": "ilyra_heir_court",
+   "key": "noctis.story.echo.ilyra_heir_court",
+   "owner": "thorns",
+   "valence": 0
+  },
+  {
+   "flag": "ilyra_heir_none",
+   "key": "noctis.story.echo.ilyra_heir_none",
+   "owner": "thorns",
+   "valence": -1
+  },
+  {
+   "flag": "ilyra_keys_confessed",
+   "key": "noctis.story.echo.ilyra_keys_confessed",
+   "owner": "thorns",
+   "valence": 1
+  },
+  {
+   "flag": "ilyra_offered_mercy",
+   "key": "noctis.story.echo.ilyra_offered_mercy",
+   "owner": "thorns",
+   "valence": 1
+  },
+  {
+   "flag": "isaure_courier",
+   "key": "noctis.story.echo.isaure_courier",
+   "owner": "thorns",
+   "valence": 0
+  },
+  {
+   "flag": "isaure_kind",
+   "key": "noctis.story.echo.isaure_kind",
+   "owner": "thorns",
+   "valence": 1
+  },
+  {
+   "flag": "isaure_met",
+   "key": "noctis.story.echo.isaure_met",
+   "owner": "thorns",
+   "valence": 0
+  },
+  {
+   "flag": "isaure_silent",
+   "key": "noctis.story.echo.isaure_silent",
+   "owner": "thorns",
+   "valence": 0
+  },
+  {
+   "flag": "isidor_apprentice_told",
+   "key": "noctis.story.echo.isidor_apprentice_told",
+   "owner": "pale",
+   "valence": 1
+  },
+  {
+   "flag": "isidor_cure_started",
+   "key": "noctis.story.echo.isidor_cure_started",
+   "owner": "pale",
+   "valence": 1
+  },
+  {
+   "flag": "isidor_hands_hidden",
+   "key": "noctis.story.echo.isidor_hands_hidden",
+   "owner": "pale",
+   "valence": 0
+  },
+  {
+   "flag": "isidor_jutka_master",
+   "key": "noctis.story.echo.isidor_jutka_master",
+   "owner": "pale",
+   "valence": 1
+  },
+  {
+   "flag": "isidor_last_blade",
+   "key": "noctis.story.echo.isidor_last_blade",
+   "owner": "pale",
+   "valence": -1
+  },
+  {
+   "flag": "kael_endorsed",
+   "key": "noctis.story.echo.kael_endorsed",
+   "owner": "dawn",
+   "valence": 1
+  },
+  {
+   "flag": "kael_questioned",
+   "key": "noctis.story.echo.kael_questioned",
+   "owner": "dawn",
+   "valence": 0
+  },
+  {
+   "flag": "kethra_coal_carried",
+   "key": "noctis.story.echo.kethra_coal_carried",
+   "owner": "cinder",
+   "valence": 1
+  },
+  {
+   "flag": "kethra_collector",
+   "key": "noctis.story.echo.kethra_collector",
+   "owner": "cinder",
+   "valence": 1
+  },
+  {
+   "flag": "kethra_council",
+   "key": "noctis.story.echo.kethra_council",
+   "owner": "cinder",
+   "valence": 1
+  },
+  {
+   "flag": "kethra_holds_pact",
+   "key": "noctis.story.echo.kethra_holds_pact",
+   "owner": "cinder",
+   "valence": 0
+  },
+  {
+   "flag": "kethra_paper_bought",
+   "key": "noctis.story.echo.kethra_paper_bought",
+   "owner": "cinder",
+   "valence": 1
+  },
+  {
+   "flag": "kethra_paper_burnt",
+   "key": "noctis.story.echo.kethra_paper_burnt",
+   "owner": "cinder",
+   "valence": -1
+  },
+  {
+   "flag": "lamb_owed",
+   "key": "noctis.story.echo.lamb_owed",
+   "owner": "dawn",
+   "valence": 1
+  },
+  {
+   "flag": "lamb_parley",
+   "key": "noctis.story.echo.lamb_parley",
+   "owner": "dawn",
+   "valence": 0
+  },
+  {
+   "flag": "lysenne_absolved",
+   "key": "noctis.story.echo.lysenne_absolved",
+   "owner": "vesper",
+   "valence": 1
+  },
+  {
+   "flag": "lysenne_condemned",
+   "key": "noctis.story.echo.lysenne_condemned",
+   "owner": "vesper",
+   "valence": -1
+  },
+  {
+   "flag": "maren_face_broken",
+   "key": "noctis.story.echo.maren_face_broken",
+   "owner": "vesper",
+   "valence": -1
+  },
+  {
+   "flag": "maren_face_kept",
+   "key": "noctis.story.echo.maren_face_kept",
+   "owner": "vesper",
+   "valence": 1
+  },
+  {
+   "flag": "maren_knows_frame",
+   "key": "noctis.story.echo.maren_knows_frame",
+   "owner": "vesper",
+   "valence": 0
+  },
+  {
+   "flag": "maren_parley",
+   "key": "noctis.story.echo.maren_parley",
+   "owner": "vesper",
+   "valence": 1
+  },
+  {
+   "flag": "maren_refused",
+   "key": "noctis.story.echo.maren_refused",
+   "owner": "vesper",
+   "valence": -1
+  },
+  {
+   "flag": "maren_scorned",
+   "key": "noctis.story.echo.maren_scorned",
+   "owner": "vesper",
+   "valence": -1
+  },
+  {
+   "flag": "masq_witness_freed",
+   "key": "noctis.story.echo.masq_witness_freed",
+   "owner": "dawn",
+   "valence": 1
+  },
+  {
+   "flag": "morrow_ember_kept",
+   "key": "noctis.story.echo.morrow_ember_kept",
+   "owner": "dawn",
+   "valence": 0
+  },
+  {
+   "flag": "morrow_night_granted",
+   "key": "noctis.story.echo.morrow_night_granted",
+   "owner": "dawn",
+   "valence": 1
+  },
+  {
+   "flag": "morrow_refused_light",
+   "key": "noctis.story.echo.morrow_refused_light",
+   "owner": "dawn",
+   "valence": 0
+  },
+  {
+   "flag": "mothkeeper_at_rest",
+   "key": "noctis.story.echo.mothkeeper_at_rest",
+   "owner": "penitent",
+   "valence": 1
+  },
+  {
+   "flag": "mothkeeper_stays",
+   "key": "noctis.story.echo.mothkeeper_stays",
+   "owner": "penitent",
+   "valence": 0
+  },
+  {
+   "flag": "naamah_parley",
+   "key": "noctis.story.echo.naamah_parley",
+   "owner": "thorns",
+   "valence": 1
+  },
+  {
+   "flag": "naamah_scorned",
+   "key": "noctis.story.echo.naamah_scorned",
+   "owner": "thorns",
+   "valence": -1
+  },
+  {
+   "flag": "naamah_wrote",
+   "key": "noctis.story.echo.naamah_wrote",
+   "owner": "thorns",
+   "valence": 1
+  },
+  {
+   "flag": "nem_house_broken",
+   "key": "noctis.story.echo.nem_house_broken",
+   "owner": "house",
+   "valence": -1
+  },
+  {
+   "flag": "nem_house_converted",
+   "key": "noctis.story.echo.nem_house_converted",
+   "owner": "house",
+   "valence": -1
+  },
+  {
+   "flag": "nem_house_courted",
+   "key": "noctis.story.echo.nem_house_courted",
+   "owner": "house",
+   "valence": 1
+  },
+  {
+   "flag": "nem_house_finished",
+   "key": "noctis.story.echo.nem_house_finished",
+   "owner": "house",
+   "valence": -1
+  },
+  {
+   "flag": "nem_house_insulted",
+   "key": "noctis.story.echo.nem_house_insulted",
+   "owner": "house",
+   "valence": -1
+  },
+  {
+   "flag": "nem_house_patron",
+   "key": "noctis.story.echo.nem_house_patron",
+   "owner": "house",
+   "valence": -1
+  },
+  {
+   "flag": "nem_house_ransomed",
+   "key": "noctis.story.echo.nem_house_ransomed",
+   "owner": "house",
+   "valence": 0
+  },
+  {
+   "flag": "nem_house_returned",
+   "key": "noctis.story.echo.nem_house_returned",
+   "owner": "house",
+   "valence": 0
+  },
+  {
+   "flag": "nem_house_spared",
+   "key": "noctis.story.echo.nem_house_spared",
+   "owner": "house",
+   "valence": 1
+  },
+  {
+   "flag": "nem_house_thrall",
+   "key": "noctis.story.echo.nem_house_thrall",
+   "owner": "house",
+   "valence": -1
+  },
+  {
+   "flag": "nem_order_absolved",
+   "key": "noctis.story.echo.nem_order_absolved",
+   "owner": "order",
+   "valence": 0
+  },
+  {
+   "flag": "nem_order_broken",
+   "key": "noctis.story.echo.nem_order_broken",
+   "owner": "order",
+   "valence": -1
+  },
+  {
+   "flag": "nem_order_converted",
+   "key": "noctis.story.echo.nem_order_converted",
+   "owner": "order",
+   "valence": 1
+  },
+  {
+   "flag": "nem_order_defied",
+   "key": "noctis.story.echo.nem_order_defied",
+   "owner": "order",
+   "valence": 0
+  },
+  {
+   "flag": "nem_order_finished",
+   "key": "noctis.story.echo.nem_order_finished",
+   "owner": "order",
+   "valence": -1
+  },
+  {
+   "flag": "nem_order_letter",
+   "key": "noctis.story.echo.nem_order_letter",
+   "owner": "order",
+   "valence": 1
+  },
+  {
+   "flag": "nem_order_named",
+   "key": "noctis.story.echo.nem_order_named",
+   "owner": "order",
+   "valence": 0
+  },
+  {
+   "flag": "nem_order_ransomed",
+   "key": "noctis.story.echo.nem_order_ransomed",
+   "owner": "order",
+   "valence": -1
+  },
+  {
+   "flag": "nem_order_spared",
+   "key": "noctis.story.echo.nem_order_spared",
+   "owner": "order",
+   "valence": 1
+  },
+  {
+   "flag": "nem_order_thrall",
+   "key": "noctis.story.echo.nem_order_thrall",
+   "owner": "order",
+   "valence": -1
+  },
+  {
+   "flag": "nem_order_turncoat",
+   "key": "noctis.story.echo.nem_order_turncoat",
+   "owner": "order",
+   "valence": -1
+  },
+  {
+   "flag": "nem_pack_broken",
+   "key": "noctis.story.echo.nem_pack_broken",
+   "owner": "pack",
+   "valence": 0
+  },
+  {
+   "flag": "nem_pack_challenged",
+   "key": "noctis.story.echo.nem_pack_challenged",
+   "owner": "pack",
+   "valence": 1
+  },
+  {
+   "flag": "nem_pack_converted",
+   "key": "noctis.story.echo.nem_pack_converted",
+   "owner": "pack",
+   "valence": -1
+  },
+  {
+   "flag": "nem_pack_cubs",
+   "key": "noctis.story.echo.nem_pack_cubs",
+   "owner": "pack",
+   "valence": 1
+  },
+  {
+   "flag": "nem_pack_finished",
+   "key": "noctis.story.echo.nem_pack_finished",
+   "owner": "pack",
+   "valence": -1
+  },
+  {
+   "flag": "nem_pack_ransomed",
+   "key": "noctis.story.echo.nem_pack_ransomed",
+   "owner": "pack",
+   "valence": 0
+  },
+  {
+   "flag": "nem_pack_refused",
+   "key": "noctis.story.echo.nem_pack_refused",
+   "owner": "pack",
+   "valence": 0
+  },
+  {
+   "flag": "nem_pack_runner",
+   "key": "noctis.story.echo.nem_pack_runner",
+   "owner": "pack",
+   "valence": -1
+  },
+  {
+   "flag": "nem_pack_scented",
+   "key": "noctis.story.echo.nem_pack_scented",
+   "owner": "pack",
+   "valence": 1
+  },
+  {
+   "flag": "nem_pack_spared",
+   "key": "noctis.story.echo.nem_pack_spared",
+   "owner": "pack",
+   "valence": 1
+  },
+  {
+   "flag": "nem_pack_thrall",
+   "key": "noctis.story.echo.nem_pack_thrall",
+   "owner": "pack",
+   "valence": -1
+  },
+  {
+   "flag": "nyx_alto_walked",
+   "key": "noctis.story.echo.nyx_alto_walked",
+   "owner": "penitent",
+   "valence": 1
+  },
+  {
+   "flag": "nyx_flock_sold",
+   "key": "noctis.story.echo.nyx_flock_sold",
+   "owner": "penitent",
+   "valence": -1
+  },
+  {
+   "flag": "nyx_heard_choir",
+   "key": "noctis.story.echo.nyx_heard_choir",
+   "owner": "penitent",
+   "valence": 1
+  },
+  {
+   "flag": "nyx_offered_self",
+   "key": "noctis.story.echo.nyx_offered_self",
+   "owner": "penitent",
+   "valence": -1
+  },
+  {
+   "flag": "oona_named",
+   "key": "noctis.story.echo.oona_named",
+   "owner": "thorns",
+   "valence": 1
+  },
+  {
+   "flag": "orsolya_buried",
+   "key": "noctis.story.echo.orsolya_buried",
+   "owner": "pale",
+   "valence": 0
+  },
+  {
+   "flag": "orsolya_keeper_hanged",
+   "key": "noctis.story.echo.orsolya_keeper_hanged",
+   "owner": "pale",
+   "valence": -1
+  },
+  {
+   "flag": "orsolya_knows_boats",
+   "key": "noctis.story.echo.orsolya_knows_boats",
+   "owner": "pale",
+   "valence": 0
+  },
+  {
+   "flag": "orsolya_knows_debt",
+   "key": "noctis.story.echo.orsolya_knows_debt",
+   "owner": "pale",
+   "valence": 0
+  },
+  {
+   "flag": "orsolya_met",
+   "key": "noctis.story.echo.orsolya_met",
+   "owner": "pale",
+   "valence": 0
+  },
+  {
+   "flag": "orsolya_presumed",
+   "key": "noctis.story.echo.orsolya_presumed",
+   "owner": "pale",
+   "valence": -1
+  },
+  {
+   "flag": "orsolya_scratching",
+   "key": "noctis.story.echo.orsolya_scratching",
+   "owner": "pale",
+   "valence": -1
+  },
+  {
+   "flag": "ottoline_collector_refused",
+   "key": "noctis.story.echo.ottoline_collector_refused",
+   "owner": "vesper",
+   "valence": 1
+  },
+  {
+   "flag": "ottoline_exiled",
+   "key": "noctis.story.echo.ottoline_exiled",
+   "owner": "vesper",
+   "valence": 1
+  },
+  {
+   "flag": "ottoline_hard_terms",
+   "key": "noctis.story.echo.ottoline_hard_terms",
+   "owner": "vesper",
+   "valence": -1
+  },
+  {
+   "flag": "ottoline_refused_errand",
+   "key": "noctis.story.echo.ottoline_refused_errand",
+   "owner": "vesper",
+   "valence": -1
+  },
+  {
+   "flag": "ottoline_sunrise_witnessed",
+   "key": "noctis.story.echo.ottoline_sunrise_witnessed",
+   "owner": "vesper",
+   "valence": 1
+  },
+  {
+   "flag": "pell_hidden",
+   "key": "noctis.story.echo.pell_hidden",
+   "owner": "cinder",
+   "valence": -1
+  },
+  {
+   "flag": "pell_last_pyre",
+   "key": "noctis.story.echo.pell_last_pyre",
+   "owner": "cinder",
+   "valence": 0
+  },
+  {
+   "flag": "pell_wick_owed",
+   "key": "noctis.story.echo.pell_wick_owed",
+   "owner": "cinder",
+   "valence": 0
+  },
+  {
+   "flag": "quell_owed",
+   "key": "noctis.story.echo.quell_owed",
+   "owner": "penitent",
+   "valence": 1
+  },
+  {
+   "flag": "quell_parley",
+   "key": "noctis.story.echo.quell_parley",
+   "owner": "penitent",
+   "valence": 1
+  },
+  {
+   "flag": "rada_crust",
+   "key": "noctis.story.echo.rada_crust",
+   "owner": "pale",
+   "valence": 1
+  },
+  {
+   "flag": "rada_paid",
+   "key": "noctis.story.echo.rada_paid",
+   "owner": "pale",
+   "valence": 1
+  },
+  {
+   "flag": "rada_parley",
+   "key": "noctis.story.echo.rada_parley",
+   "owner": "pale",
+   "valence": 1
+  },
+  {
+   "flag": "rada_scorned",
+   "key": "noctis.story.echo.rada_scorned",
+   "owner": "pale",
+   "valence": -1
+  },
+  {
+   "flag": "ragnvald_drank",
+   "key": "noctis.story.echo.ragnvald_drank",
+   "owner": "bjorn",
+   "valence": 1
+  },
+  {
+   "flag": "ragnvald_father_free",
+   "key": "noctis.story.echo.ragnvald_father_free",
+   "owner": "bjorn",
+   "valence": 1
+  },
+  {
+   "flag": "ragnvald_heard_knock",
+   "key": "noctis.story.echo.ragnvald_heard_knock",
+   "owner": "bjorn",
+   "valence": 0
+  },
+  {
+   "flag": "ragnvald_lied",
+   "key": "noctis.story.echo.ragnvald_lied",
+   "owner": "bjorn",
+   "valence": 0
+  },
+  {
+   "flag": "ragnvald_sworn",
+   "key": "noctis.story.echo.ragnvald_sworn",
+   "owner": "bjorn",
+   "valence": 1
+  },
+  {
+   "flag": "roland_letter",
+   "key": "noctis.story.echo.roland_letter",
+   "owner": "penitent",
+   "valence": 1
+  },
+  {
+   "flag": "roland_reads",
+   "key": "noctis.story.echo.roland_reads",
+   "owner": "penitent",
+   "valence": 1
+  },
+  {
+   "flag": "roland_saw_chain",
+   "key": "noctis.story.echo.roland_saw_chain",
+   "owner": "penitent",
+   "valence": 0
+  },
+  {
+   "flag": "sabine_cell_opened",
+   "key": "noctis.story.echo.sabine_cell_opened",
+   "owner": "penitent",
+   "valence": 1
+  },
+  {
+   "flag": "sabine_cup_given",
+   "key": "noctis.story.echo.sabine_cup_given",
+   "owner": "penitent",
+   "valence": 1
+  },
+  {
+   "flag": "sabine_cup_refused",
+   "key": "noctis.story.echo.sabine_cup_refused",
+   "owner": "penitent",
+   "valence": -1
+  },
+  {
+   "flag": "sabine_names_read",
+   "key": "noctis.story.echo.sabine_names_read",
+   "owner": "penitent",
+   "valence": 0
+  },
+  {
+   "flag": "sabine_saw_neck",
+   "key": "noctis.story.echo.sabine_saw_neck",
+   "owner": "penitent",
+   "valence": 0
+  },
+  {
+   "flag": "safe_passage",
+   "key": "noctis.story.echo.safe_passage",
+   "owner": "house",
+   "valence": 1
+  },
+  {
+   "flag": "sareth_ashes_forged",
+   "key": "noctis.story.echo.sareth_ashes_forged",
+   "owner": "cinder",
+   "valence": 1
+  },
+  {
+   "flag": "sareth_ashes_scattered",
+   "key": "noctis.story.echo.sareth_ashes_scattered",
+   "owner": "cinder",
+   "valence": 0
+  },
+  {
+   "flag": "sareth_cupbearer_kept",
+   "key": "noctis.story.echo.sareth_cupbearer_kept",
+   "owner": "cinder",
+   "valence": 1
+  },
+  {
+   "flag": "sareth_kethra_named",
+   "key": "noctis.story.echo.sareth_kethra_named",
+   "owner": "cinder",
+   "valence": 0
+  },
+  {
+   "flag": "sareth_kethra_spared",
+   "key": "noctis.story.echo.sareth_kethra_spared",
+   "owner": "cinder",
+   "valence": 1
+  },
+  {
+   "flag": "sareth_offered_rest",
+   "key": "noctis.story.echo.sareth_offered_rest",
+   "owner": "cinder",
+   "valence": 1
+  },
+  {
+   "flag": "sareth_read_names",
+   "key": "noctis.story.echo.sareth_read_names",
+   "owner": "cinder",
+   "valence": 0
+  },
+  {
+   "flag": "sareth_took_wages",
+   "key": "noctis.story.echo.sareth_took_wages",
+   "owner": "cinder",
+   "valence": 0
+  },
+  {
+   "flag": "scribe_fed_lies",
+   "key": "noctis.story.echo.scribe_fed_lies",
+   "owner": "dawn",
+   "valence": -1
+  },
+  {
+   "flag": "scribe_saw_ledger",
+   "key": "noctis.story.echo.scribe_saw_ledger",
+   "owner": "dawn",
+   "valence": 1
+  },
+  {
+   "flag": "seraph_amen",
+   "key": "noctis.story.echo.seraph_amen",
+   "owner": "penitent",
+   "valence": 1
+  },
+  {
+   "flag": "seraph_claimed_crown",
+   "key": "noctis.story.echo.seraph_claimed_crown",
+   "owner": "penitent",
+   "valence": -1
+  },
+  {
+   "flag": "seraph_claimed_mercy",
+   "key": "noctis.story.echo.seraph_claimed_mercy",
+   "owner": "penitent",
+   "valence": 0
+  },
+  {
+   "flag": "seraph_confessed",
+   "key": "noctis.story.echo.seraph_confessed",
+   "owner": "penitent",
+   "valence": 1
+  },
+  {
+   "flag": "seraph_offered_service",
+   "key": "noctis.story.echo.seraph_offered_service",
+   "owner": "penitent",
+   "valence": 1
+  },
+  {
+   "flag": "seraph_throne_lit",
+   "key": "noctis.story.echo.seraph_throne_lit",
+   "owner": "penitent",
+   "valence": 0
+  },
+  {
+   "flag": "seraph_throne_shut",
+   "key": "noctis.story.echo.seraph_throne_shut",
+   "owner": "penitent",
+   "valence": 0
+  },
+  {
+   "flag": "skarn_fed_pack",
+   "key": "noctis.story.echo.skarn_fed_pack",
+   "owner": "ashen",
+   "valence": 1
+  },
+  {
+   "flag": "skarn_king_lie_kept",
+   "key": "noctis.story.echo.skarn_king_lie_kept",
+   "owner": "ashen",
+   "valence": 1
+  },
+  {
+   "flag": "skarn_met",
+   "key": "noctis.story.echo.skarn_met",
+   "owner": "ashen",
+   "valence": 0
+  },
+  {
+   "flag": "skarn_went_down",
+   "key": "noctis.story.echo.skarn_went_down",
+   "owner": "ashen",
+   "valence": 1
+  },
+  {
+   "flag": "skoll_hunger_taken",
+   "key": "noctis.story.echo.skoll_hunger_taken",
+   "owner": "frostfang",
+   "valence": 0
+  },
+  {
+   "flag": "skoll_sun_left",
+   "key": "noctis.story.echo.skoll_sun_left",
+   "owner": "frostfang",
+   "valence": 1
+  },
+  {
+   "flag": "stag_followed",
+   "key": "noctis.story.echo.stag_followed",
+   "owner": "pack",
+   "valence": 1
+  },
+  {
+   "flag": "steinar_parley",
+   "key": "noctis.story.echo.steinar_parley",
+   "owner": "cinder",
+   "valence": 1
+  },
+  {
+   "flag": "steinar_scorned",
+   "key": "noctis.story.echo.steinar_scorned",
+   "owner": "cinder",
+   "valence": -1
+  },
+  {
+   "flag": "tallow_fake_bought",
+   "key": "noctis.story.echo.tallow_fake_bought",
+   "owner": "ashen",
+   "valence": 0
+  },
+  {
+   "flag": "tallow_met",
+   "key": "noctis.story.echo.tallow_met",
+   "owner": "ashen",
+   "valence": 0
+  },
+  {
+   "flag": "tallow_shard_buried",
+   "key": "noctis.story.echo.tallow_shard_buried",
+   "owner": "ashen",
+   "valence": 1
+  },
+  {
+   "flag": "tallow_shard_known",
+   "key": "noctis.story.echo.tallow_shard_known",
+   "owner": "ashen",
+   "valence": 0
+  },
+  {
+   "flag": "tallow_widow_lie",
+   "key": "noctis.story.echo.tallow_widow_lie",
+   "owner": "ashen",
+   "valence": 1
+  },
+  {
+   "flag": "tallow_widow_truth",
+   "key": "noctis.story.echo.tallow_widow_truth",
+   "owner": "ashen",
+   "valence": -1
+  },
+  {
+   "flag": "thaddeus_boats_burned",
+   "key": "noctis.story.echo.thaddeus_boats_burned",
+   "owner": "pale",
+   "valence": -1
+  },
+  {
+   "flag": "thaddeus_last_boat_taken",
+   "key": "noctis.story.echo.thaddeus_last_boat_taken",
+   "owner": "pale",
+   "valence": 1
+  },
+  {
+   "flag": "thaddeus_name_kept",
+   "key": "noctis.story.echo.thaddeus_name_kept",
+   "owner": "pale",
+   "valence": 1
+  },
+  {
+   "flag": "thaddeus_owed_year",
+   "key": "noctis.story.echo.thaddeus_owed_year",
+   "owner": "pale",
+   "valence": 0
+  },
+  {
+   "flag": "ulf_blind_run",
+   "key": "noctis.story.echo.ulf_blind_run",
+   "owner": "frostfang",
+   "valence": 1
+  },
+  {
+   "flag": "ulf_cut",
+   "key": "noctis.story.echo.ulf_cut",
+   "owner": "frostfang",
+   "valence": -1
+  },
+  {
+   "flag": "ulf_kept",
+   "key": "noctis.story.echo.ulf_kept",
+   "owner": "frostfang",
+   "valence": 1
+  },
+  {
+   "flag": "ulf_met",
+   "key": "noctis.story.echo.ulf_met",
+   "owner": "frostfang",
+   "valence": 0
+  },
+  {
+   "flag": "vael_asked_orsolya",
+   "key": "noctis.story.echo.vael_asked_orsolya",
+   "owner": "pale",
+   "valence": 0
+  },
+  {
+   "flag": "vael_curse_taken",
+   "key": "noctis.story.echo.vael_curse_taken",
+   "owner": "pale",
+   "valence": 1
+  },
+  {
+   "flag": "vael_deserters_kept",
+   "key": "noctis.story.echo.vael_deserters_kept",
+   "owner": "pale",
+   "valence": 1
+  },
+  {
+   "flag": "vael_deserters_sold",
+   "key": "noctis.story.echo.vael_deserters_sold",
+   "owner": "pale",
+   "valence": -1
+  },
+  {
+   "flag": "vael_glass_broken",
+   "key": "noctis.story.echo.vael_glass_broken",
+   "owner": "pale",
+   "valence": -1
+  },
+  {
+   "flag": "vael_glass_covered",
+   "key": "noctis.story.echo.vael_glass_covered",
+   "owner": "pale",
+   "valence": 1
+  },
+  {
+   "flag": "vael_knelt",
+   "key": "noctis.story.echo.vael_knelt",
+   "owner": "pale",
+   "valence": 0
+  },
+  {
+   "flag": "vael_message_refused",
+   "key": "noctis.story.echo.vael_message_refused",
+   "owner": "pale",
+   "valence": 0
+  },
+  {
+   "flag": "vamp_initiated",
+   "key": "noctis.story.echo.vamp_initiated",
+   "owner": "vesper",
+   "valence": 1
+  },
+  {
+   "flag": "verbena_drank",
+   "key": "noctis.story.echo.verbena_drank",
+   "owner": "thorns",
+   "valence": 1
+  },
+  {
+   "flag": "verbena_kept_girl",
+   "key": "noctis.story.echo.verbena_kept_girl",
+   "owner": "thorns",
+   "valence": -1
+  },
+  {
+   "flag": "verbena_met",
+   "key": "noctis.story.echo.verbena_met",
+   "owner": "thorns",
+   "valence": 0
+  },
+  {
+   "flag": "verbena_named_girl",
+   "key": "noctis.story.echo.verbena_named_girl",
+   "owner": "thorns",
+   "valence": -1
+  },
+  {
+   "flag": "verbena_wine_told",
+   "key": "noctis.story.echo.verbena_wine_told",
+   "owner": "thorns",
+   "valence": 0
+  },
+  {
+   "flag": "vharn_bellows_cut",
+   "key": "noctis.story.echo.vharn_bellows_cut",
+   "owner": "cinder",
+   "valence": 1
+  },
+  {
+   "flag": "vharn_deal_struck",
+   "key": "noctis.story.echo.vharn_deal_struck",
+   "owner": "dawn",
+   "valence": -1
+  },
+  {
+   "flag": "vharn_heart_oath",
+   "key": "noctis.story.echo.vharn_heart_oath",
+   "owner": "cinder",
+   "valence": 0
+  },
+  {
+   "flag": "vharn_offered_quarter",
+   "key": "noctis.story.echo.vharn_offered_quarter",
+   "owner": "cinder",
+   "valence": 0
+  },
+  {
+   "flag": "vharn_stoker_named",
+   "key": "noctis.story.echo.vharn_stoker_named",
+   "owner": "cinder",
+   "valence": 1
+  },
+  {
+   "flag": "witness_priest_broken",
+   "key": "noctis.story.echo.witness_priest_broken",
+   "owner": "dawn",
+   "valence": -1
+  },
+  {
+   "flag": "wolf_changed",
+   "key": "noctis.story.echo.wolf_changed",
+   "owner": "frostfang",
+   "valence": 1
+  }
+ ],
  "names": {
   "drunk": "noctis.story.name.drunk",
   "echo": "noctis.story.name.echo",
   "edmund": "noctis.story.name.edmund",
+  "ferryman": "noctis.story.name.ferryman",
   "hallam": "noctis.story.name.hallam",
   "isbet": "noctis.story.name.isbet",
   "odile": "noctis.story.name.odile",
   "scribe": "noctis.story.name.scribe",
   "seraphine": "noctis.story.name.seraphine",
+  "steward": "noctis.story.name.steward",
   "tansy": "noctis.story.name.tansy",
+  "well_witness": "noctis.story.name.well_witness",
+  "wenna": "noctis.story.name.wenna",
   "wilf": "noctis.story.name.wilf",
   "witness_child": "noctis.story.name.witness_child",
   "witness_market": "noctis.story.name.witness_market",
@@ -653,21 +2273,24 @@
       "flag:story_sworn"
      ],
      "id": "oath",
-     "text": "noctis.story.thread.first_light.oath"
+     "text": "noctis.story.thread.first_light.oath",
+     "where": "hall"
     },
     {
      "done": [
       "flag:vow_remember|flag:vow_endure|flag:vow_forget|flag:vow_deferred"
      ],
      "id": "vow",
-     "text": "noctis.story.thread.first_light.vow"
+     "text": "noctis.story.thread.first_light.vow",
+     "where": "hall"
     },
     {
      "done": [
       "flag:seen_chv_2|flag:seen_chw_2|flag:seen_chh_2"
      ],
      "id": "house",
-     "text": "noctis.story.thread.first_light.house"
+     "text": "noctis.story.thread.first_light.house",
+     "where": "any"
     }
    ],
    "title": "noctis.story.thread.first_light.title"
@@ -687,42 +2310,48 @@
       "flag:seen_chv_2"
      ],
      "id": "lesson",
-     "text": "noctis.story.thread.house_vampire.lesson"
+     "text": "noctis.story.thread.house_vampire.lesson",
+     "where": "faction:vesper"
     },
     {
      "done": [
       "flag:seen_chv_3"
      ],
      "id": "breach",
-     "text": "noctis.story.thread.house_vampire.breach"
+     "text": "noctis.story.thread.house_vampire.breach",
+     "where": "faction:vesper"
     },
     {
      "done": [
       "flag:seen_chv_4"
      ],
      "id": "edmund",
-     "text": "noctis.story.thread.house_vampire.edmund"
+     "text": "noctis.story.thread.house_vampire.edmund",
+     "where": "faction:vesper"
     },
     {
      "done": [
       "flag:chv_accounted"
      ],
      "id": "cassian",
-     "text": "noctis.story.thread.house_vampire.cassian"
+     "text": "noctis.story.thread.house_vampire.cassian",
+     "where": "faction:vesper"
     },
     {
      "done": [
       "flag:seen_chv_7"
      ],
      "id": "throne",
-     "text": "noctis.story.thread.house_vampire.throne"
+     "text": "noctis.story.thread.house_vampire.throne",
+     "where": "faction:vesper"
     },
     {
      "done": [
       "flag:vamp_chain_done"
      ],
      "id": "end",
-     "text": "noctis.story.thread.house_vampire.end"
+     "text": "noctis.story.thread.house_vampire.end",
+     "where": "faction:vesper"
     }
    ],
    "title": "noctis.story.thread.house_vampire.title"
@@ -742,42 +2371,48 @@
       "flag:seen_chw_2"
      ],
      "id": "lesson",
-     "text": "noctis.story.thread.house_wolf.lesson"
+     "text": "noctis.story.thread.house_wolf.lesson",
+     "where": "faction:frostfang"
     },
     {
      "done": [
       "flag:seen_chw_3"
      ],
      "id": "ulfgar",
-     "text": "noctis.story.thread.house_wolf.ulfgar"
+     "text": "noctis.story.thread.house_wolf.ulfgar",
+     "where": "faction:frostfang"
     },
     {
      "done": [
       "flag:seen_chw_4"
      ],
      "id": "maelis",
-     "text": "noctis.story.thread.house_wolf.maelis"
+     "text": "noctis.story.thread.house_wolf.maelis",
+     "where": "faction:frostfang"
     },
     {
      "done": [
       "flag:chw_judged"
      ],
      "id": "judged",
-     "text": "noctis.story.thread.house_wolf.judged"
+     "text": "noctis.story.thread.house_wolf.judged",
+     "where": "faction:frostfang"
     },
     {
      "done": [
       "flag:chw_reckoned"
      ],
      "id": "reckoned",
-     "text": "noctis.story.thread.house_wolf.reckoned"
+     "text": "noctis.story.thread.house_wolf.reckoned",
+     "where": "faction:frostfang"
     },
     {
      "done": [
       "flag:wolf_chain_done"
      ],
      "id": "end",
-     "text": "noctis.story.thread.house_wolf.end"
+     "text": "noctis.story.thread.house_wolf.end",
+     "where": "faction:frostfang"
     }
    ],
    "title": "noctis.story.thread.house_wolf.title"
@@ -797,42 +2432,48 @@
       "flag:seen_chh_2"
      ],
      "id": "lesson",
-     "text": "noctis.story.thread.house_hunter.lesson"
+     "text": "noctis.story.thread.house_hunter.lesson",
+     "where": "faction:dawn"
     },
     {
      "done": [
       "flag:seen_chh_3"
      ],
      "id": "article",
-     "text": "noctis.story.thread.house_hunter.article"
+     "text": "noctis.story.thread.house_hunter.article",
+     "where": "faction:dawn"
     },
     {
      "done": [
       "flag:seen_chh_4"
      ],
      "id": "tomas",
-     "text": "noctis.story.thread.house_hunter.tomas"
+     "text": "noctis.story.thread.house_hunter.tomas",
+     "where": "faction:dawn"
     },
     {
      "done": [
       "flag:seen_chh_5"
      ],
      "id": "helena",
-     "text": "noctis.story.thread.house_hunter.helena"
+     "text": "noctis.story.thread.house_hunter.helena",
+     "where": "faction:dawn"
     },
     {
      "done": [
       "flag:chh_testified"
      ],
      "id": "testimony",
-     "text": "noctis.story.thread.house_hunter.testimony"
+     "text": "noctis.story.thread.house_hunter.testimony",
+     "where": "faction:dawn"
     },
     {
      "done": [
       "flag:hunt_chain_done"
      ],
      "id": "end",
-     "text": "noctis.story.thread.house_hunter.end"
+     "text": "noctis.story.thread.house_hunter.end",
+     "where": "faction:dawn"
     }
    ],
    "title": "noctis.story.thread.house_hunter.title"
@@ -851,28 +2492,32 @@
       "flag:w_pane_1"
      ],
      "id": "look",
-     "text": "noctis.story.thread.pane.look"
+     "text": "noctis.story.thread.pane.look",
+     "where": "hall"
     },
     {
      "done": [
       "flag:w_hallam_met"
      ],
      "id": "hallam",
-     "text": "noctis.story.thread.pane.hallam"
+     "text": "noctis.story.thread.pane.hallam",
+     "where": "hall"
     },
     {
      "done": [
       "flag:w_hallam_asked"
      ],
      "id": "registers",
-     "text": "noctis.story.thread.pane.registers"
+     "text": "noctis.story.thread.pane.registers",
+     "where": "site:lantern_hospice"
     },
     {
      "done": [
       "flag:w_name_true|flag:w_name_false"
      ],
      "id": "name",
-     "text": "noctis.story.thread.pane.name"
+     "text": "noctis.story.thread.pane.name",
+     "where": "hall"
     }
    ],
    "title": "noctis.story.thread.pane.title"
@@ -891,28 +2536,32 @@
       "flag:reg_in"
      ],
      "id": "in",
-     "text": "noctis.story.thread.register.in"
+     "text": "noctis.story.thread.register.in",
+     "where": "site:vesper_manor"
     },
     {
      "done": [
       "flag:w_register_read"
      ],
      "id": "read",
-     "text": "noctis.story.thread.register.read"
+     "text": "noctis.story.thread.register.read",
+     "where": "site:vesper_manor"
     },
     {
      "done": [
       "flag:reg_copied|flag:reg_taken|flag:reg_burned"
      ],
      "id": "choose",
-     "text": "noctis.story.thread.register.choose"
+     "text": "noctis.story.thread.register.choose",
+     "where": "site:vesper_manor"
     },
     {
      "done": [
       "flag:seen_reg_3"
      ],
      "id": "after",
-     "text": "noctis.story.thread.register.after"
+     "text": "noctis.story.thread.register.after",
+     "where": "faction:vesper"
     }
    ],
    "title": "noctis.story.thread.register.title"
@@ -931,35 +2580,40 @@
       "flag:w_lamp_given"
      ],
      "id": "lamp",
-     "text": "noctis.story.thread.witness_road.lamp"
+     "text": "noctis.story.thread.witness_road.lamp",
+     "where": "hall"
     },
     {
      "done": [
       "flag:w_shard_over"
      ],
      "id": "over",
-     "text": "noctis.story.thread.witness_road.over"
+     "text": "noctis.story.thread.witness_road.over",
+     "where": "site:lantern_hospice"
     },
     {
      "done": [
       "flag:w_shard_limiar"
      ],
      "id": "limiar",
-     "text": "noctis.story.thread.witness_road.limiar"
+     "text": "noctis.story.thread.witness_road.limiar",
+     "where": "realm:limiar@20"
     },
     {
      "done": [
       "flag:w_shard_gehena"
      ],
      "id": "gehena",
-     "text": "noctis.story.thread.witness_road.gehena"
+     "text": "noctis.story.thread.witness_road.gehena",
+     "where": "realm:gehena@55"
     },
     {
      "done": [
       "flag:w_lamp_lit"
      ],
      "id": "lit",
-     "text": "noctis.story.thread.witness_road.lit"
+     "text": "noctis.story.thread.witness_road.lit",
+     "where": "hall"
     }
    ],
    "title": "noctis.story.thread.witness_road.title"
@@ -978,14 +2632,16 @@
       "flag:hos_night_asked|flag:hos_refused"
      ],
      "id": "asked",
-     "text": "noctis.story.thread.hospice_night.asked"
+     "text": "noctis.story.thread.hospice_night.asked",
+     "where": "site:lantern_hospice"
     },
     {
      "done": [
       "flag:hos_held|flag:hos_named|flag:hos_refused"
      ],
      "id": "held",
-     "text": "noctis.story.thread.hospice_night.held"
+     "text": "noctis.story.thread.hospice_night.held",
+     "where": "site:lantern_hospice"
     }
    ],
    "title": "noctis.story.thread.hospice_night.title"
@@ -1004,21 +2660,24 @@
       "flag:des_hid|flag:des_reported|flag:des_sent_away"
      ],
      "id": "choice",
-     "text": "noctis.story.thread.deserters.choice"
+     "text": "noctis.story.thread.deserters.choice",
+     "where": "site:dawn_bastion"
     },
     {
      "done": [
       "flag:des_delivered|flag:des_reported|flag:des_sent_away"
      ],
      "id": "road",
-     "text": "noctis.story.thread.deserters.road"
+     "text": "noctis.story.thread.deserters.road",
+     "where": "site:penitent_monastery"
     },
     {
      "done": [
       "flag:des_lied|flag:des_told|flag:des_reported|flag:des_sent_away"
      ],
      "id": "question",
-     "text": "noctis.story.thread.deserters.question"
+     "text": "noctis.story.thread.deserters.question",
+     "where": "site:dawn_bastion"
     }
    ],
    "title": "noctis.story.thread.deserters.title"
@@ -1037,14 +2696,16 @@
       "flag:lb_saved|flag:lb_burned"
      ],
      "id": "choice",
-     "text": "noctis.story.thread.last_boat.choice"
+     "text": "noctis.story.thread.last_boat.choice",
+     "where": "site:seraph_gate"
     },
     {
      "done": [
       "flag:lb_token|flag:lb_burned"
      ],
      "id": "after",
-     "text": "noctis.story.thread.last_boat.after"
+     "text": "noctis.story.thread.last_boat.after",
+     "where": "site:seraph_gate"
     }
    ],
    "title": "noctis.story.thread.last_boat.title"
@@ -1063,21 +2724,24 @@
       "flag:bell_heard"
      ],
      "id": "heard",
-     "text": "noctis.story.thread.bell.heard"
+     "text": "noctis.story.thread.bell.heard",
+     "where": "site:penitent_monastery"
     },
     {
      "done": [
       "flag:bell_solved|flag:bell_wrong"
      ],
      "id": "books",
-     "text": "noctis.story.thread.bell.books"
+     "text": "noctis.story.thread.bell.books",
+     "where": "site:penitent_monastery"
     },
     {
      "done": [
       "flag:bell_told|flag:bell_mercy|flag:bell_wrong"
      ],
      "id": "mercy",
-     "text": "noctis.story.thread.bell.mercy"
+     "text": "noctis.story.thread.bell.mercy",
+     "where": "site:penitent_monastery"
     }
    ],
    "title": "noctis.story.thread.bell.title"
@@ -1096,7 +2760,48 @@
       "flag:cradle_told|flag:cradle_clause|flag:cradle_left"
      ],
      "id": "choice",
-     "text": "noctis.story.thread.cradle.choice"
+     "text": "noctis.story.thread.cradle.choice",
+     "where": "realm:gehena@55"
+    },
+    {
+     "done": [
+      "flag:crd_ledger"
+     ],
+     "id": "ledger",
+     "text": "noctis.story.thread.cradle.ledger",
+     "where": "realm:gehena@55"
+    },
+    {
+     "done": [
+      "flag:won_crd_collectors"
+     ],
+     "id": "road",
+     "text": "noctis.story.thread.cradle.road",
+     "where": "realm:gehena@55"
+    },
+    {
+     "done": [
+      "flag:crd_fed"
+     ],
+     "id": "bread",
+     "text": "noctis.story.thread.cradle.bread",
+     "where": "realm:gehena@55"
+    },
+    {
+     "done": [
+      "flag:crd_end"
+     ],
+     "id": "steward",
+     "text": "noctis.story.thread.cradle.steward",
+     "where": "realm:gehena@55"
+    },
+    {
+     "done": [
+      "flag:crd_said"
+     ],
+     "id": "after",
+     "text": "noctis.story.thread.cradle.after",
+     "where": "realm:gehena@55"
     }
    ],
    "title": "noctis.story.thread.cradle.title"
@@ -1107,29 +2812,64 @@
    "id": "last_crossing",
    "pact": "",
    "start": [
-    "flag:seen_ferryman_3"
+    "flag:w_shard_limiar"
    ],
    "steps": [
     {
      "done": [
-      "flag:w_name_true"
+      "flag:lim_asked"
      ],
-     "id": "name",
-     "text": "noctis.story.thread.last_crossing.name"
+     "id": "asked",
+     "text": "noctis.story.thread.last_crossing.asked",
+     "where": "realm:limiar@20"
     },
     {
      "done": [
-      "flag:w_testimony_heard"
+      "flag:lim_glass"
+     ],
+     "id": "glass",
+     "text": "noctis.story.thread.last_crossing.glass",
+     "where": "realm:limiar@20"
+    },
+    {
+     "done": [
+      "flag:won_lim_vigil"
+     ],
+     "id": "vigil",
+     "text": "noctis.story.thread.last_crossing.vigil",
+     "where": "realm:limiar@20"
+    },
+    {
+     "done": [
+      "flag:lim_named"
+     ],
+     "id": "first",
+     "text": "noctis.story.thread.last_crossing.first",
+     "where": "realm:limiar@20"
+    },
+    {
+     "done": [
+      "flag:lim_toll"
+     ],
+     "id": "toll",
+     "text": "noctis.story.thread.last_crossing.toll",
+     "where": "realm:limiar@20"
+    },
+    {
+     "done": [
+      "flag:w_testimony_heard|flag:ferryman_released"
      ],
      "id": "hear",
-     "text": "noctis.story.thread.last_crossing.hear"
+     "text": "noctis.story.thread.last_crossing.hear",
+     "where": "hall"
     },
     {
      "done": [
-      "flag:ferryman_released"
+      "flag:ferryman_released|flag:ferryman_kept"
      ],
      "id": "say",
-     "text": "noctis.story.thread.last_crossing.say"
+     "text": "noctis.story.thread.last_crossing.say",
+     "where": "realm:limiar@20"
     }
    ],
    "title": "noctis.story.thread.last_crossing.title"
@@ -1148,35 +2888,40 @@
       "flag:turn_compact_whole|flag:turn_compact_fear"
      ],
      "id": "compact",
-     "text": "noctis.story.thread.turns.compact"
+     "text": "noctis.story.thread.turns.compact",
+     "where": "hall"
     },
     {
      "done": [
       "flag:turn_dawn_open|flag:turn_dawn_shut|flag:turn_dawn_hunted"
      ],
      "id": "dawn",
-     "text": "noctis.story.thread.turns.dawn"
+     "text": "noctis.story.thread.turns.dawn",
+     "where": "site:dawn_bastion"
     },
     {
      "done": [
       "flag:turn_pack_kin|flag:turn_pack_guest|flag:turn_pack_outcast"
      ],
      "id": "pack",
-     "text": "noctis.story.thread.turns.pack"
+     "text": "noctis.story.thread.turns.pack",
+     "where": "site:winter_moot"
     },
     {
      "done": [
       "flag:turn_vesper_ally|flag:turn_vesper_debtor|flag:turn_vesper_enemy"
      ],
      "id": "vesper",
-     "text": "noctis.story.thread.turns.vesper"
+     "text": "noctis.story.thread.turns.vesper",
+     "where": "site:vesper_manor"
     },
     {
      "done": [
       "flag:turn_gehena_court|flag:turn_gehena_tolerated|flag:turn_gehena_banned"
      ],
      "id": "gehena",
-     "text": "noctis.story.thread.turns.gehena"
+     "text": "noctis.story.thread.turns.gehena",
+     "where": "realm:gehena@55"
     }
    ],
    "title": "noctis.story.thread.turns.title"
@@ -1195,21 +2940,24 @@
       "flag:seen_scribe_4a|flag:seen_scribe_4b"
      ],
      "id": "scribe",
-     "text": "noctis.story.thread.town.scribe"
+     "text": "noctis.story.thread.town.scribe",
+     "where": "any"
     },
     {
      "done": [
       "flag:seen_drunk_4a|flag:seen_drunk_4b"
      ],
      "id": "drunk",
-     "text": "noctis.story.thread.town.drunk"
+     "text": "noctis.story.thread.town.drunk",
+     "where": "any"
     },
     {
      "done": [
       "flag:seen_witness_market_2a|flag:seen_witness_market_2b|flag:seen_witness_priest_2a|flag:seen_witness_priest_2b|flag:seen_witness_child_2a|flag:seen_witness_child_2b"
      ],
      "id": "witness",
-     "text": "noctis.story.thread.town.witness"
+     "text": "noctis.story.thread.town.witness",
+     "where": "any"
     }
    ],
    "title": "noctis.story.thread.town.title"
@@ -1228,28 +2976,32 @@
       "flag:story_corona"
      ],
      "id": "corona",
-     "text": "noctis.story.thread.door.corona"
+     "text": "noctis.story.thread.door.corona",
+     "where": "any"
     },
     {
      "done": [
       "flag:w_testimony_heard"
      ],
      "id": "testimony",
-     "text": "noctis.story.thread.door.testimony"
+     "text": "noctis.story.thread.door.testimony",
+     "where": "hall"
     },
     {
      "done": [
       "flag:vault_reign|flag:vault_release|flag:vault_mend"
      ],
      "id": "deed",
-     "text": "noctis.story.thread.door.deed"
+     "text": "noctis.story.thread.door.deed",
+     "where": "hall"
     },
     {
      "done": [
       "flag:w_chronicle_read"
      ],
      "id": "chronicle",
-     "text": "noctis.story.thread.door.chronicle"
+     "text": "noctis.story.thread.door.chronicle",
+     "where": "hall"
     }
    ],
    "title": "noctis.story.thread.door.title"

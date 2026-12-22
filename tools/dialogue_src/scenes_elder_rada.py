@@ -39,7 +39,7 @@ SCENES.append(S('rada_audience', 'rada', {
     'crust': N(t("You looked at the step and did not take it. That is more manners than the last six who came down. Sit, child. The soup has been on since Tuesday, which is when it improves, and you may have the bowl that is not chipped.",
                  "Você olhou o degrau e não pegou. É mais educação do que os últimos seis que desceram. Sente, criança. A sopa está no fogo desde terça, que é quando ela melhora, e você pode ficar com a tigela que não está lascada."), [
         O(t("What do you want from me?", "O que a senhora quer de mim?"), 'want'),
-        O(t("Thank you, grandmother.", "Obrigado, vó."), 'end'),
+        O(t("Thank you, grandmother.", "Agradeço, vó."), 'end'),
     ]),
     'want': N(t("One of my blood strong enough not to be afraid of the dark under a floor, and soft enough to keep a house of living people and never once be named in it. You do not eat there. You kill what comes down for them. That is the whole rent; the rest I do myself.",
                 "Alguém do meu sangue forte o bastante para não temer o escuro sob um assoalho, e mole o bastante para guardar uma casa de gente viva sem nunca ser nomeado nela. Você não come lá. Mata o que desce por eles. Esse é o aluguel inteiro; o resto eu mesma faço."), [
@@ -81,7 +81,7 @@ SCENES.append(S('rada_pre', 'rada', {
     'form': N(t("Then stand where the boards are sound; it is only manners. They will come up through the floor in a moment, and I should hate for you to be the reason for new floor.",
                 "Então fique onde as tábuas estão firmes; é só educação. Daqui a pouco elas sobem pelo chão, e eu detestaria que você fosse o motivo de um assoalho novo."), end=True),
     'kept': N(t("Left alone. They have heard that before, and sometimes it has been true. I shall try properly to kill you now, child, because if I lose to someone who keeps promises I will be unbearable about it.",
-                "Deixados em paz. Já ouviram isso antes, e às vezes foi verdade. Agora vou me esforçar de verdade para matá-lo, criança, porque, se eu perder para alguém que cumpre promessa, ficarei insuportável."), end=True),
+                "Deixados em paz. Já ouviram isso antes, e às vezes foi verdade. Agora vou me esforçar de verdade para matar você, criança, porque, se eu perder para alguém que cumpre promessa, ficarei insuportável."), end=True),
     'scorn': N(t("Dig, then. The floor has had worse, and so have the roots. Do mind the third board; it was my mother's.",
                  "Cave, então. O chão já aguentou coisa pior, e as raízes também. Cuidado com a terceira tábua; era da minha mãe."), end=True),
 }, tags=['faction:pale', 'boss:rada', 'phase:pre', 'kind:boss', 'trigger:boss_pre', 'wired:seat']))
@@ -99,3 +99,23 @@ SCENES.append(S('rada_heist', 'rada', {
     'bread': N(t("The crust is gone by morning. Nobody sees who takes it, though the baker's girl swears the step was warm. Your Prince will say nothing of this; the cellar remembers a visitor who left something, and keeps the door a little looser for them.",
                  "De manhã a casca sumiu. Ninguém viu quem a levou, embora a menina da padaria jure que o degrau estava morno. O seu Príncipe nada dirá; o porão lembra de quem deixou alguma coisa, e mantém a porta um pouco mais frouxa para essa pessoa."), end=True),
 }, tags=['char:rada', 'faction:pale', 'arc:1', 'kind:elder', 'lore', 'trigger:talk', 'wired:seat']))
+
+
+# Gated choices: every scene shows at least one locked reply (docs/DIALOGUE.md). Appended, so option numbers above never move.
+from dialogue_lib import N as _N, O as _O, T as _T  # noqa: E402
+
+
+def _gate(sid, node, text, go, cond, why, do=(), weight='minor', reply=None, leave=None):
+    nodes = next(s for s in SCENES if s['id'] == sid)['nodes']
+    if leave:  # the node was an ending: it now waits for a last word
+        nodes[node]['end'] = False
+        nodes[node]['options'].append(_O(_T(leave), 'end'))
+    if reply:
+        nodes[go] = _N(_T(reply), end=True)
+    nodes[node]['options'].append(_O(_T(text), go, if_=[cond], do=list(do), weight=weight, show=True, why=_T(why)))
+
+
+_gate('rada_pre', 'start', ('I brought bread for the step. The people upstairs are safe from me.', 'Trouxe pão para o degrau. A gente lá de cima está a salvo de mim.'),
+      'kept', 'item:minecraft:bread*1', ('[Bread] you have none with you', '[Pão] você não trouxe nenhum'), do=['flag:rada_parley', 'esteem:pale:+3', 'conscience:-1'], weight='major')
+_gate('rada_heist', 'start', ('[Hold the rot back, even from the mice, and tiptoe out.]', '[Conter a podridão, até perto dos ratos, e sair na ponta dos pés.]'),
+      'bread', 'art:rot_cloud', ('[Rot Cloud] you have not learned it', '[Nuvem Pútrida] você não aprendeu essa arte'), do=['esteem:pale:+2', 'conscience:+1'])

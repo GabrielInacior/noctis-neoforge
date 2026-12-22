@@ -127,7 +127,7 @@ SCENES.append(S('orsolya_3', 'orsolya', {
     'sworn': N(t("Then we have begun. Go home and be unremarkable for a while. It is the most difficult thing I will ever ask of you.",
                  "Então começamos. Vá para casa e seja banal por uns tempos. É a coisa mais difícil que vou lhe pedir."), end=True),
     'waiting': N(t("A locked door that walks about. Very well. I shall ask again in a decade; do try to still be alive, it would be tiresome to repeat all this.",
-                   "Uma porta trancada que anda por aí. Muito bem. Torno a perguntar numa década; procure continuar vivo, seria cansativo repetir tudo isto."), end=True),
+                   "Uma porta trancada que anda por aí. Muito bem. Torno a perguntar numa década; procure não morrer, seria cansativo repetir tudo isto."), end=True),
     'sold': N(t("She does not raise her voice. She buttons her collar again, one button at a time, and when she has finished she says: I will remember you for exactly as long as he lives.",
                 "Ela não levanta a voz. Abotoa a gola outra vez, um botão de cada vez, e quando termina diz: vou me lembrar de você exatamente enquanto ele viver."), end=True, speaker='narrator'),
 }, tags=['char:orsolya', 'faction:pale', 'arc:3', 'kind:arc', 'needs:flag:seen_orsolya_2']))
@@ -152,7 +152,7 @@ SCENES.append(S('orsolya_4a', 'orsolya', {
     'ring': N(t("Veil silver, from my wedding. It has already outlasted a marriage, a funeral and a king, although the king does not know it yet.",
                 "Prata do Véu, do meu casamento. Já durou mais do que um matrimônio, um funeral e um rei, embora o rei ainda não saiba."), end=True),
     'lesson': N(t("Lie down. Let the heart go slower than your anger. When the anger has starved to death and you still remember why, you are ready to get up.",
-                  "Deite-se. Deixe o coração bater mais devagar do que a raiva. Quando a raiva tiver morrido de fome e você ainda se lembrar do motivo, estará pronto para levantar."), end=True),
+                  "Deite-se. Deixe o coração bater mais devagar do que a raiva. Quando a raiva tiver morrido de fome e você ainda se lembrar do motivo, já pode levantar."), end=True),
     'mercy': N(t("You ask for the only expensive thing in the room. Granted. I shall kill one man, child, and be thought weak for a hundred years.",
                  "Você pede a única coisa cara desta sala. Concedido. Matarei um homem só, criança, e passarei cem anos por fraca."), end=True),
 }, tags=['char:orsolya', 'faction:pale', 'arc:4a', 'kind:arc', 'needs:flag:seen_orsolya_3', 'needs:flag:orsolya_sworn']))
@@ -168,7 +168,7 @@ SCENES.append(S('orsolya_4b', 'orsolya', {
     'holds': N(t("For now. Iron lasts three hundred years in a dry room. In a century you will understand, or you will be dust, and I confess that I have a preference.",
                  "Por enquanto. O ferro dura trezentos anos em sala seca. Em um século você vai entender, ou será pó, e confesso que tenho uma preferência."), end=True),
     'sorry': N(t("No. You are uneasy, which is cheaper. Come and be sorry again in fifty years, and I will tell you whether it has improved.",
-                 "Não. Você está incomodado, o que sai mais barato. Venha sentir muito de novo daqui a cinquenta anos, e eu lhe digo se melhorou."), [
+                 "Não. Você sente um incômodo, o que sai mais barato. Venha sentir muito de novo daqui a cinquenta anos, e eu lhe digo se melhorou."), [
         O(t("Walk away.", "Ir embora."), 'end', do=['grudge:+3', 'ripple:5d:set_orsolya_scratching']),
         O(t("Then I will come in fifty years.", "Então venho daqui a cinquenta anos."), 'fifty'),
     ]),

@@ -45,6 +45,22 @@
      ],
      "go": "leave",
      "text": "noctis.dlg.cradle_1.start.o3"
+    },
+    {
+     "do": [
+      "flag:cradle_clause",
+      "esteem:thorns:-4",
+      "esteem:pale:+6",
+      "realm:thorns:pale:+4"
+     ],
+     "go": "clause",
+     "if": [
+      "esteem>=20"
+     ],
+     "show": true,
+     "text": "noctis.dlg.cradle_1.start.o4",
+     "weight": "major",
+     "why": "noctis.dlg.cradle_1.start.o4.why"
     }
    ],
    "speaker": "tansy"

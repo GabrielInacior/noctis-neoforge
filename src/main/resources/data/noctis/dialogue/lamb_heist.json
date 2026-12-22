@@ -27,6 +27,18 @@
      ],
      "go": "blanket",
      "text": "noctis.dlg.lamb_heist.start.o2"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "blanket",
+     "if": [
+      "art:vanish"
+     ],
+     "show": true,
+     "text": "noctis.dlg.lamb_heist.start.o3",
+     "why": "noctis.dlg.lamb_heist.start.o3.why"
     }
    ]
   }

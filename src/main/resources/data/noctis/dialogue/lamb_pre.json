@@ -35,6 +35,20 @@
     {
      "go": "come",
      "text": "noctis.dlg.lamb_pre.start.o3"
+    },
+    {
+     "do": [
+      "flag:lamb_parley",
+      "conscience:-1"
+     ],
+     "go": "contract",
+     "if": [
+      "line:nightblade"
+     ],
+     "show": true,
+     "text": "noctis.dlg.lamb_pre.start.o4",
+     "weight": "major",
+     "why": "noctis.dlg.lamb_pre.start.o4.why"
     }
    ]
   }

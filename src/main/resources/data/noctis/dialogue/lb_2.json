@@ -6,6 +6,11 @@
    "line": "noctis.dlg.lb_2.keep",
    "speaker": "narrator"
   },
+  "left": {
+   "end": true,
+   "line": "noctis.dlg.lb_2.left",
+   "speaker": "narrator"
+  },
   "start": {
    "line": "noctis.dlg.lb_2.start",
    "options": [
@@ -16,6 +21,26 @@
      ],
      "go": "keep",
      "text": "noctis.dlg.lb_2.start.o1"
+    },
+    {
+     "do": [
+      "flag:lb_token"
+     ],
+     "go": "left",
+     "text": "noctis.dlg.lb_2.start.o2"
+    },
+    {
+     "do": [
+      "take:minecraft:gold_ingot*1",
+      "flag:lb_token"
+     ],
+     "go": "left",
+     "if": [
+      "item:minecraft:gold_ingot*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.lb_2.start.o3",
+     "why": "noctis.dlg.lb_2.start.o3.why"
     }
    ],
    "speaker": "narrator"

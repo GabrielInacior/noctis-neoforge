@@ -1,0 +1,74 @@
+{
+ "id": "crd_3",
+ "nodes": {
+  "first": {
+   "end": true,
+   "line": "noctis.dlg.crd_3.first"
+  },
+  "paper": {
+   "line": "noctis.dlg.crd_3.paper",
+   "options": [
+    {
+     "do": [
+      "trial:crd_collectors"
+     ],
+     "go": "stand",
+     "text": "noctis.dlg.crd_3.paper.o1"
+    }
+   ]
+  },
+  "stand": {
+   "end": true,
+   "line": "noctis.dlg.crd_3.stand"
+  },
+  "start": {
+   "line": "noctis.dlg.crd_3.start",
+   "options": [
+    {
+     "do": [
+      "trial:crd_collectors"
+     ],
+     "go": "stand",
+     "text": "noctis.dlg.crd_3.start.o1"
+    },
+    {
+     "go": "paper",
+     "text": "noctis.dlg.crd_3.start.o2"
+    },
+    {
+     "do": [
+      "trial:crd_collectors",
+      "conscience:+2"
+     ],
+     "go": "first",
+     "text": "noctis.dlg.crd_3.start.o3"
+    },
+    {
+     "do": [
+      "trial:crd_collectors"
+     ],
+     "go": "stand",
+     "if": [
+      "level>=70"
+     ],
+     "show": true,
+     "text": "noctis.dlg.crd_3.start.o4",
+     "why": "noctis.dlg.crd_3.start.o4.why"
+    }
+   ]
+  }
+ },
+ "speaker": "narrator",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "where:realm:gehena",
+  "thread:cradle",
+  "faction:thorns",
+  "arc:3",
+  "needs:flag:crd_ledger",
+  "needs:!flag:won_crd_collectors",
+  "needs:level>=55"
+ ]
+}

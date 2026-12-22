@@ -1,0 +1,65 @@
+{
+ "id": "lim_4",
+ "nodes": {
+  "haggled": {
+   "end": true,
+   "line": "noctis.dlg.lim_4.haggled"
+  },
+  "paid": {
+   "end": true,
+   "line": "noctis.dlg.lim_4.paid"
+  },
+  "refused": {
+   "end": true,
+   "line": "noctis.dlg.lim_4.refused"
+  },
+  "start": {
+   "line": "noctis.dlg.lim_4.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.lim_4.start.o1.confirm",
+     "do": [
+      "flag:lim_toll",
+      "flag:lim_paid"
+     ],
+     "go": "paid",
+     "text": "noctis.dlg.lim_4.start.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:lim_toll",
+      "flag:lim_refused"
+     ],
+     "go": "refused",
+     "text": "noctis.dlg.lim_4.start.o2"
+    },
+    {
+     "do": [
+      "flag:lim_toll",
+      "flag:lim_haggled"
+     ],
+     "go": "haggled",
+     "if": [
+      "level>=40"
+     ],
+     "show": true,
+     "text": "noctis.dlg.lim_4.start.o3",
+     "why": "noctis.dlg.lim_4.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "ferryman",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "where:realm:limiar",
+  "thread:last_crossing",
+  "char:ferryman",
+  "arc:5",
+  "needs:flag:lim_named",
+  "needs:!flag:lim_toll"
+ ]
+}

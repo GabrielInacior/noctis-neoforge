@@ -131,7 +131,7 @@ SCENES.append(S('nem_beg_house', 'nemesis', {
     'coward': n("Anything. Names, cellars, the Prince's daytime address, a lock of my hair. {nemesis} is talking faster than the wound is closing, and somewhere in the torrent is a door under a chandler's shop.",
                 "Qualquer coisa. Nomes, adegas, o endereço diurno do Príncipe, uma mecha do meu cabelo. {nemesis} fala mais depressa do que a ferida fecha, e em algum ponto da enxurrada há uma porta debaixo de uma loja de velas.", [
         o("The door. Then crawl.", "A porta. Depois rasteje.", 'go', ['flag:nem_house_spared', 'flag:spared_nemesis', 'rumour:nemesis_secrets', 'quest.start:hunt', 'ripple:4d:nemesis_returns'], 'major'),
-        o("Thank you. That will be all.", "Obrigado. É só isso.", 'finish', ['flag:nem_house_finished', 'rumour:nemesis_secrets', 'conscience:+3'], 'major'),
+        o("Thank you. That will be all.", "Agradeço. É só isso.", 'finish', ['flag:nem_house_finished', 'rumour:nemesis_secrets', 'conscience:+3'], 'major'),
     ], sp='narrator'),
     'go': n("I shall repay this. I want you to understand that I do not know yet in which direction, and that the not knowing is the first interesting thing to happen to me in a century.",
             "Vou retribuir. Quero que você entenda que ainda não sei em qual sentido, e que não saber é a primeira coisa interessante que me acontece em um século."),

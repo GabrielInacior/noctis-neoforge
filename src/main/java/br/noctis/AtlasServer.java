@@ -139,7 +139,7 @@ final class AtlasServer {
 
   static AtlasNet.State state(MinecraftServer s, ServerPlayer p) {
     var e = AtlasData.of(s).get(p.getUUID());
-    if (e == null) return AtlasNet.State.none();
+    if (e == null) return Guidance.decorate(p, AtlasNet.State.none());
     var b = Quests.peek(p);
     var follows = new ArrayList<String>();
     for (var id : e.follow) {
@@ -154,7 +154,7 @@ final class AtlasServer {
           var o = DialogueQuests.current(q);
           quests.add(new AtlasNet.Info(q.id.toString(), Waypoints.group(q, pact).ordinal(), DialogueQuests.text(q, "title"), q.state == Quest.State.READY ? T.tr("Return to %s", DialogueQuests.giver(q)) : o == null ? Component.empty() : DialogueQuests.describe(q, o), q.state == Quest.State.READY));
         }
-    return new AtlasNet.State(follows, quests, e.tracked, Waypoints.of(p, false));
+    return Guidance.decorate(p, new AtlasNet.State(follows, quests, e.tracked, Waypoints.of(p, false)));
   }
 
   static void push(MinecraftServer s, ServerPlayer p, boolean force) {
@@ -213,6 +213,11 @@ final class AtlasServer {
         return;
       }
       case AtlasNet.Act.FOLLOW -> {
+        if (Guidance.ID.equals(m.id())) {
+          Guidance.toggle(p);
+          push(s, p, true);
+          return;
+        }
         var b = Quests.peek(p);
         var q = b == null ? null : b.find(NemesisData.uuid(m.id()));
         if (q != null) toggle(s, p, q);

@@ -51,8 +51,8 @@ SCENES.append(S('vault_throne', 'narrator', {
                     "O Eco é restaurado e os Anciões dormem; nenhum Ancião volta a caçá-lo, e o selo lhe dá quatro corações de resolução e uma cura lenta quando você está ferido. Não pode ser desfeito.")),
         O(t("Step down. Not today.", "Descer. Hoje não."), 'later'),
     ], speaker='narrator'),
-    'reign': N(t("You sit. The chair is cold for the count of three, and then warm for ever, and the thirteen chairs round the wall turn on their feet without a sound until every one of them faces you. A mild voice that is nobody's says: \"There. That was the whole of the office. Somebody to be looked at, so the rest could be done in the dark.\" The Houses will hear it as a sentence passed.",
-               "Você se senta. A cadeira é fria por três tempos e depois quente para sempre, e as treze cadeiras da parede giram sobre os pés sem som até que todas fiquem de frente para você. Uma voz mansa que não é de ninguém diz: \"Pronto. Esse era o ofício inteiro. Alguém para ser olhado, para que o resto pudesse ser feito no escuro.\" As Casas vão ouvi-lo como uma sentença proferida."), end=True, speaker='narrator'),
+    'reign': N(t("You sit. The chair is cold for the count of three, and then warm for ever, and the thirteen chairs round the wall turn on their feet without a sound until every one of them faces you. A mild voice that is nobody's says: There. That was the whole of the office. Somebody to be looked at, so the rest could be done in the dark. The Houses will hear it as a sentence passed.",
+               "Você se senta. A cadeira é fria por três tempos e depois quente para sempre, e as treze cadeiras da parede giram sobre os pés sem som até que todas fiquem de frente para você. Uma voz mansa que não é de ninguém diz: Pronto. Esse era o ofício inteiro. Alguém para ser olhado, para que o resto pudesse ser feito no escuro. As Casas vão ouvi-lo como uma sentença proferida."), end=True, speaker='narrator'),
     'release': N(t("You do not sit. You put your hand flat on the worn arm of the chair and push, and it does not move, and it does not need to. Somewhere above the Hall, a lock that was a very long time in the closing opens in one breath. The sun is a thing that happens to other people now. In every house of your pact, somebody wakes with their hand on a weapon.",
                    "Você não se senta. Põe a mão aberta no braço gasto da cadeira e empurra, e ela não se move, e não precisa. Em algum ponto acima do Salão, uma tranca que demorou muito para fechar se abre num sopro. O sol é uma coisa que acontece com os outros agora. Em cada casa do seu pacto, alguém acorda com a mão numa arma."), end=True, speaker='narrator'),
     'mend': N(t("The sheet is in a niche behind the dais, folded the way one folds the last thing of a dead father's. You draw it over the seat and smooth it flat, and the room breathes out. The Echo, which has been listening at the edge of every conversation you ever had in the Hall, steps back into its altar. In thirteen houses an old person turns over and goes on sleeping.",
@@ -118,3 +118,27 @@ SCENES.append(S('gehena_crusade', 'narrator', {
     'plain': N(t("You go in with your mouth shut and your eyes open, which is what the veterans do. In the Order's own books this is called discretion. In the Cradle's, it is called manners, and it is noted.",
                  "Você entra de boca fechada e olhos abertos, como fazem os veteranos. Nos livros da própria Ordem isso se chama discrição. Nos do Berço, se chama educação, e fica anotado."), end=True, speaker='narrator'),
 }, tags=['kind:scene', 'lore', 'wired:gehena', 'trigger:arrive', 'pact:hunter']))
+
+
+# Gated choices: every scene shows at least one locked reply (docs/DIALOGUE.md). Appended, so option numbers above never move.
+from dialogue_lib import N as _N, O as _O, T as _T  # noqa: E402
+
+
+def _gate(sid, node, text, go, cond, why, do=(), weight='minor', reply=None, leave=None):
+    nodes = next(s for s in SCENES if s['id'] == sid)['nodes']
+    if leave:  # the node was an ending: it now waits for a last word
+        nodes[node]['end'] = False
+        nodes[node]['options'].append(_O(_T(leave), 'end'))
+    if reply:
+        nodes[go] = _N(_T(reply), end=True)
+    nodes[node]['options'].append(_O(_T(text), go, if_=[cond], do=list(do), weight=weight, show=True, why=_T(why)))
+
+
+_gate('vault_throne', 'start', ('Stand in the middle and listen to the chairs first.', 'Parar no centro e escutar as cadeiras antes.'),
+      'ring', 'level>=50', ('[Blood Level 50] you have not lived enough of it', '[Nível de Sangue 50] ainda falta viver mais disso'))
+_gate('gehena_homecoming', 'start', ('Greet the ground by name, as a guest of long standing would.', 'Saudar o chão pelo nome, como faria uma visita antiga.'),
+      'ground', 'level>=65', ('[Blood Level 65] you have not lived enough of it', '[Nível de Sangue 65] ainda falta viver mais disso'), do=['esteem:thorns:+5', 'esteem:pale:+5', 'esteem:cinder:+5', 'flag:gehena_homecoming'])
+_gate('gehena_expedition', 'start', ("Call the pack's own note, so they know you are not alone.", 'Soltar o chamado da matilha, para saberem que há mais de um.'),
+      'howl', 'art:pack_call', ('[Pack Call] you have not learned it', '[Chamado da Matilha] você não aprendeu essa arte'), do=['flag:gehena_expedition'])
+_gate('gehena_crusade', 'start', ('Consecrate the first step, then go in.', 'Consagrar o primeiro passo e então entrar.'),
+      'office', 'art:consecrate', ('[Consecrate] you have not learned it', '[Consagrar] você não aprendeu essa arte'), do=['flag:gehena_crusade'])

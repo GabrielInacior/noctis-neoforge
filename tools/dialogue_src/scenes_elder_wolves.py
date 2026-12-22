@@ -60,8 +60,8 @@ SCENES.append(S('dagan_audience', 'dagan', {
         O(t("What do you want from me?", "O que o senhor quer de mim?"), 'want'),
         O(t("Then I will say nothing more of it.", "Então não digo mais nada."), 'end'),
     ]),
-    'want': N(t("Somebody to kill what comes at the Hunt while it hunts, and not to eat it. You do not take the carcass. You do not take the heart. You stand at the edge with your hands full of nothing and let them have all of it. That is the rent. Everything else I can do.",
-                "Alguém que mate o que ataca a Caçada enquanto ela caça, e não o coma. Você não leva a carcaça. Não leva o coração. Fica na beira com as mãos cheias de nada e deixa tudo com eles. Esse é o aluguel. O resto eu mesmo faço."), [
+    'want': N(t("Somebody to kill what comes at the Hunt while it hunts, and not eat it. No carcass, no heart. You stand at the edge with your hands full of nothing and let them have all of it. That is the rent. Everything else I can do.",
+                "Alguém que mate o que ataca a Caçada enquanto ela caça, e não coma. Nem carcaça, nem coração. Você fica na beira com as mãos cheias de nada e deixa tudo com eles. Esse é o aluguel. O resto eu mesmo faço."), [
         O(t("I did not come to stand with my hands empty. Draw.", "Não vim ficar de mãos vazias. Desembainhe."), 'draw', weight='major'),
         O(t("What does the Hunt eat, then?", "O que a Caçada come, então?"), 'fed'),
         O(t("I will think of it.", "Vou pensar."), 'end'),
@@ -93,16 +93,16 @@ SCENES.append(S('dagan_audience', 'dagan', {
 }, tags=['char:dagan', 'faction:ashen', 'arc:1', 'kind:elder', 'lore', 'trigger:talk', 'wired:seat']))
 
 SCENES.append(S('dagan_pre', 'dagan', {
-    'start': N(t("You came with a blade drawn and a full stomach. I can smell the bread on you from here; it is the cruelest thing anyone has done to me in a month. Say your piece before they eat you. They have not had anyone in a good while.",
-                 "Você veio de lâmina na mão e barriga cheia. Sinto o cheiro do pão daqui; é a coisa mais cruel que fizeram comigo em um mês. Diga o que tem a dizer antes que o comam. Faz tempo que não têm ninguém."), [
+    'start': N(t("You came with a blade drawn and a full stomach. I can smell the bread on you, the cruelest thing anyone has done to me in a month. Say your piece before they eat you; they have not had anyone in a good while.",
+                 "Você veio de lâmina na mão e barriga cheia. Sinto o cheiro do pão, a coisa mais cruel que me fizeram em um mês. Diga o que tem a dizer antes que o comam; faz tempo que não têm ninguém."), [
         O(t("Your Hunt eats first, Dagan. That is my word.", "A sua Caçada come primeiro, Dagan. É a minha palavra."), 'word', do=['flag:dagan_parley', 'esteem:ashen:+3', 'conscience:-1'], weight='major'),
         O(t("I will eat the Maw's heart in front of them.", "Vou comer o coração da Goela diante deles."), 'heart', do=['conscience:+1', 'grudge:+3'], weight='major'),
         O(t("Nothing. Come on.", "Nada. Venha."), 'come'),
     ]),
     'word': N(t("Your word is bread. I will keep it at the edge of my mouth the whole time and try, with all my teeth, to kill you anyway.",
-                "A sua palavra é pão. Vou mantê-la na ponta da boca o tempo todo e tentar, com todos os dentes, matá-lo assim mesmo."), end=True),
+                "A sua palavra é pão. Vou mantê-la na ponta da boca o tempo todo e tentar, com todos os dentes, matar você assim mesmo."), end=True),
     'heart': N(t("Then you are the first to say it aloud. I have been waiting for somebody to say it aloud for ninety years. Come and try.",
-                 "Então você é o primeiro a dizê-lo em voz alta. Faz noventa anos que espero alguém dizer. Venha tentar."), end=True),
+                 "Então ninguém tinha dito isso em voz alta antes de você. Faz noventa anos que espero alguém dizer. Venha tentar."), end=True),
     'come': N(t("No words. A good hunter closes his mouth before the chase.", "Sem palavras. Bom caçador fecha a boca antes da perseguição."), end=True),
 }, tags=['faction:ashen', 'boss:dagan', 'phase:pre', 'kind:boss', 'trigger:boss_pre', 'wired:seat']))
 
@@ -185,10 +185,10 @@ SCENES.append(S('oona_pre', 'oona', {
         O(t("I will say it was a good song.", "Direi que foi uma bela canção."), 'song', do=['conscience:-1'], weight='major'),
         O(t("Nothing. Come on.", "Nada. Venha."), 'come'),
     ]),
-    'clear': N(t("When the hounds get tired. Each one that you put down makes it clear a little sooner. It is not a trick. It is only how I have always counted.",
-                 "Quando os cães se cansam. Cada um que você derruba a faz clarear um pouco mais cedo. Não é truque. É só como sempre contei."), end=True),
+    'clear': N(t("When the hounds get tired. Each one you put down makes it clear a little sooner. No trick; it is only how I have always counted.",
+                 "Quando os cães se cansam. Cada um que você derruba a faz clarear um pouco mais cedo. Não é truque; é só como sempre contei."), end=True),
     'song': N(t("Oh. Well. That is the nicest thing anybody has said to a wolf in a good while. I shall try not to hurt you more than is polite.",
-                "Ah. Bem. É a coisa mais gentil que alguém diz a um lobo em muito tempo. Vou tentar não machucá-lo mais do que é cortês."), end=True),
+                "Ah. Bem. É a coisa mais gentil que alguém diz a um lobo em muito tempo. Vou tentar não machucar você mais do que é cortês."), end=True),
     'come': N(t("Yes. It is the right answer to nothing.", "Sim. É a resposta certa a nada."), end=True),
 }, tags=['boss:oona', 'phase:pre', 'kind:boss', 'trigger:boss_pre', 'wired:seat']))
 
@@ -226,7 +226,7 @@ SCENES.append(S('hesper_audience', 'hesper', {
     'move': N(t("Go and see whether the sea is where it was. Nobody has asked me that either. You asked before you took anything, and that is the whole of the courtesy a grove requires. Sit. There is a root you may have; it is the one that does not bite.",
                 "Ir ver se o mar está onde estava. Isso também ninguém me perguntou. Você perguntou antes de levar qualquer coisa, e é toda a cortesia que um bosque pede. Sente. Há uma raiz que você pode usar; é a que não morde."), [
         O(t("What do you want from me?", "O que a senhora quer de mim?"), 'want'),
-        O(t("Thank you.", "Obrigado."), 'end'),
+        O(t("Thank you.", "Agradeço."), 'end'),
     ]),
     'want': N(t("To be left standing. Somebody to carry water to the roots in a dry summer, and cut nothing for a night, not a twig, not a nail-paring. You would be astonished how few can do that. The rest I look after myself, mostly by not being killed.",
                 "Ser deixada de pé. Alguém que leve água às raízes num verão seco e não corte nada por uma noite, nem um graveto, nem uma unha. Você ficaria espantado de ver quão poucos conseguem. O resto eu cuido sozinha, em geral não me deixando matar."), [
@@ -263,8 +263,8 @@ SCENES.append(S('hesper_audience', 'hesper', {
 }, tags=['char:hesper', 'arc:1', 'kind:elder', 'lore', 'trigger:talk', 'wired:seat']))
 
 SCENES.append(S('hesper_pre', 'hesper', {
-    'start': N(t("You came with a lit torch and a reason. I can smell the pitch, and I can smell the reason. I will tell you what a good gardener tells the blight: I do not mind that you are here. I mind how long you take.",
-                 "Você veio com tocha acesa e um motivo. Sinto o cheiro do piche e do motivo. Digo o que um bom jardineiro diz à praga: não me importo que esteja aqui. Importo-me com quanto você demora."), [
+    'start': N(t("You came with a lit torch and a reason, and I can smell both. A good gardener tells the blight: I do not mind that you are here. I mind how long you take.",
+                 "Você veio com tocha acesa e um motivo, e sinto o cheiro dos dois. Um bom jardineiro diz à praga: não me importa que esteja aqui. Importa quanto você demora."), [
         O(t("Your wights are bound to you. Cut them first.", "Os seus espectros estão ligados à senhora. Corto-os primeiro."), 'wights'),
         O(t("I will be quick, Hesper.", "Serei rápido, Hesper."), 'quick', do=['conscience:-1'], weight='major'),
         O(t("Nothing. Come on.", "Nada. Venha."), 'come'),
@@ -319,3 +319,35 @@ SCENES.append(S('bjarnulf_heist', 'bjarnulf', {
     'horn': N(t("In the morning the horn is found standing, and every cup in the hall is turned the right way up. Nobody knows who did it. The Jarl says nothing, but he sleeps a little easier for a week.",
                 "De manhã o corno é achado de pé, e todo copo do salão está virado para cima. Ninguém sabe quem foi. O Jarl nada diz, mas dorme um pouco mais tranquilo por uma semana."), end=True),
 }, tags=['char:bjarnulf', 'faction:bjorn', 'arc:1', 'kind:elder', 'lore', 'trigger:talk', 'wired:seat']))
+
+
+# Gated choices: every scene shows at least one locked reply (docs/DIALOGUE.md). Appended, so option numbers above never move.
+from dialogue_lib import N as _N, O as _O, T as _T  # noqa: E402
+
+
+def _gate(sid, node, text, go, cond, why, do=(), weight='minor', reply=None, leave=None):
+    nodes = next(s for s in SCENES if s['id'] == sid)['nodes']
+    if leave:  # the node was an ending: it now waits for a last word
+        nodes[node]['end'] = False
+        nodes[node]['options'].append(_O(_T(leave), 'end'))
+    if reply:
+        nodes[go] = _N(_T(reply), end=True)
+    nodes[node]['options'].append(_O(_T(text), go, if_=[cond], do=list(do), weight=weight, show=True, why=_T(why)))
+
+
+_gate('dagan_pre', 'start', ('When I find what you smell for, I will fetch you. My word.', 'Quando eu achar o cheiro que você procura, venho buscar você. Palavra.'),
+      'word', 'art:bone_crusher', ('[Bone Crusher] you have not learned it', '[Quebra-Ossos] você não aprendeu essa arte'), do=['flag:dagan_parley', 'esteem:ashen:+3', 'conscience:-1'], weight='major')
+_gate('dagan_heist', 'start', ('[Set a hot cut by his head, for when he breaks his fast, and go.]', '[Deixar um pedaço quente junto à cabeça, para o fim do jejum, e sair.]'),
+      'haunch', 'item:minecraft:cooked_beef*1', ('[Steak] you carry no meat', '[Bife] você não traz carne'), do=['esteem:ashen:+2', 'conscience:+1'])
+_gate('oona_pre', 'start', ('I will answer your song with one of mine first.', 'Antes, vou responder à sua canção com uma minha.'),
+      'song', 'art:pack_call', ('[Pack Call] you have not learned it', '[Chamado da Matilha] você não aprendeu essa arte'), do=['conscience:-1'], weight='major')
+_gate('oona_heist', 'start', ('[Relight the dead lamp from your torch, and leave.]', '[Reacender a lamparina apagada com a sua tocha e sair.]'),
+      'lamp', 'item:minecraft:torch*1', ('[Torch] you have no flame to share', '[Tocha] você não tem chama para dar'), do=['conscience:+1'])
+_gate('hesper_pre', 'start', ('Whatever falls here, I will plant over it afterward.', 'O que cair aqui, depois eu planto por cima.'),
+      'quick', 'art:rejuvenate', ('[Rejuvenate] you have not learned it', '[Rejuvenescer] você não aprendeu essa arte'), do=['conscience:-1'], weight='major')
+_gate('hesper_heist', 'start', ('[Bury a bone at the root for the soil, and leave.]', '[Enterrar um osso junto à raiz, para a terra, e sair.]'),
+      'water', 'item:minecraft:bone*1', ('[Bone] you have nothing to feed the soil', '[Osso] você não tem com que nutrir a terra'), do=['conscience:+1'])
+_gate('hrodulf_heist', 'start', ('[Keep watch on the cold side of the cairn until dawn, then go.]', '[Vigiar o lado frio do túmulo até o amanhecer e então partir.]'),
+      'stone', 'art:ice_hide', ('[Ice Hide] you have not learned it', '[Pelagem de Gelo] você não aprendeu essa arte'), do=['esteem:frostfang:+2', 'conscience:+1'])
+_gate('bjarnulf_heist', 'start', ('[Carry his horn out of reach of loud hands, set it upright, and go.]', '[Pôr o chifre em pé, longe de mãos barulhentas, e ir embora.]'),
+      'horn', 'art:war_horn', ('[War Horn] you have not learned it', '[Trompa de Guerra] você não aprendeu essa arte'), do=['esteem:bjorn:+2', 'conscience:+1'])

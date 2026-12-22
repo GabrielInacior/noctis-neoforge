@@ -31,6 +31,19 @@
     {
      "go": "come",
      "text": "noctis.dlg.oona_pre.start.o3"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "song",
+     "if": [
+      "art:pack_call"
+     ],
+     "show": true,
+     "text": "noctis.dlg.oona_pre.start.o4",
+     "weight": "major",
+     "why": "noctis.dlg.oona_pre.start.o4.why"
     }
    ]
   }

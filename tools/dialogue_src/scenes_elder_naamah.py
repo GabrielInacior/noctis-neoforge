@@ -37,7 +37,7 @@ SCENES.append(S('naamah_audience', 'naamah', {
     'object': N(t("Correct, and in the right order, which no one has managed since the last bishop. You may have the lectern by the window; it has the better light, and the plates will not strike you unless you interrupt them. They are my subordinate clauses and they are not patient.",
                   "Correto, e na ordem certa, coisa que ninguém conseguiu desde o último bispo. Pode ficar com o atril da janela; tem a melhor luz, e as placas não o atingem a menos que as interrompa. São as minhas orações subordinadas e não têm paciência."), [
         O(t("What do you want from me?", "O que a senhora quer de mim?"), 'want'),
-        O(t("Thank you, Mother.", "Obrigado, Madre."), 'end'),
+        O(t("Thank you, Mother.", "Agradeço, Madre."), 'end'),
     ]),
     'want': N(t("A reader. I take sons and daughters and read them while they grow, in case the verb is in their blood, and all of them have been ordinary and have grown up to be happy, which is quite the opposite of a sentence. Be a reader for me, and I will tell you what that is worth.",
                 "Um leitor. Pego filhos e filhas e leio enquanto crescem, caso o verbo esteja no sangue deles, e todos foram comuns e cresceram felizes, o que é o contrário de uma frase. Seja um leitor para mim, e direi quanto isso vale."), [
@@ -69,8 +69,8 @@ SCENES.append(S('naamah_audience', 'naamah', {
 }, tags=['char:naamah', 'faction:thorns', 'arc:1', 'kind:elder', 'lore', 'trigger:talk', 'wired:seat']))
 
 SCENES.append(S('naamah_pre', 'naamah', {
-    'start': N(t("You have come to the scriptorium in iron, and iron is a poor punctuation: it ends everything and says nothing. I will have to correct you. The plates are already turning. Do you wish to say anything in the subjunctive before we begin?",
-                 "Você veio ao scriptorium de ferro, e ferro é uma pontuação pobre: encerra tudo e não diz nada. Vou ter de corrigi-lo. As placas já estão girando. Quer dizer algo no subjuntivo antes de começarmos?"), [
+    'start': N(t("You come to the scriptorium in iron, a poor punctuation that ends everything and says nothing, so I will have to correct you. The plates are already turning. Do you wish to say anything in the subjunctive before we begin?",
+                 "Você vem ao scriptorium de ferro, uma pontuação pobre que encerra tudo e não diz nada, então vou ter de corrigir. As placas já estão girando. Quer dizer algo no subjuntivo antes de começarmos?"), [
         O(t("Mother Naamah, I have come to end you.", "Madre Naamah, vim acabar com a senhora."), 'form'),
         O(t("I will see your sentence finished.", "Vou ver a sua frase terminada."), 'kept', do=['flag:naamah_parley', 'esteem:thorns:+3', 'conscience:-1'], weight='major'),
         O(t("Your sentence will never be read by anyone.", "A sua frase nunca será lida por ninguém."), 'scorn', do=['flag:naamah_scorned', 'conscience:+1', 'grudge:+3'], weight='major'),
@@ -78,25 +78,47 @@ SCENES.append(S('naamah_pre', 'naamah', {
     'form': N(t("Then watch the floor. One glyph is not like the others; the careless step on the wrong one and mistake a noise for a verb. It is the same error whether it is made in a grammar or a grave.",
                 "Então olhe o chão. Um glifo não é como os outros; os descuidados pisam no errado e confundem barulho com verbo. É o mesmo erro, seja numa gramática ou numa cova."), end=True),
     'kept': N(t("Finished. How terribly ambitious. Now I shall have to try properly to kill you, because if I lose to someone with intentions, I will have to read them.",
-                "Terminada. Que ambição terrível. Agora terei de me esforçar de verdade para matá-lo, porque, se eu perder para alguém com intenções, terei de lê-las."), end=True),
+                "Terminada. Que ambição terrível. Agora terei de me esforçar de verdade para matar você, porque, se eu perder para alguém com intenções, terei de lê-las."), end=True),
     'scorn': N(t("Then it need not trouble you. Kindly stand still, so that I may use you as a full stop.",
                  "Então não precisa se preocupar com ela. Faça a gentileza de ficar parado, para que eu o use como ponto final."), end=True),
 }, tags=['faction:thorns', 'boss:naamah', 'phase:pre', 'kind:boss', 'trigger:boss_pre', 'wired:seat']))
 
 SCENES.append(S('naamah_heist', 'naamah', {
-    'start': N(t("She has fallen asleep over the page with her quill still wet. The sentence is there, and the long gap in the middle of it, and a tile of violet glass sunk in the inkwell like a coin in a well. Her lips move: \"...in the imperative.\" The Court's lecterns are empty. The plates hang, waiting for the word.",
-                 "Ela adormeceu sobre a página com a pena ainda úmida. A frase está ali, e o longo vazio no meio dela, e uma pedra de vidro violeta afundada no tinteiro como uma moeda num poço. Os lábios dela se mexem: \"...no imperativo.\" Os atris da Corte estão vazios. As placas pendem, esperando a palavra."), [
-        O(t("[Write \"Wait\" into the gap.]", "[Escrever \"Espere\" no vazio.]"), 'wait', do=['steal'], weight='defining',
+    'start': N(t("She has fallen asleep over the page with her quill still wet. The sentence is there, and the long gap in the middle of it, and a tile of violet glass sunk in the inkwell like a coin in a well. Her lips move: ...in the imperative. The Court's lecterns are empty. The plates hang, waiting for the word.",
+                 "Ela adormeceu sobre a página com a pena ainda úmida. A frase está ali, e o longo vazio no meio dela, e uma pedra de vidro violeta afundada no tinteiro como uma moeda num poço. Os lábios dela se mexem: ...no imperativo. Os atris da Corte estão vazios. As placas pendem, esperando a palavra."), [
+        O(t("[Write 'Wait' into the gap.]", "[Escrever 'Espere' no vazio.]"), 'wait', do=['steal'], weight='defining',
           confirm=t("The ink will give the Tessera up, and she will wake in ninety seconds and hunt you for seven nights. Your Prince's Order is spent.",
                     "A tinta entregará a Tessera, e ela acordará em noventa segundos e o caçará por sete noites. A Ordem do seu Príncipe se gasta.")),
-        O(t("[Write \"Rise\" into the gap.]", "[Escrever \"Levante\" no vazio.]"), 'noise', do=['rouse']),
+        O(t("[Write 'Rise' into the gap.]", "[Escrever 'Levante' no vazio.]"), 'noise', do=['rouse']),
         O(t("[Reach into the inkwell.]", "[Enfiar a mão no tinteiro.]"), 'noise', do=['rouse']),
         O(t("[Blot the page, and go.]", "[Secar a página e ir embora.]"), 'blot', do=['esteem:thorns:+2', 'conscience:+1']),
     ]),
-    'wait': N(t("The nib touches the paper and the word dries before you lift it. The ink in the well goes still, and the tile comes up in your fingers, violet and warm. Under the floor a bell begins. She turns a page in her sleep and says, with great satisfaction, \"There it is.\"",
-                "O bico da pena toca o papel e a palavra seca antes de você erguê-la. A tinta no poço se aquieta e a pedra sobe entre os seus dedos, violeta e morna. Sob o chão começa um sino. Ela vira uma página dormindo e diz, com grande satisfação: \"Aí está.\""), end=True),
-    'noise': N(t("The ink rises in the well like a hand. \"A noise,\" says Mother Naamah, quite clearly, and opens her eyes.",
-                 "A tinta sobe no poço como uma mão. \"Um barulho\", diz Madre Naamah, com toda a clareza, e abre os olhos."), end=True),
+    'wait': N(t("The nib touches the paper and the word dries before you lift it. The ink in the well goes still, and the tile comes up in your fingers, violet and warm. Under the floor a bell begins. She turns a page in her sleep and says, with great satisfaction, There it is.",
+                "O bico da pena toca o papel e a palavra seca antes de você erguê-la. A tinta no poço se aquieta e a pedra sobe entre os seus dedos, violeta e morna. Sob o chão começa um sino. Ela vira uma página dormindo e diz, com grande satisfação: Aí está."), end=True),
+    'noise': N(t("The ink rises in the well like a hand. A noise, says Mother Naamah, quite clearly, and opens her eyes.",
+                 "A tinta sobe no poço como uma mão. Um barulho, diz Madre Naamah, com toda a clareza, e abre os olhos."), end=True),
     'blot': N(t("You press the page with the heel of your sleeve until it is dry. She smiles in her sleep, and the gap stays a gap. Your Prince will say nothing. The scriptorium will remember who was careful with its paper.",
                 "Você pressiona a página com a manga até secar. Ela sorri dormindo, e o vazio continua vazio. O seu Príncipe nada dirá. O scriptorium vai lembrar de quem teve cuidado com o seu papel."), end=True),
 }, tags=['char:naamah', 'faction:thorns', 'arc:1', 'kind:elder', 'lore', 'trigger:talk', 'wired:seat']))
+
+
+# Gated choices: every scene shows at least one locked reply (docs/DIALOGUE.md). Appended, so option numbers above never move.
+from dialogue_lib import N as _N, O as _O, T as _T  # noqa: E402
+
+
+def _gate(sid, node, text, go, cond, why, do=(), weight='minor', reply=None, leave=None):
+    nodes = next(s for s in SCENES if s['id'] == sid)['nodes']
+    if leave:  # the node was an ending: it now waits for a last word
+        nodes[node]['end'] = False
+        nodes[node]['options'].append(_O(_T(leave), 'end'))
+    if reply:
+        nodes[go] = _N(_T(reply), end=True)
+    nodes[node]['options'].append(_O(_T(text), go, if_=[cond], do=list(do), weight=weight, show=True, why=_T(why)))
+
+
+_gate('naamah_pre', 'start', ('I have read your plates. I want to hear the last word, not stop it.', 'Li as suas placas. Quero ouvir a última palavra, não calar.'),
+      'kept', 'level>=30', ('[Blood Level 30] you have not lived enough of it', '[Nível de Sangue 30] ainda falta viver mais disso'), do=['flag:naamah_parley', 'esteem:thorns:+3', 'conscience:-1'], weight='major')
+_gate('naamah_heist', 'blot', ('[Ward the page so that nothing spills on the sentence.]', '[Proteger a página com um resguardo, para nada borrar a frase.]'),
+      'warded', 'art:sigil_ward', ('[Sigil Ward] you have not learned it', '[Resguardo do Sigilo] você não aprendeu essa arte'),
+      reply=('The sigil settles on the margin like a paperweight. In her sleep Mother Naamah corrects its spelling, and lets it stay.', 'O sigilo assenta na margem como um peso de papel. Dormindo, a Mãe Naamah corrige a grafia dele e o deixa ficar.'),
+      leave=('[Go.]', '[Ir embora.]'))

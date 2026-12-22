@@ -329,7 +329,8 @@ final class SceneTalk {
         var parts = e.split(":");
         int f = parts.length > 2 ? factionId(parts[1]) : s.faction;
         if (f >= 0) WorldBrain.get(server).adjustEsteem(p.getUUID(), p.getPlainTextName(), f, Integer.parseInt(parts[parts.length - 1].replace("+", "")), Quests.clock(server));
-      } else if (e.startsWith("take:")) Quests.take(p, itemId(e.substring(5)), count(e.substring(5)));
+      } else if (e.startsWith("trial:")) Trials.request(p, e.substring(6));
+      else if (e.startsWith("take:")) Quests.take(p, itemId(e.substring(5)), count(e.substring(5)));
       else if (e.startsWith("give:")) {
         var stack = new ItemStack(Quests.itemOf(itemId(e.substring(5))), count(e.substring(5)));
         if (!stack.isEmpty()) {

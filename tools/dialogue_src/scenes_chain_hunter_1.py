@@ -85,7 +85,7 @@ SCENES.append(S('chh_1', 'edric', {
         o("Stop at the middle. Then finish, quieter.", "Parar no meio. Depois terminar, mais baixo.", 'quiet', ['flag:hunt_sworn', 'conscience:-1'], 'major'),
     ]),
     'sworn': n("Good. Porridge at five, boots at six, and the first man who calls this a calling runs the wall until he stops. Sleep while you still sleep well.",
-               "Bom. Mingau às cinco, botas às seis, e o primeiro que chamar isso de vocação corre na muralha até parar de chamar. Durma enquanto ainda dorme bem."),
+               "Bom. Mingau às cinco, botas às seis, e quem chamar isso de vocação primeiro corre na muralha até parar de chamar. Durma enquanto ainda dorme bem."),
     'quiet': n("He waits until the chapel has emptied. I stopped in the middle too, he says to the candles, and they made me a sergeant for how I finished. Boots at six.",
                "Ele espera a capela esvaziar. Eu também parei no meio, diz às velas, e me fizeram sargento pelo jeito como terminei. Botas às seis."),
 }, tags=['char:edric', 'faction:dawn', 'arc:1', 'kind:chain', 'needs:pact:hunter']))
@@ -232,7 +232,7 @@ SCENES.append(S('chh_4', 'tomas', {
     'hale': n("The Captain. Scripture-at-breakfast Hale. He puts his face in his hands and you cannot tell which way he is crying. Then I should like a window, please, if it is to be years.",
               "A Capitã. Hale, a que cita as Escrituras no café. Ele esconde o rosto nas mãos e não dá para saber de que jeito está chorando. Então eu queria uma janela, por favor, se vão ser anos."),
     'hidden': n("He stands, and on the way past he stops at Duchess's stall without touching her. Goodbye, madam, he says to the horse. You were always too good for me.",
-                "Ele se levanta e, ao passar, para diante da baia da Duquesa sem encostar nela. Adeus, minha senhora, diz à égua. A senhora sempre foi muito para mim."),
+                "Ele se levanta e, ao passar, para diante da baia da Duquesa sem encostar nela. Adeus, visita ilustre, diz à égua. A senhora sempre foi muito para mim."),
     'road': n("Never write. You have met me; you know that is the cruellest term you could set. He takes your coat, your bread and, after some thought, your hat.",
               "Nunca escrever. Você me conhece; sabe que é a condição mais cruel que podia impor. Ele leva o seu casaco, o seu pão e, depois de pensar um pouco, o seu chapéu.", [
         o("Go, before I remember what I swore.", "Vá, antes que eu me lembre do que jurei.", 'gone', ['flag:chh_tomas_sent', 'conscience:-1'], 'major'),

@@ -37,6 +37,10 @@ final class StoryTest {
       driver(test);
       chronicle(test);
       bounds(test);
+      prologue(test);
+      guidance(test);
+      realms(test);
+      echoes(test);
     } catch (RuntimeException e) {
       check(false, "The story test threw " + e);
       DialogueTest.LOG.error("[StoryTest] exception", e);
@@ -335,6 +339,163 @@ final class StoryTest {
     check(first.contains("noctis.story.chron.lb_burned"), "the sentence for the burned ferry is in it");
     // the keys it uses all exist in the compiled data
     check(first.contains("noctis.story.ui.chron_cover") && first.contains("noctis.story.ui.chron_tess"), "the cover and the Corona page are there");
+  }
+
+  // ------------------------------------------------------------------ the first hour
+
+  /** Answers the open conversation with the option whose text key ends with the suffix. */
+  static void answer(ServerPlayer p, String suffix) {
+    var session = SceneTalk.SESSIONS.get(p.getUUID());
+    check(session != null, "a conversation is open for " + suffix);
+    if (session == null) return;
+    var options = session.view.options();
+    int at = -1;
+    for (int i = 0; i < options.size(); i++) if (DialogueTest.key(options.get(i).text()).endsWith(suffix)) at = i;
+    check(at >= 0, "option " + suffix + " is on screen in " + session.sc.id());
+    if (at >= 0 && SceneTalk.choose(p, session.id, session.step, at, true) == Dialogue.Result.CONFIRM) SceneTalk.choose(p, session.id, session.step, at, true);
+  }
+
+  /** Cuts down every wave of the running trial. */
+  static void slay(GameTestHelper test, ServerPlayer p) {
+    for (int i = 0; i < 12 && Trials.running(p); i++) {
+      for (var id : Trials.RUNS.get(p.getUUID()).foes) {
+        var e = test.getLevel().getEntity(id);
+        if (e != null) e.discard();
+      }
+      Trials.tick(p, p.level().getGameTime());
+    }
+  }
+
+  static void prologue(GameTestHelper test) {
+    var p = player(test, 1, 0);
+    Prologue.STATES.clear();
+    long now = p.level().getGameTime();
+    Prologue.begin(p);
+    check(Prologue.stage(p) == Prologue.OMEN, "the bell begins");
+    Prologue.tick(p, now);
+    Prologue.tick(p, now + 80);
+    Prologue.tick(p, now + 170);
+    check(Prologue.stage(p) == Prologue.MEETING, "Wenna arrives: stage " + Prologue.stage(p));
+    var mentor = Prologue.state(p).mentor;
+    check(mentor != null && mentor.isAlive() && mentor.entityTags().contains(Prologue.MENTOR), "the warden stands there");
+    check(Guidance.compute(p) != null && Guidance.compute(p).key().startsWith("prologue."), "the guide points at the prologue");
+    Prologue.tick(p, now + 260);
+    answer(p, ".o2");
+    SceneTalk.SESSIONS.clear();
+    check(Prologue.seen(p, "pro_1"), "the first words are heard");
+    Prologue.tick(p, now + 270);
+    check(Prologue.stage(p) == Prologue.HUNT && Trials.running(p), "the first hunt rises");
+    slay(test, p);
+    check(Trials.won(p, "prologue"), "the Unremembered fall");
+    Prologue.tick(p, now + 280);
+    check(Prologue.stage(p) == Prologue.CHOICE, "then the choice");
+    Prologue.tick(p, now + 1000);
+    answer(p, ".o1");
+    answer(p, ".o1");
+    SceneTalk.SESSIONS.clear();
+    check(Prologue.seen(p, "pro_2"), "she explains");
+    Prologue.tick(p, now + 1010);
+    answer(p, ".o1");
+    SceneTalk.SESSIONS.clear();
+    check(book(p).flags.contains("prologue_vampire"), "the blood is chosen");
+    check(Quests.count(p, "noctis:calice") == 1, "and the chalice is in the hand");
+    Prologue.tick(p, now + 1020);
+    check(Prologue.stage(p) == Prologue.DONE && !mentor.isAlive(), "she leaves");
+    var next = Guidance.compute(p);
+    check(next != null && next.key().equals("take.vampire"), "the guide says to use the chalice");
+    Noctis.put(p, "path", 1);
+    check(Guidance.compute(p).key().startsWith("first_light."), "a pact starts the first thread");
+    // "none yet": she goes, and the guide asks for a relic
+    var shy = player(test, 1, 0);
+    Prologue.begin(shy);
+    Noctis.put(shy, Prologue.STAGE, Prologue.CHOICE);
+    Quests.book(Quests.server(shy), shy).seen.add("pro_3");
+    Prologue.tick(shy, now);
+    Prologue.tick(shy, now + 10);
+    check(Prologue.stage(shy) == Prologue.DONE && Guidance.compute(shy).key().equals("take.any"), "declining ends it");
+    // a player who already has a pact is never stopped on the road
+    var sworn = player(test, 20, 2);
+    Noctis.put(sworn, Prologue.STAGE, Prologue.WAITING);
+    Prologue.tick(sworn, now);
+    check(Prologue.stage(sworn) == Prologue.DONE, "no prologue for the sworn");
+    Prologue.STATES.clear();
+  }
+
+  // ------------------------------------------------------------------ the guide
+
+  static void guidance(GameTestHelper test) {
+    var p = player(test, 60, 1);
+    var n = Guidance.refresh(p);
+    check(n != null && n.key().equals("first_light.vow"), "the Vow is next: " + (n == null ? "nothing" : n.key()));
+    var state = Guidance.decorate(p, AtlasNet.State.none());
+    check(state.follows().contains(Guidance.ID) && state.quests().stream().anyMatch(q -> q.id().equals(Guidance.ID)), "the Atlas carries the guide");
+    check(Journals.tracker(p).shown(), "and the HUD line shows it when nothing is pinned");
+    Guidance.toggle(p);
+    check(!Guidance.decorate(p, AtlasNet.State.none()).follows().contains(Guidance.ID) && !Journals.tracker(p).shown(), "the follow key puts it away");
+    Guidance.toggle(p);
+    check(Story.chapters(p).stream().anyMatch(c -> c.lines().stream().anyMatch(l -> DialogueTest.key(l).equals(DialogueTest.key(T.tr("Where: %s", ""))))), "the Journal says where");
+    var realm = player(test, 10, 1);
+    set(realm, "w_shard_limiar");
+    check(Guidance.level("realm:gehena@55") == 55 && Guidance.place("realm:gehena@55").equals("realm:gehena"), "a step may ask for a Blood Level");
+    for (var t : Story.threads()) for (var st : t.steps()) check(!st.where().isBlank(), "a place for " + t.id() + "." + st.id());
+    check(Guidance.compass(0, -10).equals("north") && Guidance.compass(10, 0).equals("east") && Guidance.compass(-10, 10).equals("southwest"), "the winds");
+  }
+
+  // ------------------------------------------------------------------ the two realms
+
+  static void realms(GameTestHelper test) {
+    var p = player(test, 60, 1);
+    set(p, "w_shard_limiar", "w_shard_gehena", "w_word_known");
+    check(offers(p, "lim_1") && !offers(p, "lim_2"), "the Drowned Names begin");
+    play(p, "lim_1", ".o1");
+    check(!offers(p, "lim_1b"), "no glass, no scene");
+    p.getInventory().add(new net.minecraft.world.item.ItemStack(Items.AMETHYST_SHARD, 4));
+    check(offers(p, "lim_1b"), "the glass is carried");
+    play(p, "lim_1b", ".o1");
+    check(book(p).flags.contains("lim_glass") && Quests.count(p, "minecraft:amethyst_shard") == 0, "and given");
+    play(p, "lim_2", ".o1");
+    check(Noctis.data(p).getStringOr(Trials.PENDING, "").equals("lim_vigil") && !Trials.running(p), "the vigil waits for the Limiar");
+    Trials.start(p, Trials.all().get("lim_vigil"), p.blockPosition());
+    slay(test, p);
+    check(Trials.won(p, "lim_vigil"), "the ford is held");
+    play(p, "lim_3", ".o1");
+    play(p, "lim_4", ".o2");
+    check(book(p).flags.contains("lim_refused") && !offers(p, "lim_5"), "the toll is settled, her voice is not heard yet");
+    set(p, "w_testimony_heard");
+    check(offers(p, "lim_5"), "then the last question");
+    play(p, "lim_5", ".o1");
+    check(step(p, "last_crossing") == 7, "the Drowned Names end: " + step(p, "last_crossing"));
+    // Gehena
+    check(offers(p, "cradle_1"), "the Cradle opens");
+    play(p, "cradle_1", ".o2");
+    play(p, "crd_2", ".o1");
+    check(book(p).flags.contains("crd_found"), "the forged name is found");
+    play(p, "crd_3", ".o1");
+    Trials.start(p, Trials.all().get("crd_collectors"), p.blockPosition());
+    slay(test, p);
+    check(Trials.won(p, "crd_collectors"), "the road is held");
+    p.getInventory().add(new net.minecraft.world.item.ItemStack(Items.GOLDEN_APPLE));
+    play(p, "crd_4", ".o1");
+    play(p, "crd_5", ".o1");
+    play(p, "crd_6", ".o1");
+    check(step(p, "cradle") == 6, "the Donor's Paper ends: " + step(p, "cradle"));
+    check(Story.chronicle(p).get(DataComponents.WRITTEN_BOOK_CONTENT).pages().toString().contains("noctis.story.chron.crd_burned"), "and the Chronicle tells it");
+    Trials.stop(p);
+    Noctis.data(p).remove(Trials.PENDING);
+  }
+
+  // ------------------------------------------------------------------ the echoes
+
+  static void echoes(GameTestHelper test) {
+    var p = player(test, 30, 1);
+    check(Echoes.regard(p, 2) == 0 && Echoes.remark(p, 2, new java.util.Random(1)) == null, "nothing to remember yet");
+    int good = 0;
+    for (var e : Story.echoes()) if (e.owner().equals("dawn") && e.valence() > 0 && good < 3) {
+      set(p, e.flag());
+      good++;
+    }
+    check(good > 0 && Echoes.regard(p, 2) == good && Echoes.remark(p, 2, new java.util.Random(1)) != null, "the Order remembers");
+    check(Story.echoes().size() >= 200, "two hundred choices have an echo: " + Story.echoes().size());
   }
 
   // ------------------------------------------------------------------ bounds

@@ -73,7 +73,7 @@ SCENES.append(S('lysenne_post', 'lysenne', {
         O(t("I took no pleasure in it.", "Não tive prazer nenhum."), 'absolve', do=['flag:lysenne_absolved', 'conscience:-2', 'esteem:vesper:+12', 'rumour:player_mercy']),
     ]),
     'liked': N(t("Then you are mine after all, and I need leave no other heir. Take the heart. It will not beat for anyone who is sorry.",
-                 "Então você é dos meus, afinal, e não preciso deixar outro herdeiro. Leve o coração. Ele não bate para quem se arrepende."), end=True),
+                 "Então você pertence aos meus, afinal, e não preciso deixar outro herdeiro. Leve o coração. Ele não bate para quem se arrepende."), end=True),
     'absolve': N(t("The last name is her own, and it takes her two tries to say it. After that there is a habit folded on the dais with nobody in it, and a smell of figs.",
                    "O último nome é o dela, e ela precisa de duas tentativas para dizê-lo. Depois há um hábito dobrado sobre o estrado, sem ninguém dentro, e um cheiro de figo."), end=True, speaker='narrator'),
     'refuse': N(t("Quite right, I should not have given it either. Will you do one smaller thing, then, which costs no forgiveness at all?",
@@ -172,7 +172,7 @@ SCENES.append(S('skoll_leave', 'skoll', {
 
 SCENES.append(S('morrow_pre', 'morrow', {
     'start': N(t("Oh, you are so tired. I can see all of it on you, every night you lay awake listening at the door, and I can make a morning that does not end; nothing will ever come out of the dark again because there will be no dark. Would you like that?",
-                 "Ah, você está tão cansado. Vejo tudo em você, cada noite em claro escutando atrás da porta, e posso fazer uma manhã que não acaba; nada nunca mais vai sair do escuro porque não haverá escuro. Você gostaria?"), [
+                 "Ah, quanto cansaço. Vejo tudo em você, cada noite em claro escutando atrás da porta, e posso fazer uma manhã que não acaba; nada nunca mais vai sair do escuro porque não haverá escuro. Você gostaria?"), [
         O(t("And when do the children sleep?", "E quando é que as crianças dormem?"), 'sleep'),
         O(t("Yes. God help me, yes.", "Gostaria. Deus me perdoe, gostaria."), 'yes', do=['flag:morrow_accepted_light', 'conscience:+1'], weight='major'),
         O(t("Aldric knelt to you for thirty-one years, and doubted.", "Aldric se ajoelhou ao senhor por trinta e um anos, e duvidava."), 'aldric', if_=['flag:aldric_read_name'], show=True,
@@ -190,7 +190,7 @@ SCENES.append(S('morrow_pre', 'morrow', {
         O(t("Nothing. Finish his work.", "Nada. Termine o trabalho dele."), 'yes', do=['flag:morrow_accepted_light']),
     ]),
     'yes': N(t("Then hold still, beloved. It begins with you, and it will not hurt for very long.",
-               "Então fique quieto, meu querido. Começa por você, e não vai doer por muito tempo."), end=True),
+               "Então fique quieto, meu bem. Começa por você, e não vai doer por muito tempo."), end=True),
     'refuse': N(t("Then you are a part of the dark, and I am so sorry. I am going to love you until there is nothing left.",
                   "Então você é parte do escuro, e eu sinto tanto. Vou amar você até não sobrar nada."), end=True),
 }, tags=['faction:dawn', 'boss:morrow', 'phase:pre', 'kind:boss', 'trigger:boss_pre']))

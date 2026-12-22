@@ -14,6 +14,27 @@
   },
   {
    "t": "h",
+   "text": "The night the lamp breaks"
+  },
+  {
+   "t": "p",
+   "text": "About a minute into your first night (or after a few minutes by day) a bell rings where there is no bell, and a lamp-warden called Wenna Sallow comes for you. Fight beside her, then hear her out: she can hand you one of the three relics. You may refuse and craft one later."
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "`/noctis prologue skip` ends it at once."
+  },
+  {
+   "t": "h",
+   "text": "Following the story"
+  },
+  {
+   "t": "p",
+   "text": "The next step of the story is written in the Journal (`N`) with the place where it happens, and marked on the compass and the map as **the guide**. It follows your pact from the first vow to the Fourteenth Chair. Use the follow key or the map list to put it away or bring it back."
+  },
+  {
+   "t": "h",
    "text": "What to do"
   },
   {

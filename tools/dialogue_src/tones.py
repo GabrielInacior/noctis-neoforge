@@ -26,7 +26,7 @@ TONES = {
             ('Walk softly, {player}. The house has long ears and short patience.', 'Ande com cuidado, {player}. A casa tem ouvidos longos e paciência curta.'),
             ('There is talk. There is always talk. Yours is the kind that ends with a knife.', 'Há rumores. Sempre há. O seu é do tipo que termina em faca.'),
             ('I would not stand there, {player}. Not for any reason of mine.', 'Eu não ficaria aí, {player}. E não por motivo meu.'),
-            ('You are tolerated, {player}. Let us not confuse that with welcome.', 'Você é tolerado, {player}. Não confunda isso com boas-vindas.'),
+            ('You are tolerated, {player}. Let us not confuse that with welcome.', 'Toleramos você, {player}. Não confunda isso com boas-vindas.'),
         ],
         'hostile': [
             ('You have the nerve to knock. How quaint.', 'Tem a audácia de bater à porta. Que pitoresco.'),
@@ -80,7 +80,7 @@ TONES = {
         ],
         'hostile': [
             ('Down wind, outsider. Now.', 'Fique a favor do vento, forasteiro. Agora.'),
-            ('You are not wanted here, {player}. Take your stink elsewhere.', 'Você não é bem-vindo aqui, {player}. Leve o seu fedor para outro lugar.'),
+            ('You are not wanted here, {player}. Take your stink elsewhere.', 'Não há boas-vindas para você aqui, {player}. Leve o seu fedor para outro lugar.'),
             ('Show your throat or show your back. I am tired of your face.', 'Mostre a garganta ou mostre as costas. Estou cansado da sua cara.'),
             ('I do not talk to your kind. I bite them.', 'Eu não converso com a sua laia. Eu mordo.'),
         ],

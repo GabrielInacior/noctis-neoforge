@@ -4,7 +4,7 @@ from dialogue_lib import S, N, O, T
 SCENES = []
 
 # ------------------------------------------------------------------ Vampires: an audience with the Prince
-SCENES.append(S('audience_prince', 'giver', {
+SCENES.append(S('audience_prince', 'seraphine', {
     'start': N(T(('The Prince receives you, {player}, which is a courtesy. The court is watching, which is not. Do you come to ask, to offer, or to answer?',
                   'O Príncipe o recebe, {player}, o que é uma cortesia. A corte está observando, o que não é. Você vem pedir, oferecer ou responder?')), [
         O(T(('To offer my service.', 'Para oferecer meus serviços.')), 'serve', do=['esteem:+2'], weight='major'),
@@ -49,12 +49,12 @@ SCENES.append(S('audience_prince', 'giver', {
                      'Sentar no trono do Príncipe é um insulto que toda a corte vai lembrar. Isso não pode ser desfeito.'))),
     ]),
     'sat': N(T(('...Remarkable. Remarkable. Get up, {player}, before I forget I am amused.', '...Notável. Notável. Levante-se, {player}, antes que eu esqueça que estou me divertindo.')), end=True),
-}, tags=['audience', 'vampire']))
+}, tags=['kind:story', 'trigger:story', 'wired:story', 'audience', 'char:seraphine', 'faction:vesper', 'where:town', 'needs:pact:vampire', 'needs:level>=12']))
 
 # ------------------------------------------------------------------ Werewolves: the moot
-SCENES.append(S('pack_moot', 'giver', {
+SCENES.append(S('pack_moot', 'sigrun', {
     'start': N(T(('The pack gathers at the stone circle. There is a stranger among the young, and the old ones are not agreed on whether to bite him or feed him. Speak, {player}.',
-                  'A matilha se reúne no círculo de pedras. Há um forasteiro entre os jovens, e os velhos não concordam se devem mordê-lo ou alimentá-lo. Fale, {player}.')), [
+                  'A matilha se reúne no círculo de pedras. Há gente de fora entre os jovens, e os velhos não concordam se é para morder ou dar de comer. Fale, {player}.')), [
         O(T(('He is a guest. I vouch for him.', 'Ele é um hóspede. Eu garanto por ele.')), 'vouch', do=['flag:vouched_stranger', 'esteem:+2'], weight='major'),
         O(T(('Send him away, quietly.', 'Mande-o embora, sem alarde.')), 'away', do=['conscience:+1']),
         O(T(('Let the young decide.', 'Deixe os jovens decidirem.')), 'young', do=['ripple:5d:young_remember'], weight='major'),
@@ -69,13 +69,13 @@ SCENES.append(S('pack_moot', 'giver', {
     'away': N(T(('Quietly. Yes. The forest keeps its own counsel. He will be at the edge of our land by dawn, and he will keep walking.',
                  'Sem alarde. Sim. A floresta guarda os próprios segredos. Ele estará na beira das nossas terras ao amanhecer, e vai continuar andando.')), end=True),
     'young': N(T(('The young. They will bite him, laugh, and then argue about it for a season. It is as good a way as any to find out what a stranger is.',
-                  'Os jovens. Vão mordê-lo, rir, e depois discutir por uma estação. É uma forma tão boa quanto qualquer de descobrir o que um forasteiro é.')), end=True),
+                  'Os jovens. Vão dar uma mordida, rir, e depois discutir por uma estação. É uma forma tão boa quanto qualquer de descobrir o que alguém de fora é.')), end=True),
     'break': N(T(('Then the circle is closed. We will not speak of it, and we will not forget it.', 'Então o círculo se fecha. Não falaremos disso, e não esqueceremos.')), end=True),
-}, tags=['moot', 'werewolf']))
+}, tags=['kind:story', 'trigger:story', 'wired:story', 'moot', 'char:sigrun', 'faction:frostfang', 'where:town', 'needs:pact:werewolf', 'needs:level>=12']))
 
 # ------------------------------------------------------------------ Hunters: the chapter oath
-SCENES.append(S('chapter_oath', 'giver', {
-    'start': N(T(('The chapter requires a vow, {player}. Not of loyalty, since loyalty is for the living. A vow of method. Tell me what you hold to when you hold a stake and a trembling hand.',
+SCENES.append(S('chapter_oath', 'helena', {
+    'start': N(T(('The chapter requires a vow of method from you, {player}. Loyalty is for the living. What do you hold to when you hold a stake and your hand trembles?',
                   'O capítulo exige um voto, {player}. Não de lealdade, porque lealdade é para os vivos. Um voto de método. Diga a que você se agarra quando segura uma estaca e a mão está tremendo.')), [
         O(T(('The creed. Everything by the creed.', 'O credo. Tudo pelo credo.')), 'creed', do=['flag:oath_creed', 'conscience:+1'], weight='major'),
         O(T(('Mercy where it is deserved.', 'Misericórdia onde for merecida.')), 'mercy', do=['flag:oath_mercy', 'conscience:-1'], weight='major'),
@@ -92,26 +92,26 @@ SCENES.append(S('chapter_oath', 'giver', {
                     'Resultados. Não vou dizer que está errado. Vou dizer que enterrei mais homens que preferiam resultados do que homens que preferiam o credo.')), end=True),
     'none': N(T(('Then you are a hunter in name and a mercenary in practice. We will pay you, and we will watch you.',
                  'Então você é caçador no nome e mercenário na prática. Vamos pagar você, e vamos vigiá-lo.')), end=True),
-}, tags=['oath', 'hunter']))
+}, tags=['kind:story', 'trigger:story', 'wired:story', 'char:helena', 'faction:dawn', 'where:town', 'needs:pact:hunter', 'needs:level>=12']))
 
 # ------------------------------------------------------------------ The stake: a mercy at the end of a hunt
-SCENES.append(S('mercy_at_the_stake', 'npc', {
-    'start': N(T(('{nemesis} is on its knees, bleeding, and it looks at you the way they all do. It says nothing. Behind you, the {faction} waits for the stroke. What do you do?',
-                  '{nemesis} está de joelhos, sangrando, e olha para você como todos olham. Não diz nada. Atrás de você, {faction} aguarda o golpe. O que você faz?')), [
-        O(T(('End it.', 'Acabar com isso.')), 'end_it', do=['conscience:+1'], weight='major'),
-        O(T(('Spare it.', 'Poupar.')), 'spare', do=['conscience:-1', 'flag:spared_nemesis', 'ripple:6d:nemesis_returns'], weight='defining',
-          confirm=T(('A spared enemy remembers. It may repay the mercy, or the humiliation. This cannot be undone.',
-                     'Um inimigo poupado lembra. Pode retribuir a misericórdia, ou a humilhação. Isso não pode ser desfeito.'))),
-        O(T(('Bind it. We will take it alive.', 'Amarrar. Vamos levá-lo vivo.')), 'bind', if_=['knowledge:nemesis>=1'], show=True,
-          why=T(('[Know it] you need to know it before you can hold it', '[Conhecer] você precisa conhecê-lo antes de prendê-lo')), do=['flag:captured_nemesis', 'ripple:3d:nemesis_returns'], weight='major'),
-        O(T(('[Interrogate] Make it talk.', '[Interrogar] Fazer falar.')), 'talk', if_=['art:dominate'], show=True,
-          why=T(('[Dominate] you need the art', '[Dominar] você precisa da arte')), do=['conscience:+1', 'flag:interrogated_nemesis', 'rumour:nemesis_secrets'], weight='major'),
-    ]),
-    'end_it': N(T(('A clean stroke. It does not struggle. The {faction} lowers its head, and the field is quiet.', 'Um golpe limpo. Não resiste. {faction} abaixa a cabeça, e o campo fica em silêncio.')), end=True),
-    'spare': N(T(('It looks up, surprised, then ashamed, then something that is neither. You will not know what it does with the mercy. Not today.',
-                  'Ergue os olhos, surpreso, depois envergonhado, depois algo que não é nenhum dos dois. Você não vai saber o que ele faz com a misericórdia. Hoje não.')), end=True),
-    'bind': N(T(('Alive. Then it will talk, or it will rot. The {faction} will want to question it, and so will others.',
-                 'Vivo. Então vai falar, ou apodrecer. {faction} vai querer interrogá-lo, e outros também.')), end=True),
-    'talk': N(T(('It tells you what it did not tell its own. Not out of love. Out of fear of what you are. You walk away knowing a secret that will cost someone dearly.',
-                 'Conta o que não contou aos seus. Não por amor. Por medo do que você é. Você vai embora sabendo um segredo que custará caro a alguém.')), end=True),
-}, tags=['nemesis', 'mercy']))
+
+
+# Gated choices: every scene shows at least one locked reply (docs/DIALOGUE.md). Appended, so option numbers above never move.
+from dialogue_lib import N as _N, O as _O, T as _T  # noqa: E402
+
+
+def _gate(sid, node, text, go, cond, why, do=(), weight='minor', reply=None, leave=None):
+    nodes = next(s for s in SCENES if s['id'] == sid)['nodes']
+    if leave:  # the node was an ending: it now waits for a last word
+        nodes[node]['end'] = False
+        nodes[node]['options'].append(_O(_T(leave), 'end'))
+    if reply:
+        nodes[go] = _N(_T(reply), end=True)
+    nodes[node]['options'].append(_O(_T(text), go, if_=[cond], do=list(do), weight=weight, show=True, why=_T(why)))
+
+
+_gate('chapter_oath', 'none', ('I swear nothing, but count the ones I spared.', 'Não juro nada, mas conte quem eu poupei.'),
+      'counted', 'conscience<=-1', ('[Conscience] nothing you have done vouches for you', '[Consciência] nada do que você fez fala por você'),
+      reply=('I have counted. It is why the offer of a chair still stands, brother in all but the word.', 'Já contei. Por isso a cadeira continua à sua disposição, na Ordem em tudo menos na palavra.'),
+      leave=('[Leave.]', '[Sair.]'))

@@ -48,6 +48,10 @@
     }
    ]
   },
+  "hush": {
+   "end": true,
+   "line": "noctis.dlg.w_hallam_2.hush"
+  },
   "m2": {
    "line": "noctis.dlg.w_hallam_2.m2",
    "options": [
@@ -100,6 +104,15 @@
     {
      "go": "m2",
      "text": "noctis.dlg.w_hallam_2.start.o3"
+    },
+    {
+     "go": "c2",
+     "if": [
+      "item:minecraft:paper*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.w_hallam_2.start.o4",
+     "why": "noctis.dlg.w_hallam_2.start.o4.why"
     }
    ]
   },
@@ -113,6 +126,13 @@
      "go": "out",
      "text": "noctis.dlg.w_hallam_2.true.o1",
      "weight": "major"
+    },
+    {
+     "do": [
+      "flag:w_name_true"
+     ],
+     "go": "hush",
+     "text": "noctis.dlg.w_hallam_2.true.o2"
     }
    ]
   }
