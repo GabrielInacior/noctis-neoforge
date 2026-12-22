@@ -21,6 +21,7 @@
     "recipes": [
       "noctis:salon/thorn_bookcase",
       "noctis:salon/thorn_greenhouse_case",
+      "noctis:salon/thorn_hanging_sign",
       "noctis:salon/thorn_library_wall",
       "noctis:salon/thorn_market_stall",
       "noctis:salon/thorn_reading_lectern",

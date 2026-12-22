@@ -19,6 +19,7 @@
   ],
   "rewards": {
     "recipes": [
+      "noctis:ascendant_temper_core",
       "noctis:smithing/ascendant_upgrade_template_duplicate"
     ]
   }
