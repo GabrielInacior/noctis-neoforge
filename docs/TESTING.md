@@ -2059,3 +2059,14 @@ For a person, in game (none observed yet):
 - [ ] Temper a sword and a chestplate on an anvil; enchantments kept; sockets accept runes.
 - [ ] Kill a Nemesis; click a graft line; clan members hit harder.
 - [ ] Two players on a dedicated server: verbs, trials and grafts never cross players.
+## Attacks on towns (22/12/2026, branch wt/raids)
+
+Automated: `AssaultTest` (arrival repro, gates, choices, four outcomes, recovery, prisoners, live fight, block safety, a year on three seeds). By a person:
+
+- [ ] New world: visit towns by day and night for several days; nobody is attacked.
+- [ ] Past day 12, wait near a town (or speed time) for an ultimatum: the cause, the days left and the five buttons read well; `/noctis siege` repeats them.
+- [ ] Click each choice in its right and wrong place; sabotage and pay say what happened.
+- [ ] Stay in the town through the assault on each side: waves, guards, no hunting by your own side, the report and the silver.
+- [ ] Ignore one: the report arrives later, the town is changed (banner, burnt or occupied, prices), prisoners can be freed at the raiders' home, and the town recovers over days.
+- [ ] Leave in the middle of a fight, and quit and reload during one: no stray attackers remain.
+- [ ] With a claim mod or `mobGriefing false` and `raidGriefing true`: nothing protected is broken.

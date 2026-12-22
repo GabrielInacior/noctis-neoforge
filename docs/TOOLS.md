@@ -18,6 +18,7 @@
 - `python tools/prog_pt.py` writes the pt_br lines of the Path screen and its messages (the English text is the key, as in `atlas_pt.py`) and the Controls entry in all nine languages; run `tools/i18n.py` first.
 - `python tools/prog_sim.py` prints the calibration tables (every doctrine option against no doctrine per build, the 27 sets, the Paragon and resonance ceilings, Torment I to X); `--check` exits 1 on a problem, and `might_sim.py --check` runs it too.
 - `python tools/rpg_sim.py --depth` prints the 30 hour audit (hour by hour, dead zones, shared nodes, dominated builds, the three pacts, gear tiers); `--layer` includes the layer, `--depth-report` rewrites the generated block of docs/PROGRESSION.md.
+- Attacks on towns: `runGameTestServer -PnoctisRaidOnly` (only `AssaultTest`, with the year-long frequency report); captures with `runClient -PnoctisPreview -PnoctisShowcase=raids` (`RaidShowcase.java`, never in the JAR); Portuguese: `python tools/i18n_raids_pt.py`.
 - Preview scene: `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=path` (the Path screen, a level 100 and a level 55 character, GUI scales 1 to 3). Shots in `run/screenshots/showcase_path_*.png`.
 
 ## Story tools (22/12/2026, branch wt/story2)

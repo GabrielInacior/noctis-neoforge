@@ -35,7 +35,7 @@
   },
   {
    "t": "p",
-   "text": "It is staged: the host **musters** for a day, **marches** along the road (it can be ambushed, or its supplies cut), **besieges** the town while the town starves and the defenders thin, and in the end **storms** it, or gives up. Allies of the town may send a **relief column**. A faction that is down to its last two towns is never besieged: it kneels instead."
+   "text": "It is staged and announced (see [[town_attacks|attacks on towns]]): first an **ultimatum**, then the host **musters** for a day, **marches** along the road (it can be ambushed, or its supplies cut), **besieges** the town while the town starves and the defenders thin, and in the end **storms** it, or gives up. Allies of the town may send a **relief column**. A faction that is down to its last two towns is never besieged: it kneels instead."
   },
   {
    "t": "h",

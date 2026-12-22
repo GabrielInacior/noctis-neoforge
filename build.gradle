@@ -95,6 +95,7 @@ neoForge {
             if (project.hasProperty('noctisRealmOnly')) systemProperty 'noctis.realmonly', 'true'
             if (project.hasProperty('noctisPlacesOnly')) systemProperty 'noctis.placesonly', 'true'
             if (project.hasProperty('noctisSpellOnly')) systemProperty 'noctis.spellonly', 'true'
+            if (project.hasProperty('noctisRaidOnly')) systemProperty 'noctis.raidonly', 'true'
             if (project.hasProperty('noctisSimDays')) systemProperty 'noctis.simdays', project.property('noctisSimDays')
             if (project.hasProperty('noctisSimSeed')) systemProperty 'noctis.simseed', project.property('noctisSimSeed')
             if (project.hasProperty('noctisSimOut')) systemProperty 'noctis.simout', project.property('noctisSimOut')
