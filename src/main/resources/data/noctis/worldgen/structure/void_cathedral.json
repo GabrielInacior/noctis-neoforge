@@ -19,6 +19,8 @@
     "layer": 0,
     "depth": 32,
     "fallback": "minecraft:end_stone",
-    "anchor": true
+    "anchor": true,
+    "door": 31,
+    "bridge": true
   }
 }

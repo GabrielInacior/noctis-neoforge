@@ -56,6 +56,27 @@ Status: implemented, captured in the preview client at several sizes; **not yet 
 - Common config `titleScene` (default true) restores the Minecraft panorama and logo. "Hide Lightning Flashes" in Accessibility stops the lightning.
 - Access transformer added: `TitleScreen.logoRenderer` and `TitleScreen.splash`.
 - Music unchanged: the title already plays `music.menu` (config `menuMusic`, Music slider).
+## Structures on real ground, second round (22/12/2026, branch wt/ground)
+
+Status: implemented; **measured** with the headless probe, mostly on seed 26012026; **not tested in survival play**. Only newly generated chunks change. Details in [docs/GENERATION.md](docs/GENERATION.md) "Second round".
+
+- Vesper Town and Vesper Castle moved to their own set (`vesper_dominion`) and more dark biomes; `dominions` spacing 83 to 56. Locate now succeeds for them, Frostfang Lodge, Dawn Bastion and Bjornheim Steading on seeds 26012026, 777 and 31337.
+- Nether and End buildings get a forecourt at their walking level (the netherrack in yards and rooms is taken out) and the End ones a causeway to land.
+- Astral Observatory: lower (absolute 42) and only generated where its dome door faces land.
+- Neighbouring chunks' trees are swept out of rooms (`GroundClean`).
+- Deep dungeon tiles beyond the walls now get their piers (the voids under Werewolf Den, Glacial Catacombs and Silver Mine).
+- Banks are broken into spurs and gullies, with rock outcrops and plants.
+- Fixed: the previous merge commit had left conflict markers in this file.
+
+## Structures on real ground (22/12/2026, branch wt/ground)
+
+Status: implemented, measured with a headless worldgen probe and looked at in preview screenshots; **not tested in survival play**. Details: [docs/GENERATION.md](docs/GENERATION.md) "Real-terrain pass". Only newly generated chunks change.
+
+- Castles, cathedrals, camps and villages rest on the ground: support under every built column, natural embankments, lake sites floored at the water line, no trees or hills left inside rooms.
+- The Gallows Fort places all its tiles again (18 of 18), and the Blood Citadel, Bone Basilica and Cinder Forge regain the tiles that were silently dropped.
+- Nether and End structures got piers and crags instead of hanging over lava or the void; the Bone Basilica stands higher.
+- Lanterns at head height were raised or recessed.
+- New tools: `ground_probe.py`, `repair_jigsaws.py`, `fix_lamps.py`; preview scene `ground`. Map models rebaked.
 
 ## Fewer keys, one gate for menus (22/12/2026, branch wt/ui3)
 

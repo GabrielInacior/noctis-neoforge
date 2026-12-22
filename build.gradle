@@ -89,6 +89,7 @@ neoForge {
                 if (project.hasProperty('noctisProbePer')) systemProperty 'noctis.probe.per', project.property('noctisProbePer')
                 if (project.hasProperty('noctisProbeIds')) systemProperty 'noctis.probe.ids', project.property('noctisProbeIds')
                 if (project.hasProperty('noctisProbeRadius')) systemProperty 'noctis.probe.radius', project.property('noctisProbeRadius')
+                if (project.hasProperty('noctisProbeLocate')) systemProperty 'noctis.probe.locate', 'true'
                 jvmArgument '-Xmx5G'
             }
         }

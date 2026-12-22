@@ -1,5 +1,7 @@
 package br.noctis;
 
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.block.Mirror;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -65,7 +67,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *
  * <p>{@code anchor: true} is for structures at an absolute height (Nether, End): nothing is surveyed, moved or carved; the columns at the
  * bottom of the structure get a pier down to whatever is solid (through air or the lava sea), and over the End void an inverted crag of
- * {@code fallback} that is deepest in the middle, so the building stands on a torn-off island instead of hanging as a flat slab.
+ * {@code fallback} that is deepest in the middle, so the building stands on a torn-off island instead of hanging as a flat slab. With
+ * {@code door} set, a forecourt is cleared and paved round the walls at the walking level (netherrack and lava would otherwise wall the
+ * doors shut), and with {@code bridge} a causeway runs from it to the nearest land, so an island structure can be walked into.
  *
  * <p>JSON: the jigsaw fields at the top level plus {@code "ground": {layer, max_fill, max_cut, max_wet, pad, depth, quantile, fallback}}.
  * {@code dry} (default false) refuses a start whose chunk centre, or any of four points 11 blocks from it, has a liquid column over the ground
@@ -73,7 +77,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * low-lying share of the rest. {@code layer} is the template layer that replaces the top block of the ground (the template's G + 1, equal to minus the start height).
  */
 final class Grounded extends Structure {
-  record Rules(int layer, int maxFill, int maxCut, int maxWet, int pad, int depth, float quantile, String fallback, boolean dry, boolean anchor) {
+  record Rules(int layer, int maxFill, int maxCut, int maxWet, int pad, int depth, float quantile, String fallback, boolean dry, boolean anchor, int door, boolean bridge, java.util.List<Integer> gate) {
     static final Codec<Rules> CODEC =
         RecordCodecBuilder.create(
             i ->
@@ -87,7 +91,13 @@ final class Grounded extends Structure {
                         Codec.FLOAT.optionalFieldOf("quantile", 0.5f).forGetter(Rules::quantile),
                         Codec.STRING.optionalFieldOf("fallback", "minecraft:stone_bricks").forGetter(Rules::fallback),
                         Codec.BOOL.optionalFieldOf("dry", false).forGetter(Rules::dry),
-                        Codec.BOOL.optionalFieldOf("anchor", false).forGetter(Rules::anchor))
+                        Codec.BOOL.optionalFieldOf("anchor", false).forGetter(Rules::anchor),
+                        // anchored only: the walking level inside (template layers above the start piece's bottom); 0 = no forecourt
+                        Codec.INT.optionalFieldOf("door", 0).forGetter(Rules::door),
+                        // anchored only: a causeway from the forecourt to the nearest island (the End)
+                        Codec.BOOL.optionalFieldOf("bridge", false).forGetter(Rules::bridge),
+                        // [x, z, dx, dz] in the start template: where the causeway leaves the building, when the outermost wall is not the way in
+                        Codec.INT.listOf().optionalFieldOf("gate", java.util.List.of()).forGetter(Rules::gate))
                     .apply(i, Rules::new));
   }
 
@@ -200,16 +210,16 @@ final class Grounded extends Structure {
     BoundingBox all = builder.getBoundingBox();
     if (all.maxY() >= context.heightAccessor().getMaxY() - 2 || all.minY() <= context.heightAccessor().getMinY() + 2) return Optional.empty();
     // The embankment reaches as far as the drop it has to cover (one and a half blocks down per block out), within reason.
-    int pad = Math.min(MAX_PAD, Math.max(rules.pad(), (int) Math.ceil(s.fillP90() / APRON_SLOPE) + TERRACE + 2));
+    int pad = Math.min(MAX_PAD, Math.max(rules.pad(), (int) Math.ceil(s.fillP90() / APRON_SLOPE) + TERRACE + 4)); // + 4: the bent slope needs room
     BoundingBox zone =
         new BoundingBox(foot.x0 - pad, Math.max(context.heightAccessor().getMinY(), s.floorY() - rules.depth() - rules.layer()), foot.z0 - pad,
             foot.x0 + foot.w - 1 + pad, Math.min(context.heightAccessor().getMaxY(), all.maxY()), foot.z0 + foot.d - 1 + pad);
     int[] low = new int[foot.low.length];
     for (int k = 0; k < low.length; k++) low[k] = foot.low[k] == Footprint.NONE ? Footprint.NONE : foot.low[k] + s.shift() - s.floorY();
     StructurePiecesBuilder out = new StructurePiecesBuilder();
-    out.addPiece(new GroundPiece(zone, false, s.floorY(), rules, pad, foot, low));
+    out.addPiece(new GroundPiece(zone, false, s.floorY(), rules, pad, foot, low, s.floorY(), new int[0]));
     for (StructurePiece p : builder.build().pieces()) out.addPiece(p);
-    out.addPiece(new GroundPiece(zone, true, s.floorY(), rules, pad, foot, low));
+    out.addPiece(new GroundPiece(zone, true, s.floorY(), rules, pad, foot, low, s.floorY(), new int[0]));
     return Optional.of(new GenerationStub(stub.get().position().above(s.shift()), Either.right(out)));
   }
 
@@ -221,12 +231,86 @@ final class Grounded extends Structure {
     int[] low = new int[foot.low.length];
     for (int k = 0; k < low.length; k++) low[k] = foot.low[k] == Footprint.NONE ? Footprint.NONE : foot.low[k] - floor0;
     BoundingBox all = builder.getBoundingBox();
-    BoundingBox zone = new BoundingBox(foot.x0, Math.max(context.heightAccessor().getMinY(), floor0 - rules.depth()), foot.z0,
-        foot.x0 + foot.w - 1, Math.min(context.heightAccessor().getMaxY(), all.maxY()), foot.z0 + foot.d - 1);
+    int pad = 0, walk = floor0;
+    boolean[] walls = foot.floor;
+    if (rules.door() > 0) {
+      pad = COURT;
+      walk = pieces.get(0).getBoundingBox().minY() + rules.door();
+      // the court follows the walls as they stand at the walking level, not at the bottom of the structure
+      Footprint at = Footprint.of(context.structureTemplateManager(), pieces, walk - 1);
+      walls = new boolean[foot.floor.length];
+      for (int x = 0; x < foot.w; x++)
+        for (int z = 0; z < foot.d; z++) {
+          int ax = x + foot.x0 - at.x0, az = z + foot.z0 - at.z0;
+          walls[x * foot.d + z] = ax >= 0 && az >= 0 && ax < at.w && az < at.d && at.floor[ax * at.d + az];
+        }
+    }
+    int[] way = new int[0];
+    if (rules.bridge() && rules.door() > 0) {
+      if (rules.gate().size() == 4 && pieces.get(0) instanceof PoolElementStructurePiece start) {
+        way = gate(context, start, rules.gate(), walk - 1);
+        if (way.length == 0) return Optional.empty(); // the only way in would face the void: not here
+      } else way = causeway(context, foot, walls, walk - 1);
+    }
+    int x0 = foot.x0 - pad, z0 = foot.z0 - pad, x1 = foot.x0 + foot.w - 1 + pad, z1 = foot.z0 + foot.d - 1 + pad;
+    if (way.length > 0) {
+      int ex = way[0] + way[2] * way[4], ez = way[1] + way[3] * way[4];
+      x0 = Math.min(x0, Math.min(way[0], ex) - 1);
+      z0 = Math.min(z0, Math.min(way[1], ez) - 1);
+      x1 = Math.max(x1, Math.max(way[0], ex) + 1);
+      z1 = Math.max(z1, Math.max(way[1], ez) + 1);
+    }
+    BoundingBox zone = new BoundingBox(x0, Math.max(context.heightAccessor().getMinY(), floor0 - rules.depth()), z0, x1, Math.min(context.heightAccessor().getMaxY(), all.maxY()), z1);
     StructurePiecesBuilder out = new StructurePiecesBuilder();
+    var support = new Footprint(foot.x0, foot.z0, foot.w, foot.d, foot.low, walls);
+    // first, take the realm's rock out of the yards and rooms: cells the template leaves unsaid would stay full of netherrack
+    if (pad > 0) out.addPiece(new GroundPiece(zone, false, floor0, rules, pad, support, low, walk, way));
     for (StructurePiece p : builder.build().pieces()) out.addPiece(p);
-    out.addPiece(new GroundPiece(zone, true, floor0, rules, 0, foot, low));
+    out.addPiece(new GroundPiece(zone, true, floor0, rules, pad, support, low, walk, way));
     return Optional.of(new GenerationStub(stub.position(), Either.right(out)));
+  }
+
+  static final int COURT = 4, CAUSEWAY = 56;
+
+  /** {x, z, dx, dz, length, end y}: the shortest straight stair from the edge of the court to land no steeper than one block a step, or empty. */
+  private int[] causeway(GenerationContext context, Footprint foot, boolean[] walls, int deck) {
+    var gen = context.chunkGenerator();
+    int[] best = new int[0];
+    for (int[] d : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}})
+      for (int off : new int[] {0, -12, 12, -28, 28}) {
+        // walk in from outside to the outermost wall on this line
+        int along = d[0] != 0 ? foot.w : foot.d, across = d[0] != 0 ? foot.d : foot.w;
+        int c = across / 2 + off;
+        if (c < 1 || c >= across - 1) continue;
+        int i = along - 1;
+        for (; i >= 0; i--) {
+          int a = d[0] + d[1] > 0 ? i : along - 1 - i;
+          if (walls[d[0] != 0 ? a * foot.d + c : c * foot.d + a]) break;
+        }
+        if (i < 0) continue;
+        int a = d[0] + d[1] > 0 ? i : along - 1 - i;
+        int x = foot.x0 + (d[0] != 0 ? a : c) + d[0] * (COURT - 1), z = foot.z0 + (d[0] != 0 ? c : a) + d[1] * (COURT - 1);
+        for (int k = 2; k <= CAUSEWAY && (best.length == 0 || k < best[4]); k += 2) {
+          int h = gen.getBaseHeight(x + d[0] * k, z + d[1] * k, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState()) - 1;
+          if (h > context.heightAccessor().getMinY() + 4 && Math.abs(h - deck) <= k) {
+            best = new int[] {x, z, d[0], d[1], k, h};
+            break;
+          }
+        }
+      }
+    return best;
+  }
+
+  /** The causeway from a named doorway of the start piece, straight out to the first land it can reach. */
+  private int[] gate(GenerationContext context, PoolElementStructurePiece start, java.util.List<Integer> gate, int deck) {
+    var turn = start.getRotation();
+    BlockPos from = StructureTemplate.transform(new BlockPos(gate.get(0), 0, gate.get(1)), Mirror.NONE, turn, BlockPos.ZERO).offset(start.getPosition());
+    BlockPos dir = StructureTemplate.transform(new BlockPos(gate.get(2), 0, gate.get(3)), Mirror.NONE, turn, BlockPos.ZERO);
+    for (int k = 2; k <= 2 * CAUSEWAY; k += 2) {
+      int h = context.chunkGenerator().getBaseHeight(from.getX() + dir.getX() * k, from.getZ() + dir.getZ() * k, Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState()) - 1;
+      if (h > context.heightAccessor().getMinY() + 4 && Math.abs(h - deck) <= k) return new int[] {from.getX(), from.getZ(), dir.getX(), dir.getZ(), k, h};
+    }
+    return new int[0];
   }
 
   /** The cost harness can switch the biome precheck off to measure what it saves (-PnoctisNoPre). */
@@ -365,14 +449,16 @@ final class Grounded extends Structure {
     static Footprint of(net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager templates, List<StructurePiece> pieces, int floor0) {
       Map<Long, int[]> columns = columns(templates, pieces, floor0);
       int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
+      boolean any = false;
       for (int[] c : columns.values()) {
-        if (c[3] == 0) continue;
+        any |= c[3] == 1;
+        // every column counts for the grid: deep tiles reach beyond the walls at floor level and need their piers too
         minX = Math.min(minX, c[0]);
         maxX = Math.max(maxX, c[0]);
         minZ = Math.min(minZ, c[1]);
         maxZ = Math.max(maxZ, c[1]);
       }
-      if (minX > maxX) return new Footprint(0, 0, 0, 0, new int[0], new boolean[0]);
+      if (!any) return new Footprint(0, 0, 0, 0, new int[0], new boolean[0]);
       int w = maxX - minX + 1, d = maxZ - minZ + 1;
       int[] low = new int[w * d];
       boolean[] floor = new boolean[w * d];
@@ -486,10 +572,13 @@ final class Grounded extends Structure {
     final int pad, depth;
     final String fallback;
     final boolean anchor;
+    /** Anchored with a door: the feet level of the forecourt, and the causeway (see {@link #causeway}). */
+    final int walk;
+    final int[] way;
     /** Distance of each column of the grid grown by the pad to the building, in thirds of a block (3 straight, 4 diagonal). */
     private volatile short[] distance;
 
-    GroundPiece(BoundingBox zone, boolean fill, int floorY, Rules rules, int pad, Footprint foot, int[] low) {
+    GroundPiece(BoundingBox zone, boolean fill, int floorY, Rules rules, int pad, Footprint foot, int[] low, int walk, int[] way) {
       super(GROUND_PIECE.get(), 0, zone);
       this.fill = fill;
       this.floorY = floorY;
@@ -504,6 +593,8 @@ final class Grounded extends Structure {
       this.depth = rules.depth();
       this.fallback = rules.fallback();
       this.anchor = rules.anchor();
+      this.walk = walk;
+      this.way = way;
     }
 
     GroundPiece(CompoundTag tag) {
@@ -521,6 +612,8 @@ final class Grounded extends Structure {
       this.depth = tag.getIntOr("D", 40);
       this.fallback = tag.getStringOr("B", "minecraft:stone_bricks");
       this.anchor = tag.getBooleanOr("A", false);
+      this.walk = tag.getIntOr("W", floorY);
+      this.way = tag.getIntArray("CW").orElse(new int[0]);
     }
 
     @Override
@@ -534,6 +627,8 @@ final class Grounded extends Structure {
       tag.putInt("D", depth);
       tag.putString("B", fallback);
       tag.putBoolean("A", anchor);
+      tag.putInt("W", walk);
+      tag.putIntArray("CW", way);
     }
 
     private boolean built(int k) {
@@ -598,7 +693,17 @@ final class Grounded extends Structure {
           int ax = x - gx + pad, az = z - gz + pad;
           if (ax < 0 || az < 0 || ax >= w || az >= d) continue;
           double away = dist[ax * d + az] / 3.0;
-          if (away > pad) continue;
+          int ix = x - gx, iz = z - gz;
+          int lowest = ix >= 0 && iz >= 0 && ix < gw && iz < gd ? low[ix * gd + iz] : Footprint.NONE;
+          // Under a ceiling the forecourt is the whole padded box (compounds have yards far wider than the pad); over the End void it is a rim
+          // round the walls, so no slab hangs in the dark.
+          boolean sky = way.length > 0;
+          if (anchor && !fill) {
+            if (pad > 0 && !sky) hollow(level, pos, x, z, fb);
+            continue;
+          }
+          boolean yard = anchor && pad > 0 && away > 0 && (!sky || away <= pad);
+          if (away > pad && !yard && (!fill || lowest == Footprint.NONE)) continue; // deep tiles outside the walls still get their piers
           if (!fill) {
             int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z); // the final map: trees are already standing
             int limit = floorY + (int) away;
@@ -609,12 +714,68 @@ final class Grounded extends Structure {
             }
             continue;
           }
-          int ix = x - gx, iz = z - gz;
-          int lowest = ix >= 0 && iz >= 0 && ix < gw && iz < gd ? low[ix * gd + iz] : Footprint.NONE;
           if (anchor) {
             if (lowest != Footprint.NONE && lowest <= ABOVE) crag(level, pos, x, z, ix, iz, floorY + lowest, fb, minY);
+            if (yard) court(level, pos, x, z, fb);
           } else if (lowest != Footprint.NONE && lowest <= ABOVE) pillar(level, pos, x, z, floorY + lowest, fb, minY);
-          else if (away > 0) bank(level, pos, x, z, away, minY);
+          else if (away > 0 && away <= pad) bank(level, pos, x, z, away, minY);
+        }
+      }
+      if (fill && way.length > 0) lay(level, pos, x0, x1, z0, z1, fb);
+    }
+
+    /** What the world left against the doors: netherrack and the like, and liquids. Never a building material. */
+    private static boolean loose(BlockState s) {
+      return s.is(Blocks.NETHERRACK) || s.is(Blocks.SOUL_SAND) || s.is(Blocks.SOUL_SOIL) || s.is(Blocks.MAGMA_BLOCK) || s.is(Blocks.GRAVEL) || s.is(Blocks.GLOWSTONE)
+          || s.is(Blocks.NETHER_QUARTZ_ORE) || s.is(Blocks.NETHER_GOLD_ORE) || s.is(Blocks.CRIMSON_NYLIUM) || s.is(Blocks.WARPED_NYLIUM) || s.is(Blocks.CRIMSON_STEM) || s.is(Blocks.WARPED_STEM)
+          || s.is(Blocks.NETHER_WART_BLOCK) || s.is(Blocks.WARPED_WART_BLOCK) || s.is(Blocks.SHROOMLIGHT) || s.getBlock().getDescriptionId().endsWith("cinnabar_ore") || s.is(Blocks.FIRE) || s.is(Blocks.SOUL_FIRE) || !s.getFluidState().isEmpty() && s.canBeReplaced();
+    }
+
+    /** Before the templates: the loose stuff of the realm leaves the walking level and a floor goes under it, so the cells a template leaves unsaid read as a yard. */
+    private void hollow(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, BlockState fb) {
+      for (int y = walk; y <= walk + 4; y++)
+        if (loose(level.getBlockState(pos.set(x, y, z)))) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+      BlockState under = level.getBlockState(pos.set(x, walk - 1, z));
+      if (!solid(under) || loose(under)) level.setBlock(pos, fb, 2);
+    }
+
+    /** After the templates: what the neighbouring chunks put back into the forecourt (head room and netherrack underfoot). */
+    private void court(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, BlockState fb) {
+      for (int y = walk; y <= walk + 4; y++)
+        {
+          BlockState s = level.getBlockState(pos.set(x, y, z));
+          // at door height nothing of the template stands out here (the walls are the mask), so the realm's own rock goes too
+          if (loose(s) || y <= walk + 2 && (s.is(Blocks.BLACKSTONE) || s.is(Blocks.BASALT))) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+        }
+      BlockState under = level.getBlockState(pos.set(x, walk - 1, z));
+      if (loose(under) || way.length > 0 && !solid(under) && !roofs(level, pos, x, z)) level.setBlock(pos.set(x, walk - 1, z), fb, 2);
+    }
+
+    /**
+     * Whether a floor at the walking level would roof a lower walkway of the structure: the first block under the column is built, not the
+     * island's own stone. Asked after the templates are placed.
+     */
+    private boolean roofs(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z) {
+      for (int y = walk - 2; y >= walk - 10; y--) {
+        BlockState s = level.getBlockState(pos.set(x, y, z));
+        if (!s.isAir()) return !s.is(Blocks.END_STONE) && !s.is(Blocks.END_STONE_BRICKS);
+      }
+      return false;
+    }
+
+    /** The causeway: a three wide stair from the court to the land found when the structure was planned. */
+    private void lay(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x0, int x1, int z0, int z1, BlockState fb) {
+      int deck = walk - 1, len = way[4];
+      BlockState step = fb.is(Blocks.END_STONE) ? Blocks.END_STONE_BRICKS.defaultBlockState() : fb;
+      for (int i = 0; i <= len; i++) {
+        int y = deck + Math.round((way[5] - deck) * i / (float) len);
+        for (int side = -1; side <= 1; side++) {
+          int x = way[0] + way[2] * i + way[3] * side, z = way[1] + way[3] * i + way[2] * side;
+          if (x < x0 || x > x1 || z < z0 || z > z1) continue;
+          level.setBlock(pos.set(x, y, z), step, 2);
+          for (int up = 1; up <= 3; up++)
+            if (!level.getBlockState(pos.set(x, y + up, z)).isAir()) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+          if (side != 0 && i % 8 == 4) level.setBlock(pos.set(x, y + 1, z), Blocks.END_ROD.defaultBlockState(), 2);
         }
       }
     }
@@ -660,10 +821,25 @@ final class Grounded extends Structure {
 
     private static final int[][] RING = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
+    /** Smooth value noise in [-1, 1] with a cell of {@code cell} blocks; the same for a column whichever chunk asks. */
+    private static double noise(int x, int z, int cell, int salt) {
+      int cx = Math.floorDiv(x, cell), cz = Math.floorDiv(z, cell);
+      double fx = (x - cx * cell) / (double) cell, fz = (z - cz * cell) / (double) cell;
+      fx = fx * fx * (3 - 2 * fx);
+      fz = fz * fz * (3 - 2 * fz);
+      double a = corner(cx, cz, salt), b = corner(cx + 1, cz, salt), c = corner(cx, cz + 1, salt), d = corner(cx + 1, cz + 1, salt);
+      return (a + (b - a) * fx) * (1 - fz) + (c + (d - c) * fx) * fz;
+    }
+
+    private static double corner(int x, int z, int salt) {
+      return ((net.minecraft.util.Mth.getSeed(x, salt, z) >>> 16 & 1023) / 511.5) - 1;
+    }
+
     /** The apron: natural ground raised against the walls, a short terrace and then a slope that falls until it meets the land. */
     private void bank(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int z, double away, int minY) {
-      int jitter = (int) (net.minecraft.util.Mth.getSeed(x, 0, z) >>> 16 & 1);
-      int target = floorY - 1 - (away <= TERRACE ? 0 : (int) Math.ceil((away - TERRACE) * APRON_SLOPE) + jitter);
+      // spurs and gullies instead of a clean cone: the slope is bent by three octaves of noise, growing away from the wall
+      double bend = (noise(x, z, 19, 53) * 4 + noise(x, z, 9, 11) * 3 + noise(x, z, 4, 23) * 1.5) * Math.min(1, Math.max(0, away - TERRACE) / 3);
+      int target = floorY - 1 - (away <= TERRACE ? 0 : Math.max(0, (int) Math.round((away - TERRACE) * APRON_SLOPE + Math.max(-4, bend))));
       if (earth(level.getBlockState(pos.set(x, target, z)))) return; // the land is already as high as the bank
       int ground = Integer.MIN_VALUE;
       for (int y = target - 1, n = 0; y >= minY && n < depth; y--, n++) {
@@ -679,12 +855,35 @@ final class Grounded extends Structure {
       if (!earth(under) || !under.isCollisionShapeFullBlock(level, pos) || under.hasBlockEntity()) under = top;
       if (under.getBlock() instanceof net.minecraft.world.level.block.FallingBlock) under = Blocks.STONE.defaultBlockState();
       BlockState cap = top.is(Blocks.DIRT_PATH) ? under : top;
+      // a tall bank shows its bones: outcrops of rock through the turf, more of them on the higher part
+      boolean turf = cap.is(Blocks.GRASS_BLOCK) || cap.is(Blocks.PODZOL);
+      if (target - ground >= 4 && (turf || cap.is(Blocks.STONE))) {
+        double rock = noise(x, z, 5, 37) + (away > TERRACE && away < TERRACE + 5 ? 0.15 : 0);
+        if (rock > 0.2) {
+          double kind = noise(x, z, 3, 41);
+          cap = (kind > 0.35 ? Blocks.MOSSY_COBBLESTONE : kind < -0.3 ? Blocks.ANDESITE : Blocks.STONE).defaultBlockState();
+          under = Blocks.STONE.defaultBlockState();
+          turf = false;
+        }
+      }
       for (int y = ground; y <= target; y++) {
         pos.set(x, y, z);
         BlockState put = y == target ? cap : under;
         if (put.getBlock() instanceof net.minecraft.world.level.block.FallingBlock && y > ground + 1 && !solid(level.getBlockState(pos.below()))) put = under;
         level.setBlock(pos, put, 2);
       }
+      if (turf && away > TERRACE) grow(level, pos, x, target + 1, z);
+    }
+
+    /** What grows on a fresh bank: grass and fern, a bush now and then. */
+    private static void grow(WorldGenLevel level, BlockPos.MutableBlockPos pos, int x, int y, int z) {
+      if (!level.getBlockState(pos.set(x, y, z)).isAir()) return;
+      int roll = (int) Math.floorMod(net.minecraft.util.Mth.getSeed(x, 53, z) >>> 16, 100L);
+      boolean cold = level.getBiome(pos).value().getBaseTemperature() < 0.4f;
+      if (roll < 22) level.setBlock(pos, (cold || roll < 7 ? Blocks.FERN : Blocks.SHORT_GRASS).defaultBlockState(), 2);
+      else if (noise(x, z, 6, 59) > 0.35 && roll < 55)
+        level.setBlock(pos, (cold ? Blocks.SPRUCE_LEAVES : Blocks.OAK_LEAVES).defaultBlockState()
+            .setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true), 2);
     }
   }
 }

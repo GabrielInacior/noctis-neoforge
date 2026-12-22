@@ -55,3 +55,26 @@ Measured over 91 starts at R=200 and 6 more seeds: zero piece overlaps, zero box
 - GameTest `GroundedTest` (in `PactTest`): flat site accepted with the floor on the ground, gentle slope accepted, 50 block cliff refused, deep coast refused, shallow shore accepted, a pit under a third of the footprint refused, and a registry scan that every surface structure is `noctis:grounded` with `terrain_adaptation: none` except the kept list. `GehenaGenTest` was adapted to the Overworld exclusions.
 - Preview scene `genscan` (never shipped): `NOCTIS_SCAN_R=260 NOCTIS_FLOAT=bone_colosseum,hunter_village NOCTIS_FLOAT_N=3 NOCTIS_SHOTS=1 NOCTIS_SEED=26012026 gradlew runClient -PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=genscan`, `NOCTIS_DIM=gehena`, `NOCTIS_TERRAIN=solid`. Prints `NOCTIS GENSCAN START/SUMMARY/PAIR/FLOAT/GROUNDED/REFUSED` lines and takes shots into `run/screenshots`. The FLOAT metric counts solid blocks near pieces with no support path; it also counts natural overhangs and trees on steep ground, so read the shot.
 - `python tools/grounding.py --check`, `python tools/gehena_census.py d --seeds 6`, `python tools/emptiness.py` (interior emptiness metric, see INTERIORS_STRUCTURES.md).
+
+### Second round (22/12/2026)
+
+| Structure | Chests reached before | After | Note |
+|---|---|---|---|
+| cinder_forge | 0/68 (two instances) | 34/34 | forecourt |
+| blood_citadel | 0 | 73/73 | forecourt |
+| bone_basilica | enclosed | 12/12 | forecourt |
+| basalt_prison | 0 | 8/8 | forecourt |
+| vharn_citadel | 1/28 | 14/14 | forecourt, yards hollowed before the pieces |
+| vesper_blood_shrine, hunters_last_stand | 0 and partial | 1/1, 5/5 | forecourt; 11 open cells still hold terrain in the Last Stand |
+| end_ossuary, void_cathedral, nyx_sanctum, void_observatory | little or none | all | forecourt and causeway |
+| astral_observatory | 0 to 1 of 11 | 10/13 | causeway from the dome door; 3 chests still not reached |
+| silver_mine, gallows_fort, lilin_spire | 8/54, partial, 0 | 27/27, 84/84, 1/1 | mostly a weak probe walker (trapdoor hatches, ladders, step heights) |
+
+The "before" figures come from different sites and, for the last row, from a weaker walker: they are not a like-for-like comparison. All "after" figures are one instance on seed 26012026, on foot without digging.
+
+- **Forecourt** (`ground.door`, anchored only): the walking level in template layers above the start piece's bottom (values in `tools/grounding.py`, `DOOR`). Under a ceiling the whole padded box is hollowed before the pieces and netherrack and the like removed again after; over the End it is a rim placed after the pieces that never roofs a lower walkway.
+- **Causeway** (`ground.bridge`, `ground.gate`): three wide, end stone bricks and end rods. `gate` names the doorway when the outermost wall is not the way in; if no land lies that way the structure does not generate there.
+- **Rarity**: `tools/spacing.py` now fails on a loop of exclusion zones. `dungeons.py` rewrites the giant structure sets, so `spacing.py` must run after it (a loop between `giants_overworld` and `dominions` overflowed the stack during this work).
+- Gallery: ![access round](gallery/ground-access.png)
+
+Still open: the Gallows Fort mound still reads as a regular hill; crypt rooms of the Void Cathedral show through the side of the End island; Nether sites cannot be photographed (netherrack all round); the causeways were measured, not looked at from close up.

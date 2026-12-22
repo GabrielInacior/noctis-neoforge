@@ -58,6 +58,25 @@ from two very different heights; a weak graphics card.
 - [ ] Ultrawide beyond 21:9 and 4:3 windows (only the maths covers them).
 - [ ] With other mods that add title buttons or their own title screen.
 
+## Structure access and placement, second round (22/12/2026)
+
+- [x] Probe on seed 26012026: chests reachable on foot in the Nether, End and dungeon sites listed in GENERATION.md "Second round" (astral_observatory 10/13).
+- [x] Locate on seeds 26012026, 777, 31337 for the Vesper pair and the `dominions` structures.
+- [ ] Survival: walk a causeway into each End structure and reach a Nether forecourt from the wild.
+- [ ] Look at newly generated Nether sites in person (forecourt shape over lava seas).
+- [ ] Probe the second round on more seeds and on every structure again.
+
+## Structures on real ground (22/12/2026, branch wt/ground)
+
+- [x] Probe, seed 26012026, all structures, before and after; seed 777 after.
+- [x] Preview screenshots of the structures from low angles (seed 26012026); Limiar sites hidden by canopy.
+- [x] Build, GameTest (4 of 4), jar check, check.py, check_dungeons.py, prop_lint, support_lint.
+- [ ] check_books.py reports 4 errors (black_cathedral bylines, werewolf_den pages) in text this branch did not edit.
+- [ ] Walk into ten structures of different biomes in survival: doors reachable, no floating parts, rooms free of terrain and water.
+- [ ] Nether: enter the citadels and the basilica from outside; report chests that need digging.
+- [ ] End: the observatories have no bridge; decide whether that is wanted.
+- [ ] A world that already had these chunks keeps the old placement; new chunks only.
+
 ## Keys and menu flow (22/12/2026, branch wt/ui3)
 
 - **Automated:** `PactTest.menus` (the gate for every screen, pact and bloodline).

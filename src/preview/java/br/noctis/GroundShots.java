@@ -34,7 +34,7 @@ final class GroundShots {
     mc.options.renderDistance().set(16);
     if (LIST.isEmpty()) {
       try {
-        for (String l : Files.readAllLines(Path.of(System.getenv("NOCTIS_GROUND")))) if (l.startsWith("{")) LIST.add(JsonParser.parseString(l).getAsJsonObject());
+        for (String l : Files.readAllLines(Path.of(System.getenv("NOCTIS_GROUND")))) if (l.startsWith("{") && l.contains("\"box\"")) LIST.add(JsonParser.parseString(l).getAsJsonObject());
       } catch (Exception ex) {
         throw new RuntimeException(ex);
       }

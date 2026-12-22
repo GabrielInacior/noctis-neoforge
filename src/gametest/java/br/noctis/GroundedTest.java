@@ -17,7 +17,7 @@ final class GroundedTest {
   /** Structures that keep a beard on purpose: placed at an absolute height (Nether, End, floating) or on the ocean floor, never on a hill. */
   static final java.util.Set<String> KEPT = java.util.Set.of("basalt_prison", "blood_citadel", "bone_basilica", "cinder_forge", "hunters_last_stand", "nyx_sanctum", "sunken_cathedral", "vesper_blood_shrine", "vharn_citadel", "void_observatory");
 
-  static final Grounded.Rules RULES = new Grounded.Rules(5, 14, 12, 60, 6, 40, 0.5f, "minecraft:stone_bricks", false, false);
+  static final Grounded.Rules RULES = new Grounded.Rules(5, 14, 12, 60, 6, 40, 0.5f, "minecraft:stone_bricks", false, false, 0, false, java.util.List.of());
 
   static void run(GameTestHelper test) {
     List<int[]> site = List.of(new int[] {0, 0, 127, 127, 64});

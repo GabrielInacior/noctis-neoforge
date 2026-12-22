@@ -16,6 +16,7 @@
     "layer": 0,
     "depth": 32,
     "fallback": "minecraft:blackstone",
-    "anchor": true
+    "anchor": true,
+    "door": 1
   }
 }
