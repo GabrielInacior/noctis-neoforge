@@ -238,7 +238,7 @@ final class Ui3Showcase {
       close(mc);
     }
     if (want("guide")) {
-      after(5, () -> GuideScreen.open(null));
+      after(5, () -> GuideScreen.open(0));
       shot(mc, 25, "guide_home");
       after(2, () -> GuideScreen.openPage("alchemy"));
       shot(mc, 15, "guide_page");
@@ -315,8 +315,6 @@ final class Ui3Showcase {
       close(mc);
       after(5, () -> NoctisClient.command(""));
       shot(mc, 30, "flow_hub");
-      after(2, () -> GuideScreen.openFromHub());
-      shot(mc, 20, "flow_guide_hub");
       close(mc);
       open(mc, 8, MapScreen::new);
       shot(mc, 50, "flow_map");

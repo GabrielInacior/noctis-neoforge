@@ -3,7 +3,7 @@
 ## Keys and menu flow (22/12/2026, branch wt/ui3)
 
 - **Automated:** `PactTest.menus` (the gate for every screen, pact and bloodline).
-- **Observed, preview client** (`flow` step of the `ui3` showcase): book in hand, hub, Guide tab, map, journal, factions, inventory, mortal and vampire, pt_br at 854x480. `docs/gallery/ui5-flow.png`.
+- **Observed, preview client** (`flow` step of the `ui3` showcase): book in hand, hub, map, journal, factions, inventory, mortal and vampire, pt_br at 854x480. `docs/gallery/ui5-flow.png`.
 - **Not observed (needs a person):**
 - [ ] With a fresh `options.txt`: only K, M, R, Z, V, G are bound under Noctis, none marked as a conflict.
 - [ ] Bind Web, Arts and Path as a mortal: the keys open the Pact Menu, not the screen.

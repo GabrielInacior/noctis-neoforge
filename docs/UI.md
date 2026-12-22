@@ -87,14 +87,14 @@ This table is the only place where defaults are written down; game text prints t
 
 | Default | Action | Why it stays |
 |---|---|---|
-| K | Pact hub: the Pact Menu; tabs for Web, Arts, Guide, Path | The one way into the character |
+| K | Pact hub: the Pact Menu; tabs for Web, Arts, Path | The one way into the character |
 | M | World hub: the map; tabs for Journal and Factions | The one way into the world |
 | R | Cast the selected art | Combat, instant |
 | Z | Quick Arts wheel | Combat, instant |
 | V | Transform | Combat, instant |
 | G | Scroll mode (mouse wheel picks the art) | Combat, instant |
 
-Bindable and unbound by default: Blood Web, Art Library, Guide, Path, Journal, Clans, Accessories (also an inventory button), compass, waypoint (also the map's pin button), compass options (cog on the map), follow quest, five direct casts.
+Bindable and unbound by default: Blood Web, Art Library, Path, Journal, Clans, Accessories (also an inventory button), compass, waypoint (also the map's pin button), compass options (cog on the map), follow quest, five direct casts.
 Inside menus only (GUI context): Tab next screen, arrows page, F fit and R centre in the Web, 1 to 5 wheel slots. The map keeps its view keys (arrows, A, D, + and -, 1 to 5, `/`, Tab, F1); its letter shortcuts for buttons and the Web's S, B and N were removed because each has a button. None of the defaults is a vanilla default.
 
 ## Menu flow
@@ -105,16 +105,16 @@ flowchart LR
   npc[NPC or story scene] --> dlg[Dialogue] --> hall[Arms and arts preview] -- Esc --> dlg
   k((K)) --> pm[Pact Menu: Pact, Oaths, Journey]
   pm --- web[Blood Web] & arts[Arts] & path[Path]
-  pm --- gh[Guide tab]
   z((Z)) --> wheel[Quick Arts wheel]
   m((M)) --> map[Map] --- jr[Journal] & fc[Factions]
   map --> opt[Options] -- Esc --> map
   inv[Inventory buttons] --> pm & web & arts & wheel & acc[Accessories]
 ```
 
-- `Menus.allowed` is the only gate: a mortal, or a pact with no bloodline, gets the Pact Menu and the Guide; Web, Arts and Path are not drawn, not cycled to, not opened by a bound key and not shown in the inventory.
+- `Menus.allowed` is the only gate: a mortal, or a pact with no bloodline, gets the Pact Menu; Web, Arts and Path are not drawn, not cycled to, not opened by a bound key and not shown in the inventory.
 - Tabs of one hub are one level: Esc closes the hub. A screen opened from another screen (options from the map, the preview from a dialogue, Controls from the Pact Menu) returns to it.
 - A screen opened from an item or an NPC carries no way to other menus.
+- The Guide belongs to its book: no key, tab, button or cycle reaches it, and it shows no way to other menus.
 
 ## Capturing every screen
 

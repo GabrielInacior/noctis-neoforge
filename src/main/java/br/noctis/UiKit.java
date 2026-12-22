@@ -308,10 +308,10 @@ final class UiKit {
     tooltip(g, font, s, java.util.List.of(net.minecraft.network.chat.Component.literal(text)), mx, my);
   }
 
-  static final String[] NAV = {T.n("Pact Menu"), T.n("Blood Web"), T.n("Arts"), T.n("Guide"), T.n("Path")};
+  static final String[] NAV = {T.n("Pact Menu"), T.n("Blood Web"), T.n("Arts"), T.n("Path")};
 
   static net.minecraft.client.KeyMapping navKey(int i) {
-    return i == 0 ? NoctisClient.BOOK : i == 1 ? NoctisClient.WEB : i == 2 ? NoctisClient.LIBRARY : i == 3 ? NoctisClient.GUIDE : NoctisClient.PATH;
+    return i == 0 ? NoctisClient.BOOK : i == 1 ? NoctisClient.WEB : i == 2 ? NoctisClient.LIBRARY : NoctisClient.PATH;
   }
 
   private static boolean offered(int i) {
@@ -336,7 +336,7 @@ final class UiKit {
   }
 
   /**
-   * The bar of shortcuts shared by the Grimoire, Blood Web, Art Library, Guide and Path: one quiet strip, the screen you are on raised, each
+   * The bar of shortcuts shared by the Grimoire, Blood Web, Art Library and Path: one quiet strip, the screen you are on raised, each
    * with its key on a keycap. Returns the entry under the mouse, or -1.
    */
   static int nav(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, int pact, int current, int mx, int my, int x, int y) {
@@ -358,15 +358,14 @@ final class UiKit {
     return hot;
   }
 
-  /** Opens one of the four Noctis screens (the Pact Menu, Blood Web, Art Library and the Guide). */
+  /** Opens one of the Noctis screens of the bar (never the Guide: that is the book's own). */
   static void go(int target, int pact) {
     var mc = Minecraft.getInstance();
     if (target == 0) {
       mc.setScreen(null);
       NoctisClient.command("");
     } else if (target == 1) mc.setScreen(new WebScreen());
-    else if (target == 3) GuideScreen.openFromHub();
-    else if (target == 4) mc.setScreen(new ProgressScreen(pact));
+    else if (target == 3) mc.setScreen(new ProgressScreen(pact));
     else mc.setScreen(new ArtScreen(pact));
   }
 
@@ -415,7 +414,7 @@ final class UiKit {
         return true;
       }
     if (NoctisClient.CYCLE.matches(e)) {
-      // The cycle key moves through the four screens.
+      // The cycle key moves through the screens of the bar.
       int next = (current + 1) % NAV.length;
       while (!offered(next)) next = (next + 1) % NAV.length;
       go(next, pact);

@@ -89,7 +89,7 @@ final class ProgressScreen extends Screen {
     hits.clear();
     lastMx = mx;
     lastMy = my;
-    hoverNav = UiKit.nav(g, font, pact, 4, mx, my, 6, 5);
+    hoverNav = UiKit.nav(g, font, pact, 3, mx, my, 6, 5);
     var s = st();
     int rank = s == null ? 0 : s.rank();
     String head = s == null ? "" : TC.s("Renown %s", s.renown());
@@ -534,7 +534,7 @@ final class ProgressScreen extends Screen {
 
   public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
     if (hoverNav >= 0) {
-      if (hoverNav != 4) UiKit.go(hoverNav, pact);
+      if (hoverNav != 3) UiKit.go(hoverNav, pact);
       return true;
     }
     for (int i = hits.size() - 1; i >= 0; i--) {
@@ -556,7 +556,7 @@ final class ProgressScreen extends Screen {
   }
 
   public boolean keyPressed(KeyEvent e) {
-    if (UiKit.navKey(e, 4, pact)) return true;
+    if (UiKit.navKey(e, 3, pact)) return true;
     return super.keyPressed(e);
   }
 }

@@ -353,13 +353,13 @@ public final class PactTest {
 
   /** The menu gate (docs/UI.md, menu flow): a mortal or a player with no bloodline reaches no locked screen by any way in. */
   private static void menus() {
-    for (int screen = 0; screen < 5; screen++)
+    for (int screen = 0; screen < 4; screen++)
       for (int path = 0; path < 4; path++)
         for (int line = -1; line < 2; line++) {
-          boolean want = screen == Menus.PACT || screen == Menus.GUIDE || path > 0 && line >= 0;
+          boolean want = screen == Menus.PACT || path > 0 && line >= 0;
           if (Menus.allowed(screen, path, line) != want) throw new IllegalStateException("menu gate: screen " + screen + " path " + path + " line " + line);
         }
-    if (Menus.allowed(Menus.WEB, 0, -1) || Menus.allowed(Menus.PATH, 1, -1) || !Menus.allowed(Menus.GUIDE, 0, -1)) throw new IllegalStateException("menu gate");
+    if (Menus.allowed(Menus.WEB, 0, -1) || Menus.allowed(Menus.PATH, 1, -1) || !Menus.allowed(Menus.PACT, 0, -1)) throw new IllegalStateException("menu gate");
   }
 
   static void run(GameTestHelper test) {

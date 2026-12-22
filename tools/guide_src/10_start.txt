@@ -12,7 +12,7 @@ img: hall | The Hall of Oaths, where a bound player chooses a bloodline. ¦ O Sa
 - **Climb the gear ladder.** Initiate, Adept, Ascendant, Exalted, Eternal: [[gear_ladder|the gear ladder]]. ¦ **Suba a escada de equipamento.** Iniciado, Adepto, Ascendente, Exaltado, Eterno: [[gear_ladder|a escada de equipamento]].
 - **Cross the Crimson Gate.** At Blood Level 55, with a key attuned in the Nether and the End, Gehena opens: [[crimson_gate|the Crimson Gate]]. ¦ **Atravesse o Portal Carmesim.** No Nível de Sangue 55, com uma chave sintonizada no Nether e no End, Gehena se abre: [[crimson_gate|o Portal Carmesim]].
 # Using this Guide ¦ Como usar este Guia
-- Read it from the Noctis Atlas or any Codex book in your hand; it resumes the page you left. The Pact Menu also has a Guide tab. ¦ Leia pelo Atlas de Noctis ou por qualquer livro Códice na mão; ele retoma a página em que você parou. O Menu do Pacto também tem a aba Guia.
+- Read it from the Noctis Atlas or any Codex book in your hand; it resumes the page you left. Nothing else opens it: no key and no menu. If you lose the book, craft another Noctis Atlas from a book and black dye. ¦ Leia pelo Atlas de Noctis ou por qualquer livro Códice na mão; ele retoma a página em que você parou. Nada mais o abre: nenhuma tecla e nenhum menu. Se perder o livro, crie outro Atlas de Noctis com um livro e corante preto.
 - The tree on the left lists chapters; click a chapter to open it. Type in the search box (or press `/`) to search every page at once. ¦ A árvore à esquerda lista os capítulos; clique em um capítulo para abri-lo. Digite na caixa de busca (ou aperte `/`) para pesquisar todas as páginas.
 - Underlined text is a link. The arrows go back and forward, and the star bookmarks a page. You can keep eight bookmarks. ¦ Texto sublinhado é um link. As setas voltam e avançam, e a estrela marca a página. Você pode ter oito marcadores.
 - Pages with a checklist tick off what you have already done and highlight the next step. Late-game chapters stay locked until you reach the Blood Level that opens them. ¦ Páginas com lista de verificação marcam o que você já fez e destacam o próximo passo. Capítulos de fim de jogo ficam trancados até você alcançar o Nível de Sangue que os abre.
@@ -98,7 +98,7 @@ index: bloodlines
 title: Controls and Key Bindings ¦ Controles e teclas
 summary: Every key the mod adds. All of them can be rebound in Controls, category Noctis. ¦ Todas as teclas que o mod adiciona. Todas podem ser remapeadas em Controles, categoria Noctis.
 T| Key ¦ Tecla | Action ¦ Ação
-R| `key:book` | Pact Menu: your pact, with the Blood Web, Arts, Guide and Path as tabs ¦ Menu do Pacto: o seu pacto, com a Teia de Sangue, Artes, Guia e Caminho em abas
+R| `key:book` | Pact Menu: your pact, with the Blood Web, Arts and Path as tabs ¦ Menu do Pacto: o seu pacto, com a Teia de Sangue, Artes e Caminho em abas
 R| `key:map` | World map, with the Journal and the Factions as tabs ¦ Mapa-múndi, com o Diário e as Facções em abas
 R| Unbound ¦ Sem tecla | Follow or stop following the quest the HUD shows (bind it in Controls: *Follow or stop following the quest*). With none followed it follows the first live quest. ¦ Seguir ou parar de seguir a missão que o HUD mostra (atribua em Controles: *Seguir ou parar de seguir a missão*). Sem nenhuma seguida, segue a primeira missão ativa.
 R| `key:form` | Transform into your bound form ¦ Transformar-se na sua forma equipada
