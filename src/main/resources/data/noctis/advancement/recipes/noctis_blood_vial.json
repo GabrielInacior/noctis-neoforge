@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:blood_vial"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:alchemy/hemomancy_table",
+      "noctis:crypt/ritual_circle",
+      "noctis:gore/blood_pool",
+      "noctis:gore/bloodied_altar",
+      "noctis:gore/spilled_blood",
+      "noctis:rune_leech",
+      "noctis:salon/library_alchemist_shelf"
+    ]
+  }
+}

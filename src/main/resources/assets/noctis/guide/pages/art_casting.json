@@ -5,7 +5,7 @@
    "src": "guide/art_library",
    "w": 480,
    "h": 300,
-   "cap": "The Art Library (`L`) with its five wheel slots."
+   "cap": "The Art Library (Arts tab) with its five wheel slots."
   },
   {
    "t": "p",
@@ -19,7 +19,7 @@
    "t": "ul",
    "items": [
     "`R` casts the selected art. `G` turns on scroll mode, where the mouse wheel picks the art.",
-    "`X` opens the quick wheel; keypad `1` to `5` cast a slot directly. All keys can be rebound.",
+    "`Z` opens the quick wheel; keypad `1` to `5` cast a slot directly. All keys can be rebound.",
     "`V` uses the form slot. The commands `/noctis cast1` to `/noctis cast5` and `/noctis form` do the same."
    ]
   },

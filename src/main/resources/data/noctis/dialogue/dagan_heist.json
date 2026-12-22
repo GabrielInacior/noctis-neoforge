@@ -28,6 +28,19 @@
      ],
      "go": "haunch",
      "text": "noctis.dlg.dagan_heist.start.o2"
+    },
+    {
+     "do": [
+      "esteem:ashen:+2",
+      "conscience:+1"
+     ],
+     "go": "haunch",
+     "if": [
+      "item:minecraft:cooked_beef*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.dagan_heist.start.o3",
+     "why": "noctis.dlg.dagan_heist.start.o3.why"
     }
    ]
   }

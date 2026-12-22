@@ -43,6 +43,21 @@
      ],
      "go": "hall",
      "text": "noctis.dlg.gehena_homecoming.start.o3"
+    },
+    {
+     "do": [
+      "esteem:thorns:+5",
+      "esteem:pale:+5",
+      "esteem:cinder:+5",
+      "flag:gehena_homecoming"
+     ],
+     "go": "ground",
+     "if": [
+      "level>=65"
+     ],
+     "show": true,
+     "text": "noctis.dlg.gehena_homecoming.start.o4",
+     "why": "noctis.dlg.gehena_homecoming.start.o4.why"
     }
    ],
    "speaker": "narrator"

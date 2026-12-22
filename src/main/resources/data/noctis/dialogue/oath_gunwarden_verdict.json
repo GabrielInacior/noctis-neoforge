@@ -1,9 +1,27 @@
 {
  "id": "oath_gunwarden_verdict",
  "nodes": {
-  "later": {
+  "asked": {
    "end": true,
-   "line": "noctis.dlg.oath_gunwarden_verdict.later"
+   "line": "noctis.dlg.oath_gunwarden_verdict.asked"
+  },
+  "later": {
+   "line": "noctis.dlg.oath_gunwarden_verdict.later",
+   "options": [
+    {
+     "go": "end",
+     "text": "noctis.dlg.oath_gunwarden_verdict.later.o1"
+    },
+    {
+     "go": "asked",
+     "if": [
+      "level>=40"
+     ],
+     "show": true,
+     "text": "noctis.dlg.oath_gunwarden_verdict.later.o2",
+     "why": "noctis.dlg.oath_gunwarden_verdict.later.o2.why"
+    }
+   ]
   },
   "secret": {
    "end": true,

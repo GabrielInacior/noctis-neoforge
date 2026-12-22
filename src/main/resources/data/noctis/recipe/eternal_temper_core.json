@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "T": "noctis:eternal_upgrade_template",
+    "G": "noctis:gehenite_ingot",
+    "E": "noctis:void_eye"
+  },
+  "pattern": [
+    "GEG",
+    "ETE",
+    "GEG"
+  ],
+  "result": {
+    "id": "noctis:eternal_temper_core"
+  }
+}

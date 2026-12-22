@@ -1,0 +1,44 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Every doctrine of tiers II and III carries a **verb**. A line over your hot bar, a sound and a ring of particles tell you when it fires. Verb damage grows with your art power."
+  },
+  {
+   "t": "h",
+   "text": "Vampire"
+  },
+  {
+   "t": "p",
+   "text": "**Execute**: a blow kills a foe under 20% health; bosses take 15% more under 25%. **Retort**: a blow of 12% of your health or more bursts back and leaves absorption. **Thrall**: a kill raises a shadow that fights for you."
+  },
+  {
+   "t": "p",
+   "text": "**Crimson Tide**: every third quick kill releases a healing nova. **Night Step**: tap sneak while sprinting to vanish forward; your next blade blow deals 120% more. **Resonant Blood**: after an art, your next blade blow detonates."
+  },
+  {
+   "t": "h",
+   "text": "Werewolf"
+  },
+  {
+   "t": "p",
+   "text": "**Frenzy**: kills stack speed; at five stacks your claws sweep everyone near. **Moonwell**: hold sneak without moving to open a healing pool. **Storm Howl**: your arts call lightning on up to three foes."
+  },
+  {
+   "t": "p",
+   "text": "**Apex Pounce**: tap sneak while sprinting to leap to the foe you look at and slam the ground. **Refuse Death**: once in a long while a killing blow fails. **Call of the Pack**: every fourth kill calls two spirit wolves."
+  },
+  {
+   "t": "h",
+   "text": "Hunter"
+  },
+  {
+   "t": "p",
+   "text": "**Marked Quarry**: the third hit on one foe bursts its mark. **Riposte**: sneak when struck to take less and answer in silver. **Trip Charge**: tap sneak while sprinting to leap back and leave a mine."
+  },
+  {
+   "t": "p",
+   "text": "**Order**: alternate blade and ranged hits four times, then smite. **Vigil**: stand still for two seconds to take less damage and burn those near. **Trap Field**: your arts seed three snares around your aim."
+  }
+ ]
+}

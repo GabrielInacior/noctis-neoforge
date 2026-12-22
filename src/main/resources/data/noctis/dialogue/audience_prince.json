@@ -162,9 +162,16 @@
    "line": "noctis.dlg.audience_prince.tolerated"
   }
  },
- "speaker": "giver",
+ "speaker": "seraphine",
  "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
   "audience",
-  "vampire"
+  "char:seraphine",
+  "faction:vesper",
+  "where:town",
+  "needs:pact:vampire",
+  "needs:level>=12"
  ]
 }

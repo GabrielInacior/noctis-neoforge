@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "T": "noctis:ascendant_upgrade_template",
+    "F": "noctis:frostgold_ingot",
+    "S": "noctis:spirit_iron_ingot"
+  },
+  "pattern": [
+    "FSF",
+    "STS",
+    "FSF"
+  ],
+  "result": {
+    "id": "noctis:ascendant_temper_core"
+  }
+}

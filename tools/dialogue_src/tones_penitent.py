@@ -65,7 +65,7 @@ TONES = {
             ("Kneel. It is shorter from there.",
              "Ajoelhe-se. De joelhos é mais rápido."),
             ("You are forgiven, {player}. It changes nothing at all about the knife.",
-             "Você está perdoado, {player}. Isso não muda em nada o que diz respeito à faca."),
+             "O perdão é seu, {player}. Isso não muda em nada o que diz respeito à faca."),
             ("We drew lots for who would do this. Brother Luc lost, and he is being sick behind the door.",
              "Tiramos a sorte para ver quem faria isto. O irmão Lucas perdeu, e está vomitando atrás da porta."),
             ("Scream if it helps. We will wait between the screams, and begin each prayer again where you broke it.",

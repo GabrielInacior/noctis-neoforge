@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:moonhowl_bricks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:moonhowl_brazier",
+      "noctis:moonhowl_brick_slab",
+      "noctis:moonhowl_brick_stairs",
+      "noctis:moonhowl_crest",
+      "noctis:moonhowl_inlay",
+      "noctis:moonhowl_pinnacle"
+    ]
+  }
+}

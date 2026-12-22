@@ -102,6 +102,7 @@ final class Showcase {
     else if (mode.equals("might")) MightShowcase.tick(mc, time);
     else if (mode.equals("path")) PathShowcase.tick(mc, time);
     else if (mode.equals("ui3")) Ui3Showcase.tick(mc, time);
+    else if (mode.equals("verbs")) VerbsShowcase.tick(mc, time);
     else if (mode.equals("traits")) traits(mc, time);
     else if (mode.equals("sky")) SkyShowcase.sky(mc, time);
     else if (mode.equals("hud")) hud(mc, time);
@@ -111,6 +112,7 @@ final class Showcase {
     else if (mode.equals("soundcheck")) SoundShowcase.tick(mc, time);
     else if (mode.equals("dialogue")) DialogueShowcase.tick(mc, time);
     else if (mode.equals("story")) StoryShowcase.tick(mc, time);
+    else if (mode.equals("prologue")) PrologueShowcase.tick(mc, time);
     else if (mode.equals("elders")) ElderShowcase.tick(mc, time);
     else if (mode.equals("compact")) CompactShowcase.tick(mc, time);
     else if (mode.equals("seats")) SeatsShowcase.tick(mc, time);

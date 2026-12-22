@@ -1,0 +1,41 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "A **Temper Core** is crafted from an upgrade template, realm ingots and a boss drop. Put a plain tool or armour piece and the core in an anvil. The piece keeps its name, enchantments and wear. The three stages are taken in order."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Stage",
+    "Levels",
+    "Armour piece gains",
+    "Tool gains",
+    "Rune sockets"
+   ],
+   "rows": [
+    [
+     "=I",
+     "=3",
+     "+1 armour, +0.5 toughness, +1 health",
+     "=+1",
+     "=0"
+    ],
+    [
+     "=II",
+     "=6",
+     "+2 armour, +1 toughness, +2 health",
+     "=+2",
+     "=1"
+    ],
+    [
+     "=III",
+     "=10",
+     "+3 armour, +1.5 toughness, +3 health",
+     "=+3",
+     "=2"
+    ]
+   ]
+  }
+ ]
+}

@@ -28,6 +28,19 @@
      ],
      "go": "horn",
      "text": "noctis.dlg.bjarnulf_heist.start.o2"
+    },
+    {
+     "do": [
+      "esteem:bjorn:+2",
+      "conscience:+1"
+     ],
+     "go": "horn",
+     "if": [
+      "art:war_horn"
+     ],
+     "show": true,
+     "text": "noctis.dlg.bjarnulf_heist.start.o3",
+     "why": "noctis.dlg.bjarnulf_heist.start.o3.why"
     }
    ]
   }

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:fiend_chitin"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:gear/carapace_elixir",
+      "noctis:gear/chitin_boots",
+      "noctis:gear/chitin_chestplate",
+      "noctis:gear/chitin_clasp",
+      "noctis:gear/chitin_helmet",
+      "noctis:gear/chitin_leggings",
+      "noctis:gear/chitin_mosaic",
+      "noctis:gear/talon_armor_trim_smithing_template"
+    ]
+  }
+}

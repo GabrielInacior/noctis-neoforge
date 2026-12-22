@@ -28,7 +28,7 @@ SCENES.append(S('gorged_pre', 'gorged_one', {
                  "Um açougueiro, a mulher do açougueiro, um acendedor de lampiões, duas freiras e o cachorro das duas freiras, um tenor com gosto de pera. Perdão, eu estava contando. Você é alguém, ou é o próximo?"), [
         O(t("Who was the first on your list?", "Quem foi o primeiro da sua lista?"), 'first'),
         O(t("[Hold out a blood vial.]", "[Estender um frasco de sangue.]"), 'fed', if_=['item:noctis:blood_vial*1'], show=True,
-          why=t("[Blood vial] you have nothing to feed it", "[Frasco de sangue] você não tem com que alimentá-lo"), do=['take:noctis:blood_vial*1', 'flag:gorged_fed']),
+          why=t("[Blood vial] you have nothing to feed it", "[Frasco de sangue] você não tem com que dar de comer a isso"), do=['take:noctis:blood_vial*1', 'flag:gorged_fed']),
         O(t("I am the end of the list.", "Eu sou o fim da lista."), 'end_of', do=['conscience:+1']),
     ]),
     'first': N(t("The first. The first had... a blue door, and called up the stairs that supper was getting cold, and called me by a word. I ate the voice and then there was nobody who knew the word.",
@@ -59,7 +59,7 @@ SCENES.append(S('gorged_pre', 'gorged_one', {
 SCENES.append(S('fenrath_pre', 'fenrath', {
     'start': N(t("How many. How many winters. I had a number and I kept it by scratching the rock and then the rock was full.",
                  "Quantos. Quantos invernos. Eu tinha um número e guardava riscando a pedra, e aí a pedra ficou cheia."), [
-        O(t("Too many to have spent them alone.", "Muitos demais para passar sozinho."), 'alone'),
+        O(t("Too many to have spent them alone.", "Muitos demais para passar sem companhia."), 'alone'),
         O(t("[Howl back to it, pack to stray.]", "[Uivar de volta, da matilha para o desgarrado.]"), 'howl', if_=['pact:werewolf'], show=True,
           why=t("[Werewolf] you have no throat for that", "[Lobisomem] você não tem garganta para isso"), do=['flag:fenrath_answered', 'conscience:-1'], weight='major'),
         O(t("No pack would have you. I can see why.", "Matilha nenhuma quis você. Dá para ver por quê."), 'bait', do=['flag:fenrath_baited', 'conscience:+2', 'grudge:+4']),
@@ -110,5 +110,5 @@ SCENES.append(S('kael_pre', 'kael', {
     'endorse': N(t("Thank you. You cannot know how seldom anyone says so. I shall burn her first and then, as a courtesy and for thoroughness, I shall have to examine why you wished it.",
                    "Obrigado. Você não imagina como é raro alguém dizer isso. Vou queimá-la primeiro e depois, por cortesia e por rigor, terei de investigar por que você o desejava."), end=True),
     'obstruct': N(t("Obstruction. There is a form for that as well; hold still while I fill in your height.",
-                    "Obstrução. Também há formulário para isso; fique parado enquanto preencho a sua altura."), end=True),
+                    "Obstrução. Também há formulário para isso; não se mexa enquanto preencho a sua altura."), end=True),
 }, tags=['faction:dawn', 'boss:kael', 'phase:pre', 'kind:boss', 'trigger:boss_pre']))

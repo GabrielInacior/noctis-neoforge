@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#noctis:recycle_frostgold"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:smelting/frostgold_nugget_from_blasting_frostgold_gear",
+      "noctis:smelting/frostgold_nugget_from_smelting_frostgold_gear"
+    ]
+  }
+}

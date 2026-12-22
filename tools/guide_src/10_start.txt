@@ -27,6 +27,11 @@ summary: What to do from the moment you enter the world until you are bound to a
 # You are not bound yet ¦ Você ainda não está preso a um pacto
 You begin as a mortal with a Noctis Atlas in your pack (it is given once, at your first login; craft another with a book and black dye). A mortal has no energy, no arts and no web. Everything starts with a pact. ¦ Você começa como mortal com um Atlas de Noctis na mochila (ele é entregue uma vez, no primeiro login; fabrique outro com um livro e tinta preta). Um mortal não tem energia, artes nem teia. Tudo começa com um pacto.
 recipe: grimorio
+# The night the lamp breaks ¦ A noite em que a lamparina quebra
+About a minute into your first night (or after a few minutes by day) a bell rings where there is no bell, and a lamp-warden called Wenna Sallow comes for you. Fight beside her, then hear her out: she can hand you one of the three relics. You may refuse and craft one later. ¦ Cerca de um minuto depois do começo da sua primeira noite (ou depois de alguns minutos de dia) um sino toca onde não há sino, e a guardiã de lamparinas Wenna Sallow vem até você. Lute ao lado dela e depois a escute: ela pode lhe entregar uma das três relíquias. Você pode recusar e fabricar uma depois.
+!tip `/noctis prologue skip` ends it at once. ¦ `/noctis prologue skip` encerra a cena na hora.
+# Following the story ¦ Seguindo a história
+The next step of the story is written in the Journal (`N`) with the place where it happens, and marked on the compass and the map as **the guide**. It follows your pact from the first vow to the Fourteenth Chair. Use the follow key or the map list to put it away or bring it back. ¦ O próximo passo da história fica escrito no Diário (`N`) com o lugar onde acontece, e marcado na bússola e no mapa como **o guia**. Ele acompanha o seu pacto do primeiro voto até a Décima Quarta Cadeira. Use a tecla de seguir ou a lista do mapa para guardá-lo ou trazê-lo de volta.
 # What to do ¦ O que fazer
 - Gather the ingredients of a relic. They are all vanilla: see [[first_relic|the first relic]]. ¦ Reúna os ingredientes de uma relíquia. São todos itens do jogo base: veja [[first_relic|a primeira relíquia]].
 - Use the relic. You are bound, your resource appears (Blood, Fury or Focus, starting at 60) and the Hall of Oaths opens at once so you can choose a bloodline. ¦ Use a relíquia. Você é preso ao pacto, seu recurso aparece (Sangue, Fúria ou Foco, começando em 60) e o Salão dos Juramentos se abre na hora para você escolher uma linhagem.
@@ -48,7 +53,7 @@ recipe: presa
 recipe: medalha
 !tip Not sure which one? Read [[pact_choice|the three pacts compared]] first. ¦ Em dúvida? Leia primeiro [[pact_choice|os três pactos comparados]].
 # Breaking a pact ¦ Desfazendo um pacto
-Sneak and use the Elixir of Oblivion to clear your pact, Blood XP, Blood Level, skills, seal, victories and key attunement. Clan standing is kept. ¦ Agache e use o Elixir do Esquecimento para apagar seu pacto, XP de Sangue, Nível de Sangue, habilidades, selo, vitórias e a sintonia da chave. A reputação com os clãs é mantida.
+Sneak and use the Elixir of Oblivion to clear your pact, Blood XP, Blood Level, skills, seal, victories, key attunement, art mastery, Renown, doctrines, glyphs, Paragon, Torment and feats. Clan standing is kept. ¦ Agache e use o Elixir do Esquecimento para apagar seu pacto, XP de Sangue, Nível de Sangue, habilidades, selo, vitórias, sintonia da chave, maestria das artes, Renome, doutrinas, glifos, Paragon, Tormento e façanhas. A reputação com os clãs é mantida.
 recipe: elixir
 
 @page pact_choice | cat=start | icon=ichor | see=pact_vampire,pact_werewolf,pact_hunter
@@ -95,7 +100,7 @@ summary: Every key the mod adds. All of them can be rebound in Controls, categor
 T| Key ¦ Tecla | Action ¦ Ação
 R| `K` | Pact menu (the Grimoire of your pact) ¦ Menu do pacto (o Grimório do seu pacto)
 R| `J` | Blood Web ¦ Teia de Sangue
-R| `L` | Art Library: equip arts and forms ¦ Biblioteca de Artes: equipe artes e formas
+R| `,` | Art Library: equip arts and forms ¦ Biblioteca de Artes: equipe artes e formas
 R| `H` | This Guide ¦ Este Guia
 R| `N` | Journal: your quests, and which of them you follow ¦ Diário: suas missões e quais delas você segue
 R| `M` | World map ¦ Mapa-múndi
@@ -105,7 +110,7 @@ R| Unbound ¦ Sem tecla | Follow or stop following the quest the HUD shows (bind
 R| `V` | Transform into your bound form ¦ Transformar-se na sua forma equipada
 R| `R` | Cast the selected art ¦ Lançar a arte selecionada
 R| `G` | Toggle scroll mode: choose the art with the mouse wheel ¦ Alternar o modo de rolagem: escolha a arte com a roda do mouse
-R| `X` | Quick wheel of the five equipped arts ¦ Roda rápida das cinco artes equipadas
+R| `Z` | Quick wheel of the five equipped arts ¦ Roda rápida das cinco artes equipadas
 R| Keypad `1` to `5` ¦ Teclado numérico, `1` a `5` | Cast equipped slot 1 to 5 directly ¦ Lançar diretamente o espaço equipado de 1 a 5
 R| `Tab` | Cycle tabs in Noctis menus ¦ Alternar abas nos menus de Noctis
 R| `Left` and `Right` ¦ `Esquerda` e `Direita` | Previous or next page in book menus ¦ Página anterior ou seguinte nos menus de livro
@@ -189,7 +194,7 @@ img: hud_vampire | The HUD of a vampire: the Blood bar under the hearts and the 
 - **Art slot:** the selected art, its cost and its cooldown. ¦ **Espaço de arte:** a arte selecionada, seu custo e sua recarga.
 - **Form counter:** while a form is on, the time that is left (or a symbol when mastery makes it endless). ¦ **Contador de forma:** com uma forma ativa, o tempo restante (ou um símbolo quando a maestria a torna infinita).
 - **Blood Level:** shown in the Blood Web and in your pact menu, with the XP to the next level. ¦ **Nível de Sangue:** mostrado na Teia de Sangue e no menu do pacto, com o XP para o próximo nível.
-img: quick_wheel | The quick wheel (`X`) shows the five equipped arts around the centre. ¦ A roda rápida (`X`) mostra as cinco artes equipadas ao redor do centro.
+img: quick_wheel | The quick wheel (`Z`) shows the five equipped arts around the centre. ¦ A roda rápida (`Z`) mostra as cinco artes equipadas ao redor do centro.
 Level-up messages tell you when a point waits in the Web, and a short line at each key level tells you what just opened. ¦ As mensagens de subida de nível avisam quando há um ponto na Teia, e uma linha curta em cada nível importante diz o que acabou de abrir.
 
 @page survival_basics | cat=start | icon=silver_brand | see=pact_vampire,pact_werewolf,pact_hunter

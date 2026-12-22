@@ -75,8 +75,8 @@ SCENES += elder('oona', 'moonhowl', dict(
     gives=("Legs for the night, fifteen parts in a hundred faster, and a jump that embarrasses fences. A glaive. And company: call and two of ours will get up out of the moonlight and fight beside you. They argue over who goes. It is usually Ketta. Yes, Ketta, it is usually you.",
            "Pernas para a noite, quinze partes em cem mais rápidas, e um salto que envergonha cercas. Uma alabarda. E companhia: chame e dois dos nossos levantam do luar para lutar ao seu lado. Eles brigam para ver quem vai. Em geral vai a Ketta. Sim, Ketta, em geral é você."),
     q_costs=("And what does the pack take?", "E o que a matilha tira?"),
-    costs=("Noon, mostly. Under the sun you are an ordinary wolf with opinions. And at the end, when you die, you come to us. Your voice joins mine and stays. Some find that a comfort. Some of them would like to say it is crowded. It is crowded, he says.",
-           "O meio-dia, principalmente. Debaixo do sol você é um lobo comum com opiniões. E no fim, quando morrer, você vem para nós. A sua voz entra na minha e fica. Uns acham isso um consolo. Uns gostariam de registrar que é apertado. É apertado, diz ele."),
+    costs=("Noon, mostly: under the sun you are an ordinary wolf with opinions. And when you die, you come to us, and your voice joins mine and stays. Some find that a comfort. Some would like it noted that it is crowded. Crowded, he says.",
+           "O meio-dia, principalmente: debaixo do sol você é um lobo comum com opiniões. E quando morrer, você vem para nós, e a sua voz entra na minha e fica. Uns acham isso um consolo. Uns gostariam de registrar que é apertado. Apertado, diz ele."),
     q_wants=("What do you want, Oona? You, alone.", "O que você quer, Oona? Você, sozinha."),
     wants=("Alone. Nobody has put that word to me in two hundred years. They have all gone quiet, look what you did. I want someone living to talk to me. Everyone who loves me is dead and agrees with me. Come sometimes and tell me that I am wrong about something.",
            "Sozinha. Ninguém usa essa palavra comigo há duzentos anos. Ficaram todos quietos, olha o que você fez. Eu quero alguém vivo que converse comigo. Todo mundo que me ama está morto e concorda comigo. Venha às vezes me dizer que estou errada sobre alguma coisa."),
@@ -138,8 +138,8 @@ SCENES += elder('dagan', 'bloodmaw', dict(
     costs=("You must live close to the edge to use it, and the edge is exactly as close as it looks. In your rage you will take more from every blow. Most of my young misjudge it once. I attend each burial personally and I remember what each of them liked to eat.",
            "Você terá de viver perto da beira para usar isso, e a beira está exatamente tão perto quanto parece. Na fúria, todo golpe vai tirar mais de você. A maioria dos meus jovens calcula mal uma vez. Compareço pessoalmente a cada enterro e me lembro do que cada um gostava de comer."),
     q_wants=("What do you want from me?", "O que o senhor quer de mim?"),
-    wants=("Forty-one years ago something came into my den while I was hunting and ate my three children. I have not put food in my mouth since. It will be my next meal. I want wolves in every country, smelling every throat. When you find it, do not kill it. Come and fetch me. I am rather hungry.",
-           "Há quarenta e um anos alguma coisa entrou na minha toca enquanto eu caçava e comeu os meus três filhos. Desde então não ponho comida na boca. Ela vai ser a minha próxima refeição. Quero lobos em toda terra, farejando toda garganta. Quando a achar, não a mate. Venha me buscar. Estou com bastante fome."),
+    wants=("Forty-one years ago something came into my den while I hunted and ate my three children. I have put no food in my mouth since, because it will be my next meal. I want wolves in every country, smelling every throat. When you find it, do not kill it; come and fetch me. I am rather hungry.",
+           "Há quarenta e um anos alguma coisa entrou na minha toca enquanto eu caçava e comeu os meus três filhos. Desde então não ponho comida na boca, porque ela vai ser a minha próxima refeição. Quero lobos em toda terra, farejando toda garganta. Quando a achar, não a mate; venha me buscar. Estou com bastante fome."),
     q_rivals=("What do you think of the other packs?", "O que o senhor acha das outras matilhas?"),
     rivals=("I think of them fondly and seldom. Which?", "Penso nelas com carinho e raramente. Qual?"),
     q_r1=("The Thornhide.", "Os Thornhide."),
@@ -303,3 +303,59 @@ SCENES += elder('bjarnulf', 'bjorn', dict(
     q_bye=("Rest, Jarl.", "Descanse, Jarl."),
     bye=("Drink my health upstairs. It helps more than you would think.", "Beba à minha saúde lá em cima. Ajuda mais do que se pensa."),
 ))
+
+
+# Gated choices: every scene shows at least one locked reply (docs/DIALOGUE.md). Appended, so option numbers above never move.
+from dialogue_lib import N as _N, O as _O, T as _T  # noqa: E402
+
+
+def _gate(sid, node, text, go, cond, why, do=(), weight='minor', reply=None, leave=None):
+    nodes = next(s for s in SCENES if s['id'] == sid)['nodes']
+    if leave:  # the node was an ending: it now waits for a last word
+        nodes[node]['end'] = False
+        nodes[node]['options'].append(_O(_T(leave), 'end'))
+    if reply:
+        nodes[go] = _N(_T(reply), end=True)
+    nodes[node]['options'].append(_O(_T(text), go, if_=[cond], do=list(do), weight=weight, show=True, why=_T(why)))
+
+
+_gate('oath_frost_first', 'decide', ('I have buried people too. Tell me again what it costs.', 'Também já enterrei gente. Diga outra vez o que custa.'),
+      'costs', 'level>=10', ('[Blood Level 10] you have not lived enough of it', '[Nível de Sangue 10] ainda falta viver mais disso'))
+_gate('oath_frost_return', 'plea', ('I have walked away from a fight since. It was harder than swearing.', 'Desde então já recusei uma briga. Foi mais difícil que jurar.'),
+      'vouch', 'level>=16', ('[Blood Level 16] you have not lived enough of it', '[Nível de Sangue 16] ainda falta viver mais disso'),
+      reply=('Then you have done the part I failed at three times. Sit a while before you go. The fire asks nothing.', 'Então você fez a parte em que eu falhei três vezes. Sente um pouco antes de ir. O fogo não cobra nada.'))
+_gate('oath_frost_own', 'start', ('I wear the ice hide now. Did you ever take yours off?', 'Agora visto a pelagem de gelo. O senhor já tirou a sua?'),
+      'craft', 'art:ice_hide', ('[Ice Hide] you have not learned it', '[Pelagem de Gelo] você não aprendeu essa arte'),
+      reply=('Once, for a daughter who wanted to be held. It took all winter. Do not leave it on longer than the danger.', 'Uma vez, por uma filha que queria colo. Levou o inverno inteiro. Não fique com ela mais tempo que o perigo.'))
+_gate('oath_moonhowl_first', 'decide', ('I can bear being disagreed with. Say what you want again.', 'Aguento que discordem de mim. Diga outra vez o que a senhora quer.'),
+      'wants', 'level>=10', ('[Blood Level 10] you have not lived enough of it', '[Nível de Sangue 10] ainda falta viver mais disso'))
+_gate('oath_moonhowl_return', 'plea', ('Here is one thing: I think you are wrong to take in every voice.', 'Lá vai: acho que a senhora erra ao acolher todas as vozes.'),
+      'vouch', 'level>=16', ('[Blood Level 16] you have not lived enough of it', '[Nível de Sangue 16] ainda falta viver mais disso'),
+      reply=('Oh. Oh, listen, they are all so cross with you. Nobody has disagreed with me since spring. Come back and do it again.', 'Ah. Escute só, estão todos furiosos com você. Ninguém discorda de mim desde a primavera. Volte e faça de novo.'))
+_gate('oath_moonhowl_own', 'start', ('When I call the pack, can your wife hear it, far back there?', 'Quando chamo a matilha, a sua esposa escuta, lá no fundo?'),
+      'craft', 'art:pack_call', ('[Pack Call] you have not learned it', '[Chamado da Matilha] você não aprendeu essa arte'),
+      reply=('She turns her head. Only that, and only when the call is kind. Make it kind when you can.', 'Ela vira a cabeça. Só isso, e só quando o chamado é gentil. Faça gentil quando puder.'))
+_gate('oath_bloodmaw_first', 'decide', ('I know where the edge is. Describe it to me once more.', 'Eu sei onde fica a beira. Descreva mais uma vez.'),
+      'costs', 'level>=10', ('[Blood Level 10] you have not lived enough of it', '[Nível de Sangue 10] ainda falta viver mais disso'))
+_gate('oath_bloodmaw_return', 'plea', ('I have a good nose. Tell me nothing; I will keep it open.', 'Tenho bom faro. Não diga nada; vou ficar de nariz atento.'),
+      'vouch', 'level>=16', ('[Blood Level 16] you have not lived enough of it', '[Nível de Sangue 16] ainda falta viver mais disso'),
+      reply=('Good. That is more than most oaths give me. Eat something before you go; one of us should.', 'Bom. É mais do que a maioria dos juramentos me dá. Coma alguma coisa antes de ir; um de nós devia.'))
+_gate('oath_bloodmaw_own', 'start', ('My bone crusher lands true now. What would you do first with him?', 'Meu quebra-ossos já acerta em cheio. O que o senhor faria primeiro com ele?'),
+      'craft', 'art:bone_crusher', ('[Bone Crusher] you have not learned it', '[Quebra-Ossos] você não aprendeu essa arte'),
+      reply=('Ask him whether he has eaten. Then nothing at all until he answers. After that I will not need your advice, or your jaws.', 'Perguntaria se ele já comeu. Depois, nada, até ele responder. Daí em diante não preciso do seu conselho nem das suas presas.'))
+_gate('oath_thornhide_first', 'decide', ('I have tended things that grew slowly. Show me the gifts again.', 'Já cuidei de coisas que crescem devagar. Mostre os dons outra vez.'),
+      'gives', 'level>=10', ('[Blood Level 10] you have not lived enough of it', '[Nível de Sangue 10] ainda falta viver mais disso'))
+_gate('oath_thornhide_return', 'plea', ('I planted something on my way here. It seemed right.', 'Plantei uma coisa no caminho para cá. Pareceu certo.'),
+      'vouch', 'level>=16', ('[Blood Level 16] you have not lived enough of it', '[Nível de Sangue 16] ainda falta viver mais disso'),
+      reply=('Where. No, keep it to yourself and water it. That is the only part of an oath I cannot do for anyone.', 'Onde. Não, guarde para você e regue. É a única parte de um juramento que não posso fazer por ninguém.'))
+_gate('oath_thornhide_own', 'start', ('I can mend with green now. Should I mend an enemy?', 'Agora sei curar com o verde. Devo curar um inimigo?'),
+      'craft', 'art:rejuvenate', ('[Rejuvenate] you have not learned it', '[Rejuvenescer] você não aprendeu essa arte'),
+      reply=('If he has put down his torch. Mend the hand that will plant, and leave the other to the season.', 'Se ele largou a tocha. Cure a mão que vai plantar e deixe a outra para a estação.'))
+_gate('oath_bjorn_first', 'decide', ('I have lost myself in a fight before. Tell me what yours takes.', 'Já me perdi numa luta. Diga o que a sua fúria leva.'),
+      'costs', 'level>=10', ('[Blood Level 10] you have not lived enough of it', '[Nível de Sangue 10] ainda falta viver mais disso'))
+_gate('oath_bjorn_return', 'plea', ('I have people who would pour the mead. I counted them.', 'Tenho quem derrame o hidromel por mim. Contei.'),
+      'vouch', 'level>=16', ('[Blood Level 16] you have not lived enough of it', '[Nível de Sangue 16] ainda falta viver mais disso'),
+      reply=('Then count them again in winter, when it is a nuisance to them. If the number holds, come and kneel.', 'Então conte de novo no inverno, quando der trabalho. Se o número se mantiver, venha se ajoelhar.'))
+_gate('oath_bjorn_own', 'start', ('I blow the war horn now. Would it wake you?', 'Agora eu toco a trompa de guerra. Ela acordaria o senhor?'),
+      'craft', 'art:war_horn', ('[War Horn] you have not learned it', '[Trompa de Guerra] você não aprendeu essa arte'),
+      reply=('It would, and it did last week. Blow it over ground where I am not sleeping, unless that is what you came to do.', 'Acordaria, e acordou semana passada. Toque onde eu não durmo, a não ser que seja isso que veio fazer.'))

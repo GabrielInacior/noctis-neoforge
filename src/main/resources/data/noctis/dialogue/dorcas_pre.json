@@ -35,6 +35,20 @@
     {
      "go": "come",
      "text": "noctis.dlg.dorcas_pre.start.o3"
+    },
+    {
+     "do": [
+      "flag:dorcas_parley",
+      "conscience:-1"
+     ],
+     "go": "shot",
+     "if": [
+      "line:gunwarden"
+     ],
+     "show": true,
+     "text": "noctis.dlg.dorcas_pre.start.o4",
+     "weight": "major",
+     "why": "noctis.dlg.dorcas_pre.start.o4.why"
     }
    ]
   }

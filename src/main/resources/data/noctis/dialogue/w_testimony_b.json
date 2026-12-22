@@ -6,6 +6,11 @@
    "line": "noctis.dlg.w_testimony_b.go",
    "speaker": "isbet"
   },
+  "later": {
+   "end": true,
+   "line": "noctis.dlg.w_testimony_b.later",
+   "speaker": "isbet"
+  },
   "start": {
    "line": "noctis.dlg.w_testimony_b.start",
    "options": [
@@ -19,6 +24,18 @@
      ],
      "go": "go",
      "text": "noctis.dlg.w_testimony_b.start.o2"
+    },
+    {
+     "do": [
+      "flag:w_testimony_heard"
+     ],
+     "go": "go",
+     "if": [
+      "level>=40"
+     ],
+     "show": true,
+     "text": "noctis.dlg.w_testimony_b.start.o3",
+     "why": "noctis.dlg.w_testimony_b.start.o3.why"
     }
    ],
    "speaker": "isbet"
@@ -32,6 +49,13 @@
      ],
      "go": "go",
      "text": "noctis.dlg.w_testimony_b.who.o1"
+    },
+    {
+     "do": [
+      "flag:w_testimony_heard"
+     ],
+     "go": "later",
+     "text": "noctis.dlg.w_testimony_b.who.o2"
     }
    ],
    "speaker": "isbet"

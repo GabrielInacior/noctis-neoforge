@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:glasswillow_planks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:glasswillow_slab",
+      "noctis:glasswillow_stairs",
+      "noctis:survival/glasswillow_button",
+      "noctis:survival/glasswillow_door",
+      "noctis:survival/glasswillow_fence",
+      "noctis:survival/glasswillow_fence_gate",
+      "noctis:survival/glasswillow_pressure_plate",
+      "noctis:survival/glasswillow_trapdoor"
+    ]
+  }
+}

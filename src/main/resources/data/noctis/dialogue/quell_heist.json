@@ -27,6 +27,18 @@
      ],
      "go": "mark",
      "text": "noctis.dlg.quell_heist.start.o2"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "mark",
+     "if": [
+      "art:glyph_of_binding"
+     ],
+     "show": true,
+     "text": "noctis.dlg.quell_heist.start.o3",
+     "why": "noctis.dlg.quell_heist.start.o3.why"
     }
    ]
   }

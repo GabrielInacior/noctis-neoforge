@@ -142,3 +142,12 @@ New: `Might.java` (formulas and game loop), `MightNet.java` (payload), `MightCli
 ## 10. The Depth round (22/12/2026, branch wt/rpg2)
 
 The progression layer adds to the Web's totals and never replaces them: `Web.stat` adds `Progress.bonus` (doctrines, Paragon, resonance; a take stops at zero) and `Might.stats` reads the same vector, so the Power Level sees it. Torment enters through three places that already scale the world: `zoneBody` (monsters), `partyFactor` (bosses, with the lowest Torment of the bound players near the boss) and `incoming` (the blows a player takes from creatures). Doctrines are balanced in `tools/prog_sim.py`: one option moves a boss margin by x0.80 to x1.30 at most, and the Paragon plus resonance ceilings by at most x1.30. The Power Level of three doctrines against none is checked in `DepthTest` (under a quarter). Details: docs/PROGRESSION.md "Depth round".
+
+## The Guard spoke: Warded Plate and Grit (22/12/2026)
+
+`Bulwark.java`. The vanilla armour attribute stops at 30 and does nothing against magic, so a Guard lean was strictly beaten by Might with Arcana. While the Guard spoke is deeper than the Arcana spoke (or complete, 29 nodes) the nodes above 6 wake two rules, full at 20 nodes:
+
+- **Warded Plate**: blows that ignore armour are cut by armour x 0.45%, at most 13.5%.
+- **Grit**: each blow taken from a creature adds a stack for 6 s (max 5), each +3% damage dealt.
+
+Neither holds against a foe more than 10 Blood Levels above the player (so the -20 levels band stays). Simulated stage bosses (`might_sim.py`), Bruiser against Hybrid margins: level 30 x1.70/x1.66, x1.96/x1.91, x1.65/x1.62 (vampire, werewolf, hunter); level 60 x1.62/x1.59, x1.77/x1.74, x1.60/x1.57. At level 100 every build owns the whole Web and they tie, as before.

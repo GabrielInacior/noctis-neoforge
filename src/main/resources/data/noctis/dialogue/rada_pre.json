@@ -39,6 +39,21 @@
      "go": "scorn",
      "text": "noctis.dlg.rada_pre.start.o3",
      "weight": "major"
+    },
+    {
+     "do": [
+      "flag:rada_parley",
+      "esteem:pale:+3",
+      "conscience:-1"
+     ],
+     "go": "kept",
+     "if": [
+      "item:minecraft:bread*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.rada_pre.start.o4",
+     "weight": "major",
+     "why": "noctis.dlg.rada_pre.start.o4.why"
     }
    ]
   }

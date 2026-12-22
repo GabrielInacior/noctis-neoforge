@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:werewolf_hide"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:gear/fleetfoot_tonic",
+      "noctis:gear/hide_patchwork",
+      "noctis:gear/hide_satchel",
+      "noctis:gear/travelling_cloak",
+      "noctis:gear/wolfhide_belt",
+      "noctis:gear/wolfhide_boots",
+      "noctis:gear/wolfhide_chestplate",
+      "noctis:gear/wolfhide_helmet",
+      "noctis:gear/wolfhide_leggings"
+    ]
+  }
+}

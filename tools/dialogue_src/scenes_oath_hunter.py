@@ -208,7 +208,7 @@ SCENES += elder('lamb', 'nightblade', dict(
              "Você será Nightblade: letal pelas costas, frágil de frente. Os outros três Anciãos não vão perguntar de novo. Só o Elixir do Esquecimento quebra um juramento, e ele leva o seu pacto junto."),
     sworn=("Marvellous. Welcome. Wrap up warm, it's bitter out, and don't use the front door on your way home. Or any door you've used before.",
            "Maravilha. Bem-vindo. Se agasalhe, está um frio danado, e não use a porta da frente para ir para casa. Nem nenhuma porta que já tenha usado."),
-    q_refuse=("No, thank you, Mister Lamb.", "Não, obrigado, Senhor Lamb."),
+    q_refuse=("No, thank you, Mister Lamb.", "Não, agradeço, Senhor Lamb."),
     refused=("Quite right, it isn't for everyone. No hard feelings at all. You would know if there were. Well. You wouldn't.", "Faz bem, não é para todo mundo. Sem ressentimento nenhum. Se houvesse, você ia saber. Bom. Não ia."),
     back=("Hello again. You won't remember, but you turned me down. Very courteously. I put a little tick next to it.", "Olá de novo. Você não vai se lembrar, mas me recusou. Com muita cortesia. Pus um tiquezinho do lado."),
     q_plea=("Is there a contract you have never filled?", "Existe um contrato que o senhor nunca cumpriu?"),
@@ -233,3 +233,51 @@ SCENES += elder('lamb', 'nightblade', dict(
     q_bye=("Good night, Mister Lamb.", "Boa noite, Senhor Lamb."),
     bye=("Night night. Careful on the step.", "Boa noite. Cuidado com o degrau."),
 ))
+
+
+# Gated choices: every scene shows at least one locked reply (docs/DIALOGUE.md). Appended, so option numbers above never move.
+from dialogue_lib import N as _N, O as _O, T as _T  # noqa: E402
+
+
+def _gate(sid, node, text, go, cond, why, do=(), weight='minor', reply=None, leave=None):
+    nodes = next(s for s in SCENES if s['id'] == sid)['nodes']
+    if leave:  # the node was an ending: it now waits for a last word
+        nodes[node]['end'] = False
+        nodes[node]['options'].append(_O(_T(leave), 'end'))
+    if reply:
+        nodes[go] = _N(_T(reply), end=True)
+    nodes[node]['options'].append(_O(_T(text), go, if_=[cond], do=list(do), weight=weight, show=True, why=_T(why)))
+
+
+_gate('oath_dawn_first', 'decide', ('I have passed sentence on things myself. Tell me of the ledger again.', 'Também já dei sentenças. Fale outra vez do livro de registros.'),
+      'wants', 'level>=10', ('[Blood Level 10] you have not lived enough of it', '[Nível de Sangue 10] ainda falta viver mais disso'))
+_gate('oath_dawn_return', 'plea', ('I read a sentence twice last week. The second time I stopped.', 'Semana passada reli uma sentença. Na segunda vez, parei.'),
+      'vouch', 'level>=16', ('[Blood Level 16] you have not lived enough of it', '[Nível de Sangue 16] ainda falta viver mais disso'),
+      reply=('Then somebody is alive who has no idea why. That is the whole of the Order as I meant it. Come when you will.', 'Então há alguém vivo sem saber por quê. Isso é a Ordem inteira como eu a quis. Venha quando quiser.'))
+_gate('oath_dawn_own', 'start', ('I can consecrate ground now. Does it hold if I doubt?', 'Agora sei consagrar o chão. Ele resiste se eu duvidar?'),
+      'craft', 'art:consecrate', ('[Consecrate] you have not learned it', '[Consagrar] você não aprendeu essa arte'),
+      reply=('It has held for me through forty years of the third hour. Stand on it and doubt freely; only do not walk off it.', 'Comigo resiste há quarenta anos de madrugadas. Pise nele e duvide à vontade; só não saia de cima.'))
+_gate('oath_gunwarden_first', 'decide', ('I have run dry at a bad door before. Say the cost again.', 'Já fiquei sem munição na pior porta. Diga o custo outra vez.'),
+      'costs', 'level>=10', ('[Blood Level 10] you have not lived enough of it', '[Nível de Sangue 10] ainda falta viver mais disso'))
+_gate('oath_gunwarden_return', 'plea', ('I held my shot once when everything in me wanted it.', 'Uma vez segurei o tiro com tudo em mim pedindo para atirar.'),
+      'vouch', 'level>=16', ('[Blood Level 16] you have not lived enough of it', '[Nível de Sangue 16] ainda falta viver mais disso'),
+      reply=("Once is a start. Twice is a habit. Come back with the habit and I won't have a thing left to teach you but the loading.", 'Uma vez é começo. Duas é costume. Volte com o costume e só me sobra ensinar a carregar.'))
+_gate('oath_gunwarden_own', 'start', ('My aim holds steady now. Will it hold on someone I know?', 'Minha mira já não treme. Vai tremer diante de alguém que conheço?'),
+      'craft', 'art:steady_aim', ('[Steady Aim] you have not learned it', '[Mira Firme] você não aprendeu essa arte'),
+      reply=("It should. If it don't, put the gun down and find out why before you find out who.", 'Devia tremer. Se não tremer, abaixe a arma e descubra por quê antes de descobrir em quem.'))
+_gate('oath_arcanum_first', 'decide', ('I have kept a secret or two. Tell me about your name again.', 'Já guardei um segredo ou dois. Fale outra vez do seu nome.'),
+      'wants', 'level>=10', ('[Blood Level 10] you have not lived enough of it', '[Nível de Sangue 10] ainda falta viver mais disso'))
+_gate('oath_arcanum_return', 'plea', ('I have started reading the footnotes first.', 'Passei a ler primeiro as notas de rodapé.'),
+      'vouch', 'level>=16', ('[Blood Level 16] you have not lived enough of it', '[Nível de Sangue 16] ainda falta viver mais disso'),
+      reply=('Oh, excellent. Deplorable for your sleep, excellent for mine. The register is open whenever you are.', 'Ah, excelente. Péssimo para o seu sono, excelente para o meu. A matrícula fica aberta à sua espera.'))
+_gate('oath_arcanum_own', 'start', ('I can bind with a glyph now. Could I bind you?', 'Agora sei prender com um glifo. Eu conseguiria prender o senhor?'),
+      'craft', 'art:glyph_of_binding', ('[Glyph of Binding] you have not learned it', '[Glifo de Prisão] você não aprendeu essa arte'),
+      reply=('Not without the name, though I am touched that you asked before trying. Most simply try, and there is so much sweeping afterward.', 'Não sem o nome, mas comove-me a pergunta antes da tentativa. Quase todos só tentam, e depois há tanto o que varrer.'))
+_gate('oath_nightblade_first', 'decide', ('I have sat at table with someone I doubted. Ask it of me again.', 'Já dividi a mesa com quem eu desconfiava. Repita o que o senhor pede.'),
+      'wants', 'level>=10', ('[Blood Level 10] you have not lived enough of it', '[Nível de Sangue 10] ainda falta viver mais disso'))
+_gate('oath_nightblade_return', 'plea', ('I let one walk. I still think I was right.', 'Deixei um ir embora. Ainda acho que fiz bem.'),
+      'vouch', 'level>=16', ('[Blood Level 16] you have not lived enough of it', '[Nível de Sangue 16] ainda falta viver mais disso'),
+      reply=("Still think, do you. Good. The day you're certain, don't bother coming back. Till then there's a chair.", 'Ainda acha. Ótimo. No dia em que tiver certeza, nem volte. Até lá, há uma cadeira.'))
+_gate('oath_nightblade_own', 'start', ('I can vanish mid-step now. Do you ever want to be found?', 'Agora sumo no meio do passo. O senhor já quis que o achassem?'),
+      'craft', 'art:vanish', ('[Vanish] you have not learned it', '[Sumir] você não aprendeu essa arte'),
+      reply=("Saturdays. There's a pie shop. Nobody's managed it yet, but you're welcome to try, and do bring an appetite.", 'Aos sábados. Tem uma casa de tortas. Ninguém conseguiu ainda, mas pode tentar, e leve apetite.'))

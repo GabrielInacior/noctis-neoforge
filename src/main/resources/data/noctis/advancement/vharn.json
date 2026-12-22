@@ -1,0 +1,28 @@
+{
+  "parent": "noctis:elder",
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "display": {
+    "icon": {
+      "id": "noctis:cinder_heart"
+    },
+    "title": {
+      "translate": "advancement.noctis.vharn.title"
+    },
+    "description": {
+      "translate": "advancement.noctis.vharn.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

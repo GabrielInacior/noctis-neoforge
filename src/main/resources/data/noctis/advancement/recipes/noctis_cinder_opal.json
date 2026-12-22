@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:cinder_opal"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:cinder_opal_band",
+      "noctis:ember_pact",
+      "noctis:gehenite_ingot",
+      "noctis:kings_signet",
+      "noctis:unpaid_writ"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:yellow_wool"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:salon/penitent_carpet",
+      "noctis:salon/penitent_rug_center",
+      "noctis:salon/penitent_rug_corner",
+      "noctis:salon/penitent_rug_edge"
+    ]
+  }
+}

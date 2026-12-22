@@ -10,6 +10,37 @@
 - [ ] Sheet tab of Path: the five tabs answer the mouse; the Feats and Glyphs cards show their full text on hover.
 - [ ] A werewolf and a hunter character: the material changes everywhere, text stays readable.
 - [ ] Frame time on the Clans and Journal screens is as before (PanelBake).
+## Story third round (22/12/2026, branch wt/story3)
+
+- **Implemented and passing, GameTest** (`StoryTest`, inside `pactos`): the prologue walk (bell, warden, hunt, both talks, the chalice, the guide afterwards; none for a sworn player), the guide (next step, Atlas entry, follow toggle, HUD line, a place for every step), the Drowned Names and the Donor's Paper from first to last step with both fights, the echoes.
+- **Observed, preview client** (`-PnoctisPreview -PnoctisShowcase=prologue`): `docs/gallery/story3-*.png` (flat world, night).
+- **Inferred, not seen:** the structure search for a place not yet found (GameTest runs without structures); the storm on a real server with two players; the fights in the Limiar and Gehena themselves.
+- **To test (needs a person):**
+- [ ] New survival world, English: wait for night. Bell, darkness, title; Wenna appears in front of you; her words open; take the sword; two waves; she explains; choose the chalice; use it; the Hall opens. Is the pace right? Is the storm gone afterwards?
+- [ ] Same, but die in the hunt: it starts again after respawn; walk 60 blocks away: Wenna comes to you. Log out mid-scene and back: no orphan husks or second Wenna.
+- [ ] Choose "none yet": she leaves, the guide asks for a relic.
+- [ ] Portuguese: the same, and read the lines for gender.
+- [ ] After the oath, open the Journal, the map (M) and look at the compass: the guide says where; unfollow it with the follow key; follow it again.
+- [ ] A step at a place you have not found: does the search hitch the server, and is the place right?
+- [ ] Limiar (Blood Level 20, after the lamp's flame there): stand quietly; the Ferryman asks for glass; carry 4 amethyst shards; hold the ford (3 waves); die once and check it returns.
+- [ ] Gehena (55): the ledger question, the collectors, the golden apple, the Steward.
+- [ ] Talk to Dawn residents after saving the ferry or hiding deserters: some greetings mention it; prices move.
+## Audit fixes (22/12/2026, branch wt/fixes1)
+
+- **Implemented and passing, GameTest:** `FixesTest` (inside `pactos`): a torch-lit room spawns no Noctis monster and a dark one does; no form key survives a death clone; `vharn`, `nyx`, `blood_50` load; every Noctis recipe has an unlock; a lair survives the waking of its boss and an abandoned boss heals in full; the Elixir clears Blood Level, the progression layer, mastery and forms.
+- **Reproduced before the fix:** the same test against the previous code (the light, death, advancement, recipe, lair and Elixir parts).
+- **Not observed (needs a person):**
+- [ ] New world, mortal, first three nights: a few zombies, archers and bats of Noctis, no Grave Champion, Grave Herald or Feral Brute near spawn; a torch-lit house and a village stay clear; nothing spawns under trees by day.
+- [ ] After day 12, or far from spawn: the full roster appears.
+- [ ] Die in an innate form, in Bat Form and in an art form: the respawned body is normal and cannot fly.
+- [ ] Pick up an ingot, a garlic and a silver item: the matching recipes appear in the green book, not all of them at once.
+- [ ] Wake a lair boss, run 60 blocks away: it stays; come back after 20 seconds: full health. Stand on a pillar: a warning, then it drags you down. Shoot from outside the arena: no damage.
+- [ ] `/kill` a lair boss: the lair wakes it again about two minutes later. Kill it yourself: it does not.
+- [ ] Kill Nyx over the void: the Void Eye is in your inventory.
+- [ ] A night hunter still follows you.
+- [ ] Controls screen: no red conflict on the Art Library (`,`) or Quick Arts (`Z`).
+- [ ] Drink the Elixir at a high level: Blood Level 1, the Path screen empty, no leftover bonus hearts or speed.
+- [ ] Put the JAR in a launcher: the mod list shows the new licence text.
 
 ## Final optimization round (22/12/2026, branch wt/opt3)
 
@@ -1987,3 +2018,22 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] In a client, find a Limiar and a Gehena area by flying: the terrain, strata bands in the Glass Cliffs and the cavern floors look the same as before (the rewrite is proved equal block by block in `surface_balance.py`, not seen).
 - [ ] With two players near each other, one a vampire: the other sees the form at once on joining and after a dimension change; the HUD bars still move when energy changes; the Nemesis plate still appears, updates when the fight changes it, and clears when you walk away.
 - [ ] With the harness off, check the game log has no `[Perf]` lines.
+
+## Verbs, Guard spoke, Trials, tempering, grafts (22/12/2026, branch wt/verbs)
+
+Automated (VerbsTest inside the required test): every verb's trigger and effect on live zombies; all nine glyphs; Guard spoke formulas; temper stages, sockets, attributes and recipes; graft offer/take/drop; the three trials' wards and victory; the three Ultimate Arts.
+
+For a person, in game (none observed yet):
+
+- [ ] Swear a tier II and a tier III doctrine on each pact; the card shows the verb line, chat explains it.
+- [ ] Sprint and tap sneak: Night Step, Apex Pounce, Trip Charge fire and feel reliable; no accidental triggers when stopping.
+- [ ] Stances: Moonwell and Vigil start when still, stop on a step.
+- [ ] Telegraphs (overlay line, sound, particles) are readable and not noisy in a long fight.
+- [ ] Order: alternate sword and crossbow; the smite arrives.
+- [ ] Refuse Death against a boss blow; the 90 s rest is respected.
+- [ ] Guard build against a caster boss: Grit message and sound at five stacks.
+- [ ] Each Capstone Trial at 90, 95, 100: ring, slam warning, pact mechanic, death and leaving fail it, the champion's health feels right.
+- [ ] Sneak and swap hands fires the Ultimate Art and does not swap items.
+- [ ] Temper a sword and a chestplate on an anvil; enchantments kept; sockets accept runes.
+- [ ] Kill a Nemesis; click a graft line; clan members hit harder.
+- [ ] Two players on a dedicated server: verbs, trials and grafts never cross players.

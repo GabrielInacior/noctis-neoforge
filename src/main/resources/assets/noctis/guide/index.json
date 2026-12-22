@@ -713,6 +713,46 @@
       "web_overview",
       "power_level"
      ]
+    },
+    {
+     "id": "verbs",
+     "icon": "pilgrim_key",
+     "title": "Verbs: what a doctrine lets you do",
+     "summary": "The second and third doctrines of every pact give a new thing to do, not only numbers.",
+     "see": [
+      "path_screen",
+      "capstone_trials",
+      "grafts"
+     ]
+    },
+    {
+     "id": "guard_spoke",
+     "icon": "pilgrim_key",
+     "title": "The Guard spoke: Warded Plate and Grit",
+     "summary": "What the Guard spoke does that armour points cannot.",
+     "see": [
+      "web_overview",
+      "verbs"
+     ]
+    },
+    {
+     "id": "capstone_trials",
+     "icon": "pilgrim_key",
+     "title": "Capstone Trials and Ultimate Arts",
+     "summary": "At Blood Level 90, 95 and 100 a champion of your pact waits; the first victory grants an Ultimate Art.",
+     "see": [
+      "verbs",
+      "blood_level"
+     ]
+    },
+    {
+     "id": "grafts",
+     "icon": "pilgrim_key",
+     "title": "Grafts: the blood of a Nemesis",
+     "summary": "Fell a Nemesis and take one of its traits into yourself, strength and weakness both.",
+     "see": [
+      "verbs"
+     ]
     }
    ]
   },
@@ -1223,6 +1263,16 @@
       "gear_cloaks",
       "gear_templates",
       "gear_mob_armor"
+     ]
+    },
+    {
+     "id": "tempering",
+     "icon": "ascendant_temper_core",
+     "title": "Tempering plain gear",
+     "summary": "Temper Cores carry the plain gear toward the bloodline tiers, on the anvil.",
+     "see": [
+      "gear_ladder",
+      "runes_sockets"
      ]
     }
    ]
@@ -2720,7 +2770,7 @@
   },
   "signature": {
    "label": "Use your bloodline signature art",
-   "hint": "Equip it in the Art Library (L) and cast it from the wheel."
+   "hint": "Equip it in the Art Library (K, Arts tab) and cast it from the wheel."
   },
   "trial": {
    "label": "Win a Trial (Blood Level 6)",

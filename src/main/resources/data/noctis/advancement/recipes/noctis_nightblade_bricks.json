@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:nightblade_bricks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:nightblade_brazier",
+      "noctis:nightblade_brick_slab",
+      "noctis:nightblade_brick_stairs",
+      "noctis:nightblade_crest",
+      "noctis:nightblade_inlay",
+      "noctis:nightblade_pinnacle"
+    ]
+  }
+}

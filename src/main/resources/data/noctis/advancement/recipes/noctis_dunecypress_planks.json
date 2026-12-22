@@ -1,0 +1,44 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:dunecypress_planks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:dunecypress_slab",
+      "noctis:dunecypress_stairs",
+      "noctis:salon/penitent_bookcase",
+      "noctis:salon/penitent_candle_rack",
+      "noctis:salon/penitent_chained_lectern",
+      "noctis:salon/penitent_confessional",
+      "noctis:salon/penitent_hanging_sign",
+      "noctis:salon/penitent_kneeler",
+      "noctis:salon/penitent_library_ladder",
+      "noctis:salon/penitent_library_wall",
+      "noctis:salon/penitent_market_stall",
+      "noctis:salon/penitent_monk_cot",
+      "noctis:salon/penitent_scriptorium_desk",
+      "noctis:salon/penitent_well",
+      "noctis:survival/dunecypress_button",
+      "noctis:survival/dunecypress_door",
+      "noctis:survival/dunecypress_fence",
+      "noctis:survival/dunecypress_fence_gate",
+      "noctis:survival/dunecypress_pressure_plate",
+      "noctis:survival/dunecypress_trapdoor"
+    ]
+  }
+}

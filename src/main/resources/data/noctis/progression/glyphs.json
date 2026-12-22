@@ -8,27 +8,27 @@
   {
    "id": "pierce",
    "kinds": "A",
-   "share": 0.6,
+   "share": 0.5,
    "reach": 6
   },
   {
    "id": "arc",
    "kinds": "A",
-   "share": 0.4,
+   "share": 0.35,
    "reach": 6,
    "count": 2
   },
   {
    "id": "burst",
    "kinds": "A",
-   "share": 0.3,
+   "share": 0.25,
    "reach": 2.5,
    "count": 4
   },
   {
    "id": "embers",
    "kinds": "A",
-   "share": 0.12,
+   "share": 0.05,
    "reach": 2.5,
    "life": 60,
    "every": 10
@@ -41,7 +41,7 @@
   {
    "id": "surge",
    "kinds": "B",
-   "refund": 0.25
+   "refund": 0.15
   },
   {
    "id": "quicken",
@@ -51,7 +51,7 @@
   {
    "id": "focus",
    "kinds": "B",
-   "cost": 0.15
+   "cost": 0.2
   },
   {
    "id": "ward",

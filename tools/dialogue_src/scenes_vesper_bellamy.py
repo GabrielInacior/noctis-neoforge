@@ -38,7 +38,7 @@ SCENES.append(S('bellamy_1', 'bellamy', {
         O(t("Sourced from where, exactly?", "Obtida onde, exatamente?"), 'labels', do=['flag:bellamy_asked_labels']),
     ]),
     'labels': N(t("Provenance, my dear patron. A wine without a village is vinegar, and a vintage without a name is merely an accident someone had.",
-                  "Procedência, meu caro cliente. Vinho sem aldeia é vinagre, e safra sem nome é só um acidente que alguém sofreu."), [
+                  "Procedência, minha cara clientela. Vinho sem aldeia é vinagre, e safra sem nome é só um acidente que alguém sofreu."), [
         O(t("And Widow Amsel approves of being drunk?", "E a viúva Amsel aprova ser bebida?"), 'amsel'),
         O(t("Then pour me the cheapest accident.", "Então me sirva o acidente mais barato."), 'end', do=['give:noctis:blood_vial*1', 'conscience:+1']),
     ]),
@@ -133,7 +133,7 @@ SCENES.append(S('bellamy_4a', 'bellamy', {
     'truth': N(t("The boy considers this with terrible patience. Would my father have been a good price, he asks, and nobody on the street has an answer for him.",
                  "O menino considera isso com uma paciência terrível. O meu pai teria dado um bom preço, pergunta, e ninguém na rua tem resposta para ele."), end=True),
     'answer': N(t("It stopped, young man, because someone decided your father should keep all of himself. He takes off his coat and puts it around the boy, and says it is worth three emeralds, so do not let anyone give you less.",
-                  "Parou, meu rapaz, porque alguém decidiu que o seu pai devia ficar inteiro. Ele tira o casaco, põe no menino e diz: vale três esmeraldas, então não deixe ninguém lhe dar menos."), end=True),
+                  "Parou, meu bem, porque alguém decidiu que o seu pai devia ficar inteiro. Ele tira o casaco, põe no menino e diz: vale três esmeraldas, então não deixe ninguém lhe dar menos."), end=True),
 }, tags=['char:bellamy', 'faction:vesper', 'arc:4a', 'kind:arc', 'trigger:talk', 'needs:flag:seen_bellamy_3', 'needs:flag:bellamy_cellar_closed']))
 
 SCENES.append(S('bellamy_4b', 'bellamy', {

@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:gloamstone"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:limiar/cobbled_gloamstone_from_gloamstone_stonecutting",
+      "noctis:limiar/gloamstone_bricks_from_gloamstone_stonecutting",
+      "noctis:limiar/polished_gloamstone",
+      "noctis:limiar/polished_gloamstone_from_gloamstone_stonecutting"
+    ]
+  }
+}

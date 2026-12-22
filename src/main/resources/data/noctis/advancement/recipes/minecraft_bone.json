@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:bone"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:armory/wolfhide_buckler",
+      "noctis:bloodmaw_shingle",
+      "noctis:bone_mass_from_bones",
+      "noctis:crypt/sarcophagus",
+      "noctis:salon/street_prisoner_cage"
+    ]
+  }
+}

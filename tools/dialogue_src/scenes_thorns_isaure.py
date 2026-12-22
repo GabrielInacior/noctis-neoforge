@@ -1,4 +1,4 @@
-"""Court of Thorns: the arc of Isaure Quill, mortal-born bladewright, who says my lady, of course to everyone and cuts keys into their jewellery."""
+"""Court of Thorns: the arc of Isaure Quill, mortal-born bladewright, who says honoured guest, of course to everyone and cuts keys into their jewellery."""
 from dialogue_lib import S, N, O, T
 
 
@@ -7,7 +7,7 @@ def t(en, pt):
 
 
 SCENES = []
-CAST = {'isaure': ('Isaure Quill, Bladewright', 'thorns', 'mortal-born thrall smith; servile cheer over a steel core, my lady of course; forges keys into thorn brooches to free the garden thralls')}
+CAST = {'isaure': ('Isaure Quill, Bladewright', 'thorns', 'mortal-born thrall smith; servile cheer over a steel core, honoured guest of course; forges keys into thorn brooches to free the garden thralls')}
 FLAGS = {
     'isaure_met': 'The player has been served at Isaure\'s forge in Thorn Court.',
     'isaure_kind': 'The player spoke to Isaure as a person at the first meeting.',
@@ -28,8 +28,8 @@ RUMOURS = {
 
 # ------------------------------------------------------------------ 1: the fitting
 SCENES.append(S('isaure_1', 'isaure', {
-    'start': N(t("A blade for the hip, a blade for the boot, or a blade for a relative? My lady, of course. I say my lady to everybody, it saves me finding out which of you flogs for a mistake.",
-                 "Uma lâmina para a cintura, uma para a bota ou uma para um parente? Claro, minha senhora. Chamo todo mundo de minha senhora, assim não preciso descobrir qual de vocês manda açoitar por engano."), [
+    'start': N(t("A blade for the hip, a blade for the boot, or a blade for a relative? Honoured guest, of course. I say honoured guest to everybody, it saves me finding out which of you flogs for a mistake.",
+                 "Uma lâmina para a cintura, uma para a bota ou uma para um parente? Claro, visita ilustre. Chamo todo mundo de visita ilustre, assim não preciso descobrir qual de vocês manda açoitar por engano."), [
         O(t("I do not flog. What do they call you when nobody is listening?", "Eu não açoito. Como chamam você quando ninguém está ouvindo?"), 'name', do=['flag:isaure_met', 'flag:isaure_kind', 'conscience:-1', 'esteem:+3']),
         O(t("Then say it lower, and measure my hand.", "Então diga mais baixo, e meça a minha mão."), 'measure', do=['flag:isaure_met']),
         O(t("[Ruthless] Kneel while you take the order.", "[Implacável] De joelhos para anotar o pedido."), 'kneel', if_=['conscience>=2'], show=True,
@@ -45,14 +45,14 @@ SCENES.append(S('isaure_1', 'isaure', {
         O(t("Leave it in.", "Deixe o meio segundo."), 'brooch', do=['conscience:-1']),
         O(t("Take it out.", "Tire."), 'out', do=['conscience:+1']),
     ]),
-    'kneel': N(t("My lady, of course. From down here I can see the buckle on your left boot is about to give. I shall not mention it.",
-                 "Claro, minha senhora. Daqui de baixo dá para ver que a fivela da sua bota esquerda está para arrebentar. Não vou dizer nada."), end=True),
+    'kneel': N(t("Honoured guest, of course. From down here I can see the buckle on your left boot is about to give. I shall not mention it.",
+                 "Claro, visita ilustre. Daqui de baixo dá para ver que a fivela da sua bota esquerda está para arrebentar. Não vou dizer nada."), end=True),
     'brooch': N(t("Come back when it is tempered. And take a thorn brooch for the collar, they are free with every blade, I make an enormous number of them.",
                   "Volte quando estiver temperada. E leve um broche de espinho para a gola, vão de brinde com toda lâmina, eu faço uma quantidade enorme deles."), end=True),
     'forge': N(t("The Countess owns the forge, the anvil, the coal and the two arms I work it with. I own the hour after the bell. You would be astonished what fits in an hour.",
                  "A Condessa é dona da forja, da bigorna, do carvão e dos dois braços com que trabalho. Eu sou dona da hora depois do sino. Você se espantaria com o que cabe numa hora."), end=True),
-    'out': N(t("My lady, of course. It will be a perfect sword, and I will not ask after whoever it meets.",
-               "Claro, minha senhora. Vai ser uma espada perfeita, e não vou perguntar por quem cruzar com ela."), end=True),
+    'out': N(t("Honoured guest, of course. It will be a perfect sword, and I will not ask after whoever it meets.",
+               "Claro, visita ilustre. Vai ser uma espada perfeita, e não vou perguntar por quem cruzar com ela."), end=True),
 }, tags=['char:isaure', 'faction:thorns', 'arc:1', 'kind:arc', 'needs:level>=55']))
 
 # ------------------------------------------------------------------ 2: the brooch
@@ -71,13 +71,13 @@ SCENES.append(S('isaure_2', 'isaure', {
         O(t("Metal costs. I have iron to spare.", "Metal custa. Tenho ferro sobrando."), 'iron', if_=['item:minecraft:iron_ingot*16'], show=True,
           why=t("[Item] you need 16 iron ingots", "[Item] você precisa de 16 lingotes de ferro"), do=['take:minecraft:iron_ingot*16', 'flag:isaure_courier', 'conscience:-1', 'esteem:+10', 'rumour:thralls_keys'], weight='major'),
     ]),
-    'faulty': N(t("...My lady, of course. A duller one. You are the first of them in four years to be stupid on purpose, and I could weep on the anvil.",
-                  "...Claro, minha senhora. Um mais sem graça. Em quatro anos você é a primeira criatura deles a se fazer de boba de propósito, e eu seria capaz de chorar em cima da bigorna."), [
+    'faulty': N(t("...Honoured guest, of course. A duller one. You are the first of them in four years to be stupid on purpose, and I could weep on the anvil.",
+                  "...Claro, visita ilustre. Um mais sem graça. Em quatro anos você é a primeira criatura deles a se fazer de boba de propósito, e eu seria capaz de chorar em cima da bigorna."), [
         O(t("How many dull ones can you make by Sunday? I will deliver them.", "Quantos sem graça dá para fazer até domingo? Eu entrego."), 'courier', do=['flag:isaure_courier', 'quest.start:escort', 'conscience:-1'], weight='major'),
         O(t("Then stay dry. I was never here.", "Então fique de olho seco. Eu nunca estive aqui."), 'silent', do=['flag:isaure_silent']),
     ]),
-    'forced': N(t("The dormitory in the east garden. The words come out of Isaure one at a time, like teeth, and when the last is out there is nothing cheerful left in the face at all. My lady. Of course.",
-                  "O dormitório do jardim leste. As palavras saem de Isaure uma a uma, feito dentes, e quando sai a última não resta nada de alegre naquele rosto. Minha senhora. Claro."), end=True, speaker='narrator'),
+    'forced': N(t("The dormitory in the east garden. The words come out of Isaure one at a time, like teeth, and when the last is out there is nothing cheerful left in the face at all. Honoured guest. Of course.",
+                  "O dormitório do jardim leste. As palavras saem de Isaure uma a uma, feito dentes, e quando sai a última não resta nada de alegre naquele rosto. Visita ilustre. Claro."), end=True, speaker='narrator'),
     'courier': N(t("Wear one, carry the rest, and pay compliments to every guard you pass. Guilt walks quickly. Vanity stops to be admired, so be vain.",
                    "Use um, carregue o resto e elogie cada guarda por quem passar. A culpa anda depressa. A vaidade para para ser admirada, então tenha vaidade."), end=True),
     'silent': N(t("Silence is a fair price, it is what most of them paid for me. Your sword is ready. I left the half second in.",
@@ -112,8 +112,8 @@ SCENES.append(S('isaure_3', 'isaure', {
         O(t("Through the caverns. I will walk in front.", "Pelas cavernas. Eu vou na frente."), 'exodus', do=['flag:isaure_exodus', 'quest.start:escort', 'conscience:-1', 'rumour:player_mercy'], weight='major'),
         O(t("Not at all. You have done enough. Stay alive.", "De jeito nenhum. Você já fez o bastante. Fique viva."), 'stays', do=['flag:isaure_stays'], weight='major'),
     ]),
-    'rising': N(t("My lady, of course. I want you to understand that I have been waiting my entire life to say that and mean it.",
-                  "Claro, minha senhora. Quero que você entenda que esperei a vida inteira para dizer isso e estar falando sério."), end=True),
+    'rising': N(t("Honoured guest, of course. I want you to understand that I have been waiting my entire life to say that and mean it.",
+                  "Claro, visita ilustre. Quero que você entenda que esperei a vida inteira para dizer isso e estar falando sério."), end=True),
     'exodus': N(t("In front, where the things that live in the Veins will meet you first. That is the most romantic offer I have ever had, and a man once offered me a goose.",
                   "Na frente, onde as coisas que moram nas Veias encontram você primeiro. É a proposta mais romântica que já recebi, e olhe que uma vez me ofereceram um ganso."), end=True),
     'stays': N(t("Enough. There is a girl of nine in that dormitory who has learned to sleep with her arm already out for the roses. You go and tell her what the word means.",
@@ -122,8 +122,8 @@ SCENES.append(S('isaure_3', 'isaure', {
 
 # ------------------------------------------------------------------ 4a: after the rising
 SCENES.append(S('isaure_4a', 'isaure', {
-    'start': N(t("Isaure is at the bench with one arm strapped to her chest, cutting letters into a strip of steel with the other. The east garden burned for two nights. She does not say my lady.",
-                 "Isaure está na bancada com um braço amarrado ao peito, gravando letras numa tira de aço com o outro. O jardim leste queimou por duas noites. Ela não diz minha senhora."), [
+    'start': N(t("Isaure is at the bench with one arm strapped to her chest, cutting letters into a strip of steel with the other. The east garden burned for two nights. She does not say honoured guest.",
+                 "Isaure está na bancada com um braço amarrado ao peito, gravando letras numa tira de aço com o outro. O jardim leste queimou por duas noites. Ela não diz visita ilustre."), [
         O(t("What are you writing?", "O que você está gravando?"), 'names'),
         O(t("Read them to me. All of them.", "Leia para mim. Todos."), 'read', if_=['flag:isaure_named_dead'], show=True,
           why=t("[Wait] they are still counting the dead", "[Espere] ainda estão contando os mortos"), do=['conscience:-2', 'esteem:+6'], weight='major'),
@@ -146,8 +146,8 @@ SCENES.append(S('isaure_4a', 'isaure', {
 
 # ------------------------------------------------------------------ 4b: the quiet endings
 SCENES.append(S('isaure_4b', 'isaure', {
-    'start': N(t("My lady, of course. She says it brightly, over the noise of the grindstone, for the benefit of the two countesses choosing daggers. When they have gone she locks the door and waits for you to begin.",
-                 "Claro, minha senhora. Ela diz com alegria, por cima do barulho do rebolo, para as duas condessas que escolhem adagas. Quando elas saem, tranca a porta e espera você começar."), [
+    'start': N(t("Honoured guest, of course. She says it brightly, over the noise of the grindstone, for the benefit of the two countesses choosing daggers. When they have gone she locks the door and waits for you to begin.",
+                 "Claro, visita ilustre. Ela diz com alegria, por cima do barulho do rebolo, para as duas condessas que escolhem adagas. Quando elas saem, tranca a porta e espera você começar."), [
         O(t("A letter came from over the water. Forty signatures, most of them crosses.", "Chegou uma carta do outro lado da água. Quarenta assinaturas, quase todas em cruz."), 'letter', if_=['flag:isaure_exodus', '!flag:ilyra_keys_sold'], show=True,
           why=t("[Caverns] nobody crossed because of you", "[Cavernas] ninguém atravessou por sua causa"), do=['esteem:+8', 'give:noctis:royal_garnet*1']),
         O(t("And the girl who slept with her arm out?", "E a menina que dormia com o braço estendido?"), 'girl', if_=['flag:isaure_stays'], show=True,
@@ -158,17 +158,17 @@ SCENES.append(S('isaure_4b', 'isaure', {
     ], speaker='narrator'),
     'letter': N(t("She reads it standing, then sitting, then on the floor with her back against the quench barrel. One of them has opened a bakery. She keeps repeating it, a bakery, a bakery, as though it were the obscenest thing she has ever heard.",
                   "Ela lê de pé, depois sentada, depois no chão com as costas no barril de têmpera. Um deles abriu uma padaria. Ela fica repetindo, uma padaria, uma padaria, como se fosse a coisa mais obscena que já ouviu."), end=True, speaker='narrator'),
-    'girl': N(t("She died in the frost month, quietly, the way they prefer it. You asked me to stay alive and I have been extremely good at it. Is there anything else my lady would like me to be good at?",
-                "Morreu no mês da geada, quietinha, do jeito que eles preferem. Você me pediu para ficar viva e eu tenho sido excelente nisso. Minha senhora deseja que eu seja excelente em mais alguma coisa?"), [
+    'girl': N(t("She died in the frost month, quietly, the way they prefer it. You asked me to stay alive and I have been extremely good at it. Is there anything else honoured guest would like me to be good at?",
+                "Morreu no mês da geada, quietinha, do jeito que eles preferem. Você me pediu para ficar viva e eu tenho sido excelente nisso. Visita ilustre deseja que eu seja excelente em mais alguma coisa?"), [
         O(t("Yes. Make the keys again.", "Sim. Volte a fazer as chaves."), 'again', do=['flag:isaure_courier', 'conscience:-1', 'quest.start:amends'], weight='major'),
         O(t("No.", "Não."), 'no', do=['conscience:+1']),
     ], speaker='isaure'),
     'queen': N(t("I know. It is why I have finished all my commissions early. Do collect yours, I should hate to die owing a customer.",
                  "Eu sei. Por isso adiantei todas as encomendas. Passe para pegar a sua, eu detestaria morrer devendo a cliente."), end=True, speaker='isaure'),
-    'oil': N(t("My lady, of course. She oils it, and wipes it, and hands it back hilt first. The half second is still in there.",
-               "Claro, minha senhora. Ela unta, limpa e devolve a espada com o cabo para você. O meio segundo continua lá dentro."), end=True),
+    'oil': N(t("Honoured guest, of course. She oils it, and wipes it, and hands it back hilt first. The half second is still in there.",
+               "Claro, visita ilustre. Ela unta, limpa e devolve a espada com o cabo para você. O meio segundo continua lá dentro."), end=True),
     'again': N(t("The padlock is new. Then I shall need to meet the padlock, take it to dinner, and learn what it likes.",
                  "O cadeado é novo. Então vou ter de conhecer o cadeado, levar para jantar e descobrir do que ele gosta."), end=True, speaker='isaure'),
-    'no': N(t("My lady, of course.",
-              "Claro, minha senhora."), end=True, speaker='isaure'),
+    'no': N(t("Honoured guest, of course.",
+              "Claro, visita ilustre."), end=True, speaker='isaure'),
 }, tags=['char:isaure', 'faction:thorns', 'arc:4b', 'kind:arc', 'needs:flag:seen_isaure_3', 'needs:!flag:isaure_rising']))

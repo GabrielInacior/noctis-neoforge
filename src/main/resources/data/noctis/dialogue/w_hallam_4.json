@@ -10,6 +10,13 @@
      ],
      "go": "lit",
      "text": "noctis.dlg.w_hallam_4.count.o1"
+    },
+    {
+     "do": [
+      "flag:w_lamp_lit"
+     ],
+     "go": "unread",
+     "text": "noctis.dlg.w_hallam_4.count.o2"
     }
    ]
   },
@@ -30,8 +37,24 @@
     {
      "go": "count",
      "text": "noctis.dlg.w_hallam_4.start.o2"
+    },
+    {
+     "do": [
+      "flag:w_lamp_lit"
+     ],
+     "go": "lit",
+     "if": [
+      "conscience<=-2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.w_hallam_4.start.o3",
+     "why": "noctis.dlg.w_hallam_4.start.o3.why"
     }
    ]
+  },
+  "unread": {
+   "end": true,
+   "line": "noctis.dlg.w_hallam_4.unread"
   }
  },
  "speaker": "hallam",

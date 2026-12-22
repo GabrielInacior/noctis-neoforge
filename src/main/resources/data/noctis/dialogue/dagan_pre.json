@@ -34,6 +34,21 @@
     {
      "go": "come",
      "text": "noctis.dlg.dagan_pre.start.o3"
+    },
+    {
+     "do": [
+      "flag:dagan_parley",
+      "esteem:ashen:+3",
+      "conscience:-1"
+     ],
+     "go": "word",
+     "if": [
+      "art:bone_crusher"
+     ],
+     "show": true,
+     "text": "noctis.dlg.dagan_pre.start.o4",
+     "weight": "major",
+     "why": "noctis.dlg.dagan_pre.start.o4.why"
     }
    ]
   },

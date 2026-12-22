@@ -189,6 +189,12 @@ def stage_of(level):
 
 # ----------------------------------------------------------------------------------------- the Web
 _web = {}
+_guard = {}                           # Guard-spoke nodes of the same walk (Bulwark: docs/MIGHT.md "The Guard spoke")
+BULWARK = src('Bulwark.java')
+WARD_PER_ARMOR, WARD_CAP = const('WARD_PER_ARMOR', BULWARK), const('WARD_CAP', BULWARK)
+GRIT_PER, GRIT_MAX, GUARD_NODES = const('GRIT_PER', BULWARK), const('GRIT_MAX', BULWARK), const('GUARD_NODES', BULWARK)
+FLOOR_NODES, OUTMATCH = const('FLOOR_NODES', BULWARK), const('OUTMATCH', BULWARK)
+SPOKE_COMPLETE = const('SPOKE_COMPLETE', BULWARK)
 
 
 def web(build, level):
@@ -200,8 +206,9 @@ def web(build, level):
         import rpg_sim
         d = rpg_sim.load('web_audit_after.json')
         spokes, kind, _ = BUILD_SPECS[build]
-        t, _ = rpg_sim.totals(d, rpg_sim.walk(d, level, spokes, rpg_sim.points_of(d, level)))
+        t, spoke = rpg_sim.totals(d, rpg_sim.walk(d, level, spokes, rpg_sim.points_of(d, level)))
         _web[key] = (t, kind)
+        _guard[key] = spoke[4] if spoke[4] > spoke[3] or spoke[4] >= SPOKE_COMPLETE else 0
     return _web[key]
 
 
@@ -214,6 +221,7 @@ def web(build, level):
 BUILD_SPECS = {'Bruiser': ((1, 4), 'melee', False), 'Caster': ((3, 0), 'caster', False), 'Dodger': ((2, 5), 'ranged', True),
                'Tank': ((0, 4), 'melee', False), 'Hybrid': ((1, 3), 'melee', False)}
 BUILDS = list(BUILD_SPECS)
+BOSS_MAGIC = .5                       # share of a boss's damage that armour cannot stop (spells), the share Bulwark's ward turns
 HEAL_UPTIME = .5                      # in a boss fight a build regenerates about half the time (hits interrupt nothing in the game, but the blows come in bursts)
 EVADE_CAP, DODGE_COST = .25, .15      # a dodger's speed above a mortal's, as a share of blows avoided (at most), and the uptime it gives up for moving
 AOE_SHARE = .35                       # in a party, the share of a boss's blows that hit everyone near instead of one player (the rest go to one)
@@ -246,6 +254,11 @@ class Player:
         self.armor = min(30, ARMOR_POINTS[tier] + (g['armor'] if g else 0) + w('ARMOR'))
         self.tough = TOUGH[tier] + (g['tough'] if g else 0) + w('TOUGHNESS')
         self.ward = g['ward'] if g else 0
+        # Bulwark: the Guard spoke turns part of what armour cannot stop (a boss's spells) and builds Grit while it is struck
+        share = max(0.0, min(1.0, (_guard.get((build, level), 0) - FLOOR_NODES) / (GUARD_NODES - FLOOR_NODES))) if build and g else 0.0
+        plate = ARMOR_POINTS[tier] + (g['armor'] if g else 0) + t.get('ARMOR', 0)
+        self.magic_ward = min(WARD_CAP, plate * WARD_PER_ARMOR) * share
+        self.grit = GRIT_PER * GRIT_MAX * share
         weapon = SWORD[tier]
         claw = g['claw'] if g else 0
         self.hit = (weapon + claw) * (1 + (g['dmg'] if g else 0)) * (1 + w('DAMAGE') / 100)
@@ -472,14 +485,15 @@ def pack_fight(p, foes, T_extra=0.0):
 
 def boss_fight(p, name, hp, armor, dmg, level, king):
     """The pacing model of tools/pacing_sim.py on the new player: seconds to kill, seconds to survive, margin."""
+    held = 1.0 if level - p.level <= OUTMATCH else 0.0      # Bulwark fails against a foe far above the player
     php = p.hp * SUSTAIN
     typical = BOSS_TYPICAL * dmg
     heavy_cap = HIT_CAP * p.hp
     if king:
         typical = 6 * dmg
-    per = typical * (1 - p.ward) * LAND * (1 - p.evade) * p.guard_rel(typical) / 4.0
+    per = typical * (1 - p.ward) * LAND * (1 - p.evade) * p.guard_rel(typical) / 4.0 * (1 - BOSS_MAGIC * held * p.magic_ward)
     survive = php / max(per * .2, per - p.heal_rel())
-    dps = p.dps_raw() * p.uptime * p.arts_factor
+    dps = p.dps_raw() * p.uptime * p.arts_factor * (1 + held * p.grit)
     ehp = hp / (1 - mitigation(armor, 0, p.hit))
     fight = ehp / dps
     return fight, survive, survive / fight, min(HEAVY * dmg * 1.2 * (1 - p.ward), heavy_cap) / p.hp
@@ -530,12 +544,12 @@ def party_fight(ps, hp, armor, dmg, king):
     AOE_SHARE of them that hit everyone near; so each of n players takes (1 + AOE_SHARE x (n-1)) / n of a solo player's incoming damage."""
     n = len(ps)
     factor = 1 + PARTY_STEP * (min(n, PARTY_MAX) - 1)
-    rate = sum(p.dps_raw() * p.uptime * p.arts_factor * (1 - mitigation(armor, 0, p.hit)) for p in ps)
+    rate = sum(p.dps_raw() * p.uptime * p.arts_factor * (1 + p.grit) * (1 - mitigation(armor, 0, p.hit)) for p in ps)
     fight = hp * factor / rate
     typical = (6 if king else BOSS_TYPICAL) * dmg
     spread = (1 + AOE_SHARE * (n - 1)) / n
     def incoming(p):
-        return typical * (1 - p.ward) * LAND * (1 - p.evade) * p.guard_rel(typical) / 4.0 * spread
+        return typical * (1 - p.ward) * LAND * (1 - p.evade) * p.guard_rel(typical) / 4.0 * spread * (1 - BOSS_MAGIC * p.magic_ward)
     survive = min(p.hp * SUSTAIN / max(incoming(p) * .2, incoming(p) - p.heal_rel()) for p in ps)
     return fight, survive / fight, survive
 
@@ -1056,6 +1070,8 @@ def main():
     elif '--check' in sys.argv:
         import prog_sim   # the progression layer's doctrines, ceilings and Torment against the same bands (docs/PROGRESSION.md "Depth round")
         problems = problems + ['progression: ' + q for q in prog_sim.evaluate()[1]]
+        import verb_sim   # the verbs of the doctrines (docs/PROGRESSION.md "Verbs")
+        problems = problems + ['verbs: ' + q for q in verb_sim.evaluate()[1]]
         for p in problems:
             print('FAIL:', p)
         sys.exit(1 if problems else 0)

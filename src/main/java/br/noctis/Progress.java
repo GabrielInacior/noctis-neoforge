@@ -67,6 +67,10 @@ final class Progress {
     bus.addListener(Progress::nameFormat);
     bus.addListener(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post.class, Progress::damaged);
     Glyphs.init();
+    Verbs.init();
+    Bulwark.init();
+    Capstones.init();
+    Graft.init();
   }
 
   // ------------------------------------------------------------------ the bonus vector
@@ -224,7 +228,9 @@ final class Progress {
     if (old == option) return 0;
     if (old >= 0 && !spend(p, ProgData.DOC_COST[tier])) return 5;
     seti(p, "doc", ProgData.withPick(picks, tier, option));
-    say(p, T.tr("§6✦ Doctrine %s §7sworn", ProgData.text("doc", ProgData.DOCTRINE[pact][tier][option].id(), "name")));
+    var sworn = ProgData.DOCTRINE[pact][tier][option];
+    say(p, T.tr("§6✦ Doctrine %s §7sworn", ProgData.text("doc", sworn.id(), "name")));
+    if (sworn.verb() != null) say(p, T.tr("§d✦ New verb §f%s§7: %s", ProgData.text("verb", sworn.id(), "name"), ProgData.text("verb", sworn.id(), "text")));
     p.level().playSound(null, p.blockPosition(), Sounds.get("ui.art_equip"), SoundSource.PLAYERS, .8f, .8f);
     int n = 0;
     for (int t = 0; t < 3; t++) if (ProgData.pick(geti(p, "doc"), t) >= 0) n++;

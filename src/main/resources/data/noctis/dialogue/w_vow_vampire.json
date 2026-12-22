@@ -1,6 +1,10 @@
 {
  "id": "w_vow_vampire",
  "nodes": {
+  "answer": {
+   "end": true,
+   "line": "noctis.dlg.w_vow_vampire.answer"
+  },
   "endure": {
    "end": true,
    "line": "noctis.dlg.w_vow_vampire.endure"
@@ -10,8 +14,22 @@
    "line": "noctis.dlg.w_vow_vampire.forget"
   },
   "later": {
-   "end": true,
-   "line": "noctis.dlg.w_vow_vampire.later"
+   "line": "noctis.dlg.w_vow_vampire.later",
+   "options": [
+    {
+     "go": "end",
+     "text": "noctis.dlg.w_vow_vampire.later.o1"
+    },
+    {
+     "go": "answer",
+     "if": [
+      "level>=20"
+     ],
+     "show": true,
+     "text": "noctis.dlg.w_vow_vampire.later.o2",
+     "why": "noctis.dlg.w_vow_vampire.later.o2.why"
+    }
+   ]
   },
   "remember": {
    "end": true,

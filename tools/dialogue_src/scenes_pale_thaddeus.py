@@ -96,7 +96,7 @@ SCENES.append(S('thaddeus_3', 'thaddeus', {
         O(t("Ask her how many years she has served.", "Pergunte a ela há quantos anos ela serve."), 'ask', do=['conscience:-1']),
         O(t("[Dominate] She will wake remembering a different shore.", "[Dominar] Ela vai acordar lembrando de outra margem."), 'dominate', if_=['art:dominate'], show=True,
           why=t("[Dominate] you need the art", "[Dominar] você precisa da arte")),
-        O(t("[Partner] I will take her over myself, as cargo.", "[Sócio] Eu mesmo a levo, como carga."), 'cargo', if_=['flag:thaddeus_partner'], show=True,
+        O(t("[Partner] I will take her over myself, as cargo.", "[Sócio] Eu levo, como carga."), 'cargo', if_=['flag:thaddeus_partner'], show=True,
           why=t("[Partner] you never took an oar", "[Sócio] você nunca pegou num remo"), do=['esteem:pale:+2']),
     ]),
     'deep': N(t("Very. Sixty-eight years and I have never put anyone under it. I had hoped to be talked out of that record ending tonight, and you have been no help at all.",

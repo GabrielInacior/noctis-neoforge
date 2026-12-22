@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:ghostwood_planks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:limiar/ghostwood_button",
+      "noctis:limiar/ghostwood_door",
+      "noctis:limiar/ghostwood_fence",
+      "noctis:limiar/ghostwood_fence_gate",
+      "noctis:limiar/ghostwood_pressure_plate",
+      "noctis:limiar/ghostwood_slab",
+      "noctis:limiar/ghostwood_stairs",
+      "noctis:limiar/ghostwood_trapdoor"
+    ]
+  }
+}

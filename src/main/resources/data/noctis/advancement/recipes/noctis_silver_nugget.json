@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:silver_nugget"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:gear/silver_arrow",
+      "noctis:gear/silver_bolt",
+      "noctis:gear/silver_lantern",
+      "noctis:salon/pale_carpet",
+      "noctis:salon/pale_rug_corner",
+      "noctis:salon/pale_rug_edge",
+      "noctis:silver_ingot_from_nuggets",
+      "noctis:silver_shot_from_silver"
+    ]
+  }
+}

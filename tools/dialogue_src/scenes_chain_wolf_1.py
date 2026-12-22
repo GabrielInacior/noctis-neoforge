@@ -98,14 +98,14 @@ SCENES.append(S('chw_2', 'sigrun', {
     'sheep': N(t("It was me. I mean it was nobody, I mean it was a very old sheep and it looked at me first, and also it ran, which I think everybody will agree is provoking.",
                  "Fui eu. Quer dizer, não foi ninguém, quer dizer, era uma ovelha muito velha e ela olhou para mim primeiro, e além disso correu, o que acho que todo mundo concorda que é provocação."), [
         O(t("Then it was me, if anyone asks.", "Então fui eu, se alguém perguntar."), 'mine', do=['flag:chw_blamed_self', 'conscience:-1']),
-        O(t("Then we go to the farmer and you tell him yourself.", "Então vamos ao fazendeiro e você mesmo conta a ele."), 'face', do=['flag:chw_fenrik_faced']),
+        O(t("Then we go to the farmer and you tell him yourself.", "Então vamos ao fazendeiro e quem conta a ele é você."), 'face', do=['flag:chw_fenrik_faced']),
         O(t("Twelve emeralds on his gatepost, and no story at all.", "Doze esmeraldas no mourão dele, e história nenhuma."), 'pay',
           if_=['item:minecraft:emerald*12'], show=True, why=t("[12 emeralds] you cannot cover a sheep", "[12 esmeraldas] você não paga uma ovelha"),
           do=['take:minecraft:emerald*12', 'flag:chw_farmer_paid']),
     ], speaker='fenrik'),
     'mine': N(t("Why would you do that? Nobody does that, I was going to blame a badger.",
                 "Por que você faria isso? Ninguém faz isso, eu ia pôr a culpa num texugo."), [
-        O(t("Because you are small and I am the nearest wolf.", "Porque você é pequeno e eu sou o lobo mais próximo."), 'mine_end', do=['esteem:+4']),
+        O(t("Because you are small and I am the nearest wolf.", "Porque você é filhote e eu sou o lobo mais perto."), 'mine_end', do=['esteem:+4']),
     ], speaker='fenrik'),
     'mine_end': N(t("A week mending that man's walls with your own two hands, and the cub carried stones beside you every day without being told. You will notice that I did not have to say a word, which nearly killed me.",
                     "Uma semana consertando os muros daquele homem com as próprias mãos, e o filhote carregou pedra ao seu lado todos os dias sem ninguém mandar. Repare que eu não precisei dizer uma palavra, o que quase me matou."), end=True),

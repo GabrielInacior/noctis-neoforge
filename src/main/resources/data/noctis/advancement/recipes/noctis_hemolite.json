@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:hemolite"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:blood_brazier",
+      "noctis:blood_cauldron",
+      "noctis:blood_stalactite",
+      "noctis:bloodrose_clasp",
+      "noctis:crimson_cincture",
+      "noctis:rune_claret",
+      "noctis:sanguine_anvil",
+      "noctis:vein_crystal",
+      "noctis:vermilion_band"
+    ]
+  }
+}

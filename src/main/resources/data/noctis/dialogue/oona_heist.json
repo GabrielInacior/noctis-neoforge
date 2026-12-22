@@ -27,6 +27,18 @@
      ],
      "go": "lamp",
      "text": "noctis.dlg.oona_heist.start.o2"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "lamp",
+     "if": [
+      "item:minecraft:torch*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.oona_heist.start.o3",
+     "why": "noctis.dlg.oona_heist.start.o3.why"
     }
    ]
   }
