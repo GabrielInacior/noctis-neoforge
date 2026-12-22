@@ -145,7 +145,7 @@ final class VaultShowcase {
       for (int k = 0; k < 4; k++) Compact.set(p, k, k == 0 ? Compact.GIVEN : k == 1 ? Compact.SLAIN : Compact.STOLEN);
       Verdict.corona(p);
       if (!Hall.inHall(p)) Hall.enter(p);
-      double ox = Hall.originX(1) + .5;
+      double ox = .5;
       look(p, hall, ox, Hall.FLOOR + 1, 4.5, ox, Hall.FLOOR, 0.5);
       log("open " + Vault.open(p));
     });

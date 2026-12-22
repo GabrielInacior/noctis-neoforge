@@ -13,6 +13,17 @@ Design: [docs/NEMESIS.md](docs/NEMESIS.md) section 13. Status: implemented, Game
 
 ![Weapons of the Orders](docs/gallery/looks-orders.png)
 
+## The Hall of Oaths rebuilt as one cathedral (22/12/2026, branch wt/hall)
+
+Design and the thirteen domains: [docs/HALL.md](docs/HALL.md). Status: implemented, GameTest green, captured in the preview client; **no person has walked it**.
+
+- **One Hall.** A processional nave, a rotunda under the broken Corona and three wings replace the three per-pact halls (and the wolves' star). Every bloodline, Bjorn included, has a domain with its own ground, architecture, weather, furniture, residents, sounds, welcome and oath answer. Lore is in lectern books.
+- **Generator.** `tools/hall_build.py` (with `hall_lib`, `hall_core`, `hall_vamp`, `hall_wolf`, `hall_hunt`) writes `data/noctis/structure/hall` and `data/noctis/hall/plan.json`; it fails on an unreachable altar, floating blocks, unsupported fluid, unknown block, sound or particle.
+- **Placing.** `HallBuilder` places the templates over server ticks from server start. Residents and manifestations (`HallLife`, `HallDweller`) exist only while a player is near and are not saved.
+- **Changed for players.** You arrive in the nave; the way to your altars is named on arrival; in the Hall only altars, the return stone, lecterns and doors answer a right click. The Vault door is the seal at the centre.
+- **Light.** The `noctis:hall` dimension has neutral moonlight and green foliage now (this also changes the look of the Vault and the Seat arenas, which share it).
+- **Removed.** `OathVault.java`, `StarHall.java` and the old builder in `Hall.java`. No save migration (the mod is unreleased).
+
 ## One design system for the whole interface (22/12/2026, branch wt/ui3)
 
 Rules and components: [docs/UI.md](docs/UI.md). Status: implemented and captured in the preview client; **not yet used by a person in play**.
