@@ -144,7 +144,7 @@ final class CompactShowcase {
       if (how > 0) Compact.set(p, 0, how);
       if (!Hall.inHall(p)) Hall.enter(p);
       var hall = p.level().getServer().getLevel(Hall.KEY);
-      double ox = Hall.originX(1) + .5;
+      double ox = .5;
       // the crossing, looking up the Vesper nave at its socket under the lantern
       cmd(p, "title @s clear");
       look(p, hall, ox, Hall.FLOOR + 6.2, 1.0, ox, Hall.FLOOR + 7.6, -4.5);

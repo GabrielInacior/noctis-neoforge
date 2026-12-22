@@ -35,7 +35,7 @@ final class VaultTest {
   private static void room(GameTestHelper test) {
     var hall = test.getLevel().getServer().getLevel(Hall.KEY);
     if (hall == null) return;
-    test.assertTrue(Vault.at(Vault.originX(1)) && Vault.at(Vault.originX(3)) && !Vault.at(Hall.originX(3)) && !Vault.at(SeatArena.originX(Seat.STEINAR)), "The Vaults lie apart from the Hall and the Seats");
+    test.assertTrue(Vault.at(Vault.originX(1)) && Vault.at(Vault.originX(3)) && !Vault.at(Hall.CENTRE.getX() + 110) && !Vault.at(SeatArena.originX(Seat.STEINAR)), "The Vaults lie apart from the Hall and the Seats");
     test.assertTrue(SeatArena.at(Vault.originX(1)), "A Vault is a room, not the Hall: the Hall's rules do not hold in it");
     for (int pact = 1; pact <= 3; pact++) {
       Vault.build(hall, pact);

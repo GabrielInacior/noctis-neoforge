@@ -100,6 +100,7 @@ public class NoctisClient {
               e.registerEntityRenderer(Fx.TYPE.get(), FxRenderer::new);
               e.registerEntityRenderer(Denizens.DENIZEN.get(), DenizenRenderer::new);
               e.registerEntityRenderer(Hall.MANIFEST.get(), ManifestRenderer::new);
+              e.registerEntityRenderer(Hall.DWELLER.get(), HallDwellerRenderer::new);
             });
     // the baked GUI panels are made from the sheets of the resource packs: made again after a reload
     bus.addListener((net.neoforged.neoforge.client.event.AddClientReloadListenersEvent e) -> e.addListener(Identifier.fromNamespaceAndPath("noctis", "panel_bake"),

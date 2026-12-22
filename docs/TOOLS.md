@@ -1281,3 +1281,7 @@ Design in [GEAR.md](GEAR.md) section 3.1. `python tools/tex_armor_gear.py` write
 ## Story third round
 
 `tools/echo_data.py` (remarks and regard of past choices) is compiled by `story_build.py`. After editing Java strings of `Guidance`, `Prologue` or `Trials`: `python tools/i18n.py`, then `python tools/i18n_story3_pt.py`. Capture of the first night: `-PnoctisPreview -PnoctisShowcase=prologue` (`PrologueShowcase.java`, never in the JAR).
+
+## Hall of Oaths
+
+`python tools/hall_build.py [--render]` writes the whole Hall ([HALL](HALL.md)): templates, `plan.json` and, with `--render`, top views in `run/hall`. Run `python tools/prop_lint.py hall/` and `python tools/support_lint.py hall/` after it. Capture with `gradlew runClient -PnoctisPreview -PnoctisShowcase=hall [-PnoctisIds=core,cut,vesper,...]`.

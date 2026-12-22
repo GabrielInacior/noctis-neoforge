@@ -1,5 +1,20 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Hall of Oaths cathedral (22/12/2026, branch wt/hall)
+
+Implemented and checked by machine: generator walk and floating checks, `support_lint`/`prop_lint` on `hall/`, `HallTest` (altars walkable from the door on the placed world, rigs, sounds, particles, lecterns, return stone). Observed: preview captures (`docs/gallery/hall2-*.png`). Not tested by a person:
+
+- [ ] Bind each pact: you arrive in the nave looking at the Corona, the subtitle points to your wing, and you can find your altar without help.
+- [ ] Walk every one of the thirteen domains: no place to get stuck (Bloodmaw pit stair, Gunwarden ladders, Lilin bridges, Brood causeway).
+- [ ] Each domain's welcome line, sound and effect on first approach; the oath effect when swearing (it may be cut short by the return home).
+- [ ] Residents move and look at you, vanish when you leave, and do not pile up after several visits or a relog.
+- [ ] Lectern books open and read well in English and Portuguese.
+- [ ] Sounds are not too loud or too frequent after five minutes in one domain.
+- [ ] Two players of different pacts in the Hall at once: each sees their own Corona sockets.
+- [ ] First entry right after a server start on a slow machine (the Hall may still be placing).
+- [ ] The Vault door at the centre seal, and the Vault's way back.
+- [ ] Frame rate in the rotunda looking down a wing.
+
 ## UI design system (22/12/2026, branch wt/ui3)
 
 - **Observed, preview client** (`-PnoctisShowcase=ui3`): every screen in en_us at 1280x800 scale 3, and passes in pt_br at 854x480 scale 2 and 1280x960 scale 4. Before and after pairs in `docs/gallery/ui3-*.png`.

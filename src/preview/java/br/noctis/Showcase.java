@@ -62,7 +62,7 @@ final class Showcase {
       PlacesShowcase.tick(mc, time);
       return;
     }
-    mc.options.hideGui = mode.equals("bosses");
+    mc.options.hideGui = mode.equals("bosses") || mode.equals("hall");
     if(mode.equals("review")){
       if(time<242)feeding(mc,time);
       else menus(mc,time-242);
@@ -92,7 +92,7 @@ final class Showcase {
     else if (mode.equals("towns")) towns(mc, time);
     else if (mode.equals("interiors")) interiors(mc, time);
     else if (mode.equals("chandeliers")) chandeliers(mc, time);
-    else if (mode.equals("hall")) hall(mc, time);
+    else if (mode.equals("oathflow")) hall(mc, time);
     else if (mode.equals("webperf")) webperf(mc, time);
     else if (mode.equals("webrpg")) WebShowcase.tick(mc, time);
     else if (mode.equals("might")) MightShowcase.tick(mc, time);
@@ -117,6 +117,7 @@ final class Showcase {
     else if (mode.equals("night")) NightShowcase.tick(mc, time);
     else if (mode.equals("verdict")) VerdictShowcase.tick(mc, time);
     else if (mode.equals("vault")) VaultShowcase.tick(mc, time);
+    else if (mode.equals("hall")) HallShowcase.tick(mc, time);
     else if (mode.equals("lodges")) LodgeShowcase.tick(mc, time);
     else if (mode.equals("lairs")) LairShowcase.tick(mc, time);
     else if (mode.equals("mole")) CompactShowcase.mole(mc, time);
@@ -379,15 +380,15 @@ final class Showcase {
     if (time == 70) mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
     if (time == 90) shot(mc, "hall_entry" + pact);
     // The cross from above, then each of two arms from the crossing, then a mural up close.
-    if (time == 95) run(mc, p -> { p.setGameMode(GameType.SPECTATOR); p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), Hall.originX(pact) + .5, Hall.FLOOR + 48, 61.5, java.util.Set.of(), 180, 28, true); });
+    if (time == 95) run(mc, p -> { p.setGameMode(GameType.SPECTATOR); p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), .5, Hall.FLOOR + 48, 61.5, java.util.Set.of(), 180, 28, true); });
     if (time == 135) shot(mc, "hall_aerial" + pact);
-    if (time == 140) run(mc, p -> p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), Hall.originX(pact) + .5, Hall.FLOOR + 6, 14.5, java.util.Set.of(), 180, -2, true));
+    if (time == 140) run(mc, p -> p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), .5, Hall.FLOOR + 6, 14.5, java.util.Set.of(), 180, -2, true));
     if (time == 170) shot(mc, "hall_altars" + pact);
-    if (time == 175) run(mc, p -> p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), Hall.originX(pact) - 3.5, Hall.FLOOR + 3, 1.5, java.util.Set.of(), -90, -2, true));
+    if (time == 175) run(mc, p -> p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), -3.5, Hall.FLOOR + 3, 1.5, java.util.Set.of(), -90, -2, true));
     if (time == 205) shot(mc, "hall_nave" + pact);
-    if (time == 210) run(mc, p -> p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), Hall.originX(pact) + .5, Hall.FLOOR + 4, -16.5, java.util.Set.of(), 180, -22, true));
+    if (time == 210) run(mc, p -> p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), .5, Hall.FLOOR + 4, -16.5, java.util.Set.of(), 180, -22, true));
     if (time == 240) shot(mc, "hall_mural" + pact);
-    if (time == 245) run(mc, p -> { p.setGameMode(GameType.SURVIVAL); p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), Hall.originX(pact) + .5, Hall.FLOOR + 1, Hall.SPAWN_Z, java.util.Set.of(), 180, 0, true); });
+    if (time == 245) run(mc, p -> { p.setGameMode(GameType.SURVIVAL); p.teleportTo((net.minecraft.server.level.ServerLevel) p.level(), .5, Hall.FLOOR + 1, 4.5, java.util.Set.of(), 180, 0, true); });
     if (time == 255) mc.setScreen(new HallScreen((pact - 1) * 4 + 1, null));
     if (time == 270) shot(mc, "hall_preview" + pact);
     if (time == 275) mc.setScreen(null);
