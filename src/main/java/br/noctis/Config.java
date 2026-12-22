@@ -133,6 +133,13 @@ final class Config {
   static final ModConfigSpec.DoubleValue GENTLE_DAYS =
       B.comment("In-game days until the gentle start is over everywhere.").defineInRange("gentleStartDays", 12.0, 0.0, 200.0);
 
+  static final ModConfigSpec.BooleanValue RAID_DAMAGE =
+      B.comment(
+              "Whether raiders may break blocks and set fires (lights, fences, crops, planks, doors, glass). Off by default: a raid",
+              "fights and opens doors but leaves what you built. When on, it still obeys the mobGriefing gamerule, and every break",
+              "and fire is posted as a NeoForge event that claim mods can cancel. Fire then spreads by the game's own fire rules.")
+          .define("raidBlockDamage", false);
+
   static final ModConfigSpec SPEC = B.build();
 
   static double overworldSpawnScale() {
@@ -156,6 +163,18 @@ final class Config {
       return GENTLE_DAYS.get();
     } catch (IllegalStateException | NullPointerException e) {
       return 12.0;
+    }
+  }
+
+  /** Test seam for the GameTest: a non-null value replaces the config. */
+  static volatile Boolean raidDamageTest;
+
+  static boolean raidBlockDamage() {
+    if (raidDamageTest != null) return raidDamageTest;
+    try {
+      return RAID_DAMAGE.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return false;
     }
   }
 
