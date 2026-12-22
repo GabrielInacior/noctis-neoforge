@@ -1,5 +1,18 @@
 # Changelog
 
+## Bodies that match the words: Nemeses and named voices (22/12/2026, branch wt/looks)
+
+Design: [docs/NEMESIS.md](docs/NEMESIS.md) section 13. Status: implemented, GameTest green, captured in the preview client; **no person has played or fought them**.
+
+- **Nemesis bodies are composed from the record**: thirty weapon models, grips and blows by weapon family and style, faces, hair, garments by rank, scars where the text puts them, trophies, trait items. The dossier portrait shows the same body.
+- **Named voices**: Wenna Sallow and the thirty-one named residents each have their own body.
+- **Behaviour**: pole, flail, great and thrusting weapons reach further in melee; hunters drawn with a crossbow are pillagers.
+- No save format or network registrar change. The flat scar, sash and trophy quads were removed.
+
+![Named voices](docs/gallery/looks-voices-1.png)
+
+![Weapons of the Orders](docs/gallery/looks-orders.png)
+
 ## One design system for the whole interface (22/12/2026, branch wt/ui3)
 
 Rules and components: [docs/UI.md](docs/UI.md). Status: implemented and captured in the preview client; **not yet used by a person in play**.
@@ -31,6 +44,19 @@ Status: implemented, unit-tested and simulated; **not played by a person**. Deta
 - Glyph numbers rebalanced and tested on live creatures; `tools/verb_sim.py` joins `might_sim.py --check`.
 - No new payload; the registrar stays `'20'`. No screen, UiKit or GUI texture was edited.
 
+## Audit fixes: spawning, death, bosses, discovery, keys and licence (22/12/2026, branch wt/fixes1)
+
+Status: implemented, GameTest (`FixesTest` inside `pactos`) and lints; **not played by a person**.
+
+- **Overworld spawns obey the light rules.** Noctis monsters used the any-light rule everywhere, so all 68 non-Limiar kinds could spawn in a torch-lit room (reproduced by the test). Natural spawns in the Overworld now follow the vanilla monster rules. Gehena, the Limiar, spawners, eggs and commands are unchanged.
+- **Gentle start.** `SpawnGate`: in a young world near spawn with nobody levelled, common kinds keep 35% of their attempts and the strong and elite ones stay away; the full roster returns after 12 days, 2000 blocks from spawn or near Blood Level 18. Config `gentleStart`, `gentleStartDays`, `overworldSpawnScale` ([BALANCE](docs/BALANCE.md)).
+- **Forms end at death.** Every form and timed art effect was copied to the respawned player.
+- **Recipe book.** 1650 recipes now unlock, through 694 advancements keyed on one ingredient each (`tools/recipe_unlocks.py`, checked by `check.py`).
+- **Bosses** ([BALANCE](docs/BALANCE.md) "Arena rules"): arena leash, full reset when abandoned, no damage from players far outside, a challenger out of reach is dragged in; a lair is spent only when a player kills its boss; a boss over the void comes home before it dies; Cinder Heart and Void Eye go to the inventory.
+- **Advancements `vharn`, `nyx`, `blood_50`** existed only in code. Added, in English and Portuguese; `check.py` now fails on an awarded id with no file.
+- **Default keys:** Art Library `L` -> `,` (L is Advancements), Quick Arts `X` -> `Z` (X loads a creative hotbar). Existing `options.txt` keeps the old choice.
+- **Elixir of Oblivion** now ends the character: besides what it already cleared, Blood Level and Blood XP (the Guide promised this, the code did not do it), Renown, doctrines, glyphs, feats, Paragon, Torment, art mastery and any active form. What the world remembers about the person stays.
+- **Licence:** new `LICENSE` (modpacks, add-ons and videos allowed; the rest reserved), `mods.toml` field, copy inside the JAR, [docs/ADDONS.md](docs/ADDONS.md), and the README now says that the realm ores reuse vanilla vein pixels and that 107 item icons began as AI images.
 ## Audit fixes: spawning, death, bosses, discovery, keys and licence (22/12/2026, branch wt/fixes1)
 
 Status: implemented, GameTest (`FixesTest` inside `pactos`) and lints; **not played by a person**.

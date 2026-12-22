@@ -500,7 +500,7 @@ final class NemesisNet {
     if (k >= 2 && n.rival != null && d.get(n.rival) != null) rival = n.rival.toString();
     boolean shown = k >= 1;
     return new Card(n.id.toString(), n.rank, n.state.ordinal(), k, name, Nemesis.rankName(bloc, n.rank), epithet, traits, k >= 2 ? 0 : all.length, memories,
-        k >= 1 ? n.kills : 0, shown ? n.scars : 0, shown ? n.seed & 0xffff : 0, k >= 2 ? n.traits : 0, shown ? NemesisPersona.look(n) : 0, rival, where, here, x, z, captive, mine, mine && NemesisVerbs.summonReady(n, now), n.heir && n.state != NemesisData.State.DEAD,
+        k >= 1 ? n.kills : 0, shown ? n.scars : 0, shown ? NemesisLook.seed(n) : 0, k >= 2 ? n.traits : 0, shown ? NemesisPersona.look(n) : 0, rival, where, here, x, z, captive, mine, mine && NemesisVerbs.summonReady(n, now), n.heir && n.state != NemesisData.State.DEAD,
         mine && !lite ? mole(d, n, player, now) : MoleFile.NONE, lite ? Dossier.NONE : dossier(d, n, player, k, mine, now));
   }
 

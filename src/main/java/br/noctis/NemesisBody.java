@@ -125,7 +125,7 @@ final class NemesisBody {
   /** The name over its head: rank and name in the colour of its faction, with what the renderer needs in the insertion. */
   static Component title(Rec n) {
     var inner = Component.empty().append(Nemesis.rankName(n.bloc(), n.rank)).append(" ").append(n.name);
-    String ins = INSERT + n.faction + ":" + n.rank + ":" + n.scars + ":" + (n.seed & 0xffff) + ":" + (n.traits & 0xfff) + ":" + NemesisPersona.look(n);
+    String ins = INSERT + n.faction + ":" + n.rank + ":" + n.scars + ":" + NemesisLook.seed(n) + ":" + (n.traits & 0xfff) + ":" + NemesisPersona.look(n);
     return T.col(Denizens.FACTIONS[n.faction].color(), inner).withStyle(s -> s.withInsertion(ins));
   }
 
@@ -179,6 +179,7 @@ final class NemesisBody {
       if (NemesisArc.speed(n) < 1) plated.addOrReplacePermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(key, NemesisArc.speed(n) - 1, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
       else plated.removeModifier(key);
     }
+    arm(m, n);
     if (RaidForces.unit(m) || tag.getIntOr("noctisNemDressed", 0) == dressed) return;
     tag.putInt("noctisNemDressed", dressed);
     // The body is made as a fiend first, and a fiend may have risen with the world or rolled an Elite (virtual health, x3): none of that is the Nemesis's health.
@@ -189,6 +190,26 @@ final class NemesisBody {
     // A named enemy is as tall as the world of the player it hunts and taller than a raider (docs/MIGHT.md).
     Might.rezone(m, Might.nearestLevel(m.level(), m.position()), Might.NEMESIS_HP_EASE, Might.NEMESIS_DMG_EASE, true);
     m.setHealth(m.getMaxHealth());
+  }
+
+  /**
+   * A long weapon reaches further and a short one less, as the body shows it: the game reads a mob's reach from the item in its hand,
+   * which is never drawn on a Nemesis (its own weapon is part of the model).
+   */
+  static void arm(Mob m, Rec n) {
+    var spec = NemesisLook.read(look(title(n)));
+    float reach = NemesisLook.reach(NemesisLook.grip(spec));
+    var stack = m.getMainHandItem();
+    if (reach == 0) {
+      stack.remove(DataComponents.ATTACK_RANGE);
+      return;
+    }
+    if (stack.isEmpty()) {
+      stack = new ItemStack(Items.STICK);
+      m.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, stack);
+      m.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0);
+    }
+    stack.set(DataComponents.ATTACK_RANGE, new net.minecraft.world.item.component.AttackRange(0, reach, 0, reach, 0, 1));
   }
 
   /** The commander or the champion of a raid is this Nemesis: it wears its name, and is watched like any other body. */
@@ -230,7 +251,7 @@ final class NemesisBody {
   static Mob spawn(ServerLevel l, Rec n, BlockPos at) {
     int bloc = n.bloc();
     Mob m;
-    if (bloc == 2) m = Clans.spawn(l, at, 3, has(n, 5) ? 1 : 0);
+    if (bloc == 2) m = Clans.spawn(l, at, 3, has(n, 5) || NemesisPersona.of(n).weapon() == NemesisLook.CROSSBOW ? 1 : 0);
     else {
       int i = Fiends.indexOf(kind(bloc, n.rank));
       if (i < 0) return null;

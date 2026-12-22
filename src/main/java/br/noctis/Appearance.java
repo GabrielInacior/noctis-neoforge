@@ -18,6 +18,8 @@ final class Appearance extends RenderLayer<AvatarRenderState, PlayerModel> {
   static final ContextKey<String> FORM =
       new ContextKey<>(Identifier.fromNamespaceAndPath("noctis", "guard"));
 
+  static final ContextKey<String> CAST = new ContextKey<>(Identifier.fromNamespaceAndPath("noctis", "cast"));
+
   Appearance(RenderLayerParent<AvatarRenderState, PlayerModel> parent) {
     super(parent);
   }
@@ -55,6 +57,10 @@ final class Appearance extends RenderLayer<AvatarRenderState, PlayerModel> {
   }
 
   static void modifiers(RegisterRenderStateModifiersEvent e) {
+    e.registerEntityModifier(net.minecraft.client.renderer.entity.WanderingTraderRenderer.class, (net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader m, net.minecraft.client.renderer.entity.state.VillagerRenderState s) -> {
+      var slug = CastLook.slug(m.getCustomName());
+      if (slug != null) s.setRenderData(CAST, slug);
+    });
     e.registerEntityModifier(PillagerRenderer.class, Appearance::tag);
     e.registerEntityModifier(IllusionerRenderer.class, Appearance::tag);
     e.registerEntityModifier(VindicatorRenderer.class, Appearance::tag);
@@ -62,11 +68,7 @@ final class Appearance extends RenderLayer<AvatarRenderState, PlayerModel> {
 
   static void tag(Raider mob, IllagerRenderState s) {
     if (!mob.hasCustomName()) return;
-    var order = NemesisClient.orderRig(NemesisBody.look(mob.getCustomName()));
-    if (order != null) {
-      s.setRenderData(FORM, order);
-      return;
-    }
+    if (NemesisBody.look(mob.getCustomName()) != null) return; // a Nemesis has a body of its own (NemesisModel)
     String name = mob.getCustomName().getString();
     for (int f = 1; f <= 3; f++)
       if (name.equals(Clans.COLORS[f] + Sovereigns.TITLES[f])
@@ -95,33 +97,61 @@ final class Appearance extends RenderLayer<AvatarRenderState, PlayerModel> {
   }
 
   static void npc(RenderLivingEvent.Pre<?, ?, ?> e) {
+    var voice = NemesisModel.cast(e.getRenderState().getRenderData(CAST));
+    if (voice != null && !e.getRenderState().isInvisible) {
+      voice(e, voice);
+      return;
+    }
     if (!(e.getRenderState() instanceof IllagerRenderState s) || s.isInvisible) return;
+    var own = NemesisModel.of(s.getRenderData(NemesisClient.LOOK));
     var id = s.getRenderData(FORM);
-    if (id == null) return;
-    var model = PactModel.CACHE.computeIfAbsent(id, PactModel::load);
+    if (own == null && id == null) return;
+    var model = own != null ? own : PactModel.CACHE.computeIfAbsent(id, PactModel::load);
     var pose = e.getPoseStack();
     pose.pushPose();
     pose.mulPose(Axis.YP.rotationDegrees(180 - s.bodyRot));
     pose.scale(-.92f * s.scale, -.92f * s.scale, .92f * s.scale);
     pose.translate(0, -1.501f, 0);
-    e.getSubmitNodeCollector()
-        .submitModel(
-            model,
-            s,
-            pose,
-            RenderTypes.entityCutout(model.skin),
-            s.lightCoords,
-            LivingEntityRenderer.getOverlayCoords(s, 0),
-            -1,
-            null,
-            s.outlineColor,
-            null);
-    var look = s.getRenderData(NemesisClient.LOOK);
-    if (NemesisClient.adorned(look)) {
-      model.setupAnim(s);
-      NemesisClient.scars(model, pose, e.getSubmitNodeCollector(), look);
-    }
+    if (own != null) own.draw(pose, e.getSubmitNodeCollector(), s);
+    else
+      e.getSubmitNodeCollector()
+          .submitModel(
+              model,
+              s,
+              pose,
+              RenderTypes.entityCutout(model.skin),
+              s.lightCoords,
+              LivingEntityRenderer.getOverlayCoords(s, 0),
+              -1,
+              null,
+              s.outlineColor,
+              null);
     pose.popPose();
+    e.setCanceled(true);
+  }
+
+  /** A voice whose entity is not shaped like a person to the renderer (Wenna is a trader): the pose is copied to a person's state. */
+  private static void voice(RenderLivingEvent.Pre<?, ?, ?> e, NemesisModel model) {
+    var from = e.getRenderState();
+    var s = new net.minecraft.client.renderer.entity.state.HumanoidRenderState();
+    s.ageInTicks = from.ageInTicks;
+    s.bodyRot = from.bodyRot;
+    s.yRot = from.yRot;
+    s.xRot = from.xRot;
+    s.walkAnimationPos = from.walkAnimationPos;
+    s.walkAnimationSpeed = from.walkAnimationSpeed;
+    s.lightCoords = from.lightCoords;
+    s.scale = from.scale;
+    s.outlineColor = from.outlineColor;
+    var pose = e.getPoseStack();
+    pose.pushPose();
+    pose.mulPose(Axis.YP.rotationDegrees(180 - s.bodyRot));
+    pose.scale(-.92f * s.scale, -.92f * s.scale, .92f * s.scale);
+    pose.translate(0, -1.501f, 0);
+    model.draw(pose, e.getSubmitNodeCollector(), s);
+    pose.popPose();
+    // the name over the head is the renderer's to draw, and it is cancelled with the body
+    if (from.nameTag != null) e.getSubmitNodeCollector().submitNameTag(pose, from.nameTagAttachment, 0, from.nameTag, !from.isDiscrete, from.lightCoords, from.distanceToCameraSq, net.minecraft.client.Minecraft.getInstance().gameRenderer.getGameRenderState().levelRenderState.cameraRenderState);
     e.setCanceled(true);
   }
 }

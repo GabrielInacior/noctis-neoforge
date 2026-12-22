@@ -201,7 +201,7 @@ final class Dialogue {
   /** Makes a resident a character, whatever the cast says (the operator command and the tests). */
   static void cast(Denizen d, String slug) {
     d.getPersistentData().putString("noctisChar", slug);
-    d.setCustomName(T.col(Denizens.FACTIONS[d.faction()].color(), characterName(slug)));
+    d.setCustomName(T.col(Denizens.FACTIONS[d.faction()].color(), characterName(slug)).withStyle(s -> s.withInsertion(CastLook.INSERT + slug)));
     if (d.level() instanceof ServerLevel l) {
       var data = QuestData.of(l.getServer());
       data.cast.put(slug, d.getUUID());
