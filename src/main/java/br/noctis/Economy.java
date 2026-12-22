@@ -185,7 +185,7 @@ final class Economy {
         var h = r.hold(s);
         if (h == null) continue;
         boolean fallen = s.state == SState.FALLEN.ordinal();
-        float out = STATE_OUT[Math.clamp(s.state, 0, 6)] * (1f - 0.18f * h.damage) * (h.sick > 0 ? 0.6f : 1f);
+        float out = STATE_OUT[Math.clamp(s.state, 0, 6)] * (1f - 0.18f * h.damage) * (1f - h.losses / 100f) * (h.sick > 0 ? 0.6f : 1f);
         int kind = kindOf(s.site);
         int newShort = 0;
         for (int g = 0; g < G; g++) {
@@ -224,6 +224,7 @@ final class Economy {
           h.unrest = Math.max(0, h.unrest - 2);
         }
         if (h.sick > 0) h.sick--;
+        if (h.losses > 0 && r.rnd(6) == 0) h.losses--;
         if (h.damage > 0 && r.rnd(8) == 0 && get(fs, STEEL) > 20) {
           h.damage--;
           add(fs, STEEL, -4);
@@ -325,7 +326,7 @@ final class Economy {
       var h = r.holds.get(s.id);
       if (h == null || (h.shortage & 7) == 0 && lowest(h, s, bloc) >= LOW) continue;
       if (Parties.heading(r, s.id) || now - h.relieved < Realm.DAY) continue;
-      if (r.siegeOf(s.id) != null && r.siegeOf(s.id).phase >= Realm.INVEST) continue; // a besieged place cannot be reached by the road: the relief force is the answer
+      if (r.siegeOf(s.id) != null && (r.siegeOf(s.id).phase == Realm.INVEST || r.siegeOf(s.id).phase == Realm.ASSAULT)) continue; // a besieged place cannot be reached by the road: the relief force is the answer
       if (r.parties.size() >= Realm.MAX_PARTIES - 8) return;
       float[] cargo = new float[G];
       float total = 0;

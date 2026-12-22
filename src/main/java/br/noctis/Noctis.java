@@ -160,6 +160,7 @@ public class Noctis {
     Raids.init();
     Parties.init();
     Territory.init();
+    Assaults.init();
     Nemesis.init();
     QuestFamilies.init();
     SceneTalk.init();

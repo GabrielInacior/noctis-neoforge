@@ -371,6 +371,11 @@ public final class PactTest {
       test.succeed();
       return;
     }
+    if (System.getProperty("noctis.raidonly") != null) {
+      AssaultTest.run(test);
+      test.succeed();
+      return;
+    }
     if (System.getProperty("noctis.realmonly") != null) {
       RealmTest.run(test, test.makeMockServerPlayerInLevel());
       test.succeed();
@@ -531,6 +536,7 @@ public final class PactTest {
     NpcBrainTest.run(test, p);
     RaidTest.run(test, p);
     RealmTest.run(test, p);
+    AssaultTest.run(test);
     PerfBudget.run(test, p);
     NemesisTest.run(test, p);
     NemesisBodyTest.run(test, p);

@@ -1734,6 +1734,17 @@
      ]
     },
     {
+     "id": "town_attacks",
+     "icon": "silver_brand",
+     "title": "Attacks on Towns",
+     "summary": "An attack on a town is rare, has a cause, is announced days ahead and leaves marks behind.",
+     "see": [
+      "wars_treaties",
+      "living_world",
+      "raids_overview"
+     ]
+    },
+    {
      "id": "faction_vesper",
      "icon": "bloodstone",
      "title": "House Vesper",

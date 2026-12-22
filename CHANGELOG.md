@@ -1,5 +1,17 @@
 # Changelog
 
+## Attacks on towns: rare, caused, announced, with consequences (22/12/2026, branch wt/raids)
+
+Design and numbers: [docs/FACTION_AI.md](docs/FACTION_AI.md) section 15. Status: implemented, GameTest and a headless year on three seeds, and observed in the preview client (`docs/gallery/raids-*.png`, flat world with stand-in houses, sacked outcome); **not yet played by a person**.
+
+- **Fixed:** walking into a town at night started a raid every time. The war posts of `Clans.tick` spawned rival raiders on arrival, with no war and no cause. They now only man the posts.
+- **Attacks** come only from wars, with an ultimatum about a day and a half before the muster, outriders, a grace period, a cap, and saved per-town and per-player pauses.
+- **Choices:** `/noctis siege` (defend, attack, warn, pay, sabotage), also as clickable text.
+- **Consequences:** five outcomes; ownership and banners, garrison, production, prices and stock, dead and prisoners to free, standing, war score, truces, Nemesis fates, chronicle and rumours, a battle report and pay.
+- **Safety:** raiders (town and hearth raids) break and burn nothing unless `raidGriefing` is set; then `mobGriefing` and NeoForge events still apply.
+- **Config:** `townRaids`, `raidFrequency`, `townRaidMaxActive`, `townRaidGraceDays`, `townRaidCooldownDays`, `townRaidWarningDays`, `raidGriefing`.
+- **Network:** unchanged (`'20'`). Guide page "Attacks on Towns" (en and pt_br); `tools/i18n_raids_pt.py`.
+
 ## Final optimization round (22/12/2026, branch wt/opt3)
 
 Numbers, method and the changes that were tried and thrown away: [docs/PERFORMANCE.md](docs/PERFORMANCE.md) "Final round". Status: implemented, measured on one machine, GameTest green; **not observed on a long real server**.

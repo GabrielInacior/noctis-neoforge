@@ -495,3 +495,40 @@ Physical toll gates and border markers; damage and banners on the structure bloc
 - **Seen weak:** a caravan is people on foot: no cart, no animals, no road; a war host is nine raiders standing in a field; the town in the burning scene is four plank boxes I placed by command (the preview world is flat grass; no structure of the mod stands where the realm's settlements are, because the synthetic world's coordinates are not those of real worldgen); the World tab shows "Nothing stirs" when the director is quiet; with 70 days and the seed used, steel was short on 40 to 76 percent of the days for five factions in the primed run (the 365-day sims pass the food invariant, nothing asserts steel), which is why wars in this world are slow to field.
 - **Not captured:** the border announce on the action bar and the contested notice (hideGui in the scene), a siege with a visible host before a real town of the mod, and any scene on a real worldgen seed.
 
+## 15. Attacks on settlements (`Assaults.java`, 22/12/2026, branch wt/raids)
+
+### 15.1 The bug this replaces
+`Clans.tick` treated every war post (the armour stands tagged `noctis_post`, dozens per town) as a raid trigger: at night, any post with a player within 36 blocks spawned three rival raiders and announced "X raids Y!". The per-post timer started at 0 (first arrival attacks at once), lasted 12000 ticks and was per post, not per town. "Rival" was any relation below -24, and the baselines between blocs are -35 to -70, so no war was needed; Gehena's fixed time is always night. Nothing followed from the fight. Reproduced by `AssaultTest.arrival`: 40 unprovoked raids in 40 visits before, 0 after. War posts now only garrison.
+
+### 15.2 When an attack may happen
+Only through `Diplomacy.campaign`, from an existing war. Causes shown to the player: war over land, broken treaty (within 20 days), old grudge, empty stores, crusade, sworn vengeance (Nemesis commander with a vow), a player's deeds (rung 5 with the attacker and esteem 50 with the defender). Gates: `townRaids`, at most `townRaidMaxActive` (2) at once, 10 days between any two ultimatums, none before day `townRaidGraceDays` (12), a town is left alone for `townRaidCooldownDays` (90), a player told of one is not dragged into another nearby for 6 days. `raidFrequency` scales the pauses and the chance. All timers are saved in `noctis:realm`.
+
+### 15.3 Stages and choices
+Ultimatum (`townRaidWarningDays`, 1.5) -> muster -> march (a real party that can be ambushed) -> investment -> assault. `/noctis siege` lists what a player knows; the clickable choices are defend, attack, warn, pay, sabotage. Outriders visit the town during the first two stages. Nobody who has not been told sees a fight start: a witness gets the notice and 2400 ticks first. With a witness within 128 blocks the assault is up to three waves against the town's guards; otherwise (or if the witnesses leave) strength and the seeded generator decide. A peace or a change of owner calls the host home.
+
+### 15.4 Consequences (`Assaults.settle`, the same for every path)
+Tiers crushed, held, pyrrhic, sacked, withdrawn. Sacked: burning, fallen or occupied by war goal; garrison, stores, morale, `Hold.losses` (less production and dearer shops, healing slowly), dead and named prisoners (freed by interacting with them at the raiders' home), occupier's banner. All tiers: war score, grief, hope and fear, chronicle, rumour, Nemesis commander (`Nemesis.raidEnd`), esteem and grudge for those who took part, a battle report and silver (delivered when the player is next online).
+
+### 15.5 Block safety
+`raidGriefing` is off by default. With it on, breaking and burning still pass `mobGriefing` and NeoForge's destroy events; banners and traps go only into air and can be cancelled by a claim mod through the place event. The same gate now covers the hearth raids (`RaidForces`).
+
+### 15.6 Measured (headless, 365 days, 49 settlements, seeds 7, 11, 13)
+| | Before | After |
+|---|---|---|
+| Sieges a year | 32 / 15 / 21 | 22 / 9 / 12 |
+| Per town per year | 0.65 / 0.31 / 0.43 | 0.45 / 0.18 / 0.24 |
+| Most on one town | 6 / 2 / 5 | 2 / 1 / 2 |
+| First day | 12 / 12 / 11 | 12 / 12 / 12 |
+| Towns that fell | 13 / 9 / 16 | 4 / 6 / 3 |
+Outcomes after (crushed / held / pyrrhic / sacked / withdrawn): 5/2/3/4/8, 1/1/0/6/1, 1/1/1/3/6. The night raids of 15.1 are not in the "before" column: they were unbounded (one every visit).
+
+### 15.7 Limits
+The live fight is simple (waves, guards, one heart radius). Attacking side play is only marching with the host. Dead residents are a record and a slower town, not removed NPCs. No marker on the block map (the World tab of Clans lists sieges). The simulation cannot produce the player and vendetta causes. Not yet played by a person.
+
+### 15.8 Captures (preview scene `raids`, flat world with stand-in houses)
+
+![ultimatum-en](gallery/raids-ultimatum-en.png)
+![assault-en](gallery/raids-assault-en.png)
+![report-en](gallery/raids-report-en.png)
+![report-pt](gallery/raids-report-pt.png)
+![prisoners-en](gallery/raids-prisoners-en.png)
