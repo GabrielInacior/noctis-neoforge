@@ -230,3 +230,13 @@ All 15 plain-gear armour sets (7 ore, lapis, emerald, bloodstone, 5 monster) x 4
 
 ![Alloys, tonics, shears and blocks next to vanilla](gallery/gear_extras.png)
 ![Round two next to vanilla](gallery/gear_round2.png)
+
+## Tempering (22/12/2026)
+
+`Temper.java`, `tools/temper_gen.py`. Three Temper Cores, crafted from the matching upgrade template, realm ingots and a boss drop, work a plain tool or armour piece on the anvil (3, 6, 10 levels), keeping name, enchantments and wear. Stages in order. Per stage an armour piece gains +1 armour, +0.5 toughness and +1 health; a tool +1 attack damage. Stage II opens one rune socket, III a second. Stored as `noctis_temper` in the item's custom data. **Outside the might_sim gear table**: the simulator does not model tempered gear (a full tempered set at III is +12 health and +6 toughness over the plain set; armour is capped at 30).
+
+| Core | Recipe |
+|---|---|
+| Ascendant | Ascendant template, 4 frostgold ingots, 4 spirit iron ingots |
+| Exalted | Exalted template, 2 vermilion ingots, 2 cinder hearts |
+| Eternal | Eternal template, 4 gehenite ingots, 4 void eyes |

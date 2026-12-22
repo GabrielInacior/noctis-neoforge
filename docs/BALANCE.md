@@ -491,3 +491,14 @@ Part of `python tools/might_sim.py --check` (through `tools/prog_sim.py`); the b
 | No option beaten for every build by a sibling of its tier | none | none |
 
 Tuning lesson: regeneration is the strongest lever in the model (a build with none gains x3 to x4 on its margin from 0.6 to 1.0 a second), so doctrines give 0.1 to 0.15 a second at most.
+
+## Bands added on 22/12/2026 (wt/verbs)
+
+| Check | Band | Simulator |
+|---|---|---|
+| One verb, boss margin | x0.99 to x1.40 | `verb_sim.py` |
+| Tier II plus tier III verb | x1.00 to x1.60 | `verb_sim.py` |
+| One glyph / two glyphs, boss output | at most x1.20 / x1.35 | `verb_sim.py` |
+| Guard spoke | -20 levels margin unchanged; no build strictly beats the Bruiser at 30 and 60 | `might_sim.py` |
+
+Boss margins after the Guard spoke, stage boss, vampire / werewolf / hunter Bruiser: level 10 x1.43 / x1.78 / x1.35; 30 x1.70 / x1.96 / x1.65; 60 x1.62 / x1.77 / x1.60; 100 x1.85 / x1.94 / x1.90 (all five builds inside x0.8 to x3.2). The doctrine stats (now halved on verb tiers) times verb pair can stack to about x2.1 on margin in the best case; that product is not itself banded.

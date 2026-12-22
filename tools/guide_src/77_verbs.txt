@@ -1,0 +1,44 @@
+@page verbs | cat=progress | icon=pilgrim_key | see=path_screen,capstone_trials,grafts
+title: Verbs: what a doctrine lets you do ¦ Verbos: o que uma doutrina deixa você fazer
+summary: The second and third doctrines of every pact give a new thing to do, not only numbers. ¦ A segunda e a terceira doutrina de cada pacto dão uma coisa nova para fazer, não só números.
+Every doctrine of tiers II and III carries a **verb**. A line over your hot bar, a sound and a ring of particles tell you when it fires. Verb damage grows with your art power. ¦ Toda doutrina dos níveis II e III traz um **verbo**. Uma linha sobre a barra de itens, um som e um anel de partículas avisam quando ele dispara. O dano dos verbos cresce com o poder das suas artes.
+# Vampire ¦ Vampiro
+**Execute**: a blow kills a foe under 20% health; bosses take 15% more under 25%. **Retort**: a blow of 12% of your health or more bursts back and leaves absorption. **Thrall**: a kill raises a shadow that fights for you. ¦ **Execução**: um golpe mata um inimigo abaixo de 20% de vida; chefes sofrem 15% a mais abaixo de 25%. **Réplica**: um golpe de 12% da vida ou mais explode de volta e deixa absorção. **Servo**: uma morte ergue uma sombra que luta por você.
+**Crimson Tide**: every third quick kill releases a healing nova. **Night Step**: tap sneak while sprinting to vanish forward; your next blade blow deals 120% more. **Resonant Blood**: after an art, your next blade blow detonates. ¦ **Maré Carmesim**: a cada terceira morte rápida, uma nova curativa. **Passo Noturno**: toque agachar enquanto corre para sumir adiante; o próximo golpe de lâmina causa 120% a mais. **Sangue Ressonante**: depois de uma arte, o próximo golpe de lâmina detona.
+# Werewolf ¦ Lobisomem
+**Frenzy**: kills stack speed; at five stacks your claws sweep everyone near. **Moonwell**: hold sneak without moving to open a healing pool. **Storm Howl**: your arts call lightning on up to three foes. ¦ **Frenesi**: mortes acumulam velocidade; com cinco, as garras varrem quem está perto. **Poço Lunar**: fique agachado e parado para abrir um poço de cura. **Uivo de Tempestade**: suas artes chamam raios em até três inimigos.
+**Apex Pounce**: tap sneak while sprinting to leap to the foe you look at and slam the ground. **Refuse Death**: once in a long while a killing blow fails. **Call of the Pack**: every fourth kill calls two spirit wolves. ¦ **Bote Primordial**: toque agachar enquanto corre para saltar até o inimigo sob o olhar e esmagar o chão. **Recusar a Morte**: de tempos em tempos um golpe fatal falha. **Chamado da Matilha**: a cada quarta morte, dois lobos espirituais.
+# Hunter ¦ Caçador
+**Marked Quarry**: the third hit on one foe bursts its mark. **Riposte**: sneak when struck to take less and answer in silver. **Trip Charge**: tap sneak while sprinting to leap back and leave a mine. ¦ **Presa Marcada**: o terceiro acerto no mesmo alvo rompe a marca. **Riposta**: agachado ao levar um golpe, você sofre menos e responde em prata. **Carga de Tropeço**: toque agachar enquanto corre para recuar e deixar uma mina.
+**Order**: alternate blade and ranged hits four times, then smite. **Vigil**: stand still for two seconds to take less damage and burn those near. **Trap Field**: your arts seed three snares around your aim. ¦ **Ordem**: alterne lâmina e tiro quatro vezes, depois castigue. **Vigília**: fique parado por dois segundos para sofrer menos dano e queimar quem está perto. **Campo de Armadilhas**: suas artes semeiam três armadilhas na mira.
+
+@page guard_spoke | cat=progress | icon=pilgrim_key | see=web_overview,verbs
+title: The Guard spoke: Warded Plate and Grit ¦ O raio da Guarda: Placa Guardada e Tenacidade
+summary: What the Guard spoke does that armour points cannot. ¦ O que o raio da Guarda faz que pontos de armadura não fazem.
+Vanilla armour stops at 30 and does nothing against magic. While your **Guard** spoke is deeper than your Arcana spoke, or complete, it gives two things that grow with its nodes. **Warded Plate**: your worn armour turns part of blows that pierce armour. **Grit**: each blow you take adds a stack for six seconds, and every stack adds damage, up to five. ¦ A armadura vanilla para em 30 e não faz nada contra magia. Enquanto seu raio da **Guarda** for mais fundo que o da Arcana, ou estiver completo, ele dá duas coisas que crescem com seus nós. **Placa Guardada**: a armadura vestida desvia parte dos golpes que atravessam armadura. **Tenacidade**: cada golpe recebido soma um acúmulo por seis segundos, e cada acúmulo aumenta o dano, até cinco.
+Neither holds against a foe more than ten Blood Levels above you. ¦ Nenhuma das duas resiste a um inimigo mais de dez Níveis de Sangue acima de você.
+
+@page capstone_trials | cat=progress | icon=pilgrim_key | see=verbs,blood_level
+title: Capstone Trials and Ultimate Arts ¦ Provações finais e Artes Supremas
+summary: At Blood Level 90, 95 and 100 a champion of your pact waits; the first victory grants an Ultimate Art. ¦ Nos Níveis de Sangue 90, 95 e 100 um campeão do seu pacto espera; a primeira vitória concede uma Arte Suprema.
+When you reach the level a line appears in chat: click it, or type /noctis trial start, on open ground. The ring holds you; leaving it, dying or quitting loses the trial, and the ring rests two minutes. The champion marks the ground under you before striking it: move. ¦ Ao atingir o nível aparece uma linha no chat: clique nela, ou digite /noctis trial start, em terreno aberto. O anel prende a luta; sair dele, morrer ou desconectar perde a provação, e o anel descansa dois minutos. O campeão marca o chão sob você antes de golpeá-lo: saia.
+T| Pact ¦ Pacto | Trial ¦ Provação | Ultimate Art ¦ Arte Suprema
+R| Vampire ¦ Vampiro | The Mirror of Thirst: your blood drains; bite back and kill the bats that ward it ¦ O Espelho da Sede: seu sangue se esvai; morda de volta e mate os morcegos que o protegem | Red Eclipse ¦ Eclipse Rubro
+R| Werewolf ¦ Lobisomem | The Moon Alpha: fight inside a moonbeam that moves ¦ O Alfa Lunar: lute dentro de um facho de luar que se move | Primal Moon ¦ Lua Primordial
+R| Hunter ¦ Caçador | The Warden of Ash: light four braziers to break its shield ¦ O Guardião das Cinzas: acenda quatro braseiros para quebrar o escudo | Dawn Judgement ¦ Juízo da Alvorada
+Blows and kills charge the Ultimate Art. Release it by sneaking and pressing the swap hands key, or with /noctis ultimate. The second and third victories charge it faster and make it stronger. ¦ Golpes e mortes carregam a Arte Suprema. Solte agachado e apertando a tecla de trocar as mãos, ou com /noctis ultimate. A segunda e a terceira vitórias carregam mais rápido e a fortalecem.
+
+@page tempering | cat=gear | icon=ascendant_temper_core | see=gear_ladder,runes_sockets
+title: Tempering plain gear ¦ Temperando equipamento comum
+summary: Temper Cores carry the plain gear toward the bloodline tiers, on the anvil. ¦ Núcleos de Têmpera levam o equipamento comum rumo aos níveis de linhagem, na bigorna.
+A **Temper Core** is crafted from an upgrade template, realm ingots and a boss drop. Put a plain tool or armour piece and the core in an anvil. The piece keeps its name, enchantments and wear. The three stages are taken in order. ¦ Um **Núcleo de Têmpera** é feito de um molde de aprimoramento, lingotes dos reinos e um despojo de chefe. Coloque uma ferramenta ou peça de armadura comum e o núcleo na bigorna. A peça mantém nome, encantamentos e desgaste. Os três estágios são feitos em ordem.
+T| Stage ¦ Estágio | Levels ¦ Níveis | Armour piece gains ¦ Peça de armadura ganha | Tool gains ¦ Ferramenta ganha | Rune sockets ¦ Encaixes de runa
+R| I | 3 | +1 armour, +0.5 toughness, +1 health ¦ +1 armadura, +0,5 rigidez, +1 vida | +1 | 0
+R| II | 6 | +2 armour, +1 toughness, +2 health ¦ +2 armadura, +1 rigidez, +2 vida | +2 | 1
+R| III | 10 | +3 armour, +1.5 toughness, +3 health ¦ +3 armadura, +1,5 rigidez, +3 vida | +3 | 2
+
+@page grafts | cat=progress | icon=pilgrim_key | see=verbs
+title: Grafts: the blood of a Nemesis ¦ Enxertos: o sangue de um Nêmesis
+summary: Fell a Nemesis and take one of its traits into yourself, strength and weakness both. ¦ Derrube um Nêmesis e tome um dos traços dele, força e fraqueza.
+When you kill a Nemesis, chat offers each of its traits for five minutes. Click one, or type /noctis graft take and its number. A graft is whole: its strength and its flaw. You carry one at a time; a new one replaces it and /noctis graft remove tears it out. ¦ Quando você mata um Nêmesis, o chat oferece cada traço dele por cinco minutos. Clique em um, ou digite /noctis graft take e o número. O enxerto vem inteiro: a força e a fraqueza. Você carrega um por vez; um novo o substitui e /noctis graft remove o arranca.
+The dead one's clan smells it on you: its living Nemeses strike you 20% harder. ¦ O clã do morto sente o cheiro em você: os Nêmesis vivos dele batem 20% mais forte.

@@ -2002,3 +2002,22 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] In a client, find a Limiar and a Gehena area by flying: the terrain, strata bands in the Glass Cliffs and the cavern floors look the same as before (the rewrite is proved equal block by block in `surface_balance.py`, not seen).
 - [ ] With two players near each other, one a vampire: the other sees the form at once on joining and after a dimension change; the HUD bars still move when energy changes; the Nemesis plate still appears, updates when the fight changes it, and clears when you walk away.
 - [ ] With the harness off, check the game log has no `[Perf]` lines.
+
+## Verbs, Guard spoke, Trials, tempering, grafts (22/12/2026, branch wt/verbs)
+
+Automated (VerbsTest inside the required test): every verb's trigger and effect on live zombies; all nine glyphs; Guard spoke formulas; temper stages, sockets, attributes and recipes; graft offer/take/drop; the three trials' wards and victory; the three Ultimate Arts.
+
+For a person, in game (none observed yet):
+
+- [ ] Swear a tier II and a tier III doctrine on each pact; the card shows the verb line, chat explains it.
+- [ ] Sprint and tap sneak: Night Step, Apex Pounce, Trip Charge fire and feel reliable; no accidental triggers when stopping.
+- [ ] Stances: Moonwell and Vigil start when still, stop on a step.
+- [ ] Telegraphs (overlay line, sound, particles) are readable and not noisy in a long fight.
+- [ ] Order: alternate sword and crossbow; the smite arrives.
+- [ ] Refuse Death against a boss blow; the 90 s rest is respected.
+- [ ] Guard build against a caster boss: Grit message and sound at five stacks.
+- [ ] Each Capstone Trial at 90, 95, 100: ring, slam warning, pact mechanic, death and leaving fail it, the champion's health feels right.
+- [ ] Sneak and swap hands fires the Ultimate Art and does not swap items.
+- [ ] Temper a sword and a chestplate on an anvil; enchantments kept; sockets accept runes.
+- [ ] Kill a Nemesis; click a graft line; clan members hit harder.
+- [ ] Two players on a dedicated server: verbs, trials and grafts never cross players.

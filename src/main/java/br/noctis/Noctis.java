@@ -151,6 +151,8 @@ public class Noctis {
     Ores.init();
     RealmOres.init();
     Gear.init();
+    Temper.register();
+    Temper.init();
     GearKit.init(bus);
     GearCraft.init(bus);
     WorldBrain.init();

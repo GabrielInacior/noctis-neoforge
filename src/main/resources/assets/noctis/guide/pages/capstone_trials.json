@@ -1,0 +1,37 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "When you reach the level a line appears in chat: click it, or type /noctis trial start, on open ground. The ring holds you; leaving it, dying or quitting loses the trial, and the ring rests two minutes. The champion marks the ground under you before striking it: move."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Pact",
+    "Trial",
+    "Ultimate Art"
+   ],
+   "rows": [
+    [
+     "Vampire",
+     "The Mirror of Thirst: your blood drains; bite back and kill the bats that ward it",
+     "Red Eclipse"
+    ],
+    [
+     "Werewolf",
+     "The Moon Alpha: fight inside a moonbeam that moves",
+     "Primal Moon"
+    ],
+    [
+     "Hunter",
+     "The Warden of Ash: light four braziers to break its shield",
+     "Dawn Judgement"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Blows and kills charge the Ultimate Art. Release it by sneaking and pressing the swap hands key, or with /noctis ultimate. The second and third victories charge it faster and make it stronger."
+  }
+ ]
+}

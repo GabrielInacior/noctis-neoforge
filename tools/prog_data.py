@@ -15,6 +15,11 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from verb_data import V as VERBS
+
+VERB_STATS = .5   # a doctrine that gives a verb keeps this share of its numbers (tools/verb_sim.py)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'src/main/resources/data/noctis/progression')
 LANG = os.path.join(ROOT, 'src/main/resources/assets/noctis/lang')
@@ -63,7 +68,7 @@ D = {
          ('unbroken', 'Unbroken', 'Inquebrável', 'A wall with teeth.', 'Uma muralha com dentes.',
           {'HEALTH': 18, 'ARMOR': 4, 'REGEN': 0.12, 'SPEED': -8, 'ATTACK_SPEED': -10}),
          ('spirit_of_the_pack', 'Spirit of the Pack', 'Espírito da Matilha', 'Every wolf you ever led runs beside you.', 'Cada lobo que você liderou corre ao seu lado.',
-          {'DAMAGE': 9, 'LIFESTEAL': 3, 'SPEED': 8, 'ART_POWER': 40, 'ARMOR': -3, 'HEALTH': -4})],
+          {'DAMAGE': 9, 'LIFESTEAL': 3, 'SPEED': 8, 'ART_POWER': 52, 'ARMOR': -3, 'HEALTH': -4})],
     ],
     3: [
         [('marksman', 'Marksman', 'Atirador', 'One shot, placed where it counts.', 'Um tiro, colocado onde importa.',
@@ -90,14 +95,14 @@ D = {
 # ------------------------------------------------------------------------------------------------ glyphs (mastery modifiers)
 # id, English, pt_br, English text, pt_br text, kinds that may carry it (A attack, B anything), numbers
 GLYPHS = [
-    ('pierce', 'Piercing', 'Perfurante', 'The hit also strikes the nearest foe behind the target for 60% of the damage.', 'O golpe também atinge o inimigo mais próximo atrás do alvo com 60% do dano.', 'A', {'share': .6, 'reach': 6}),
-    ('arc', 'Arc', 'Arco', 'The hit arcs to up to two foes within 6 blocks of the target for 40% of the damage.', 'O golpe salta para até dois inimigos a 6 blocos do alvo com 40% do dano.', 'A', {'share': .4, 'reach': 6, 'count': 2}),
-    ('burst', 'Burst', 'Explosão', 'The target bursts: up to four foes within 2.5 blocks take 30% of the damage.', 'O alvo explode: até quatro inimigos a 2,5 blocos sofrem 30% do dano.', 'A', {'share': .3, 'reach': 2.5, 'count': 4}),
-    ('embers', 'Embers', 'Brasas', 'Leaves a field for 3 seconds that burns foes within 2.5 blocks for 12% of the damage twice a second.', 'Deixa um campo por 3 segundos que queima inimigos a 2,5 blocos com 12% do dano duas vezes por segundo.', 'A', {'share': .12, 'reach': 2.5, 'life': 60, 'every': 10}),
+    ('pierce', 'Piercing', 'Perfurante', 'The hit also strikes the nearest foe behind the target for 50% of the damage.', 'O golpe também atinge o inimigo mais próximo atrás do alvo com 50% do dano.', 'A', {'share': .5, 'reach': 6}),
+    ('arc', 'Arc', 'Arco', 'The hit arcs to up to two foes within 6 blocks of the target for 35% of the damage.', 'O golpe salta para até dois inimigos a 6 blocos do alvo com 35% do dano.', 'A', {'share': .35, 'reach': 6, 'count': 2}),
+    ('burst', 'Burst', 'Explosão', 'The target bursts: up to four foes within 2.5 blocks take 25% of the damage.', 'O alvo explode: até quatro inimigos a 2,5 blocos sofrem 25% do dano.', 'A', {'share': .25, 'reach': 2.5, 'count': 4}),
+    ('embers', 'Embers', 'Brasas', 'Leaves a field for 3 seconds that burns foes within 2.5 blocks for 5% of the damage twice a second.', 'Deixa um campo por 3 segundos que queima inimigos a 2,5 blocos com 5% do dano duas vezes por segundo.', 'A', {'share': .05, 'reach': 2.5, 'life': 60, 'every': 10}),
     ('siphon', 'Siphon', 'Sifão', 'Heals you for 6% of the damage the art deals.', 'Cura você em 6% do dano que a arte causa.', 'A', {'heal': .06}),
-    ('surge', 'Surge', 'Surto', 'Casting refunds 25% of the energy the art cost.', 'Lançar a arte devolve 25% da energia gasta.', 'B', {'refund': .25}),
+    ('surge', 'Surge', 'Surto', 'Casting refunds 15% of the energy the art cost.', 'Lançar a arte devolve 15% da energia gasta.', 'B', {'refund': .15}),
     ('quicken', 'Quicken', 'Aceleração', 'The art recovers 15% faster.', 'A arte recarrega 15% mais rápido.', 'B', {'cooldown': .15}),
-    ('focus', 'Focus', 'Foco', 'The art costs 15% less energy.', 'A arte custa 15% menos de energia.', 'B', {'cost': .15}),
+    ('focus', 'Focus', 'Foco', 'The art costs 20% less energy.', 'A arte custa 20% menos de energia.', 'B', {'cost': .2}),
     ('ward', 'Ward', 'Proteção', 'Casting wraps you in absorption worth 10% of your maximum health for 8 seconds.', 'Lançar a arte envolve você em absorção de 10% da vida máxima por 8 segundos.', 'B', {'absorb': .10, 'ticks': 160}),
 ]
 GLYPH_RANKS = [2, 5]   # mastery rank that opens slot 1 and slot 2
@@ -186,9 +191,17 @@ def build():
         for t, opts in enumerate(tiers):
             row = []
             for (i, ne, np_, te, tp, stats) in opts:
-                row.append({'id': i, 'stats': stats})
+                opt = {'id': i, 'stats': stats}
                 en['noctis.prog.doc.%s.name' % i], pt['noctis.prog.doc.%s.name' % i] = ne, np_
                 en['noctis.prog.doc.%s.text' % i], pt['noctis.prog.doc.%s.text' % i] = te, tp
+                if t > 0:   # tiers II and III carry a verb: the card says what it does, and the numbers beside it are smaller
+                    opt['stats'] = {k: int(v * VERB_STATS) if float(v * VERB_STATS).is_integer() else round(v * VERB_STATS, 1) for k, v in stats.items()}
+                    vn, vnp, line, linep, full, fullp, trigger, num = VERBS[i]
+                    opt['verb'] = {'trigger': trigger, **num}
+                    en['noctis.prog.doc.%s.text' % i], pt['noctis.prog.doc.%s.text' % i] = line, linep
+                    en['noctis.prog.verb.%s.name' % i], pt['noctis.prog.verb.%s.name' % i] = vn, vnp
+                    en['noctis.prog.verb.%s.text' % i], pt['noctis.prog.verb.%s.text' % i] = full, fullp
+                row.append(opt)
             out.append(row)
         doctrines['pacts'][str(pact)] = out
     glyphs = {'ranks': GLYPH_RANKS, 'rebind': GLYPH_REBIND, 'list': []}
@@ -231,6 +244,15 @@ def check(doctrines, glyphs, feats, meta):
                     bad.append('doctrine %s has no price' % o['id'])
                 if up < 1:
                     bad.append('doctrine %s gives nothing' % o['id'])
+    for tiers in doctrines['pacts'].values():
+        for t, row in enumerate(tiers):
+            for o in row:
+                if (t > 0) != ('verb' in o):
+                    bad.append('doctrine %s: a verb belongs to tiers II and III' % o['id'])
+    for i, v in VERBS.items():
+        for line in v[2:4]:
+            if len(line) > 80:
+                bad.append('verb %s: card line too long (%d)' % (i, len(line)))
     ids = [o['id'] for t in doctrines['pacts'].values() for r in t for o in r]
     if len(set(ids)) != len(ids):
         bad.append('duplicate doctrine id')
