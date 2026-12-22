@@ -44,7 +44,7 @@ def camp(i,name,line,biomes):
                 v=z+dz
                 b(u,0,v,floor)
                 b(u,1,v,'air')
-                if dx==0:prop(u,3+width,v,'tent_ridge','east')
+                if dx==0:prop(u,4+width,v,'tent_ridge','east')
                 else:prop(u,4+width-abs(dx),v,'tent_roof','west' if dx<0 else 'east')
                 if abs(dx)==width:
                     if dz in (-deep,0,deep):

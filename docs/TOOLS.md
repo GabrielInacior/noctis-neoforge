@@ -1276,6 +1276,13 @@ Design in [GEAR.md](GEAR.md). The tables are in `Gear.java` (`new Mat(...)`, `ne
 - Art: `python tools/tex_materials_gear.py` (metal items, monster materials, 4 blocks), `python tools/tex_tools_gear.py` (32 tools), `python tools/tex_armor_gear.py` (44 icons and 22 worn layers). Review sheets, new next to vanilla (reads the client jar of the Gradle cache): `python tools/gear_sheet.py materials|tools|armour|mobs|layers OUT.png [--scale 8]`.
 - `python tools/gear_check.py` is the static check (also run by `tools/check.py`). Do not run `tools/realm_ores.py` in full: its `doc()` overwrites the hand-edited `docs/ORES.md`; for the two ores that drop raw spirit iron and frostgold call only its `loot()` and `smelting()` functions (`OWN_SMELT` skips their old smelting files).
 
+## `tools/canopy_lint.py`: stalls, tents and hung lamps
+
+    python tools/canopy_lint.py [word]        report (exit 1 on findings); `word` filters template paths
+    python tools/canopy_lint.py [word] --fix  repair templates in place
+
+Run by `tools/check.py`; `tools/generate.py` runs `--fix` after the template writers. Block ids are checked against `build/moddev/artifacts` when a build exists. The preview scene `stalls` (`StallShots.java`) photographs templates from `NOCTIS_STALLS` (`name|file.nbt|camera|target`) or, with `NOCTIS_STALL_TOWNS=<probe jsonl>` and a natural world of the same seed, counts open roof edges in generated towns.
+
 ## Plain gear armour art (`tools/gear_armour_*.py`, 22/12/2026)
 
 Design in [GEAR.md](GEAR.md) section 3.1. `python tools/tex_armor_gear.py` writes the 60 icons, the 30 worn layers and the glow layers (it calls `gear_armour_icons.py` and `gear_armour_worn.py`; palettes in `gear_armour_kit.py`, patterns in `gear_armour_pat.py`, one ASCII design per set in `gear_armour_designs.py`). `python tools/gear_armour_rigs.py [--set a,b] [--review DIR]` writes the relief rigs (`blockbench/armor_<set>_<piece>.bbmodel`, skins, glow textures, then runs `blockbench/export.py`). `python tools/gear_armour_sheet.py icons|worn|flat|compare OUT.png [--group ore|gem|mob|all] [--scale N] [--night]` makes the review and gallery sheets (`compare` reads the before state from git rev `d9a1fa4c`). Preview scenes: `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=armourart` (all sets, daylight, dark room, player; screenshots in `run/screenshots/showcase_aa_*.png`) or `armourartquick` (dark room, two sets). Run order after a change to designs: `tex_armor_gear.py`, then `gear_armour_rigs.py` only if the rigs changed.

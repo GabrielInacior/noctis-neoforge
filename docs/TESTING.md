@@ -1,5 +1,11 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Market stalls, tents and hung lamps (22/12/2026, branch wt/ground)
+
+- Implemented and checked by `tools/canopy_lint.py` on all 930 templates: ridges closed, no floating chain, lamp or lamp post, no unknown block id.
+- Observed in preview close-ups of single templates (before and after) and in generated towns.
+- To test in play: walk the market of each town and the war camp; look up into the halls whose chandeliers gained a chain; `penitent_monastery` where `sandstone_bricks` was missing.
+
 ## Structure access and placement, second round (22/12/2026)
 
 - [x] Probe on seed 26012026: chests reachable on foot in the Nether, End and dungeon sites listed in GENERATION.md "Second round" (astral_observatory 10/13).

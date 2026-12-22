@@ -1,5 +1,16 @@
 # Changelog
 
+## Market stalls, tents and hung lamps (22/12/2026, branch wt/ground)
+
+Status: implemented; **observed** in preview close-ups; **not tested in survival play**. Only newly generated chunks change. Details in [docs/GENERATION.md](docs/GENERATION.md) "Stalls, tents and hung lamps".
+
+- Every town market, ward bazaar and camp stall had its ridge level with the upper slopes, leaving the roof open along the top. The ridge now sits one block higher (generators and templates).
+- War tents had the ridge laid across their roof.
+- Bjornheim stalls were roofed with loose cubes of wool; they now use the Bjorn tent pieces. The Bjorn ridge model was a flat plate that did not reach its slopes and was redrawn; the slope model got the missing step between blocks.
+- 29 templates still said `minecraft:chain` (renamed `iron_chain` by the game) and one `sandstone_bricks` (which does not exist). Both loaded as air.
+- Chandeliers, pendants and lamp posts hanging on nothing got their chain or foot.
+- New `tools/canopy_lint.py` (run by `tools/check.py`; `--fix` run by `tools/generate.py`).
+
 ## Structures on real ground, second round (22/12/2026, branch wt/ground)
 
 Status: implemented; **measured** with the headless probe, mostly on seed 26012026; **not tested in survival play**. Only newly generated chunks change. Details in [docs/GENERATION.md](docs/GENERATION.md) "Second round".
