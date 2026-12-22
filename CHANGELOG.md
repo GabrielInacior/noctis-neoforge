@@ -1,5 +1,14 @@
 # Changelog
 
+## Money for deeds (22/12/2026, branch wt/trade)
+
+Design: [docs/TRADE.md](docs/TRADE.md). Status: implemented and GameTested; income is simulated, **not measured in play**.
+
+- Journal quests, story threads, dialogue chapters, contracts, the bounty board, trials, capstones, bosses, Elders, Nemesis kills, raids and the first night pay silver; offers show the sum first.
+- Chests hold coins and treasure (Coin Purse, Strongbox, Silver Hoard) through a configurable global loot modifier; vanilla chests a few.
+- Humanoid and house enemies drop purses when a player kills them, with a farm guard; beasts do not.
+- The wallet at a counter takes coins out and pays them in; `/noctis money withdraw|deposit`.
+
 ## Bodies that match the words: Nemeses and named voices (22/12/2026, branch wt/looks)
 
 Design: [docs/NEMESIS.md](docs/NEMESIS.md) section 13. Status: implemented, GameTest green, captured in the preview client; **no person has played or fought them**.

@@ -269,6 +269,7 @@ final class Denizens {
       tag.putString("title", "");
       data(p).put(questKey(faction), tag);
       out.accept(T.tr("%s §7• Contract: §f%s§7. Return to any noble of %s.", T.col(f.color, d.getName()), questTitle(tag), f.title()));
+      out.accept(T.tr("§7It pays %s.", Coins.words(pay(tag))));
       return;
     }
     int type = q.getIntOr("type", 0), need = q.getIntOr("need", 1), have = q.getIntOr("have", 0);
@@ -288,11 +289,13 @@ final class Denizens {
         have = need;
       } else {
         out.accept(T.tr("§7Contract: %s (%s / %s)", questTitle(q), count, need));
+        out.accept(T.tr("§7It pays %s.", Coins.words(pay(q))));
         return;
       }
     }
     if (have < need) {
       out.accept(T.tr("§7Contract: %s (%s / %s)", questTitle(q), have, need));
+      out.accept(T.tr("§7It pays %s.", Coins.words(pay(q))));
       return;
     }
     // Reward scales with the rank of the noble who issued it.
@@ -302,7 +305,7 @@ final class Denizens {
     put(p, "rep" + f.clan, Math.min(120, get(p, "rep" + f.clan) + 8 + 3 * rank));
     put(p, "xp", get(p, "xp") + 1 + rank);
     Web.gainXp(p, Math.min(60 * rank, Web.need(Web.level(p)) / 3));
-    int pay = contractPay(type, q.getStringOr("target", ""), need, rank);
+    int pay = pay(q);
     Coins.add(p, pay);
     if (p.getRandom().nextInt(4) < rank) Foundry.reward(p, Foundry.item(rank >= 4 ? "eclipse_shard" : rank >= 3 ? "gehenite_ingot" : "blank_rune"));
     put(p, "contracts", get(p, "contracts") + 1);
@@ -312,14 +315,19 @@ final class Denizens {
     Ladder.contractDone(p, faction, rank);
   }
 
+  /** The pay of a saved contract. */
+  private static int pay(net.minecraft.nbt.CompoundTag q) {
+    return contractPay(q.getIntOr("type", 0), q.getStringOr("target", ""), q.getIntOr("need", 1), q.getIntOr("rank", 1));
+  }
+
   /**
    * What a contract pays in pennies. A gathering contract pays less than the goods cost to buy, so buying them to deliver never pays
    * (docs/TRADE.md); the others pay by the rank of the noble.
    */
   static int contractPay(int type, String target, int need, int rank) {
-    if (type != 2) return (3 + 2 * rank) * 20;
+    if (type != 2) return (3 + 2 * rank) * Rewards.CONTRACT;
     var v = TradeData.VALUES.get(TradeData.full(target));
-    return v == null ? (3 + 2 * rank) * 20 : (int) Math.floor(need * v.sell() * Market.CONTRACT);
+    return v == null ? (3 + 2 * rank) * Rewards.CONTRACT : (int) Math.floor(need * v.sell() * Market.CONTRACT);
   }
 
   /** Kills count toward contracts. */

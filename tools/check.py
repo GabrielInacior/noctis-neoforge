@@ -263,7 +263,7 @@ _r=subprocess.run([sys.executable,str(root/'tools/recipe_unlocks.py'),'--check']
 print((_r.stdout.strip().splitlines() or [''])[-1])
 assert _r.returncode==0,_r.stdout+_r.stderr
 # The mod's money (docs/TRADE.md): the shop catalogues match tools/trade_data.py and no chest still pays in emeralds (tools/coin_loot.py).
-for _t in ('trade_data.py','coin_loot.py'):
+for _t in ('trade_data.py','coin_loot.py','income_sim.py'):
  _r=subprocess.run([sys.executable,str(root/'tools'/_t),'--check'],capture_output=True,text=True,encoding='utf8')
  print((_r.stdout.strip().splitlines() or [''])[-1])
  assert _r.returncode==0,_r.stdout+_r.stderr

@@ -161,7 +161,40 @@ final class Config {
   static final ModConfigSpec.DoubleValue GENTLE_DAYS =
       B.comment("In-game days until the gentle start is over everywhere.").defineInRange("gentleStartDays", 12.0, 0.0, 200.0);
 
+  static final ModConfigSpec.DoubleValue LOOT_COINS =
+      B.comment("Scales the money found in chests (docs/TRADE.md). 0 puts none there.").defineInRange("chestCoinScale", 1.0, 0.0, 4.0);
+
+  static final ModConfigSpec.BooleanValue VANILLA_COINS =
+      B.comment("Whether vanilla chests may hold silver coins.").define("vanillaChestCoins", true);
+
+  static final ModConfigSpec.DoubleValue PURSES =
+      B.comment("Scales the purses that humanoid enemies drop. 0 turns them off.").defineInRange("enemyPurseScale", 1.0, 0.0, 4.0);
+
   static final ModConfigSpec SPEC = B.build();
+
+  static double lootScale() {
+    try {
+      return LOOT_COINS.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 1;
+    }
+  }
+
+  static boolean vanillaCoins() {
+    try {
+      return VANILLA_COINS.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
+  static double purseScale() {
+    try {
+      return PURSES.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 1;
+    }
+  }
 
   static double overworldSpawnScale() {
     try {

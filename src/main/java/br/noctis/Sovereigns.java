@@ -96,6 +96,9 @@ final class Sovereigns {
     if (m.level() instanceof ServerLevel l) {
       boolean ancient = m.getPersistentData().getIntOr("ancient", 0) == 1;
       m.spawnAtLocation(l, Foundry.item(ancient ? Gehena.DROPS[f - 1] : TROPHIES[f]));
+      // the hoard it sat on, and a share for everyone who stood against it
+      m.spawnAtLocation(l, Foundry.item(ancient ? "silver_hoard" : "silver_strongbox"));
+      for (var p : l.players()) if (p.distanceToSqr(m) < 1600 && get(p, "path") != 0) Rewards.pay(p, Rewards.SOVEREIGN, m.getName());
       if (ancient) {
         for (var p : l.players())
           if (p.distanceToSqr(m) < 1600 && get(p, "path") != 0) {

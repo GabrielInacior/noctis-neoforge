@@ -659,6 +659,7 @@ final class SceneTalk {
     }
     if (p.tickCount % 60 == 0) {
       pt = Perf.t();
+      Story.reward(p);
       spoke = Story.step(p, now);
       Perf.end(">Story.step", pt);
       if (spoke) return;

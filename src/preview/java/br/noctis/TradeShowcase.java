@@ -297,6 +297,13 @@ final class TradeShowcase {
     shot(mc, 8, "confirm");
     close(mc, 10);
 
+    // the till under the wallet
+    open(mc, 10, () -> merchant);
+    key(mc, 30, GLFW.GLFW_KEY_W);
+    away(mc, 3);
+    shot(mc, 15, "till");
+    close(mc, 10);
+
     // night, the back room
     server(mc, 5, p -> cmd(p, "time set 18000"));
     open(mc, 10, () -> merchant);

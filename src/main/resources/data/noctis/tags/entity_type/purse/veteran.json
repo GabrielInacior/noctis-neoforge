@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:feral_brute",
+    "noctis:grave_knight",
+    "noctis:zealot_pyrebearer",
+    "noctis:plague_doctor",
+    "noctis:pit_butcher",
+    "noctis:frozen_knight",
+    "noctis:grave_herald",
+    "minecraft:evoker"
+  ]
+}

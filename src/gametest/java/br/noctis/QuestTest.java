@@ -639,6 +639,7 @@ final class QuestTest {
     // full pay, once
     var q = done(test, p, "hunt", 100);
     q.plan.silver = 3;
+    long purse = Coins.wallet(p);
     q.plan.esteem(0, 6).grudge(0, -4).item("minecraft:emerald", 2);
     q.plan.unlocks.add("page");
     var brain = WorldBrain.get(s);
@@ -646,10 +647,10 @@ final class QuestTest {
     int xp0 = Noctis.get(p, "bxp");
     var paid = Quests.settle(s, p, b, q, t);
     check(paid != null && paid.xp() == 100 && Noctis.get(p, "bxp") == xp0 + 100 && !paid.repeat() && !paid.capped() && b.xpToday == 100, "Full pay: " + paid);
-    check(Quests.count(p, QuestTemplates.SILVER) == 3 && Quests.count(p, "minecraft:emerald") == 2, "Silver and items reach the inventory");
+    check(Coins.wallet(p) == purse + 3 && Quests.count(p, "minecraft:emerald") == 2, "Coins reach the wallet and items the inventory");
     check(brain.esteem(p.getUUID(), 0) == 6 && brain.grudge(p.getUUID(), 0) == 16, "Esteem and grudge move through the brain");
     check(b.flags.contains("unlock:page") && b.lastDone.get("hunt") == t, "An unlock becomes a flag and the template is remembered");
-    check(Quests.settle(s, p, b, q, t) == null && Noctis.get(p, "bxp") == xp0 + 100 && Quests.count(p, QuestTemplates.SILVER) == 3, "Paying twice pays nothing");
+    check(Quests.settle(s, p, b, q, t) == null && Noctis.get(p, "bxp") == xp0 + 100 && Coins.wallet(p) == purse + 3, "Paying twice pays nothing");
     check(!Quests.turnIn(p, q) && !Quests.complete(p, q), "A completed quest cannot be turned in again");
     // a repeat inside the week pays half; after the week it pays in full
     var q2 = done(test, p, "hunt", 100);
@@ -676,23 +677,24 @@ final class QuestTest {
     f.plan.silver = 4;
     f.plan.item("minecraft:emerald", 5);
     f.plan.unlocks.add("nope");
-    int sil = Quests.count(p, QuestTemplates.SILVER), em = Quests.count(p, "minecraft:emerald");
+    long sil = Coins.wallet(p);
+    int em = Quests.count(p, "minecraft:emerald");
     paid = Quests.settle(s, p, b, f, day2 + 5 * DAY);
-    check(paid.xp() == 40 && Quests.count(p, QuestTemplates.SILVER) == sil + 2 && Quests.count(p, "minecraft:emerald") == em && !b.flags.contains("unlock:nope"), "A partial pays half and no items: " + paid);
+    check(paid.xp() == 40 && Coins.wallet(p) == sil + 2 && Quests.count(p, "minecraft:emerald") == em && !b.flags.contains("unlock:nope"), "A partial pays half and no items: " + paid);
     // a full inventory: the reward lands at the feet
     p.getInventory().clearContent();
     for (int i = 0; i < p.getInventory().getContainerSize(); i++) p.getInventory().setItem(i, new ItemStack(Items.COBBLESTONE, 64));
     var g = done(test, p, "amends", 0);
     g.plan.silver = 7;
+    long full = Coins.wallet(p);
     g.plan.item("minecraft:diamond", 3);
     for (var it : test.getLevel().getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(4))) it.discard();
     Quests.settle(s, p, b, g, day2 + 9 * DAY);
     int onGround = 0;
     for (var it : test.getLevel().getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(4))) {
-      if (Quests.idOf(it.getItem()).equals(QuestTemplates.SILVER)) onGround += it.getItem().getCount();
       if (Quests.idOf(it.getItem()).equals("minecraft:diamond")) onGround += it.getItem().getCount() * 100;
     }
-    check(onGround == 7 + 300, "With a full inventory the rewards drop at the feet, none lost: " + onGround);
+    check(onGround == 300 && Coins.wallet(p) == full + 7, "With a full inventory items drop at the feet and coins still reach the wallet: " + onGround);
     for (var it : test.getLevel().getEntitiesOfClass(ItemEntity.class, p.getBoundingBox().inflate(4))) it.discard();
     p.getInventory().clearContent();
     // a mortal gains no XP but is not blocked
@@ -870,6 +872,7 @@ final class QuestTest {
     var brain = WorldBrain.get(s);
     long game = Quests.clock(s);
     long now = Nemesis.clock(nd, game);
+    long held = Coins.wallet(p);
     // spared: favour, silver, a favour owed, lower grudge
     var n = Nemesis.create(nd, 1, 3, now, nd.rnd());
     Nemesis.remember(n, NemesisData.Mem.SPARED, p.getUUID(), now, 0);
@@ -881,7 +884,7 @@ final class QuestTest {
     var r1 = new QuestData.Ripple(game, "nemesis_returns", "", d1.seq);
     int esteem = brain.esteem(p.getUUID(), 1);
     var line = QuestRipples.HANDLERS.get("nemesis_returns").fire(s, p, b, r1, game);
-    check(line != null && d1.outcome.equals("favour") && n.memory.peekLast().kind == NemesisData.Mem.FAVOUR && brain.esteem(p.getUUID(), 1) == esteem + 6 && brain.grudge(p.getUUID(), 1) == 24 && Quests.count(p, QuestTemplates.SILVER) == 5, "A spared Nemesis comes back with a favour: " + (line == null ? "no line" : line.getString()));
+    check(line != null && d1.outcome.equals("favour") && n.memory.peekLast().kind == NemesisData.Mem.FAVOUR && brain.esteem(p.getUUID(), 1) == esteem + 6 && brain.grudge(p.getUUID(), 1) == 24 && Coins.wallet(p) > held, "A spared Nemesis comes back with a favour: " + (line == null ? "no line" : line.getString()));
     check(NemesisData.Mem.values().length >= 17 && Nemesis.tilt(n) == 15, "The favour tilts its duels");
     // humiliated later than spared: a knife
     p.getInventory().clearContent();
@@ -889,9 +892,10 @@ final class QuestTest {
     var d2 = new QuestData.Decision();
     d2.seq = ++b.seq;
     b.decisions.add(d2);
+    long after = Coins.wallet(p);
     int xp = n.xp, bounty = n.bounty, grudge = brain.grudge(p.getUUID(), 1);
     line = QuestRipples.HANDLERS.get("nemesis_returns").fire(s, p, b, new QuestData.Ripple(game, "nemesis_returns", "", d2.seq), game);
-    check(line != null && d2.outcome.equals("knife") && n.xp > xp && n.bounty > bounty && brain.grudge(p.getUUID(), 1) == grudge + 8 && Quests.count(p, QuestTemplates.SILVER) == 0, "A humiliated Nemesis comes back with a knife: bounty up, grudge up, no silver");
+    check(line != null && d2.outcome.equals("knife") && n.xp > xp && n.bounty > bounty && brain.grudge(p.getUUID(), 1) == grudge + 8 && Coins.wallet(p) == after, "A humiliated Nemesis comes back with a knife: bounty up, grudge up, no silver");
     // nobody to come back
     var other = player(test, 20, 1);
     var ob = book(test, other);

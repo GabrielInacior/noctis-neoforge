@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "noctis:feral_vampire",
+    "noctis:feral_scout",
+    "noctis:zealot_hunter",
+    "noctis:zealot_marksman",
+    "noctis:crypt_archer",
+    "noctis:crypt_arbalist",
+    "noctis:pyre_archer",
+    "noctis:gravedigger",
+    "noctis:drowned_sailor",
+    "noctis:dune_flagellant",
+    "noctis:censer_monk",
+    "minecraft:pillager",
+    "minecraft:vindicator",
+    "minecraft:witch"
+  ]
+}

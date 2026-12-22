@@ -26,11 +26,16 @@ Implemented and checked by machine: generator walk and floating checks, `support
 ## Commerce (22/12/2026, branch wt/trade)
 
 - **Implemented and passing, GameTest** (`TradeTest`, inside `pactos`): catalogue integrity; no recipe, station or villager trade followed by any sale, order, fence or gather contract yields silver; wallet; a purse that falls short buys nothing; price paid equals price shown; stock falls; made-up requests move nothing; saturation; buy back at the same price; a deal from across the map is refused. `LessonsTest`, `NpcBrainTest`, `RaidTest`, `DialogueTest`, `PactTest` and `PolishTest` moved from emeralds and merchant offers to the counter.
+- **Implemented and passing, GameTest** (`TradeTest.money`): farm guard; who carries a purse (spawner and beast carry none); only a player's kill drops it; treasury and vanilla chests hold coins and blocks do not; a Strongbox empties once; a one-time reward is paid once. Quest, dialogue and assault tests now check the wallet.
+- **Simulated** (`tools/income_sim.py`): income per hour against prices, on assumed activity.
+- **Not covered by a test:** story thread, chapter, trial, capstone, Sovereign, Elder, Nemesis and raid payments.
 - **Observed, preview client** (`-PnoctisPreview -PnoctisShowcase=trade`): `docs/gallery/trade-*.png`, flat world.
 - **Inferred, not seen:** prices over many in-game days of a living realm; two players at one counter.
 - **To test (needs a person):**
 - [ ] Buy, sell, buy back, deliver an order and repair with mouse and with keys (1 to 4, Tab, arrows, Enter, Space) at GUI scale 1 to 4.
 - [ ] Is money too scarce or too plentiful in the first hours? Orders, contracts and chests against the price of a first weapon.
+- [ ] Money per hour as really played, early and late; a mob grinder built from natural spawns (the guard only shrinks it).
+- [ ] Finish a thread, a capstone and a Sovereign, and see the sum arrive.
 - [ ] A merchant at night: back room and fence; a town after an attack: bare shelves and surcharge.
 - [ ] Two players buy the last of a ware; walk away with the screen open.
 - [ ] Gamepad-less accessibility: every action reachable from the keyboard.
