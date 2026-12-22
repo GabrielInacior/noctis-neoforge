@@ -52,7 +52,7 @@ You hold the pact of Focus and you stay human. Four bloodlines swear on it: [[bl
 - Every monster kill gives 15 Focus and 1 more returns every 10 seconds. ¦ Cada monstro morto dá 15 de Foco e 1 a mais volta a cada 10 segundos.
 - Hearts and hunger use the vanilla display. ¦ Corações e fome usam o visual do jogo base.
 # Tools of the Order ¦ Ferramentas da Ordem
-- **Bounty Board:** take a contract, slay the marked monsters and return. Each pays Blood XP, 40 Focus, emeralds and Ichor, and every third contract adds a Blank Rune. ¦ **Quadro de Recompensas:** aceite um contrato, mate os monstros marcados e volte. Cada um paga XP de Sangue, 40 de Foco, esmeraldas e Ícor, e a cada terceiro contrato soma uma Runa em Branco.
+- **Bounty Board:** take a contract, slay the marked monsters and return. Each pays Blood XP, 40 Focus, silver and Ichor, and every third contract adds a Blank Rune. ¦ **Quadro de Recompensas:** aceite um contrato, mate os monstros marcados e volte. Cada um paga XP de Sangue, 40 de Foco, prata e Ícor, e a cada terceiro contrato soma uma Runa em Branco.
 recipe: bounty_board
 - **Warding Lantern:** a lantern of sunstone burns the undead and rival clan guards within 8 blocks. Ring your camp with them. ¦ **Lanterna de Resguardo:** uma lanterna de pedra-solar queima os mortos-vivos e os guardas de clãs rivais em 8 blocos. Cerque seu acampamento com elas.
 recipe: warding_lantern

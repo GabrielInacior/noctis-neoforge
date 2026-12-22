@@ -30,8 +30,8 @@ A = ['char:tallow', 'faction:ashen', 'kind:arc']
 SCENES.append(S('tallow_1', 'tallow', {
     'start': N(t('Saints, martyrs, assorted knees. Tooth of the first wolf, got three, he was blessed in the mouth. What can I put you into today, every piece, cough, every piece genuine.',
                  'Santos, mártires, joelhos variados. Dente do primeiro lobo, tenho três, era abençoado de boca. O que vai ser hoje, cada peça, cof, cada peça legítima.'), [
-        lock(t('I will take a tooth.', 'Levo um dente.'), 'sold', 'item:minecraft:emerald*3',
-             t('[3 emeralds] holiness is cash only', '[3 esmeraldas] santidade só à vista'), do=['take:minecraft:emerald*3', 'give:minecraft:bone*1', 'flag:tallow_met', 'flag:tallow_fake_bought']),
+        lock(t('I will take a tooth.', 'Levo um dente.'), 'sold', 'item:noctis:silver*60',
+             t('[60 pennies] holiness is cash only', '[60 vinténs] santidade só à vista'), do=['take:noctis:silver*60', 'give:minecraft:bone*1', 'flag:tallow_met', 'flag:tallow_fake_bought']),
         O(t('That tooth came out of a goat.', 'Esse dente saiu de uma cabra.'), 'goat', do=['flag:tallow_met']),
         lock(t('[Hunter] I hold a licence to burn false relics.', '[Caçador] Tenho licença para queimar relíquias falsas.'), 'licence', 'pact:hunter',
              t('[Hunter] he can see that you hold no such thing', '[Caçador] ele está vendo que você não tem nada disso'), do=['flag:tallow_met', 'esteem:-2']),
@@ -89,7 +89,7 @@ SCENES.append(S('tallow_3', 'tallow', {
     ], speaker='narrator'),
     'real': N(t('Twenty-six years I have said that word over rubbish. Then I pull this off a dead man in a drift and it is, and there is not one living soul would believe me if I said so.',
                 'Faz vinte e seis anos que digo essa palavra em cima de lixo. Aí tiro isto de um morto num monte de neve e é, e não existe uma alma viva que acreditaria se eu dissesse.'), [
-        O(t('Sell it. Buy a physician and a warm room.', 'Venda. Compre um médico e um quarto quente.'), 'sell', do=['flag:tallow_shard_sold', 'give:minecraft:emerald*20', 'conscience:+1'], weight='major'),
+        O(t('Sell it. Buy a physician and a warm room.', 'Venda. Compre um médico e um quarto quente.'), 'sell', do=['flag:tallow_shard_sold', 'give:noctis:silver*400', 'conscience:+1'], weight='major'),
         O(t('Bury it. The Pale should never get their crown back.', 'Enterre. Os Pálidos nunca deviam ter a coroa de volta.'), 'bury', do=['flag:tallow_shard_buried', 'conscience:-1', 'esteem:+4'], weight='major'),
         lock(t('Your pack just lost its king. Give them something that is true.', 'A sua matilha acabou de perder o rei. Dê a eles uma coisa verdadeira.'), 'crown', 'flag:skarn_king_lie_exposed',
              t('[The king\'s death] the Ashen still believe they have a king', '[A morte do rei] os Cinzentos ainda acham que têm rei'), do=['flag:tallow_shard_crown', 'conscience:-1', 'esteem:+12'], weight='major'),
@@ -97,7 +97,7 @@ SCENES.append(S('tallow_3', 'tallow', {
     ]),
     'want': N(t('Nobody asks the. He laughs until it turns into the cough. I want to sell it once, at full price, to a man who knows what it is, and watch his face. Just once I want to not be lying.',
                 'Ninguém nunca pergunta ao. Ele ri até virar tosse. Quero vender uma vez, pelo preço cheio, a alguém que saiba o que é, e ver a cara dele. Só uma vez quero não estar mentindo.'), [
-        O(t('Then let us find that man.', 'Então vamos achar esse alguém.'), 'sell', do=['flag:tallow_shard_sold', 'give:minecraft:emerald*20', 'esteem:+6'], weight='major'),
+        O(t('Then let us find that man.', 'Então vamos achar esse alguém.'), 'sell', do=['flag:tallow_shard_sold', 'give:noctis:silver*400', 'esteem:+6'], weight='major'),
         O(t('It would put a king on somebody. Bury it.', 'Isso coroaria alguém. Enterre.'), 'bury', do=['flag:tallow_shard_buried', 'conscience:-1'], weight='major'),
     ]),
     'sell': N(t('Half each. He is already polishing it on his shirt, standing straighter than you have seen him stand. Watch how I do this, he says, I am going to tell the truth like an artist.',

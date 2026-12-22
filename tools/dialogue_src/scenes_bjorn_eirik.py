@@ -51,7 +51,7 @@ SCENES.append(S('eirik_1', 'eirik', {
 SCENES.append(S('eirik_2', 'eirik', {
     'start': n("Drink first, talk after. Good. I am brewing a winter mead for a customer of delicate nerves and I need nightshade, three good heads of it, and I need the herb-wife not to hear who bought it.",
                "Beba primeiro, fale depois. Isso. Estou fazendo um hidromel de inverno para um freguês de nervos delicados e preciso de beladona, três ramos dos bons, e preciso que a ervanária não saiba quem comprou.", [
-        o("I have them on me.", "Trago comigo.", 'paid', if_=['item:noctis:nightshade*3'], do=['take:noctis:nightshade*3', 'give:minecraft:emerald*9', 'flag:eirik_brew_known', 'esteem:bjorn:+6'], why=("[Item] you carry fewer than three nightshade", "[Item] você não traz três de beladona")),
+        o("I have them on me.", "Trago comigo.", 'paid', if_=['item:noctis:nightshade*3'], do=['take:noctis:nightshade*3', 'give:noctis:silver*200', 'flag:eirik_brew_known', 'esteem:bjorn:+6'], why=("[Item] you carry fewer than three nightshade", "[Item] você não traz três de beladona")),
         o("I will find them.", "Eu arrumo.", 'find', do=['quest.start:supply', 'flag:eirik_brew_known']),
         o("Nobody puts nightshade in mead.", "Ninguém põe beladona em hidromel.", 'ask'),
         o("I do not fetch poison for smiling men.", "Não busco veneno para homem sorridente.", 'refuse', do=['esteem:bjorn:-2']),
@@ -67,8 +67,8 @@ SCENES.append(S('eirik_2', 'eirik', {
         o("Pretend. Agree to fetch it.", "Fingir. Aceitar a encomenda.", 'find', do=['quest.start:supply', 'flag:eirik_brew_known', 'esteem:bjorn:+3']),
         o("Do not pretend. Walk out.", "Não fingir. Ir embora.", 'refuse', do=['rumour:mead_sleep']),
     ], speaker='narrator'),
-    'paid': n("Still with the dew on. Nine emeralds, and if anybody ever asks what you sold me, it was parsley, you are a parsley person, I have always said so.",
-              "Ainda com orvalho. Nove esmeraldas e, se um dia perguntarem o que você me vendeu, foi salsinha, você tem cara de salsinha, eu sempre disse."),
+    'paid': n("Still with the dew on. Two crowns, and if anybody ever asks what you sold me, it was parsley, you are a parsley person, I have always said so.",
+              "Ainda com orvalho. Duas coroas e, se um dia perguntarem o que você me vendeu, foi salsinha, você tem cara de salsinha, eu sempre disse."),
     'find': n("Under north walls, where nothing healthy would stand. Pick it gloved, carry it downwind, and do not lick your thumb until Sunday.",
               "Debaixo dos muros do norte, onde nada saudável ficaria em pé. Colha de luvas, carregue a favor do vento e não lamba o dedão até domingo."),
     'refuse': n("Then we are friends who have never had this conversation, which is my favourite kind. To your health, and I mean that more than most men do.",

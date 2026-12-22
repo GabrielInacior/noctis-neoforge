@@ -1618,12 +1618,34 @@
     },
     {
      "id": "npc_trading",
-     "icon": "emerald",
+     "icon": "silver_crown",
      "title": "Trading",
-     "summary": "What each role sells at each standing tier, in emeralds.",
+     "summary": "Every resident keeps a counter: what each role sells, for silver, and what opens it.",
      "see": [
+      "silver_money",
+      "selling_goods",
       "standing",
       "npc_roles"
+     ]
+    },
+    {
+     "id": "silver_money",
+     "icon": "silver_crown",
+     "title": "Silver Money",
+     "summary": "Pennies, Crowns and Regals, and the wallet that carries them without filling the bags.",
+     "see": [
+      "npc_trading",
+      "selling_goods"
+     ]
+    },
+    {
+     "id": "selling_goods",
+     "icon": "silver_penny",
+     "title": "Selling, Orders and the Back Room",
+     "summary": "What a counter pays, why the price falls, and where else to take your goods.",
+     "see": [
+      "npc_trading",
+      "silver_money"
      ]
     },
     {
@@ -1763,7 +1785,7 @@
     },
     {
      "id": "caravans_supply",
-     "icon": "emerald",
+     "icon": "silver_crown",
      "title": "Supply and Caravans",
      "summary": "What each settlement makes and eats, how caravans carry it, and what happens when the road is cut.",
      "see": [

@@ -10,7 +10,7 @@
    "options": [
     {
      "do": [
-      "take:minecraft:emerald*16",
+      "take:noctis:silver*300",
       "flag:bellamy_bread_paid",
       "conscience:-2",
       "esteem:vesper:+3"
@@ -27,7 +27,7 @@
     {
      "go": "bread",
      "if": [
-      "item:minecraft:emerald*16"
+      "item:noctis:silver*300"
      ],
      "show": true,
      "text": "noctis.dlg.bellamy_4a.start.o1",

@@ -51,7 +51,7 @@ final class Peace {
   private Peace() {}
 
   static final long TRUCE_TERM = 72000, ATONE_TERM = 48000, EMISSARY_LIFE = 24000, DUEL_TIMEOUT = 3600, TRIBUTE_MEMORY = 24000;
-  static final int MIN_RUNG = 3, MAX_RUNG = 5, WAGER = 8, RING = 14;
+  static final int MIN_RUNG = 3, MAX_RUNG = 5, WAGER = 160, RING = 14;
   static final int MAX_TRUCES = 64, MAX_ATONE = 64, MAX_EMISSARIES = 32, MAX_DUELS = 8, MAX_PAID = 64;
 
   /** What an attempt came to. */
@@ -369,7 +369,7 @@ final class Peace {
 
   static Item gem(int faction) {
     var id = Denizens.FACTIONS[faction].gem();
-    return Foundry.items.containsKey(id) ? Foundry.item(id) : Items.EMERALD;
+    return Foundry.items.containsKey(id) ? Foundry.item(id) : Foundry.item("silver_ingot");
   }
 
   static int count(ServerPlayer p, Item item) {
@@ -482,7 +482,7 @@ final class Peace {
     return switch (c) {
       case STOLE_RELIC -> gem(f);
       case BURNED_STORE -> Items.OAK_PLANKS;
-      case RAIDED_CARAVAN -> Items.EMERALD;
+      case RAIDED_CARAVAN -> Foundry.item("silver_ingot");
       default -> good(f);
     };
   }
@@ -661,14 +661,14 @@ final class Peace {
 
   // ------------------------------------------------------------------ duel
 
-  /** A champion duel: a named champion of the faction, a ring of 14 blocks, a wager of 8 emeralds that is doubled on a win. */
+  /** A champion duel: a named champion of the faction, a ring of 14 blocks, a wager of silver from the wallet that is doubled on a win. */
   static Result duel(ServerLevel l, ServerPlayer p, int f, long now) {
     var b = WorldBrain.get(l);
     var data = book(l).peace;
     if (data.duelOf(p.getUUID()) != null) return Result.ACTIVE;
     var r = eligible(b, p.getUUID(), f, 40);
     if (r != Result.OK) return r;
-    if (!p.isCreative() && count(p, Items.EMERALD) < WAGER) return Result.NO_WAGER;
+    if (!p.isCreative() && Coins.wallet(p) < WAGER) return Result.NO_WAGER;
     var champ = book(l).champion(f, (int) (now & 0xffff), 5, true);
     var d = new Duel();
     d.player = p.getUUID();
@@ -680,12 +680,13 @@ final class Peace {
     d.cx = p.getBlockX();
     d.cy = p.getBlockY();
     d.cz = p.getBlockZ();
-    d.wager = WAGER;
+    // creative players stake nothing, so a win pays them nothing
+    d.wager = p.isCreative() ? 0 : WAGER;
     var spot = RaidForces.spot(l, p.blockPosition(), Math.toRadians(p.getYRot() + 90), 7, (int) now);
     if (spot == null) spot = p.blockPosition().offset(6, 0, 0);
     var m = RaidForces.spawn(l, f, Role.CHAMPION, spot, d.id, 0, champ);
     if (m == null) return Result.NO_SPACE;
-    if (!p.isCreative()) take(p, Items.EMERALD, WAGER);
+    if (!p.isCreative()) Coins.pay(p, WAGER);
     d.champion = m.getUUID();
     m.setTarget(p);
     if (data.duels.size() >= MAX_DUELS) data.duels.removeIf(x -> x.done);
@@ -712,7 +713,7 @@ final class Peace {
       b.shiftGrudge(d.player, pname, d.faction, -45, now);
       b.adjustEsteem(d.player, pname, d.faction, 15, now);
       if (p != null) {
-        give(p, Items.EMERALD, d.wager * 2);
+        Coins.add(p, d.wager * 2);
         Noctis.say(p, T.tr("§a%s falls. %s honours the wager and the old blood is washed from the book.", d.name, title));
       }
       for (var c : book(l).roster) if (c.name.equals(d.name)) c.alive = false;
@@ -726,7 +727,7 @@ final class Peace {
       book(l).roster.add(c);
       if (p != null) Noctis.say(p, T.tr("§c%s has bested you. %s keeps the wager and speaks your name in the hall.", d.name, title));
     } else if (p != null) {
-      give(p, Items.EMERALD, d.wager);
+      Coins.add(p, d.wager);
       Noctis.say(p, T.tr("§7The duel with %s ends without a victor. The wager is returned.", d.name));
     }
     if (ent != null) {
@@ -804,7 +805,7 @@ final class Peace {
     Noctis.say(p, option("atone", id, T.tr("Atone for: %s", rec == null ? T.tr(Cause.OTHER.label) : T.tr(rec.kind().label)), T.tr("Clears the cause and lowers the grudge. Speak again to hand over the restitution.")));
     if (rung <= 5)
       Noctis.say(p, option("truce", id, T.tr("Truce: %s %s and one gem", trucePrice(b, l, p.getUUID(), f, now), good(f).getName(new net.minecraft.world.item.ItemStack(good(f))).getString()), T.tr("Three days of peace, grudge -15. Any crime breaks it and costs 25.")));
-    Noctis.say(p, option("duel", id, T.tr("Champion duel: wager %s emeralds", WAGER), T.tr("Win and the grudge falls by 45. Lose and they keep the wager.")));
+    Noctis.say(p, option("duel", id, T.tr("Champion duel: wager %s", Coins.words(WAGER)), T.tr("Win and the grudge falls by 45. Lose and they keep the wager.")));
     return true;
   }
 
@@ -1064,7 +1065,7 @@ final class Peace {
       case EXTERMINATION -> Noctis.say(p, T.tr("§4%s will hear nothing. The order for your death stands.", title));
       case NO_GOODS -> Noctis.say(p, T.tr("§cYou do not carry what they ask. Look at the terms again."));
       case ACTIVE -> Noctis.say(p, what == 3 ? T.tr("§7You are already in a duel.") : T.tr("§7You already hold a truce with %s.", title));
-      case NO_WAGER -> Noctis.say(p, T.tr("§cA duel needs a wager of %s emeralds.", WAGER));
+      case NO_WAGER -> Noctis.say(p, T.tr("§cA duel needs a wager of %s in your wallet.", Coins.words(WAGER)));
       case NO_SPACE -> Noctis.say(p, T.tr("§cThere is no room here. Find open ground."));
       case NO_EMISSARY -> Noctis.say(p, T.tr("§7There is no emissary here."));
       default -> {}

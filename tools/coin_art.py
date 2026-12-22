@@ -1,0 +1,112 @@
+"""The three coins of Noctis (docs/TRADE.md): 16x16 sprites, their item definitions and names. `--sheet out.png` draws an enlarged review sheet."""
+import json
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / 'src/main/resources/assets/noctis'
+
+# outline, shadow, mid, light, glint  (+ mark colours)
+PENNY = {'o': (38, 40, 54), 'd': (100, 106, 126), 'm': (148, 156, 176), 'l': (196, 204, 220), 'g': (244, 248, 255), 'k': (70, 74, 94)}
+CROWN = {'o': (44, 30, 12), 'd': (138, 92, 30), 'm': (196, 140, 46), 'l': (236, 188, 78), 'g': (255, 236, 164), 'k': (112, 72, 20)}
+REGAL = {'o': (26, 24, 46), 'd': (110, 104, 150), 'm': (168, 164, 204), 'l': (216, 214, 244), 'g': (255, 255, 255), 'k': (84, 74, 128),
+         'r': (196, 36, 62), 'R': (255, 120, 132)}
+
+# A single struck penny with a crescent.
+P = [
+    "................",
+    "................",
+    "................",
+    ".....oooooo.....",
+    "....olllllmo....",
+    "...olgmmmmmdo...",
+    "...olmmkkmmdo...",
+    "...olmkkmmmdo...",
+    "...olmkkmmmdo...",
+    "...olmmkkmmdo...",
+    "...omddddddko...",
+    "....oddddddo....",
+    ".....oooooo.....",
+    "................",
+    "................",
+    "................",
+]
+# A crown: a larger gold piece over the edge of another, stamped with a three-pointed crown.
+C = [
+    "................",
+    ".....oooooo.....",
+    "...oolllllloo...",
+    "..olgglmmmmlmo..",
+    "..olgmmmmmmmmdo.",
+    ".olmmkmmkmmkmdo.",
+    ".olmmkkmkmkkmdo.",
+    ".olmmkkkkkkkmdo.",
+    ".olmmklllllkmdo.",
+    ".olmmkkkkkkkmdo.",
+    ".omdmmmmmmmmddo.",
+    "..omddmmmmdddo..",
+    "..oodddddddddo..",
+    "...ooddddddoo...",
+    ".....oooooo.....",
+    "................",
+]
+# A regal: an eight-sided piece of pale silver with a garnet set in it.
+R = [
+    "................",
+    "....oooooooo....",
+    "...olllllllmo...",
+    "..olgglmmmmmdo..",
+    ".olgmmkkkkmmmdo.",
+    ".olmmkooookmmdo.",
+    ".olmkoRRrrokmdo.",
+    ".olmkoRrrrokmdo.",
+    ".olmkorrrrokmdo.",
+    ".olmkorrrrokmdo.",
+    ".olmmkooookmmdo.",
+    ".omdmmkkkkmmddo.",
+    "..omdmmmmmdddo..",
+    "...oddddddddo...",
+    "....oooooooo....",
+    "................",
+]
+COINS = {'silver_penny': (P, PENNY, 'Silver Penny'), 'silver_crown': (C, CROWN, 'Silver Crown'), 'silver_regal': (R, REGAL, 'Silver Regal')}
+PT = {'silver_penny': 'Vintém de Prata', 'silver_crown': 'Coroa de Prata', 'silver_regal': 'Régio de Prata'}
+
+
+def draw(rows, pal):
+    assert len(rows) == 16 and all(len(r) == 16 for r in rows), [len(r) for r in rows]
+    im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    for y, row in enumerate(rows):
+        for x, c in enumerate(row):
+            if c != '.':
+                im.putpixel((x, y), pal[c] + (255,))
+    return im
+
+
+def dump(path, data):
+    path.write_text(json.dumps(data, indent=2) + '\n', encoding='utf8', newline='\n')
+
+
+def main():
+    sheet = Image.new('RGBA', (16 * 3 * 10, 160), (139, 139, 139, 255))
+    for i, (name, (rows, pal, _)) in enumerate(COINS.items()):
+        im = draw(rows, pal)
+        im.save(ASSETS / 'textures/item' / (name + '.png'))
+        sheet.alpha_composite(im.resize((160, 160), Image.NEAREST), (i * 160, 0))
+        dump(ASSETS / 'items' / (name + '.json'), {'model': {'type': 'minecraft:model', 'model': 'noctis:item/' + name}})
+        dump(ASSETS / 'models/item' / (name + '.json'), {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'noctis:item/' + name}})
+    for lang, names in (('en_us', {k: v[2] for k, v in COINS.items()}), ('pt_br', PT)):
+        p = ASSETS / 'lang' / (lang + '.json')
+        d = json.loads(p.read_text(encoding='utf8'))
+        for k, v in names.items():
+            d['item.noctis.' + k] = v
+        p.write_text(json.dumps(d, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf8')
+    if '--sheet' in sys.argv:
+        sheet.save(sys.argv[sys.argv.index('--sheet') + 1])
+    print('coins: %d written' % len(COINS))
+
+
+if __name__ == '__main__':
+    main()

@@ -22,6 +22,27 @@ Design and the thirteen domains: [docs/HALL.md](docs/HALL.md). Status: implement
 - **Changed for players.** You arrive in the nave; the way to your altars is named on arrival; in the Hall only altars, the return stone, lecterns and doors answer a right click. The Vault door is the seal at the centre.
 - **Light.** The `noctis:hall` dimension has neutral moonlight and green foliage now (this also changes the look of the Vault and the Seat arenas, which share it).
 - **Removed.** `OathVault.java`, `StarHall.java` and the old builder in `Hall.java`. No save migration (the mod is unreleased).
+## Commerce: silver, counters and a living price (22/12/2026, branch wt/trade)
+
+Design, numbers and the exploit argument: [docs/TRADE.md](docs/TRADE.md). Status: implemented and GameTest; screen captured in the preview client (`docs/gallery/trade-*.png`); **no person has played it**.
+
+- **Money:** Silver Penny, Crown (100) and Regal (100 crowns) with a wallet; coins picked up are paid in. No resident, contract, chest, duel, bribe or story scene pays or asks emeralds any more.
+- **Counters:** the vanilla trading screen of the residents is replaced by the mod's own: buy, sell, buy back, orders, repair (smith), back room and fence (merchant at night), with a basket, price reasons, a week's price chart, comparison with what is worn and sealed goods that say how to open them.
+- **Catalogues:** 9 factions x 5 roles from data (`tools/trade_data.py`), with limited stock, restock, demand, saturation, and prices that follow war, tolls, shortages, attacks on towns, standing and past choices.
+- **Vanilla villagers** are vanilla again: the mod's added villager trades are gone (including the enchanted books and the dungeon map).
+- **Network:** registrar `21`.
+
+## Attacks on towns: rare, caused, announced, with consequences (22/12/2026, branch wt/raids)
+
+Design and numbers: [docs/FACTION_AI.md](docs/FACTION_AI.md) section 15. Status: implemented, GameTest and a headless year on three seeds, and observed in the preview client (`docs/gallery/raids-*.png`, flat world with stand-in houses, sacked outcome); **not yet played by a person**.
+
+- **Fixed:** walking into a town at night started a raid every time. The war posts of `Clans.tick` spawned rival raiders on arrival, with no war and no cause. They now only man the posts.
+- **Attacks** come only from wars, with an ultimatum about a day and a half before the muster, outriders, a grace period, a cap, and saved per-town and per-player pauses.
+- **Choices:** `/noctis siege` (defend, attack, warn, pay, sabotage), also as clickable text.
+- **Consequences:** five outcomes; ownership and banners, garrison, production, prices and stock, dead and prisoners to free, standing, war score, truces, Nemesis fates, chronicle and rumours, a battle report and pay.
+- **Safety:** raiders (town and hearth raids) break and burn nothing unless `raidGriefing` is set; then `mobGriefing` and NeoForge events still apply.
+- **Config:** `townRaids`, `raidFrequency`, `townRaidMaxActive`, `townRaidGraceDays`, `townRaidCooldownDays`, `townRaidWarningDays`, `raidGriefing`.
+- **Network:** unchanged (`'20'`). Guide page "Attacks on Towns" (en and pt_br); `tools/i18n_raids_pt.py`.
 
 ## One design system for the whole interface (22/12/2026, branch wt/ui3)
 

@@ -83,7 +83,7 @@ final class NemesisTraits {
       new Trait("gaoler", T.n("Gaoler"), T.n("Takes captives from the homes it raids."), T.n("Its keys open every cell: kill it and the captives walk free."), T.n("Keys jingle at its belt."), true, w(1, 3, 3), 0),
       new Trait("plaguedoctor", T.n("Plague-doctor"), T.n("Is immune to poison and cures its allies."), T.n("Mends allies only while it stands still."), T.n("A beaked mask hides its face."), false, w(1, 3, 3), 0),
       new Trait("drillmaster", T.n("Drillmaster"), T.n("Allies close to it deal a tenth more damage."), T.n("Its formation breaks and morale falls twice as hard when it is down."), T.n("It shouts the cadence at dawn."), false, w(0, 3, 3), 0),
-      new Trait("venal", T.n("Venal"), T.n("Carries a hoard of silver."), T.n("Can be bought: use sixteen emeralds on it and it stands aside for a day."), T.n("Its purse is heavier than its sword."), true, w(3, 2, 0), bits(0, 6))
+      new Trait("venal", T.n("Venal"), T.n("Carries a hoard of silver."), T.n("Can be bought: hold three Silver Crowns and use them on it, and it stands aside for a day."), T.n("Its purse is heavier than its sword."), true, w(3, 2, 0), bits(0, 6))
     }
   };
 

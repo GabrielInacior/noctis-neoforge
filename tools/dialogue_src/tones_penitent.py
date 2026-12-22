@@ -126,8 +126,8 @@ TONES = {
              "Escolha sem pressa. Já vendemos uma corda, uma vez, e depois rezamos muito pelo uso que teve."),
             ("We can spare {count}. More than that would be prosperity, and we do not trust ourselves with it.",
              "Podemos ceder {count}. Mais do que isso seria prosperidade, e não confiamos em nós perto dela."),
-            ("Put the emeralds in the alms box, please. We prefer not to have touched them.",
-             "Deixe as esmeraldas na caixa de esmolas, por favor. Preferimos não ter tocado nelas."),
+            ("Put the silver in the alms box, please. We prefer not to have touched it.",
+             "Deixe a prata na caixa de esmolas, por favor. Preferimos não ter tocado nela."),
         ],
         'work_ask': [
             ("A man was buried on Sunday and since Wednesday he has been apologising through the lid. {reward}, if you will open it.",

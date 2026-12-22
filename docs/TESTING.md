@@ -23,6 +23,17 @@ Implemented and checked by machine: generator walk and floating checks, `support
 - [ ] First entry right after a server start on a slow machine (the Hall may still be placing).
 - [ ] The Vault door at the centre seal, and the Vault's way back.
 - [ ] Frame rate in the rotunda looking down a wing.
+## Commerce (22/12/2026, branch wt/trade)
+
+- **Implemented and passing, GameTest** (`TradeTest`, inside `pactos`): catalogue integrity; no recipe, station or villager trade followed by any sale, order, fence or gather contract yields silver; wallet; a purse that falls short buys nothing; price paid equals price shown; stock falls; made-up requests move nothing; saturation; buy back at the same price; a deal from across the map is refused. `LessonsTest`, `NpcBrainTest`, `RaidTest`, `DialogueTest`, `PactTest` and `PolishTest` moved from emeralds and merchant offers to the counter.
+- **Observed, preview client** (`-PnoctisPreview -PnoctisShowcase=trade`): `docs/gallery/trade-*.png`, flat world.
+- **Inferred, not seen:** prices over many in-game days of a living realm; two players at one counter.
+- **To test (needs a person):**
+- [ ] Buy, sell, buy back, deliver an order and repair with mouse and with keys (1 to 4, Tab, arrows, Enter, Space) at GUI scale 1 to 4.
+- [ ] Is money too scarce or too plentiful in the first hours? Orders, contracts and chests against the price of a first weapon.
+- [ ] A merchant at night: back room and fence; a town after an attack: bare shelves and surcharge.
+- [ ] Two players buy the last of a ware; walk away with the screen open.
+- [ ] Gamepad-less accessibility: every action reachable from the keyboard.
 
 ## UI design system (22/12/2026, branch wt/ui3)
 

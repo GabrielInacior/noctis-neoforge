@@ -71,7 +71,7 @@ SCENES.append(S('ottoline_2', 'ottoline', {
                  "Um escrevente desta casa, um senhor Lisle, deixou o nosso serviço no sábado levando um livro-razão encadernado em couro verde. Está escondido nas Catacumbas Afundadas. Não seria incômodo algum, espera-se, que o livro voltasse para casa."), [
         O(t("What happens to Lisle?", "O que acontece com o Lisle?"), 'lisle'),
         O(t("What is written in it?", "O que está escrito nele?"), 'contents'),
-        O(t("Sixty emeralds, before I go down the stairs.", "Sessenta esmeraldas, antes de eu descer as escadas."), 'terms', if_=['esteem>=15'], show=True,
+        O(t("Twelve crowns, before I go down the stairs.", "Doze coroas, antes de eu descer as escadas."), 'terms', if_=['esteem>=15'], show=True,
           why=t("[Esteem 15] the House must value you first", "[Estima 15] primeiro a Casa precisa valorizar você")),
         O(t("Find another pair of hands.", "Procure outro par de mãos."), 'refused', do=['flag:ottoline_refused_errand', 'esteem:vesper:-4'], weight='major'),
     ]),
@@ -91,7 +91,7 @@ SCENES.append(S('ottoline_2', 'ottoline', {
     ]),
     'terms': N(t("Sixty. A figure which has been noted, and which will be remembered at a time when you have quite forgotten saying it. It will be brought to you in small coins, as that is what there is.",
                  "Sessenta. Um valor que foi anotado, e que será lembrado numa hora em que você já terá esquecido de tê-lo dito. Será entregue em moedas miúdas, pois é o que há."), [
-        O(t("Small coins spend the same.", "Moeda miúda compra igual."), 'promise', do=['flag:ottoline_hard_terms', 'give:minecraft:emerald*6', 'esteem:vesper:-2'], weight='major'),
+        O(t("Small coins spend the same.", "Moeda miúda compra igual."), 'promise', do=['flag:ottoline_hard_terms', 'give:noctis:silver*100', 'esteem:vesper:-2'], weight='major'),
         O(t("Keep them. I will do it for the favour.", "Guarde. Faço pelo favor."), 'promise', do=['esteem:vesper:+4']),
     ]),
     'promise': N(t("Then take the lower stair past the third ossuary, where the water stands to the knee. Bring the book home dry, and do try not to bring home anything that talks.",
@@ -173,8 +173,8 @@ SCENES.append(S('ottoline_4b', 'ottoline', {
                  "A sala foi despida até o reboco, e ela está sentada na última cadeira, com brincos de pérola. O Príncipe me concedeu o amanhecer, diz. É costume ter uma testemunha, e ninguém que eu conheça virá."), [
         O(t("I will stand with you.", "Fico com a senhora."), 'witness', do=['flag:ottoline_sunrise_witnessed', 'conscience:-1', 'quest.start:funeral'], weight='major'),
         O(t("You earned this alone.", "A senhora ganhou isto sozinha."), 'alone', do=['conscience:+1']),
-        O(t("There is a ship at the coast that asks no names.", "Há um navio na costa que não pergunta nomes."), 'exile', if_=['item:minecraft:emerald*24'], show=True,
-          why=t("[24 emeralds] passage is not free", "[24 esmeraldas] passagem não sai de graça")),
+        O(t("There is a ship at the coast that asks no names.", "Há um navio na costa que não pergunta nomes."), 'exile', if_=['item:noctis:silver*500'], show=True,
+          why=t("[5 crowns] passage is not free", "[5 coroas] passagem não sai de graça")),
     ]),
     'witness': N(t("Then when it is done, take what remains to the east lawn and put it with the men who noticed things. Do not say anything gracious over me. I should hear it, and be mortified.",
                    "Então, quando terminar, leve o que sobrar para o gramado leste e ponha junto dos homens que notavam as coisas. Não diga nada bonito sobre mim. Eu ouviria, e morreria de vergonha."), end=True),
@@ -182,7 +182,7 @@ SCENES.append(S('ottoline_4b', 'ottoline', {
                  "Sim. Acho que ganhei. Que gentileza a sua dizer a única coisa esta noite que não foi mentira."), end=True),
     'exile': N(t("You would pay for the woman you destroyed. That is either the most Vesper thing I have ever heard or the least, and I cannot decide which would insult you more.",
                  "Você pagaria pela mulher que destruiu. É a coisa mais Vesper que já ouvi, ou a menos, e não consigo decidir qual das duas ofenderia mais."), [
-        O(t("Pay the captain and go.", "Pague o capitão e vá."), 'sailed', do=['take:minecraft:emerald*24', 'flag:ottoline_exiled', 'conscience:-1'], weight='major'),
+        O(t("Pay the captain and go.", "Pague o capitão e vá."), 'sailed', do=['take:noctis:silver*500', 'flag:ottoline_exiled', 'conscience:-1'], weight='major'),
         O(t("I take it back.", "Retiro a oferta."), 'alone', do=['conscience:+1']),
     ]),
     'sailed': N(t("She takes off the pearl earrings and leaves them on the chair. One does not pay a debt that size, she says at the door; one simply lives a very long time in its direction.",

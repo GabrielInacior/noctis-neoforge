@@ -17,7 +17,7 @@
     {
      "do": [
       "flag:tallow_shard_sold",
-      "give:minecraft:emerald*20",
+      "give:noctis:silver*400",
       "conscience:+1"
      ],
      "go": "sell",
@@ -99,7 +99,7 @@
     {
      "do": [
       "flag:tallow_shard_sold",
-      "give:minecraft:emerald*20",
+      "give:noctis:silver*400",
       "esteem:+6"
      ],
      "go": "sell",

@@ -2,137 +2,54 @@
  "blocks": [
   {
    "t": "p",
-   "text": "Every wares tier opens at a standing: tier 1 at 0, tier 2 at 25, tier 3 at 50, tier 4 at 75. A ware also waits for the Blood Level of its gear, and rungs of the [[grudge_ladder|grudge ladder]] raise prices by 25 or 40 percent."
-  },
-  {
-   "t": "h",
-   "text": "Merchant"
+   "text": "Use a resident to open their counter. Four tabs: **Buy**, **Sell**, **Orders** and, at a smith, **Repair**. Click a ware to put it in the basket (Shift takes all you can pay, Ctrl five, right click takes one out); nothing changes hands until you confirm."
   },
   {
    "t": "table",
    "head": [
-    "Tier",
+    "Role",
     "Sells",
-    "For"
+    "Buys"
    ],
    "rows": [
     [
-     "=1",
-     "2 Blood Vials",
-     "1 emerald"
+     "Merchant",
+     "Supplies, food, blood, the minerals and gems of the house",
+     "Goods, spoils, food, gems"
     ],
     [
-     "=1",
-     "1 emerald",
-     "4 of your pact mineral"
+     "Smith",
+     "Blades and armour of the house line, ammunition, metals",
+     "Metals, gear, ammunition"
     ],
     [
-     "=1",
-     "3 seeds of your tradition (nightshade, wolfsbane or garlic)",
-     "2 emeralds"
+     "Alchemist",
+     "Seeds and the brews of the tradition",
+     "Herbs, brews, monster drops"
     ],
     [
-     "=2",
-     "2 Ichor",
-     "3 emeralds"
+     "Scholar",
+     "Codex, Oaths, runes, lessons",
+     "Runes, charms, curios"
     ],
     [
-     "=2",
-     "2 house gems",
-     "6 emeralds"
-    ],
-    [
-     "=3",
-     "Gehenite Ingot (from Blood Level 55)",
-     "12 emeralds"
-    ],
-    [
-     "=4",
-     "Primordial Core (from Blood Level 70)",
-     "24 emeralds and an Eclipse Shard"
+     "Noble",
+     "Trophies, relics, Eternal blades",
+     "Relics and gems"
     ]
    ]
-  },
-  {
-   "t": "h",
-   "text": "Smith"
-  },
-  {
-   "t": "table",
-   "head": [
-    "Tier",
-    "Sells",
-    "For"
-   ],
-   "rows": [
-    [
-     "=1",
-     "Initiate blade",
-     "4 emeralds and 2 pact mineral"
-    ],
-    [
-     "=1",
-     "Blank Runes (hunters: 16 Silver Shot)",
-     "3 emeralds"
-    ],
-    [
-     "=2",
-     "Standard chestplate",
-     "10 emeralds and 4 pact mineral"
-    ],
-    [
-     "=2",
-     "Sanguine Scythe, Bone Recurve or Pepperbox Revolver",
-     "8 emeralds"
-    ],
-    [
-     "=3",
-     "Gehenite Reaper, Warbow or Ember Pistol",
-     "20 emeralds and 2 Gehenite Ingots"
-    ],
-    [
-     "=4",
-     "Scythe of the Last Night, Starfall Bow or Eclipse Handcannon",
-     "32 emeralds and a Primordial Core"
-    ]
-   ]
-  },
-  {
-   "t": "h",
-   "text": "Alchemist"
   },
   {
    "t": "p",
-   "text": "Seeds of moonpetal and mandrake at tier 1, then four products of the tradition from tier 1 to 4 for 4, 7, 10 and 13 emeralds: vintages for vampires, draughts and salves for werewolves and oils and bombs for hunters."
+   "text": "A ware can be **sealed**: by the pact it is made for, by your Blood Level, by your standing with the faction (25 for each tier above the first) or by the rank of the resident. The padlock says which when you point at it."
   },
   {
-   "t": "h",
-   "text": "Scholar"
+   "t": "p",
+   "text": "Each house sells the gear and Oaths of its **patron bloodline** and of the lines with no house of their own, so no two counters are alike."
   },
   {
-   "t": "ul",
-   "items": [
-    "Tier 1: a Codex of your pact for an emerald and a book, and Blank Runes.",
-    "Tier 2: the Oaths of the bloodlines of the pact (6 emeralds each) and the first runes.",
-    "Tier 4: the clan rune for 20 emeralds and 4 Ichor."
-   ]
-  },
-  {
-   "t": "h",
-   "text": "Noble"
-  },
-  {
-   "t": "ul",
-   "items": [
-    "Tier 2: the trophy of the clan (Vesper Heart, Fang Crown or Dawn Sigil) for 16 emeralds.",
-    "Tier 3: an Elder Heart for 24 emeralds, from Blood Level 28.",
-    "Tier 4: an Eternal blade for 40 emeralds and 2 Eclipse Shards."
-   ]
-  },
-  {
-   "t": "callout",
-   "kind": "tip",
-   "text": "The scholar who sells the Codex is the cheapest way to get a guide book for a pact you did not choose."
+   "t": "p",
+   "text": "Shelves hold a limited number and restock with the days. The fewer are left, the dearer they are. War, tolls, shortages, an attack on the town and your own standing move the price; the card of a ware lists every reason and draws the last days."
   }
  ]
 }
