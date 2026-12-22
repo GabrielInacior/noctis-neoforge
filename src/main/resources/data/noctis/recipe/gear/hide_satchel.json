@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " S ",
+    "H H",
+    "HHH"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "H": "noctis:werewolf_hide"
+  },
+  "result": {
+    "id": "noctis:hide_satchel",
+    "count": 1
+  }
+}

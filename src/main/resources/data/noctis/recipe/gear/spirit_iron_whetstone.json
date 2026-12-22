@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "noctis:spirit_iron_ingot",
+    "minecraft:flint",
+    "minecraft:stone"
+  ],
+  "result": {
+    "id": "noctis:spirit_iron_whetstone",
+    "count": 1
+  }
+}

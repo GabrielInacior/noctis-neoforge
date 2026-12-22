@@ -30,7 +30,7 @@ final class Spoils {
   static {
     t("feral_vampire", "vampire_fang:45", "blood_vial:35", "bat_membrane:20");
     t("vampire_bat", "vampire_fang:15", "blood_vial:20", "bat_membrane:55");
-    t("wild_werewolf", "beast_pelt:50", "moonsteel:20", "werewolf_hide:45");
+    t("wild_werewolf", "beast_pelt:50", "moonsteel:20", "werewolf_hide:45", "raw_beast_meat:35");
     t("ghoul", "grave_dust:55", "cursed_bone:15", "ossified_plate:35");
     t("plague_zombie", "grave_dust:45", "nightshade_seeds:10");
     t("bloated_corpse", "grave_dust:70", "blood_vial:20");
@@ -38,7 +38,7 @@ final class Spoils {
     t("crypt_archer", "cursed_bone:40", "silver_shot:30");
     t("wailing_spirit", "ectoplasm:55", "wraith_shroud:40");
     t("zealot_hunter", "zealot_sigil:45", "silver_shot:40", "sunstone:20");
-    t("wendigo", "rime_heart:40", "beast_pelt:25", "werewolf_hide:25");
+    t("wendigo", "rime_heart:40", "beast_pelt:25", "werewolf_hide:25", "raw_beast_meat:35");
     // Gehena: house gems for Gehenite and Exalted gear, plus the creature's material.
     t("thorn_stalker", "royal_garnet:35", "beast_pelt:30", "hemolite:15", "werewolf_hide:25");
     t("mourner", "ectoplasm:50", "royal_garnet:25", "wraith_shroud:35");
@@ -51,7 +51,7 @@ final class Spoils {
     t("ash_revenant", "ember_core:35", "cinder_opal:35", "eclipse_shard:6", "wraith_shroud:25");
     t("dune_flagellant", "zealot_sigil:40", "cinder_opal:30");
     // Second roster. Gehena creatures pay in house gems, the Overworld variants in rarer versions of the family drops.
-    t("briar_hound", "royal_garnet:30", "beast_pelt:35", "hemolite:15", "werewolf_hide:35");
+    t("briar_hound", "royal_garnet:30", "beast_pelt:35", "hemolite:15", "werewolf_hide:35", "raw_beast_meat:35");
     t("rose_widow", "royal_garnet:35", "vampire_fang:25", "blood_vial:30", "fiend_chitin:40");
     t("willow_wretch", "ectoplasm:40", "royal_garnet:30", "nightshade_seeds:20", "wraith_shroud:30");
     t("tear_moth", "ectoplasm:35", "royal_garnet:15", "bat_membrane:40");
@@ -66,7 +66,7 @@ final class Spoils {
     t("obsidian_sentinel", "umbral_quartz:40", "cinder_opal:35", "eclipse_shard:10", "fiend_chitin:25");
     t("spire_harpy", "umbral_quartz:25", "ember_core:30", "eclipse_shard:6", "bat_membrane:35");
     t("rime_wraith", "rime_heart:45", "ectoplasm:35", "veil_silver:25", "wraith_shroud:45");
-    t("winter_hound", "rime_heart:30", "beast_pelt:50", "werewolf_hide:40");
+    t("winter_hound", "rime_heart:30", "beast_pelt:50", "werewolf_hide:40", "raw_beast_meat:35");
     t("ice_ghoul", "rime_heart:35", "grave_dust:40", "veil_silver:25", "ossified_plate:40");
     t("frozen_knight", "rime_heart:40", "cursed_bone:40", "veil_silver:30", "eclipse_shard:6", "ossified_plate:40");
     t("salt_husk", "grave_dust:45", "cinder_opal:30", "zealot_sigil:20", "fiend_chitin:25");
@@ -84,9 +84,9 @@ final class Spoils {
     t("feral_scout", "vampire_fang:35", "blood_vial:25", "bat_membrane:20");
     t("feral_brute", "vampire_fang:55", "blood_vial:40", "bloodstone:15", "bat_membrane:25");
     t("vampire_matriarch", "vampire_fang:80", "blood_vial:60", "bloodstone:35", "blank_rune:20", "bat_membrane:70");
-    t("young_werewolf", "beast_pelt:40", "werewolf_hide:35");
-    t("scarred_werewolf", "beast_pelt:60", "moonsteel:30", "werewolf_hide:60");
-    t("packlord_werewolf", "beast_pelt:90", "moonsteel:50", "blank_rune:20", "werewolf_hide:100");
+    t("young_werewolf", "beast_pelt:40", "werewolf_hide:35", "raw_beast_meat:35");
+    t("scarred_werewolf", "beast_pelt:60", "moonsteel:30", "werewolf_hide:60", "raw_beast_meat:35");
+    t("packlord_werewolf", "beast_pelt:90", "moonsteel:50", "blank_rune:20", "werewolf_hide:100", "raw_beast_meat:35");
     t("gravedigger", "grave_dust:55", "cursed_bone:25", "nightshade_seeds:20", "ossified_plate:20");
     t("swamp_ghoul", "grave_dust:50", "nightshade_seeds:20", "blood_vial:15", "ossified_plate:35");
     t("plague_doctor", "grave_dust:50", "blank_rune:25", "nightshade_seeds:30");

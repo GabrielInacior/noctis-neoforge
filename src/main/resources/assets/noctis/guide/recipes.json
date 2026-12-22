@@ -107,6 +107,9 @@
 "arcanum_weathervane": [
 "arcanum_weathervane"
 ],
+"armourers_kit": [
+"gear/armourers_kit"
+],
 "ascendant_arcanum_blade": [
 "smithing/ascendant_arcanum_blade"
 ],
@@ -347,6 +350,9 @@
 "ashen_trophy_wall": [
 "salon/ashen_trophy_wall"
 ],
+"bandage": [
+"gear/bandage"
+],
 "bandolier_belt": [
 "bandolier_belt"
 ],
@@ -364,6 +370,14 @@
 ],
 "batskin_leggings": [
 "gear/batskin_leggings"
+],
+"batskin_quiver": [
+"gear/batskin_quiver"
+],
+"beast_jerky": [
+"smelting/beast_jerky_from_campfire_cooking_raw_beast_meat",
+"smelting/beast_jerky_from_smelting_raw_beast_meat",
+"smelting/beast_jerky_from_smoking_raw_beast_meat"
 ],
 "bjorn_armchair": [
 "bjorn_armchair"
@@ -677,8 +691,20 @@
 "bloodstone_block": [
 "bloodstone_block"
 ],
+"bloodstone_boots": [
+"gear/bloodstone_boots"
+],
+"bloodstone_chestplate": [
+"gear/bloodstone_chestplate"
+],
+"bloodstone_helmet": [
+"gear/bloodstone_helmet"
+],
 "bloodstone_hoe": [
 "gear/bloodstone_hoe"
+],
+"bloodstone_leggings": [
+"gear/bloodstone_leggings"
 ],
 "bloodstone_pickaxe": [
 "gear/bloodstone_pickaxe"
@@ -703,6 +729,9 @@
 ],
 "bone_recurve": [
 "armory/bone_recurve"
+],
+"bone_ring": [
+"gear/bone_ring"
 ],
 "bone_throne": [
 "crypt/bone_throne"
@@ -809,6 +838,9 @@
 ],
 "chitin_chestplate": [
 "gear/chitin_chestplate"
+],
+"chitin_clasp": [
+"gear/chitin_clasp"
 ],
 "chitin_helmet": [
 "gear/chitin_helmet"
@@ -1364,6 +1396,18 @@
 "ember_pistol": [
 "armory/ember_pistol"
 ],
+"emerald_boots": [
+"gear/emerald_boots"
+],
+"emerald_chestplate": [
+"gear/emerald_chestplate"
+],
+"emerald_helmet": [
+"gear/emerald_helmet"
+],
+"emerald_leggings": [
+"gear/emerald_leggings"
+],
 "espelho": [
 "espelho"
 ],
@@ -1781,6 +1825,9 @@
 "flintlock_pistol": [
 "armory/flintlock_pistol"
 ],
+"forge_bench": [
+"gear/forge_bench"
+],
 "frost_armchair": [
 "frost_armchair"
 ],
@@ -2037,8 +2084,10 @@
 "gear/frostgold_ingot_from_frostgold_block",
 "gear/frostgold_ingot_from_nuggets",
 "smelting/frostgold_ingot_from_blasting_frostgold_ore",
+"smelting/frostgold_ingot_from_blasting_purified_frostgold",
 "smelting/frostgold_ingot_from_blasting_raw_frostgold",
 "smelting/frostgold_ingot_from_smelting_frostgold_ore",
+"smelting/frostgold_ingot_from_smelting_purified_frostgold",
 "smelting/frostgold_ingot_from_smelting_raw_frostgold"
 ],
 "frostgold_leggings": [
@@ -2258,6 +2307,9 @@
 "gothic_candelabra": [
 "gothic_candelabra"
 ],
+"grappling_hook": [
+"gear/grappling_hook"
+],
 "grave_charm": [
 "grave_charm"
 ],
@@ -2385,11 +2437,20 @@
 "hemomancy_table": [
 "alchemy/hemomancy_table"
 ],
+"herb_pouch": [
+"gear/herb_pouch"
+],
 "hide_drum": [
 "hide_drum"
 ],
 "hide_patchwork": [
 "gear/hide_patchwork"
+],
+"hide_satchel": [
+"gear/hide_satchel"
+],
+"hidewrights_kit": [
+"gear/hidewrights_kit"
 ],
 "hollowstone_brick_slab": [
 "hollowstone_brick_slab"
@@ -2420,6 +2481,9 @@
 ],
 "hunters_crossbow": [
 "armory/hunters_crossbow"
+],
+"hunters_dressing": [
+"gear/hunters_dressing"
 ],
 "hunters_token": [
 "hunters_token"
@@ -2656,6 +2720,18 @@
 "lantern_fungus": [
 "lantern_fungus"
 ],
+"lapis_boots": [
+"gear/lapis_boots"
+],
+"lapis_chestplate": [
+"gear/lapis_chestplate"
+],
+"lapis_helmet": [
+"gear/lapis_helmet"
+],
+"lapis_leggings": [
+"gear/lapis_leggings"
+],
 "last_night": [
 "armory/last_night"
 ],
@@ -2774,6 +2850,9 @@
 "medalha": [
 "medalha"
 ],
+"membrane_charm": [
+"gear/membrane_charm"
+],
 "minecraft:coal": [
 "smelting/coal_from_blasting_abyssal_coal_ore",
 "smelting/coal_from_blasting_gloam_coal_ore",
@@ -2824,6 +2903,9 @@
 "smelting/redstone_from_blasting_moonlit_redstone_ore",
 "smelting/redstone_from_smelting_abyssal_redstone_ore",
 "smelting/redstone_from_smelting_moonlit_redstone_ore"
+],
+"miners_headlamp": [
+"gear/miners_headlamp"
 ],
 "mirror_glass": [
 "limiar/mirror_glass"
@@ -2958,11 +3040,16 @@
 "smelting/moonsteel_from_blasting_deepslate_moonsteel_ore",
 "smelting/moonsteel_from_blasting_gloam_moonsteel_ore",
 "smelting/moonsteel_from_blasting_moonsteel_ore",
+"smelting/moonsteel_from_blasting_purified_moonsteel",
 "smelting/moonsteel_from_blasting_raw_moonsteel",
 "smelting/moonsteel_from_smelting_deepslate_moonsteel_ore",
 "smelting/moonsteel_from_smelting_gloam_moonsteel_ore",
 "smelting/moonsteel_from_smelting_moonsteel_ore",
+"smelting/moonsteel_from_smelting_purified_moonsteel",
 "smelting/moonsteel_from_smelting_raw_moonsteel"
+],
+"moonsteel_arrow": [
+"gear/moonsteel_arrow"
 ],
 "moonsteel_axe": [
 "gear/moonsteel_axe"
@@ -2985,6 +3072,9 @@
 "moonsteel_lamp": [
 "gear/moonsteel_lamp"
 ],
+"moonsteel_lantern": [
+"gear/moonsteel_lantern"
+],
 "moonsteel_leggings": [
 "gear/moonsteel_leggings"
 ],
@@ -3001,6 +3091,9 @@
 ],
 "moonsteel_tiles": [
 "gear/moonsteel_tiles"
+],
+"moonsteel_whetstone": [
+"gear/moonsteel_whetstone"
 ],
 "mournwood_button": [
 "survival/mournwood_button"
@@ -3349,6 +3442,18 @@
 "profane_obsidian": [
 "profane_obsidian"
 ],
+"purified_frostgold": [
+"gear/purified_frostgold"
+],
+"purified_moonsteel": [
+"gear/purified_moonsteel"
+],
+"purified_silver": [
+"gear/purified_silver"
+],
+"purified_spirit_iron": [
+"gear/purified_spirit_iron"
+],
 "pyre": [
 "gore/pyre"
 ],
@@ -3426,6 +3531,15 @@
 ],
 "ritual_circle": [
 "crypt/ritual_circle"
+],
+"root_stew": [
+"gear/root_stew"
+],
+"rope": [
+"gear/rope"
+],
+"rope_ladder": [
+"gear/rope_ladder"
 ],
 "rose_oath": [
 "rose_oath"
@@ -3597,14 +3711,23 @@
 "shroud_leggings": [
 "gear/shroud_leggings"
 ],
+"shroud_pin": [
+"gear/shroud_pin"
+],
 "sigil_tome": [
 "sigil_tome"
+],
+"silver_arrow": [
+"gear/silver_arrow"
 ],
 "silver_axe": [
 "gear/silver_axe"
 ],
 "silver_block": [
 "silver_block"
+],
+"silver_bolt": [
+"gear/silver_bolt"
 ],
 "silver_boots": [
 "gear/silver_boots"
@@ -3632,11 +3755,16 @@
 "silver_ingot_from_nuggets",
 "silver_ingot_from_silver_block",
 "smelting/silver_ingot_from_blasting_deepslate_silver_ore",
+"smelting/silver_ingot_from_blasting_purified_silver",
 "smelting/silver_ingot_from_blasting_raw_silver",
 "smelting/silver_ingot_from_blasting_silver_ore",
 "smelting/silver_ingot_from_smelting_deepslate_silver_ore",
+"smelting/silver_ingot_from_smelting_purified_silver",
 "smelting/silver_ingot_from_smelting_raw_silver",
 "smelting/silver_ingot_from_smelting_silver_ore"
+],
+"silver_lantern": [
+"gear/silver_lantern"
 ],
 "silver_leggings": [
 "gear/silver_leggings"
@@ -3664,6 +3792,9 @@
 ],
 "silver_shovel": [
 "gear/silver_shovel"
+],
+"silver_whetstone": [
+"gear/silver_whetstone"
 ],
 "skald_roundshield": [
 "armory/skald_roundshield"
@@ -3720,8 +3851,10 @@
 "spirit_iron_ingot": [
 "gear/spirit_iron_ingot_from_nuggets",
 "gear/spirit_iron_ingot_from_spirit_iron_block",
+"smelting/spirit_iron_ingot_from_blasting_purified_spirit_iron",
 "smelting/spirit_iron_ingot_from_blasting_raw_spirit_iron",
 "smelting/spirit_iron_ingot_from_blasting_spirit_iron_ore",
+"smelting/spirit_iron_ingot_from_smelting_purified_spirit_iron",
 "smelting/spirit_iron_ingot_from_smelting_raw_spirit_iron",
 "smelting/spirit_iron_ingot_from_smelting_spirit_iron_ore"
 ],
@@ -3741,6 +3874,9 @@
 ],
 "spirit_iron_shovel": [
 "gear/spirit_iron_shovel"
+],
+"spirit_iron_whetstone": [
+"gear/spirit_iron_whetstone"
 ],
 "spirit_lamp": [
 "limiar/spirit_lamp"
@@ -3901,6 +4037,9 @@
 "smelting/sunstone_from_smelting_sunstone_ore",
 "sunstone_from_sunstone_block"
 ],
+"sunstone_arrow": [
+"gear/sunstone_arrow"
+],
 "sunstone_axe": [
 "gear/sunstone_axe"
 ],
@@ -3925,6 +4064,9 @@
 "sunstone_lamp": [
 "gear/sunstone_lamp"
 ],
+"sunstone_lantern": [
+"gear/sunstone_lantern"
+],
 "sunstone_leggings": [
 "gear/sunstone_leggings"
 ],
@@ -3938,6 +4080,9 @@
 ],
 "sunstone_shovel": [
 "gear/sunstone_shovel"
+],
+"sunstone_whetstone": [
+"gear/sunstone_whetstone"
 ],
 "thorn_blood_fountain": [
 "salon/thorn_blood_fountain"
@@ -4104,6 +4249,9 @@
 "torture_rack": [
 "crypt/torture_rack"
 ],
+"travelling_cloak": [
+"gear/travelling_cloak"
+],
 "twin_kukris": [
 "twin_kukris"
 ],
@@ -4209,6 +4357,9 @@
 ],
 "vermilion_tiles": [
 "gear/vermilion_tiles"
+],
+"vermilion_whetstone": [
+"gear/vermilion_whetstone"
 ],
 "vesper_aegis": [
 "armory/vesper_aegis"
@@ -4490,6 +4641,9 @@
 "wolf_skull_trophy": [
 "wolf_skull_trophy"
 ],
+"wolfhide_belt": [
+"gear/wolfhide_belt"
+],
 "wolfhide_boots": [
 "gear/wolfhide_boots"
 ],
@@ -4513,6 +4667,9 @@
 ],
 "wraith_draught": [
 "gear/wraith_draught"
+],
+"wraith_mantle": [
+"gear/wraith_mantle"
 ],
 "yew_longbow": [
 "armory/yew_longbow"

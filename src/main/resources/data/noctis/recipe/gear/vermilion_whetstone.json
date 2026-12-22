@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "noctis:vermilion_nugget",
+    "noctis:vermilion_nugget",
+    "minecraft:flint",
+    "minecraft:stone"
+  ],
+  "result": {
+    "id": "noctis:vermilion_whetstone",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "noctis:block/silver_lantern"
+    },
+    "hanging=true": {
+      "model": "noctis:block/silver_lantern_hanging"
+    }
+  }
+}

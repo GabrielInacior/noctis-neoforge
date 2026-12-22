@@ -1,5 +1,16 @@
 # Changelog
 
+## Plain gear, round two: edges, ammunition, field gear, potions, refined ore (21/12/2026, branch wt/gear2)
+
+Design, tables and weak points: [docs/GEAR.md](docs/GEAR.md) section 2.6.
+
+- **Implemented, art fixes (round-one weak points).** Silver and moonsilver shears redrawn as real open shears; silver (bearded), spirit iron (double-bit) and moonsteel (crescent) axe heads redrawn; silver re-ramped cool and frostgold warm with a different worn texture (scales against hammered bars); distinct chest silhouettes for frostgold, silver, spirit iron, moonsteel, sunstone, vermilion and boneplate. Bloodline items were not touched.
+- **Implemented, `GearKit`.** Five whetstones and two quenches (holy water, Blood Vial) that leave a timed edge on vanilla weapons and plain-gear tools (data in `custom_data`, deterministic expiry), the Forge Bench (double time, a tenth of the blade mended), four arrow-type ammunition items accepted by a bow and the real crossbows, two bandages, two repair kits, three pouches (bundle subclasses), rope, a rope ladder, a grappling hook, three lanterns, a travelling cloak, a wraith mantle and a miner's headlamp (equipment assets), four purified ore lumps (two ingots from the furnace), raw beast meat, jerky and root stew, five charms (Accessories rows) and three more armour sets: lapis, emerald, bloodstone.
+- **Implemented, brewing.** Six effects and eleven potion entries in `Brews`: Shroud Step, Stoneskin, Chitin Ward, Night Eyes, Wolf Sense and Holy Water (Hallowed), all from the drops named in the brief, with long forms, splash, lingering and tipped arrows, names in two languages and six 18x18 effect icons.
+- **Implemented, checks.** `GearTest` grew to 2085 checks (stats ordering of the new sets, recipes and assets, edge start, length and end, silver ammunition accepted by the bow and the Hunter's Crossbow, pouch restrictions, hook pull, purified smelting yield, potions registered and brewable, names in both languages); `tools/gear_check.py` has a round-two section; `PolishTest` expects 32 accessories (was 27).
+- **Implemented, docs.** Four guide pages (`gear_edges`, `gear_field`, `gear_brews`, `gear_larder`) in English and Portuguese, a round-two sheet `docs/gallery/gear_round2.png` next to vanilla sprites, updated tools, armour, layers and extras sheets.
+- **Not done.** A moonsteel spyglass (vanilla `isScoping` is hard-coded), boss trophies, trim patterns and templates for the new sets, a waterskin. **To test in play:** every new mechanic (see TESTING.md), the worn look of the cloaks and headlamp on a moving player, the balance of the numbers.
+
 ## Plain gear: tools, metal armour, armour from monsters (21/12/2026, branch wt/gear)
 
 Survey, design, every number and the weak points: [docs/GEAR.md](docs/GEAR.md).

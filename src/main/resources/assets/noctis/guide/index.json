@@ -1072,7 +1072,7 @@
      "id": "gear_ore_armor",
      "icon": "silver_chestplate",
      "title": "Metal Armour",
-     "summary": "Seven plain sets of ore metal and gem, from frostgold to gehenite.",
+     "summary": "Ten plain sets of ore metal and gem, from lapis and frostgold to gehenite.",
      "see": [
       "gear_tools",
       "gear_ladder",
@@ -1110,6 +1110,50 @@
       "gear_metals",
       "gear_mob_armor",
       "gear_tools"
+     ]
+    },
+    {
+     "id": "gear_edges",
+     "icon": "silver_whetstone",
+     "title": "Whetstones, Edges and the Forge Bench",
+     "summary": "A whetstone, a bottle of holy water or a Blood Vial leaves a short-lived edge on a vanilla sword or a plain-gear tool.",
+     "see": [
+      "gear_crafts",
+      "gear_tools",
+      "gear_field"
+     ]
+    },
+    {
+     "id": "gear_field",
+     "icon": "bandage",
+     "title": "Field Gear",
+     "summary": "Bandages, repair kits, pouches, rope, a grappling hook, three lanterns, two cloaks and a miner's headlamp.",
+     "see": [
+      "gear_edges",
+      "gear_brews",
+      "gear_larder"
+     ]
+    },
+    {
+     "id": "gear_brews",
+     "icon": "silver_arrow",
+     "title": "Ammunition and Brewing",
+     "summary": "Four kinds of arrows and bolts, and six potions for the brewing stand made from monster drops.",
+     "see": [
+      "gear_edges",
+      "gear_field",
+      "gear_larder"
+     ]
+    },
+    {
+     "id": "gear_larder",
+     "icon": "purified_silver",
+     "title": "Refined Ore, Larder and Small Charms",
+     "summary": "Purified ore that smelts to two ingots, beast jerky and root stew, and five charms made of what monsters leave.",
+     "see": [
+      "gear_field",
+      "gear_metals",
+      "gear_brews"
      ]
     }
    ]

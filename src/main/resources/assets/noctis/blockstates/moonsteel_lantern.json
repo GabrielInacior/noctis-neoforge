@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "noctis:block/moonsteel_lantern"
+    },
+    "hanging=true": {
+      "model": "noctis:block/moonsteel_lantern_hanging"
+    }
+  }
+}

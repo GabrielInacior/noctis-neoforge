@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "R R",
+    "RSR",
+    "R R"
+  ],
+  "key": {
+    "R": "noctis:rope",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "noctis:rope_ladder",
+    "count": 3
+  }
+}

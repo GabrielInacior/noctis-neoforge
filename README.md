@@ -48,7 +48,7 @@ Noctis turns Minecraft into a gothic RPG about blood, packs and orders. You bind
 - [Player guide](docs/PLAY.md): skills, rituals, tiers, bosses and travel.
 - [Recipe index](docs/RECIPES.md) from the actual data pack, and [ores, the gear ladder, the obtainability audit and the pacing model](docs/PROGRESSION.md); numbers and before/after in [BALANCE](docs/BALANCE.md).
 - [Powers and spells](docs/POWERS.md): the 15 innate powers, the 39 pact arts, the 156 bloodline arts, the damage method, combos and what happens with no target.
-- [Plain gear](docs/GEAR.md): tools, metal armour, armour from monster drops, the missing metal items, alloys, tonics, shears and metal blocks, the survey, numbers and weak points.
+- [Plain gear](docs/GEAR.md): tools, metal armour, armour from monster drops, the missing metal items, alloys, tonics, shears and metal blocks, and the round-two layer (whetstones and edges, ammunition, field gear, brewing-stand potions, refined ore, charms), the survey, numbers and weak points.
 - [Ores of the realms](docs/ORES.md): the Gehena and Limiar variants of every vanilla ore, drops, tiers, worldgen numbers.
 - [Art effects](docs/ART_FX.md): the 90 own 3D props of the 13 bloodlines, the recipe of every art, mastery and allies.
 - [Balance notes](docs/BALANCE.md): Blood Level curve, boss levels, energy sources.

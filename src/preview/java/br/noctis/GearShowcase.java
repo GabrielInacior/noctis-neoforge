@@ -48,6 +48,45 @@ final class GearShowcase {
     if (time == 176) mc.stop();
   }
 
+  /** Round two: the lapis, emerald and bloodstone sets and the cloak, mantle and headlamp on stands. Shots: run/showcase_gear2_{front,back}.png. */
+  static void tick2(Minecraft mc, int time) {
+    mc.options.hideGui = true;
+    mc.options.setCameraType(CameraType.FIRST_PERSON);
+    if (time == 20)
+      Showcase.run(mc, p -> {
+        p.setGameMode(GameType.CREATIVE);
+        var s = p.level().getServer();
+        s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), "time set noon");
+        s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), "weather clear");
+        ServerLevel l = (ServerLevel) p.level();
+        gx = Math.floor(p.getX()) + .5;
+        gz = Math.floor(p.getZ()) + 10.5;
+        gy = l.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, new net.minecraft.core.BlockPos((int) gx, 0, (int) gz)).getY();
+        String[][] stands = {
+          {"lapis_helmet", "lapis_chestplate", "lapis_leggings", "lapis_boots"},
+          {"emerald_helmet", "emerald_chestplate", "emerald_leggings", "emerald_boots"},
+          {"bloodstone_helmet", "bloodstone_chestplate", "bloodstone_leggings", "bloodstone_boots"},
+          {"miners_headlamp", "travelling_cloak", "", ""},
+          {"", "wraith_mantle", "", ""}};
+        for (int i = 0; i < stands.length; i++) {
+          var a = EntityType.ARMOR_STAND.create(l, EntitySpawnReason.COMMAND);
+          a.setPos(gx + (i - 2) * 1.2, gy, gz);
+          a.setYRot(180f);
+          a.setShowArms(true);
+          a.setNoBasePlate(true);
+          a.setNoGravity(true);
+          EquipmentSlot[] slots = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+          for (int k = 0; k < 4; k++) if (!stands[i][k].isEmpty()) a.setItemSlot(slots[k], new ItemStack(Foundry.item(stands[i][k])));
+          l.addFreshEntity(a);
+        }
+      });
+    if (time == 50) view(mc, 0, 180f, 1.55);
+    if (time == 70) Showcase.shot(mc, "gear2_front");
+    if (time == 90) view(mc, 0, 0f, -1.55);
+    if (time == 110) Showcase.shot(mc, "gear2_back");
+    if (time == 116) mc.stop();
+  }
+
   private static void row(ServerLevel l, String[] sets, double z, float yaw) {
     for (int i = 0; i < sets.length; i++) {
       var a = EntityType.ARMOR_STAND.create(l, EntitySpawnReason.COMMAND);

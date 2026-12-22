@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:leather",
+    "minecraft:iron_ingot",
+    "minecraft:string",
+    "noctis:moonsteel_nugget"
+  ],
+  "result": {
+    "id": "noctis:armourers_kit",
+    "count": 1
+  }
+}

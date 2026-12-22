@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:raw_frostgold",
+    "noctis:silver_dust"
+  ],
+  "result": {
+    "id": "noctis:purified_frostgold",
+    "count": 1
+  }
+}

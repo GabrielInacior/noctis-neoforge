@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "X X",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": "minecraft:emerald"
+  },
+  "result": {
+    "id": "noctis:emerald_chestplate",
+    "count": 1
+  }
+}

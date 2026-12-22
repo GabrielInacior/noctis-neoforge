@@ -117,6 +117,8 @@ final class CreativeTabs {
       if (item instanceof Alchemy.Draught || item instanceof Alchemy.Oil || item instanceof Alchemy.Bomb || item instanceof Alchemy.Charm
           || item instanceof Brews.Cure || item instanceof Brews.Flask || item instanceof Brews.Elder || item instanceof Brews.Satchel
           || BREW.matcher(path).matches() || path.endsWith("_seeds")) return Kind.ALCHEMY;
+      var kit = GearKit.kind(path);
+      if (kit != null) return kit;
       if (MATERIAL.matcher(path).matches()) return Kind.MATERIALS;
       if (HERB.matcher(path).matches()) return Kind.ALCHEMY;
       return Kind.MAIN;

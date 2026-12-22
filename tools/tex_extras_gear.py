@@ -124,57 +124,65 @@ def dawngold():
     return base.paint(base.BAR, pal, e)
 
 
-def _line(im, p0, p1, col, width=2):
-    n = 40
-    for i in range(n + 1):
-        t = i / n
-        x, y = p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t
-        for dx in range(width):
-            for dy in range(width):
-                X, Y = int(x) + dx, int(y) + dy
-                if 0 <= X < 16 and 0 <= Y < 16:
-                    im.putpixel((X, Y), col + (255,))
-
-
-def _outline(im, col):
-    cells = {(x, y) for y in range(16) for x in range(16) if im.getpixel((x, y))[3]}
-    for (x, y) in cells:
+def _finish(px, out):
+    """Pixels dict -> RGBA image with a one pixel outline all round."""
+    cells = set(px)
+    for (x, y) in list(cells):
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             n = (x + dx, y + dy)
             if n not in cells and 0 <= n[0] < 16 and 0 <= n[1] < 16:
-                im.putpixel(n, col + (255,))
-
-
-def _ring(im, cx, cy, col):
-    for (dx, dy) in ((0, -1), (1, -1), (2, 0), (2, 1), (1, 2), (0, 2), (-1, 1), (-1, 0)):
-        im.putpixel((cx + dx, cy + dy), col + (255,))
-
-
-def shears(blade, light, handle, dark, star=False, curved=False):
-    """Two blades crossing at a pivot and two ring handles at the lower left, drawn as lines then outlined (own proportions, not the vanilla sprite)."""
+                px[n] = out
     im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-    _line(im, (4, 4), (14, 12) if not curved else (14, 13), blade, 2)
-    _line(im, (4, 11), (14, 3) if not curved else (14, 2), light, 2)
-    _ring(im, 0, 1, handle)
-    _ring(im, 0, 11, handle)
-    _line(im, (2, 3), (4, 4), handle, 1)
-    _line(im, (2, 11), (4, 11), handle, 1)
-    im.putpixel((8, 8), dark + (255,))
-    im.putpixel((9, 8), dark + (255,))
-    if star:
-        im.putpixel((12, 3), (255, 255, 255, 255))
-    _outline(im, dark)
+    for (x, y), c in px.items():
+        if 0 <= x < 16 and 0 <= y < 16:
+            im.putpixel((x, y), tuple(c) + (255,))
     return im
+
+
+def shears(blade_a, blade_b, handle, out, star=None):
+    """Open shears on the 45 degree grid: two blades that part towards the tip (a dark slit between them), a screw at the pivot and two ring
+    handles at the lower left. u = x + y runs across the diagonal, v = x - y along it. Own drawing (a slit and two rings, not the vanilla pair)."""
+    px = {}
+    for y in range(16):
+        for x in range(16):
+            u, v = x + y, x - y
+            if 3 <= v <= 12:
+                k = (v - 3) // 3
+                tip = v >= 11
+                ua, ub = (13 - k, 14 - k, 15 - k), (17 + k, 18 + k, 19 + k)
+                if u in ua and not (tip and u == ua[0]):
+                    px[(x, y)] = blade_a[0] if u == ua[0] else blade_a[1]
+                if u in ub and not (tip and u == ub[2]):
+                    px[(x, y)] = blade_b[1] if u != ub[2] else blade_b[2]
+                if u == 16:
+                    px[(x, y)] = out
+            if -3 <= v <= 2:
+                k = (2 - v) // 2
+                if u == 14 - k:
+                    px[(x, y)] = handle[0]
+                if u == 15 - k:
+                    px[(x, y)] = handle[1]
+                if u == 17 + k:
+                    px[(x, y)] = handle[1]
+                if u == 18 + k:
+                    px[(x, y)] = handle[2]
+    px[(7, 8)], px[(8, 8)], px[(7, 9)] = handle[2], handle[0], handle[2]
+    for (cx, cy) in ((3, 10), (7, 13)):
+        for dx, dy, c in ((-1, -1, 0), (0, -1, 0), (1, -1, 1), (1, 0, 1), (1, 1, 2), (0, 1, 2), (-1, 1, 2), (-1, 0, 0)):
+            px[(cx + dx, cy + dy)] = handle[c]
+    if star:
+        px[star] = (255, 255, 255)
+    return _finish(px, out)
 
 
 def silver_shears():
     p = base.SILVER
-    return shears(p[2], p[0], rgb('#8a5a32'), p[7])
+    return shears((p[0], p[1], p[2]), (p[1], p[2], p[3]), (rgb('#d9a46c'), rgb('#a8703c'), rgb('#6a4220')), p[7])
 
 
 def moonsilver_shears():
     pal = base.ramp('#ffffff', '#dff0ff', '#b4d0ee', '#8fb0d8', '#7a9cc8', '#6585b4', '#5a78a6', '#34486e')
-    return shears(pal[3], pal[0], rgb('#3a4e8a'), pal[7], star=True, curved=True)
+    return shears((pal[0], pal[1], pal[2]), (pal[1], pal[2], pal[3]), (rgb('#8fb4ee'), rgb('#4e72c0'), rgb('#2c428a')), pal[7], star=(11, 3))
 
 
 # ---------------------------------------------------------------- blocks

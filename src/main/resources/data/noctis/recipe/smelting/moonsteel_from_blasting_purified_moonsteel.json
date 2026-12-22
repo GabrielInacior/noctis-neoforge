@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "ingredient": "noctis:purified_moonsteel",
+  "result": {
+    "id": "noctis:moonsteel",
+    "count": 2
+  },
+  "group": "moonsteel_refined"
+}

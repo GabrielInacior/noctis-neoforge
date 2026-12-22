@@ -1,0 +1,105 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Silver, sunstone and moonsteel ammunition are arrow-type items: a bow, the Hunter's Crossbow and the Gehenite Arbalest take them like arrows, and the Repeating Crossbow is unchanged. Each craft makes four."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Ammunition",
+    "Effect"
+   ],
+   "rows": [
+    [
+     "Silver Arrow",
+     "+30% against vampires, werewolves and the undead"
+    ],
+    [
+     "Silver Bolt",
+     "+40% against the same"
+    ],
+    [
+     "Sunstone Arrow",
+     "+10% damage; the target burns for four seconds"
+    ],
+    [
+     "Moonsteel Arrow",
+     "+20% at night and in the Threshold"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Potions"
+  },
+  {
+   "t": "p",
+   "text": "Brew a monster drop into an Awkward Potion. Redstone makes the long form. Every potion comes also as a splash potion, a lingering potion and a tipped arrow."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Potion",
+    "=Drop",
+    "Effect"
+   ],
+   "rows": [
+    [
+     "Shroud Step",
+     "Wraith Shroud",
+     "Safe falls 4 blocks longer and sneak faster; 3 min (8 long)"
+    ],
+    [
+     "Stoneskin",
+     "Ossified Plate",
+     "+4 armour, knockback resistance, 5% slower; 2 min (5 long)"
+    ],
+    [
+     "Chitin Ward",
+     "Fiend Chitin",
+     "+3 toughness; Poison is cleared as it lands; 3 min (8 long)"
+    ],
+    [
+     "Night Eyes",
+     "Bat Membrane",
+     "Hostile monsters within 14 blocks glow; 3 min (8 long)"
+    ],
+    [
+     "Wolf Sense",
+     "Werewolf Hide",
+     "Creatures below 60% health within 16 blocks glow; 3 min (8 long)"
+    ],
+    [
+     "Holy Water",
+     "Silver Dust on Water",
+     "Drink: cleanses Bleeding and Poison. Thrown or lingering: vampires, werewolves and the undead take 2 damage a second for 6 seconds"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Holy Water is also what the quench uses at a Forge Bench or with a weapon in the other hand."
+  },
+  {
+   "t": "items",
+   "ids": [
+    "silver_arrow",
+    "silver_bolt",
+    "sunstone_arrow",
+    "moonsteel_arrow"
+   ]
+  },
+  {
+   "t": "recipe",
+   "result": "silver_arrow",
+   "max": 1
+  },
+  {
+   "t": "recipe",
+   "result": "silver_bolt",
+   "max": 1
+  }
+ ]
+}

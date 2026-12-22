@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:raw_spirit_iron",
+    "noctis:silver_dust"
+  ],
+  "result": {
+    "id": "noctis:purified_spirit_iron",
+    "count": 1
+  }
+}

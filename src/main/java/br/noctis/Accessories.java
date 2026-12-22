@@ -117,6 +117,12 @@ final class Accessories {
     p("iolite_ring", T.n("Iolite Ring"), RING, 55, 0, 0x88d0ee, "gehena", T.n("+1 armor, your blows chill, immune to freezing."), s("armor", 1, "slowS", 3, "freezeRes", 1, "regen", GearEnergy.pm(5)));
     p("gehenite_girdle", T.n("Gehenite Girdle"), BELT, 55, 0, 0x6c2fb4, "gehena", T.n("+4 armor, +2 toughness, +20% knockback resistance."), s("armor", 4, "tough", 2, "kbres", .2, "hurtEnergy", 1));
     p("umbral_quartz_clasp", T.n("Umbral Quartz Clasp"), PIN, 55, 0, 0x523d6e, "gehena", T.n("Arts cost 6% less, +8% energy gain."), s("artCost", .06, "gain", .08, "regen", GearEnergy.pm(7)));
+    // Made of what monsters drop (docs/GEAR.md section 7): small pieces for the first levels, any soul.
+    p("bone_ring", T.n("Bone Ring"), RING, 8, 0, 0xcfc3a0, "", T.n("+0.5 damage; take 5% less from monsters."), s("dmg", .5, "monsterDR", .05));
+    p("wolfhide_belt", T.n("Wolfhide Belt"), BELT, 8, 0, 0xa07a56, "", T.n("+1 armor, +10% knockback resistance."), s("armor", 1, "kbres", .1));
+    p("membrane_charm", T.n("Membrane Charm"), CHARM, 8, 0, 0x7a4668, "", T.n("3% chance to slip a blow; +4% speed at night."), s("dodge", .03, "nightSpeed", .04));
+    p("shroud_pin", T.n("Shroud Pin"), PIN, 18, 0, 0x8aa0bc, "", T.n("Take 6% less from the undead; night vision in the dark."), s("undeadDR", .06, "nightVision", 1));
+    p("chitin_clasp", T.n("Chitin Clasp"), PIN, 18, 0, 0x8e3a48, "", T.n("+1 armor, +1 toughness."), s("armor", 1, "tough", 1));
     p("kings_signet", T.n("King's Signet"), RING, 70, 0, 0xf7d257, "", T.n("+2 damage, +5% lifesteal, +3 hearts."), s("dmg", 2, "lifesteal", .05, "maxhp", 6, "regen", GearEnergy.pm(9), "hitEnergy", .5));
 
     SETS.add(new Family("sanguine", T.n("Sanguine Regalia"), List.of("sanguine_signet", "crimson_cincture", "bloodrose_clasp", "vein_charm"),

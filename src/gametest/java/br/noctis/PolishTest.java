@@ -135,7 +135,7 @@ final class PolishTest {
 
     // ---- accessories: slots, levels, pacts, sets, detaching
     for (int i = 0; i < 9; i++) data(p).remove("acc" + i);
-    test.assertTrue(Accessories.NEW.size() == 27 && Accessories.SETS.size() == 4, "Accessory table");
+    test.assertTrue(Accessories.NEW.size() == 32 && Accessories.SETS.size() == 4, "Accessory table");
     for (var piece : Accessories.NEW) test.assertTrue(Foundry.items.containsKey(piece.id()) && Exclusive.EXTRA.containsKey(piece.id()), "Accessory item " + piece.id());
     put(p, "blevel", 1);
     var signet = new ItemStack(Foundry.item("sanguine_signet"));

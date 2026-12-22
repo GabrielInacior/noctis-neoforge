@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bowl",
+    "noctis:ghostroot",
+    "minecraft:potato",
+    "noctis:gravecap"
+  ],
+  "result": {
+    "id": "noctis:root_stew",
+    "count": 1
+  }
+}

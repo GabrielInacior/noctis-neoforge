@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:bandage",
+    "noctis:silver_dust",
+    "noctis:bat_membrane"
+  ],
+  "result": {
+    "id": "noctis:hunters_dressing",
+    "count": 1
+  }
+}

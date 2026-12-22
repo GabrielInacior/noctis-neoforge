@@ -62,7 +62,7 @@ METAL_ITEMS, MOB_DROPS, BLOCKS, LAMPS = LISTS['METAL_ITEMS'], LISTS['MOB_DROPS']
 # ---------------------------------------------------------------- names (English, Brazilian Portuguese)
 MAT_PT = {'frostgold': 'Ouro-Geada', 'silver': 'Prata', 'spirit_iron': 'Ferro-Espírito', 'vermilion': 'Vermelhão', 'bloodstone': 'Pedra de Sangue',
           'moonsteel': 'Aço-lunar', 'sunstone': 'Pedra-solar', 'gehenite': 'Gehenita',
-          'wolfhide': 'Pele de Lobo', 'batskin': 'Pele de Morcego', 'shroud': 'Mortalha Espectral', 'boneplate': 'Osso Laminado', 'chitin': 'Quitina'}
+          'emerald': 'Esmeralda', 'lapis': 'Lápis-lazúli', 'wolfhide': 'Pele de Lobo', 'batskin': 'Pele de Morcego', 'shroud': 'Mortalha Espectral', 'boneplate': 'Osso Laminado', 'chitin': 'Quitina'}
 KIND_PT = {'pickaxe': 'Picareta', 'axe': 'Machado', 'shovel': 'Pá', 'hoe': 'Enxada'}
 PART_PT = {'helmet': 'Capacete', 'chestplate': 'Peitoral', 'leggings': 'Calças', 'boots': 'Botas'}
 PART_EN = {'helmet': 'Helmet', 'chestplate': 'Chestplate', 'leggings': 'Leggings', 'boots': 'Boots'}
@@ -107,6 +107,11 @@ BITS = {'sunstone': 'sunstone_shard'}
 
 def n(i):
     return 'noctis:' + i
+
+
+def ref(i):
+    """An ingredient that may be a vanilla item (the emerald and lapis sets are repaired with the gems themselves)."""
+    return ('minecraft:' if i in ('emerald', 'lapis_lazuli') else 'noctis:') + i
 
 
 def name_of(i):
@@ -165,7 +170,7 @@ def recipes():
             elif a['mob']:
                 put(base / f'{i}.json', shaped(i, MOB_PATTERNS[p], {'D': n(a['repair']), 'B': BINDER[a['id']]}))
             else:
-                put(base / f'{i}.json', shaped(i, ARMOR_PATTERNS[p], {'X': n(a['repair'])}))
+                put(base / f'{i}.json', shaped(i, ARMOR_PATTERNS[p], {'X': ref(a['repair'])}))
     # nuggets, ingots, blocks, raw blocks
     for metal, raw in METALS.items():
         ing = n(f'{metal}_ingot')
@@ -248,7 +253,7 @@ def tags():
         put(T / f"noctis/tags/block/incorrect_for_{m['id']}_tool.json", {'values': inc})
         put(T / f"noctis/tags/item/{m['id']}_tool_materials.json", {'values': [n(m['repair'])]})
     for a in ARMS:
-        put(T / f"noctis/tags/item/repairs_{a['id']}_armor.json", {'values': [n(a['repair'])]})
+        put(T / f"noctis/tags/item/repairs_{a['id']}_armor.json", {'values': [ref(a['repair'])]})
     for kind, plural in (('pickaxe', 'pickaxes'), ('axe', 'axes'), ('shovel', 'shovels'), ('hoe', 'hoes')):
         merge_tag(T / f'minecraft/tags/item/{plural}.json', [n(f"{m['id']}_{kind}") for m in MATS])
     for part, tag in (('helmet', 'head_armor'), ('chestplate', 'chest_armor'), ('leggings', 'leg_armor'), ('boots', 'foot_armor')):

@@ -28,7 +28,7 @@ recipe: gehenite_pickaxe 1
 
 @page gear_ore_armor | cat=gear | icon=silver_chestplate | see=gear_tools,gear_ladder,gear_mob_armor
 title: Metal Armour ¦ Armadura de metal
-summary: Seven plain sets of ore metal and gem, from frostgold to gehenite. ¦ Sete conjuntos simples de metal e gema de minério, do ouro-geada à gehenita.
+summary: Ten plain sets of ore metal and gem, from lapis and frostgold to gehenite. ¦ Dez conjuntos simples de metal e gema de minério, do lápis-lazúli e do ouro-geada à gehenita.
 Metal armour is the plain layer under the bloodline armour: no pact wall, no runes, only protection, toughness and a small trait. Every set takes armour trims and can be repaired with its own metal on an anvil. ¦ A armadura de metal é a camada simples sob a armadura de linhagem: sem parede de pacto, sem runas, só proteção, resistência e um pequeno traço. Todo conjunto aceita acabamentos e pode ser reparado com o seu metal numa bigorna.
 T| Set ¦ Conjunto | Protection ¦ Proteção | Toughness ¦ Resistência | Trait ¦ Traço
 R| Frostgold ¦ Ouro-Geada | 12 | 0 | Powder snow does not freeze you; piglins accept it. ¦ A neve em pó não congela você; piglins aceitam.
@@ -37,10 +37,13 @@ R| Spirit Iron ¦ Ferro-Espírito | 17 | 0.5 | None: the plain iron of the Thres
 R| Moonsteel ¦ Aço-lunar | 19 | 1.5 | Sneaking is faster; full set: Speed I under the open night sky. ¦ Agachado anda mais rápido; conjunto completo: Velocidade I sob o céu noturno aberto.
 R| Sunstone ¦ Pedra-solar | 20 | 2 | Burn time 20% shorter per piece; full set: undead that strike you catch fire. ¦ O tempo de queima é 20% menor por peça; conjunto completo: mortos-vivos que o golpeiam pegam fogo.
 R| Vermilion ¦ Vermelhão | 22 | 2.5 | Burn time 12% shorter per piece. ¦ O tempo de queima é 12% menor por peça.
+R| Lapis ¦ Lápis-lazúli | 13 | 0 | Each piece: breathe longer and mine faster under water. Repaired with lapis lazuli. ¦ Cada peça: respira por mais tempo e minera mais rápido debaixo d'água. Consertada com lápis-lazúli.
+R| Emerald ¦ Esmeralda | 16 | 0.5 | Each piece: +0.5 luck. Repaired with emeralds. ¦ Cada peça: +0,5 de sorte. Consertada com esmeraldas.
+R| Bloodstone ¦ Pedra de Sangue | 21 | 2 | Full set: Bleeding cannot take hold. ¦ Conjunto completo: a Hemorragia não pega.
 R| Gehenite ¦ Gehenita | 26 | 4 | Fireproof; a little knockback resistance. ¦ À prova de fogo; um pouco de resistência a repulsão.
 Protection is the sum of the four pieces. Gehenite is made at a smithing table from the matching netherite piece, an Exalted template and a Gehenite Ingot. ¦ A proteção é a soma das quatro peças. A gehenita é feita na mesa de ferraria a partir da peça de netherite equivalente, um molde Exaltado e um Lingote de Gehenita.
 !tip Bloodline armour is still stronger at its tier: this layer is for the road to it, and for those who walk without a pact. ¦ A armadura de linhagem ainda é mais forte no seu nível: esta camada é para o caminho até ela, e para quem anda sem pacto.
-items: frostgold_helmet silver_helmet spirit_iron_helmet moonsteel_helmet sunstone_helmet vermilion_helmet gehenite_helmet
+items: lapis_helmet frostgold_helmet silver_helmet emerald_helmet spirit_iron_helmet moonsteel_helmet sunstone_helmet bloodstone_helmet vermilion_helmet gehenite_helmet
 recipe: silver_chestplate 1
 recipe: gehenite_chestplate 1
 

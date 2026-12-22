@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "noctis:raw_beast_meat",
+  "result": {
+    "id": "noctis:beast_jerky",
+    "count": 1
+  },
+  "group": "beast_jerky"
+}

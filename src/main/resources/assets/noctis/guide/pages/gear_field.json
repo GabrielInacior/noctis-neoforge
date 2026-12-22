@@ -1,0 +1,119 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Small things for the long road. None of them belongs to a pact, and none changes an art or a Power Level."
+  },
+  {
+   "t": "table",
+   "head": [
+    "=Item",
+    "Made from",
+    "Use"
+   ],
+   "rows": [
+    [
+     "Linen Bandage",
+     "White wool, string",
+     "Eat: Regeneration for 8 seconds; cures Bleeding"
+    ],
+    [
+     "Hunter's Dressing",
+     "Bandage, silver dust, bat membrane",
+     "Eat: stronger Regeneration; cures Bleeding, Poison and Silver Poison"
+    ],
+    [
+     "Armourer's Kit",
+     "Leather, iron ingot, string, moonsteel nugget",
+     "Mends a quarter of every worn metal or gem piece; 4 uses"
+    ],
+    [
+     "Hidewright's Kit",
+     "Leather, werewolf hide, bat membrane, string",
+     "The same for hide, bone, shroud and cloak pieces; 4 uses"
+    ],
+    [
+     "Hide Satchel",
+     "String, werewolf hide",
+     "A bundle that takes anything a bundle takes"
+    ],
+    [
+     "Batskin Quiver",
+     "String, bat membrane",
+     "A bundle that takes arrows only, silver ones included"
+    ],
+    [
+     "Herb Pouch",
+     "String, leather",
+     "A bundle that takes herbs, flowers and mushrooms only"
+    ],
+    [
+     "Rope, Rope Ladder",
+     "String; rope and sticks",
+     "A ladder that hangs from any wall"
+    ],
+    [
+     "Grappling Hook",
+     "Iron ingots, iron chain, rope",
+     "Use toward a block within 24: it pulls you there; 2 seconds' rest"
+    ],
+    [
+     "Silver, Moonsteel and Sunstone Lanterns",
+     "Nuggets or shards and a torch or lamp",
+     "Light 15, 13 and 15; stand or hang"
+    ],
+    [
+     "Travelling Cloak",
+     "Werewolf hide, leather",
+     "Chest piece: powder snow does not freeze you; sneak faster"
+    ],
+    [
+     "Wraith Mantle",
+     "Wraith shroud, ectoplasm",
+     "Chest piece: sneak in the air to fall slowly, in the dark to vanish"
+    ],
+    [
+     "Miner's Headlamp",
+     "Iron ingots, moonsteel lamp",
+     "Night Vision where it is dark; wears slowly"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "The Armourer's Kit and the Hidewright's Kit mend only the plain gear sets; bloodline armour keeps its own ways of repair."
+  },
+  {
+   "t": "items",
+   "ids": [
+    "bandage",
+    "hunters_dressing",
+    "armourers_kit",
+    "hidewrights_kit",
+    "hide_satchel",
+    "batskin_quiver",
+    "herb_pouch",
+    "rope",
+    "rope_ladder",
+    "grappling_hook",
+    "silver_lantern",
+    "moonsteel_lantern",
+    "sunstone_lantern",
+    "travelling_cloak",
+    "wraith_mantle",
+    "miners_headlamp"
+   ]
+  },
+  {
+   "t": "recipe",
+   "result": "bandage",
+   "max": 1
+  },
+  {
+   "t": "recipe",
+   "result": "grappling_hook",
+   "max": 1
+  }
+ ]
+}

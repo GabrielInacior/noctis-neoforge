@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "NNN",
+    "NCN",
+    "NNN"
+  ],
+  "key": {
+    "N": "noctis:sunstone_shard",
+    "C": "minecraft:torch"
+  },
+  "result": {
+    "id": "noctis:sunstone_lantern",
+    "count": 1
+  }
+}

@@ -36,6 +36,84 @@ def load(p):
     return json.loads(p.read_text(encoding='utf-8'))
 
 
+def round2(en, pt, need):
+    """The second round (tools/gear2.py, GearKit.java): every item, block, worn layer, potion and effect has what it needs."""
+    import gear2
+    base = set(__import__('gear').all_items())
+    for i in gear2.all_items():
+        if i in base:
+            err(f'{i}: clashes with a round-one id')
+        for what, p in (('definition', A / 'items' / f'{i}.json'), ('model', A / 'models/item' / f'{i}.json'), ('icon', A / 'textures/item' / f'{i}.png'), ('recipe', D / 'recipe/gear' / f'{i}.json')):
+            if i in ('raw_beast_meat', 'beast_jerky') and what == 'recipe':
+                continue
+            if not p.is_file():
+                err(f'{i}: no {what}')
+        ic = A / 'textures/item' / f'{i}.png'
+        if ic.is_file() and png_size(ic) != (16, 16):
+            err(f'{i}: icon is {png_size(ic)}')
+        k = 'item.noctis.' + i
+        if k not in en or k not in pt:
+            err(f'{i}: name missing in a language')
+        elif en[k] == pt[k] and i not in ('rope',):
+            err(f'{i}: Portuguese name equals English')
+    for w in gear2.WEARS:
+        if not (A / 'equipment' / f"{w['id']}.json").is_file():
+            err(f"{w['id']}: no equipment asset")
+        p = A / 'textures/entity/equipment/humanoid' / f"{w['id']}.png"
+        if not p.is_file() or png_size(p) != (64, 32):
+            err(f"{w['id']}: worn layer missing or not 64x32")
+        if not (D / 'tags/item' / f"repairs_{w['id']}_armor.json").is_file():
+            err(f"{w['id']}: no repair tag")
+    for b in gear2.all_blocks():
+        for what, p in (('blockstate', A / 'blockstates' / f'{b}.json'), ('loot', D / 'loot_table/blocks' / f'{b}.json'), ('recipe', D / 'recipe/gear' / f'{b}.json'), ('item definition', A / 'items' / f'{b}.json')):
+            if not p.is_file():
+                err(f'{b}: no {what}')
+        if 'block.noctis.' + b not in en or 'block.noctis.' + b not in pt:
+            err(f'{b}: block name missing')
+    for l in gear2.LANTERNS:
+        for f in (A / 'textures/block' / f"{l['id']}.png", A / 'models/block' / f"{l['id']}.json", A / 'models/block' / f"{l['id']}_hanging.json", A / 'textures/item' / f"{l['id']}.png"):
+            if not f.is_file():
+                err(f'{f.name}: missing')
+    for f in ('rope_ladder.png', 'forge_bench_top.png', 'forge_bench_side.png', 'forge_bench_bottom.png'):
+        if not (A / 'textures/block' / f).is_file():
+            err(f'block texture {f} missing')
+    for k in gear2.EDGES:
+        pass
+    for b in gear2.BREWS:
+        eid = gear2.EFFECT_ID.get(b['id'], b['id'])
+        p = A / 'textures/mob_effect' / f'{eid}.png'
+        if not p.is_file() or png_size(p) != (18, 18):
+            err(f'effect icon {eid} missing or not 18x18')
+        for e in (f'effect.noctis.{eid}',) + tuple(f'item.minecraft.{f}.effect.{b["id"]}' for f in ('potion', 'splash_potion', 'lingering_potion', 'tipped_arrow')):
+            if e not in en or e not in pt:
+                err(f'lang key {e} missing')
+        if not (RES / 'assets/noctis/items' / f"{b['ing']}.json").is_file():
+            err(f"brew ingredient {b['ing']} is not an item")
+    for c in gear2.CHARMS:
+        if f'p("{c}"' not in (ROOT / 'src/main/java/br/noctis/Accessories.java').read_text(encoding='utf-8'):
+            err(f'{c}: not an Accessories row')
+        if f'noctis:{c}' not in (D / 'tags/item/accessory' / f'{gear2.CHARM_CAT[c]}.json').read_text(encoding='utf-8'):
+            err(f'{c}: not in the accessory tag')
+    if 'raw_beast_meat:' not in (ROOT / 'src/main/java/br/noctis/Spoils.java').read_text(encoding='utf-8'):
+        err('no creature drops raw_beast_meat')
+    for a in gear2.AMMO:
+        if f"noctis:{a['id']}" not in (RES / 'data/minecraft/tags/item/arrows.json').read_text(encoding='utf-8'):
+            err(f"{a['id']}: not in the arrows tag")
+    for pid in ('silver', 'spirit_iron', 'frostgold', 'moonsteel'):
+        ingot = pid if pid == 'moonsteel' else pid + '_ingot'
+        for kind in ('smelting', 'blasting'):
+            f = D / 'recipe/smelting' / f'{ingot}_from_{kind}_purified_{pid}.json'
+            if not f.is_file():
+                err(f'{f.name}: missing')
+            else:
+                j = load(f)
+                if j['result']['count'] != 2:
+                    err(f'{f.name}: result is not two ingots')
+                need(f.name, j['ingredient'])
+    print(f'gear_check round 2: {len(gear2.all_items())} items, {len(gear2.all_blocks())} blocks, {len(gear2.BREWS)} potions, {len(gear2.EDGES)} edges')
+
+
+
 def main():
     import gear
     en, pt = load(A / 'lang/en_us.json'), load(A / 'lang/pt_br.json')
@@ -164,6 +242,7 @@ def main():
     for d in gear.MOB_DROPS:
         if f'"{d}:' not in spoils:
             err(f'{d}: no creature in Spoils.java drops it')
+    round2(en, pt, need)
     # no gear id may clash with a bloodline set prefix (Bloodline.lineOf matches prefix + "_")
     lines = set(re.findall(r'"(\w+)"', (ROOT / 'src/main/java/br/noctis/Bloodline.java').read_text(encoding='utf-8')[:6000]))
     for i in ids:

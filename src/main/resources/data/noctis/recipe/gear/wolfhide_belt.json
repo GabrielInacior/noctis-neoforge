@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:werewolf_hide",
+    "noctis:werewolf_hide",
+    "noctis:werewolf_hide",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "noctis:wolfhide_belt",
+    "count": 1
+  }
+}

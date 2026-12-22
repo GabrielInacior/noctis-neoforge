@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "ingredient": "noctis:purified_silver",
+  "result": {
+    "id": "noctis:silver_ingot",
+    "count": 2
+  },
+  "group": "silver_ingot_refined"
+}

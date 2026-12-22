@@ -1,0 +1,97 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "An edge is a state of the blade, not a spell: it adds a few percent of damage in one situation for a few minutes, and then it is gone. Hold the weapon in one hand and use the whetstone in the other. Each stone has a short rest of twenty seconds between two uses and loses one use of its own durability. Bloodline blades and the Armory weapons cannot be edged: they have their own arts."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Whetstone",
+    "Edge",
+    "Effect",
+    "Time",
+    "Uses"
+   ],
+   "rows": [
+    [
+     "Spirit Iron Whetstone",
+     "Keen",
+     "+10% damage",
+     "=150 s",
+     "=24"
+    ],
+    [
+     "Silver Whetstone",
+     "Silvered",
+     "+25% against vampires, werewolves and the undead",
+     "=150 s",
+     "=20"
+    ],
+    [
+     "Moonsteel Whetstone",
+     "Moonlit",
+     "+20% at night and in the Threshold",
+     "=200 s",
+     "=24"
+    ],
+    [
+     "Sunstone Whetstone",
+     "Sunlit",
+     "+15% in daylight under open sky; the undead catch fire",
+     "=150 s",
+     "=24"
+    ],
+    [
+     "Vermilion Whetstone",
+     "Searing",
+     "+8% damage and the target burns for two seconds",
+     "=150 s",
+     "=30"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Quenching"
+  },
+  {
+   "t": "p",
+   "text": "Sneak and use a bottle of Holy Water, or a Blood Vial, with a weapon in the other hand: the blade takes the Blessed edge (+20% against vampires, werewolves and the undead, 5 minutes) or the Bloodied edge (a hit heals up to half a heart, 3 minutes). The bottle comes back empty."
+  },
+  {
+   "t": "h",
+   "text": "The Forge Bench"
+  },
+  {
+   "t": "p",
+   "text": "Use the bench with a whetstone, holy water or a Blood Vial in one hand and a weapon in the other: the edge lasts twice as long, the stone loses nothing, and a tenth of the blade's durability is mended. Nothing opens; everything happens in the hand."
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "The tooltip of an edged blade shows the edge and the seconds left."
+  },
+  {
+   "t": "items",
+   "ids": [
+    "spirit_iron_whetstone",
+    "silver_whetstone",
+    "moonsteel_whetstone",
+    "sunstone_whetstone",
+    "vermilion_whetstone",
+    "forge_bench"
+   ]
+  },
+  {
+   "t": "recipe",
+   "result": "silver_whetstone",
+   "max": 1
+  },
+  {
+   "t": "recipe",
+   "result": "forge_bench",
+   "max": 1
+  }
+ ]
+}

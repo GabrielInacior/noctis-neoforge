@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:raw_moonsteel",
+    "noctis:silver_dust"
+  ],
+  "result": {
+    "id": "noctis:purified_moonsteel",
+    "count": 1
+  }
+}

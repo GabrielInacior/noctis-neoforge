@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:leather",
+    "noctis:werewolf_hide",
+    "noctis:bat_membrane",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "noctis:hidewrights_kit",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "noctis:silver_ingot",
+    "noctis:silver_dust",
+    "minecraft:stone"
+  ],
+  "result": {
+    "id": "noctis:silver_whetstone",
+    "count": 1
+  }
+}

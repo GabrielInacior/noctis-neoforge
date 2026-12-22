@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:white_wool",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "noctis:bandage",
+    "count": 2
+  }
+}
