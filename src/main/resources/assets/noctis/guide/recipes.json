@@ -275,6 +275,9 @@
 "ascendant_strigoi_leggings": [
 "smithing/ascendant_strigoi_leggings"
 ],
+"ascendant_temper_core": [
+"ascendant_temper_core"
+],
 "ascendant_thornhide_blade": [
 "smithing/ascendant_thornhide_blade"
 ],
@@ -1583,6 +1586,9 @@
 "eternal_strigoi_leggings": [
 "smithing/eternal_strigoi_leggings"
 ],
+"eternal_temper_core": [
+"eternal_temper_core"
+],
 "eternal_thornhide_blade": [
 "smithing/eternal_thornhide_blade"
 ],
@@ -1780,6 +1786,9 @@
 ],
 "exalted_strigoi_leggings": [
 "smithing/exalted_strigoi_leggings"
+],
+"exalted_temper_core": [
+"exalted_temper_core"
 ],
 "exalted_thornhide_blade": [
 "smithing/exalted_thornhide_blade"

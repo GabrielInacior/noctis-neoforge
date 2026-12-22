@@ -29,6 +29,17 @@ Design: [docs/LORE.md](docs/LORE.md) section 15. Status: implemented, GameTest g
 - **Consequences** (`Echoes`, `tools/echo_data.py`): 255 choices that nothing read now have a remark a resident can greet you with and move that faction's prices by up to 15 percent.
 - **Text**: node lines shortened, 123 gated options added, Portuguese made gender neutral; `dialogue_check` warnings 796 -> 22. Legacy scenes: 4 wired, 11 removed, none unreachable. `story_check` now fails on any unreachable scene, on any set-but-unread flag and on a step without a place.
 - **Also fixed:** the four `check_books` errors (two long Portuguese pages in the Werewolf Den, the "Por O Sineiro" byline). Captures of the first night: `docs/gallery/story3-*.png`.
+## Verbs, the Guard spoke, Capstone Trials, tempering and grafts (22/12/2026, branch wt/verbs)
+
+Status: implemented, unit-tested and simulated; **not played by a person**. Details: [docs/PROGRESSION.md](docs/PROGRESSION.md) "Verbs...".
+
+- The 18 doctrines of tiers II and III each give a new verb (execution, counter, summon, dodge, stance, on-art, combo), with telegraphs; their numbers are halved.
+- Guard spoke: Warded Plate and Grit (`Bulwark`).
+- Capstone Trials at 90, 95 and 100 and three Ultimate Arts (`Trials`, `Ultimate`); `/noctis trial`, `/noctis ultimate`, sneak plus swap hands.
+- Temper Cores (three new items with new icons) upgrade plain gear on the anvil (`Temper`).
+- Nemesis grafts (`Graft`, `/noctis graft`).
+- Glyph numbers rebalanced and tested on live creatures; `tools/verb_sim.py` joins `might_sim.py --check`.
+- No new payload; the registrar stays `'20'`. No screen, UiKit or GUI texture was edited.
 
 ## Final optimization round (22/12/2026, branch wt/opt3)
 

@@ -41,28 +41,47 @@
     {
      "id": "sanguine_tyrant",
      "stats": {
-      "DAMAGE": 10,
-      "CRIT_DAMAGE": 20,
-      "ARMOR": -4
+      "DAMAGE": 5,
+      "CRIT_DAMAGE": 10,
+      "ARMOR": -2
+     },
+     "verb": {
+      "trigger": "execute",
+      "below": 0.2,
+      "bossBelow": 0.25,
+      "bossBonus": 0.15
      }
     },
     {
      "id": "immortal_husk",
      "stats": {
-      "HEALTH": 12,
+      "HEALTH": 6,
       "REGEN": 0.1,
-      "ARMOR": 3,
-      "ATTACK_SPEED": -6
+      "ARMOR": 1.5,
+      "ATTACK_SPEED": -3
+     },
+     "verb": {
+      "trigger": "counter",
+      "threshold": 0.12,
+      "base": 6,
+      "radius": 4,
+      "shield": 0.15,
+      "cooldown": 160
      }
     },
     {
      "id": "dominion",
      "stats": {
-      "ART_POWER": 26,
-      "COOLDOWN": 8,
-      "ENERGY_REGEN": 12,
-      "HEALTH": -6,
-      "DAMAGE": -6
+      "ART_POWER": 13,
+      "COOLDOWN": 4,
+      "ENERGY_REGEN": 6,
+      "HEALTH": -3,
+      "DAMAGE": -3
+     },
+     "verb": {
+      "trigger": "summon",
+      "life": 240,
+      "cooldown": 120
      }
     }
    ],
@@ -70,28 +89,54 @@
     {
      "id": "crimson_sovereign",
      "stats": {
-      "LIFESTEAL": 3,
-      "DAMAGE": 14,
-      "CRIT_CHANCE": 5,
-      "HEALTH": -16
+      "LIFESTEAL": 1.5,
+      "DAMAGE": 7,
+      "CRIT_CHANCE": 2.5,
+      "HEALTH": -8
+     },
+     "verb": {
+      "trigger": "kill",
+      "every": 3,
+      "window": 160,
+      "base": 10,
+      "radius": 7,
+      "heal": 0.08,
+      "max": 8
      }
     },
     {
      "id": "eternal_night",
      "stats": {
-      "SPEED": 8,
-      "ATTACK_SPEED": 8,
-      "CRIT_CHANCE": 3,
-      "ARMOR": -6
+      "SPEED": 4,
+      "ATTACK_SPEED": 4,
+      "CRIT_CHANCE": 1.5,
+      "ARMOR": -3
+     },
+     "verb": {
+      "trigger": "dodge",
+      "dist": 6,
+      "hidden": 30,
+      "window": 60,
+      "bonus": 1.2,
+      "cooldown": 100
      }
     },
     {
      "id": "elder_mind",
      "stats": {
-      "ART_POWER": 40,
-      "COOLDOWN": 14,
-      "ENERGY_CAP": 20,
-      "DAMAGE": -6
+      "ART_POWER": 20,
+      "COOLDOWN": 7,
+      "ENERGY_CAP": 10,
+      "DAMAGE": -3
+     },
+     "verb": {
+      "trigger": "art",
+      "window": 100,
+      "base": 4,
+      "perCost": 0.15,
+      "radius": 3,
+      "max": 4,
+      "cooldown": 80
      }
     }
    ]
@@ -127,27 +172,50 @@
     {
      "id": "bloodmoon_frenzy",
      "stats": {
-      "DAMAGE": 12,
-      "ATTACK_SPEED": 8,
-      "ARMOR": -5
+      "DAMAGE": 6,
+      "ATTACK_SPEED": 4,
+      "ARMOR": -2.5
+     },
+     "verb": {
+      "trigger": "kill",
+      "max": 5,
+      "window": 160,
+      "share": 0.35,
+      "radius": 3,
+      "targets": 4
      }
     },
     {
      "id": "lunar_warden",
      "stats": {
-      "REGEN": 0.12,
-      "HEALTH": 10,
-      "TOUGHNESS": 1,
-      "DAMAGE": -8
+      "REGEN": 0.1,
+      "HEALTH": 5,
+      "TOUGHNESS": 0.5,
+      "DAMAGE": -4
+     },
+     "verb": {
+      "trigger": "stance",
+      "hold": 30,
+      "life": 100,
+      "radius": 4,
+      "heal": 0.02,
+      "cooldown": 400
      }
     },
     {
      "id": "howl_of_storms",
      "stats": {
-      "ART_POWER": 28,
-      "COOLDOWN": 8,
-      "ENERGY_REGEN": 10,
-      "DAMAGE": -8
+      "ART_POWER": 14,
+      "COOLDOWN": 4,
+      "ENERGY_REGEN": 5,
+      "DAMAGE": -4
+     },
+     "verb": {
+      "trigger": "art",
+      "base": 8,
+      "targets": 3,
+      "radius": 10,
+      "cooldown": 120
      }
     }
    ],
@@ -155,30 +223,51 @@
     {
      "id": "primal_apex",
      "stats": {
-      "DAMAGE": 16,
-      "CRIT_DAMAGE": 22,
-      "HEALTH": -14
+      "DAMAGE": 8,
+      "CRIT_DAMAGE": 11,
+      "HEALTH": -7
+     },
+     "verb": {
+      "trigger": "dodge",
+      "range": 12,
+      "base": 12,
+      "radius": 3.5,
+      "cooldown": 120,
+      "max": 6
      }
     },
     {
      "id": "unbroken",
      "stats": {
-      "HEALTH": 18,
-      "ARMOR": 4,
-      "REGEN": 0.12,
-      "SPEED": -8,
-      "ATTACK_SPEED": -10
+      "HEALTH": 9,
+      "ARMOR": 2,
+      "REGEN": 0.1,
+      "SPEED": -4,
+      "ATTACK_SPEED": -5
+     },
+     "verb": {
+      "trigger": "counter",
+      "health": 0.15,
+      "shield": 0.2,
+      "radius": 6,
+      "cooldown": 1800
      }
     },
     {
      "id": "spirit_of_the_pack",
      "stats": {
-      "DAMAGE": 9,
-      "LIFESTEAL": 3,
-      "SPEED": 8,
-      "ART_POWER": 40,
-      "ARMOR": -3,
-      "HEALTH": -4
+      "DAMAGE": 4.5,
+      "LIFESTEAL": 1.5,
+      "SPEED": 4,
+      "ART_POWER": 26,
+      "ARMOR": -1.5,
+      "HEALTH": -2
+     },
+     "verb": {
+      "trigger": "summon",
+      "every": 4,
+      "life": 240,
+      "count": 2
      }
     }
    ]
@@ -217,27 +306,47 @@
     {
      "id": "deadeye_doctrine",
      "stats": {
-      "RANGED": 14,
-      "CRIT_DAMAGE": 24,
-      "HEALTH": -8
+      "RANGED": 7,
+      "CRIT_DAMAGE": 12,
+      "HEALTH": -4
+     },
+     "verb": {
+      "trigger": "execute",
+      "hits": 3,
+      "window": 100,
+      "base": 4
      }
     },
     {
      "id": "silver_bulwark",
      "stats": {
-      "ARMOR": 5,
-      "TOUGHNESS": 2,
-      "HEALTH": 8,
-      "ATTACK_SPEED": -6
+      "ARMOR": 2.5,
+      "TOUGHNESS": 1,
+      "HEALTH": 4,
+      "ATTACK_SPEED": -3
+     },
+     "verb": {
+      "trigger": "counter",
+      "reduce": 0.35,
+      "base": 10,
+      "cooldown": 60
      }
     },
     {
      "id": "artificer",
      "stats": {
-      "ART_POWER": 26,
-      "ENERGY_CAP": 16,
-      "COOLDOWN": 10,
-      "DAMAGE": -6
+      "ART_POWER": 13,
+      "ENERGY_CAP": 8,
+      "COOLDOWN": 5,
+      "DAMAGE": -3
+     },
+     "verb": {
+      "trigger": "dodge",
+      "base": 12,
+      "radius": 2.2,
+      "life": 200,
+      "cooldown": 100,
+      "back": 4
      }
     }
    ],
@@ -245,29 +354,52 @@
     {
      "id": "hand_of_the_order",
      "stats": {
-      "DAMAGE": 10,
-      "RANGED": 10,
-      "CRIT_CHANCE": 6,
-      "ARMOR": -5
+      "DAMAGE": 5,
+      "RANGED": 5,
+      "CRIT_CHANCE": 3,
+      "ARMOR": -2.5
+     },
+     "verb": {
+      "trigger": "combo",
+      "turns": 4,
+      "base": 9,
+      "heal": 0.01,
+      "window": 120
      }
     },
     {
      "id": "last_watch",
      "stats": {
-      "HEALTH": 16,
-      "ARMOR": 5,
-      "TOUGHNESS": 1,
-      "REGEN": 0.12,
-      "SPEED": -6
+      "HEALTH": 8,
+      "ARMOR": 2.5,
+      "TOUGHNESS": 0.5,
+      "REGEN": 0.1,
+      "SPEED": -3
+     },
+     "verb": {
+      "trigger": "stance",
+      "hold": 40,
+      "reduce": 0.25,
+      "base": 2,
+      "radius": 5,
+      "targets": 4
      }
     },
     {
      "id": "master_of_traps",
      "stats": {
-      "ART_POWER": 34,
-      "COOLDOWN": 14,
-      "ENERGY_REGEN": 14,
-      "HEALTH": -10
+      "ART_POWER": 17,
+      "COOLDOWN": 7,
+      "ENERGY_REGEN": 7,
+      "HEALTH": -5
+     },
+     "verb": {
+      "trigger": "art",
+      "base": 8,
+      "radius": 2,
+      "life": 240,
+      "count": 3,
+      "cooldown": 240
      }
     }
    ]
