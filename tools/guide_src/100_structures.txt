@@ -55,7 +55,7 @@ T| Place ¦ Lugar | Rank ¦ Posto | Biomes ¦ Biomas
 R| Bjornheim Steading ¦ Herdade de Bjornheim | 3 | Taiga, snowy taiga, old growth, grove, snowy plains, hills ¦ Taiga, taiga nevada, floresta antiga, bosque, planícies nevadas, colinas
 R| Bjorn Longship ¦ Drakkar de Bjorn | 1 | Beaches, cold oceans, rivers, stony shores ¦ Praias, oceanos frios, rios, costas rochosas
 R| Bjornheim Mead Hall ¦ Salão de Hidromel de Bjornheim | lair ¦ covil | Taiga, snowy taiga, grove, snowy slopes, hills ¦ Taiga, taiga nevada, bosque, encostas nevadas, colinas
-The traders of Bjornheim sell honey and axes; the mead-brewers sell barkskin salves; the Jarl sells an Eternal blade at the top standing. The mead hall holds the lair of [[bjarnulf|Jarl Bjarnulf]]. ¦ Os mercadores de Bjornheim vendem mel e machados; os cervejeiros de hidromel vendem unguentos de casca; o Jarl vende uma lâmina Eterna no maior nível de reputação. O salão de hidromel guarda o covil do [[bjarnulf|Jarl Bjarnulf]].
+The traders of Bjornheim sell honey and axes; the mead-brewers sell barkskin salves; the Jarl sells amulets and furs, never what a boss carries. The mead hall holds the lair of [[bjarnulf|Jarl Bjarnulf]]. ¦ Os mercadores de Bjornheim vendem mel e machados; os cervejeiros de hidromel vendem unguentos de casca; o Jarl vende amuletos e peles, nunca o que um chefe carrega. O salão de hidromel guarda o covil do [[bjarnulf|Jarl Bjarnulf]].
 img: bjornheim | Bjornheim. ¦ Bjornheim.
 
 @page struct_dawn | cat=structures | icon=sunstone | see=structures_overview,pact_hunter

@@ -1,5 +1,13 @@
 # Changelog
 
+## Every house its own trade (22/12/2026, branch wt/trade)
+
+Design: [docs/TRADE.md](docs/TRADE.md), "Departments and specialties". Implemented and GameTested; **not played**.
+
+- Counters sell building blocks, furniture, seeds, ores and plain arms besides what they sold; nine departments with new icons and a search box.
+- Boss, realm and gate items are no longer sold anywhere (Primordial Core, Eclipse Shard, Elder Heart, trophies, Gehenite, Eternal blades); Limiar and Nether goods need a visit first.
+- Each of the nine factions has a specialty with far more lines, a lower price and larger stock; rotating shelves change every two days.
+
 ## Money for deeds (22/12/2026, branch wt/trade)
 
 Design: [docs/TRADE.md](docs/TRADE.md). Status: implemented and GameTested; income is simulated, **not measured in play**.
@@ -7,7 +15,9 @@ Design: [docs/TRADE.md](docs/TRADE.md). Status: implemented and GameTested; inco
 - Journal quests, story threads, dialogue chapters, contracts, the bounty board, trials, capstones, bosses, Elders, Nemesis kills, raids and the first night pay silver; offers show the sum first.
 - Chests hold coins and treasure (Coin Purse, Strongbox, Silver Hoard) through a configurable global loot modifier; vanilla chests a few.
 - Humanoid and house enemies drop purses when a player kills them, with a farm guard; beasts do not.
-- The wallet at a counter takes coins out and pays them in; `/noctis money withdraw|deposit`.
+- Coins go into the wallet by themselves however they arrive; the counter only shows it. `/noctis money pay <player> <amount>` replaces withdrawing.
+- A Sovereign's full purse and hoard are paid once per player and boss; repeats wait three in-game days and pay 20%, then 10%.
+- Chapters delivered outside town residents now pay too (they paid nothing).
 
 ## Bodies that match the words: Nemeses and named voices (22/12/2026, branch wt/looks)
 

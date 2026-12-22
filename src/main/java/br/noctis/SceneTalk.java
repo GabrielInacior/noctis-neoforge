@@ -225,15 +225,20 @@ final class SceneTalk {
     var sc = s.sc;
     var n = sc.nodes().get(id);
     var b = Quests.book(Quests.server(p), p);
+    int worth = Rewards.scene(sc);
+    if (worth > 0 && id.equals("start") && !n.end() && !Rewards.paid(p, "scene:" + sc.id()))
+      note = Component.empty().append(note).append(T.tr("§6Seeing this through pays %s.", Coins.words(worth)));
+    var shown = note;
     if (n.end()) finish(p, s, id);
     else if (b.resume.size() < QuestData.RESUME || b.resume.containsKey(sc.id())) b.resume.put(sc.id(), id);
-    s.page = () -> scenePage(p, s, id, note);
+    s.page = () -> scenePage(p, s, id, shown);
   }
 
   private static void finish(ServerPlayer p, Session s, String node) {
     var b = Quests.book(Quests.server(p), p);
     b.resume.remove(s.sc.id());
     if (b.seen.size() < QuestData.SEEN) b.seen.add(s.sc.id());
+    Rewards.once(p, "scene:" + s.sc.id(), Rewards.scene(s.sc), T.tr("A chapter seen through"));
     Quests.dirty(Quests.server(p));
     s.over = true;
     if (s.entity != null) HELD.remove(s.entity);

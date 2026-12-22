@@ -199,7 +199,7 @@ final class Trials {
     return fallback;
   }
 
-  private static void win(ServerPlayer p, Run r) {
+  static void win(ServerPlayer p, Run r) {
     RUNS.remove(p.getUUID());
     Noctis.data(p).remove(PENDING);
     var s = Quests.server(p);

@@ -34,7 +34,7 @@
     ],
     [
      "Noble",
-     "Trophies, relics, Eternal blades",
+     "Amulets, relics and gems",
      "Relics and gems"
     ]
    ]
@@ -50,6 +50,69 @@
   {
    "t": "p",
    "text": "Shelves hold a limited number and restock with the days. The fewer are left, the dearer they are. War, tolls, shortages, an attack on the town and your own standing move the price; the card of a ware lists every reason and draws the last days."
+  },
+  {
+   "t": "h",
+   "text": "Each house has its trade"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Faction",
+    "Known for",
+    "Ask the"
+   ],
+   "rows": [
+    [
+     "House Vesper",
+     "Furniture",
+     "scholar"
+    ],
+    [
+     "Frostfang",
+     "Furs and the hunt",
+     "merchant"
+    ],
+    [
+     "Dawn Order",
+     "Arms and armour",
+     "smith"
+    ],
+    [
+     "Court of Thorns",
+     "Brews and herbs",
+     "alchemist"
+    ],
+    [
+     "Pale Dynasty",
+     "Relics and curios",
+     "noble"
+    ],
+    [
+     "Cinder Pact",
+     "Ores and metals",
+     "smith"
+    ],
+    [
+     "Ashen Pack",
+     "Provisions",
+     "merchant"
+    ],
+    [
+     "Penitent Order",
+     "Seeds and gardens",
+     "merchant"
+    ],
+    [
+     "Bjornheim Hold",
+     "Building stone and timber",
+     "merchant"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "text": "A house sells its own trade cheaper, in larger stock and in far greater variety; the others carry only the basics, so it is worth the journey. Long shelves turn over every two days."
   }
  ]
 }

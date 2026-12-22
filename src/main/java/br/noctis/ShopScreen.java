@@ -1,5 +1,7 @@
 package br.noctis;
 
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.RenderPipelines;
 import br.noctis.TradeNet.Act;
 import br.noctis.TradeNet.Line;
 import br.noctis.TradeNet.Row;
@@ -38,10 +40,11 @@ final class ShopScreen extends Screen {
   private static final int CELL_W = 36, CELL_H = 32, CARD_W = 172;
   private static final int GOLD = 0xffe8bc52, SILVER = 0xffd4dcec;
   /** Which value groups each category button keeps; the first keeps everything. */
-  private static final String[] CATEGORY = {"", "|gear|ammo|", "|supplies|brews|food|herbs|seeds|", "|metals|gems|spoils|hides|misc|",
-      "|runes|charms|relics|deco|lesson|"};
-  private static final String[] CATEGORY_NAME = {T.n("Everything"), T.n("Arms and armor"), T.n("Provisions"), T.n("Materials"), T.n("Arcana and curios")};
-  private static final String[] CATEGORY_ICON = {null, "noctis:initiate_dawn_blade", "noctis:bandage", "noctis:moonsteel", "noctis:rune_fortune"};
+  private static final String[] CATEGORY = {"", "|gear|ammo|", "|build|", "|deco|", "|seeds|herbs|", "|metals|ores|gems|", "|food|supplies|hides|",
+      "|brews|", "|runes|charms|relics|misc|spoils|lesson|"};
+  private static final String[] CATEGORY_NAME = {T.n("Everything"), T.n("Arms and armor"), T.n("Building blocks"), T.n("Furniture"),
+      T.n("Seeds and gardens"), T.n("Ores and metals"), T.n("Provisions"), T.n("Brews"), T.n("Arcana and curios")};
+  private static final String[] CATEGORY_ICON = {"all", "arms", "build", "furniture", "seeds", "mines", "provisions", "brews", "curios"};
 
   View view;
   private String mode = "buy", buySource = "buy", sellSource = "sell";
@@ -53,8 +56,6 @@ final class ShopScreen extends Screen {
   private boolean sent;
   private long confirmUntil, coinsFrom = -1, walletFrom;
   private boolean coinsIn;
-  /** The little till under the wallet: coins out and in. */
-  private boolean till;
   // layout
   private int x0, y0, w, h, colW, colX, gridX, gridY, gridW, gridH, cols;
   private final List<int[]> hits = new ArrayList<>();
@@ -143,6 +144,13 @@ final class ShopScreen extends Screen {
       if (r != null) sum += price(r, e.getValue());
     }
     return sum;
+  }
+
+  /** Types into the search box (the preview client, which cannot type). */
+  boolean search(String text) {
+    if (search == null) return false;
+    search.setValue(text);
+    return true;
   }
 
   private List<Row> shown() {
@@ -350,14 +358,6 @@ final class ShopScreen extends Screen {
       }
       return super.keyPressed(e);
     }
-    if (till && e.isEscape()) {
-      till = false;
-      return true;
-    }
-    if (e.key() == GLFW.GLFW_KEY_W) {
-      till = !till;
-      return true;
-    }
     if (e.isEscape() || minecraft.options.keyInventory.matches(e)) {
       onClose();
       return true;
@@ -430,16 +430,7 @@ final class ShopScreen extends Screen {
     super.extractRenderState(g, mx, my, delta);
     coins(g);
     if (!view.status().getString().isEmpty()) status(g, s);
-    int ww = twoWidth(shownWallet()), wx = x0 + w - 10 - ww;
-    boolean overWallet = UiKit.inside(mx, my, wx - 3, y0 + 8, ww + 6, 13);
-    if (overWallet && !till) g.fill(wx - 3, y0 + 20, x0 + w - 7, y0 + 21, s.accent());
-    hit(wx - 3, y0 + 8, ww + 6, 13, () -> {
-      till = !till;
-      sound(SoundEvents.UI_BUTTON_CLICK.value(), 1.2f);
-    });
-    if (till) till(g, s, mx, my);
-    else if (overWallet) UiKit.tooltip(g, font, s, TC.s("Take coins out or pay them in (W)"), mx, my);
-    else if (hover != null) card(g, s, hover, mx, my);
+    if (hover != null) card(g, s, hover, mx, my);
   }
 
   private void header(GuiGraphicsExtractor g, Skin s) {
@@ -457,25 +448,6 @@ final class ShopScreen extends Screen {
     g.text(font, UiKit.fit(font, view.house().getString(), right - tx), tx, py + 12, s.accent(), false);
     var lines = font.split(view.greeting(), right - tx);
     for (int i = 0; i < Math.min(2, lines.size()); i++) g.text(font, lines.get(i), tx, py + 24 + i * 10, s.muted(), false);
-  }
-
-  private void till(GuiGraphicsExtractor g, Skin s, int mx, int my) {
-    String[] labels = {TC.s("Take 1 crown"), TC.s("Take 10 crowns"), TC.s("Pay in my coins")};
-    int bw = 0;
-    for (var l : labels) bw = Math.max(bw, font.width(l) + 16);
-    int bx = x0 + w - 12 - bw, by = y0 + 25;
-    g.nextStratum();
-    UiKit.part(g, s, UiKit.Part.TOOLTIP, bx - 5, by - 5, bw + 10, labels.length * 18 + 8);
-    hit(bx - 5, by - 5, bw + 10, labels.length * 18 + 8, () -> {});
-    for (int i = 0; i < labels.length; i++) {
-      int amount = i == 0 ? 100 : i == 1 ? 1000 : 0, y = by + i * 18;
-      boolean can = amount <= view.wallet();
-      UiKit.button(g, font, s, labels[i], bx, y, bw, 16, mx, my, can);
-      if (can) hit(bx, y, bw, 16, () -> {
-        sent = false;
-        ClientPacketDistributor.sendToServer(new Act(amount == 0 ? "deposit" : "withdraw", amount == 0 ? List.of() : List.of(new Line("buy", "", amount))));
-      });
-    }
   }
 
   /** The wallet as shown: after a deal it counts towards the new sum. */
@@ -512,16 +484,17 @@ final class ShopScreen extends Screen {
 
   private void filters(GuiGraphicsExtractor g, Skin s, int mx, int my) {
     int y = y0 + 72;
+    // nine buttons must leave room for the source switch at the narrowest window
+    int pitch = gridW >= 230 ? 18 : 16;
     for (int i = 0; i < CATEGORY.length; i++) {
-      int x = gridX + i * 18;
-      boolean on = category == i, over = UiKit.inside(mx, my, x, y, 17, 16);
-      if (on || over) g.fill(x, y, x + 17, y + 16, Skin.alpha(s.metalLight(), on ? 0x2a : 0x14));
-      if (on) g.fill(x, y + 15, x + 17, y + 16, s.accent());
-      if (CATEGORY_ICON[i] == null) {
-        for (int dx = 4; dx <= 9; dx += 5) for (int dy = 3; dy <= 8; dy += 5) g.fill(x + dx, y + dy, x + dx + 4, y + dy + 4, on || over ? s.bright() : s.muted());
-      } else icon(g, new ItemStack(Market.item(CATEGORY_ICON[i])), x + 2, y + 1, 13);
+      int x = gridX + i * pitch;
+      boolean on = category == i, over = UiKit.inside(mx, my, x, y, pitch - 1, 16);
+      if (on || over) g.fill(x, y, x + pitch - 1, y + 16, Skin.alpha(s.metalLight(), on ? 0x2a : 0x14));
+      if (on) g.fill(x, y + 15, x + pitch - 1, y + 16, s.accent());
+      var icon = Identifier.fromNamespaceAndPath("noctis", "textures/gui/trade/" + CATEGORY_ICON[i] + ".png");
+      g.blit(RenderPipelines.GUI_TEXTURED, icon, x + (pitch - 13) / 2, y + 1, 0, 0, 12, 12, 12, 12, on || over ? 0xffffffff : 0xffa8a0a4);
       int c = i;
-      hit(x, y, 17, 16, () -> {
+      hit(x, y, pitch - 1, 16, () -> {
         category = c;
         scroll = 0;
         selected = -1;
@@ -530,8 +503,9 @@ final class ShopScreen extends Screen {
     }
     var list = sources();
     if (list.size() < 2) return;
-    int left = gridX + CATEGORY.length * 18 + 3, right = gridX + gridW;
+    int left = gridX + CATEGORY.length * pitch + 3, right = gridX + gridW;
     String label = sourceName(source()) + " >";
+    if (font.width(label) + 10 > right - left) label = ">>";
     int bw = Math.min(right - left, font.width(label) + 10);
     UiKit.button(g, font, s, label, right - bw, y + 1, bw, 14, mx, my, true);
     hit(right - bw, y + 1, bw, 14, this::nextSource);

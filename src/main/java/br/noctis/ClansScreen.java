@@ -194,9 +194,11 @@ final class ClansScreen extends Screen {
       String name = names()[f];
       String initial = initials[f];
       g.centeredText(font, Component.literal(initial), x + 2 + size / 2, y + (size - 8) / 2, c);
-      if (wide) {
-        g.text(font, UiKit.fit(font, name, rail - size - 16), x + size + 7, y + (size - 8) / 2, on ? skin.bright() : over ? TEXT : MUTED, false);
-      } else if (over) tip = List.of(Component.literal(name));
+      if (wide) g.text(font, UiKit.fit(font, name, rail - size - 16), x + size + 7, y + (size - 8) / 2, on ? skin.bright() : over ? TEXT : MUTED, false);
+      if (over) {
+        var trade = Component.literal(TC.s("Known for %s", TC.s(Market.KNOWN_FOR[f])));
+        tip = wide ? List.of(trade) : List.of(Component.literal(name), trade);
+      }
       int id = f;
       hits.add(new Hit(x - 2, y - 2, rail - 2, step, () -> {
         DialogueClient.sound("journal.page", .5f, 1);
