@@ -173,9 +173,9 @@ final class Denizens {
   static final String[] KILL = {"minecraft:zombie", "minecraft:skeleton", "minecraft:spider", "minecraft:creeper", "minecraft:witch", "minecraft:enderman", "minecraft:phantom", "minecraft:drowned"};
 
   /** What a kill quest asks for in a realm: the Limiar's spirits and strays, Gehena's fiends, the Overworld's common monsters. */
-  static String quarry(String realm, RandomSource r) {
-    var kinds = realm.equals("gehena") ? Fiends.gehenaQuestKinds() : realm.equals("limiar") ? Fiends.limiarQuestKinds() : null;
-    return kinds == null ? KILL[r.nextInt(KILL.length)] : "noctis:" + kinds[r.nextInt(kinds.length)].id();
+  static String quarry(net.minecraft.server.MinecraftServer s, String realm, RandomSource r) {
+    var kinds = realm.equals("gehena") || realm.equals("limiar") ? Hunt.quarry(s, realm) : null;
+    return kinds == null ? KILL[r.nextInt(KILL.length)] : "noctis:" + kinds.get(r.nextInt(kinds.size())).id();
   }
 
   /** What a gathering quest asks for in a realm: each realm asks for its own materials, so the Limiar's wolves never want Gehena's blood. */
@@ -201,7 +201,7 @@ final class Denizens {
     var f = FACTIONS[faction];
     return switch (type) {
       case 0 -> {
-        String mob = quarry(realm(l), r);
+        String mob = quarry(l.getServer(), realm(l), r);
         int n = 6 + r.nextInt(6) + rank * 2;
         yield new Quest(0, mob, n, "");
       }
@@ -237,6 +237,17 @@ final class Denizens {
     }
   }
 
+  /** Every contract is an open search: nothing is marked or summoned; this says where to look. */
+  static Component questWhere(net.minecraft.server.MinecraftServer s, int type, String target) {
+    var how = switch (type) {
+      case 0 -> target.startsWith("minecraft:") ? Hunt.vanilla(target) : Hunt.where(s, target);
+      case 1 -> T.tr("Their guards hold their towns and posts; any of them counts.");
+      case 2 -> Hunt.material(target);
+      default -> T.tr("It wakes in its lair, or answers its Trial at a ritual altar.");
+    };
+    return T.tr("Open search. %s", how);
+  }
+
   static Component questTitle(net.minecraft.nbt.CompoundTag q) {
     return questTitle(q.getIntOr("type", 0), q.getStringOr("target", ""), q.getIntOr("need", 1));
   }
@@ -269,6 +280,7 @@ final class Denizens {
       tag.putString("title", "");
       data(p).put(questKey(faction), tag);
       out.accept(T.tr("%s §7• Contract: §f%s§7. Return to any noble of %s.", T.col(f.color, d.getName()), questTitle(tag), f.title()));
+      out.accept(questWhere(p.level().getServer(), roll.type, roll.target));
       return;
     }
     int type = q.getIntOr("type", 0), need = q.getIntOr("need", 1), have = q.getIntOr("have", 0);
@@ -288,11 +300,13 @@ final class Denizens {
         have = need;
       } else {
         out.accept(T.tr("§7Contract: %s (%s / %s)", questTitle(q), count, need));
+        out.accept(questWhere(p.level().getServer(), type, q.getStringOr("target", "")));
         return;
       }
     }
     if (have < need) {
       out.accept(T.tr("§7Contract: %s (%s / %s)", questTitle(q), have, need));
+      out.accept(questWhere(p.level().getServer(), type, q.getStringOr("target", "")));
       return;
     }
     // Reward scales with the rank of the noble who issued it.

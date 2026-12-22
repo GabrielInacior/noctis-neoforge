@@ -275,7 +275,12 @@ final class Quest {
   }
 
   void param(String k, String v) {
-    if (params.containsKey(k) || params.size() < MAX_PARAMS) params.put(clip(k), clip(v));
+    if (params.containsKey(k) || params.size() < MAX_PARAMS) params.put(clip(k), clipParam(k, v));
+  }
+
+  /** The list of the foes of a siege wave is the one value longer than {@link #VALUE}: several ids of 36 characters. */
+  static String clipParam(String k, String v) {
+    return "foes".equals(k) && v != null ? v.length() > 800 ? v.substring(0, 800) : v : clip(v);
   }
 
   UUID paramId(String k) {
@@ -466,7 +471,7 @@ final class Quest {
     q.resolvedAt = l.length > 3 ? l[3] : 0;
     q.why = clip(t.getStringOr("why", ""));
     for (var x : t.getListOrEmpty("obj")) if (x instanceof CompoundTag c && q.objectives.size() < MAX_OBJECTIVES) q.objectives.add(Objective.load(c));
-    for (var x : t.getListOrEmpty("params")) if (x instanceof CompoundTag c && q.params.size() < MAX_PARAMS) q.params.put(clip(c.getStringOr("k", "")), clip(c.getStringOr("v", "")));
+    for (var x : t.getListOrEmpty("params")) if (x instanceof CompoundTag c && q.params.size() < MAX_PARAMS) q.params.put(clip(c.getStringOr("k", "")), clipParam(c.getStringOr("k", ""), c.getStringOr("v", "")));
     for (var s : readStrings(t, "choices", MAX_CHOICES)) q.choices.add(s);
     for (var s : readStrings(t, "flags", MAX_FLAGS)) q.flags.add(s);
     t.getCompound("plan").ifPresent(c -> q.plan = Plan.load(c));

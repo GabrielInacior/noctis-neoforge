@@ -186,6 +186,8 @@ final class Market extends SavedData {
     var context = SlotDisplayContext.fromLevel(server.overworld());
     for (var holder : server.getRecipeManager().getRecipes()) {
       var r = holder.value();
+      // a trim gives back the armour it was given; its display names one of them at random, which would price that one as free
+      if (r instanceof net.minecraft.world.item.crafting.SmithingTrimRecipe) continue;
       var displays = r.display();
       if (displays.isEmpty()) continue;
       var result = displays.getFirst().result().resolveForFirstStack(context);

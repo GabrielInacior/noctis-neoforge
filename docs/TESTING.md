@@ -1,5 +1,17 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Targeted quests and open searches (22/12/2026, branch wt/hunts)
+
+- **Implemented and passing, GameTest** (`HuntTest`, inside `pactos`): every quest template is driven to completion; an open cull summons and marks nothing and counts any kill; a nest raises nothing at acceptance, waits for night, rises once on arrival, keeps progress, gathers again and is cleared on abandon; every creature a cull may name spawns in some biome; a lost relic returns.
+- **Not observed:** nothing was seen in a client. Sites in real terrain (cliffs, forests, Gehena, the Limiar) were not inspected.
+- [ ] Take a nest: walk to the mark, see the smoke, check nothing pops into view; repeat looking straight at the camp from a hill.
+- [ ] A nest in the Overworld by day says they stir after dark; wait and see them.
+- [ ] Hunt and relic in Gehena and the Limiar: the site is reachable and something rises there.
+- [ ] Quit and reload with a pack alive; die near it; finish from far away.
+- [ ] Two players with nests at once.
+- [ ] The offer text and journal lines fit their panels in en_us and pt_br at scale 3.
+- [ ] Lantern vigil and the collectors on the road start at a sensible moment.
+
 ## Keys and menu flow (22/12/2026, branch wt/ui3)
 
 - **Automated:** `PactTest.menus` (the gate for every screen, pact and bloodline).
