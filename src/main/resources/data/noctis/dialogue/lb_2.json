@@ -1,0 +1,36 @@
+{
+ "id": "lb_2",
+ "nodes": {
+  "keep": {
+   "end": true,
+   "line": "noctis.dlg.lb_2.keep",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.lb_2.start",
+   "options": [
+    {
+     "do": [
+      "give:minecraft:gold_ingot*1",
+      "flag:lb_token"
+     ],
+     "go": "keep",
+     "text": "noctis.dlg.lb_2.start.o1"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "narrator",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "where:site:seraph_gate",
+  "faction:dawn",
+  "arc:2",
+  "thread:last_boat",
+  "needs:flag:lb_saved",
+  "needs:!flag:lb_token"
+ ]
+}

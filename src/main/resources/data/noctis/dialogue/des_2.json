@@ -1,0 +1,67 @@
+{
+ "id": "des_2",
+ "nodes": {
+  "boy": {
+   "end": true,
+   "line": "noctis.dlg.des_2.boy",
+   "speaker": "sabine"
+  },
+  "price": {
+   "line": "noctis.dlg.des_2.price",
+   "options": [
+    {
+     "do": [
+      "flag:des_delivered",
+      "esteem:penitent:+8"
+     ],
+     "go": "work",
+     "text": "noctis.dlg.des_2.price.o1"
+    }
+   ],
+   "speaker": "sabine"
+  },
+  "start": {
+   "line": "noctis.dlg.des_2.start",
+   "options": [
+    {
+     "do": [
+      "flag:des_delivered",
+      "esteem:penitent:+8"
+     ],
+     "go": "work",
+     "text": "noctis.dlg.des_2.start.o1"
+    },
+    {
+     "go": "price",
+     "text": "noctis.dlg.des_2.start.o2"
+    },
+    {
+     "do": [
+      "flag:des_delivered"
+     ],
+     "go": "boy",
+     "text": "noctis.dlg.des_2.start.o3"
+    }
+   ],
+   "speaker": "sabine"
+  },
+  "work": {
+   "end": true,
+   "line": "noctis.dlg.des_2.work",
+   "speaker": "sabine"
+  }
+ },
+ "speaker": "sabine",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "char:sabine",
+  "where:site:penitent_monastery",
+  "faction:penitent",
+  "arc:2",
+  "thread:deserters",
+  "needs:flag:des_hid",
+  "needs:quest:escort=COMPLETED"
+ ]
+}

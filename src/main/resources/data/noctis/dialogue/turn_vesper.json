@@ -1,0 +1,74 @@
+{
+ "id": "turn_vesper",
+ "nodes": {
+  "ally": {
+   "end": true,
+   "line": "noctis.dlg.turn_vesper.ally",
+   "speaker": "ottoline"
+  },
+  "debtor": {
+   "end": true,
+   "line": "noctis.dlg.turn_vesper.debtor",
+   "speaker": "ottoline"
+  },
+  "enemy": {
+   "end": true,
+   "line": "noctis.dlg.turn_vesper.enemy",
+   "speaker": "ottoline"
+  },
+  "start": {
+   "line": "noctis.dlg.turn_vesper.start",
+   "options": [
+    {
+     "do": [
+      "flag:turn_vesper_ally",
+      "esteem:vesper:+10"
+     ],
+     "go": "ally",
+     "if": [
+      "esteem>=25"
+     ],
+     "show": true,
+     "text": "noctis.dlg.turn_vesper.start.o1",
+     "why": "noctis.dlg.turn_vesper.start.o1.why"
+    },
+    {
+     "do": [
+      "flag:turn_vesper_debtor",
+      "esteem:vesper:-2"
+     ],
+     "go": "debtor",
+     "text": "noctis.dlg.turn_vesper.start.o2"
+    },
+    {
+     "do": [
+      "flag:turn_vesper_enemy",
+      "esteem:vesper:-18",
+      "grudge:+10",
+      "realm:vesper:dawn:-6"
+     ],
+     "go": "enemy",
+     "text": "noctis.dlg.turn_vesper.start.o3",
+     "weight": "major"
+    }
+   ],
+   "speaker": "ottoline"
+  }
+ },
+ "speaker": "ottoline",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "thread:turns",
+  "char:ottoline",
+  "where:town",
+  "faction:vesper",
+  "arc:9",
+  "needs:level>=35",
+  "needs:flag:w_register_read",
+  "needs:!flag:turn_vesper_ally",
+  "needs:!flag:turn_vesper_debtor",
+  "needs:!flag:turn_vesper_enemy"
+ ]
+}

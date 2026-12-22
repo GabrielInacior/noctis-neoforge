@@ -1,0 +1,54 @@
+{
+ "id": "bell_1",
+ "nodes": {
+  "books": {
+   "end": true,
+   "line": "noctis.dlg.bell_1.books",
+   "speaker": "gideon"
+  },
+  "seen": {
+   "line": "noctis.dlg.bell_1.seen",
+   "options": [
+    {
+     "go": "books",
+     "text": "noctis.dlg.bell_1.seen.o1"
+    }
+   ],
+   "speaker": "gideon"
+  },
+  "start": {
+   "line": "noctis.dlg.bell_1.start",
+   "options": [
+    {
+     "do": [
+      "flag:bell_heard"
+     ],
+     "go": "seen",
+     "text": "noctis.dlg.bell_1.start.o1"
+    },
+    {
+     "do": [
+      "flag:bell_heard"
+     ],
+     "go": "books",
+     "text": "noctis.dlg.bell_1.start.o2"
+    }
+   ],
+   "speaker": "gideon"
+  }
+ },
+ "speaker": "gideon",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "char:gideon",
+  "where:site:penitent_monastery",
+  "faction:penitent",
+  "arc:1",
+  "thread:bell",
+  "needs:level>=20",
+  "needs:!flag:bell_solved",
+  "needs:!flag:bell_wrong"
+ ]
+}

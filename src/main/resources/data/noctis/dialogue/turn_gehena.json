@@ -1,0 +1,74 @@
+{
+ "id": "turn_gehena",
+ "nodes": {
+  "banned": {
+   "end": true,
+   "line": "noctis.dlg.turn_gehena.banned",
+   "speaker": "tansy"
+  },
+  "court": {
+   "end": true,
+   "line": "noctis.dlg.turn_gehena.court",
+   "speaker": "tansy"
+  },
+  "start": {
+   "line": "noctis.dlg.turn_gehena.start",
+   "options": [
+    {
+     "do": [
+      "flag:turn_gehena_court",
+      "esteem:thorns:+10",
+      "esteem:pale:+10"
+     ],
+     "go": "court",
+     "if": [
+      "esteem>=25"
+     ],
+     "show": true,
+     "text": "noctis.dlg.turn_gehena.start.o1",
+     "why": "noctis.dlg.turn_gehena.start.o1.why"
+    },
+    {
+     "do": [
+      "flag:turn_gehena_tolerated"
+     ],
+     "go": "tolerated",
+     "text": "noctis.dlg.turn_gehena.start.o2"
+    },
+    {
+     "do": [
+      "flag:turn_gehena_banned",
+      "esteem:thorns:-15",
+      "esteem:pale:-15",
+      "realm:thorns:pale:+6"
+     ],
+     "go": "banned",
+     "text": "noctis.dlg.turn_gehena.start.o3",
+     "weight": "major"
+    }
+   ],
+   "speaker": "tansy"
+  },
+  "tolerated": {
+   "end": true,
+   "line": "noctis.dlg.turn_gehena.tolerated",
+   "speaker": "tansy"
+  }
+ },
+ "speaker": "tansy",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "thread:turns",
+  "char:tansy",
+  "where:realm:gehena",
+  "faction:thorns",
+  "arc:9",
+  "needs:level>=55",
+  "needs:flag:w_shard_gehena",
+  "needs:!flag:turn_gehena_court",
+  "needs:!flag:turn_gehena_tolerated",
+  "needs:!flag:turn_gehena_banned"
+ ]
+}

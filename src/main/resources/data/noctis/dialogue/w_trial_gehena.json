@@ -1,0 +1,84 @@
+{
+ "id": "w_trial_gehena",
+ "nodes": {
+  "enough": {
+   "end": true,
+   "line": "noctis.dlg.w_trial_gehena.enough",
+   "speaker": "tansy"
+  },
+  "excess": {
+   "end": true,
+   "line": "noctis.dlg.w_trial_gehena.excess",
+   "speaker": "tansy"
+  },
+  "lamp": {
+   "line": "noctis.dlg.w_trial_gehena.lamp",
+   "options": [
+    {
+     "do": [
+      "flag:w_enough_gehena",
+      "flag:w_shard_gehena",
+      "conscience:-2",
+      "flag:w_word_known"
+     ],
+     "go": "enough",
+     "text": "noctis.dlg.w_trial_gehena.lamp.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:w_excess_gehena",
+      "flag:w_shard_gehena",
+      "conscience:+2"
+     ],
+     "go": "excess",
+     "text": "noctis.dlg.w_trial_gehena.lamp.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "tansy"
+  },
+  "start": {
+   "line": "noctis.dlg.w_trial_gehena.start",
+   "options": [
+    {
+     "do": [
+      "flag:w_enough_gehena",
+      "flag:w_shard_gehena",
+      "conscience:-2"
+     ],
+     "go": "enough",
+     "text": "noctis.dlg.w_trial_gehena.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:w_excess_gehena",
+      "flag:w_shard_gehena",
+      "conscience:+2"
+     ],
+     "go": "excess",
+     "text": "noctis.dlg.w_trial_gehena.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "lamp",
+     "text": "noctis.dlg.w_trial_gehena.start.o3"
+    }
+   ],
+   "speaker": "tansy"
+  }
+ },
+ "speaker": "tansy",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "where:realm:gehena",
+  "arc:1",
+  "thread:witness_road",
+  "needs:flag:w_lamp_given",
+  "needs:!flag:w_shard_gehena",
+  "needs:level>=55"
+ ]
+}

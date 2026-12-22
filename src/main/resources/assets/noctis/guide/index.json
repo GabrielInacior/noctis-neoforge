@@ -375,6 +375,7 @@
      "title": "The Story of Noctis, Explained",
      "summary": "A plain-language map of the whole story: who made the pacts, why they are failing, what you are meant to do and where each piece shows up in play.",
      "see": [
+      "lore_acts",
       "lore_compact",
       "lore_hall",
       "lore_words"
@@ -523,6 +524,41 @@
       "nemesis_overview",
       "lore_hall",
       "elders"
+     ]
+    },
+    {
+     "id": "lore_acts",
+     "icon": "grimorio",
+     "title": "The Story in Six Acts",
+     "summary": "The shape of the campaign, where each act starts, and where your choices are written down.",
+     "see": [
+      "lore_overview",
+      "lore_threads",
+      "lore_hall"
+     ]
+    },
+    {
+     "id": "lore_threads",
+     "icon": "codex_vesper",
+     "title": "Threads and What They Change",
+     "summary": "Each storyline of the campaign, its first place, and what your choice changes in the world afterwards.",
+     "unlock": 20,
+     "see": [
+      "lore_acts",
+      "lore_fourteenth",
+      "nemesis_overview"
+     ]
+    },
+    {
+     "id": "lore_fourteenth",
+     "icon": "seraph_feather",
+     "title": "The Fourteenth Chair, and the Five Endings",
+     "summary": "What the Compact never told its heirs, and how the story can end.",
+     "unlock": 70,
+     "see": [
+      "lore_seraph",
+      "lore_threads",
+      "lore_cracking"
      ]
     },
     {

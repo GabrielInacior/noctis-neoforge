@@ -366,3 +366,81 @@ Uma tampa está solta. Não é nossa. Achei há dois invernos, uma tampa simples
 AS PROTEÇÕES são renovadas a cada equinócio, giz e sal na soleira da escada da cripta. Eu as traço. O giz some até de manhã, e me dizem que significa que funcionaram, e gostaria de acreditar.
 ---
 Se precisar descer, diga sua hora em voz alta, e deixe-a lá.
+
+=== candles  [store]
+title: The Candle Ledger | O Registro de Velas
+author: Brother Osric, bursar | Irmão Osric, tesoureiro
+[en]
+THE CANDLE LEDGER
+Bought, burned, and the ends that are given away
+---
+Osric, bursar. Tapers bought: twelve a week. Tapers burned in choir: twelve. The ends go in the box by the stair, and the box is emptied on Sunday.
+---
+Since the feast of Saint Aldis the box has been emptied on Thursday, and the ends are fewer than the tapers. I have not yet decided whether to be troubled.
+---
+Brother Gideon asks what I do with the ends. I give them to the poor. That is the answer I wrote. The truth is that the novice Piers asked me for them, in the second week of the winter, and I did not like to refuse a boy who asked so quietly.
+---
+He lights them in the belfry. I know because I have a key and a poor sense of discretion. I did not climb the stair. A bell is only a very loud candle.
+[pt]
+O REGISTRO DE VELAS
+Compradas, queimadas, e os tocos que se dão
+---
+Osric, tesoureiro. Velas compradas: doze por semana. Velas queimadas no coro: doze. Os tocos vão para a caixa junto à escada, e a caixa é esvaziada no domingo.
+---
+Desde a festa de Santa Aldis a caixa é esvaziada na quinta, e os tocos são menos que as velas. Ainda não decidi se me preocupo.
+---
+O Irmão Gideon pergunta o que faço com os tocos. Dou aos pobres. Foi a resposta que escrevi. A verdade é que o noviço Piers me pediu, na segunda semana do inverno, e não gostei de recusar a um menino que pediu tão baixinho.
+---
+Ele os acende no campanário. Sei porque tenho uma chave e pouca discrição. Não subi a escada. Um sino é só uma vela muito alta.
+
+=== visitors  [hall]
+title: The Visitors' Book | O Livro de Visitas
+author: Brother Cuthbert, guest-master | Irmão Cuthbert, hospedeiro
+[en]
+THE VISITORS' BOOK
+Names written at the gate, with the hour
+---
+A column for the name, a column for the hour, a column for the road they took. The guest-hall keeps it for the abbess, who reads it on Fridays with a pen in her hand and a sandwich in the other.
+---
+Third hour, mother of Novice Piers. Written very large, in a hand that has not yet learned to join its letters. Road: the winter infirmary. The ink has been pressed hard enough to go through.
+---
+Third hour, mother of Novice Piers. Same hand. Road: the stair. Third hour again, the next night. Third hour again.
+---
+Under it, in the bursar's writing, small: I think he does not know she is dead. I think he knows and has no other way to write the rest. I did not blot it.
+[pt]
+O LIVRO DE VISITAS
+Nomes escritos no portão, com a hora
+---
+Uma coluna para o nome, uma para a hora, uma para o caminho que tomaram. A hospedaria o guarda para a abadessa, que o lê às sextas com uma pena numa mão e um sanduíche na outra.
+---
+Terceira hora, mãe do Noviço Piers. Escrito bem grande, numa letra que ainda não aprendeu a ligar as letras. Caminho: a enfermaria de inverno. A tinta foi pressionada a ponto de atravessar.
+---
+Terceira hora, mãe do Noviço Piers. Mesma letra. Caminho: a escada. Terceira hora de novo, na noite seguinte. Terceira hora de novo.
+---
+Embaixo, na letra do tesoureiro, pequeno: Acho que ele não sabe que ela morreu. Acho que sabe e não tem outro modo de escrever o resto. Não borrei.
+
+=== founder  [study]
+title: The Founder's Diary | O Diário do Fundador
+author: Brother Aldis | Irmão Aldis
+[en]
+THE FOUNDER'S DIARY
+Three leaves that outlived the founder
+---
+Aldis, founder, in the ninth year. The great bell is rung for the dead of the house, by whoever has lost someone, at the hour they went. There is no other rule. I have never needed one.
+---
+The rope is never to be tied up. A bell that cannot be rung by the grieving is a bell that has stopped being a bell. Tie it, and you will have a very handsome piece of bronze.
+---
+I have been asked whether the dead hear it. I say that I do not know, and that I have rung it for my brother every year at the hour he went, and that I have never been the worse for the asking.
+---
+If a child rings it, let him ring. The bell was built for just that: for the one who has not yet learned how to be quiet about it.
+[pt]
+O DIÁRIO DO FUNDADOR
+Três folhas que sobreviveram ao fundador
+---
+Aldis, fundador, no nono ano. O sino grande é tocado pelos mortos da casa, por quem perdeu alguém, na hora em que foram. Não há outra regra. Nunca precisei de outra.
+---
+A corda jamais deve ser amarrada. Um sino que não pode ser tocado pelos enlutados deixou de ser sino. Amarre-o, e terá uma peça de bronze muito bonita.
+---
+Perguntaram-me se os mortos ouvem. Digo que não sei, e que o toquei por meu irmão todo ano na hora em que ele foi, e que nunca me fez mal ter perguntado.
+---
+Se uma criança o tocar, deixe tocar. O sino foi feito para isso: para quem ainda não aprendeu a ficar quieto com isso.

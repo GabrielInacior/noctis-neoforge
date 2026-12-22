@@ -1,0 +1,78 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "In short"
+  },
+  {
+   "t": "p",
+   "text": "The campaign has six acts. You do not pick them from a menu: each begins when you reach a place or a person, and the Journal keeps a chapter for every thread you have begun (the Compact tab). A thread shows what you have done, and the single step in front of you."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Act",
+    "Where it starts",
+    "What it asks"
+   ],
+   "rows": [
+    [
+     "I. The Oath",
+     "The Hall of Oaths, then your House, Pack or Order",
+     "A Vow, and the rule of your own people"
+    ],
+    [
+     "II. The House",
+     "Towns of your faction; the first Tessera",
+     "Your pact's chain of choices, and a look through the glass"
+    ],
+    [
+     "III. The Witness",
+     "A lampwright, a manor, a hospice",
+     "An investigation, an infiltration, a night at a door"
+    ],
+    [
+     "IV. The Three Realms",
+     "The Overworld, the Limiar, Gehena",
+     "Three trials, a ferry at a gate, a bell, and every power deciding what you are to it"
+    ],
+    [
+     "V. The Cradle",
+     "Gehena and the Limiar",
+     "The rent of the Cradle, and the last crossing"
+    ],
+    [
+     "VI. The Fourteenth",
+     "The Hall, when the Corona is whole",
+     "The last testimony, the Vault, and five endings"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "How to follow it"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Open the Journal and read the Compact tab: each chapter is a thread, with steps marked done and the one in front of you.",
+    "Scenes find you when you are calm and near the right place. Walk into a settlement of the faction, or the structure named in the step.",
+    "Books on lecterns are clues. Read them: several steps are answered by what a monastery, a manor or a longhouse wrote down.",
+    "Nothing is lost by choosing. Every choice is kept, and the Chronicle you may take at the end is written from what you did."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "Spoilers: this page lists places and kinds of scenes, never what is said in them."
+  },
+  {
+   "t": "link",
+   "page": "lore_threads"
+  },
+  {
+   "t": "link",
+   "page": "lore_hall"
+  }
+ ]
+}

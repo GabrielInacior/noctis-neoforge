@@ -221,7 +221,7 @@ final class DialogueNet {
       int mn = Math.min(256, b.readVarInt());
       var made = new ArrayList<Made>();
       for (int i = 0; i < mn; i++) made.add(new Made(b.readLong(), b.readVarInt(), text(b), text(b)));
-      int chn = Math.min(16, b.readVarInt());
+      int chn = Math.min(48, b.readVarInt());
       var compact = new ArrayList<Chapter>();
       for (int i = 0; i < chn; i++) {
         int line = b.readVarInt(), how = b.readVarInt(), bond = b.readVarInt();

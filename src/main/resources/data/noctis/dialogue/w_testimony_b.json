@@ -1,0 +1,52 @@
+{
+ "id": "w_testimony_b",
+ "nodes": {
+  "go": {
+   "end": true,
+   "line": "noctis.dlg.w_testimony_b.go",
+   "speaker": "isbet"
+  },
+  "start": {
+   "line": "noctis.dlg.w_testimony_b.start",
+   "options": [
+    {
+     "go": "who",
+     "text": "noctis.dlg.w_testimony_b.start.o1"
+    },
+    {
+     "do": [
+      "flag:w_testimony_heard"
+     ],
+     "go": "go",
+     "text": "noctis.dlg.w_testimony_b.start.o2"
+    }
+   ],
+   "speaker": "isbet"
+  },
+  "who": {
+   "line": "noctis.dlg.w_testimony_b.who",
+   "options": [
+    {
+     "do": [
+      "flag:w_testimony_heard"
+     ],
+     "go": "go",
+     "text": "noctis.dlg.w_testimony_b.who.o1"
+    }
+   ],
+   "speaker": "isbet"
+  }
+ },
+ "speaker": "isbet",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "where:hall",
+  "wired:story",
+  "char:isbet",
+  "arc:1",
+  "thread:door",
+  "needs:flag:story_corona",
+  "needs:!flag:w_name_true"
+ ]
+}

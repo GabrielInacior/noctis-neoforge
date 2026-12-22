@@ -1,4 +1,4 @@
-@page lore_overview | cat=lore | icon=grimorio | see=lore_compact,lore_hall,lore_words
+@page lore_overview | cat=lore | icon=grimorio | see=lore_acts,lore_compact,lore_hall,lore_words
 title: The Story of Noctis, Explained ¦ A história de Noctis, explicada
 summary: A plain-language map of the whole story: who made the pacts, why they are failing, what you are meant to do and where each piece shows up in play. ¦ Um mapa em linguagem direta de toda a história: quem criou os pactos, por que eles estão falhando, o que você deve fazer e onde cada peça aparece no jogo.
 This chapter explains the story. It does not tell it: the in-world voices (letters, notices, rule books, sermons) are found in the books on lecterns and in chests all over the world, and the characters speak for themselves in dialogue. Here you get the facts those voices assume you already know. ¦ Este capítulo explica a história. Ele não a conta: as vozes do mundo (cartas, avisos, regras, sermões) estão nos livros em estantes e baús espalhados pelo mundo, e os personagens falam por si nos diálogos. Aqui você encontra os fatos que essas vozes supõem que você já conhece.
@@ -17,6 +17,7 @@ R| The Firsts ¦ Os Primeiros | The three Sovereigns at Blood Level 28 ¦ Os tr�
 R| The Exiles ¦ Os Exilados | The bosses of the Nether and the End ¦ Os chefes do Nether e do End | [[lore_exiles|The Exiles]] ¦ [[lore_exiles|Os Exilados]]
 R| The Mother Houses ¦ As Casas-Mãe | The three starting factions ¦ As três facções iniciais | [[lore_houses|The Mother Houses]] ¦ [[lore_houses|As Casas-Mãe]]
 R| Gehena ¦ Gehena | The late-game dimension and its courts ¦ A dimensão do fim do jogo e suas cortes | [[lore_gehena_courts|The Courts of Gehena]] ¦ [[lore_gehena_courts|As Cortes de Gehena]]
+R| The campaign ¦ A campanha | Six acts, a Journal chapter for each thread, and five endings ¦ Seis atos, um capítulo no Diário para cada fio e cinco finais | [[lore_acts|The Story in Six Acts]] ¦ [[lore_acts|A História em Seis Atos]]
 R| The Nemeses ¦ Os Nêmesis | The named enemies between you and each Elder ¦ Os inimigos nomeados entre você e cada Ancião | [[lore_cracking|The Cracking]] ¦ [[lore_cracking|A Rachadura]]
 !tip Spoilers: this chapter names every Elder and what they ask for. It never reveals the secrets an Elder tells you in dialogue, and the last page unlocks at Blood Level 55. ¦ Spoilers: este capítulo cita todos os Anciãos e o que pedem. Ele nunca revela os segredos que um Ancião conta no diálogo, e a última página abre no Nível de Sangue 55.
 index: lore
@@ -241,6 +242,63 @@ No road is the right one. The Hall and the clans remember how each Tessera was w
 !tip Elders you can reach only through a lodge (the wanderers) have no chart to break, so they are won by talking, by deed or by a fight at their Seat. ¦ Anciãos que só se alcançam por um abrigo (os errantes) não têm quadro para quebrar, então são conquistados por conversa, por feito ou por uma luta na Sede.
 link: nemesis_overview
 link: lore_hall
+
+@page lore_acts | cat=lore | icon=grimorio | see=lore_overview,lore_threads,lore_hall
+title: The Story in Six Acts ¦ A História em Seis Atos
+summary: The shape of the campaign, where each act starts, and where your choices are written down. ¦ A forma da campanha, onde cada ato começa e onde suas escolhas ficam anotadas.
+# In short ¦ Em resumo
+The campaign has six acts. You do not pick them from a menu: each begins when you reach a place or a person, and the Journal keeps a chapter for every thread you have begun (the Compact tab). A thread shows what you have done, and the single step in front of you. ¦ A campanha tem seis atos. Você não os escolhe num menu: cada um começa quando você chega a um lugar ou a uma pessoa, e o Diário guarda um capítulo para cada fio que você começou (na aba Compact). Um fio mostra o que você fez e o único passo à sua frente.
+T| Act ¦ Ato | Where it starts ¦ Onde começa | What it asks ¦ O que pede
+R| I. The Oath ¦ I. O Juramento | The Hall of Oaths, then your House, Pack or Order ¦ O Salão dos Juramentos, depois sua Casa, Matilha ou Ordem | A Vow, and the rule of your own people ¦ Um Voto, e a regra do seu próprio povo
+R| II. The House ¦ II. A Casa | Towns of your faction; the first Tessera ¦ Cidades da sua facção; a primeira Tessera | Your pact's chain of choices, and a look through the glass ¦ A cadeia de escolhas do seu pacto, e um olhar através do vidro
+R| III. The Witness ¦ III. A Testemunha | A lampwright, a manor, a hospice ¦ Um lampista, um solar, um hospício | An investigation, an infiltration, a night at a door ¦ Uma investigação, uma infiltração, uma noite numa porta
+R| IV. The Three Realms ¦ IV. Os Três Reinos | The Overworld, the Limiar, Gehena ¦ O Mundo, o Limiar, Gehena | Three trials, a ferry at a gate, a bell, and every power deciding what you are to it ¦ Três provas, uma balsa num portão, um sino, e cada poder decidindo o que você é para ele
+R| V. The Cradle ¦ V. O Berço | Gehena and the Limiar ¦ Gehena e o Limiar | The rent of the Cradle, and the last crossing ¦ O aluguel do Berço, e a última travessia
+R| VI. The Fourteenth ¦ VI. A Décima Quarta | The Hall, when the Corona is whole ¦ O Salão, quando a Corona está inteira | The last testimony, the Vault, and five endings ¦ O último testemunho, o Cofre, e cinco finais
+# How to follow it ¦ Como seguir
+- Open the Journal and read the Compact tab: each chapter is a thread, with steps marked done and the one in front of you. ¦ Abra o Diário e leia a aba Compact: cada capítulo é um fio, com os passos concluídos marcados e o que está à sua frente.
+- Scenes find you when you are calm and near the right place. Walk into a settlement of the faction, or the structure named in the step. ¦ As cenas encontram você quando está calmo e perto do lugar certo. Entre num povoado da facção, ou na estrutura citada no passo.
+- Books on lecterns are clues. Read them: several steps are answered by what a monastery, a manor or a longhouse wrote down. ¦ Livros em estantes são pistas. Leia: vários passos são respondidos pelo que um mosteiro, um solar ou um salão comprido escreveu.
+- Nothing is lost by choosing. Every choice is kept, and the Chronicle you may take at the end is written from what you did. ¦ Nada se perde ao escolher. Toda escolha é guardada, e a Crônica que você pode pegar no fim é escrita a partir do que você fez.
+!tip Spoilers: this page lists places and kinds of scenes, never what is said in them. ¦ Spoilers: esta página lista lugares e tipos de cena, nunca o que é dito nelas.
+link: lore_threads
+link: lore_hall
+
+@page lore_threads | cat=lore | icon=codex_vesper | unlock=20 | see=lore_acts,lore_fourteenth,nemesis_overview
+title: Threads and What They Change ¦ Fios e o que eles mudam
+summary: Each storyline of the campaign, its first place, and what your choice changes in the world afterwards. ¦ Cada enredo da campanha, seu primeiro lugar, e o que sua escolha muda no mundo depois.
+# In short ¦ Em resumo
+Every thread ends in a flag that something else reads: a shop, a faction, a rumour, a scene, or the Chronicle. Nothing here is decoration. ¦ Todo fio termina num sinal que outra coisa lê: uma loja, uma facção, um rumor, uma cena ou a Crônica. Nada aqui é decoração.
+T| Thread ¦ Fio | Starts ¦ Começa | What it changes ¦ O que muda
+R| A Name in the Roll ¦ Um Nome no Rol | The Hall of Oaths ¦ O Salão dos Juramentos | Your Vow is written in the Chronicle ¦ O seu Voto é escrito na Crônica
+R| The Quiet Rule, the Law of the Hunt, the Silver Rule ¦ A Regra Quieta, a Lei da Caça, a Regra de Prata | Your House, Pack or Order ¦ Sua Casa, Matilha ou Ordem | Esteem with your people, a rival or a friend alive or dead, the ending of your pact's chain ¦ Estima do seu povo, um rival ou amigo vivo ou morto, o final da cadeia do seu pacto
+R| A Pane of Glass ¦ Uma Lâmina de Vidro | The first Tessera ¦ A primeira Tessera | Whether you carry the true name or a thin copy ¦ Se você carrega o nome verdadeiro ou uma cópia fraca
+R| The Register of Lamps ¦ O Registro de Lampiões | Vesper Manor ¦ O Solar Vesper | Esteem and grudge with House Vesper; how much Dawn and Vesper trust each other ¦ Estima e rancor com a Casa Vesper; quanto a Aurora e a Vesper confiam entre si
+R| A Lantern for Each ¦ Uma Lanterna para Cada Um | Lantern Hospice ¦ Hospício da Lanterna | Esteem with the Dawn Order, and a lantern lit in your name ¦ Estima com a Ordem da Aurora, e uma lanterna acesa em seu nome
+R| Four Men, One Road ¦ Quatro Homens, Uma Estrada | Dawn Bastion ¦ Bastião da Aurora | Dawn and the Penitents are friends or enemies afterwards ¦ Aurora e Penitentes são amigos ou inimigos depois
+R| The Last Boat ¦ A Última Balsa | Seraph Gate ¦ Portão Seráfico | Loss either way: your standing with the Order, or your conscience ¦ Perda nos dois casos: sua posição na Ordem, ou sua consciência
+R| The Bell That Rings Itself ¦ O Sino que Toca Sozinho | Penitent Monastery ¦ Mosteiro dos Penitentes | Esteem with the Penitents; one of two quiet endings ¦ Estima dos Penitentes; um de dois finais silenciosos
+R| The Three Flames ¦ As Três Chamas | Hospice, Limiar, Gehena ¦ Hospício, Limiar, Gehena | How many times you said enough, which the last testimony reads ¦ Quantas vezes você disse basta, o que o último testemunho lê
+R| The Cradle's Rent ¦ O Aluguel do Berço | Gehena ¦ Gehena | How the Courts of Thorns and Pale regard each other ¦ Como a Corte de Espinhos e os Pálidos se veem
+R| Reckonings ¦ Ajustes de Contas | Every faction at once ¦ Todas as facções ao mesmo tempo | The relations between the realms, and whether a gate is open to you ¦ As relações entre os reinos, e se um portão está aberto para você
+!warn Some choices close a door for good: the confirmation says so before it is taken. ¦ Algumas escolhas fecham uma porta para sempre: a confirmação avisa antes de ser tomada.
+link: lore_acts
+
+@page lore_fourteenth | cat=lore | icon=seraph_feather | unlock=70 | see=lore_seraph,lore_threads,lore_cracking
+title: The Fourteenth Chair, and the Five Endings ¦ A Décima Quarta Cadeira e os Cinco Finais
+summary: What the Compact never told its heirs, and how the story can end. ¦ O que o Pacto nunca contou aos herdeiros, e como a história pode terminar.
+# In short ¦ Em resumo
+The Compact did not bind the three curses. It lent them, a night at a time, to a mortal who remembered for the thirteen what the curses made them do, so each of them could keep a mind. She was the fourteenth seat. One night she rose to answer a knock at the door and did not come back. The Cracking is the remembering returning to its owners. ¦ O Pacto não prendeu as três maldições. Emprestou-as, uma noite de cada vez, a uma mortal que lembrava pelos treze o que as maldições os faziam fazer, para que cada um pudesse manter uma mente. Ela era o décimo quarto assento. Numa noite se levantou para atender uma batida na porta e não voltou. O Rachar é a lembrança voltando aos seus donos.
+T| Ending ¦ Final | What you did ¦ O que você fez | What the Hall says ¦ O que o Salão diz
+R| The Tyrant ¦ O Tirano | Sat in the chair with most Tesserae broken in siege ¦ Sentou na cadeira com a maioria das Tesserae quebradas em cerco | A ruler obeyed in everything and told nothing ¦ Um governante obedecido em tudo e a quem nada contam
+R| The Hidden Hand ¦ A Mão Oculta | Sat in the chair with most Tesserae lifted in the dark ¦ Sentou na cadeira com a maioria das Tesserae levadas no escuro | A ruler nobody sees, accurate and unseen ¦ Um governante que ninguém vê, exato e invisível
+R| The Concord ¦ A Concórdia | Sat in the chair with most Tesserae given freely ¦ Sentou na cadeira com a maioria das Tesserae dadas livremente | The thirteen houses send soup, not heralds ¦ As treze casas mandam sopa, não arautos
+R| The Unbound Night ¦ A Noite Solta | Left the chair empty ¦ Deixou a cadeira vazia | The Compact undone; the thirteen remember ¦ O Pacto desfeito; os treze se lembram
+R| The Long Sleep ¦ O Longo Sono | Covered the chair ¦ Cobriu a cadeira | The thirteen sleep, and somebody keeps the wick ¦ Os treze dormem, e alguém cuida do pavio
+# The Chronicle ¦ A Crônica
+After any ending a scene offers the Chronicle of your reign: a written book told from what the game stored. Its sentences are your choices, in the order of the Houses, with the Elders' fates and the number of times you said enough. ¦ Depois de qualquer final, uma cena oferece a Crônica do seu reinado: um livro escrito a partir do que o jogo guardou. Suas frases são suas escolhas, na ordem das Casas, com o destino dos Anciões e o número de vezes que você disse basta.
+!lore Spoilers: this page tells the secret of the Compact. ¦ Spoilers: esta página conta o segredo do Pacto.
+link: lore_seraph
 
 @page lore_seraph | cat=lore | icon=seraph_feather | unlock=55 | see=seraph,kings,gehena_world
 title: The Fourteenth Seat and the Hollow Seraph ¦ O Décimo Quarto Assento e o Serafim Oco

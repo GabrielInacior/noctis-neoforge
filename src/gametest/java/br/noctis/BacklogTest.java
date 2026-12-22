@@ -428,7 +428,7 @@ final class BacklogTest {
       var who = SceneTalk.haunter(sc);
       check(sc.has("trigger:enter_place") && !SceneTalk.HAUNTS.getOrDefault(who, java.util.List.of()).isEmpty() && SceneTalk.FACES.containsKey(who), sc.id() + " belongs to a haunter with places and a face (" + who + ")");
     }
-    check(claimed == 11, "Eleven place scenes are wired to the Limiar's wandering: " + claimed);
+    check(claimed == 13, "Thirteen place scenes are wired to the Limiar's wandering (eleven meetings plus the story's ferryman_4 and ferryman_5): " + claimed);
     // lingering opens the earliest meeting of the biome once the player has been still for long enough, and then rests for the whole of BETWEEN
     var q = player(test, 1);
     SceneTalk.reachableOverride = true;

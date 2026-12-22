@@ -1,0 +1,165 @@
+{
+ "id": "w_testimony_a",
+ "nodes": {
+  "ask": {
+   "line": "noctis.dlg.w_testimony_a.ask",
+   "options": [
+    {
+     "do": [
+      "flag:w_stance_reign",
+      "flag:w_testimony_heard"
+     ],
+     "go": "reign",
+     "text": "noctis.dlg.w_testimony_a.ask.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:w_stance_release",
+      "flag:w_testimony_heard"
+     ],
+     "go": "release",
+     "text": "noctis.dlg.w_testimony_a.ask.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:w_stance_mend",
+      "flag:w_testimony_heard"
+     ],
+     "go": "mend",
+     "text": "noctis.dlg.w_testimony_a.ask.o3",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:w_stance_teach",
+      "flag:w_testimony_heard"
+     ],
+     "go": "teach",
+     "if": [
+      "flag:story_enough_2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.w_testimony_a.ask.o4",
+     "weight": "major",
+     "why": "noctis.dlg.w_testimony_a.ask.o4.why"
+    }
+   ],
+   "speaker": "isbet"
+  },
+  "asked": {
+   "line": "noctis.dlg.w_testimony_a.asked",
+   "options": [
+    {
+     "go": "curses",
+     "text": "noctis.dlg.w_testimony_a.asked.o1"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.w_testimony_a.asked.o2"
+    }
+   ],
+   "speaker": "isbet"
+  },
+  "curses": {
+   "line": "noctis.dlg.w_testimony_a.curses",
+   "options": [
+    {
+     "go": "why",
+     "text": "noctis.dlg.w_testimony_a.curses.o1"
+    }
+   ],
+   "speaker": "isbet"
+  },
+  "mend": {
+   "end": true,
+   "line": "noctis.dlg.w_testimony_a.mend",
+   "speaker": "isbet"
+  },
+  "now": {
+   "line": "noctis.dlg.w_testimony_a.now",
+   "options": [
+    {
+     "go": "ask",
+     "text": "noctis.dlg.w_testimony_a.now.o1"
+    }
+   ],
+   "speaker": "isbet"
+  },
+  "reign": {
+   "end": true,
+   "line": "noctis.dlg.w_testimony_a.reign",
+   "speaker": "isbet"
+  },
+  "release": {
+   "end": true,
+   "line": "noctis.dlg.w_testimony_a.release",
+   "speaker": "isbet"
+  },
+  "start": {
+   "line": "noctis.dlg.w_testimony_a.start",
+   "options": [
+    {
+     "go": "asked",
+     "text": "noctis.dlg.w_testimony_a.start.o1"
+    },
+    {
+     "go": "why",
+     "text": "noctis.dlg.w_testimony_a.start.o2"
+    },
+    {
+     "go": "word",
+     "if": [
+      "flag:w_word_known"
+     ],
+     "show": true,
+     "text": "noctis.dlg.w_testimony_a.start.o3",
+     "why": "noctis.dlg.w_testimony_a.start.o3.why"
+    }
+   ],
+   "speaker": "isbet"
+  },
+  "teach": {
+   "end": true,
+   "line": "noctis.dlg.w_testimony_a.teach",
+   "speaker": "isbet"
+  },
+  "why": {
+   "line": "noctis.dlg.w_testimony_a.why",
+   "options": [
+    {
+     "go": "ask",
+     "text": "noctis.dlg.w_testimony_a.why.o1"
+    },
+    {
+     "go": "now",
+     "text": "noctis.dlg.w_testimony_a.why.o2"
+    }
+   ],
+   "speaker": "isbet"
+  },
+  "word": {
+   "line": "noctis.dlg.w_testimony_a.word",
+   "options": [
+    {
+     "go": "why",
+     "text": "noctis.dlg.w_testimony_a.word.o1"
+    }
+   ],
+   "speaker": "isbet"
+  }
+ },
+ "speaker": "isbet",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "where:hall",
+  "wired:story",
+  "char:isbet",
+  "arc:1",
+  "thread:door",
+  "needs:flag:story_corona",
+  "needs:flag:w_name_true"
+ ]
+}

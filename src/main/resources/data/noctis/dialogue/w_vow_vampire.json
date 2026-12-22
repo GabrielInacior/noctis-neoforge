@@ -1,0 +1,70 @@
+{
+ "id": "w_vow_vampire",
+ "nodes": {
+  "endure": {
+   "end": true,
+   "line": "noctis.dlg.w_vow_vampire.endure"
+  },
+  "forget": {
+   "end": true,
+   "line": "noctis.dlg.w_vow_vampire.forget"
+  },
+  "later": {
+   "end": true,
+   "line": "noctis.dlg.w_vow_vampire.later"
+  },
+  "remember": {
+   "end": true,
+   "line": "noctis.dlg.w_vow_vampire.remember"
+  },
+  "start": {
+   "line": "noctis.dlg.w_vow_vampire.start",
+   "options": [
+    {
+     "do": [
+      "flag:vow_remember",
+      "conscience:-1"
+     ],
+     "go": "remember",
+     "text": "noctis.dlg.w_vow_vampire.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:vow_endure"
+     ],
+     "go": "endure",
+     "text": "noctis.dlg.w_vow_vampire.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:vow_forget",
+      "conscience:+1"
+     ],
+     "go": "forget",
+     "text": "noctis.dlg.w_vow_vampire.start.o3",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:vow_deferred"
+     ],
+     "go": "later",
+     "text": "noctis.dlg.w_vow_vampire.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "echo",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "where:hall",
+  "wired:story",
+  "arc:1",
+  "thread:first_light",
+  "needs:pact:vampire",
+  "needs:flag:story_sworn"
+ ]
+}

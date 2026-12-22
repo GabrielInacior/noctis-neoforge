@@ -1,0 +1,53 @@
+{
+ "id": "ferryman_4",
+ "nodes": {
+  "later": {
+   "end": true,
+   "line": "noctis.dlg.ferryman_4.later",
+   "speaker": "ferryman"
+  },
+  "start": {
+   "line": "noctis.dlg.ferryman_4.start",
+   "options": [
+    {
+     "do": [
+      "flag:ferryman_released",
+      "conscience:-2"
+     ],
+     "go": "word",
+     "if": [
+      "flag:w_testimony_heard"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ferryman_4.start.o1",
+     "weight": "major",
+     "why": "noctis.dlg.ferryman_4.start.o1.why"
+    },
+    {
+     "do": [
+      "flag:ferryman_kept"
+     ],
+     "go": "later",
+     "text": "noctis.dlg.ferryman_4.start.o2"
+    }
+   ],
+   "speaker": "ferryman"
+  },
+  "word": {
+   "end": true,
+   "line": "noctis.dlg.ferryman_4.word",
+   "speaker": "ferryman"
+  }
+ },
+ "speaker": "ferryman",
+ "tags": [
+  "kind:limiar",
+  "trigger:enter_place",
+  "wired:place",
+  "char:ferryman",
+  "arc:4",
+  "needs:flag:seen_ferryman_3",
+  "needs:flag:w_name_true",
+  "needs:!flag:ferryman_released"
+ ]
+}

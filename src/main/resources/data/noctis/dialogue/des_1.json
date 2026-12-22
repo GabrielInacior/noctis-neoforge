@@ -1,0 +1,69 @@
+{
+ "id": "des_1",
+ "nodes": {
+  "away": {
+   "end": true,
+   "line": "noctis.dlg.des_1.away"
+  },
+  "carry": {
+   "end": true,
+   "line": "noctis.dlg.des_1.carry"
+  },
+  "report": {
+   "end": true,
+   "line": "noctis.dlg.des_1.report"
+  },
+  "start": {
+   "line": "noctis.dlg.des_1.start",
+   "options": [
+    {
+     "do": [
+      "quest.start:escort",
+      "flag:des_hid",
+      "esteem:dawn:-6",
+      "esteem:penitent:+6",
+      "realm:dawn:penitent:-3"
+     ],
+     "go": "carry",
+     "text": "noctis.dlg.des_1.start.o1",
+     "weight": "major"
+    },
+    {
+     "confirm": "noctis.dlg.des_1.start.o2.confirm",
+     "do": [
+      "flag:des_reported",
+      "esteem:dawn:+8",
+      "conscience:-2",
+      "grudge:+4"
+     ],
+     "go": "report",
+     "text": "noctis.dlg.des_1.start.o2",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:des_sent_away",
+      "conscience:-1"
+     ],
+     "go": "away",
+     "text": "noctis.dlg.des_1.start.o3"
+    }
+   ]
+  }
+ },
+ "speaker": "wilf",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "char:wilf",
+  "where:site:dawn_bastion",
+  "faction:dawn",
+  "arc:1",
+  "thread:deserters",
+  "needs:level>=18",
+  "needs:!flag:des_hid",
+  "needs:!flag:des_reported",
+  "needs:!flag:des_sent_away"
+ ]
+}

@@ -414,3 +414,33 @@ Quando chego ao lugar onde ele entraria, largo a harpa e derramo o chifre no ch�
 É o mais perto que chega de agradecer.
 
 Conselho às escaldas futuras: não cantem o monte de pedras. Não deixem que peçam. Se uma criança pedir, cantarolem. Cantarolar não é mentir. É a sombra da canção, e sombras podem cair onde canções não podem.
+
+=== tallypost  [hall]
+title: The Tally Post | O Poste de Contas
+author: Ingrun the Skald | Ingrun, a Escalda
+[en]
+THE TALLY POST
+What the post by the door has cut into it
+---
+Ingrun, skald. The longhouse keeps its debts on a post, one notch a year, and the oldest are black. Strangers ask what they mean. I tell them all, once, and they do not ask again.
+---
+THIRTEEN NOTCHES, tall, in a row, and one blank place between the sixth and the seventh. The old skalds said it was the Moot-in-the-Dark: thirteen who sat to bind the three curses, and a fourteenth who held the lamp.
+---
+The lamp had thirteen panes, one for each who sat. It is the only vessel I ever heard of with exactly as many windows as the room had chairs, and one chair more, which was hers.
+---
+The wolves were not at that table. We were told the curse would be held in glass. We kept the count the only way we know: by notching a post, and leaving a gap where the woman who held the light would be.
+---
+When the notches go black, we hum the gap. It is not a song. It is a place in the air where the song would go if anyone knew the end of it.
+[pt]
+O POSTE DE CONTAS
+O que o poste da porta tem entalhado
+---
+Ingrun, escalda. O salão comprido guarda as dívidas num poste, um entalhe por ano, e os mais velhos são pretos. Forasteiros perguntam o que significam. Conto tudo, uma vez, e não perguntam de novo.
+---
+TREZE ENTALHES, altos, em fila, e um lugar em branco entre o sexto e o sétimo. As velhas escaldas diziam que era a Assembleia-na-Escuridão: treze que se sentaram para prender as três maldições, e uma décima quarta que segurava a lamparina.
+---
+A lamparina tinha treze lâminas, uma para cada um que se sentava. É o único vaso de que ouvi falar com exatamente tantas janelas quanto a sala tinha cadeiras, e uma cadeira a mais, que era dela.
+---
+Os lobos não estavam naquela mesa. Disseram-nos que a maldição seria guardada em vidro. Mantivemos a conta do único jeito que sabemos: entalhando um poste, e deixando um vão onde a mulher que segurava a luz estaria.
+---
+Quando os entalhes escurecem, cantarolamos o vão. Não é canção. É um lugar no ar onde a canção iria, se alguém soubesse o fim dela.

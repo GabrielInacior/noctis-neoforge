@@ -1,0 +1,1258 @@
+{
+ "chronicle": [
+  {
+   "id": "chv_def",
+   "key": "noctis.story.chron.chv_def",
+   "section": "house",
+   "when": "flag:chv_defiant_first"
+  },
+  {
+   "id": "chv_grat",
+   "key": "noctis.story.chron.chv_grat",
+   "section": "house",
+   "when": "flag:chv_grateful_first"
+  },
+  {
+   "id": "chv_animal",
+   "key": "noctis.story.chron.chv_animal",
+   "section": "house",
+   "when": "flag:chv_fed_animal"
+  },
+  {
+   "id": "chv_crim",
+   "key": "noctis.story.chron.chv_crim",
+   "section": "house",
+   "when": "flag:chv_fed_criminal"
+  },
+  {
+   "id": "chv_volunteer",
+   "key": "noctis.story.chron.chv_volunteer",
+   "section": "house",
+   "when": "flag:chv_fed_volunteer"
+  },
+  {
+   "id": "chv_stranger",
+   "key": "noctis.story.chron.chv_stranger",
+   "section": "house",
+   "when": "flag:chv_fed_stranger"
+  },
+  {
+   "id": "chv_killed",
+   "key": "noctis.story.chron.chv_killed",
+   "section": "house",
+   "when": "flag:chv_fed_killed"
+  },
+  {
+   "id": "chv_breach_lied",
+   "key": "noctis.story.chron.chv_breach_lied",
+   "section": "house",
+   "when": "flag:chv_breach_lied"
+  },
+  {
+   "id": "chv_breach_dead",
+   "key": "noctis.story.chron.chv_breach_dead",
+   "section": "house",
+   "when": "flag:chv_breach_dead"
+  },
+  {
+   "id": "chv_breach_dom",
+   "key": "noctis.story.chron.chv_breach_dom",
+   "section": "house",
+   "when": "flag:chv_breach_dominated"
+  },
+  {
+   "id": "chv_edmund_freed",
+   "key": "noctis.story.chron.chv_edmund_freed",
+   "section": "house",
+   "when": "flag:chv_edmund_freed"
+  },
+  {
+   "id": "chv_edmund_turned",
+   "key": "noctis.story.chron.chv_edmund_turned",
+   "section": "house",
+   "when": "flag:chv_edmund_turned"
+  },
+  {
+   "id": "chv_edmund_cut",
+   "key": "noctis.story.chron.chv_edmund_cut",
+   "section": "house",
+   "when": "flag:chv_edmund_cut"
+  },
+  {
+   "id": "chv_edmund_hidden",
+   "key": "noctis.story.chron.chv_edmund_hidden",
+   "section": "house",
+   "when": "flag:chv_edmund_hidden"
+  },
+  {
+   "id": "chv_cassian_dead",
+   "key": "noctis.story.chron.chv_cassian_dead",
+   "section": "house",
+   "when": "flag:chv_cassian_dead"
+  },
+  {
+   "id": "chv_cassian_given",
+   "key": "noctis.story.chron.chv_cassian_given",
+   "section": "house",
+   "when": "flag:chv_cassian_given"
+  },
+  {
+   "id": "chv_cassian_owned",
+   "key": "noctis.story.chron.chv_cassian_owned",
+   "section": "house",
+   "when": "flag:chv_cassian_owned"
+  },
+  {
+   "id": "chv_cassian_ran",
+   "key": "noctis.story.chron.chv_cassian_ran",
+   "section": "house",
+   "when": "flag:chv_cassian_ran"
+  },
+  {
+   "id": "chv_lucan_saved",
+   "key": "noctis.story.chron.chv_lucan_saved",
+   "section": "house",
+   "when": "flag:chv_lucan_saved"
+  },
+  {
+   "id": "chv_lucan_cond",
+   "key": "noctis.story.chron.chv_lucan_cond",
+   "section": "house",
+   "when": "flag:chv_lucan_condemned"
+  },
+  {
+   "id": "chv_throne",
+   "key": "noctis.story.chron.chv_throne",
+   "section": "house",
+   "when": "flag:chv_throne_enforced"
+  },
+  {
+   "id": "chv_spared",
+   "key": "noctis.story.chron.chv_spared",
+   "section": "house",
+   "when": "flag:chv_throne_spared"
+  },
+  {
+   "id": "chv_unmasked",
+   "key": "noctis.story.chron.chv_unmasked",
+   "section": "house",
+   "when": "flag:chv_unmasked_ruled"
+  },
+  {
+   "id": "chv_ashes",
+   "key": "noctis.story.chron.chv_ashes",
+   "section": "house",
+   "when": "flag:chv_ashes_names"
+  },
+  {
+   "id": "chw_held",
+   "key": "noctis.story.chron.chw_held",
+   "section": "hunt",
+   "when": "flag:chw_held_first"
+  },
+  {
+   "id": "chw_ran",
+   "key": "noctis.story.chron.chw_ran",
+   "section": "hunt",
+   "when": "flag:chw_ran_first"
+  },
+  {
+   "id": "chw_blamed",
+   "key": "noctis.story.chron.chw_blamed",
+   "section": "hunt",
+   "when": "flag:chw_blamed_self"
+  },
+  {
+   "id": "chw_paid",
+   "key": "noctis.story.chron.chw_paid",
+   "section": "hunt",
+   "when": "flag:chw_farmer_paid"
+  },
+  {
+   "id": "chw_fenrik",
+   "key": "noctis.story.chron.chw_fenrik",
+   "section": "hunt",
+   "when": "flag:chw_fenrik_faced"
+  },
+  {
+   "id": "chw_scar",
+   "key": "noctis.story.chron.chw_scar",
+   "section": "hunt",
+   "when": "flag:chw_bore_scar"
+  },
+  {
+   "id": "chw_defied",
+   "key": "noctis.story.chron.chw_defied",
+   "section": "hunt",
+   "when": "flag:chw_defied_law"
+  },
+  {
+   "id": "chw_war",
+   "key": "noctis.story.chron.chw_war",
+   "section": "hunt",
+   "when": "flag:chw_spoke_war"
+  },
+  {
+   "id": "chw_guest",
+   "key": "noctis.story.chron.chw_guest",
+   "section": "hunt",
+   "when": "flag:chw_spoke_guest"
+  },
+  {
+   "id": "chw_terms",
+   "key": "noctis.story.chron.chw_terms",
+   "section": "hunt",
+   "when": "flag:chw_terms_refused"
+  },
+  {
+   "id": "chw_ulfgar_conf",
+   "key": "noctis.story.chron.chw_ulfgar_conf",
+   "section": "hunt",
+   "when": "flag:chw_ulfgar_confessed"
+  },
+  {
+   "id": "chw_ulfgar_chal",
+   "key": "noctis.story.chron.chw_ulfgar_chal",
+   "section": "hunt",
+   "when": "flag:chw_ulfgar_challenged"
+  },
+  {
+   "id": "hrodulf_stone",
+   "key": "noctis.story.chron.hrodulf_stone",
+   "section": "hunt",
+   "when": "flag:hrodulf_stone_laid"
+  },
+  {
+   "id": "hrodulf_pelt",
+   "key": "noctis.story.chron.hrodulf_pelt",
+   "section": "hunt",
+   "when": "flag:hrodulf_pelt_taken"
+  },
+  {
+   "id": "chh_sworn",
+   "key": "noctis.story.chron.chh_sworn",
+   "section": "order",
+   "when": "flag:hunt_sworn"
+  },
+  {
+   "id": "chh_nine_kept",
+   "key": "noctis.story.chron.chh_nine_kept",
+   "section": "order",
+   "when": "flag:chh_article_nine_kept"
+  },
+  {
+   "id": "chh_nine_lied",
+   "key": "noctis.story.chron.chh_nine_lied",
+   "section": "order",
+   "when": "flag:chh_article_nine_lied"
+  },
+  {
+   "id": "chh_named",
+   "key": "noctis.story.chron.chh_named",
+   "section": "order",
+   "when": "flag:chh_named_edric"
+  },
+  {
+   "id": "chh_lied",
+   "key": "noctis.story.chron.chh_lied",
+   "section": "order",
+   "when": "flag:chh_lied_helena"
+  },
+  {
+   "id": "chh_true",
+   "key": "noctis.story.chron.chh_true",
+   "section": "order",
+   "when": "flag:chh_testimony_true"
+  },
+  {
+   "id": "chh_false",
+   "key": "noctis.story.chron.chh_false",
+   "section": "order",
+   "when": "flag:chh_testimony_false"
+  },
+  {
+   "id": "aldric_ledger",
+   "key": "noctis.story.chron.aldric_ledger",
+   "section": "order",
+   "when": "flag:aldric_ledger_read"
+  },
+  {
+   "id": "aldric_martyr",
+   "key": "noctis.story.chron.aldric_martyr",
+   "section": "order",
+   "when": "flag:aldric_martyr"
+  },
+  {
+   "id": "des_hid",
+   "key": "noctis.story.chron.des_hid",
+   "section": "order",
+   "when": "flag:des_delivered"
+  },
+  {
+   "id": "des_rep",
+   "key": "noctis.story.chron.des_rep",
+   "section": "order",
+   "when": "flag:des_reported"
+  },
+  {
+   "id": "des_told",
+   "key": "noctis.story.chron.des_told",
+   "section": "order",
+   "when": "flag:des_told"
+  },
+  {
+   "id": "hos_held",
+   "key": "noctis.story.chron.hos_held",
+   "section": "order",
+   "when": "flag:hos_held"
+  },
+  {
+   "id": "hos_refused",
+   "key": "noctis.story.chron.hos_refused",
+   "section": "order",
+   "when": "flag:hos_refused"
+  },
+  {
+   "id": "lb_saved",
+   "key": "noctis.story.chron.lb_saved",
+   "section": "order",
+   "when": "flag:lb_saved"
+  },
+  {
+   "id": "lb_burned",
+   "key": "noctis.story.chron.lb_burned",
+   "section": "order",
+   "when": "flag:lb_burned"
+  },
+  {
+   "id": "bell_told",
+   "key": "noctis.story.chron.bell_told",
+   "section": "order",
+   "when": "flag:bell_told"
+  },
+  {
+   "id": "bell_mercy",
+   "key": "noctis.story.chron.bell_mercy",
+   "section": "order",
+   "when": "flag:bell_mercy"
+  },
+  {
+   "id": "cradle_told",
+   "key": "noctis.story.chron.cradle_told",
+   "section": "realms",
+   "when": "flag:cradle_told"
+  },
+  {
+   "id": "cradle_clause",
+   "key": "noctis.story.chron.cradle_clause",
+   "section": "realms",
+   "when": "flag:cradle_clause"
+  },
+  {
+   "id": "cradle_left",
+   "key": "noctis.story.chron.cradle_left",
+   "section": "realms",
+   "when": "flag:cradle_left"
+  },
+  {
+   "id": "ilyra_tansy",
+   "key": "noctis.story.chron.ilyra_tansy",
+   "section": "realms",
+   "when": "flag:ilyra_tansy_freed"
+  },
+  {
+   "id": "ferry_oar",
+   "key": "noctis.story.chron.ferry_oar",
+   "section": "realms",
+   "when": "flag:ferryman_took_oar"
+  },
+  {
+   "id": "ferry_released",
+   "key": "noctis.story.chron.ferry_released",
+   "section": "realms",
+   "when": "flag:ferryman_released"
+  },
+  {
+   "id": "double_looked",
+   "key": "noctis.story.chron.double_looked",
+   "section": "realms",
+   "when": "flag:double_looked"
+  },
+  {
+   "id": "double_reconciled",
+   "key": "noctis.story.chron.double_reconciled",
+   "section": "realms",
+   "when": "flag:double_reconciled"
+  },
+  {
+   "id": "stag_let_go",
+   "key": "noctis.story.chron.stag_let_go",
+   "section": "realms",
+   "when": "flag:stag_let_go"
+  },
+  {
+   "id": "hush_let",
+   "key": "noctis.story.chron.hush_let",
+   "section": "realms",
+   "when": "flag:hush_let_it_come"
+  },
+  {
+   "id": "nyx_kept",
+   "key": "noctis.story.chron.nyx_kept",
+   "section": "realms",
+   "when": "flag:nyx_flock_kept"
+  },
+  {
+   "id": "nyx_released",
+   "key": "noctis.story.chron.nyx_released",
+   "section": "realms",
+   "when": "flag:nyx_flock_released"
+  },
+  {
+   "id": "vharn_refused",
+   "key": "noctis.story.chron.vharn_refused",
+   "section": "realms",
+   "when": "flag:vharn_heart_refused"
+  },
+  {
+   "id": "reg_burned",
+   "key": "noctis.story.chron.reg_burned",
+   "section": "realms",
+   "when": "flag:reg_burned"
+  },
+  {
+   "id": "reg_taken",
+   "key": "noctis.story.chron.reg_taken",
+   "section": "realms",
+   "when": "flag:reg_taken"
+  },
+  {
+   "id": "reg_copied",
+   "key": "noctis.story.chron.reg_copied",
+   "section": "realms",
+   "when": "flag:reg_copied"
+  },
+  {
+   "id": "vow_remember",
+   "key": "noctis.story.chron.vow_remember",
+   "section": "glass",
+   "when": "flag:vow_remember"
+  },
+  {
+   "id": "vow_endure",
+   "key": "noctis.story.chron.vow_endure",
+   "section": "glass",
+   "when": "flag:vow_endure"
+  },
+  {
+   "id": "vow_forget",
+   "key": "noctis.story.chron.vow_forget",
+   "section": "glass",
+   "when": "flag:vow_forget"
+  },
+  {
+   "id": "name_true",
+   "key": "noctis.story.chron.name_true",
+   "section": "glass",
+   "when": "flag:w_name_true"
+  },
+  {
+   "id": "name_false",
+   "key": "noctis.story.chron.name_false",
+   "section": "glass",
+   "when": "flag:w_name_false"
+  },
+  {
+   "id": "enough_over",
+   "key": "noctis.story.chron.enough_over",
+   "section": "glass",
+   "when": "flag:w_enough_over"
+  },
+  {
+   "id": "excess_over",
+   "key": "noctis.story.chron.excess_over",
+   "section": "glass",
+   "when": "flag:w_excess_over"
+  },
+  {
+   "id": "enough_limiar",
+   "key": "noctis.story.chron.enough_limiar",
+   "section": "glass",
+   "when": "flag:w_enough_limiar"
+  },
+  {
+   "id": "excess_limiar",
+   "key": "noctis.story.chron.excess_limiar",
+   "section": "glass",
+   "when": "flag:w_excess_limiar"
+  },
+  {
+   "id": "enough_gehena",
+   "key": "noctis.story.chron.enough_gehena",
+   "section": "glass",
+   "when": "flag:w_enough_gehena"
+  },
+  {
+   "id": "excess_gehena",
+   "key": "noctis.story.chron.excess_gehena",
+   "section": "glass",
+   "when": "flag:w_excess_gehena"
+  },
+  {
+   "id": "turn_dawn",
+   "key": "noctis.story.chron.turn_dawn",
+   "section": "glass",
+   "when": "flag:turn_dawn_hunted"
+  },
+  {
+   "id": "turn_pack",
+   "key": "noctis.story.chron.turn_pack",
+   "section": "glass",
+   "when": "flag:turn_pack_kin"
+  },
+  {
+   "id": "turn_pack_out",
+   "key": "noctis.story.chron.turn_pack_out",
+   "section": "glass",
+   "when": "flag:turn_pack_outcast"
+  },
+  {
+   "id": "turn_vesper",
+   "key": "noctis.story.chron.turn_vesper",
+   "section": "glass",
+   "when": "flag:turn_vesper_ally"
+  },
+  {
+   "id": "turn_vesper_enemy",
+   "key": "noctis.story.chron.turn_vesper_enemy",
+   "section": "glass",
+   "when": "flag:turn_vesper_enemy"
+  },
+  {
+   "id": "turn_gehena_banned",
+   "key": "noctis.story.chron.turn_gehena_banned",
+   "section": "glass",
+   "when": "flag:turn_gehena_banned"
+  },
+  {
+   "id": "pane3",
+   "key": "noctis.story.chron.pane3",
+   "section": "glass",
+   "when": "flag:w_pane_3"
+  },
+  {
+   "id": "stance_reign",
+   "key": "noctis.story.chron.stance_reign",
+   "section": "glass",
+   "when": "flag:w_stance_reign"
+  },
+  {
+   "id": "stance_release",
+   "key": "noctis.story.chron.stance_release",
+   "section": "glass",
+   "when": "flag:w_stance_release"
+  },
+  {
+   "id": "stance_mend",
+   "key": "noctis.story.chron.stance_mend",
+   "section": "glass",
+   "when": "flag:w_stance_mend"
+  },
+  {
+   "id": "stance_teach",
+   "key": "noctis.story.chron.stance_teach",
+   "section": "glass",
+   "when": "flag:w_stance_teach"
+  },
+  {
+   "id": "ferry_kept",
+   "key": "noctis.story.chron.ferry_kept",
+   "section": "glass",
+   "when": "flag:ferryman_kept"
+  },
+  {
+   "id": "reg_mask",
+   "key": "noctis.story.chron.reg_mask",
+   "section": "realms",
+   "when": "flag:reg_in_mask"
+  },
+  {
+   "id": "reg_cellar",
+   "key": "noctis.story.chron.reg_cellar",
+   "section": "realms",
+   "when": "flag:reg_in_cellar"
+  },
+  {
+   "id": "reg_writ",
+   "key": "noctis.story.chron.reg_writ",
+   "section": "realms",
+   "when": "flag:reg_in_writ"
+  },
+  {
+   "id": "reg_apron",
+   "key": "noctis.story.chron.reg_apron",
+   "section": "realms",
+   "when": "flag:reg_in_apron"
+  },
+  {
+   "id": "lb_pole",
+   "key": "noctis.story.chron.lb_pole",
+   "section": "order",
+   "when": "flag:lb_pole"
+  }
+ ],
+ "names": {
+  "drunk": "noctis.story.name.drunk",
+  "echo": "noctis.story.name.echo",
+  "edmund": "noctis.story.name.edmund",
+  "hallam": "noctis.story.name.hallam",
+  "isbet": "noctis.story.name.isbet",
+  "odile": "noctis.story.name.odile",
+  "scribe": "noctis.story.name.scribe",
+  "seraphine": "noctis.story.name.seraphine",
+  "tansy": "noctis.story.name.tansy",
+  "wilf": "noctis.story.name.wilf",
+  "witness_child": "noctis.story.name.witness_child",
+  "witness_market": "noctis.story.name.witness_market",
+  "witness_priest": "noctis.story.name.witness_priest"
+ },
+ "sections": [
+  {
+   "id": "house",
+   "key": "noctis.story.section.house"
+  },
+  {
+   "id": "hunt",
+   "key": "noctis.story.section.hunt"
+  },
+  {
+   "id": "order",
+   "key": "noctis.story.section.order"
+  },
+  {
+   "id": "realms",
+   "key": "noctis.story.section.realms"
+  },
+  {
+   "id": "glass",
+   "key": "noctis.story.section.glass"
+  }
+ ],
+ "threads": [
+  {
+   "act": 1,
+   "blurb": "noctis.story.thread.first_light.blurb",
+   "id": "first_light",
+   "pact": "",
+   "start": [
+    "flag:story_sworn"
+   ],
+   "steps": [
+    {
+     "done": [
+      "flag:story_sworn"
+     ],
+     "id": "oath",
+     "text": "noctis.story.thread.first_light.oath"
+    },
+    {
+     "done": [
+      "flag:vow_remember|flag:vow_endure|flag:vow_forget|flag:vow_deferred"
+     ],
+     "id": "vow",
+     "text": "noctis.story.thread.first_light.vow"
+    },
+    {
+     "done": [
+      "flag:seen_chv_2|flag:seen_chw_2|flag:seen_chh_2"
+     ],
+     "id": "house",
+     "text": "noctis.story.thread.first_light.house"
+    }
+   ],
+   "title": "noctis.story.thread.first_light.title"
+  },
+  {
+   "act": 1,
+   "blurb": "noctis.story.thread.house_vampire.blurb",
+   "id": "house_vampire",
+   "pact": "vampire",
+   "start": [
+    "pact:vampire",
+    "flag:seen_chv_1"
+   ],
+   "steps": [
+    {
+     "done": [
+      "flag:seen_chv_2"
+     ],
+     "id": "lesson",
+     "text": "noctis.story.thread.house_vampire.lesson"
+    },
+    {
+     "done": [
+      "flag:seen_chv_3"
+     ],
+     "id": "breach",
+     "text": "noctis.story.thread.house_vampire.breach"
+    },
+    {
+     "done": [
+      "flag:seen_chv_4"
+     ],
+     "id": "edmund",
+     "text": "noctis.story.thread.house_vampire.edmund"
+    },
+    {
+     "done": [
+      "flag:chv_accounted"
+     ],
+     "id": "cassian",
+     "text": "noctis.story.thread.house_vampire.cassian"
+    },
+    {
+     "done": [
+      "flag:seen_chv_7"
+     ],
+     "id": "throne",
+     "text": "noctis.story.thread.house_vampire.throne"
+    },
+    {
+     "done": [
+      "flag:vamp_chain_done"
+     ],
+     "id": "end",
+     "text": "noctis.story.thread.house_vampire.end"
+    }
+   ],
+   "title": "noctis.story.thread.house_vampire.title"
+  },
+  {
+   "act": 1,
+   "blurb": "noctis.story.thread.house_wolf.blurb",
+   "id": "house_wolf",
+   "pact": "werewolf",
+   "start": [
+    "pact:werewolf",
+    "flag:seen_chw_1"
+   ],
+   "steps": [
+    {
+     "done": [
+      "flag:seen_chw_2"
+     ],
+     "id": "lesson",
+     "text": "noctis.story.thread.house_wolf.lesson"
+    },
+    {
+     "done": [
+      "flag:seen_chw_3"
+     ],
+     "id": "ulfgar",
+     "text": "noctis.story.thread.house_wolf.ulfgar"
+    },
+    {
+     "done": [
+      "flag:seen_chw_4"
+     ],
+     "id": "maelis",
+     "text": "noctis.story.thread.house_wolf.maelis"
+    },
+    {
+     "done": [
+      "flag:chw_judged"
+     ],
+     "id": "judged",
+     "text": "noctis.story.thread.house_wolf.judged"
+    },
+    {
+     "done": [
+      "flag:chw_reckoned"
+     ],
+     "id": "reckoned",
+     "text": "noctis.story.thread.house_wolf.reckoned"
+    },
+    {
+     "done": [
+      "flag:wolf_chain_done"
+     ],
+     "id": "end",
+     "text": "noctis.story.thread.house_wolf.end"
+    }
+   ],
+   "title": "noctis.story.thread.house_wolf.title"
+  },
+  {
+   "act": 1,
+   "blurb": "noctis.story.thread.house_hunter.blurb",
+   "id": "house_hunter",
+   "pact": "hunter",
+   "start": [
+    "pact:hunter",
+    "flag:seen_chh_1"
+   ],
+   "steps": [
+    {
+     "done": [
+      "flag:seen_chh_2"
+     ],
+     "id": "lesson",
+     "text": "noctis.story.thread.house_hunter.lesson"
+    },
+    {
+     "done": [
+      "flag:seen_chh_3"
+     ],
+     "id": "article",
+     "text": "noctis.story.thread.house_hunter.article"
+    },
+    {
+     "done": [
+      "flag:seen_chh_4"
+     ],
+     "id": "tomas",
+     "text": "noctis.story.thread.house_hunter.tomas"
+    },
+    {
+     "done": [
+      "flag:seen_chh_5"
+     ],
+     "id": "helena",
+     "text": "noctis.story.thread.house_hunter.helena"
+    },
+    {
+     "done": [
+      "flag:chh_testified"
+     ],
+     "id": "testimony",
+     "text": "noctis.story.thread.house_hunter.testimony"
+    },
+    {
+     "done": [
+      "flag:hunt_chain_done"
+     ],
+     "id": "end",
+     "text": "noctis.story.thread.house_hunter.end"
+    }
+   ],
+   "title": "noctis.story.thread.house_hunter.title"
+  },
+  {
+   "act": 2,
+   "blurb": "noctis.story.thread.pane.blurb",
+   "id": "pane",
+   "pact": "",
+   "start": [
+    "flag:story_tess_1"
+   ],
+   "steps": [
+    {
+     "done": [
+      "flag:w_pane_1"
+     ],
+     "id": "look",
+     "text": "noctis.story.thread.pane.look"
+    },
+    {
+     "done": [
+      "flag:w_hallam_met"
+     ],
+     "id": "hallam",
+     "text": "noctis.story.thread.pane.hallam"
+    },
+    {
+     "done": [
+      "flag:w_hallam_asked"
+     ],
+     "id": "registers",
+     "text": "noctis.story.thread.pane.registers"
+    },
+    {
+     "done": [
+      "flag:w_name_true|flag:w_name_false"
+     ],
+     "id": "name",
+     "text": "noctis.story.thread.pane.name"
+    }
+   ],
+   "title": "noctis.story.thread.pane.title"
+  },
+  {
+   "act": 3,
+   "blurb": "noctis.story.thread.register.blurb",
+   "id": "register",
+   "pact": "",
+   "start": [
+    "flag:w_hallam_asked"
+   ],
+   "steps": [
+    {
+     "done": [
+      "flag:reg_in"
+     ],
+     "id": "in",
+     "text": "noctis.story.thread.register.in"
+    },
+    {
+     "done": [
+      "flag:w_register_read"
+     ],
+     "id": "read",
+     "text": "noctis.story.thread.register.read"
+    },
+    {
+     "done": [
+      "flag:reg_copied|flag:reg_taken|flag:reg_burned"
+     ],
+     "id": "choose",
+     "text": "noctis.story.thread.register.choose"
+    },
+    {
+     "done": [
+      "flag:seen_reg_3"
+     ],
+     "id": "after",
+     "text": "noctis.story.thread.register.after"
+    }
+   ],
+   "title": "noctis.story.thread.register.title"
+  },
+  {
+   "act": 3,
+   "blurb": "noctis.story.thread.witness_road.blurb",
+   "id": "witness_road",
+   "pact": "",
+   "start": [
+    "flag:w_name_true"
+   ],
+   "steps": [
+    {
+     "done": [
+      "flag:w_lamp_given"
+     ],
+     "id": "lamp",
+     "text": "noctis.story.thread.witness_road.lamp"
+    },
+    {
+     "done": [
+      "flag:w_shard_over"
+     ],
+     "id": "over",
+     "text": "noctis.story.thread.witness_road.over"
+    },
+    {
+     "done": [
+      "flag:w_shard_limiar"
+     ],
+     "id": "limiar",
+     "text": "noctis.story.thread.witness_road.limiar"
+    },
+    {
+     "done": [
+      "flag:w_shard_gehena"
+     ],
+     "id": "gehena",
+     "text": "noctis.story.thread.witness_road.gehena"
+    },
+    {
+     "done": [
+      "flag:w_lamp_lit"
+     ],
+     "id": "lit",
+     "text": "noctis.story.thread.witness_road.lit"
+    }
+   ],
+   "title": "noctis.story.thread.witness_road.title"
+  },
+  {
+   "act": 3,
+   "blurb": "noctis.story.thread.hospice_night.blurb",
+   "id": "hospice_night",
+   "pact": "",
+   "start": [
+    "flag:w_lamp_given"
+   ],
+   "steps": [
+    {
+     "done": [
+      "flag:hos_night_asked|flag:hos_refused"
+     ],
+     "id": "asked",
+     "text": "noctis.story.thread.hospice_night.asked"
+    },
+    {
+     "done": [
+      "flag:hos_held|flag:hos_named|flag:hos_refused"
+     ],
+     "id": "held",
+     "text": "noctis.story.thread.hospice_night.held"
+    }
+   ],
+   "title": "noctis.story.thread.hospice_night.title"
+  },
+  {
+   "act": 3,
+   "blurb": "noctis.story.thread.deserters.blurb",
+   "id": "deserters",
+   "pact": "",
+   "start": [
+    "flag:des_hid|flag:des_reported|flag:des_sent_away"
+   ],
+   "steps": [
+    {
+     "done": [
+      "flag:des_hid|flag:des_reported|flag:des_sent_away"
+     ],
+     "id": "choice",
+     "text": "noctis.story.thread.deserters.choice"
+    },
+    {
+     "done": [
+      "flag:des_delivered|flag:des_reported|flag:des_sent_away"
+     ],
+     "id": "road",
+     "text": "noctis.story.thread.deserters.road"
+    },
+    {
+     "done": [
+      "flag:des_lied|flag:des_told|flag:des_reported|flag:des_sent_away"
+     ],
+     "id": "question",
+     "text": "noctis.story.thread.deserters.question"
+    }
+   ],
+   "title": "noctis.story.thread.deserters.title"
+  },
+  {
+   "act": 4,
+   "blurb": "noctis.story.thread.last_boat.blurb",
+   "id": "last_boat",
+   "pact": "",
+   "start": [
+    "flag:lb_saved|flag:lb_burned|flag:w_hallam_asked"
+   ],
+   "steps": [
+    {
+     "done": [
+      "flag:lb_saved|flag:lb_burned"
+     ],
+     "id": "choice",
+     "text": "noctis.story.thread.last_boat.choice"
+    },
+    {
+     "done": [
+      "flag:lb_token|flag:lb_burned"
+     ],
+     "id": "after",
+     "text": "noctis.story.thread.last_boat.after"
+    }
+   ],
+   "title": "noctis.story.thread.last_boat.title"
+  },
+  {
+   "act": 4,
+   "blurb": "noctis.story.thread.bell.blurb",
+   "id": "bell",
+   "pact": "",
+   "start": [
+    "flag:bell_heard"
+   ],
+   "steps": [
+    {
+     "done": [
+      "flag:bell_heard"
+     ],
+     "id": "heard",
+     "text": "noctis.story.thread.bell.heard"
+    },
+    {
+     "done": [
+      "flag:bell_solved|flag:bell_wrong"
+     ],
+     "id": "books",
+     "text": "noctis.story.thread.bell.books"
+    },
+    {
+     "done": [
+      "flag:bell_told|flag:bell_mercy|flag:bell_wrong"
+     ],
+     "id": "mercy",
+     "text": "noctis.story.thread.bell.mercy"
+    }
+   ],
+   "title": "noctis.story.thread.bell.title"
+  },
+  {
+   "act": 5,
+   "blurb": "noctis.story.thread.cradle.blurb",
+   "id": "cradle",
+   "pact": "",
+   "start": [
+    "flag:w_shard_gehena"
+   ],
+   "steps": [
+    {
+     "done": [
+      "flag:cradle_told|flag:cradle_clause|flag:cradle_left"
+     ],
+     "id": "choice",
+     "text": "noctis.story.thread.cradle.choice"
+    }
+   ],
+   "title": "noctis.story.thread.cradle.title"
+  },
+  {
+   "act": 5,
+   "blurb": "noctis.story.thread.last_crossing.blurb",
+   "id": "last_crossing",
+   "pact": "",
+   "start": [
+    "flag:seen_ferryman_3"
+   ],
+   "steps": [
+    {
+     "done": [
+      "flag:w_name_true"
+     ],
+     "id": "name",
+     "text": "noctis.story.thread.last_crossing.name"
+    },
+    {
+     "done": [
+      "flag:w_testimony_heard"
+     ],
+     "id": "hear",
+     "text": "noctis.story.thread.last_crossing.hear"
+    },
+    {
+     "done": [
+      "flag:ferryman_released"
+     ],
+     "id": "say",
+     "text": "noctis.story.thread.last_crossing.say"
+    }
+   ],
+   "title": "noctis.story.thread.last_crossing.title"
+  },
+  {
+   "act": 4,
+   "blurb": "noctis.story.thread.turns.blurb",
+   "id": "turns",
+   "pact": "",
+   "start": [
+    "flag:w_pane_1"
+   ],
+   "steps": [
+    {
+     "done": [
+      "flag:turn_compact_whole|flag:turn_compact_fear"
+     ],
+     "id": "compact",
+     "text": "noctis.story.thread.turns.compact"
+    },
+    {
+     "done": [
+      "flag:turn_dawn_open|flag:turn_dawn_shut|flag:turn_dawn_hunted"
+     ],
+     "id": "dawn",
+     "text": "noctis.story.thread.turns.dawn"
+    },
+    {
+     "done": [
+      "flag:turn_pack_kin|flag:turn_pack_guest|flag:turn_pack_outcast"
+     ],
+     "id": "pack",
+     "text": "noctis.story.thread.turns.pack"
+    },
+    {
+     "done": [
+      "flag:turn_vesper_ally|flag:turn_vesper_debtor|flag:turn_vesper_enemy"
+     ],
+     "id": "vesper",
+     "text": "noctis.story.thread.turns.vesper"
+    },
+    {
+     "done": [
+      "flag:turn_gehena_court|flag:turn_gehena_tolerated|flag:turn_gehena_banned"
+     ],
+     "id": "gehena",
+     "text": "noctis.story.thread.turns.gehena"
+    }
+   ],
+   "title": "noctis.story.thread.turns.title"
+  },
+  {
+   "act": 2,
+   "blurb": "noctis.story.thread.town.blurb",
+   "id": "town",
+   "pact": "",
+   "start": [
+    "flag:seen_scribe_1|flag:seen_drunk_1|flag:seen_witness_market_1|flag:seen_witness_priest_1|flag:seen_witness_child_1"
+   ],
+   "steps": [
+    {
+     "done": [
+      "flag:seen_scribe_4a|flag:seen_scribe_4b"
+     ],
+     "id": "scribe",
+     "text": "noctis.story.thread.town.scribe"
+    },
+    {
+     "done": [
+      "flag:seen_drunk_4a|flag:seen_drunk_4b"
+     ],
+     "id": "drunk",
+     "text": "noctis.story.thread.town.drunk"
+    },
+    {
+     "done": [
+      "flag:seen_witness_market_2a|flag:seen_witness_market_2b|flag:seen_witness_priest_2a|flag:seen_witness_priest_2b|flag:seen_witness_child_2a|flag:seen_witness_child_2b"
+     ],
+     "id": "witness",
+     "text": "noctis.story.thread.town.witness"
+    }
+   ],
+   "title": "noctis.story.thread.town.title"
+  },
+  {
+   "act": 6,
+   "blurb": "noctis.story.thread.door.blurb",
+   "id": "door",
+   "pact": "",
+   "start": [
+    "flag:w_name_true|flag:story_corona"
+   ],
+   "steps": [
+    {
+     "done": [
+      "flag:story_corona"
+     ],
+     "id": "corona",
+     "text": "noctis.story.thread.door.corona"
+    },
+    {
+     "done": [
+      "flag:w_testimony_heard"
+     ],
+     "id": "testimony",
+     "text": "noctis.story.thread.door.testimony"
+    },
+    {
+     "done": [
+      "flag:vault_reign|flag:vault_release|flag:vault_mend"
+     ],
+     "id": "deed",
+     "text": "noctis.story.thread.door.deed"
+    },
+    {
+     "done": [
+      "flag:w_chronicle_read"
+     ],
+     "id": "chronicle",
+     "text": "noctis.story.thread.door.chronicle"
+    }
+   ],
+   "title": "noctis.story.thread.door.title"
+  }
+ ]
+}

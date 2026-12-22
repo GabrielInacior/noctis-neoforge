@@ -1,0 +1,119 @@
+{
+ "id": "reg_2",
+ "nodes": {
+  "book": {
+   "line": "noctis.dlg.reg_2.book",
+   "options": [
+    {
+     "do": [
+      "flag:w_register_read",
+      "flag:reg_copied",
+      "esteem:vesper:+4"
+     ],
+     "go": "copied",
+     "text": "noctis.dlg.reg_2.book.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:w_register_read",
+      "flag:reg_taken",
+      "esteem:vesper:-8",
+      "grudge:+8"
+     ],
+     "go": "taken",
+     "text": "noctis.dlg.reg_2.book.o2",
+     "weight": "major"
+    },
+    {
+     "confirm": "noctis.dlg.reg_2.book.o3.confirm",
+     "do": [
+      "flag:w_register_read",
+      "flag:reg_burned",
+      "esteem:vesper:-15",
+      "conscience:+2",
+      "rumour:register_burned",
+      "realm:vesper:dawn:-4"
+     ],
+     "go": "burned",
+     "text": "noctis.dlg.reg_2.book.o3",
+     "weight": "defining"
+    }
+   ]
+  },
+  "burned": {
+   "end": true,
+   "line": "noctis.dlg.reg_2.burned"
+  },
+  "copied": {
+   "end": true,
+   "line": "noctis.dlg.reg_2.copied"
+  },
+  "oil": {
+   "line": "noctis.dlg.reg_2.oil",
+   "options": [
+    {
+     "go": "book",
+     "text": "noctis.dlg.reg_2.oil.o1"
+    }
+   ]
+  },
+  "recite": {
+   "line": "noctis.dlg.reg_2.recite",
+   "options": [
+    {
+     "go": "book",
+     "text": "noctis.dlg.reg_2.recite.o1"
+    }
+   ]
+  },
+  "stand": {
+   "line": "noctis.dlg.reg_2.stand",
+   "options": [
+    {
+     "go": "book",
+     "text": "noctis.dlg.reg_2.stand.o1"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.reg_2.start",
+   "options": [
+    {
+     "go": "oil",
+     "text": "noctis.dlg.reg_2.start.o1"
+    },
+    {
+     "go": "stand",
+     "if": [
+      "esteem>=25"
+     ],
+     "show": true,
+     "text": "noctis.dlg.reg_2.start.o2",
+     "why": "noctis.dlg.reg_2.start.o2.why"
+    },
+    {
+     "go": "recite",
+     "text": "noctis.dlg.reg_2.start.o3"
+    }
+   ]
+  },
+  "taken": {
+   "end": true,
+   "line": "noctis.dlg.reg_2.taken"
+  }
+ },
+ "speaker": "odile",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "char:odile",
+  "where:site:vesper_manor",
+  "faction:vesper",
+  "arc:2",
+  "thread:register",
+  "needs:flag:reg_in",
+  "needs:!flag:w_register_read"
+ ]
+}

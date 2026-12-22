@@ -1,0 +1,63 @@
+{
+ "id": "reg_3",
+ "nodes": {
+  "burned": {
+   "end": true,
+   "line": "noctis.dlg.reg_3.burned"
+  },
+  "copied": {
+   "end": true,
+   "line": "noctis.dlg.reg_3.copied"
+  },
+  "nothing": {
+   "end": true,
+   "line": "noctis.dlg.reg_3.nothing"
+  },
+  "start": {
+   "line": "noctis.dlg.reg_3.start",
+   "options": [
+    {
+     "go": "copied",
+     "if": [
+      "flag:reg_copied"
+     ],
+     "text": "noctis.dlg.reg_3.start.o1"
+    },
+    {
+     "go": "taken",
+     "if": [
+      "flag:reg_taken"
+     ],
+     "text": "noctis.dlg.reg_3.start.o2"
+    },
+    {
+     "go": "burned",
+     "if": [
+      "flag:reg_burned"
+     ],
+     "text": "noctis.dlg.reg_3.start.o3"
+    },
+    {
+     "go": "nothing",
+     "text": "noctis.dlg.reg_3.start.o4"
+    }
+   ]
+  },
+  "taken": {
+   "end": true,
+   "line": "noctis.dlg.reg_3.taken"
+  }
+ },
+ "speaker": "calliope",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "char:calliope",
+  "where:site:vesper_manor",
+  "faction:vesper",
+  "arc:3",
+  "thread:register",
+  "needs:flag:w_register_read"
+ ]
+}

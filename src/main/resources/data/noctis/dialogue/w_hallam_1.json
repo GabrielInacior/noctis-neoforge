@@ -1,0 +1,80 @@
+{
+ "id": "w_hallam_1",
+ "nodes": {
+  "ask": {
+   "end": true,
+   "line": "noctis.dlg.w_hallam_1.ask"
+  },
+  "quiet": {
+   "line": "noctis.dlg.w_hallam_1.quiet",
+   "options": [
+    {
+     "go": "see",
+     "text": "noctis.dlg.w_hallam_1.quiet.o1"
+    }
+   ]
+  },
+  "see": {
+   "line": "noctis.dlg.w_hallam_1.see",
+   "options": [
+    {
+     "do": [
+      "flag:w_hallam_asked",
+      "rumour:lampwright_asks"
+     ],
+     "go": "ask",
+     "text": "noctis.dlg.w_hallam_1.see.o1",
+     "weight": "major"
+    }
+   ]
+  },
+  "start": {
+   "line": "noctis.dlg.w_hallam_1.start",
+   "options": [
+    {
+     "do": [
+      "flag:w_hallam_met"
+     ],
+     "go": "see",
+     "text": "noctis.dlg.w_hallam_1.start.o1"
+    },
+    {
+     "go": "who",
+     "text": "noctis.dlg.w_hallam_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:w_hallam_met",
+      "conscience:+1"
+     ],
+     "go": "quiet",
+     "text": "noctis.dlg.w_hallam_1.start.o3"
+    }
+   ]
+  },
+  "who": {
+   "line": "noctis.dlg.w_hallam_1.who",
+   "options": [
+    {
+     "do": [
+      "flag:w_hallam_met"
+     ],
+     "go": "see",
+     "text": "noctis.dlg.w_hallam_1.who.o1"
+    }
+   ]
+  }
+ },
+ "speaker": "hallam",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "where:town",
+  "wired:story",
+  "char:hallam",
+  "arc:1",
+  "thread:pane",
+  "needs:flag:w_pane_1",
+  "needs:level>=8"
+ ]
+}

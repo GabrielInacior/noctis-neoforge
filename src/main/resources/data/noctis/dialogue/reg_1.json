@@ -1,0 +1,86 @@
+{
+ "id": "reg_1",
+ "nodes": {
+  "apron": {
+   "end": true,
+   "line": "noctis.dlg.reg_1.apron"
+  },
+  "cellar": {
+   "end": true,
+   "line": "noctis.dlg.reg_1.cellar"
+  },
+  "mask": {
+   "end": true,
+   "line": "noctis.dlg.reg_1.mask"
+  },
+  "start": {
+   "line": "noctis.dlg.reg_1.start",
+   "options": [
+    {
+     "do": [
+      "flag:reg_in_mask",
+      "flag:reg_in"
+     ],
+     "go": "mask",
+     "if": [
+      "pact:vampire"
+     ],
+     "show": true,
+     "text": "noctis.dlg.reg_1.start.o1",
+     "why": "noctis.dlg.reg_1.start.o1.why"
+    },
+    {
+     "do": [
+      "flag:reg_in_cellar",
+      "flag:reg_in"
+     ],
+     "go": "cellar",
+     "if": [
+      "pact:werewolf"
+     ],
+     "show": true,
+     "text": "noctis.dlg.reg_1.start.o2",
+     "why": "noctis.dlg.reg_1.start.o2.why"
+    },
+    {
+     "do": [
+      "flag:reg_in_writ",
+      "flag:reg_in"
+     ],
+     "go": "writ",
+     "if": [
+      "pact:hunter"
+     ],
+     "show": true,
+     "text": "noctis.dlg.reg_1.start.o3",
+     "why": "noctis.dlg.reg_1.start.o3.why"
+    },
+    {
+     "do": [
+      "flag:reg_in_apron",
+      "flag:reg_in"
+     ],
+     "go": "apron",
+     "text": "noctis.dlg.reg_1.start.o4"
+    }
+   ]
+  },
+  "writ": {
+   "end": true,
+   "line": "noctis.dlg.reg_1.writ"
+  }
+ },
+ "speaker": "calliope",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "char:calliope",
+  "where:site:vesper_manor",
+  "faction:vesper",
+  "arc:1",
+  "thread:register",
+  "needs:flag:w_hallam_asked",
+  "needs:!flag:w_register_read"
+ ]
+}

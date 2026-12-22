@@ -73,7 +73,7 @@ final class JournalScreen extends Screen {
     if (t == 3) return data.made().size();
     if (t == 4) {
       int won = 0;
-      for (var c : data.compact()) if (c.how() != 0) won++;
+      for (var c : data.compact()) if (c.how() != 0 && c.how() < 4) won++;
       return won;
     }
     int n = 0;
@@ -247,6 +247,16 @@ final class JournalScreen extends Screen {
   private void compact() {
     if (data.compact().isEmpty()) add(TC.s("Bind a pact, and the Hall will tell you whose heir you are."), MUTED, 0, 0);
     for (var c : data.compact()) {
+      if (c.how() >= 4) {
+        // a thread of the story: its blurb, the steps done and the one in front of the player
+        add(TextFill.fill(c.name(), java.util.Map.of()), c.how() == 5 ? GREEN : GOLD, 0, 10);
+        add(TextFill.fill(c.state(), java.util.Map.of()), MUTED, 6, 1);
+        for (var l : c.lines()) {
+          var text = TextFill.fill(l, java.util.Map.of());
+          add(text, text.startsWith("✔") ? MUTED : text.startsWith(">") ? TEXT : MUTED, 6, 2);
+        }
+        continue;
+      }
       String how = switch (c.how()) {
         case 1 -> TC.s("Tessera: Slain");
         case 2 -> TC.s("Tessera: Stolen");

@@ -166,37 +166,37 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "Letters Not Sent",
+         "title": "The Lamp Account",
          "author": "",
          "generation": 1,
          "pages": [
           {
-           "translate": "noctis.misc.vesper_manor.vol.letters.1"
+           "translate": "noctis.misc.vesper_manor.vol.lampledger.1"
           },
           {
-           "translate": "noctis.misc.vesper_manor.vol.letters.2"
+           "translate": "noctis.misc.vesper_manor.vol.lampledger.2"
           },
           {
-           "translate": "noctis.misc.vesper_manor.vol.letters.3"
+           "translate": "noctis.misc.vesper_manor.vol.lampledger.3"
           },
           {
-           "translate": "noctis.misc.vesper_manor.vol.letters.4"
+           "translate": "noctis.misc.vesper_manor.vol.lampledger.4"
           },
           {
-           "translate": "noctis.misc.vesper_manor.vol.letters.5"
+           "translate": "noctis.misc.vesper_manor.vol.lampledger.5"
           },
           {
-           "translate": "noctis.misc.vesper_manor.vol.letters.6"
+           "translate": "noctis.misc.vesper_manor.vol.lampledger.6"
           }
          ]
         },
         "minecraft:custom_name": {
-         "translate": "noctis.misc.vesper_manor.vol.letters.title",
+         "translate": "noctis.misc.vesper_manor.vol.lampledger.title",
          "italic": false
         },
         "minecraft:lore": [
          {
-          "translate": "noctis.misc.vesper_manor.vol.letters.by",
+          "translate": "noctis.misc.vesper_manor.vol.lampledger.by",
           "italic": false,
           "color": "gray"
          }

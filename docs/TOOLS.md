@@ -8,6 +8,20 @@
 - `python tools/rpg_sim.py --depth` prints the 30 hour audit (hour by hour, dead zones, shared nodes, dominated builds, the three pacts, gear tiers); `--layer` includes the layer, `--depth-report` rewrites the generated block of docs/PROGRESSION.md.
 - Preview scene: `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=path` (the Path screen, a level 100 and a level 55 character, GUI scales 1 to 3). Shots in `run/screenshots/showcase_path_*.png`.
 
+## Story tools (22/12/2026, branch wt/story2)
+
+Design: [LORE.md](LORE.md) section 14.
+
+| Tool | What it does |
+|---|---|
+| `tools/story_data.py` | The campaign in data: threads and steps (`THREADS`), journal sections, the 100 Chronicle lines (`CHRON`, each with a condition over flags), UI strings and the 13 story names. English and Brazilian Portuguese side by side. |
+| `tools/story_build.py` | Writes `data/noctis/story/story.json` and the `noctis.story.*` keys in `en_us.json` and `pt_br.json`. `--check` fails when the output is stale. Run after editing `story_data.py`. |
+| `tools/story_check.py` | Flags set and read, scene reachability (fixpoint over thread steps and `needs:`), thread steps with a scene, endings reachable, speakers named, `where:` tags valid, en/pt parity, Chronicle bounds. `--audit` prints the per-act table. Run by `tools/check.py`. |
+| `tools/dialogue_src/scenes_story_spine.py`, `scenes_story_threads.py` | The scenes. Order after editing: `python tools/dialogue_build.py && python tools/story_build.py && python tools/story_check.py && python tools/dialogue_check.py --registry`, then `tools/i18n.py`, `i18n_check.py`, `ptbr_lint.py`. |
+| `StoryTest` (GameTest) | Walks the three pacts, five endings, the driver, the Chronicle and the save bounds. |
+
+Scene tags used by the story: `wired:story`, `thread:<id>`, `where:hall|town|site:<id>|realm:limiar|gehena|overworld`, `needs:<cond>` (alternatives joined with `|` in story data). New effects: `chronicle` (gives the Chronicle book) and `realm:<faction>:<faction>:<+-n>` (shifts the relation).
+
 ## Place names and ore legibility, second pass (21/12/2026)
 
 `python tools/place_names.py --review [N]` prints, per culture, the shares of names with an unsayable letter group (`HARSH`), 13 letters or more and the same ending twice, and N sample names; `--check` also enforces the harsh share (at most 1.0 percent), the 34 vanilla ids (`VANILLA_IDS` in `place_lex_text.py`, read from the client jar), the settlement article table (`siteart`, read from `WorldBrain.java` and the pt_br names) and the kinds in `MINOR` and `HIDDEN`. Word lists: `place_lex_words.py` (the dead, the pack and the sea are split by consonant and vowel joins; blocklists `BLOCK_WORD` and `BLOCK_SUBSTR` for en and pt_br). `tools/tex_realm_ores2.py` has `TUNE` (ring, gain and saturation per ore) and `COAL_RIM` (the rim, cool tint and ember specks of abyssal coal); `tools/ore_check.py` has a legibility gate (`INK_MIN`, vein pixels that differ from the host tile by CIELAB 20, needs numpy and Pillow, skipped without them).

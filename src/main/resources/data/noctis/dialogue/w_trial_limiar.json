@@ -1,0 +1,83 @@
+{
+ "id": "w_trial_limiar",
+ "nodes": {
+  "ask": {
+   "line": "noctis.dlg.w_trial_limiar.ask",
+   "options": [
+    {
+     "do": [
+      "flag:w_enough_limiar",
+      "flag:w_shard_limiar",
+      "conscience:-2"
+     ],
+     "go": "enough",
+     "text": "noctis.dlg.w_trial_limiar.ask.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:w_excess_limiar",
+      "flag:w_shard_limiar",
+      "conscience:+2"
+     ],
+     "go": "excess",
+     "text": "noctis.dlg.w_trial_limiar.ask.o2",
+     "weight": "major"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "enough": {
+   "end": true,
+   "line": "noctis.dlg.w_trial_limiar.enough",
+   "speaker": "narrator"
+  },
+  "excess": {
+   "end": true,
+   "line": "noctis.dlg.w_trial_limiar.excess",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.w_trial_limiar.start",
+   "options": [
+    {
+     "do": [
+      "flag:w_enough_limiar",
+      "flag:w_shard_limiar",
+      "conscience:-2"
+     ],
+     "go": "enough",
+     "text": "noctis.dlg.w_trial_limiar.start.o1",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:w_excess_limiar",
+      "flag:w_shard_limiar",
+      "conscience:+2"
+     ],
+     "go": "excess",
+     "text": "noctis.dlg.w_trial_limiar.start.o2",
+     "weight": "major"
+    },
+    {
+     "go": "ask",
+     "text": "noctis.dlg.w_trial_limiar.start.o3"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "narrator",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "where:realm:limiar",
+  "arc:1",
+  "thread:witness_road",
+  "needs:flag:w_lamp_given",
+  "needs:!flag:w_shard_limiar",
+  "needs:level>=20"
+ ]
+}

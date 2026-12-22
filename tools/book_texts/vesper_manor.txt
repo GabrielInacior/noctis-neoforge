@@ -258,3 +258,33 @@ O QUE RELATO. Todo amanhecer relato "nada visto". É verdade.
 É a frase mais cuidadosamente verdadeira que conheço. Não vemos nada. Fomos ensinados a não ver. É a primeira lição da guarda: estar onde ela gostaria que estivéssemos, e ver o que ela gostaria que víssemos.
 ---
 SE vier roubar a casa, esteja avisado: a coisa mais valiosa aqui não é a prata, e os guardas foram instruídos a não impedir que a leve. Foi-lhes dito que não é coisa que se possa levar.
+
+=== lampledger  [study]
+title: The Lamp Account | O Livro de Contas do Lampião
+author: Odile Pryce | Odile Pryce
+[en]
+THE LAMP ACCOUNT
+Extract kept apart from the household books
+---
+Odile Pryce, chancery. This is the account of the great lamp, copied from the Register of Lamps, because the Register is old and I am not.
+---
+RECEIVED, one lamp of thirteen panes, ground by Wick and Sons of Candle Street. Delivered under seal to the room with no windows. Cost: not entered. A gap in the book has been left, the width of a hand.
+---
+THE BEARER. A ferry-keeper's widow of the Mere road, taken by lot at the Candlemas fair. Her trade was the ford ferry, which she kept alone after her husband went into the river, and she did not like the lamp.
+---
+She signed with two letters, I. C., and asked one question of the clerk: whether the room would have a window. The clerk wrote that the question was noted.
+---
+It was noted. That is the whole of what was done about it. I have copied the page eleven times, and each time it is a little less steady.
+[pt]
+O LIVRO DE CONTAS DO LAMPIÃO
+Extrato guardado à parte dos livros da casa
+---
+Odile Pryce, chancelaria. Esta é a conta do grande lampião, copiada do Registro de Lampiões, porque o Registro é velho e eu não sou.
+---
+RECEBIDO, um lampião de treze lâminas, lapidado por Wick e Filhos da Rua da Vela. Entregue sob selo à sala sem janelas. Custo: não registrado. Deixou-se uma lacuna no livro, da largura de uma mão.
+---
+A PORTADORA. Uma viúva de balseiro da estrada do Lago, tirada por sorteio na feira da Candelária. O ofício dela era a balsa do vau, que ela tocava sozinha desde que o marido foi para o rio, e ela não gostava do lampião.
+---
+Assinou com duas letras, I. C., e fez uma única pergunta ao escrivão: se a sala teria janela. O escrivão anotou que a pergunta foi registrada.
+---
+Foi registrada. É tudo o que se fez a respeito. Copiei a página onze vezes, e cada vez ela fica um pouco menos firme.

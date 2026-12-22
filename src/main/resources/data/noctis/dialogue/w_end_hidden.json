@@ -1,0 +1,62 @@
+{
+ "id": "w_end_hidden",
+ "nodes": {
+  "book": {
+   "end": true,
+   "line": "noctis.dlg.w_end_hidden.book",
+   "speaker": "narrator"
+  },
+  "last": {
+   "line": "noctis.dlg.w_end_hidden.last",
+   "options": [
+    {
+     "do": [
+      "chronicle",
+      "flag:w_chronicle_read"
+     ],
+     "go": "book",
+     "text": "noctis.dlg.w_end_hidden.last.o1"
+    },
+    {
+     "go": "out",
+     "text": "noctis.dlg.w_end_hidden.last.o2"
+    }
+   ],
+   "speaker": "narrator"
+  },
+  "out": {
+   "end": true,
+   "line": "noctis.dlg.w_end_hidden.out",
+   "speaker": "narrator"
+  },
+  "start": {
+   "line": "noctis.dlg.w_end_hidden.start",
+   "options": [
+    {
+     "go": "last",
+     "text": "noctis.dlg.w_end_hidden.start.o1"
+    },
+    {
+     "do": [
+      "chronicle",
+      "flag:w_chronicle_read"
+     ],
+     "go": "book",
+     "text": "noctis.dlg.w_end_hidden.start.o2"
+    }
+   ],
+   "speaker": "narrator"
+  }
+ },
+ "speaker": "narrator",
+ "tags": [
+  "kind:ending",
+  "trigger:story",
+  "where:town",
+  "thread:door",
+  "wired:story",
+  "arc:9",
+  "needs:flag:vault_reign",
+  "needs:flag:story_epithet_hidden"
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "id": "cradle_1",
+ "nodes": {
+  "clause": {
+   "end": true,
+   "line": "noctis.dlg.cradle_1.clause",
+   "speaker": "tansy"
+  },
+  "leave": {
+   "end": true,
+   "line": "noctis.dlg.cradle_1.leave",
+   "speaker": "tansy"
+  },
+  "start": {
+   "line": "noctis.dlg.cradle_1.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.cradle_1.start.o1.confirm",
+     "do": [
+      "flag:cradle_told",
+      "esteem:thorns:-12",
+      "conscience:+3",
+      "realm:thorns:pale:-6"
+     ],
+     "go": "told",
+     "text": "noctis.dlg.cradle_1.start.o1",
+     "weight": "defining"
+    },
+    {
+     "do": [
+      "flag:cradle_clause",
+      "esteem:thorns:-4",
+      "esteem:pale:+6",
+      "realm:thorns:pale:+4"
+     ],
+     "go": "clause",
+     "text": "noctis.dlg.cradle_1.start.o2",
+     "weight": "major"
+    },
+    {
+     "do": [
+      "flag:cradle_left",
+      "esteem:thorns:+4",
+      "conscience:-2"
+     ],
+     "go": "leave",
+     "text": "noctis.dlg.cradle_1.start.o3"
+    }
+   ],
+   "speaker": "tansy"
+  },
+  "told": {
+   "end": true,
+   "line": "noctis.dlg.cradle_1.told",
+   "speaker": "tansy"
+  }
+ },
+ "speaker": "tansy",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "char:tansy",
+  "where:realm:gehena",
+  "faction:thorns",
+  "arc:1",
+  "thread:cradle",
+  "needs:flag:w_shard_gehena",
+  "needs:level>=55",
+  "needs:!flag:cradle_told",
+  "needs:!flag:cradle_clause",
+  "needs:!flag:cradle_left"
+ ]
+}

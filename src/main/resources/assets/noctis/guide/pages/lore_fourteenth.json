@@ -1,0 +1,64 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "In short"
+  },
+  {
+   "t": "p",
+   "text": "The Compact did not bind the three curses. It lent them, a night at a time, to a mortal who remembered for the thirteen what the curses made them do, so each of them could keep a mind. She was the fourteenth seat. One night she rose to answer a knock at the door and did not come back. The Cracking is the remembering returning to its owners."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Ending",
+    "What you did",
+    "What the Hall says"
+   ],
+   "rows": [
+    [
+     "The Tyrant",
+     "Sat in the chair with most Tesserae broken in siege",
+     "A ruler obeyed in everything and told nothing"
+    ],
+    [
+     "The Hidden Hand",
+     "Sat in the chair with most Tesserae lifted in the dark",
+     "A ruler nobody sees, accurate and unseen"
+    ],
+    [
+     "The Concord",
+     "Sat in the chair with most Tesserae given freely",
+     "The thirteen houses send soup, not heralds"
+    ],
+    [
+     "The Unbound Night",
+     "Left the chair empty",
+     "The Compact undone; the thirteen remember"
+    ],
+    [
+     "The Long Sleep",
+     "Covered the chair",
+     "The thirteen sleep, and somebody keeps the wick"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "The Chronicle"
+  },
+  {
+   "t": "p",
+   "text": "After any ending a scene offers the Chronicle of your reign: a written book told from what the game stored. Its sentences are your choices, in the order of the Houses, with the Elders' fates and the number of times you said enough."
+  },
+  {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Spoilers: this page tells the secret of the Compact."
+  },
+  {
+   "t": "link",
+   "page": "lore_seraph"
+  }
+ ]
+}

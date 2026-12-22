@@ -31,9 +31,9 @@ LANGS=['pt_br','es_es','fr_fr','de_de','it_it','ru_ru','zh_cn','ja_jp']
 # languages carry the interface strings and the page titles/summaries, and Minecraft falls back to en_us for the rest.
 GUIDE_PREFIX='noctis.guide.'
 # Dialogue and quest text (tools/dialogue_build.py) is authored in English and Brazilian Portuguese first; the other six languages fall back to en_us for now.
-DIALOGUE_PREFIXES=('noctis.dlg.','noctis.quest.','noctis.place.','noctis.prog.')  # noctis.place.*: tools/place_names.py writes English and pt_br only
+DIALOGUE_PREFIXES=('noctis.dlg.','noctis.quest.','noctis.place.','noctis.prog.','noctis.story.')  # noctis.place.*: tools/place_names.py writes English and pt_br only; noctis.prog.*: prog_data.py; noctis.story.*: tools/story_build.py
 # Dialogue lines that are the same in every language: a character answering with a proper name, or Latin.
-SAME_DIALOGUE={'noctis.dlg.aldric_pre.start.o1','noctis.dlg.vharn_leave.name.o1','noctis.quest.succession.order.title.1'}
+SAME_DIALOGUE={'noctis.dlg.aldric_pre.start.o1','noctis.dlg.vharn_leave.name.o1','noctis.quest.succession.order.title.1','noctis.dlg.w_hallam_2.start.o1','noctis.dlg.w_hallam_2.start.o2','noctis.dlg.w_hallam_2.start.o3','noctis.story.name.scribe','noctis.story.name.witness_child'}
 
 # Words that are the mod's own proper names (kept untranslated in every language). A value made only of these
 # words, digits, section codes, placeholders and punctuation may equal the English value.

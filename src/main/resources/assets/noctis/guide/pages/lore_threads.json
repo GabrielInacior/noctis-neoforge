@@ -1,0 +1,86 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "In short"
+  },
+  {
+   "t": "p",
+   "text": "Every thread ends in a flag that something else reads: a shop, a faction, a rumour, a scene, or the Chronicle. Nothing here is decoration."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Thread",
+    "Starts",
+    "What it changes"
+   ],
+   "rows": [
+    [
+     "A Name in the Roll",
+     "The Hall of Oaths",
+     "Your Vow is written in the Chronicle"
+    ],
+    [
+     "The Quiet Rule, the Law of the Hunt, the Silver Rule",
+     "Your House, Pack or Order",
+     "Esteem with your people, a rival or a friend alive or dead, the ending of your pact's chain"
+    ],
+    [
+     "A Pane of Glass",
+     "The first Tessera",
+     "Whether you carry the true name or a thin copy"
+    ],
+    [
+     "The Register of Lamps",
+     "Vesper Manor",
+     "Esteem and grudge with House Vesper; how much Dawn and Vesper trust each other"
+    ],
+    [
+     "A Lantern for Each",
+     "Lantern Hospice",
+     "Esteem with the Dawn Order, and a lantern lit in your name"
+    ],
+    [
+     "Four Men, One Road",
+     "Dawn Bastion",
+     "Dawn and the Penitents are friends or enemies afterwards"
+    ],
+    [
+     "The Last Boat",
+     "Seraph Gate",
+     "Loss either way: your standing with the Order, or your conscience"
+    ],
+    [
+     "The Bell That Rings Itself",
+     "Penitent Monastery",
+     "Esteem with the Penitents; one of two quiet endings"
+    ],
+    [
+     "The Three Flames",
+     "Hospice, Limiar, Gehena",
+     "How many times you said enough, which the last testimony reads"
+    ],
+    [
+     "The Cradle's Rent",
+     "=Gehena",
+     "How the Courts of Thorns and Pale regard each other"
+    ],
+    [
+     "Reckonings",
+     "Every faction at once",
+     "The relations between the realms, and whether a gate is open to you"
+    ]
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "warn",
+   "text": "Some choices close a door for good: the confirmation says so before it is taken."
+  },
+  {
+   "t": "link",
+   "page": "lore_acts"
+  }
+ ]
+}

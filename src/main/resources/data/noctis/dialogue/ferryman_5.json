@@ -1,0 +1,38 @@
+{
+ "id": "ferryman_5",
+ "nodes": {
+  "start": {
+   "line": "noctis.dlg.ferryman_5.start",
+   "options": [
+    {
+     "do": [
+      "flag:ferryman_released",
+      "conscience:-2"
+     ],
+     "go": "word",
+     "text": "noctis.dlg.ferryman_5.start.o1",
+     "weight": "major"
+    }
+   ],
+   "speaker": "ferryman"
+  },
+  "word": {
+   "end": true,
+   "line": "noctis.dlg.ferryman_5.word",
+   "speaker": "ferryman"
+  }
+ },
+ "speaker": "ferryman",
+ "tags": [
+  "kind:limiar",
+  "trigger:enter_place",
+  "wired:place",
+  "char:ferryman",
+  "arc:5",
+  "needs:flag:seen_ferryman_4",
+  "needs:flag:ferryman_kept",
+  "needs:flag:story_corona",
+  "needs:flag:w_name_true",
+  "needs:!flag:ferryman_released"
+ ]
+}

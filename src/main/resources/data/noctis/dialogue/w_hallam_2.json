@@ -1,0 +1,133 @@
+{
+ "id": "w_hallam_2",
+ "nodes": {
+  "c2": {
+   "line": "noctis.dlg.w_hallam_2.c2",
+   "options": [
+    {
+     "go": "c3",
+     "text": "noctis.dlg.w_hallam_2.c2.o1"
+    },
+    {
+     "go": "m3",
+     "text": "noctis.dlg.w_hallam_2.c2.o2"
+    },
+    {
+     "go": "m3",
+     "text": "noctis.dlg.w_hallam_2.c2.o3"
+    }
+   ]
+  },
+  "c3": {
+   "line": "noctis.dlg.w_hallam_2.c3",
+   "options": [
+    {
+     "go": "true",
+     "text": "noctis.dlg.w_hallam_2.c3.o1"
+    },
+    {
+     "go": "false",
+     "text": "noctis.dlg.w_hallam_2.c3.o2"
+    },
+    {
+     "go": "false",
+     "text": "noctis.dlg.w_hallam_2.c3.o3"
+    }
+   ]
+  },
+  "false": {
+   "line": "noctis.dlg.w_hallam_2.false",
+   "options": [
+    {
+     "do": [
+      "flag:w_name_false"
+     ],
+     "go": "out",
+     "text": "noctis.dlg.w_hallam_2.false.o1",
+     "weight": "major"
+    }
+   ]
+  },
+  "m2": {
+   "line": "noctis.dlg.w_hallam_2.m2",
+   "options": [
+    {
+     "go": "m3",
+     "text": "noctis.dlg.w_hallam_2.m2.o1"
+    },
+    {
+     "go": "m3",
+     "text": "noctis.dlg.w_hallam_2.m2.o2"
+    },
+    {
+     "go": "m3",
+     "text": "noctis.dlg.w_hallam_2.m2.o3"
+    }
+   ]
+  },
+  "m3": {
+   "line": "noctis.dlg.w_hallam_2.m3",
+   "options": [
+    {
+     "go": "false",
+     "text": "noctis.dlg.w_hallam_2.m3.o1"
+    },
+    {
+     "go": "false",
+     "text": "noctis.dlg.w_hallam_2.m3.o2"
+    },
+    {
+     "go": "false",
+     "text": "noctis.dlg.w_hallam_2.m3.o3"
+    }
+   ]
+  },
+  "out": {
+   "end": true,
+   "line": "noctis.dlg.w_hallam_2.out"
+  },
+  "start": {
+   "line": "noctis.dlg.w_hallam_2.start",
+   "options": [
+    {
+     "go": "c2",
+     "text": "noctis.dlg.w_hallam_2.start.o1"
+    },
+    {
+     "go": "m2",
+     "text": "noctis.dlg.w_hallam_2.start.o2"
+    },
+    {
+     "go": "m2",
+     "text": "noctis.dlg.w_hallam_2.start.o3"
+    }
+   ]
+  },
+  "true": {
+   "line": "noctis.dlg.w_hallam_2.true",
+   "options": [
+    {
+     "do": [
+      "flag:w_name_true"
+     ],
+     "go": "out",
+     "text": "noctis.dlg.w_hallam_2.true.o1",
+     "weight": "major"
+    }
+   ]
+  }
+ },
+ "speaker": "hallam",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "where:town",
+  "wired:story",
+  "char:hallam",
+  "arc:2",
+  "thread:pane",
+  "needs:flag:w_hallam_asked",
+  "needs:!flag:w_name_true",
+  "needs:!flag:w_name_false"
+ ]
+}
