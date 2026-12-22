@@ -1,6 +1,19 @@
 package br.noctis;
 
 import java.util.ArrayList;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.BlockPos;
 import java.util.HashMap;
 import java.util.List;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -24,6 +37,7 @@ final class TradeTest {
     catalogue(test);
     loops(test);
     counter(test);
+    money(test);
     System.out.println("NOCTIS TRADE checks " + checks);
   }
 
@@ -221,5 +235,64 @@ final class TradeTest {
   private static TradeNet.Row find(GameTestHelper test, ServerPlayer p, Denizens.Denizen d, String tab, String key) {
     var view = Market.book(test.getLevel().getServer()).view(p, d, Component.empty());
     return view.tabs().stream().filter(t -> t.id().equals(tab)).findFirst().orElseThrow().rows().stream().filter(r -> r.key().equals(key)).findFirst().orElseThrow();
+  }
+
+  /** Where money comes from: purses and their farm guard, chests, treasure, and rewards that are paid once. */
+  private static void money(GameTestHelper test) {
+    var l = test.getLevel();
+    var p = RaidTest.player(test, 20);
+    ok(test, Purses.share(1, 1) == 1 && Purses.share(60, 1) < .35 && Purses.share(1, 200) < .4 && Purses.share(9999, 9999) > 0, "the farm guard shrinks a purse, never below nothing");
+    var at = p.blockPosition();
+    var man = EntityType.PILLAGER.spawn(l, at, EntitySpawnReason.TRIGGERED);
+    ok(test, man != null && Purses.rank(man) == 0, "a pillager carries a common purse");
+    var bred = EntityType.PILLAGER.spawn(l, at, EntitySpawnReason.SPAWNER);
+    ok(test, bred != null && Purses.rank(bred) < 0, "nothing born of a spawner carries money");
+    var beast = EntityType.COW.spawn(l, at, EntitySpawnReason.TRIGGERED);
+    ok(test, beast != null && Purses.rank(beast) < 0, "a beast carries no money");
+    for (var it : l.getEntitiesOfClass(ItemEntity.class, man.getBoundingBox().inflate(6))) it.discard();
+    man.hurtServer(l, l.damageSources().fellOutOfWorld(), 10000);
+    ok(test, lying(test, at) == 0, "a death no player caused drops no coins");
+    var second = EntityType.PILLAGER.spawn(l, at, EntitySpawnReason.TRIGGERED);
+    second.hurtServer(l, l.damageSources().playerAttack(p), 10000);
+    ok(test, lying(test, at) > 0, "a player's kill drops the purse");
+    for (var it : l.getEntitiesOfClass(ItemEntity.class, second.getBoundingBox().inflate(6))) it.discard();
+    bred.discard();
+    beast.discard();
+
+    ok(test, chest(test, "noctis:chests/room_treasury", 40) > 0, "the treasury holds money");
+    ok(test, chest(test, "minecraft:chests/simple_dungeon", 80) > 0, "a vanilla chest may hold a few coins");
+    ok(test, chest(test, "minecraft:blocks/stone", 40) == 0, "nothing else holds money");
+
+    var held = Coins.wallet(p);
+    var box = new ItemStack(Foundry.item("silver_strongbox"));
+    p.setItemInHand(InteractionHand.MAIN_HAND, box);
+    box.getItem().use(l, p, InteractionHand.MAIN_HAND);
+    long got = Coins.wallet(p) - held;
+    ok(test, got >= Coins.HOLDS[1][0] && got <= Coins.HOLDS[1][1] && p.getMainHandItem().isEmpty(), "a strongbox empties into the wallet once: " + got);
+
+    held = Coins.wallet(p);
+    Rewards.once(p, "test:once", 70, Component.literal("x"));
+    Rewards.once(p, "test:once", 70, Component.literal("x"));
+    ok(test, Coins.wallet(p) == held + 70, "a one-time reward is paid once");
+    long sum = 0;
+    for (var stack : Coins.stacks(31_234)) sum += Coins.worth(stack);
+    ok(test, sum == 31_234, "stacks of coins add up to the sum");
+  }
+
+  private static long lying(GameTestHelper test, BlockPos at) {
+    long sum = 0;
+    for (var it : test.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(8))) sum += Coins.worth(it.getItem());
+    return sum;
+  }
+
+  private static long chest(GameTestHelper test, String table, int rolls) {
+    var l = test.getLevel();
+    var key = ResourceKey.create(Registries.LOOT_TABLE, Identifier.parse(table));
+    var loot = l.getServer().reloadableRegistries().getLootTable(key);
+    var params = new LootParams.Builder(l).withParameter(LootContextParams.ORIGIN, Vec3.ZERO).create(LootContextParamSets.CHEST);
+    long sum = 0;
+    for (int i = 0; i < rolls; i++)
+      for (var stack : loot.getRandomItems(params)) sum += Coins.worth(stack);
+    return sum;
   }
 }

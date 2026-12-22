@@ -291,6 +291,7 @@ final class Prologue {
     end(p);
     Noctis.put(p, STAGE, DONE);
     if (was && told) {
+      Rewards.once(p, "prologue", Rewards.PROLOGUE, T.tr("The first night"));
       if (chose(p)) Noctis.say(p, T.tr("§eWenna Sallow§7: Use what I gave you when you are ready. The Hall will open."));
       else Noctis.say(p, T.tr("§eWenna Sallow§7: When you are ready, a chalice, a fang or a medal will open the Hall. Your Atlas knows how they are made."));
     }

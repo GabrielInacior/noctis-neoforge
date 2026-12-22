@@ -84,7 +84,9 @@ The factions deal in silver, not in emeralds. A **Silver Crown** is 100 **Pennie
 - Coins you pick up go straight into your **wallet**; opening a counter pays in any you still carry. ¦ Moedas que você apanha vão direto para a **carteira**; abrir um balcão deposita as que ainda estiverem com você.
 - Coins from chests: use them to pay them in; sneak and use to pay in every coin you carry. ¦ Moedas de baús: use para depositar; agachado, use para depositar todas.
 - `/noctis money` tells you the balance. The wallet survives death. ¦ `/noctis money` mostra o saldo. A carteira sobrevive à morte.
-Silver comes from contracts, orders, the bounty board, chests, duels and from selling. It goes on wares, lessons, mending, wagers and tribute. ¦ A prata vem de contratos, pedidos, do quadro de recompensas, de baús, de duelos e das vendas. Ela vai em mercadorias, lições, consertos, apostas e tributos.
+- To take coins out, click the wallet at a counter (or press W), or use `/noctis money withdraw`. ¦ Para sacar, clique na carteira em um balcão (ou aperte W), ou use `/noctis money withdraw`.
+Quests, story chapters, contracts, trials, bosses and Nemeses pay silver; the offer says how much. It also lies in chests, in purses, strongboxes and hoards, and in the pockets of the people and house soldiers you kill. Beasts carry none. ¦ Missões, capítulos da história, contratos, provações, chefes e Nêmesis pagam prata; a oferta diz quanto. Ela também está em baús, em bolsas, cofres e tesouros, e nos bolsos das pessoas e soldados das casas que você mata. Feras não carregam nada.
+Killing in one place for long, or many in one day, fills less and less of each purse, and spawner creatures carry nothing. It goes on wares, lessons, mending, wagers and tribute. ¦ Matar muito tempo no mesmo lugar, ou muitos num só dia, rende cada vez menos por bolsa, e criaturas de geradores não carregam nada. A prata vai em mercadorias, lições, consertos, apostas e tributos.
 
 @page selling_goods | cat=factions | icon=silver_penny | see=npc_trading,silver_money
 title: Selling, Orders and the Back Room ¦ Vender, pedidos e a sala dos fundos

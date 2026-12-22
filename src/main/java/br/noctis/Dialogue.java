@@ -642,15 +642,20 @@ final class Dialogue {
     }
     Quests.talk(p, d.getUUID(), id);
     var b = book(p);
+    int worth = Rewards.scene(sc);
+    if (worth > 0 && id.equals("start") && !n.end() && !Rewards.paid(p, "scene:" + sc.id()))
+      note = Component.empty().append(note).append(T.tr("§6Seeing this through pays %s.", Coins.words(worth)));
     if (n.end()) finish(p, sc);
     else if (b.resume.size() < QuestData.RESUME || b.resume.containsKey(sc.id())) b.resume.put(sc.id(), id);
-    s.page = () -> scenePage(p, d, s, sc, n, note);
+    var shown = note;
+    s.page = () -> scenePage(p, d, s, sc, n, shown);
   }
 
   private static void finish(ServerPlayer p, Script sc) {
     var b = book(p);
     b.resume.remove(sc.id());
     if (!sc.has("kind:teacher") && b.seen.size() < QuestData.SEEN) b.seen.add(sc.id());
+    Rewards.once(p, "scene:" + sc.id(), Rewards.scene(sc), T.tr("A chapter seen through"));
     Quests.dirty(Quests.server(p));
   }
 

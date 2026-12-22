@@ -4381,8 +4381,6 @@
   "noctis.t.s_seized_the_rank.8200e47d4d": "%s夺取了%s的阶位。",
   "noctis.t.s_sends_s_to.c3586a4e44": "%s sends %s to settle the matter. Stay within %s blocks of where you stand. Win and the grudge falls by 45. Flee, fall or fail and %s keeps your wager.",
   "noctis.t.s_settlement_known_s.4ebf555963": "已发现 %s 的定居点：%s（等级 %s）",
-  "noctis.t.s_silver.6139767d7c": "%s 白银",
-  "noctis.t.s_silver_and_s.16685c2e98": "%s 白银和 %s 鲜血经验",
   "noctis.t.s_speed.4887a0037f": "速度 +%s%%",
   "noctis.t.s_ss_withdraw_to.f4959578c3": "%s  ·  %ss  ·  撤退即可中断",
   "noctis.t.s_stacks_of_goods.66fc820073": "%s stacks of goods were carried off.",

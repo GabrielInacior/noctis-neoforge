@@ -276,6 +276,7 @@ final class Story {
       for (var s : t.steps()) {
         boolean ok = all(p, s.done());
         lines.add(Component.literal(ok ? "✔ " : "> ").append(Component.translatable(s.text())));
+        lines.add(Component.literal("   ").append(ok ? T.tr("Paid: %s", Coins.words(Rewards.THREAD_STEP * t.act())) : T.tr("Pays %s", Coins.words(Rewards.THREAD_STEP * t.act()))).withStyle(ChatFormatting.GOLD));
         if (!ok) {
           lines.add(Guidance.placeLine(p, s.where()).copy().withStyle(ChatFormatting.GRAY));
           done = false;
@@ -283,10 +284,23 @@ final class Story {
         }
       }
       var state = Component.translatable(actKey(t.act()));
+      lines.add(T.tr("The whole thread pays %s more", Coins.words(Rewards.THREAD_DONE * t.act())).copy().withStyle(ChatFormatting.GOLD));
       if (done) state = state.append(Component.literal("  ·  ")).append(Component.translatable("noctis.story.ui.thread_done"));
       out.add(new DialogueNet.Chapter(0, done ? 5 : 4, 0, Component.translatable(t.title()), state, lines));
     }
     return out;
+  }
+
+  /** Pays the steps of the threads that are done, once each, in order; then the thread. */
+  static void reward(ServerPlayer p) {
+    for (var t : threads()) {
+      if (!t.pact().isEmpty() && Noctis.get(p, "path") != List.of("", "vampire", "werewolf", "hunter").indexOf(t.pact())) continue;
+      if (!all(p, t.start())) continue;
+      int i = 0;
+      for (; i < t.steps().size() && all(p, t.steps().get(i).done()); i++)
+        Rewards.once(p, "step:" + t.id() + ":" + t.steps().get(i).id(), (long) Rewards.THREAD_STEP * t.act(), Component.translatable(t.title()));
+      if (i == t.steps().size()) Rewards.once(p, "thread:" + t.id(), (long) Rewards.THREAD_DONE * t.act(), Component.translatable(t.title()));
+    }
   }
 
   // ------------------------------------------------------------------ effects of scenes

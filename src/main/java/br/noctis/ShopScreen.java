@@ -53,6 +53,8 @@ final class ShopScreen extends Screen {
   private boolean sent;
   private long confirmUntil, coinsFrom = -1, walletFrom;
   private boolean coinsIn;
+  /** The little till under the wallet: coins out and in. */
+  private boolean till;
   // layout
   private int x0, y0, w, h, colW, colX, gridX, gridY, gridW, gridH, cols;
   private final List<int[]> hits = new ArrayList<>();
@@ -348,6 +350,14 @@ final class ShopScreen extends Screen {
       }
       return super.keyPressed(e);
     }
+    if (till && e.isEscape()) {
+      till = false;
+      return true;
+    }
+    if (e.key() == GLFW.GLFW_KEY_W) {
+      till = !till;
+      return true;
+    }
     if (e.isEscape() || minecraft.options.keyInventory.matches(e)) {
       onClose();
       return true;
@@ -420,7 +430,16 @@ final class ShopScreen extends Screen {
     super.extractRenderState(g, mx, my, delta);
     coins(g);
     if (!view.status().getString().isEmpty()) status(g, s);
-    if (hover != null) card(g, s, hover, mx, my);
+    int ww = twoWidth(shownWallet()), wx = x0 + w - 10 - ww;
+    boolean overWallet = UiKit.inside(mx, my, wx - 3, y0 + 8, ww + 6, 13);
+    if (overWallet && !till) g.fill(wx - 3, y0 + 20, x0 + w - 7, y0 + 21, s.accent());
+    hit(wx - 3, y0 + 8, ww + 6, 13, () -> {
+      till = !till;
+      sound(SoundEvents.UI_BUTTON_CLICK.value(), 1.2f);
+    });
+    if (till) till(g, s, mx, my);
+    else if (overWallet) UiKit.tooltip(g, font, s, TC.s("Take coins out or pay them in (W)"), mx, my);
+    else if (hover != null) card(g, s, hover, mx, my);
   }
 
   private void header(GuiGraphicsExtractor g, Skin s) {
@@ -438,6 +457,25 @@ final class ShopScreen extends Screen {
     UiKit.shrunk(g, font, view.house().getString(), tx, py + 12, right - tx, s.accent());
     var lines = font.split(view.greeting(), right - tx);
     for (int i = 0; i < Math.min(2, lines.size()); i++) g.text(font, lines.get(i), tx, py + 24 + i * 10, s.muted(), false);
+  }
+
+  private void till(GuiGraphicsExtractor g, Skin s, int mx, int my) {
+    String[] labels = {TC.s("Take 1 crown"), TC.s("Take 10 crowns"), TC.s("Pay in my coins")};
+    int bw = 0;
+    for (var l : labels) bw = Math.max(bw, font.width(l) + 16);
+    int bx = x0 + w - 12 - bw, by = y0 + 25;
+    g.nextStratum();
+    UiKit.part(g, s, UiKit.Part.TOOLTIP, bx - 5, by - 5, bw + 10, labels.length * 18 + 8);
+    hit(bx - 5, by - 5, bw + 10, labels.length * 18 + 8, () -> {});
+    for (int i = 0; i < labels.length; i++) {
+      int amount = i == 0 ? 100 : i == 1 ? 1000 : 0, y = by + i * 18;
+      boolean can = amount <= view.wallet();
+      UiKit.button(g, font, s, labels[i], bx, y, bw, 16, mx, my, can);
+      if (can) hit(bx, y, bw, 16, () -> {
+        sent = false;
+        ClientPacketDistributor.sendToServer(new Act(amount == 0 ? "deposit" : "withdraw", amount == 0 ? List.of() : List.of(new Line("buy", "", amount))));
+      });
+    }
   }
 
   /** The wallet as shown: after a deal it counts towards the new sum. */

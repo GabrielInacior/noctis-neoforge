@@ -343,11 +343,11 @@ final class DialogueQuests {
     return BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(Quests.norm(mob))).getDescription();
   }
 
-  /** "4 silver ingots and 120 Blood XP". */
+  /** "4 crowns and 120 Blood XP". */
   static Component reward(Quest q) {
     var plan = q.plan;
-    if (plan.silver > 0 && plan.xp > 0) return T.tr("%s silver and %s Blood XP", plan.silver, plan.xp);
-    if (plan.silver > 0) return T.tr("%s silver", plan.silver);
+    if (plan.silver > 0 && plan.xp > 0) return T.tr("%s and %s Blood XP", Coins.words(plan.silver), plan.xp);
+    if (plan.silver > 0) return Coins.words(plan.silver);
     if (plan.xp > 0) return T.tr("%s Blood XP", plan.xp);
     return T.tr("the thanks of those who asked");
   }

@@ -71,6 +71,66 @@ R = [
     "....oooooooo....",
     "................",
 ]
+# treasure: a tied purse, an iron-bound strongbox, a heap
+BAG = {'o': (34, 22, 16), 'd': (96, 58, 34), 'm': (132, 84, 48), 'l': (176, 120, 70), 'g': (255, 236, 164), 'k': (168, 40, 52), 'c': (236, 188, 78), 'C': (196, 140, 46)}
+BOX = {'o': (24, 18, 20), 'd': (72, 40, 30), 'm': (112, 66, 42), 'l': (146, 92, 56), 'i': (100, 106, 126), 'I': (176, 184, 204), 'c': (236, 188, 78), 'g': (255, 236, 164)}
+HEAP = {'o': (40, 30, 16), 'd': (138, 92, 30), 'm': (196, 140, 46), 'c': (236, 188, 78), 'g': (255, 236, 164), 's': (148, 156, 176), 'S': (222, 228, 242), 'r': (196, 36, 62)}
+PURSE = [
+    "................",
+    "................",
+    "......oooo......",
+    ".....olmmdo.....",
+    "......oddo......",
+    ".....okkkko.....",
+    "....olmmmmdo....",
+    "...olmmmmmmdo...",
+    "..olmmcccmmmdo..",
+    "..olmcgCCCmmdo..",
+    "..olmcCCCCmmdo..",
+    "..olmmCCCmmddo..",
+    "...odmmmmmddo...",
+    "....oddddddo....",
+    ".....oooooo.....",
+    "................",
+]
+STRONGBOX = [
+    "................",
+    "................",
+    "...oooooooooo...",
+    "..olllllllllmo..",
+    "..oiIlllllliio..",
+    "..oiIlllllliio..",
+    "..ooooooooooo...",
+    "..oiImmccmmiio..",
+    "..oiImmcgmmiio..",
+    "..oiImmddmmiio..",
+    "..oiImmmmmmiio..",
+    "..oiIddddddiio..",
+    "..oooooooooooo..",
+    "................",
+    "................",
+    "................",
+]
+HOARD = [
+    "................",
+    "................",
+    "................",
+    "................",
+    "......ooo.......",
+    ".....ogcco.oo...",
+    "....oocmdooSSo..",
+    "...ogcodooosso..",
+    "..ocmmdogccorro.",
+    "..oddgccocmdoSo.",
+    ".oSSocmmdddogcco",
+    ".osssodddogccmdo",
+    "ogccogccoocmmddo",
+    "ocmmdcmmdoddddo.",
+    "ooooooooooooooo.",
+    "................",
+]
+TREASURE = {'coin_purse': (PURSE, BAG, 'Coin Purse', 'Bolsa de Moedas'), 'silver_strongbox': (STRONGBOX, BOX, 'Strongbox', 'Cofre de Prata'),
+            'silver_hoard': (HOARD, HEAP, 'Silver Hoard', 'Tesouro de Prata')}
 COINS = {'silver_penny': (P, PENNY, 'Silver Penny'), 'silver_crown': (C, CROWN, 'Silver Crown'), 'silver_regal': (R, REGAL, 'Silver Regal')}
 PT = {'silver_penny': 'Vintém de Prata', 'silver_crown': 'Coroa de Prata', 'silver_regal': 'Régio de Prata'}
 
@@ -90,14 +150,19 @@ def dump(path, data):
 
 
 def main():
-    sheet = Image.new('RGBA', (16 * 3 * 10, 160), (139, 139, 139, 255))
+    sheet = Image.new('RGBA', (16 * 3 * 10, 320), (139, 139, 139, 255))
     for i, (name, (rows, pal, _)) in enumerate(COINS.items()):
         im = draw(rows, pal)
         im.save(ASSETS / 'textures/item' / (name + '.png'))
         sheet.alpha_composite(im.resize((160, 160), Image.NEAREST), (i * 160, 0))
         dump(ASSETS / 'items' / (name + '.json'), {'model': {'type': 'minecraft:model', 'model': 'noctis:item/' + name}})
         dump(ASSETS / 'models/item' / (name + '.json'), {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'noctis:item/' + name}})
-    for lang, names in (('en_us', {k: v[2] for k, v in COINS.items()}), ('pt_br', PT)):
+    for name, (rows, pal, _, _) in TREASURE.items():
+        draw(rows, pal).save(ASSETS / 'textures/item' / (name + '.png'))
+        sheet.alpha_composite(draw(rows, pal).resize((160, 160), Image.NEAREST), (list(TREASURE).index(name) * 160, 160))
+        dump(ASSETS / 'items' / (name + '.json'), {'model': {'type': 'minecraft:model', 'model': 'noctis:item/' + name}})
+        dump(ASSETS / 'models/item' / (name + '.json'), {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'noctis:item/' + name}})
+    for lang, names in (('en_us', {k: v[2] for k, v in {**COINS, **TREASURE}.items()}), ('pt_br', {**PT, **{k: v[3] for k, v in TREASURE.items()}})):
         p = ASSETS / 'lang' / (lang + '.json')
         d = json.loads(p.read_text(encoding='utf8'))
         for k, v in names.items():

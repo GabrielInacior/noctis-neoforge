@@ -1606,6 +1606,7 @@ final class Raids extends SavedData {
           Foundry.reward(player, Peace.gem(r.faction));
           if (ratio >= .5) Foundry.reward(player, Peace.gem(r.faction));
           Web.gainXp(player, Math.min(400, 40 + sent * 12));
+          Rewards.pay(player, Math.min(Rewards.RAID_MAX, (long) Rewards.RAID_EACH * sent), T.tr("The raid was turned away"));
         }
       }
       case BREACHED -> {

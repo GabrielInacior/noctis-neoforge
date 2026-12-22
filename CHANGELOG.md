@@ -43,6 +43,15 @@ Status: implemented and measured by machine; **nobody has listened to it, in gam
 - **The hunters' own sound** (owner's request): a great clock ticking, an iron bell, timpani, field-drum beats and rolls, anvil strikes from the forge and a low male drone under the organ chorale.
 - Replaces the old `music.hall` chorale.
 
+## Money for deeds (22/12/2026, branch wt/trade)
+
+Design: [docs/TRADE.md](docs/TRADE.md). Status: implemented and GameTested; income is simulated, **not measured in play**.
+
+- Journal quests, story threads, dialogue chapters, contracts, the bounty board, trials, capstones, bosses, Elders, Nemesis kills, raids and the first night pay silver; offers show the sum first.
+- Chests hold coins and treasure (Coin Purse, Strongbox, Silver Hoard) through a configurable global loot modifier; vanilla chests a few.
+- Humanoid and house enemies drop purses when a player kills them, with a farm guard; beasts do not.
+- The wallet at a counter takes coins out and pays them in; `/noctis money withdraw|deposit`.
+
 ## Bodies that match the words: Nemeses and named voices (22/12/2026, branch wt/looks)
 
 Design: [docs/NEMESIS.md](docs/NEMESIS.md) section 13. Status: implemented, GameTest green, captured in the preview client; **no person has played or fought them**.
@@ -451,7 +460,7 @@ First of five parts of the compass and world map ([docs/ATLAS.md](docs/ATLAS.md)
 - **To test:** the Journal in a client (not yet captured), multiplayer follow state after relog, discovery while flying fast.
 
 
-
+
 ## Spells anywhere: 15 innate powers rebuilt, no-target casting, one damage path with a power hook (20/12/2026, branch wt/spells; review fixes the same day)
 
 - **Implemented, the refusal is gone.** `Powers.cast` no longer searches for a target and no longer says "No monsters in sight". Every innate power and every art casts with nothing in view and still does its job where you aim (projectile that bursts on the first wall, ground area at the crosshair, dash, leap, ward, snare rune, summon). When a foe is near the crosshair, aim assist (`SpellKit.assist`) picks it. The close single-target arts (Riposte, Moon Fang, Gore, Smite, Backstab and five more) leave a visible rake (trail, crescent, sparks) when the lunge finds nothing: they were 3 to 6 particles before.

@@ -30,8 +30,16 @@ final class Coins {
   static final long[] WORTH = {10_000, 100, 1};
   static final long MAX = 1_000_000_000_000L;
 
+  /** Treasure: what a use pays into the wallet, least and most, in pennies. */
+  static final String[] TREASURE = {"coin_purse", "silver_strongbox", "silver_hoard"};
+  static final int[][] HOLDS = {{40, 140}, {300, 700}, {1200, 2400}};
+
   static void init() {
     for (String id : ID) Foundry.items.put(id, ITEMS.registerItem(id, Coin::new));
+    for (int i = 0; i < TREASURE.length; i++) {
+      int[] range = HOLDS[i];
+      Foundry.items.put(TREASURE[i], ITEMS.registerItem(TREASURE[i], p -> new Treasure(p.stacksTo(16), range)));
+    }
     var bus = NeoForge.EVENT_BUS;
     bus.addListener(Coins::pickup);
     bus.addListener(Coins::commands);
@@ -78,16 +86,23 @@ final class Coins {
   static boolean withdraw(ServerPlayer p, long amount) {
     // never more than three full stacks of the largest coin at once
     if (amount <= 0 || amount > 3 * 64 * WORTH[0] || !pay(p, amount)) return false;
-    for (int i = 0; i < ID.length; i++) {
+    for (var stack : stacks(amount)) if (!p.getInventory().add(stack)) p.drop(stack, false);
+    return true;
+  }
+
+  /** A sum as stacks of coins, the largest first. */
+  static java.util.List<ItemStack> stacks(long amount) {
+    var out = new java.util.ArrayList<ItemStack>();
+    for (int i = 0; i < ID.length && amount > 0; i++) {
       long n = amount / WORTH[i];
       amount %= WORTH[i];
       while (n > 0) {
         var stack = new ItemStack(Foundry.item(ID[i]), (int) Math.min(64, n));
         n -= stack.getCount();
-        if (!p.getInventory().add(stack)) p.drop(stack, false);
+        out.add(stack);
       }
     }
-    return true;
+    return out;
   }
 
   /** "3 regals 4 crowns 5 pennies", without the parts that are zero. */
@@ -131,6 +146,18 @@ final class Coins {
           say(p, T.tr("§6Wallet: %s", words(wallet(p))));
           return 1;
         })
+        .then(Commands.literal("deposit").executes(c -> {
+          var p = c.getSource().getPlayerOrException();
+          say(p, T.tr("§7+%s • wallet: %s", words(deposit(p)), words(wallet(p))));
+          return 1;
+        }))
+        .then(Commands.literal("withdraw").then(Commands.argument("pennies", com.mojang.brigadier.arguments.LongArgumentType.longArg(1)).executes(c -> {
+          var p = c.getSource().getPlayerOrException();
+          long n = com.mojang.brigadier.arguments.LongArgumentType.getLong(c, "pennies");
+          if (withdraw(p, n)) say(p, T.tr("§7You take %s out • wallet: %s", words(n), words(wallet(p))));
+          else say(p, T.tr("§cYour wallet does not hold that much."));
+          return 1;
+        })))
         .then(Commands.literal("add").requires(s -> s.permissions().hasPermission(net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
             .then(Commands.argument("pennies", com.mojang.brigadier.arguments.LongArgumentType.longArg()).executes(c -> {
               var p = c.getSource().getPlayerOrException();
@@ -138,6 +165,34 @@ final class Coins {
               say(p, T.tr("§6Wallet: %s", words(wallet(p))));
               return 1;
             })))));
+  }
+
+  /** A purse, a strongbox or a hoard: used, it empties into the wallet. */
+  static final class Treasure extends Item {
+    private final int[] holds;
+
+    Treasure(Properties p, int[] holds) {
+      super(p);
+      this.holds = holds;
+    }
+
+    @Override
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+      if (player instanceof ServerPlayer p) {
+        long w = holds[0] + p.getRandom().nextInt(holds[1] - holds[0] + 1);
+        add(p, w);
+        p.getItemInHand(hand).shrink(1);
+        level.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1f, 1.1f);
+        p.sendSystemMessage(T.tr("§7+%s • wallet: %s", words(w), words(wallet(p))), true);
+      }
+      return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext ctx, net.minecraft.world.item.component.TooltipDisplay display,
+        java.util.function.Consumer<Component> out, net.minecraft.world.item.TooltipFlag flag) {
+      out.accept(T.tr("§7Holds %s to %s. Use to empty it into your wallet.", words(holds[0]), words(holds[1])));
+    }
   }
 
   static final class Coin extends Item {
