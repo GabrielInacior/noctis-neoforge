@@ -40,12 +40,7 @@ final class ElderTest {
 
   /** Where the altar of a bloodline stands. */
   static BlockPos altar(ServerLevel hall, int line) {
-    int pact = Bloodline.pact(line), k = Bloodline.place(line);
-    if (pact == 2) {
-      int[] at = new StarHall(hall, Hall.originX(pact)).at(k, StarHall.END - 5, 0);
-      return new BlockPos(Hall.originX(pact) + at[0], Hall.FLOOR + 3, at[1]);
-    }
-    return new Hall.Site(hall, Hall.originX(pact)).at(k, 23, 0, 3);
+    return HallPlan.get(hall.getServer()).domains().get(line).altar();
   }
 
   static void stand(ServerPlayer p, BlockPos altar) {
@@ -181,7 +176,7 @@ final class ElderTest {
     var p = DialogueTest.player(test, 20, 2);
     Noctis.put(p, "line", 0);
     var home = hall(p);
-    Hall.build(home, 2);
+    Hall.build(home);
     var at = altar(home, line);
     check(Elders.open(p, line, at) == null, "No conversation from outside the Hall");
     check(Hall.enter(p), "Into the wolves' hall");

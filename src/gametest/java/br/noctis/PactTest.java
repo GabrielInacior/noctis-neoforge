@@ -589,23 +589,7 @@ public final class PactTest {
         test.assertTrue(Hall.enter(p) && p.level().dimension() == Hall.KEY, "Enter the hall");
         test.assertTrue(!Hall.enter(p), "No second entry from inside the hall");
         var hallLevel = p.level().getServer().getLevel(Hall.KEY);
-        var site=new Hall.Site(hallLevel,Hall.originX(i));
-        if (i == 2) {
-          // The werewolf hall is a five-pointed star: one nave per bloodline, the altar in each apse.
-          var star = new StarHall(hallLevel, Hall.originX(i));
-          for (int k = 0; k < Bloodline.linesOf(i).length; k++) {
-            int[] at = star.at(k, StarHall.END - 5, 0);
-            var altar = new BlockPos(Hall.originX(i) + at[0], Hall.FLOOR + 3, at[1]);
-            test.assertTrue(hallLevel.getBlockState(altar).is(Decor.base(Bloodline.LINES[Bloodline.linesOf(i)[k]].id() + "_oath_altar")), "Star altar " + k);
-          }
-        } else for (int k=0;k<4;k++) {
-            var altar=site.at(k,23,0,3);
-            test.assertTrue(hallLevel.getBlockState(altar).is(Decor.base(Bloodline.LINES[(i-1)*4+k].id()+"_oath_altar")),"Altar intact "+k);
-            test.assertTrue(hallLevel.getBlockState(site.at(k,21,0,3)).isAir(),"Altar access");
-            test.assertTrue(hallLevel.getBlockState(site.at(k,10,7,5)).getBlock() instanceof Lancet,"Hall glass");
-            test.assertTrue(!hallLevel.getBlockState(site.at(k,13,0,i==1?29:i==2?24:20)).isAir(),"Nave roof");
-          }
-        test.assertTrue(hallLevel.getBlockState(new BlockPos(Hall.originX(i)+5,Hall.FLOOR+1,5)).is(Decor.base("hall_return_stone")),"Exit intact");
+        if (i == 1) HallTest.check(test, hallLevel);
         int foreign = i == 1 ? 4 : 0;
         test.assertTrue(!Hall.choose(p, foreign) && !Hall.choose(p, (i - 1) * 4 + 1) && Bloodline.line(p) < 0 && p.level().dimension() == Hall.KEY, "No oath without a conversation with the Elder");
         test.assertTrue(ElderTest.swear(p, (i - 1) * 4 + 1), "Sworn at the Elder's altar");

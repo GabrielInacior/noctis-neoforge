@@ -4,7 +4,7 @@
 
 Use a mesma pasta C:\Project\Noctis. O commit 32af787 contém o estado compartilhado de 0.3.1 antes deste passe, inclusive o Hall, as dungeons de Claude e os vitrais, cidades e efeitos de Codex. Veja `git diff --stat 32af787 HEAD` e [o registro atual](docs/COORDENACAO.md). As instruções de 0.3.0 abaixo são históricas. Confira primeiro `git status -sb` e as mudanças dos outros autores.
 
-- Hall.java constrói o salão inicial. OathVault.java complementa os quatro braços na primeira visita e atualiza os salões antigos. A pedra magnética em (originX, 62, 0) é a marca de conclusão. Preserve os doze altares, saída, coordenadas e dados de retorno. A atualização sobrescreve partes da construção original na dimensão do salão.
+- O Salão dos Juramentos é uma catedral única gerada por `python tools/hall_build.py`, com um domínio por linhagem ([HALL](docs/HALL.md)). `OathVault.java`, `StarHall.java` e os três salões antigos foram removidos.
 - O gerador dungeons.py chama arena_finish.py depois da divisão em peças. Execute check_dungeons.py. Não restaure os NBT antigos por cima da arena corrigida do Ivory Colossus. Ferramentas, ordem e cenas em [TOOLS](docs/TOOLS.md).
 - PactShortcuts.java usa ScreenEvent e controles configuráveis. Preserve os números dos slots, das linhagens e dos nós salvos. Todos os textos do jogo em inglês. Use JDK 25 e NeoForge 26.1.2.130. Cliente e servidor devem usar o mesmo JAR.
 

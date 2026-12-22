@@ -219,22 +219,20 @@ final class Compact {
   // ------------------------------------------------------------------ the Hall
 
   /**
-   * The Corona of the Hall of Oaths hangs a socket under the lantern at the end of each nave, and each socket is the Tessera of that
-   * nave's bloodline. Drawn for one player at a time out of particles, from the player's own record, so that two players in the same
-   * Hall each see their own pieces: an empty socket is four grey corners, a Slain one is cracked and red, a Stolen one is veiled and
-   * dark, a Given one is clear and steady.
+   * The broken Corona over the crossing of the Hall has thirteen sockets, one under each point of the ring, and each is the Tessera of
+   * one bloodline. Drawn for one player at a time out of particles, from the player's own record, so that two players in the same Hall
+   * each see their own pieces: an empty socket (and every socket of another pact) is four grey corners, a Slain one is cracked and red,
+   * a Stolen one is veiled and dark, a Given one is clear and steady.
    */
   static void hall(ServerPlayer p, ServerLevel l) {
     int pact = get(p, "path");
-    if (pact < 1 || pact > 3 || p.tickCount % 5 != 0) return;
-    int[] lines = Bloodline.linesOf(pact);
-    for (int k = 0; k < lines.length; k++) {
-      int line = lines[k];
-      // the cross halls have four naves on the axes; the wolves' star has five at 72 degrees (StarHall)
-      double dx = pact == 2 ? Math.cos(Math.toRadians(-90 + 72 * k)) : Hall.DIRS[k][0], dz = pact == 2 ? Math.sin(Math.toRadians(-90 + 72 * k)) : Hall.DIRS[k][1];
-      double cx = Hall.originX(pact) + .5 + dx * 5, cz = .5 + dz * 5, cy = Hall.FLOOR + 7.6;
-      // the plane of the tile faces the crossing: it spans the axis perpendicular to the nave
-      socket(p, l, cx, cy, cz, -dz, dx, how(p, line), p.tickCount);
+    if (pact < 1 || pact > 3 || p.tickCount % 5 != 0 || p.getX() * p.getX() + p.getZ() * p.getZ() > 48 * 48) return;
+    for (var socket : HallPlan.get(l.getServer()).sockets().entrySet()) {
+      int line = socket.getKey();
+      var at = socket.getValue();
+      // the plane of the tile faces the centre of the ring
+      double r = Math.max(1, Math.hypot(at.x - .5, at.z - .5)), dx = (at.x - .5) / r, dz = (at.z - .5) / r;
+      socket(p, l, at.x, at.y, at.z, -dz, dx, Bloodline.pact(line) == pact ? how(p, line) : NONE, p.tickCount);
     }
   }
 

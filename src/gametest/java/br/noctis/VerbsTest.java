@@ -179,9 +179,14 @@ final class VerbsTest {
     test.assertTrue(p.hasEffect(net.minecraft.world.effect.MobEffects.INVISIBILITY) && Verbs.mem(p).ambushUntil > now(p), "Verbs: Night Step hides and arms an ambush");
     swing(test, p, z, 10);
     float ambush = lost(z);
-    z.setHealth(1000);
-    swing(test, p, z, 10);
-    test.assertTrue(ambush > lost(z) * 1.6f, "Verbs: the ambush blow is far harder (" + ambush + " against " + lost(z) + ")");
+    // The plain blow can crit, so take the smallest of several to compare with.
+    float plain = Float.MAX_VALUE;
+    for (int k = 0; k < 8; k++) {
+      z.setHealth(1000);
+      swing(test, p, z, 10);
+      plain = Math.min(plain, lost(z));
+    }
+    test.assertTrue(ambush > plain * 1.6f, "Verbs: the ambush blow is far harder (" + ambush + " against " + plain + ")");
     p.teleportTo(from.x, from.y, from.z);
     clear(test, p);
 

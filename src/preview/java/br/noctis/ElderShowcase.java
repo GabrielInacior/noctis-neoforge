@@ -62,21 +62,16 @@ final class ElderShowcase {
   }
 
   private static BlockPos altar(ServerLevel hall, int line) {
-    int pact = Bloodline.pact(line), k = Bloodline.place(line);
-    if (pact == 2) {
-      int[] a = new StarHall(hall, Hall.originX(pact)).at(k, StarHall.END - 5, 0);
-      return new BlockPos(Hall.originX(pact) + a[0], Hall.FLOOR + 3, a[1]);
-    }
-    return new Hall.Site(hall, Hall.originX(pact)).at(k, 23, 0, 3);
+    return HallPlan.get(hall.getServer()).domains().get(line).altar();
   }
 
   /** Puts the player in front of an altar of the Hall, looking at it. */
   private static void stand(ServerPlayer p, int line) {
     var hall = p.level().getServer().getLevel(Hall.KEY);
     var a = altar(hall, line);
-    int pact = Bloodline.pact(line);
-    double dx = Hall.originX(pact) + .5 - (a.getX() + .5), dz = .5 - (a.getZ() + .5), len = Math.sqrt(dx * dx + dz * dz);
-    double x = a.getX() + .5 + dx / len * 2.6, z = a.getZ() + .5 + dz / len * 2.6;
+    var front = HallPlan.get(hall.getServer()).domains().get(line).front();
+    double dx = front.getX(), dz = front.getZ();
+    double x = a.getX() + .5 + dx * 2.6, z = a.getZ() + .5 + dz * 2.6;
     float yaw = (float) Math.toDegrees(Math.atan2(dx, -dz));
     p.teleportTo(hall, x, a.getY(), z, Set.of(), yaw, 22, true);
   }
