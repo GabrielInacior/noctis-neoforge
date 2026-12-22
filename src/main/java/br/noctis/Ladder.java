@@ -170,6 +170,26 @@ final class Ladder {
     commit(l, p, victim.faction(), Crime.ASSAULT, victim.blockPosition(), seen, now);
   }
 
+  /** A townsperson was struck: whoever of the town saw it takes it as they would the blow on a resident. */
+  static void assaultFolk(ServerLevel l, ServerPlayer p, TownFolk victim, long now) {
+    var b = WorldBrain.get(l);
+    var s = victim.settlement == null ? null : b.settlements.get(victim.settlement);
+    // repeated blows within half a minute are one offence
+    if (now - victim.struck < 600 && victim.struck > 0) return;
+    victim.struck = now;
+    int seen = 1 + NpcBrain.witness(l, s, p, victim.blockPosition(), NpcBrain.Mem.HARMED, 20, now);
+    if (s != null) NpcBrain.raise(l, s, NpcBrain.Alarm.CRIME, p.blockPosition(), p.getUUID(), now);
+    commit(l, p, victim.faction(), Crime.ASSAULT, victim.blockPosition(), seen, now);
+  }
+
+  static void killedFolk(ServerLevel l, ServerPlayer p, TownFolk dead, long now) {
+    var b = WorldBrain.get(l);
+    var s = dead.settlement == null ? null : b.settlements.get(dead.settlement);
+    int seen = NpcBrain.witness(l, s, p, dead.blockPosition(), NpcBrain.Mem.CRIME, 60, now);
+    if (s != null) NpcBrain.raise(l, s, NpcBrain.Alarm.CRIME, p.blockPosition(), p.getUUID(), now);
+    commit(l, p, dead.faction(), Crime.MURDER, dead.blockPosition(), seen, now);
+  }
+
   static void onDeath(LivingDeathEvent e) {
     if (!(e.getEntity().level() instanceof ServerLevel l) || !(e.getSource().getEntity() instanceof ServerPlayer p) || !Config.brain()) return;
     killed(l, p, e.getEntity(), l.getGameTime());

@@ -28,6 +28,12 @@ final class Config {
               "relations and what each player owes each faction. Set false to switch it off completely.")
           .define("worldBrain", true);
 
+  static final ModConfigSpec.BooleanValue TOWNSFOLK =
+      B.comment(
+              "The people of the towns (docs/POPULATION.md): townsfolk, keepers for trades without one and extra guards,",
+              "made while a player is near a settlement and never saved. Needs worldBrain.")
+          .define("townsfolk", true);
+
   static final ModConfigSpec.BooleanValue RAIDS =
       B.comment(
               "Staged faction raids on a player's home (docs/FACTION_AI.md 4.9): scouts, a long warning, a march, three",
@@ -230,6 +236,14 @@ final class Config {
   static boolean placeTitles() {
     try {
       return PLACE_TITLES.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
+  static boolean townsfolk() {
+    try {
+      return TOWNSFOLK.get();
     } catch (IllegalStateException | NullPointerException e) {
       return true;
     }

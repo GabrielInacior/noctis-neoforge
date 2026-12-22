@@ -107,6 +107,7 @@ final class Denizens {
           .build(ResourceKey.create(Registries.ENTITY_TYPE, Identifier.fromNamespaceAndPath("noctis", "denizen"))));
 
   static void init(IEventBus bus) {
+    TownFolk.init(bus);
     TYPES.register(bus);
     bus.addListener((EntityAttributeCreationEvent e) -> e.put(DENIZEN.get(), net.minecraft.world.entity.Mob.createMobAttributes()
         .add(Attributes.MAX_HEALTH, 30).add(Attributes.MOVEMENT_SPEED, .45).add(Attributes.FOLLOW_RANGE, 32).build()));
@@ -352,6 +353,20 @@ final class Denizens {
     static final EntityDataAccessor<Integer> RANK = SynchedEntityData.defineId(Denizen.class, EntityDataSerializers.INT);
     /** Home, post, needs and memory of the resident (docs/FACTION_AI.md 4.4). Saved with the entity. */
     NpcBrain.Mind mind = new NpcBrain.Mind();
+    /** A keeper made by {@link Populace} for a town without one: never saved, made again when the town wakes. */
+    boolean virtual;
+    /** No player near: the body stands where it is (set by Populace; not saved). */
+    boolean dormant;
+
+    @Override
+    public boolean isEffectiveAi() {
+      return !dormant && super.isEffectiveAi();
+    }
+
+    @Override
+    public boolean shouldBeSaved() {
+      return !virtual && super.shouldBeSaved();
+    }
 
     Denizen(EntityType<? extends AbstractVillager> type, Level level) {
       super(type, level);
@@ -499,9 +514,9 @@ final class Denizens {
       return FACTIONS[faction()].id.equals("bjorn") ? "norse" : Voices.PACT[FACTIONS[faction()].clan()];
     }
 
-    /** One of three looks for every trade; the same person always looks the same. */
-    int variant() {
-      return Math.floorMod(getUUID().hashCode(), 3);
+    /** Which of the faces of its trade this resident has ({@link TownLook}); the same person always looks the same. */
+    int face() {
+      return Math.floorMod(getUUID().hashCode(), TownLook.FACES);
     }
 
     @Override

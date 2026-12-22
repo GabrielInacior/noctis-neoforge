@@ -42,6 +42,10 @@ final class Showcase {
       PerfShowcase.tick(mc, time);
       return;
     }
+    if (mode.equals("people")) {
+      PeopleShowcase.tick(mc, time);
+      return;
+    }
     if (mode.equals("looks")) {
       LookShowcase.tick(mc, time);
       return;

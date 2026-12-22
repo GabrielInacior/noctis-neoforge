@@ -542,12 +542,14 @@ public final class PactTest {
     VaultTest.run(test);
     WolfSeatTest.run(test);
     HunterSeatTest.run(test);
+    Populace.auto = false; // the towns are peopled by hand in PopulaceTest
     NpcBrainTest.run(test, p);
     RaidTest.run(test, p);
     RealmTest.run(test, p);
     AssaultTest.run(test);
     TradeTest.run(test, p);
     PerfBudget.run(test, p);
+    PopulaceTest.run(test, p);
     NemesisTest.run(test, p);
     NemesisBodyTest.run(test, p);
     NemesisLifeTest.run(test, p);

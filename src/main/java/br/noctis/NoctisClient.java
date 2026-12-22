@@ -98,6 +98,7 @@ public class NoctisClient {
               for (var h : Minions.HOLDERS) e.registerEntityRenderer(h.get(), MinionRenderer::new);
               e.registerEntityRenderer(Fx.TYPE.get(), FxRenderer::new);
               e.registerEntityRenderer(Denizens.DENIZEN.get(), DenizenRenderer::new);
+              e.registerEntityRenderer(TownFolk.TYPE.get(), TownFolkRenderer::new);
               e.registerEntityRenderer(Hall.MANIFEST.get(), ManifestRenderer::new);
               e.registerEntityRenderer(Hall.DWELLER.get(), HallDwellerRenderer::new);
             });
