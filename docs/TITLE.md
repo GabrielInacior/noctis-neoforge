@@ -8,6 +8,7 @@ Gehena's blood moon over a gothic castle, with the Noctis wordmark. Code: `Title
 
 - `ScreenEvent.Render.Pre` draws the scene on any screen while no world is loaded, once per frame. It sits under the widgets, so vanilla and modded buttons work as before, and under the blur submenus lay over their background. The pause menu and in-world screens are not touched.
 - The cube map behind the scene is not rendered (`Render.Post` clears its render state).
+- The yellow splash text is hidden while the scene is on (it crossed the moon and castle) and comes back with `titleScene = false`.
 - The wordmark is a `LogoRenderer` put into the vanilla `TitleScreen` through an access transformer. A mod that ships its own title screen class keeps its own logo.
 - Config `titleScene` (common, default true) turns it off without a restart. Accessibility's "Hide Lightning Flashes" stops the lightning.
 - Loading screens without a world get the same backdrop through the same hook (not captured). The pause backdrop was left alone: it shows the world.

@@ -10,6 +10,7 @@ import java.util.Random;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.LogoRenderer;
+import net.minecraft.client.gui.components.SplashRenderer;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
@@ -62,6 +63,7 @@ final class TitleScene {
     NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre e) -> drawn = false);
     NeoForge.EVENT_BUS.addListener(TitleScene::logo);
     NeoForge.EVENT_BUS.addListener(TitleScene::background);
+    NeoForge.EVENT_BUS.addListener(TitleScene::splash);
     NeoForge.EVENT_BUS.addListener(TitleScene::skipPanorama);
   }
 
@@ -74,6 +76,20 @@ final class TitleScene {
     if (e.getScreen().getClass() == TitleScreen.class) {
       var title = (TitleScreen) e.getScreen();
       if (!(title.logoRenderer instanceof Wordmark)) title.logoRenderer = new Wordmark(title.logoRenderer);
+    }
+  }
+
+  private static SplashRenderer heldSplash;
+
+  /** The yellow splash text would lie across the moon and the castle: put aside while the scene is on, given back when it is off. */
+  private static void splash(ScreenEvent.Render.Pre e) {
+    if (e.getScreen().getClass() != TitleScreen.class) return;
+    var title = (TitleScreen) e.getScreen();
+    if (!active()) {
+      if (title.splash == null) title.splash = heldSplash;
+    } else if (title.splash != null) {
+      heldSplash = title.splash;
+      title.splash = null;
     }
   }
 

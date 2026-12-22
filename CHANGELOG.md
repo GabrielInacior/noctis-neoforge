@@ -5,9 +5,10 @@
 Status: implemented, captured in the preview client at several sizes; **not yet watched by a person in play**.
 
 - **Scene** behind the title screen: Gehena's blood moon with halo, a gothic castle on its crag, causeway, ruined chapel window and gargoyle, mountains, forest; drifting clouds and mist, bats, flickering windows, a running culvert, embers and ash, occasional lightning, mouse parallax. Blurred behind the menus opened from the title. All art original (`tools/title_art.py`). See [docs/TITLE.md](docs/TITLE.md).
+- The vanilla splash text is hidden while the scene is on.
 - **Noctis wordmark** replaces the Minecraft logo. Vanilla and other mods' buttons are untouched (screen events; no screen is replaced).
 - Common config `titleScene` (default true) restores the Minecraft panorama and logo. "Hide Lightning Flashes" in Accessibility stops the lightning.
-- Access transformer added: `TitleScreen.logoRenderer`.
+- Access transformer added: `TitleScreen.logoRenderer` and `TitleScreen.splash`.
 - Music unchanged: the title already plays `music.menu` (config `menuMusic`, Music slider).
 
 ## Fewer keys, one gate for menus (22/12/2026, branch wt/ui3)
