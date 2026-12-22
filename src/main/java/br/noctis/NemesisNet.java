@@ -460,6 +460,14 @@ final class NemesisNet {
 
   /** One Nemesis as one player knows it. The head of a clan is no secret. */
   static Card card(NemesisData d, Rec n, UUID player, long now, int dim) {
+    return card(d, n, player, now, dim, false);
+  }
+
+  /**
+   * The card of a Nemesis for one player. {@code lite} leaves out what a plate over a head does not show (the memories, where it was seen, the dossier
+   * and the mole file): the plates are rebuilt for every player near a Nemesis every ten ticks and used to build all of it each time.
+   */
+  static Card card(NemesisData d, Rec n, UUID player, long now, int dim, boolean lite) {
     int k = n.knowledge(player);
     boolean mine = player.equals(n.turned), captive = player.equals(n.captor);
     if (n.rank == Nemesis.MAX_RANK && n.state.seated()) k = Math.max(k, 1);
@@ -474,13 +482,13 @@ final class NemesisNet {
         traits.add(new Known(T.tr(t.name()), T.tr(t.perk()), weak ? T.tr(t.flaw()) : Component.empty(), Component.empty()));
       }
     var memories = new ArrayList<Component>();
-    for (var m : n.memory) if (player.equals(m.player)) memories.add(Component.empty().append(T.tr("Day %s", m.time / Nemesis.DAY)).append("  ").append(T.tr(m.kind.label)));
+    if (!lite) for (var m : n.memory) if (player.equals(m.player)) memories.add(Component.empty().append(T.tr("Day %s", m.time / Nemesis.DAY)).append("  ").append(T.tr(m.kind.label)));
     Component name = k >= 1 ? Component.literal(n.name) : T.tr("Unknown");
     Component epithet = k >= 1 ? Nemesis.epithetText(n) : Component.empty();
     Component where = Component.empty();
     boolean here = false;
     int x = 0, z = 0;
-    if (k >= 1 && n.seenDim >= 0 && n.state != State.DEAD && NemesisBody.newest(n, player) != null || (mine && n.seenDim >= 0)) {
+    if (!lite && (k >= 1 && n.seenDim >= 0 && n.state != State.DEAD && NemesisBody.newest(n, player) != null || (mine && n.seenDim >= 0))) {
       var pos = BlockPos.of(n.seenPos);
       x = pos.getX();
       z = pos.getZ();
@@ -493,7 +501,7 @@ final class NemesisNet {
     boolean shown = k >= 1;
     return new Card(n.id.toString(), n.rank, n.state.ordinal(), k, name, Nemesis.rankName(bloc, n.rank), epithet, traits, k >= 2 ? 0 : all.length, memories,
         k >= 1 ? n.kills : 0, shown ? n.scars : 0, shown ? n.seed & 0xffff : 0, k >= 2 ? n.traits : 0, shown ? NemesisPersona.look(n) : 0, rival, where, here, x, z, captive, mine, mine && NemesisVerbs.summonReady(n, now), n.heir && n.state != NemesisData.State.DEAD,
-        mine ? mole(d, n, player, now) : MoleFile.NONE, dossier(d, n, player, k, mine, now));
+        mine && !lite ? mole(d, n, player, now) : MoleFile.NONE, lite ? Dossier.NONE : dossier(d, n, player, k, mine, now));
   }
 
   /** The dossier of a Nemesis for one player (see {@link Dossier}). Bounded: eight lines of timeline, the rest a handful. */
@@ -613,6 +621,7 @@ final class NemesisNet {
     var d = Nemesis.data(s);
     for (var p : s.getPlayerList().getPlayers()) {
       var l = (ServerLevel) p.level();
+      long scan0 = Perf.t();
       Mob best = null;
       double bd = 24 * 24;
       for (var entry : NemesisBody.LIVE.entrySet()) {
@@ -624,22 +633,27 @@ final class NemesisNet {
         }
       }
       var n = best == null ? null : Nemesis.bodyOf(d, best);
+      Perf.end(">NemesisNet.plates.scan", scan0);
       if (n == null) {
         if (SHOWN.remove(p.getUUID()) != null) send(p, Plate.none());
         HELD.remove(p.getUUID());
         continue;
       }
-      var card = card(d, n, p.getUUID(), Nemesis.clock(d, l.getGameTime()), -1);
+      long card0 = Perf.t();
+      var card = card(d, n, p.getUUID(), Nemesis.clock(d, l.getGameTime()), -1, true);
       var traits = new ArrayList<Component>();
       for (var t : card.traits) traits.add(t.name);
       int color = n.bloc() == 0 ? 0xffc0283c : n.bloc() == 1 ? 0xff6f9fc8 : 0xffd9a93c;
       var plate = new Plate(best.getId(), Component.empty().append(card.rankName).append(" ").append(card.knowledge >= 1 ? card.name : Component.literal(n.name)), card.epithet, traits, card.hidden, n.rank, color, NemesisVerbs.downed(best), card.mine);
+      Perf.end(">NemesisNet.plates.card", card0);
       SHOWN.put(p.getUUID(), best.getId());
       int tick = s.getTickCount();
       var held = HELD.get(p.getUUID());
       if (held != null && tick - held.tick < PLATE_REFRESH && held.plate.equals(plate)) continue;
       HELD.put(p.getUUID(), new Sent(plate, tick));
+      long send0 = Perf.t();
       send(p, plate);
+      Perf.end(">NemesisNet.plates.send", send0);
     }
   }
 }

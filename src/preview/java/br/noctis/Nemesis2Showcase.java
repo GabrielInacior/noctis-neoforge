@@ -25,7 +25,7 @@ final class Nemesis2Showcase {
   private static final List<Step> STEPS = new ArrayList<>();
   private static int at = 0, idle = 0;
   private static boolean built;
-  private static String focusId = "", fileId = "";
+  static String focusId = "", fileId = "";
 
   static void tick(Minecraft mc, int time) {
     if (!built) {
@@ -109,7 +109,7 @@ final class Nemesis2Showcase {
   }
 
   /** A world with sixty days of life in it, the player has met many of its people, and one of them has a temper, a grudge and a past. */
-  private static void world(ServerPlayer p) {
+  static void world(ServerPlayer p) {
     var s = p.level().getServer();
     var d = Nemesis.data(s);
     d.reset();

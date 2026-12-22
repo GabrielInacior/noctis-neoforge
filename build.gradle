@@ -65,6 +65,7 @@ neoForge {
             if (project.hasProperty('noctisClientPerf')) { systemProperty 'noctis.cperf', 'true'; systemProperty 'noctis.cperfout', project.property('noctisClientPerf') }
             if (project.hasProperty('noctisClientGroups')) systemProperty 'noctis.cperfgroups', project.property('noctisClientGroups')
             if (project.hasProperty('noctisClientFrames')) systemProperty 'noctis.cperfframes', project.property('noctisClientFrames')
+            if (project.hasProperty('noctisClientShots')) systemProperty 'noctis.cshots', project.property('noctisClientShots')
             if (project.hasProperty('noctisJfr')) jvmArgument "-XX:StartFlightRecording=filename=${project.property('noctisJfr')},settings=profile,dumponexit=true"
             if (project.hasProperty('noctisXmx')) jvmArgument "-Xmx${project.property('noctisXmx')}"
             if (project.hasProperty('noctisIds')) systemProperty 'noctis.ids', project.property('noctisIds')
@@ -107,6 +108,7 @@ neoForge {
             if (project.hasProperty('noctisPerfWarm')) systemProperty 'noctis.perfwarm', 'true'
             if (project.hasProperty('noctisNoPre')) systemProperty 'noctis.nopre', 'true'
             if (project.hasProperty('noctisPerfSteps')) systemProperty 'noctis.perfsteps', project.property('noctisPerfSteps')
+            if (project.hasProperty('noctisPerfDimR')) systemProperty 'noctis.perfdimr', project.property('noctisPerfDimR')
             if (project.hasProperty('noctisPerfPop')) { def pop = project.property('noctisPerfPop').split(','); systemProperty 'noctis.perfdenizens', pop[0]; systemProperty 'noctis.perfnem', pop[1]; systemProperty 'noctis.perfbodies', pop[2] }
             if (project.hasProperty('noctisJfr')) jvmArgument "-XX:StartFlightRecording=filename=${project.property('noctisJfr')},settings=profile,dumponexit=true"
             if (project.hasProperty('noctisXmx')) jvmArgument "-Xmx${project.property('noctisXmx')}"

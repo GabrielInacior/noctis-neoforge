@@ -392,6 +392,18 @@ final class PerfTest {
   }
 
   /** The size of a tag as the region files hold it (compressed). */
+  /** The median wall time of {@code n} runs of a task: one stalled run (a GC, a busy machine) moves a median far less than a mean or a maximum. */
+  static long medianNs(int n, Runnable task) {
+    var t = new long[n];
+    for (int i = 0; i < n; i++) {
+      long t0 = System.nanoTime();
+      task.run();
+      t[i] = System.nanoTime() - t0;
+    }
+    java.util.Arrays.sort(t);
+    return t[n / 2];
+  }
+
   static long nbtBytes(net.minecraft.nbt.CompoundTag t) {
     try {
       var out = new java.io.ByteArrayOutputStream();
@@ -769,6 +781,7 @@ final class PerfTest {
       long h1 = heapAfterGc();
       o.addProperty("heapBytesPerPerson", d.byId.isEmpty() ? 0 : (h1 - h0) / d.byId.size());
       var tag = NemesisData.toTag(d);
+      o.addProperty("encodeMsNemesis", round(medianNs(7, () -> NemesisData.toTag(d)) / 1e6));
       o.addProperty("savedBytesCompressed", nbtBytes(tag));
       o.addProperty("savedBytesPerPerson", d.byId.isEmpty() ? 0 : nbtBytes(tag) / d.byId.size());
       long[] enc = new long[1];
@@ -852,6 +865,10 @@ final class PerfTest {
       var cycles = new JsonObject();
       for (int i = 0; i < 7; i++) cycles.add(all[i], spread(samples[i], cnt[i]));
       o.add("cycles", cycles);
+      final var rr = r;
+      final var bb = b;
+      o.addProperty("encodeMsRealm", round(medianNs(7, () -> Realm.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, rr)) / 1e6));
+      o.addProperty("encodeMsBrain", round(medianNs(7, () -> WorldBrain.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, bb)) / 1e6));
       o.addProperty("realmSavedBytes", compressedBytes(Realm.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, r).result().orElseThrow()));
       o.addProperty("brainSavedBytes", compressedBytes(WorldBrain.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, b).result().orElseThrow()));
       out.add(o);
@@ -902,6 +919,19 @@ final class PerfTest {
     return wrap;
   }
 
+  /** A hash of every block state of a chunk (state ids of this run's registry), for before and after comparisons of the same jar's data. */
+  static long blockHash(net.minecraft.world.level.chunk.ChunkAccess ch) {
+    long h = 7;
+    for (var sec : ch.getSections()) {
+      if (sec.hasOnlyAir()) {
+        h = h * 31 + 1;
+        continue;
+      }
+      for (int y = 0; y < 16; y++) for (int z = 0; z < 16; z++) for (int x = 0; x < 16; x++) h = h * 31 + net.minecraft.world.level.block.Block.getId(sec.getBlockState(x, y, z));
+    }
+    return h;
+  }
+
   /** What each dimension costs: chunks generated one status at a time over a 7 x 7 area, a teleport, and what runs there while nobody is in it. */
   static JsonObject dimensions(GameTestHelper test) {
     var server = test.getLevel().getServer();
@@ -914,23 +944,38 @@ final class PerfTest {
       var o = new JsonObject();
       o.addProperty("dimension", level.dimension().identifier().toString());
       o.addProperty("generator", level.getChunkSource().getGenerator().getClass().getSimpleName());
+      o.addProperty("worldSeed", level.getSeed());
       if (level.dimension().identifier().getPath().equals("hall") || level.dimension().identifier().getPath().contains("test")) {
         out.add(o);
         continue;
       }
-      int bx = 6000 + 400 * idx++, bz = 6000;
+      int bx = 6000 + 400 * Math.floorMod(level.dimension().identifier().toString().hashCode(), 40), bz = 6000; // by name, not by order: the order of the levels is not stable and the area decides the blocks
       var steps = new JsonObject();
       var cache = level.getChunkSource();
       long total = 0;
+      int rad = Integer.getInteger("noctis.perfdimr", 3), side = 2 * rad + 1, cells = side * side;
       for (var st : statuses) {
         long t0 = System.nanoTime();
-        for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) cache.getChunk(bx + dx, bz + dz, st, true);
+        for (int dx = -rad; dx <= rad; dx++) for (int dz = -rad; dz <= rad; dz++) cache.getChunk(bx + dx, bz + dz, st, true);
         long ns = System.nanoTime() - t0;
         total += ns;
-        steps.addProperty(st.toString(), round(ns / 1e6 / 49));
+        steps.addProperty(st.toString(), round(ns / 1e6 / cells));
+        // what the blocks are after the surface and after everything: a rewrite of the world data must leave these two numbers alone
+        if (st == net.minecraft.world.level.chunk.status.ChunkStatus.SURFACE || st == net.minecraft.world.level.chunk.status.ChunkStatus.FULL) {
+          // the outer two rings are left out of the final hash: the chunks outside the area are decorated or not depending on thread timing, and they write into the ring
+          int in = st == net.minecraft.world.level.chunk.status.ChunkStatus.FULL ? Math.max(0, rad - 2) : rad;
+          long h = 1125899906842597L;
+          for (int dx = -in; dx <= in; dx++) for (int dz = -in; dz <= in; dz++) h = h * 31 + blockHash(cache.getChunk(bx + dx, bz + dz, st, true));
+          o.addProperty("blocksHash_" + st, Long.toHexString(h));
+          if (st == net.minecraft.world.level.chunk.status.ChunkStatus.SURFACE) {
+            var each = new StringBuilder();
+            for (int dx = -rad; dx <= rad; dx++) for (int dz = -rad; dz <= rad; dz++) each.append(Long.toHexString(blockHash(cache.getChunk(bx + dx, bz + dz, st, true)) & 0xffffff)).append(' ');
+            o.addProperty("surfaceChunks", each.toString().trim());
+          }
+        }
       }
       o.add("msPerChunkByStatus", steps);
-      o.addProperty("msPerChunkTotal", round(total / 1e6 / 49));
+      o.addProperty("msPerChunkTotal", round(total / 1e6 / cells));
       o.addProperty("seaLevel", level.getSeaLevel());
       // what the chunks hold: the structures that started and the blocks that are not stone or air in the centre chunk column
       int starts = 0;

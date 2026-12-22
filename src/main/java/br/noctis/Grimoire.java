@@ -190,7 +190,7 @@ final class Grimoire extends Screen {
   }
 
   int paragraph(GuiGraphicsExtractor g, String text, int x, int y, int w, int col) {
-    for (var line : font.split(Component.literal(TC.s(text)), w)) {
+    for (var line : UiKit.split(font, TC.s(text), w)) {
       g.text(font, line, x, y, col, false);
       y += 10;
     }
@@ -316,7 +316,7 @@ final class Grimoire extends Screen {
             186,
             hue());
         int yy = 198;
-        for (var s : font.split(Component.literal(lib.text()), 274)) {
+        for (var s : UiKit.split(font, lib.text(), 274)) {
           g.centeredText(font, s, 158, yy, TEXT);
           yy += 10;
         }
@@ -331,7 +331,7 @@ final class Grimoire extends Screen {
           186,
           hue());
       int y = 198;
-      for (var s : font.split(Component.literal(TC.s(Powers.INFO[f()][hover])), 274)) {
+      for (var s : UiKit.split(font, TC.s(Powers.INFO[f()][hover]), 274)) {
         g.centeredText(font, s, 158, y, TEXT);
         y += 10;
       }

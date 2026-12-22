@@ -30,6 +30,31 @@ final class UiKit {
     return HAS.computeIfAbsent(path, p -> Minecraft.getInstance().getResourceManager().getResource(tex(p)).isPresent());
   }
 
+  private record SplitKey(String text, int width) {}
+
+  private static final java.util.HashMap<SplitKey, java.util.List<net.minecraft.util.FormattedCharSequence>> SPLITS = new java.util.HashMap<>();
+
+  /**
+   * {@code font.split} of a plain text, remembered. The screens wrap the same few texts every frame (the words under the Bonds graph, the help of a
+   * slot, the doctrine texts), and each wrap builds a component, walks the glyphs and allocates the rows. The key is the final text of the language
+   * in use and the width, so a change of language or window gives other keys; the cache is cleared on every resource reload, when the font can change,
+   * and when it holds 600 texts. Render thread only.
+   */
+  static java.util.List<net.minecraft.util.FormattedCharSequence> split(net.minecraft.client.gui.Font font, String text, int width) {
+    var key = new SplitKey(text, width);
+    var rows = SPLITS.get(key);
+    if (rows == null) {
+      if (SPLITS.size() >= 600) SPLITS.clear();
+      rows = font.split(net.minecraft.network.chat.Component.literal(text), width);
+      SPLITS.put(key, rows);
+    }
+    return rows;
+  }
+
+  static void dropSplits() {
+    SPLITS.clear();
+  }
+
   static void blit(GuiGraphicsExtractor g, String sheet, int x, int y, int u, int v, int w, int h, int tw, int th) {
     g.blit(RenderPipelines.GUI_TEXTURED, tex(sheet), x, y, u, v, w, h, tw, th);
   }
