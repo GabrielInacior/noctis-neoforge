@@ -67,6 +67,7 @@ public class NoctisClient {
     bus.addListener(NemesisClient::modifiers);
     NemesisClient.init();
     bus.addListener(Appearance::layers);
+    bus.addListener((EntityRenderersEvent.AddLayers e) -> ArmourGlow.layers(e));
     bus.addListener(Appearance::modifiers);
     NeoForge.EVENT_BUS.addListener(Appearance::npc);
     NeoForge.EVENT_BUS.addListener(DuelClient::hand);

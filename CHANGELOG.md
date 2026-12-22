@@ -1,5 +1,16 @@
 # Changelog
 
+## Plain gear armour art pass (22/12/2026, branch wt/armour-art)
+
+Design, palettes, motifs and limits: [docs/GEAR.md](docs/GEAR.md) section 3.1. Sheets: `docs/gallery/armour-art-*.png`.
+
+- **Implemented, textures.** All 60 icons and 30 worn layers of the 15 plain-gear armour sets redrawn by new deterministic generators (`tools/gear_armour_kit.py`, `gear_armour_pat.py`, `gear_armour_worn.py`, `gear_armour_designs.py`, `gear_armour_icons.py`; `tools/tex_armor_gear.py` now only calls them): own 5-tone ramps with hue shift, clustered grain and form shading, one motif per set. Names, ids and stats are unchanged.
+- **Implemented, relief.** 60 small rigs (`rigs/armor_<set>_<piece>.json`, `blockbench/armor_*.bbmodel`, skins and 31 glow textures) from `tools/gear_armour_rigs.py` give each set a silhouette (horns, crests, halos, pauldrons, ears, antennae, tails) through the bloodline Dressing mechanism.
+- **Implemented, glow.** `ArmourGlow` (client only, registered in `NoctisClient`) draws the relief rigs and emissive flat glow layers (`humanoid_glow`, `humanoid_leggings_glow`, 11 sets) on players and armour stands.
+- **Implemented, preview.** Scenes `armourart` and `armourartquick` (`ArmourArtShowcase`, preview source set only), sheet tool `tools/gear_armour_sheet.py` (`icons`, `worn`, `flat`, `compare`).
+- **Observed.** Daylight and dark-room captures of every set on armour stands (front, back, side), three sets on a simulated third-person player; glow visible in the dark room.
+- **Not done / to test.** Held items, elytra, swimming and trims over the relief; shader packs; a mob wearing the set shows only the flat layers; lapis and the chitin eyes remain the weakest (GEAR.md 3.1).
+
 ## Plain gear, round two: edges, ammunition, field gear, potions, refined ore (21/12/2026, branch wt/gear2)
 
 Design, tables and weak points: [docs/GEAR.md](docs/GEAR.md) section 2.6.

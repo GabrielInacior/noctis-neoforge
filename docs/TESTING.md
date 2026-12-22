@@ -11,6 +11,19 @@
 - [ ] Hold the Blood Web open at the whole-web zoom (F) with a level 90 character: the links, the nodes and the minimap draw in the same order as before (a lit link under its node, the next-up ring over the node).
 - [ ] In the map (M) with 50 or more waypoints: icons keep their plates, the hovered one stays on top, the tabs and the rail stay above the icons.
 - [ ] Run `./gradlew.bat build`, `runGameTestServer` and check `unzip -l build/libs/noctis-*.jar | grep -iE "Showcase|Preview|CastleWalk|GenScan"` prints nothing.
+## Plain gear armour art pass (22/12/2026, branch wt/armour-art)
+
+Design: [GEAR.md](GEAR.md) section 3.1. **Observed passing:** `gear_check.py` (15 sets x 4), `check.py`, `i18n_check.py` (pt_br 0 errors), `guide_check.py`, `ore_check.py`, the required GameTest run, jar free of preview classes (see the final run in the commit message). **Observed in the preview client** (`-PnoctisShowcase=armourart`): every set on armour stands, daylight and dark, front, back and side; gehenite, sunstone and wolfhide on a simulated player; glow visible in the dark.
+- [ ] Wear each of the 15 sets (full set) in survival, first and third person: the horns, crests, halos, ears and tails follow the head and body, do not clip the camera in first person and do not sink into the neck or shoulders when looking up or down.
+- [ ] Crouch, swim, glide with an elytra and sleep: relief pieces move with the body parts (no floating pauldrons), the elytra stays visible.
+- [ ] Hold a shield, a bow drawn and a trident: arm relief (pauldrons, cuffs) does not hide the held item.
+- [ ] In a dark cave and at night: gehenite, sunstone, moonsteel, spirit iron, wraithshroud, batskin and chitin glow where intended and nothing else glows; in daylight the glow does not look washed out.
+- [ ] Apply a trim from a vanilla template and one of the two Noctis templates over each set: the trim stays on the flat layer and the relief does not z-fight with it.
+- [ ] Put the armour on an armour stand (small and normal) and a zombie: the stand shows relief and glow, the zombie shows the flat layers only.
+- [ ] Open the inventory, creative tab and the Guide: the 60 icons read at 1x next to vanilla iron, diamond and netherite (no muddy cluster, distinct per set).
+- [ ] With a shader pack and with Sodium-like renderers if present: the glow layer and rigs still draw.
+- [ ] Frame rate with ten players in full relief armour (about 45 cubes per piece): no visible drop.
+
 ## Plain gear, round two (21/12/2026, branch wt/gear2)
 
 Design: [GEAR.md](GEAR.md) section 2.6. Automated, **observed passing**: `GearTest` 2085 checks inside the required `pactos` run (All 4 required tests passed), `python tools/gear_check.py`, `guide_check.py`, `i18n_check.py` (pt_br 0 errors). **Implemented and unit-tested only, still to test in play:**

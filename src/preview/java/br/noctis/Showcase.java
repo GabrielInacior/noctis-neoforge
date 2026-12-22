@@ -120,6 +120,7 @@ final class Showcase {
     else if (mode.equals("craft")) PolishShowcase.craft(mc, time);
     else if (mode.equals("plaingear")) GearShowcase.tick(mc, time);
     else if (mode.equals("plaingear2")) GearShowcase.tick2(mc, time);
+    else if (mode.equals("armourart") || mode.equals("armourartquick")) ArmourArtShowcase.tick(mc, time, mode.equals("armourartquick"));
     else if (mode.equals("woods")) WoodShowcase.tick(mc, time);
     else if (mode.equals("tex")) TexShowcase.tick(mc, time);
     else if (mode.equals("tex5")) Tex5Showcase.tick(mc, time);
