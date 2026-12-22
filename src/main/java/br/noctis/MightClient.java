@@ -147,12 +147,11 @@ final class MightClient {
     }
     int color = tierColor(p.tier());
     int w = Math.max(readWidth + 10, 5 * 7 + 7), x = 2, y = 4;
-    g.fill(x, y, x + w, y + 18, 0x90100a12);
-    g.fill(x, y, x + 2, y + 18, color);
+    UiKit.hud(g, x, y, w, 19, color, 0x90);
     g.text(font, readText, x + 6, y + 2, color, false);
     for (int i = 0; i < 5; i++) {   // below the descenders of the title (the font is 9 pixels tall)
       int px = x + 6 + i * 7;
-      g.fill(px, y + 13, px + 5, y + 15, i < p.tier() ? color : 0x40ffffff);
+      g.fill(px, y + 14, px + 5, y + 16, i < p.tier() ? color : 0x40ffffff);
     }
   }
 
@@ -175,7 +174,7 @@ final class MightClient {
       case 3 -> 0xffffb060;
       default -> 0xffff5a5a;
     };
-    g.fill(sw / 2 - threatWidth / 2 - 3, sh / 2 + 12, sw / 2 + (threatWidth + 1) / 2 + 3, sh / 2 + 25, 0x80100a12);   // a plate: the word stays readable on grass and snow
+    UiKit.hud(g, sw / 2 - threatWidth / 2 - 4, sh / 2 + 12, threatWidth + 8, 13, 0, 0x80);   // a plate: the word stays readable on grass and snow
     g.centeredText(font, threatText, sw / 2, sh / 2 + 14, color);
   }
 

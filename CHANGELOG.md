@@ -1,5 +1,15 @@
 # Changelog
 
+## One design system for the whole interface (22/12/2026, branch wt/ui3)
+
+Rules and components: [docs/UI.md](docs/UI.md). Status: implemented and captured in the preview client; **not yet used by a person in play**.
+
+- **Why.** One ornate 32x32 frame drew every window, tab, button and list cell: corners collided on small widgets, edge ticks repeated as noise and borders nested inside borders.
+- **Now.** Separate hand-authored pieces (`tools/ui_kit.py`) in four materials (neutral, vampire, werewolf, hunter): only the window is ornate; buttons, tabs, cards, wells, rows, chips, keycaps, tooltips and HUD plates are quiet. One palette class (`Skin.java`), one component class (`UiKit.java`), one blit per component.
+- **Converted.** Pact Menu and quick wheel, Blood Web chrome, Art Library, Guide, Path, Clans, Journal, dialogue and Hall of Oaths, map and compass options, accessories, Runeforge and Sanguine Anvil, inventory tabs, quest tracker, Power and threat readouts, Nemesis plate, form counter and scroll hint. The Codex keeps its parchment; the hotbar plate keeps its bloodline art; item tooltips and the pause menu button stay vanilla.
+- **Layout fixes found on the way.** The Path tabs did not receive clicks; accessory set names and the Runeforge rune name were cut; half-size slot labels were unreadable (now tooltips or full size); the Blood Web build summary ran off small windows; long Path lines were cut.
+- **Removed.** `textures/gui/panel_*.png` and `hud_*.png` and the extra diamond frame around whole screens. No save format or network change.
+
 ## Final optimization round (22/12/2026, branch wt/opt3)
 
 Numbers, method and the changes that were tried and thrown away: [docs/PERFORMANCE.md](docs/PERFORMANCE.md) "Final round". Status: implemented, measured on one machine, GameTest green; **not observed on a long real server**.

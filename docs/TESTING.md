@@ -1,5 +1,16 @@
 # Testing • Noctis 0.3 (alpha)
 
+## UI design system (22/12/2026, branch wt/ui3)
+
+- **Observed, preview client** (`-PnoctisShowcase=ui3`): every screen in en_us at 1280x800 scale 3, and passes in pt_br at 854x480 scale 2 and 1280x960 scale 4. Before and after pairs in `docs/gallery/ui3-*.png`.
+- **Automated:** `python tools/ui_kit.py --check` (inside `tools/check.py`).
+- **Not observed (needs a person):**
+- [ ] Click every button, tab and row of the Pact Menu, Arts, Path, Clans, Journal, map and options at GUI scale 1, 2, 3 and 4: the hit box is where it is drawn.
+- [ ] Runeforge and Sanguine Anvil with a real item: set, extract, swap, merge; hover the empty slots for their names.
+- [ ] Sheet tab of Path: the five tabs answer the mouse; the Feats and Glyphs cards show their full text on hover.
+- [ ] A werewolf and a hunter character: the material changes everywhere, text stays readable.
+- [ ] Frame time on the Clans and Journal screens is as before (PanelBake).
+
 ## Final optimization round (22/12/2026, branch wt/opt3)
 
 - **Implemented and passing, GameTest:** `PerfBudget` (inside `pactos`): a full Nemesis book is written in under 100 ms (median of seven) and saves under 400 KB; the lite Nemesis card equals the full card on name, rank, epithet, knowledge, `mine`, `hidden`, trait count and rank, and costs less; the delivered story list is a list built once. `WorldBrainTest` and `NpcBrainTest` budgets use the quietest of three runs. Expect `All 4 required tests passed :)`.

@@ -91,25 +91,21 @@ final class NemesisClient {
     int sw = mc.getWindow().getGuiScaledWidth();
     int w = Math.min(210, sw - 24), x = (sw - w) / 2, y = 6 + bossBars(mc);
     String name = plate.name().getString();
-    g.centeredText(font, Component.literal(UiKit.fit(font, name, w)), sw / 2, y, 0xffffe5b4);
+    g.centeredText(font, Component.literal(UiKit.fit(font, name, w)), sw / 2, y, Skin.MORTAL.bright());
     y += 11;
     String epithet = plate.epithet().getString();
     if (!epithet.isBlank()) {
-      g.centeredText(font, Component.literal(UiKit.fit(font, epithet, w)), sw / 2, y, 0xffac91a2);
+      g.centeredText(font, Component.literal(UiKit.fit(font, epithet, w)), sw / 2, y, Skin.MORTAL.muted());
       y += 10;
     }
-    g.fill(x, y, x + w, y + 5, 0xc0100a12);
+    var skin = Skin.of(NoctisClient.current == null ? 0 : NoctisClient.current.path());
     float hp = Math.clamp(body.getHealth() / body.getMaxHealth(), 0, 1);
-    g.fill(x + 1, y + 1, x + 1 + (int) ((w - 2) * hp), y + 4, plate.color());
-    int notch = x + 1 + (int) ((w - 2) * NemesisVerbs.FALLS_AT);
-    g.fill(notch, y, notch + 1, y + 5, 0xffe3ad66);
+    UiKit.bar(g, skin, x, y, w, 4, hp, plate.color());
+    int notch = x + (int) (w * NemesisVerbs.FALLS_AT);
+    g.fill(notch, y - 1, notch + 1, y + 5, skin.accent());
     y += 8;
     // rank pips
-    int pip = x + w / 2 - (Nemesis.MAX_RANK * 7 - 3) / 2;
-    for (int i = 0; i < Nemesis.MAX_RANK; i++) {
-      int px = pip + i * 7;
-      g.fill(px, y, px + 4, y + 4, i < plate.rank() ? plate.color() : 0x60ffffff);
-    }
+    UiKit.pips(g, skin, x + w / 2 - (Nemesis.MAX_RANK * 7 - 2) / 2, y - 1, plate.rank(), Nemesis.MAX_RANK, plate.color());
     y += 8;
     String line;
     if (plate.downed()) line = TC.s("On their knees. Use them to decide.");
@@ -127,7 +123,7 @@ final class NemesisClient {
       line = parts.toString();
     }
     for (var row : font.split(Component.literal(line), w)) {
-      g.text(font, row, (sw - font.width(row)) / 2, y, plate.downed() ? 0xffe3ad66 : 0xffcbb9c4, true);
+      g.text(font, row, (sw - font.width(row)) / 2, y, plate.downed() ? Skin.MORTAL.accent() : Skin.MORTAL.text(), true);
       y += 10;
     }
   }

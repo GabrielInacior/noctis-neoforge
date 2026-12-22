@@ -19,7 +19,8 @@ import net.minecraft.network.chat.Style;
  * most recently. Pages are data (see {@link Guide}); this class only frames, navigates and scrolls.
  */
 final class GuideScreen extends Screen {
-  static final int GOLD = 0xffe3ad66, PALE = 0xffffe5b4, MUTED = 0xffac91a2, TEXT = 0xffd3c1bf;
+  // The Guide is shared by every pact, so its ink is the neutral palette; its window takes the reader's material.
+  static final int GOLD = Skin.MORTAL.accent(), PALE = Skin.MORTAL.bright(), MUTED = Skin.MORTAL.muted(), TEXT = Skin.MORTAL.text();
   static GuideState state;
   static String remembered = "";
 
@@ -104,7 +105,7 @@ final class GuideScreen extends Screen {
     int sx = left + 8 + (width >= 560 ? font.width(TC.s("Noctis Guide")) + 22 : 0);
     int navW = width >= 430 ? UiKit.navWidth(font) + 8 : 0;
     int sw = Math.clamp(right - navW - 10 - sx, 80, 220);
-    search = new EditBox(font, sx + 4, top + 7, sw - 8, 10, Component.literal(TC.s("Search the Guide")));
+    search = new EditBox(font, sx + 4, top + 9, sw - 8, 10, Component.literal(TC.s("Search the Guide")));
     search.setBordered(false);
     search.setMaxLength(48);
     search.setHint(Component.literal(TC.s("Search the Guide")).withStyle(EditBox.SEARCH_HINT_STYLE));
@@ -247,7 +248,7 @@ final class GuideScreen extends Screen {
       c.g.text(c.font, Component.literal(Guide.title(header)).withStyle(Style.EMPTY.withBold(true).withColor(GOLD)), 0, 0, 0xffffffff, false);
       c.g.pose().popMatrix();
       for (int i = 0; i < sum.size(); i++) c.g.text(c.font, sum.get(i), x, y + 14 + 22 + i * 10, MUTED, false);
-      c.g.fill(x, y + h - 4, x + w, y + h - 3, LINE);
+      UiKit.rule(c.g, Skin.of(c.pact), x, y + h - 4, w);
     }
   }
 
@@ -260,7 +261,7 @@ final class GuideScreen extends Screen {
     }
 
     void draw(Ctx c, int x, int y, int w) {
-      UiKit.panel(c.g, c.pact, 2, x, y + 8, w, h - 12);
+      UiKit.well(c.g, Skin.of(c.pact), x, y + 8, w, h - 12);
       c.g.centeredText(c.font, Component.literal(TC.s("Locked")), x + w / 2, y + 22, RED);
       for (int i = 0; i < lines.size(); i++) c.g.centeredText(c.font, lines.get(i), x + w / 2, y + 38 + i * 10, TEXT);
     }
@@ -362,7 +363,7 @@ final class GuideScreen extends Screen {
   @Override
   public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float a) {
     NightFrame.draw(g, width, height, pact);
-    g.fill(0, 0, width, height, 0x90000000);
+    UiKit.shade(g, width, height);
   }
 
   @Override
@@ -386,31 +387,29 @@ final class GuideScreen extends Screen {
     if (ctx.tip != null) g.setTooltipForNextFrame(font, ctx.tip, mx, my);
   }
 
-  /** The book itself: one frame, a darker left page, a lighter right page, a spine between them. */
+  /** The book itself: one window, the contents recessed on the left, the page on the pane beside it. */
   void drawBook(GuiGraphicsExtractor g) {
-    UiKit.panel(g, pact, 2, margin, margin, width - 2 * margin, height - 2 * margin);
+    var skin = Skin.of(pact);
+    UiKit.window(g, skin, margin, margin, width - 2 * margin, height - 2 * margin);
     int y0 = top + headH + 2, y1 = bottom + 2;
-    g.fill(left - 2, y0, left + treeW + 2, y1, 0x38000000);
-    g.fill(cx - 4, y0, right + 2, y1, 0x14ffe5b4);
-    int sp = cx - 4;
-    g.fill(sp - 1, y0, sp, y1, 0x60000000);
-    g.fill(sp, y0, sp + 1, y1, 0x30e3ad66);
+    UiKit.well(g, skin, left - 2, y0, treeW + 4, y1 - y0);
+    UiKit.pane(g, skin, cx - 3, y0, right + 2 - (cx - 3), y1 - y0);
   }
 
   /** A text link in place of a framed button: coloured text, brighter under the mouse, no box. Returns whether the mouse is over it. */
   boolean link(GuiGraphicsExtractor g, String label, int x, int y, int w, boolean right, boolean enabled, int mx, int my) {
     int tw = font.width(label), x0 = right ? x + w - tw : x;
     boolean over = enabled && mx >= x0 - 2 && mx < x0 + tw + 2 && my >= y - 2 && my < y + 11;
-    g.text(font, label, x0, y, over ? PALE : enabled ? GOLD : 0xff5a4a5a, false);
-    if (over) g.fill(x0, y + 9, x0 + tw, y + 10, 0xaae3ad66);
+    var skin = Skin.of(pact);
+    g.text(font, label, x0, y, over ? skin.bright() : enabled ? skin.accent() : skin.faint(), false);
+    if (over) g.fill(x0, y + 9, x0 + tw, y + 10, skin.metal());
     return over;
   }
 
   void drawHeader(GuiGraphicsExtractor g, int mx, int my) {
     drawBook(g);
-    g.fill(left, top + headH, right, top + headH + 1, 0xff694657);
     if (width >= 560) g.text(font, Component.literal(TC.s("Noctis Guide")).withStyle(Style.EMPTY.withBold(true).withColor(GOLD)), left + 10, top + 8, 0xffffffff, false);
-    g.fill(searchX + 2, top + headH - 5, searchX + searchW - 2, top + headH - 4, search.isFocused() ? GOLD : 0xff694657);
+    UiKit.searchBox(g, Skin.of(pact), searchX - 1, top + 5, searchW + 2, 16, search.isFocused());
     if (width >= 430) {
       int nx = right - UiKit.navWidth(font) - 6;
       hoverNav = UiKit.nav(g, font, pact, 3, mx, my, nx, top + 4);
@@ -466,12 +465,11 @@ final class GuideScreen extends Screen {
         boolean hot = r.kind() != 0 && mx >= x0 && mx < x0 + w && my >= y && my < y + rh && my >= y0 && my < y1;
         var h = r.kind() >= 2 ? idx.pages.get(r.id()) : null;
         boolean cur = r.kind() >= 2 && r.id().equals(pageId);
-        if (cur) g.fill(x0 - 2, y, x0 + w + 2, y + rh, 0x50e3ad66);
-        else if (hot) g.fill(x0 - 2, y, x0 + w + 2, y + rh, 0x30ffe5b4);
+        if (cur || hot) UiKit.row(g, Skin.of(pact), x0 - 2, y, w + 4, rh, cur, hot);
         switch (r.kind()) {
           case 0 -> {
             g.text(font, r.label().toUpperCase(Locale.ROOT), x0, y + 3, MUTED, false);
-            g.fill(x0, y + 12, x0 + w, y + 13, 0xff694657);
+            UiKit.rule(g, Skin.of(pact), x0, y + 12, w);
           }
           case 1 -> {
             var cat = idx.categories.stream().filter(c -> c.id().equals(r.id())).findFirst().orElse(null);
@@ -496,10 +494,10 @@ final class GuideScreen extends Screen {
               g.fakeItem(stack(h.icon()), 0, 0);
               g.pose().popMatrix();
             }
-            int col = cur ? PALE : locked ? 0xff7a6a7a : hot ? PALE : TEXT;
+            int col = cur ? PALE : locked ? Skin.MORTAL.faint() : hot ? PALE : TEXT;
             g.text(font, UiKit.fit(font, r.label(), w - (ix - x0) - 16), ix + 14, y + 3, col, false);
             if (r.kind() == 3) g.text(font, UiKit.fit(font, r.sub(), w - (ix - x0) - 16), ix + 14, y + 13, MUTED, false);
-            if (locked) g.text(font, "x", x0 + w - 6, y + 3, 0xff7a6a7a, false);
+            if (locked) UiKit.lock(g, Skin.of(pact), x0 + w - 9, y + 1);
             if (state.marked(r.id()) && r.kind() != 1) g.fill(x0 + w - 4, y + 2, x0 + w - 1, y + 5, GOLD);
           }
         }
@@ -511,7 +509,7 @@ final class GuideScreen extends Screen {
       y += rh;
     }
     g.disableScissor();
-    UiKit.scrollbar(g, left + treeW - 6, y0, y1 - y0, treeScroll, max, y1 - y0);
+    UiKit.scrollbar(g, Skin.of(pact), left + treeW - 6, y0, y1 - y0, treeScroll, max, y1 - y0);
   }
 
   int rowH(Row r) {
@@ -534,7 +532,7 @@ final class GuideScreen extends Screen {
       if (hoverStar) g.setTooltipForNextFrame(font, Component.literal(mark ? TC.s("Remove bookmark") : TC.s("Bookmark this page")), mx, my);
     }
     if (!notice.isEmpty() && ticks < noticeUntil) g.text(font, notice, right - 30 - font.width(notice), by + 2, RED, false);
-    g.fill(cx + 4, by + 14, right - 4, by + 15, 0x50694657);
+    UiKit.rule(g, Skin.of(pact), cx + 4, by + 14, right - 8 - cx);
     // The page.
     var l = laid();
     int viewH = viewBottom - viewTop;
@@ -550,14 +548,14 @@ final class GuideScreen extends Screen {
       e.draw(ctx, textX, y, textW);
     }
     g.disableScissor();
-    UiKit.scrollbar(g, right - 8, viewTop, viewH, scroll, max, viewH);
+    UiKit.scrollbar(g, Skin.of(pact), right - 6, viewTop, viewH, scroll, max, viewH);
     // Footer: previous and next page.
     int fy = bottom - 20;
     var list = order();
     int at = orderOf(pageId);
     String prev = at > 0 ? Guide.title(list.get(at - 1)) : "", next = at + 1 < list.size() ? Guide.title(list.get(at + 1)) : "";
     int half = (cw - 24) / 2 - 24;
-    g.fill(cx + 4, fy - 4, right - 4, fy - 3, 0x50694657);
+    UiKit.rule(g, Skin.of(pact), cx + 4, fy - 4, right - 8 - cx);
     hoverPrev = !prev.isEmpty() && link(g, "< " + UiKit.fit(font, prev, half - 24), cx + 4, fy + 2, half, false, true, mx, my);
     hoverNext = !next.isEmpty() && link(g, UiKit.fit(font, next, half - 24) + " >", right - 4 - half, fy + 2, half, true, true, mx, my);
     g.centeredText(font, Component.literal((at + 1) + " / " + list.size()), cx + cw / 2, fy + 2, MUTED);
@@ -566,7 +564,7 @@ final class GuideScreen extends Screen {
   boolean hoverBack, hoverFwd, hoverStar, hoverPrev, hoverNext;
 
   boolean btn(GuiGraphicsExtractor g, String label, int x, int y, int w, boolean enabled, int mx, int my) {
-    return UiKit.button(g, font, pact, label, x, y, w, 16, mx, my, enabled);
+    return UiKit.button(g, font, Skin.of(pact), label, x, y, w, 16, mx, my, enabled);
   }
 
   // ---------------------------------------------------------------------------------------- input

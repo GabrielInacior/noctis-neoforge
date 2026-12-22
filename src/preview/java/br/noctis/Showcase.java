@@ -97,6 +97,7 @@ final class Showcase {
     else if (mode.equals("webrpg")) WebShowcase.tick(mc, time);
     else if (mode.equals("might")) MightShowcase.tick(mc, time);
     else if (mode.equals("path")) PathShowcase.tick(mc, time);
+    else if (mode.equals("ui3")) Ui3Showcase.tick(mc, time);
     else if (mode.equals("traits")) traits(mc, time);
     else if (mode.equals("sky")) SkyShowcase.sky(mc, time);
     else if (mode.equals("hud")) hud(mc, time);

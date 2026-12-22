@@ -228,6 +228,10 @@ assert _r.returncode==0,_r.stdout+_r.stderr
 _r=subprocess.run([sys.executable,str(root/'tools/gear_check.py')],capture_output=True,text=True,encoding='utf8')
 print(_r.stdout.strip().splitlines()[-1] if _r.stdout.strip() else '')
 assert _r.returncode==0,_r.stdout+_r.stderr
+# The UI component sheets are the output of tools/ui_kit.py (docs/UI.md); needs Pillow, like the script itself.
+_r=subprocess.run([sys.executable,str(root/'tools/ui_kit.py'),'--check'],capture_output=True,text=True,encoding='utf8')
+print((_r.stdout.strip().splitlines() or [''])[-1])
+assert _r.returncode==0,_r.stdout+_r.stderr
 # Surface structures never use a vanilla beard: a rigid jigsaw under a beard leaves slabs of dirt in the air over valleys (docs/GENERATION.md).
 import subprocess
 _r=subprocess.run([sys.executable,str(root/'tools/grounding.py'),'--check'],capture_output=True,text=True)

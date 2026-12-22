@@ -52,6 +52,11 @@ final class CodexScreen extends Screen {
     NightFrame.draw(g, width, height, clan);
   }
 
+  /** Ink on paper casts no shadow. */
+  private void centred(GuiGraphicsExtractor g, String text, int x, int y) {
+    g.text(font, text, x - font.width(text) / 2, y, RED, false);
+  }
+
   int rows() {
     return chapter < 0 ? chapters.size() : chapters.get(chapter).entries().size();
   }
@@ -72,12 +77,7 @@ final class CodexScreen extends Screen {
         H,
         W,
         H);
-    g.centeredText(
-        font,
-        Component.literal(TC.s(chapter < 0 ? Codex.TITLES[clan] : chapters.get(chapter).title())),
-        76,
-        14,
-        RED);
+    centred(g, TC.s(chapter < 0 ? Codex.TITLES[clan] : chapters.get(chapter).title()), 76, 14);
     hover = -1;
     first = Math.clamp(first, 0, Math.max(0, rows() - VISIBLE));
     for (int i = first; i < Math.min(rows(), first + VISIBLE); i++) {
@@ -114,7 +114,7 @@ final class CodexScreen extends Screen {
           x >= 16 && x < 80 && y >= 168 && y < 180 ? RED : FAINT,
           false);
     if (chapter < 0) {
-      g.centeredText(font, Component.literal(TC.s("Contents")), 216, 40, RED);
+      centred(g, TC.s("Contents"), 216, 40);
       int yy = 60;
       for (var line :
           font.split(
@@ -126,7 +126,7 @@ final class CodexScreen extends Screen {
       }
     } else {
       var e = chapters.get(chapter).entries().get(entry);
-      g.centeredText(font, Component.literal(TC.s(e.title())), 216, 14, RED);
+      centred(g, TC.s(e.title()), 216, 14);
       int yy = 30;
       var lines = font.split(Component.literal(TC.s(e.text())), 116);
       int limit = e.recipe().length > 1 ? 11 : 14;

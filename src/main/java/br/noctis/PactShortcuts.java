@@ -99,9 +99,9 @@ final class PactShortcuts {
       refresh();
       int path = current == null ? 0 : current.path();
       int x = getX(), y = getY(), hue = Grimoire.HUE[path];
-      g.fill(x, y, x + 21, y + 21, 0xff130f19);
-      g.outline(x, y, 21, 21, active ? (isHoveredOrFocused() ? 0xffffedc1 : hue) : 0xff594756);
-      g.fill(x + 6, y + 19, x + 15, y + 20, active ? 0xffdba55e : 0xff594756);
+      var skin = Skin.of(path);
+      UiKit.part(g, skin, !active ? UiKit.Part.BUTTON_OFF : isHoveredOrFocused() ? UiKit.Part.BUTTON_HOVER : UiKit.Part.BUTTON, x, y, 21, 21);
+      if (active) g.fill(x + 6, y + 19, x + 15, y + 20, hue);
       String id =
           index == 0
               ? GEMS[path]
@@ -112,7 +112,7 @@ final class PactShortcuts {
               .getDefaultInstance(),
           x + 3,
           y + 2);
-      if (!active) g.fill(x + 1, y + 1, x + 20, y + 20, 0xb0110a18);
+      if (!active) g.fill(x + 2, y + 2, x + 19, y + 19, Skin.alpha(skin.well(), 0xb0));
     }
   }
 }
