@@ -41,6 +41,10 @@ final class MapScreen extends Screen {
 
   // what outlives the screen, so reopening within the grace period costs nothing
   private static MapTiles shared;
+  private static VoxelTiles sharedVoxels;
+  private VoxelTiles voxels;
+  /** True when this map draws the real blocks (the 3D map with the setting on). */
+  private boolean real;
   private static int sharedDim = -1;
   private static boolean sharedFlat;
   private static AtlasConfig.Quality sharedQuality;
@@ -108,6 +112,7 @@ final class MapScreen extends Screen {
   MapScreen() {
     super(Component.literal(""));
     var mc = Minecraft.getInstance();
+    VoxelAtlas.refresh(mc);
     this.dim = Atlas.dim(mc.level);
     if (dim == Atlas.HALL || dim >= Atlas.HALL) dim = Atlas.OVERWORLD;
     this.flat = AtlasConfig.quality() == AtlasConfig.Quality.LOW;
@@ -158,6 +163,7 @@ final class MapScreen extends Screen {
 
   /** What the last render drew, for the logs: draw calls, triangles, tiles culled. */
   String stats() {
+    if (voxels != null) return String.format("renders %d, draw calls per render %.1f, triangles of the last render %d, %.2f ms per render on the CPU; %s", scene.renders, scene.renders == 0 ? 0 : (double) scene.draws / scene.renders, scene.triangles, scene.renders == 0 ? 0 : scene.drawNanos / 1e6 / scene.renders, voxels.stats());
     return String.format("renders %d, draw calls per render %.1f, triangles per render %.0f, tiles considered %d culled %d, %.2f ms per render on the CPU", scene.renders, scene.renders == 0 ? 0 : (double) scene.draws / scene.renders, (double) scene.triangles, scene.considered, scene.culled, scene.renders == 0 ? 0 : scene.drawNanos / 1e6 / scene.renders);
   }
 
@@ -183,7 +189,19 @@ final class MapScreen extends Screen {
       sharedFlat = flat;
       sharedQuality = q;
     }
+    real = !flat && AtlasConfig.voxels();
+    cam.ex = real ? 1f : MapMesh.EXAGGERATION;
+    cam.touch();
+    var vs = real ? VoxelAtlas.store(Atlas.DIM_ID[dim]) : null;
+    if (sharedVoxels != null && sharedVoxels.store != vs) {
+      sharedVoxels.close();
+      sharedVoxels = null;
+    }
+    if (real && sharedVoxels == null) sharedVoxels = new VoxelTiles(vs, (q == AtlasConfig.Quality.HIGH ? 320L : 160L) << 20);
+    voxels = sharedVoxels;
     scene = new MapRenderer.Scene(cam, tiles, q);
+    scene.voxels = voxels;
+    if (real) cam.ground = targetGround(cam.ground);
     markersFor = -1;
     explored = (int) Math.min(Integer.MAX_VALUE, store.chunkCount());
   }
@@ -216,6 +234,8 @@ final class MapScreen extends Screen {
     if (now - closedAt >= MapTiles.GRACE_TICKS || now < closedAt) {
       shared.close();
       shared = null;
+      if (sharedVoxels != null) sharedVoxels.close();
+      sharedVoxels = null;
       sharedDim = -1;
       closedAt = Long.MIN_VALUE;
     }
@@ -355,8 +375,42 @@ final class MapScreen extends Screen {
   }
 
   private double groundAt(int x, int z) {
+    if (voxels != null) {
+      int top = voxels.store.top(x, z);
+      if (top != Integer.MIN_VALUE) return top;
+    }
     int s = store.sample(Math.floorDiv(x, 2), Math.floorDiv(z, 2));
     return MapSample.known(s) ? MapSample.height(s) : 64;
+  }
+
+  /** The height of a lattice cell as the flat samples pack it, from the real blocks when there are any: what the mouse ray and the model bases read. */
+  private int heightSample(int lx, int lz) {
+    if (voxels != null) {
+      int top = voxels.store.top(lx * MapSample.STEP, lz * MapSample.STEP);
+      if (top != Integer.MIN_VALUE) return MapSample.pack(top, 1, false, 0, false);
+    }
+    return store.sample(lx, lz);
+  }
+
+  /** The height the camera looks at over the real world: the middle one of five columns round the target (so a tower does not lift the view), raised when a hill stands between the eye and it. */
+  private double targetGround(double fallback) {
+    int[] h = new int[5];
+    int n = 0;
+    for (int[] d : new int[][] {{0, 0}, {24, 0}, {-24, 0}, {0, 24}, {0, -24}}) {
+      int s = heightSample(Math.floorDiv((int) cam.x + d[0], MapSample.STEP), Math.floorDiv((int) cam.z + d[1], MapSample.STEP));
+      if (MapSample.known(s)) h[n++] = MapSample.height(s);
+    }
+    if (n == 0) return fallback;
+    java.util.Arrays.sort(h, 0, n);
+    double ground = h[n / 2];
+    // the eye and its line to the target stay above the land, so a low view behind a hill does not look from inside it
+    double yr = Math.toRadians(cam.yaw), pr = Math.toRadians(cam.pitch), horiz = Math.cos(pr) * cam.dist, up = Math.sin(pr) * cam.dist;
+    for (double f = 0.4; f <= 1.01; f += 0.15) {
+      int x = (int) (cam.x - Math.sin(yr) * horiz * f), z = (int) (cam.z + Math.cos(yr) * horiz * f);
+      int s = heightSample(Math.floorDiv(x, MapSample.STEP), Math.floorDiv(z, MapSample.STEP));
+      if (MapSample.known(s)) ground = Math.max(ground, MapSample.height(s) + 10 - up * f);
+    }
+    return ground;
   }
 
   // ------------------------------------------------------------------ drawing
@@ -422,6 +476,7 @@ final class MapScreen extends Screen {
     cam.height = height;
     cam.touch();
     boolean changed = tiles.pump();
+    if (voxels != null) changed |= voxels.pump();
     if (!AtlasFilter.on(bits, AtlasFilter.TERRAIN)) {
       // no terrain: the haze alone, so the markers and the grid stand on their own
     } else if (flat) drawFlat(g);
@@ -481,11 +536,17 @@ final class MapScreen extends Screen {
       return;
     }
     var eye = cam.eye();
-    float ex = MapMesh.EXAGGERATION;
+    float ex = cam.ex;
     st.skipped = st.culled = 0;
     for (int i = 0; i < layer.n; i++) {
       var p = layer.items[i];
       p.lod = MiniPick.SKIP;
+      // the real blocks stand there already: the model is only for a place whose ground the map has not seen
+      if (voxels != null && voxels.store.chunk((int) Math.floor(p.x) >> 4, (int) Math.floor(p.z) >> 4) != null) {
+        layer.lod[i] = MiniPick.SKIP;
+        layer.dist2[i] = 0;
+        continue;
+      }
       double dx = p.x - eye.x, dy = (p.base + p.mini.maxHeight() * 0.3) * ex - eye.y, dz = p.z - eye.z;
       float d2 = (float) (dx * dx + dy * dy + dz * dz);
       layer.dist2[i] = d2;
@@ -521,6 +582,8 @@ final class MapScreen extends Screen {
     h = h * 31 + Double.doubleToLongBits(cam.ground);
     h = h * 31 + width * 7919L + height;
     h = h * 31 + tiles.version;
+    // real blocks: look again a few times a second, so building shows while the map is open
+    if (voxels != null) h = h * 31 + voxels.version * 7L + frames / 20;
     h = h * 31 + minis.version * 131L + minis.pickN;
     h = h * 31 + (Minecraft.getInstance().getWindow().getGuiScale() * 13);
     if (scene.animating) h = h * 31 + frames;
@@ -556,6 +619,13 @@ final class MapScreen extends Screen {
       cam.z += (goZ - cam.z) * f;
       if (Math.abs(goX - cam.x) < 0.5 && Math.abs(goZ - cam.z) < 0.5) going = false;
       touched = true;
+    }
+    if (real) {
+      double want = targetGround(cam.ground);
+      if (Math.abs(want - cam.ground) > 0.5) {
+        cam.ground += (want - cam.ground) * (1 - Math.exp(-dt * 6));
+        touched = true;
+      }
     }
     if (touched) cam.touch();
   }
@@ -594,7 +664,7 @@ final class MapScreen extends Screen {
   }
 
   private boolean at(Marker m, float[] out) {
-    return cam.project(m.x, markerY(m) * (flat ? 0 : MapMesh.EXAGGERATION) + (flat ? 0 : 2), m.z, out);
+    return cam.project(m.x, markerY(m) * (flat ? 0 : cam.ex) + (flat ? 0 : 2), m.z, out);
   }
 
   /** The height a marker floats at: the ground, or above the model of the structure when one is drawn there. */
@@ -607,7 +677,7 @@ final class MapScreen extends Screen {
   private void grid(GuiGraphicsExtractor g) {
     int stepB = cam.dist < 260 ? 16 : cam.dist < 1100 ? 128 : 512;
     double reach = cam.dist * (flat ? 1.0 : 1.7);
-    double y = flat ? 0 : cam.ground * MapMesh.EXAGGERATION;
+    double y = flat ? 0 : cam.ground * cam.ex;
     int x0 = (int) Math.floor((cam.x - reach) / stepB) * stepB, x1 = (int) Math.ceil((cam.x + reach) / stepB) * stepB;
     int z0 = (int) Math.floor((cam.z - reach) / stepB) * stepB, z1 = (int) Math.ceil((cam.z + reach) / stepB) * stepB;
     int lines = 0;
@@ -658,7 +728,7 @@ final class MapScreen extends Screen {
       }
       // a drawn model is a target too: the pointer on its body picks the place, as on its icon
       var model = m.mini();
-      if (model != null && model.shown && model.lod >= MiniPick.COARSE && cam.project(model.x, (model.base + model.mini.maxHeight() * 0.4f * model.scale() * MiniPlace.VS) * MapMesh.EXAGGERATION, model.z, pt2)) {
+      if (model != null && model.shown && model.lod >= MiniPick.COARSE && cam.project(model.x, (model.base + model.mini.maxHeight() * 0.4f * model.scale() * MiniPlace.VS) * cam.ex, model.z, pt2)) {
         float r = Math.max(12f, Math.min(60f, model.pixels * 0.3f)), mx2 = pt2[0] - mx, my2 = pt2[1] - my, dm = mx2 * mx2 + my2 * my2;
         if (dm < r * r && 100f + dm / (r * r) < best && !overChrome(pt2[0], pt2[1])) {
           best = 100f + dm / (r * r);
@@ -679,7 +749,7 @@ final class MapScreen extends Screen {
     }
     if (AtlasFilter.on(bits, AtlasFilter.LABELS)) labels(g);
     // the player
-    if (dim == Atlas.dim(mc.level) && cam.project(mc.player.getX(), (flat ? 0 : (mc.player.getY() * MapMesh.EXAGGERATION)), mc.player.getZ(), pt)) {
+    if (dim == Atlas.dim(mc.level) && cam.project(mc.player.getX(), (flat ? 0 : (mc.player.getY() * cam.ex)), mc.player.getZ(), pt)) {
       var pose = g.pose();
       pose.pushMatrix();
       pose.translate(Math.round(pt[0]), Math.round(pt[1]));
@@ -839,7 +909,7 @@ final class MapScreen extends Screen {
     int c = CompassMath.withAlpha(m.color(), a);
     int n = 96, dots = 0;
     float px = 0, pz = 0;
-    double ry = flat ? 0 : (m.y() + 1) * MapMesh.EXAGGERATION; // the ring lies flat at the height of the marker, like a disc on the map
+    double ry = flat ? 0 : (m.y() + 1) * cam.ex; // the ring lies flat at the height of the marker, like a disc on the map
     for (int k = 0; k <= n; k++) {
       double t = k * Math.PI * 2 / n;
       double x = m.x() + Math.cos(t) * m.radius(), z = m.z() + Math.sin(t) * m.radius();
@@ -972,7 +1042,7 @@ final class MapScreen extends Screen {
     // ---- the place under the mouse
     hasHit = false;
     if (my > 28 && my < height - 24 && !(panelTab >= 0 && mx < px + pw && mx > px - 4) && mx > 30) {
-      if (!flat && cam.pick(mx, my, store::sample, hit)) hasHit = true;
+      if (!flat && cam.pick(mx, my, this::heightSample, hit)) hasHit = true;
       else if (flat) {
         float s = height / (cam.dist * 1.2f);
         double h = Math.toRadians(cam.yaw), X = (mx - width / 2.0) / s, Y = (my - height / 2.0) / s;
@@ -1119,7 +1189,7 @@ final class MapScreen extends Screen {
   /** How many blocks one screen pixel is at the target: from two ground points a hundred blocks apart across the view. */
   private double blocksPerPixel() {
     if (flat) return cam.dist * 1.2 / height;
-    double y = cam.ground * MapMesh.EXAGGERATION, c = Math.cos(Math.toRadians(cam.yaw)), s = Math.sin(Math.toRadians(cam.yaw));
+    double y = cam.ground * cam.ex, c = Math.cos(Math.toRadians(cam.yaw)), s = Math.sin(Math.toRadians(cam.yaw));
     if (!cam.project(cam.x, y, cam.z, sa) || !cam.project(cam.x + c * 100, y, cam.z + s * 100, sb)) return 0;
     double px = Math.hypot(sb[0] - sa[0], sb[1] - sa[1]);
     return px < 2 ? 0 : 100.0 / px;

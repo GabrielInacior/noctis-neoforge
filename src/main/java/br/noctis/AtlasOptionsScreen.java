@@ -108,6 +108,8 @@ final class AtlasOptionsScreen extends Screen {
     rows.add(choice(T.n("Names"), AtlasConfig.MAP_LABELS, AtlasOptions.Declutter.values(), T.n("Few"), T.n("Normal"), T.n("Many")));
     rows.add(slider(T.n("Terrain memory"), AtlasConfig.MAP_CACHE_MB, 8, 512, 8, " MB"));
     rows.add(slider(T.n("Disk cache"), AtlasConfig.MAP_DISK_MB, 8, 2048, 32, " MB"));
+    rows.add(sw(T.n("Real blocks in 3D"), AtlasConfig.MAP_VOXELS));
+    rows.add(slider(T.n("3D detail"), AtlasConfig.MAP_DETAIL, 50, 200, 25, "%"));
     rows.add(filterBit(T.n("Structure models"), AtlasFilter.MODELS));
     rows.add(sw(T.n("Hide the icon on a close model"), AtlasConfig.MODEL_HIDES_ICON));
     rows.add(filterBit(T.n("Grid at the start"), AtlasFilter.GRID));

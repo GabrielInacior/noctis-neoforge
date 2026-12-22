@@ -128,8 +128,8 @@
   {
    "t": "ul",
    "items": [
-    "The map is built of blocks, like the world it shows: every column is a coloured block with the colour of the ground, with cliffs and steps where the land rises, water as a flat pane and trees as little cubes. New ground rises out of the dark when you see it for the first time.",
-    "Places you have discovered stand on the relief as small models of themselves, made of blocks like the map: a castle shows its towers, a village its roofs, a colosseum its ring. A model is turned the way the real place is turned and is as big as the real place (a small shrine is drawn a little larger so you can read it). Far away it shrinks to one coloured block, and farther still it is only its icon; the nearest ones are drawn first, at most 24 at Medium quality and 64 at High, and none on the flat map or at Low. Underground places show their way in. Every kind of village, ruined portal, castle and town has a shape of its own (a desert village is not a snowy one), and a place whose turn the game has not been able to read yet shows no model until it can, so a model is never turned the wrong way. Switch them with **Structure models** in the Filters panel (Layers) or in the options, where you can also hide the flat icon on a model that is close."
+    "The map is the world itself in miniature, block by block: towers, walls, roofs, bridges and what you build yourself stand as they are, in the colours of their textures. Only ground you have been near is drawn, and what you could not see from outside (caves, closed rooms) stays hidden. Building shows up on the map within a second or two while you are next to it. Far away the blocks are gathered into bigger ones; **3D detail** in the options decides how far the fine ones reach. New ground rises into view as it is first mapped.",
+    "Turn **Real blocks in 3D** off in the options to get the older, lighter column relief, where discovered places stand as small ready-made models (**Structure models** in the Filters panel). Low quality draws a flat map."
    ]
   },
   {

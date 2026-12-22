@@ -12,6 +12,15 @@ Status: implemented, covered by `PopulaceTest`; captures and measurements in the
 - Residents no longer flee from their own town's guards.
 - Server config `townsfolk`.
 
+## The 3D map shows the real world (22/12/2026, branch wt/minimap3d)
+
+- **Implemented and observed:** the 3D world map is built from the blocks themselves: terrain, trees, villages, castles and what the player
+  builds, one block fine near and 2, 4 and 8 far. Changes around the player show up within seconds. Hidden caves stay hidden.
+- New options **Real blocks in 3D** (on) and **3D detail**. The old relief and the flat map remain.
+- Client only: no new packet; summaries are saved under `noctis/atlas`. Terrain explored before this version shows again once visited.
+- Measured: 20 us per chunk on the client thread, 430 bytes per chunk on disk, about 10 ms frames (old relief 5 ms) while turning the view.
+- Design, captures and limits in [docs/MAP3D.md](docs/MAP3D.md).
+
 ## Quests that lead somewhere real (22/12/2026, branch wt/hunts)
 
 Every quest is now either **targeted** (a marked place or person; what waits there appears only when you travel to it) or an **open search** (nothing spawned, nothing marked, any kill counts, the journal says where). Table: [docs/QUESTS.md](docs/QUESTS.md). Status: implemented, GameTest green; **no person has played it**.

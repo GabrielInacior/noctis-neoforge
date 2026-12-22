@@ -69,6 +69,18 @@ final class AtlasConfig {
               "MEDIUM draws the block relief with columns of four blocks at best (the default). HIGH uses columns of two blocks and keeps more tiles in memory.")
           .defineEnum("mapQuality", Quality.MEDIUM);
 
+  static final ModConfigSpec.BooleanValue MAP_VOXELS =
+      B.comment(
+              "The 3D map shows the real world block by block (buildings, builds, terrain). Off: the older column relief with structure miniatures, and nothing 3D is collected.")
+          .define("mapVoxels", true);
+
+  static final ModConfigSpec.IntValue MAP_DETAIL =
+      B.comment("How far the 3D map keeps fine detail, in percent. Higher is sharper at a distance and costs more memory and triangles.").defineInRange("mapDetail", 100, 50, 200);
+
+  static boolean voxels() {
+    return get(MAP_VOXELS, true);
+  }
+
   static final ModConfigSpec.IntValue MAP_CACHE_MB =
       B.comment("Most memory the explored terrain may take, in megabytes (about 250 bytes per explored chunk, so 64 MB is more than 250000 chunks).").defineInRange("mapCacheMb", 64, 8, 512);
 

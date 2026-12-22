@@ -50,6 +50,7 @@ final class MapAtlas {
 
   private static void offer(LevelChunk c) {
     if (Atlas.dim(c.getLevel()) == Atlas.HALL) return;
+    VoxelAtlas.offer(c);
     if (queue.size() >= QUEUE_MAX) {
       queue.pollFirst();
       chunksDropped++;
@@ -65,6 +66,7 @@ final class MapAtlas {
   /** One tick of work: the chunks in the queue within the budget, and a sweep every second. With nothing queued, two comparisons. */
   static void step(Minecraft mc) {
     if (mc.level == null || mc.player == null) return;
+    VoxelAtlas.step(mc);
     if (!queue.isEmpty()) {
       long t0 = System.nanoTime();
       int done = 0;
@@ -99,6 +101,7 @@ final class MapAtlas {
   /** Writes every dirty region and forgets the stores (leaving a world). */
   static void close() {
     queue.clear();
+    VoxelAtlas.close();
     for (var s : stores.values()) s.close();
     stores.clear();
     world = "";
