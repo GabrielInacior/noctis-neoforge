@@ -1,5 +1,14 @@
 # Changelog
 
+## An organ for the Hall of Oaths (22/12/2026, branch wt/music)
+
+Status: implemented and measured by machine; **nobody has listened to it, in game or out**. Copies to hear: `docs/audio/`.
+
+- **A synthetic pipe organ** (`tools/music_organ.py`): principal, flute, celeste, reed and 16' pedal ranks built by additive synthesis, chiff, detuned pipes, a stone-nave reverb.
+- **An original piece** of 3 min 37 s in D minor, 64 bars (`tools/music_score.py`): intro, theme, theme with a deceptive close, a reed song in F, a climbing sequence, development over pedal points, full-organ climax, one flute to end on the dominant. It loops on itself.
+- **Wings and moments**: a theme for each pact in its wing, a hushed version while an Elder speaks, an organ chord on arrival and a swell at the oath. All on the Music slider; the game's own music is silent in the Hall (not in the Seats or the Vault, which share the dimension).
+- Replaces the old `music.hall` chorale.
+
 ## Bodies that match the words: Nemeses and named voices (22/12/2026, branch wt/looks)
 
 Design: [docs/NEMESIS.md](docs/NEMESIS.md) section 13. Status: implemented, GameTest green, captured in the preview client; **no person has played or fought them**.

@@ -96,13 +96,13 @@ Three variants each, mono, meant to be played at a random point 10 to 28 blocks 
 
 ## Music
 
-Stereo, streamed, no subtitles. `music.gehena` already existed and keeps its id (two new tracks behind it); the other six are new. Each ends in a fade, so they are meant for Minecraft's music manager (play, pause, play again) and not for gapless looping.
+Stereo, streamed, no subtitles. `music.gehena` already existed and keeps its id (two new tracks behind it); the others are new. Each ends in a fade, so they are meant for Minecraft's music manager (play, pause, play again) and not for gapless looping.
 
 | Id | Track | Where | Java symbol |
 |---|---|---|---|
 | `music.gehena` | D phrygian drone and choir / A harmonic minor organ lament | already wired (biome `background_music`) | nothing to do |
 | `music.limiar` | E dorian in three: glass, bowed strings, music box | the Limiar dimension | its biome `background_music`, or `SelectMusicEvent` |
-| `music.hall` | D minor organ chorale, choir on the second statement | the Hall of Oaths | `SelectMusicEvent` when the player is in the hall dimension |
+| `music.hall` | the Hall's organ (`tools/music_organ.py`, not `sounds.py`): a D minor piece of 3 min 37 s that loops; with `music.hall_hush`, `music.hall_vampire`/`_wolf`/`_hunter` | the Hall of Oaths, not its arenas | `HallMusic` (own cross-faded instances on the Music source; `SelectMusicEvent` is set to nothing there) |
 | `music.combat` | C minor, 128 bpm, layers build | a raid near the player, or several hostiles targeting them | `SelectMusicEvent`, with a client flag from the server; keep it for at least 30 s to avoid flapping |
 | `music.boss` | D phrygian dominant, 112 bpm | a Noctis boss bar is visible | `SelectMusicEvent` + `Sovereigns` / boss bar state |
 | `music.menu` | main theme, G minor | title screen (optional, make it a config toggle) | `SelectMusicEvent` while the screen is `TitleScreen` |

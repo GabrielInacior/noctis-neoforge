@@ -1,4 +1,4 @@
-"""The Noctis score: eight composed stereo tracks, rendered from the synthetic instruments in snd_instruments.
+"""The Noctis score: composed stereo tracks (the Hall of Oaths has its organ, music_organ.py), rendered from the synthetic instruments in snd_instruments.
 
 A Song is a bar grid. Parts are written as chord progressions (scale degrees, voice-led automatically) and melodies
 (lists of (scale degree, beats); None is a rest), placed on buses with a pan and a reverb send. Every track is mastered
@@ -212,20 +212,6 @@ def limiar(v):
     return s.render(-16.5)
 
 
-def hall(v):
-    """The Hall of Oaths. D minor, 46 bpm: a slow organ chorale, voices enter on the second statement."""
-    s = Song(46, 4, 32, 50, 'harmonic', space=(5.0, .42, .07), wet=.5)
-    P = [0, 3, 6, 2, 5, 3, 4, 0]
-    s.pad(pad_organ, P, 0, 2, .42, 53); s.bass(pad_organ, P, 0, 2, .34, -2)
-    s.pad(pad_organ, P, 16, 2, .36, 53); s.bass(pad_organ, P, 16, 2, .34, -2)
-    s.pad(choir_o, P, 16, 2, .36, 60)
-    cantus = [(4, 4), (3, 4), (2, 4), (3, 4), (4, 4), (6, 4), (4, 8), (7, 4), (5, 4), (4, 4), (3, 4), (2, 4), (1, 4), (0, 8)]
-    s.melody(lambda f, d: I.choir_note(f, d, 'a', att=.8, rel=2.0, voices=3), cantus, 16, .4, 0, 0)
-    for b in (0, 8, 16, 24): s.bell(0, b, .14, 0, ring=9, pan=-.3)
-    s.bell(4, 30, .1, 0, ring=9, pan=.3)
-    return s.render(-16.5, fade_out=9)
-
-
 def combat(v):
     """Combat. C minor, 128 bpm, tension in layers: drums, then ostinato, then strings, then brass."""
     s = Song(128, 4, 68, 48, 'harmonic', space=(1.9, .4, .02), wet=.24, tail=4)
@@ -316,5 +302,5 @@ def hunters(v):
 def register(add):
     both = [gehena_deep, gehena_court]
     add('music.gehena', lambda v: both[v](v), 2, kind='music', style='legacy', sub=False)
-    for name, fn in [('limiar', limiar), ('hall', hall), ('combat', combat), ('boss', boss), ('menu', menu), ('hunters', hunters)]:
+    for name, fn in [('limiar', limiar), ('combat', combat), ('boss', boss), ('menu', menu), ('hunters', hunters)]:
         add('music.' + name, fn, 1, kind='music', sub=False)

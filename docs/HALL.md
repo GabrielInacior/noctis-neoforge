@@ -52,6 +52,13 @@ far off. The dimension has a neutral moonlight (the colours of the old hall were
 Each domain also has a lectern just inside its door with a short book in the faction's voice (the secrets of the Elders are not
 given away).
 
+## Music
+
+The Hall has an organ in sound only (`tools/music_organ.py`, `HallMusic`): the great piece in the nave and rotunda, a theme per pact
+in its wing (`Hall.musicAt`, by compass from the centre, so it survives a new layout), a hushed version during an Elder's
+conversation, a chord on arrival and a swell at the oath. An organ to be seen is not built yet; a case of pipes on a loft over the
+door of arrival, under the rose window, would be its natural place.
+
 ## How it is built
 
 - `python tools/hall_build.py` is the whole Hall: `tools/hall_core.py` (layout, rotunda, nave, wings, rock), `hall_vamp.py`,
