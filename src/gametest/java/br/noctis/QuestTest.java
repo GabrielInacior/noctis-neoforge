@@ -882,7 +882,7 @@ final class QuestTest {
     int esteem = brain.esteem(p.getUUID(), 1);
     var line = QuestRipples.HANDLERS.get("nemesis_returns").fire(s, p, b, r1, game);
     check(line != null && d1.outcome.equals("favour") && n.memory.peekLast().kind == NemesisData.Mem.FAVOUR && brain.esteem(p.getUUID(), 1) == esteem + 6 && brain.grudge(p.getUUID(), 1) == 24 && Quests.count(p, QuestTemplates.SILVER) == 5, "A spared Nemesis comes back with a favour: " + (line == null ? "no line" : line.getString()));
-    check(NemesisData.Mem.values().length == 17 && Nemesis.tilt(n) == 15, "The favour tilts its duels");
+    check(NemesisData.Mem.values().length >= 17 && Nemesis.tilt(n) == 15, "The favour tilts its duels");
     // humiliated later than spared: a knife
     p.getInventory().clearContent();
     Nemesis.remember(n, NemesisData.Mem.HUMILIATED, p.getUUID(), now + 10, 0);

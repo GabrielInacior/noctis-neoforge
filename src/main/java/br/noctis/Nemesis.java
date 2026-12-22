@@ -1,5 +1,7 @@
 package br.noctis;
 
+import br.noctis.NemesisData.Beat;
+import br.noctis.NemesisData.BeatRec;
 import br.noctis.NemesisData.Chron;
 import br.noctis.NemesisData.Entry;
 import br.noctis.NemesisData.Epithet;
@@ -101,6 +103,14 @@ final class Nemesis {
   /** A scar that was seen to happen, at a site (NemesisPersona.FACE and the rest); a site that is marked already is not marked twice. */
   static void scar(Rec n, int site) {
     n.scarMask |= 1 << Math.floorMod(site, NemesisPersona.SITES);
+    note(n, Beat.SCARRED, -1, null, "", Math.floorMod(site, NemesisPersona.SITES));
+  }
+
+  /** The beats of a life, at most 14 (the oldest forgotten). A negative {@code now} says the clock is not known here: the beat is dated from the last one. */
+  static void note(Rec n, Beat kind, long now, UUID who, String a, int num) {
+    long day = now >= 0 ? now / DAY : n.hist.isEmpty() ? Math.max(n.born, n.ranked) / DAY : n.hist.peekLast().day;
+    n.hist.addLast(new BeatRec(day, kind, who, a == null ? "" : a, num));
+    while (n.hist.size() > NemesisData.HIST) n.hist.removeFirst();
   }
 
   /** An epithet is only changed to a Slayer's, or given when it has none. */
@@ -115,6 +125,7 @@ final class Nemesis {
     if (player == null) return;
     int have = n.known.getOrDefault(player, 0);
     if (level <= have) return;
+    if (have == 0 && level >= 1) note(n, Beat.MET, -1, player, "", 0);
     if (!n.known.containsKey(player) && n.known.size() >= NemesisData.KNOWN) {
       UUID drop = null;
       int low = 99;
@@ -128,8 +139,25 @@ final class Nemesis {
   }
 
   static void remember(Rec n, Mem kind, UUID player, long now, long pos) {
-    n.memory.addLast(new Memory(kind, player, now, pos));
+    remember(n, kind, player, now, pos, -1);
+  }
+
+  /** As above, with the dimension index where it happened (WorldBrain#dim), so that a line can say how far away it was. Some kinds leave a beat in its life, and a mercy starts to ripen. */
+  static void remember(Rec n, Mem kind, UUID player, long now, long pos, int dim) {
+    var m = new Memory(kind, player, now, pos);
+    m.dim = dim;
+    n.memory.addLast(m);
     while (n.memory.size() > NemesisData.MEMORIES) n.memory.removeFirst();
+    Beat beat = switch (kind) {
+      case KILLED_YOU -> Beat.KILLED_YOU;
+      case YOU_FLED -> Beat.YOU_FLED;
+      case SPARED -> Beat.SPARED;
+      case HUMILIATED -> Beat.HUMBLED;
+      case YOU_KILLED_KIN -> Beat.LOST_KIN;
+      default -> null;
+    };
+    if (beat != null) note(n, beat, now, player, "", 0);
+    if (kind == Mem.SPARED) NemesisFate.spared(n, player, now);
   }
 
   static void seen(Rec n, int dim, long pos, long now) {
@@ -189,6 +217,7 @@ final class Nemesis {
     r.seed = rng.nextInt();
     r.born = r.ranked = now;
     d.add(r);
+    note(r, Beat.RAISED, now, null, "", r.rank);
     NemesisLife.bond(d, r, rng);
     return r;
   }
@@ -230,6 +259,7 @@ final class Nemesis {
       remember(n, Mem.YOU_KILLED_KIN, d.avenger[n.faction], now, 0);
     }
     if (n.rank > old) {
+      note(n, Beat.PROMOTED, now, null, "", n.rank);
       d.log(now, usurper ? Chron.USURPED : Chron.PROMOTED, n.faction, n.name, "", n.rank);
       NemesisBody.rose(n);
       NemesisLife.hearth.effect(n, NemesisLife.Fate.ROSE);
@@ -336,8 +366,11 @@ final class Nemesis {
       case 2 -> d.log(now, Chron.FELL_RAID, n.faction, n.name, by, n.rank);
       case 3 -> d.log(now, Chron.DUEL_DEAD, n.faction, by, n.name, n.rank);
       case 5 -> d.log(now, Chron.COUP, n.faction, by, n.name, n.rank);
+      case 6 -> {}
       default -> d.log(now, Chron.SLAIN_OTHER, n.faction, n.name, by, n.rank);
     }
+    note(n, Beat.DEFEATED, now, killer, by, how);
+    NemesisBonds.grief(d, n, now, how, by);
     d.pend |= 1 << n.faction;
     d.setDirty();
     NemesisLife.legacy(d, n, now, how, by, killer);
@@ -355,6 +388,7 @@ final class Nemesis {
     if (n.state == State.EXILED || n.state == State.DEAD) return;
     n.state = State.EXILED;
     n.until = now;
+    note(n, Beat.EXILED, now, null, "", framed ? 1 : 0);
     n.defect = NemesisVerbs.refuge(n);
     n.usurper = false;
     unlink(d, n);
@@ -381,7 +415,8 @@ final class Nemesis {
     if (rng.nextDouble() < .3) scar(n);
     n.fear = Math.max(0, n.fear - 5);
     earn(n, Epithet.SLAYER, pname);
-    remember(n, Mem.KILLED_YOU, player, now, pos);
+    remember(n, Mem.KILLED_YOU, player, now, pos, dim);
+    n.marks |= NemesisArc.BRAND;
     know(n, player, 1);
     seen(n, dim, pos, now);
     d.log(now, Chron.KILLED_PLAYER, f, n.name, pname, n.rank);
@@ -395,7 +430,7 @@ final class Nemesis {
     if (n.state == State.DEAD) return;
     gain(n, XP_FLED);
     n.fear = Math.max(0, n.fear - 5);
-    remember(n, Mem.YOU_FLED, player, now, pos);
+    remember(n, Mem.YOU_FLED, player, now, pos, dim);
     know(n, player, 2);
     seen(n, dim, pos, now);
     d.log(now, Chron.DROVE_OFF, n.faction, n.name, pname, n.rank);
@@ -592,6 +627,8 @@ final class Nemesis {
       l.until = now + (2 + rng.nextInt(4)) * DAY;
       l.fear = Math.min(100, l.fear + 10);
       d.log(now, Chron.DUEL_WON, w.faction, w.name, l.name, w.rank);
+      // a life left to a beaten rival is a debt (NemesisBonds), unless the winner spared it for nothing
+      if (rng.nextInt(2) == 0) NemesisBonds.tie(d, l.id, w.id, NemesisBonds.Rel.DEBT, NemesisBonds.DEBT_W, now);
     }
     d.pend |= 1 << w.faction;
     d.setDirty();
@@ -729,6 +766,16 @@ final class Nemesis {
       case CHALLENGED -> T.tr("%s challenged %s to single combat.", e.a, e.b);
       case EXECUTED_BY_CLAN -> T.tr("%s was condemned by its own clan.", e.a);
       case VENGEANCE -> T.tr("%s swore vengeance for %s.", e.a, e.b);
+      case ALLIED -> T.tr("%s and %s swore to stand together.", e.a, e.b);
+      case BETRAYAL -> T.tr("%s betrayed %s.", e.a, e.b);
+      case DEBT_PAID -> T.tr("%s repaid the life it owed %s.", e.a, e.b);
+      case GHOST -> e.b.isEmpty() ? T.tr("The ghost of %s was seen at its grave.", e.a) : T.tr("The ghost of %s was seen, and %s did not sleep.", e.a, e.b);
+      case ADAPTED -> T.tr("%s learned to shrug off %s.", e.a, T.tr(NemesisArc.CLASS_NAME[Math.floorMod(e.n, NemesisArc.CLASSES)]));
+      case ROBBED -> T.tr("%s took a trophy from %s.", e.a, e.b);
+      case POISONED -> T.tr("%s poisoned the people around %s.", e.a, e.b);
+      case AVENGER_SWORN -> T.tr("%s swore to find %s.", e.a, e.b);
+      case SPARED_RETURNS -> T.tr("%s, once spared, left the clan to serve the one who spared it.", e.a);
+      case SPARED_TURNS -> T.tr("%s, once spared, turned on the one who spared it.", e.a);
       case MOLE_FOUND -> e.b.isEmpty() ? T.tr("%s was found out as a traitor and fled the clan.", e.a) : T.tr("%s, a traitor, sold its master to the House and fled.", e.a);
     };
   }
@@ -756,6 +803,7 @@ final class Nemesis {
     bus.addListener(net.neoforged.neoforge.event.tick.ServerTickEvent.Post.class, Perf.w("Nemesis.onTick", Nemesis::onTick));
     bus.addListener(Nemesis::onDeath);
     bus.addListener(Nemesis::onHurt);
+    NemesisFate.init();
     bus.addListener((RegisterCommandsEvent e) -> NemesisCommand.register(e.getDispatcher()));
   }
 
@@ -799,7 +847,7 @@ final class Nemesis {
     m.setPersistenceRequired();
   }
 
-  private static int dim(ServerLevel l) {
+  static int dim(ServerLevel l) {
     return WorldBrain.get(l).dim(l.dimension().identifier());
   }
 
@@ -844,6 +892,7 @@ final class Nemesis {
     if (e.getSource().getEntity() instanceof ServerPlayer p) {
       won(server, l, p, n, m.blockPosition(), now);
       net.minecraft.world.level.block.Block.popResource(l, m.blockPosition(), NemesisBody.trophy(n));
+      NemesisArc.returnLoot(l, d, n, m.blockPosition());
     }
     else {
       kill(d, n, now, 4, "");

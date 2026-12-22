@@ -1830,6 +1830,7 @@
      "summary": "Named enemies with a rank, traits and a memory of you, and the screen that shows them.",
      "see": [
       "nemesis_beaten",
+      "nemesis_depth",
       "raids_overview",
       "grudge_ladder"
      ]
@@ -1841,7 +1842,18 @@
      "summary": "How a weakness is found, and the five things you can do with a Nemesis on its knees.",
      "see": [
       "nemesis_overview",
+      "nemesis_depth",
       "peace_routes"
+     ]
+    },
+    {
+     "id": "nemesis_depth",
+     "icon": "nemesis_signet",
+     "title": "Temper, bonds and grudges",
+     "summary": "Seven ways a Nemesis fights, who is tied to whom, and what a death or a mercy sets going.",
+     "see": [
+      "nemesis_overview",
+      "nemesis_beaten"
      ]
     }
    ]

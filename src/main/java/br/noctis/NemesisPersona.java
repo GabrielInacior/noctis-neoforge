@@ -204,7 +204,7 @@ final class NemesisPersona {
   /** The sash, the scar sites and the trophies, packed as the client reads them. */
   static int look(Rec n) {
     int trophies = Math.min(7, n.trophies.size());
-    return (n.scarMask & 0xff) | (of(n).sash & 15) << 8 | trophies << 12;
+    return (n.scarMask & 0xff) | (of(n).sash & 15) << 8 | trophies << 12 | NemesisArc.look(n);
   }
 
   /** The site a blow leaves a mark on, by what dealt it: fire burns the face, a blade the face or the chest, an arrow the arm. */

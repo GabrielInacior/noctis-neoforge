@@ -1,0 +1,657 @@
+{
+ "arc": {
+  "BERSERKER": [
+   {
+    "k": "noctis.nemg.arc.berserker.1"
+   },
+   {
+    "k": "noctis.nemg.arc.berserker.2"
+   }
+  ],
+  "COLLECTOR": [
+   {
+    "k": "noctis.nemg.arc.collector.1"
+   },
+   {
+    "k": "noctis.nemg.arc.collector.2"
+   }
+  ],
+  "COWARD": [
+   {
+    "k": "noctis.nemg.arc.coward.1"
+   },
+   {
+    "k": "noctis.nemg.arc.coward.2"
+   }
+  ],
+  "DUELIST": [
+   {
+    "k": "noctis.nemg.arc.duelist.1"
+   },
+   {
+    "k": "noctis.nemg.arc.duelist.2"
+   }
+  ],
+  "SCHEMER": [
+   {
+    "k": "noctis.nemg.arc.schemer.1"
+   },
+   {
+    "k": "noctis.nemg.arc.schemer.2"
+   }
+  ],
+  "TACTICIAN": [
+   {
+    "k": "noctis.nemg.arc.tactician.1"
+   },
+   {
+    "k": "noctis.nemg.arc.tactician.2"
+   }
+  ],
+  "ZEALOT": [
+   {
+    "k": "noctis.nemg.arc.zealot.1"
+   },
+   {
+    "k": "noctis.nemg.arc.zealot.2"
+   }
+  ]
+ },
+ "bond": {
+  "ALLY": [
+   {
+    "k": "noctis.nemg.bond.ally.1"
+   },
+   {
+    "k": "noctis.nemg.bond.ally.2"
+   }
+  ],
+  "DEBT": [
+   {
+    "k": "noctis.nemg.bond.debt.1"
+   }
+  ],
+  "HATE": [
+   {
+    "k": "noctis.nemg.bond.hate.1"
+   }
+  ],
+  "LOST": [
+   {
+    "k": "noctis.nemg.bond.lost.1"
+   },
+   {
+    "k": "noctis.nemg.bond.lost.2"
+   }
+  ],
+  "MENTOR": [
+   {
+    "k": "noctis.nemg.bond.mentor.1"
+   }
+  ],
+  "RIVAL": [
+   {
+    "k": "noctis.nemg.bond.rival.1"
+   }
+  ]
+ },
+ "close": {
+  "plain.house": [
+   {
+    "k": "noctis.nemg.close.plain_house.1"
+   },
+   {
+    "k": "noctis.nemg.close.plain_house.2"
+   },
+   {
+    "k": "noctis.nemg.close.plain_house.3"
+   }
+  ],
+  "plain.order": [
+   {
+    "k": "noctis.nemg.close.plain_order.1"
+   },
+   {
+    "k": "noctis.nemg.close.plain_order.2"
+   },
+   {
+    "k": "noctis.nemg.close.plain_order.3"
+   }
+  ],
+  "plain.pack": [
+   {
+    "k": "noctis.nemg.close.plain_pack.1"
+   },
+   {
+    "k": "noctis.nemg.close.plain_pack.2"
+   },
+   {
+    "k": "noctis.nemg.close.plain_pack.3"
+   }
+  ],
+  "respect.house": [
+   {
+    "k": "noctis.nemg.close.respect_house.1"
+   },
+   {
+    "k": "noctis.nemg.close.respect_house.2"
+   },
+   {
+    "k": "noctis.nemg.close.respect_house.3"
+   }
+  ],
+  "respect.order": [
+   {
+    "k": "noctis.nemg.close.respect_order.1"
+   },
+   {
+    "k": "noctis.nemg.close.respect_order.2"
+   },
+   {
+    "k": "noctis.nemg.close.respect_order.3"
+   }
+  ],
+  "respect.pack": [
+   {
+    "k": "noctis.nemg.close.respect_pack.1"
+   },
+   {
+    "k": "noctis.nemg.close.respect_pack.2"
+   },
+   {
+    "k": "noctis.nemg.close.respect_pack.3"
+   }
+  ],
+  "threat.house": [
+   {
+    "k": "noctis.nemg.close.threat_house.1"
+   },
+   {
+    "k": "noctis.nemg.close.threat_house.2"
+   },
+   {
+    "k": "noctis.nemg.close.threat_house.3"
+   }
+  ],
+  "threat.order": [
+   {
+    "k": "noctis.nemg.close.threat_order.1"
+   },
+   {
+    "k": "noctis.nemg.close.threat_order.2"
+   },
+   {
+    "k": "noctis.nemg.close.threat_order.3"
+   }
+  ],
+  "threat.pack": [
+   {
+    "k": "noctis.nemg.close.threat_pack.1"
+   },
+   {
+    "k": "noctis.nemg.close.threat_pack.2"
+   },
+   {
+    "k": "noctis.nemg.close.threat_pack.3"
+   }
+  ]
+ },
+ "ev": {
+  "BETRAYED": [
+   {
+    "k": "noctis.nemg.ev.betrayed.1"
+   },
+   {
+    "k": "noctis.nemg.ev.betrayed.2",
+    "w": 1
+   },
+   {
+    "k": "noctis.nemg.ev.betrayed.3"
+   }
+  ],
+  "BLACKMAILED": [
+   {
+    "k": "noctis.nemg.ev.blackmailed.1",
+    "w": 1
+   },
+   {
+    "k": "noctis.nemg.ev.blackmailed.2"
+   },
+   {
+    "k": "noctis.nemg.ev.blackmailed.3"
+   }
+  ],
+  "BRIBED": [
+   {
+    "k": "noctis.nemg.ev.bribed.1",
+    "w": 1
+   },
+   {
+    "k": "noctis.nemg.ev.bribed.2"
+   },
+   {
+    "k": "noctis.nemg.ev.bribed.3"
+   }
+  ],
+  "BROKE_PROMISE": [
+   {
+    "k": "noctis.nemg.ev.broke_promise.1",
+    "w": 1
+   },
+   {
+    "k": "noctis.nemg.ev.broke_promise.2"
+   },
+   {
+    "k": "noctis.nemg.ev.broke_promise.3"
+   }
+  ],
+  "DECLINED": [
+   {
+    "k": "noctis.nemg.ev.declined.1",
+    "w": 1
+   },
+   {
+    "k": "noctis.nemg.ev.declined.2"
+   },
+   {
+    "k": "noctis.nemg.ev.declined.3"
+   }
+  ],
+  "FAVOUR": [
+   {
+    "k": "noctis.nemg.ev.favour.1",
+    "w": 1
+   },
+   {
+    "k": "noctis.nemg.ev.favour.2"
+   },
+   {
+    "k": "noctis.nemg.ev.favour.3"
+   }
+  ],
+  "HONOURED": [
+   {
+    "k": "noctis.nemg.ev.honoured.1",
+    "w": 1
+   },
+   {
+    "k": "noctis.nemg.ev.honoured.2"
+   },
+   {
+    "k": "noctis.nemg.ev.honoured.3"
+   }
+  ],
+  "HUMILIATED": [
+   {
+    "k": "noctis.nemg.ev.humiliated.1",
+    "w": 1
+   },
+   {
+    "k": "noctis.nemg.ev.humiliated.2"
+   },
+   {
+    "k": "noctis.nemg.ev.humiliated.3",
+    "n": 1
+   }
+  ],
+  "KILLED_FRIEND": [
+   {
+    "k": "noctis.nemg.ev.killed_friend.1",
+    "w": 1
+   },
+   {
+    "k": "noctis.nemg.ev.killed_friend.2"
+   },
+   {
+    "k": "noctis.nemg.ev.killed_friend.3",
+    "w": 1
+   }
+  ],
+  "KILLED_YOU": [
+   {
+    "k": "noctis.nemg.ev.killed_you.1",
+    "w": 1
+   },
+   {
+    "k": "noctis.nemg.ev.killed_you.2",
+    "w": 1
+   },
+   {
+    "k": "noctis.nemg.ev.killed_you.3",
+    "n": 1
+   },
+   {
+    "k": "noctis.nemg.ev.killed_you.4"
+   }
+  ],
+  "SPARED": [
+   {
+    "k": "noctis.nemg.ev.spared.1",
+    "w": 1
+   },
+   {
+    "k": "noctis.nemg.ev.spared.2"
+   },
+   {
+    "k": "noctis.nemg.ev.spared.3",
+    "n": 1
+   }
+  ],
+  "STOLE_FROM": [
+   {
+    "k": "noctis.nemg.ev.stole_from.1",
+    "w": 1
+   },
+   {
+    "k": "noctis.nemg.ev.stole_from.2"
+   },
+   {
+    "k": "noctis.nemg.ev.stole_from.3",
+    "n": 1
+   }
+  ],
+  "TOOK_FROM_YOU": [
+   {
+    "k": "noctis.nemg.ev.took_from_you.1",
+    "w": 1
+   },
+   {
+    "k": "noctis.nemg.ev.took_from_you.2"
+   },
+   {
+    "k": "noctis.nemg.ev.took_from_you.3",
+    "n": 1
+   }
+  ],
+  "USED_FIRE": [
+   {
+    "k": "noctis.nemg.ev.used_fire.1",
+    "w": 1
+   },
+   {
+    "k": "noctis.nemg.ev.used_fire.2"
+   },
+   {
+    "k": "noctis.nemg.ev.used_fire.3",
+    "n": 1
+   }
+  ],
+  "USED_GARLIC": [
+   {
+    "k": "noctis.nemg.ev.used_garlic.1",
+    "w": 1
+   },
+   {
+    "k": "noctis.nemg.ev.used_garlic.2"
+   },
+   {
+    "k": "noctis.nemg.ev.used_garlic.3"
+   }
+  ],
+  "USED_SILVER": [
+   {
+    "k": "noctis.nemg.ev.used_silver.1",
+    "w": 1
+   },
+   {
+    "k": "noctis.nemg.ev.used_silver.2"
+   },
+   {
+    "k": "noctis.nemg.ev.used_silver.3",
+    "n": 1
+   }
+  ],
+  "YOU_FLED": [
+   {
+    "k": "noctis.nemg.ev.you_fled.1",
+    "w": 1
+   },
+   {
+    "k": "noctis.nemg.ev.you_fled.2"
+   },
+   {
+    "k": "noctis.nemg.ev.you_fled.3",
+    "n": 1,
+    "w": 1
+   }
+  ],
+  "YOU_KILLED_KIN": [
+   {
+    "k": "noctis.nemg.ev.you_killed_kin.1",
+    "w": 1
+   },
+   {
+    "k": "noctis.nemg.ev.you_killed_kin.2"
+   },
+   {
+    "k": "noctis.nemg.ev.you_killed_kin.3",
+    "w": 1
+   }
+  ]
+ },
+ "learn": {
+  "ARTS": [
+   {
+    "k": "noctis.nemg.learn.arts.1"
+   },
+   {
+    "k": "noctis.nemg.learn.arts.2"
+   }
+  ],
+  "AXE": [
+   {
+    "k": "noctis.nemg.learn.axe.1"
+   },
+   {
+    "k": "noctis.nemg.learn.axe.2"
+   }
+  ],
+  "BARE": [
+   {
+    "k": "noctis.nemg.learn.bare.1"
+   },
+   {
+    "k": "noctis.nemg.learn.bare.2"
+   }
+  ],
+  "BOW": [
+   {
+    "k": "noctis.nemg.learn.bow.1"
+   },
+   {
+    "k": "noctis.nemg.learn.bow.2"
+   }
+  ],
+  "FIRE": [
+   {
+    "k": "noctis.nemg.learn.fire.1"
+   },
+   {
+    "k": "noctis.nemg.learn.fire.2"
+   }
+  ],
+  "SILVER": [
+   {
+    "k": "noctis.nemg.learn.silver.1"
+   },
+   {
+    "k": "noctis.nemg.learn.silver.2"
+   }
+  ],
+  "SWORD": [
+   {
+    "k": "noctis.nemg.learn.sword.1"
+   },
+   {
+    "k": "noctis.nemg.learn.sword.2"
+   }
+  ]
+ },
+ "mark": {
+  "BRAND": [
+   {
+    "k": "noctis.nemg.mark.brand.1"
+   }
+  ],
+  "CLOAK": [
+   {
+    "k": "noctis.nemg.mark.cloak.1"
+   }
+  ],
+  "SCAR": [
+   {
+    "k": "noctis.nemg.mark.scar.1"
+   },
+   {
+    "k": "noctis.nemg.mark.scar.2"
+   }
+  ]
+ },
+ "open": {
+  "house": [
+   {
+    "k": "noctis.nemg.open.house.1"
+   },
+   {
+    "k": "noctis.nemg.open.house.2"
+   },
+   {
+    "k": "noctis.nemg.open.house.3"
+   },
+   {
+    "k": "noctis.nemg.open.house.4"
+   },
+   {
+    "k": "noctis.nemg.open.house.5"
+   }
+  ],
+  "order": [
+   {
+    "k": "noctis.nemg.open.order.1"
+   },
+   {
+    "k": "noctis.nemg.open.order.2"
+   },
+   {
+    "k": "noctis.nemg.open.order.3"
+   },
+   {
+    "k": "noctis.nemg.open.order.4"
+   },
+   {
+    "k": "noctis.nemg.open.order.5"
+   }
+  ],
+  "pack": [
+   {
+    "k": "noctis.nemg.open.pack.1"
+   },
+   {
+    "k": "noctis.nemg.open.pack.2"
+   },
+   {
+    "k": "noctis.nemg.open.pack.3"
+   },
+   {
+    "k": "noctis.nemg.open.pack.4"
+   },
+   {
+    "k": "noctis.nemg.open.pack.5"
+   }
+  ]
+ },
+ "when": {
+  "afternoon": [
+   {
+    "k": "noctis.nemg.when.afternoon.1"
+   }
+  ],
+  "both": [
+   {
+    "k": "noctis.nemg.when.both.1"
+   }
+  ],
+  "dawn": [
+   {
+    "k": "noctis.nemg.when.dawn.1"
+   }
+  ],
+  "days": [
+   {
+    "k": "noctis.nemg.when.days.1"
+   }
+  ],
+  "dusk": [
+   {
+    "k": "noctis.nemg.when.dusk.1"
+   }
+  ],
+  "long": [
+   {
+    "k": "noctis.nemg.when.long.1"
+   }
+  ],
+  "midday": [
+   {
+    "k": "noctis.nemg.when.midday.1"
+   }
+  ],
+  "months": [
+   {
+    "k": "noctis.nemg.when.months.1"
+   }
+  ],
+  "morning": [
+   {
+    "k": "noctis.nemg.when.morning.1"
+   }
+  ],
+  "night": [
+   {
+    "k": "noctis.nemg.when.night.1"
+   }
+  ],
+  "today": [
+   {
+    "k": "noctis.nemg.when.today.1"
+   }
+  ],
+  "week": [
+   {
+    "k": "noctis.nemg.when.week.1"
+   }
+  ],
+  "weeks": [
+   {
+    "k": "noctis.nemg.when.weeks.1"
+   }
+  ],
+  "yesterday": [
+   {
+    "k": "noctis.nemg.when.yesterday.1"
+   }
+  ]
+ },
+ "where": {
+  "far": [
+   {
+    "k": "noctis.nemg.where.far.1"
+   }
+  ],
+  "here": [
+   {
+    "k": "noctis.nemg.where.here.1"
+   }
+  ],
+  "near": [
+   {
+    "k": "noctis.nemg.where.near.1"
+   }
+  ],
+  "other": [
+   {
+    "k": "noctis.nemg.where.other.1"
+   }
+  ]
+ }
+}

@@ -152,6 +152,7 @@ final class NemesisLines {
    * front a third of the time and, for the closing occasions, one of its catchphrases after. Null when the pact has no line for the occasion.
    */
   static MutableComponent say(Rec n, String cat, Ctx c, UUID player, Random rng) {
+    lastKey = "";
     var pact = pool(n.bloc(), cat);
     var key = choose(pact, player, rng);
     if (key == null) return null;
@@ -160,6 +161,7 @@ final class NemesisLines {
       var f = choose(flavour(n.faction), player, rng);
       if (f != null) key = f;
     }
+    lastKey = key;
     MutableComponent out = Component.translatable(key, c.args());
     if (rng.nextInt(3) == 0 && !cat.equals("last") && !cat.startsWith("bribe")) out = Component.empty().append(NemesisPersona.voice(n)).append(" ").append(out);
     if ((cat.equals("gloat") || cat.equals("respect") || cat.equals("last")) && rng.nextInt(8) == 0) {
@@ -168,6 +170,36 @@ final class NemesisLines {
       if (!catches.isEmpty()) out = Component.empty().append(out).append(" ").append(Component.translatable(catches.get(Math.floorMod(rng.nextBoolean() ? p.catchA() : p.catchB(), catches.size())), c.args()));
     }
     return out;
+  }
+
+  /** The key of the line {@link #say} chose last (the server thread says one thing at a time); empty when it chose none. */
+  static String lastKey = "";
+
+  /** The occasions worth remembering word for word: a bark in a fight is not. */
+  static boolean quotable(String cat) {
+    return !(cat.startsWith("bark.") || cat.startsWith("bribe") || cat.startsWith("duel.") || cat.equals("catch") || cat.equals("deal") || cat.equals("paid") || cat.equals("freed"));
+  }
+
+  /**
+   * Keeps the line {@link #say} chose last as one of the last {@link NemesisData#QUOTES} things this Nemesis said to a player, with what filled
+   * it. The dossier reads them back, translated into the reader's language. A line is kept once.
+   */
+  static void quote(Rec n, UUID player, String cat, Ctx c, long now) {
+    if (player == null || lastKey.isEmpty() || !quotable(cat)) return;
+    for (var q : n.quotes) if (q.key.equals(lastKey) && player.equals(q.who)) return;
+    var q = new NemesisData.Quote();
+    q.day = Math.max(0, now / Nemesis.DAY);
+    q.who = player;
+    q.key = lastKey;
+    q.note = c.note.length() > 40 ? c.note.substring(0, 40) : c.note;
+    q.friend = c.friend.length() > 40 ? c.friend.substring(0, 40) : c.friend;
+    n.quotes.addLast(q);
+    while (n.quotes.size() > NemesisData.QUOTES) n.quotes.removeFirst();
+  }
+
+  /** A kept quote in the words of the reader: the same line, filled with the same things, dated from now. */
+  static Component quoted(Rec n, NemesisData.Quote q, Object reader, long nowDay) {
+    return Component.translatable(q.key, reader, when((int) Math.clamp(nowDay - q.day, 0, 9999)), q.note.isEmpty() ? "?" : q.note, NemesisLife.place(n), q.friend.isEmpty() ? "?" : q.friend, NemesisPersona.weapon(n));
   }
 
   static boolean has(Rec n, String cat) {
@@ -181,13 +213,28 @@ final class NemesisLines {
 
   /** The words a Nemesis opens with: what it remembers of this player (the newest thing, with its detail), else a first meeting. */
   static MutableComponent greeting(NemesisData d, Rec n, UUID player, String pname, long now, Random rng) {
+    return greeting(d, n, player, pname, now, rng, null);
+  }
+
+  /** As above; with the place the player stands in, so that what it remembers can be put near or far. */
+  static MutableComponent greeting(NemesisData d, Rec n, UUID player, String pname, long now, Random rng, NemesisRecall.Here here) {
     var last = NemesisBody.newest(n, player);
     if (last == null) return say(n, "first", Ctx.of(n, pname), player, rng);
+    // most of the time a Nemesis that remembers builds its words from what it remembers, instead of reading a line (NemesisRecall)
+    if (d != null && rng.nextInt(100) < NemesisRecall.PERCENT) {
+      var built = NemesisRecall.compose(d, n, player, pname, now, here, rng);
+      if (built != null) return built;
+    }
     var c = Ctx.of(n, pname).withMemory(last, now);
     String cat = again(last.kind);
     if (!last.note.isEmpty() && has(n, cat + "+w") && rng.nextInt(5) < 3) cat += "+w";
     var line = say(n, cat, c, player, rng);
-    return line != null ? line : say(n, "first", c, player, rng);
+    if (line == null) {
+      cat = "first";
+      line = say(n, cat, c, player, rng);
+    }
+    if (d != null && line != null) quote(n, player, cat, c, now);
+    return line;
   }
 
   /** A rematch scene: what it said about the last fight between them, when there was one worth returning to. Null when there was not. */

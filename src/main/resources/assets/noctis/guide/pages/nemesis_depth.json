@@ -1,0 +1,91 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "A Nemesis is not only a list of traits. It has a **temper** that changes how it fights, **bonds** with other Nemeses and with whole clans, and a **life** that its file tells in order. All of it is in its file in the Clans screen (key `I`), and you learn it by meeting, fighting and sparing, the same way you learn traits."
+  },
+  {
+   "t": "h",
+   "text": "The seven tempers"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Temper",
+    "How it fights",
+    "How to meet it"
+   ],
+   "rows": [
+    [
+     "Coward",
+     "Runs when it is losing, heals, and comes back with friends",
+     "Finish it fast, or be ready for the company"
+    ],
+    [
+     "Duellist",
+     "No escorts, and it stands back from a player who is almost dead",
+     "Take the breath it gives you and mend"
+    ],
+    [
+     "Schemer",
+     "Poisons the animals and allies around its enemy",
+     "Keep allies out of reach, watch for the vial"
+    ],
+    [
+     "=Berserker",
+     "A frenzy below half health: hits harder, guards less",
+     "Burst it down, or back off and let it burn out"
+    ],
+    [
+     "Tactician",
+     "Marks the ground with snares before the first blow",
+     "Watch the rings on the ground"
+    ],
+    [
+     "Collector",
+     "Takes the trophies of the dead from the ones it strikes",
+     "Kill it to get the trophy back"
+    ],
+    [
+     "Zealot",
+     "Hunts one pact above the rest and hits it harder",
+     "Plan the place of the meeting"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "What it learns"
+  },
+  {
+   "t": "p",
+   "text": "A Nemesis that you hurt again and again with the same kind of weapon (bare hands, sword, axe, bow, silver, fire, arts) learns to shrug it off, and grows plates that you can see on its body. It is never unfair: a level counts for 10 percent, no kind is cut by more than 30 percent, and what it learned cannot go past what your Blood Level allows (none below level 10). Change your weapon and its habit fades with the days."
+  },
+  {
+   "t": "h",
+   "text": "Bonds"
+  },
+  {
+   "t": "p",
+   "text": "The **Bonds** tab draws who is tied to whom: kin, teacher and pupil, lovers, rivals, plots, vows, allies, hatreds, debts and betrayals. You see a tie only when you know one end well enough (lovers, debts and plots need more), and filters switch each kind off. Click a name to open its file."
+  },
+  {
+   "t": "h",
+   "text": "What a death or a mercy sets going"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Kill one, and its kin, lovers, teachers and pupils may swear to find you. They arrive as a vengeance, and the file says whom they lost.",
+    "Spare one, and it may come back to serve you, turn on you, or simply settle. A duellist or a coward is likelier to serve; a schemer is likelier to turn.",
+    "Bounty hunters follow a price on your head, and a Nemesis that finds you weak may choose that moment. A duellist asks for a duel instead.",
+    "What it remembers is said in its own words: when, where, with which weapon, what it took."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "You are never given a fight that cannot be won: ambushes wait for level 10 and a rank above the lowest, counters are capped by your Blood Level, and every temper shows its habit in the file once you have fought it."
+  }
+ ]
+}

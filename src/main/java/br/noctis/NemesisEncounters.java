@@ -32,7 +32,11 @@ final class NemesisEncounters {
     BLACKMAIL(6, T.n("Blackmail")),
     CHASE(1, T.n("Chase")),
     BETRAYAL(8, T.n("Betrayal")),
-    REMATCH(2, T.n("Rematch"));
+    REMATCH(2, T.n("Rematch")),
+    /** A price on the player's head, a pact a zealot hunts, a trophy a collector wants: it comes for them and says so. */
+    BOUNTY(5, T.n("Bounty hunter")),
+    /** Somebody who loved a person the player killed has sworn to find them (NemesisFate#sworn). */
+    VENGEANCE(7, T.n("Vengeance"));
     /** Days before the same kind may come again for the same player. */
     final int cooldown;
     final String label;
@@ -44,7 +48,11 @@ final class NemesisEncounters {
   }
 
   /** What the director knows about the moment. */
-  record Ctx(int level, boolean home, boolean truce, boolean night, boolean haunt, boolean pet, int path, int rung, Rec condemned) {}
+  record Ctx(int level, boolean home, boolean truce, boolean night, boolean haunt, boolean pet, int path, int rung, Rec condemned, int frail, boolean tempting) {
+    Ctx(int level, boolean home, boolean truce, boolean night, boolean haunt, boolean pet, int path, int rung, Rec condemned) {
+      this(level, home, truce, night, haunt, pet, path, rung, condemned, 0, false);
+    }
+  }
 
   /** One thing that happened: the kind and the game time. */
   record Past(Kind kind, long time) {}
@@ -87,6 +95,16 @@ final class NemesisEncounters {
     if (!c.home && (c.rung >= 2 || NemesisBody.remembers(n, player, Mem.STOLE_FROM, Mem.KILLED_FRIEND))) w[Kind.INTERROGATION.ordinal()] = bloc == 2 ? 32 : 16;
     if (n.rank >= 3 && !c.truce && dirt(n, player)) w[Kind.BLACKMAIL.ordinal()] = bloc == 0 ? 27 : 18;
     if (n.rank >= 3 && !c.home && n.plot != null && (c.level >= 25 || NemesisBody.remembers(n, player, Mem.FAVOUR, Mem.HONOURED) || n.knowledge(player) >= 2)) w[Kind.BETRAYAL.ordinal()] = 16;
+    var type = NemesisArc.of(n);
+    // caught at a weakness: a Nemesis that knows the player comes when they are hurt, hungry or bare, but never a duellist, and never at a low level
+    if (c.frail >= 2 && c.level >= 10 && !c.home && !c.truce && n.rank >= 2 && n.knowledge(player) >= 2 && type != NemesisArc.Type.DUELIST) w[Kind.AMBUSH.ordinal()] += (type == NemesisArc.Type.TACTICIAN ? 30 : 16) * (c.frail - 1);
+    if (c.frail >= 2 && c.level >= 10 && !c.home && !c.truce && n.rank >= 2 && type == NemesisArc.Type.DUELIST && n.knowledge(player) >= 2) w[Kind.DUEL.ordinal()] += 12;
+    // a price on the head, a pact hunted, a trophy wanted
+    boolean zeal = NemesisArc.hunts(n, c.path) && n.knowledge(player) >= 1;
+    boolean greed = type == NemesisArc.Type.COLLECTOR && c.tempting && n.knowledge(player) >= 1;
+    if (!c.home && !c.truce && n.rank >= 2 && (n.bounty > 0 && badBlood || zeal || greed)) w[Kind.BOUNTY.ordinal()] = Math.min(34, 10 + n.bounty / 20 + (zeal ? 12 : 0) + (greed ? 10 : 0));
+    if (!c.home && !c.truce && n.rank >= 2 && NemesisFate.avenges(n, player, now)) w[Kind.VENGEANCE.ordinal()] = 46;
+    if (NemesisFate.traitor(n, player)) w[Kind.AMBUSH.ordinal()] = 70;
     // cooldowns and the rule of no repeat
     for (var p : past) if (now - p.time < p.kind.cooldown * Nemesis.DAY) w[p.kind.ordinal()] = 0;
     if (!past.isEmpty()) {

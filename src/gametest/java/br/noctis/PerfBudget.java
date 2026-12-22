@@ -37,6 +37,44 @@ final class PerfBudget {
       long t0 = System.nanoTime();
       for (int i = 0; i < 2000; i++) Nemesis.check(d, now + 30L * Nemesis.DAY + i);
       test.assertTrue((System.nanoTime() - t0) / 2000 < 400_000L, "Perf budget: the per-tick Nemesis check averages under 0.4 ms");
+      // the depth round: the graph of a full book, the part of it a player may see, and a recall built from a memory
+      var everyone = new java.util.ArrayList<NemesisData.Rec>();
+      for (var l : d.fac) everyone.addAll(l);
+      var me = java.util.UUID.nameUUIDFromBytes("perf".getBytes());
+      for (var r : everyone) {
+        Nemesis.know(r, me, 3);
+        Nemesis.remember(r, NemesisData.Mem.KILLED_YOU, me, now, 0);
+      }
+      t0 = System.nanoTime();
+      int edges = 0;
+      for (int i = 0; i < 20; i++) edges = NemesisBonds.edges(d, everyone).size();
+      long edgeNs = (System.nanoTime() - t0) / 20;
+      test.assertTrue(edgeNs < 40_000_000L, "Perf budget: the graph of a full book is read in under 40 ms (" + edgeNs / 1000 + " us, " + edges + " edges, " + everyone.size() + " persons)");
+      var links = new java.util.ArrayList<NemesisNet.Link>();
+      var outer = new java.util.ArrayList<NemesisNet.Outer>();
+      var pageCards = new java.util.ArrayList<java.util.List<NemesisNet.Card>>();
+      for (int f = 0; f < 9; f++) {
+        var cards = new java.util.ArrayList<NemesisNet.Card>();
+        for (var r : d.fac[f]) cards.add(NemesisNet.card(d, r, me, now, 0));
+        pageCards.add(cards);
+      }
+      t0 = System.nanoTime();
+      for (int f = 0; f < 9; f++) {
+        // the page of one clan: the edges that touch it, cut to what the player knows
+        links.clear();
+        outer.clear();
+        NemesisNet.bonds(d, me, new java.util.ArrayList<>(d.fac[f]), pageCards.get(f), links, outer);
+      }
+      long pageNs = (System.nanoTime() - t0) / 9;
+      test.assertTrue(pageNs < 40_000_000L, "Perf budget: the edges of a clan's page are built in under 40 ms (" + pageNs / 1000 + " us, " + links.size() + " links)");
+      var one = everyone.get(0);
+      t0 = System.nanoTime();
+      var said = 0;
+      var why = one.memory.size() + " memories, " + one.state + ", rank " + one.rank + ", grammar " + NemesisRecall.keys().size();
+      for (int i = 0; i < 2000; i++) if (NemesisRecall.compose(d, one, me, "Ayla", now + i * 100L, null, new java.util.Random(i)) != null) said++;
+      long recallNs = (System.nanoTime() - t0) / 2000;
+      test.assertTrue(said > 1000 && recallNs < 400_000L, "Perf budget: a recall is composed in under 0.4 ms (" + recallNs / 1000 + " us, " + said + " of 2000 composed; " + why + ")");
+      NemesisTest.LOG.info("[PerfBudget] depth: graph {} us ({} edges), clan page edges {} us, recall {} us", edgeNs / 1000, edges, pageNs / 1000, recallNs / 1000);
     } finally {
       Nemesis.capOverride = null;
     }

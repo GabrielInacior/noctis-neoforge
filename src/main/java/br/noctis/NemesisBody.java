@@ -87,6 +87,9 @@ final class NemesisBody {
     String lastBark = "";
     double snareX, snareZ;
     boolean engaged, parleyed, revealed, rushed, trap;
+    /** The temperament's state (NemesisArc): the next move, whether it has fled, kept its honour, set its snares, or is in a frenzy. */
+    long arcAt;
+    boolean fledArc, honoured, webbed, frenzy, back;
     int calls;
     /** How it came (NemesisEncounters), the terms of a duel (0 none, 1 to yield, 2 to the death), the animal it holds and when its trap last bit. */
     NemesisEncounters.Kind kind = NemesisEncounters.Kind.PARLEY;
@@ -170,6 +173,12 @@ final class NemesisBody {
     // the Avenger of an Orphaned House (Seat#orphan) is dressed again when it is named, and hits a third harder
     boolean avenger = n.epithet == NemesisData.Epithet.AVENGER;
     int dressed = n.rank + (avenger ? 8 : 0);
+    var plated = m.getAttribute(Attributes.MOVEMENT_SPEED);
+    if (plated != null) {
+      var key = net.minecraft.resources.Identifier.fromNamespaceAndPath("noctis", "nemesis_plates");
+      if (NemesisArc.speed(n) < 1) plated.addOrReplacePermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(key, NemesisArc.speed(n) - 1, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+      else plated.removeModifier(key);
+    }
     if (RaidForces.unit(m) || tag.getIntOr("noctisNemDressed", 0) == dressed) return;
     tag.putInt("noctisNemDressed", dressed);
     // The body is made as a fiend first, and a fiend may have risen with the world or rolled an Elite (virtual health, x3): none of that is the Nemesis's health.
@@ -303,6 +312,9 @@ final class NemesisBody {
     if (remembers(n, player, Mem.HUMILIATED, Mem.BETRAYED)) w += 10;
     if (remembers(n, player, Mem.YOU_KILLED_KIN)) w += 3;
     if (remembers(n, player, Mem.SPARED)) w += 1;
+    if (n.avenges != null && n.avenges.equals(player)) w += 14;
+    if (NemesisFate.traitor(n, player)) w += 20;
+    if (n.bounty > 0 && remembers(n, player, Mem.KILLED_YOU, Mem.YOU_KILLED_KIN, Mem.HUMILIATED)) w += 4;
     if (w == 0 && level < MIN_LEVEL) return 0;
     if (rung >= 3) w += rung;
     if (w == 0 && n.bloc() == pact) return 0;
@@ -361,8 +373,22 @@ final class NemesisBody {
     var brain = WorldBrain.get(l.getServer());
     int dim = brain.dim(l.dimension().identifier());
     var ctx = new NemesisEncounters.Ctx(Web.level(p), atHome(p, l), Peace.truced(l, p.getUUID(), n.faction, l.getGameTime()), !l.isBrightOutside(), NemesisEncounters.haunted(tag, dim, p.blockPosition()),
-        NemesisEncounters.pet(p) != null, Noctis.get(p, "path"), brain.rung(p.getUUID(), n.faction), NemesisEncounters.condemned(d, n));
+        NemesisEncounters.pet(p) != null, Noctis.get(p, "path"), brain.rung(p.getUUID(), n.faction), NemesisEncounters.condemned(d, n), frail(p), NemesisArc.tempts(p));
+    // a coward that was beaten comes back for its answer, and a mercy that turned sour comes with a knife
+    if (n.ret && NemesisArc.of(n) == NemesisArc.Type.COWARD || NemesisFate.traitor(n, p.getUUID())) return NemesisEncounters.Kind.AMBUSH;
     return NemesisEncounters.pick(n, p.getUUID(), ctx, NemesisEncounters.past(tag), now, new java.util.Random(l.getRandom().nextLong()));
+  }
+
+  /**
+   * How much a player is caught at a weakness right now, 0 to 3: hurt below 60 percent, hungry, in no armour to speak of. Three is a player
+   * who is hurt, starving and bare. The director only uses it when somebody is already coming (docs/NEMESIS.md, "Depth round": fairness).
+   */
+  static int frail(ServerPlayer p) {
+    int n = 0;
+    if (p.getHealth() < p.getMaxHealth() * .6f) n++;
+    if (p.getFoodData().getFoodLevel() <= 6) n++;
+    if (p.getArmorValue() < 4) n++;
+    return n;
   }
 
   static Rec choose(MinecraftServer s, NemesisData d, ServerPlayer p, ServerLevel l) {
@@ -383,6 +409,11 @@ final class NemesisBody {
         if (home && (!(tracker || spy) || level < SAFE_LEVEL || newest(n, p.getUUID()) == null)) continue;
         if (tracker && spoiled) continue;
         int w = appetite(n, p.getUUID(), level, owner, rung, truce, pact, met);
+        if (w > 0 && !truce && n.knowledge(p.getUUID()) >= 1) {
+          var type = NemesisArc.of(n);
+          if (type == NemesisArc.Type.COLLECTOR && NemesisArc.tempts(p)) w += 6;
+          if (type == NemesisArc.Type.ZEALOT && NemesisArc.hunts(n, pact + 1)) w += 6;
+        }
         if (w <= 0 || find(s, n) != null) continue;
         options.add(n);
         weights.add(w);
@@ -423,10 +454,21 @@ final class NemesisBody {
     lv.kind = kind;
     if (kind == NemesisEncounters.Kind.TRAP) lv.trap = true;
     if (kind == NemesisEncounters.Kind.HOSTAGE && !NemesisScenes.seize(p, m, lv)) lv.kind = NemesisEncounters.Kind.PARLEY;
-    if (kind == NemesisEncounters.Kind.AMBUSH) {
-      summon(l, m, lv, n.bloc() == 0 ? "ghoul" : n.bloc() == 1 ? "young_werewolf" : "feral_vampire", n.bloc() == 2 ? 0 : 2);
+    if (kind == NemesisEncounters.Kind.AMBUSH || kind == NemesisEncounters.Kind.VENGEANCE) {
+      // a duellist comes alone: it holds that it is a fight between two people
+      var type = NemesisArc.of(n);
+      int escort = n.bloc() == 2 ? 0 : type == NemesisArc.Type.DUELIST ? 0 : 2;
+      if (n.ret && type == NemesisArc.Type.COWARD) {
+        // the coward is back, healed, with friends
+        escort = 3;
+        n.ret = false;
+        lv.back = true;
+        Noctis.say(p, T.tr("§7%s has come back, and not alone.", title(n)));
+      }
+      if (escort > 0) summon(l, m, lv, n.bloc() == 0 ? "ghoul" : n.bloc() == 1 ? "young_werewolf" : "feral_vampire", escort);
       Noctis.buff(m, MobEffects.STRENGTH, 400, 0);
     }
+    if (kind == NemesisEncounters.Kind.PARLEY && n.ret && NemesisArc.of(n) == NemesisArc.Type.COWARD) n.ret = false;
     NemesisEncounters.record(Noctis.data(p), lv.kind, Nemesis.clock(Nemesis.data(l.getServer()), gt));
     m.getNavigation().moveTo(p, 1);
     Noctis.data(p).putLong("nemNext", gt + ENCOUNTER_GAP);
@@ -459,7 +501,7 @@ final class NemesisBody {
   static void speak(ServerPlayer p, Rec n) {
     var l = (ServerLevel) p.level();
     var d = Nemesis.data(l.getServer());
-    var line = NemesisLines.greeting(d, n, p.getUUID(), p.getPlainTextName(), Nemesis.clock(d, l.getGameTime()), new Random(l.getRandom().nextLong()));
+    var line = NemesisLines.greeting(d, n, p.getUUID(), p.getPlainTextName(), Nemesis.clock(d, l.getGameTime()), new Random(l.getRandom().nextLong()), new NemesisRecall.Here(Nemesis.dim(l), p.blockPosition().asLong()));
     if (line != null) Noctis.say(p, T.tr("%s: %s", title(n), line));
   }
 
@@ -629,6 +671,7 @@ final class NemesisBody {
       var bark = NemesisLines.bark(n, tp, m, lv, gt, new Random(gt ^ m.getUUID().getLeastSignificantBits()));
       if (bark != null) Noctis.say(tp, T.tr("%s: %s", title(n), bark));
     }
+    NemesisArc.think(l, m, n, lv, target, gt);
     traits(l, m, n, lv, target, gt);
   }
 
@@ -1006,6 +1049,13 @@ final class NemesisBody {
         m.clearFire();
         return;
       }
+      // what hurts it teaches it (NemesisArc): the blow is counted, and the counters it has built take their share
+      if (attacker instanceof ServerPlayer hitter) {
+        int cls = NemesisArc.classify(source, weapon);
+        NemesisArc.learn(n, cls);
+        k *= NemesisArc.resist(n, cls, Web.level(hitter));
+      }
+      k *= NemesisArc.taken(n, lv.frenzy);
       if (gt < lv.rashUntil || gt < lv.wildUntil || gt < lv.guardUntil && n.bloc() == 1 && has(n, 10)) k *= 1.35f;
       if (n.bloc() == 2 && has(n, 3) && NemesisQuirks.vigil(l.getOverworldClockTime())) k *= 1.5f;
       if (k != 1) e.setAmount(e.getAmount() * k);
@@ -1039,6 +1089,7 @@ final class NemesisBody {
       boolean shape = victim instanceof ServerPlayer p && RaidForces.shape(p);
       boolean bolt = source.getDirectEntity() instanceof Projectile;
       float k = outgoing(a, NemesisQuirks.sunlit(l, m.blockPosition()), bolt, shape, alone, m.getHealth() / m.getMaxHealth(), victim.getHealth() / victim.getMaxHealth());
+      if (victim instanceof ServerPlayer vp) k *= NemesisArc.outgoing(a, Noctis.get(vp, "path"), lv.frenzy);
       if (coded(m) && a.bloc() == 2 && has(a, 1) && shape) k /= 1.4f;
       if (a.bloc() == 1 && has(a, 11) && starving(a, Nemesis.clock(Nemesis.data(l.getServer()), gt))) k *= .75f;
       if (a.bloc() == 1 && has(a, 10) && victim.getUUID().equals(lv.avenge) && gt >= lv.guardUntil && gt < lv.avengeUntil) k *= 2;
@@ -1107,6 +1158,7 @@ final class NemesisBody {
     lv.lastFight = l.getGameTime();
     var p = victim instanceof ServerPlayer sp ? sp.getUUID() : null;
     if (lv.trap && victim instanceof ServerPlayer sp) NemesisScenes.trapHit(sp, m, lv, l.getGameTime());
+    if (victim instanceof ServerPlayer sp) NemesisArc.lift(l, m, n, lv, sp, l.getGameTime(), new Random(l.getGameTime() ^ sp.getId() * 31L));
     switch (n.bloc()) {
       case 0 -> {
         if (has(n, 0) && !coded(m)) m.heal(e.getHealthDamage() * .25f);

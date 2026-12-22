@@ -24,7 +24,7 @@ import net.minecraft.world.level.saveddata.SavedDataType;
  * default, so a missing or damaged entry reads as a fresh one and never throws.
  */
 final class NemesisData extends SavedData {
-  static final int VERSION = 1, F = WorldBrain.F, CHRONICLE = 200, MEMORIES = 16, KNOWN = 64;
+  static final int VERSION = 1, F = WorldBrain.F, CHRONICLE = 200, MEMORIES = 16, KNOWN = 64, HIST = 14, QUOTES = 3, BONDS = 240;
 
   /** Where a Nemesis stands. DEAD and EXILED hold no seat of the Order chart; the others do. */
   enum State {
@@ -70,7 +70,8 @@ final class NemesisData extends SavedData {
     DECLINED(T.n("you refused its challenge")),
     HONOURED(T.n("you beat it in an honest duel")),
     BRIBED(T.n("you bought it off")),
-    BLACKMAILED(T.n("you held its secret over it"));
+    BLACKMAILED(T.n("you held its secret over it")),
+    TOOK_FROM_YOU(T.n("it took something of yours"));
     final String label;
 
     Mem(String label) {
@@ -111,7 +112,18 @@ final class NemesisData extends SavedData {
     DEFECTED,
     CHALLENGED,
     EXECUTED_BY_CLAN,
-    VENGEANCE;
+    VENGEANCE,
+    /** Depth round (docs/NEMESIS.md "Depth round"): the relations graph, the arcs and the dead who do not rest. */
+    ALLIED,
+    BETRAYAL,
+    DEBT_PAID,
+    GHOST,
+    ADAPTED,
+    ROBBED,
+    POISONED,
+    AVENGER_SWORN,
+    SPARED_RETURNS,
+    SPARED_TURNS;
 
     static Chron of(int i) {
       return values()[Math.floorMod(i, values().length)];
@@ -134,11 +146,161 @@ final class NemesisData extends SavedData {
     }
   }
 
+  /** What a life is told by, one beat at a time (Rec#hist). Append only: the ordinal is saved. */
+  enum Beat {
+    RAISED,
+    PROMOTED,
+    MET,
+    KILLED_YOU,
+    YOU_FLED,
+    SCARRED,
+    SPARED,
+    HUMBLED,
+    BETRAYED_BY,
+    BETRAYED,
+    AVENGED,
+    ADAPTED,
+    ROBBED,
+    EXILED,
+    RETURNED,
+    DEBT,
+    ALLIED,
+    LOST_KIN,
+    RETIRED,
+    DEFEATED,
+    GHOSTED;
+
+    static Beat of(int i) {
+      return values()[Math.floorMod(i, values().length)];
+    }
+  }
+
+  /** One beat of a life: the day, what, whom it was about (a player, or empty), a name and a number. Bounded text. */
+  static final class BeatRec {
+    long day;
+    Beat kind = Beat.MET;
+    UUID who;
+    String a = "";
+    int n;
+
+    BeatRec() {}
+
+    BeatRec(long day, Beat kind, UUID who, String a, int n) {
+      this.day = day;
+      this.kind = kind;
+      this.who = who;
+      this.a = a.length() > 28 ? a.substring(0, 28) : a;
+      this.n = n;
+    }
+
+    CompoundTag save() {
+      var t = new CompoundTag();
+      t.putLong("d", day);
+      t.putInt("k", kind.ordinal());
+      if (who != null) t.putString("w", who.toString());
+      if (!a.isEmpty()) t.putString("a", a);
+      if (n != 0) t.putInt("n", n);
+      return t;
+    }
+
+    static BeatRec load(CompoundTag t) {
+      var b = new BeatRec();
+      b.day = t.getLongOr("d", 0);
+      b.kind = Beat.of(t.getIntOr("k", 0));
+      b.who = uuid(t.getStringOr("w", ""));
+      String a = t.getStringOr("a", "");
+      b.a = a.length() > 28 ? a.substring(0, 28) : a;
+      b.n = t.getIntOr("n", 0);
+      return b;
+    }
+  }
+
+  /** Something it said to a player that is worth remembering: the key of the line and what filled it (NemesisLines.Ctx). */
+  static final class Quote {
+    long day;
+    UUID who;
+    String key = "", note = "", friend = "";
+
+    CompoundTag save() {
+      var t = new CompoundTag();
+      t.putLong("d", day);
+      if (who != null) t.putString("w", who.toString());
+      t.putString("k", key);
+      if (!note.isEmpty()) t.putString("n", note);
+      if (!friend.isEmpty()) t.putString("p", friend);
+      return t;
+    }
+
+    static Quote load(CompoundTag t) {
+      var q = new Quote();
+      q.day = t.getLongOr("d", 0);
+      q.who = uuid(t.getStringOr("w", ""));
+      q.key = t.getStringOr("k", "");
+      String n = t.getStringOr("n", ""), p = t.getStringOr("p", "");
+      q.note = n.length() > 40 ? n.substring(0, 40) : n;
+      q.friend = p.length() > 40 ? p.substring(0, 40) : p;
+      return q;
+    }
+  }
+
+  /**
+   * What the world's persons feel about one another beyond the single links a record keeps (rival, mentor, kin, lover, plot, vow): an edge
+   * of the relations graph (NemesisBonds). {@code a} feels it towards {@code b} (a Nemesis, or a faction node: see {@link #factionNode}),
+   * with weight {@code w} 1 to 100; it fades by a point a week and is dropped at 0 or when an end of it leaves the book.
+   */
+  static final class Bond {
+    UUID a, b;
+    NemesisBonds.Rel kind = NemesisBonds.Rel.HATE;
+    int w = 50;
+    long since;
+
+    Bond() {}
+
+    Bond(UUID a, UUID b, NemesisBonds.Rel kind, int w, long since) {
+      this.a = a;
+      this.b = b;
+      this.kind = kind;
+      this.w = Math.clamp(w, 1, 100);
+      this.since = since;
+    }
+
+    CompoundTag save() {
+      var t = new CompoundTag();
+      t.putString("a", a.toString());
+      t.putString("b", b.toString());
+      t.putInt("k", kind.ordinal());
+      t.putInt("w", w);
+      t.putLong("s", since);
+      return t;
+    }
+
+    static Bond load(CompoundTag t) {
+      var a = uuid(t.getStringOr("a", ""));
+      var b = uuid(t.getStringOr("b", ""));
+      if (a == null || b == null) return null;
+      var k = NemesisBonds.Rel.of(t.getIntOr("k", 0));
+      if (!k.stored) return null;
+      return new Bond(a, b, k, t.getIntOr("w", 50), t.getLongOr("s", 0));
+    }
+  }
+
+  /** The node of the graph that stands for a faction. */
+  static UUID factionNode(int f) {
+    return new UUID(0xFAC7L, f);
+  }
+
+  /** The faction of a node, or -1 when it is not a faction node. */
+  static int factionOf(UUID node) {
+    return node != null && node.getMostSignificantBits() == 0xFAC7L ? (int) node.getLeastSignificantBits() : -1;
+  }
+
   /** One memory: what happened, with whom, when and where. */
   static final class Memory {
     Mem kind = Mem.KILLED_YOU;
     UUID player;
     long time, pos;
+    /** The dimension index where it happened (WorldBrain#dim), -1 when nobody wrote it down. */
+    int dim = -1;
     /** What the player held when it happened (an item name, never more than 40 characters): the lines of a rematch use it. */
     String note = "";
 
@@ -157,6 +319,7 @@ final class NemesisData extends SavedData {
       if (player != null) t.putString("p", player.toString());
       t.putLong("t", time);
       t.putLong("x", pos);
+      if (dim >= 0) t.putInt("d", dim);
       if (!note.isEmpty()) t.putString("w", note);
       return t;
     }
@@ -167,6 +330,7 @@ final class NemesisData extends SavedData {
       m.player = uuid(t.getStringOr("p", ""));
       m.time = t.getLongOr("t", 0);
       m.pos = t.getLongOr("x", 0);
+      m.dim = t.getIntOr("d", -1);
       m.note = t.getStringOr("w", "");
       return m;
     }
@@ -277,6 +441,22 @@ final class NemesisData extends SavedData {
     /** What the players know of it, 0 to 3, by player. */
     final Map<UUID, Integer> known = new LinkedHashMap<>();
     final ArrayDeque<Memory> memory = new ArrayDeque<>();
+    /**
+     * The depth round (docs/NEMESIS.md): what has hurt it, per class of blow (NemesisArc.CLASSES; at most 250 each), the counters it has
+     * learned from that (two bits a class, 0 to 3), the day it last learned one, the marks it wears (NemesisArc.BRAND, CLOAK), whose trophy
+     * it took from a player (the name), the player it has sworn to find and until what day, what became of a spared enemy (0 nothing, 1 ally,
+     * 2 traitor, 3 settled), for whom and since when, whether a runaway comes back with friends, whether the dead one walks, what it feels
+     * towards each faction (-100 to 100), the beats of its life (at most 14) and what it last said to players (at most 3).
+     */
+    final int[] habit = new int[NemesisArc.CLASSES];
+    int counters, marks, fate;
+    long adaptedAt, avengeBy, fateAt;
+    String lootName = "";
+    UUID avenges, fateWho;
+    boolean ret, ghost;
+    final int[] opinion = new int[F];
+    final ArrayDeque<BeatRec> hist = new ArrayDeque<>();
+    final ArrayDeque<Quote> quotes = new ArrayDeque<>();
 
     int bloc() {
       return WorldBrain.bloc(faction);
@@ -322,7 +502,7 @@ final class NemesisData extends SavedData {
       if (chasing != null) t.putString("ch", chasing.toString());
       if (weapon >= 0) t.putInt("wp", weapon);
       if (!heirloom.isEmpty()) t.putString("hl", heirloom);
-      if (scarMask != 0) t.putInt("sm", scarMask);
+      if (scarMask != 0) t.putInt("sk", scarMask);
       if (!trophies.isEmpty()) {
         var tl = new ListTag();
         for (var x : trophies) tl.add(net.minecraft.nbt.StringTag.valueOf(x));
@@ -337,6 +517,7 @@ final class NemesisData extends SavedData {
       if (dealWith != null) t.putString("dw", dealWith.toString());
       if (dealUntil != 0) t.putLong("du", dealUntil);
       if (left != 0) t.putLong("lf", left);
+      saveDepth(t);
       var fs = new ListTag();
       found.entrySet().stream().sorted(Map.Entry.comparingByKey()).forEach(e -> {
         var c = new CompoundTag();
@@ -414,7 +595,7 @@ final class NemesisData extends SavedData {
       r.chasing = uuid(t.getStringOr("ch", ""));
       r.weapon = Math.clamp(t.getIntOr("wp", -1), -1, 63);
       r.heirloom = t.getStringOr("hl", "");
-      r.scarMask = t.getIntOr("sm", 0) & 0xff;
+      r.scarMask = t.getIntOr("sk", 0) & 0xff;
       for (var x : t.getListOrEmpty("tr")) if (r.trophies.size() < 4) x.asString().ifPresent(name -> r.trophies.add(name.length() > 40 ? name.substring(0, 40) : name));
       r.grave = t.getLongOr("gv", 0);
       r.graveDim = t.getIntOr("gd", -1);
@@ -423,6 +604,7 @@ final class NemesisData extends SavedData {
       r.dealWith = uuid(t.getStringOr("dw", ""));
       r.dealUntil = t.getLongOr("du", 0);
       r.left = t.getLongOr("lf", 0);
+      r.loadDepth(t);
       for (var x : t.getListOrEmpty("found"))
         if (x instanceof CompoundTag c && r.found.size() < KNOWN) {
           var p = uuid(c.getStringOr("p", ""));
@@ -444,6 +626,64 @@ final class NemesisData extends SavedData {
     private static int at(int[] v, int i, int def) {
       return i < v.length ? v[i] : def;
     }
+
+    private void saveDepth(CompoundTag t) {
+      boolean any = false;
+      for (int h : habit) any |= h != 0;
+      if (any) t.putIntArray("hb", habit.clone());
+      if (counters != 0) t.putInt("ct", counters);
+      if (marks != 0) t.putInt("mk", marks);
+      if (adaptedAt != 0) t.putLong("ad", adaptedAt);
+      if (!lootName.isEmpty()) t.putString("lo", lootName);
+      if (avenges != null) {
+        t.putString("av", avenges.toString());
+        t.putLong("avb", avengeBy);
+      }
+      if (fate != 0) {
+        t.putInt("fa", fate);
+        t.putLong("fat", fateAt);
+        if (fateWho != null) t.putString("faw", fateWho.toString());
+      }
+      if (ret) t.putBoolean("rt", true);
+      if (ghost) t.putBoolean("gh", true);
+      boolean feel = false;
+      for (int o : opinion) feel |= o != 0;
+      if (feel) t.putIntArray("op", opinion.clone());
+      if (!hist.isEmpty()) {
+        var l = new ListTag();
+        for (var b : hist) l.add(b.save());
+        t.put("hi", l);
+      }
+      if (!quotes.isEmpty()) {
+        var l = new ListTag();
+        for (var q : quotes) l.add(q.save());
+        t.put("qu", l);
+      }
+    }
+
+    private void loadDepth(CompoundTag t) {
+      int[] hb = t.getIntArray("hb").orElse(new int[0]);
+      for (int i = 0; i < habit.length && i < hb.length; i++) habit[i] = Math.clamp(hb[i], 0, NemesisArc.HABIT_CAP);
+      counters = t.getIntOr("ct", 0) & ((1 << 2 * NemesisArc.CLASSES) - 1);
+      marks = t.getIntOr("mk", 0) & 0xff;
+      adaptedAt = t.getLongOr("ad", 0);
+      lootName = t.getStringOr("lo", "");
+      if (lootName.length() > 40) lootName = lootName.substring(0, 40);
+      avenges = uuid(t.getStringOr("av", ""));
+      avengeBy = t.getLongOr("avb", 0);
+      fate = Math.clamp(t.getIntOr("fa", 0), 0, 4);
+      fateAt = t.getLongOr("fat", 0);
+      fateWho = uuid(t.getStringOr("faw", ""));
+      ret = t.getBooleanOr("rt", false);
+      ghost = t.getBooleanOr("gh", false);
+      int[] op = t.getIntArray("op").orElse(new int[0]);
+      for (int i = 0; i < F && i < op.length; i++) opinion[i] = Math.clamp(op[i], -100, 100);
+      for (var x : t.getListOrEmpty("hi")) if (x instanceof CompoundTag c && hist.size() < HIST) hist.addLast(BeatRec.load(c));
+      for (var x : t.getListOrEmpty("qu")) if (x instanceof CompoundTag c && quotes.size() < QUOTES) {
+        var q = Quote.load(c);
+        if (!q.key.isEmpty()) quotes.addLast(q);
+      }
+    }
   }
 
   static UUID uuid(String s) {
@@ -461,6 +701,8 @@ final class NemesisData extends SavedData {
   @SuppressWarnings("unchecked")
   final List<Rec>[] fac = new List[F];
   final ArrayDeque<Entry> chronicle = new ArrayDeque<>();
+  /** The edges of the relations graph beyond the single links of a record (NemesisBonds), at most {@link #BONDS}. */
+  final List<Bond> bonds = new ArrayList<>();
   /** The day each faction's daily work last ran, and whether its chart has been drawn. */
   final long[] lastDay = new long[F];
   final boolean[] seeded = new boolean[F];
@@ -502,6 +744,7 @@ final class NemesisData extends SavedData {
     byId.clear();
     for (var l : fac) l.clear();
     chronicle.clear();
+    bonds.clear();
     java.util.Arrays.fill(lastDay, 0);
     java.util.Arrays.fill(elder, 0);
     java.util.Arrays.fill(elderAt, 0);
@@ -534,8 +777,13 @@ final class NemesisData extends SavedData {
         if (r.id.equals(o.kin)) o.kin = null;
         if (r.id.equals(o.plot)) o.plot = null;
         if (r.id.equals(o.vow)) o.vow = null;
+        if (r.id.equals(o.plot)) o.plot = null;
+        if (r.id.equals(o.condemnedBy)) o.condemnedBy = null;
+        if (r.id.equals(o.dealWith)) o.dealWith = null;
+        if (r.id.equals(o.chasing)) o.chasing = null;
       }
     }
+    bonds.removeIf(b -> r.id.equals(b.a) || r.id.equals(b.b));
     setDirty();
   }
 
@@ -595,6 +843,9 @@ final class NemesisData extends SavedData {
     var cs = new ListTag();
     for (var e : d.chronicle) cs.add(e.save());
     t.put("chronicle", cs);
+    var bs = new ListTag();
+    for (var b : d.bonds) bs.add(b.save());
+    if (!d.bonds.isEmpty()) t.put("bonds", bs);
     t.putLongArray("lastDay", d.lastDay);
     int s = 0;
     for (int i = 0; i < F; i++) if (d.seeded[i]) s |= 1 << i;
@@ -633,6 +884,16 @@ final class NemesisData extends SavedData {
       if (r.plot != null && !d.byId.containsKey(r.plot)) r.plot = null;
     }
     for (var x : t.getListOrEmpty("chronicle")) if (x instanceof CompoundTag c && d.chronicle.size() < CHRONICLE) d.chronicle.addLast(Entry.load(c));
+    for (var x : t.getListOrEmpty("bonds"))
+      if (x instanceof CompoundTag c && d.bonds.size() < BONDS) {
+        var b = Bond.load(c);
+        // an end of a bond is a person that is still in the book, or a faction
+        if (b != null && (d.byId.containsKey(b.a) || factionOf(b.a) >= 0) && (d.byId.containsKey(b.b) || factionOf(b.b) >= 0)) d.bonds.add(b);
+      }
+    for (var r : d.byId.values()) {
+      if (r.vow != null && !d.byId.containsKey(r.vow)) r.vow = null;
+      if (r.condemnedBy != null && !d.byId.containsKey(r.condemnedBy)) r.condemnedBy = null;
+    }
     long[] ld = t.getLongArray("lastDay").orElse(new long[0]);
     for (int i = 0; i < F && i < ld.length; i++) d.lastDay[i] = ld[i];
     int s = t.getIntOr("seeded", 0);

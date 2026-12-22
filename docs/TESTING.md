@@ -38,6 +38,18 @@
   - [ ] Act VI: with the Corona whole, enter the Hall: testimony, then pick a stance, then the Vault deed. Play all five endings in different worlds (reign with each epithet, release, mend). Take the Chronicle and read it in English and Portuguese: no mixed language, no blank page, no more than about 90 pages.
   - [ ] Journal: story chapters are listed with done steps and one next step; close and reopen at GUI scale 1 and 3.
   - [ ] Relog and death in the middle of a thread: the chapter and the next scene survive; the driver does not open two scenes at once.
+## Nemesis depth round (22/12/2026, branch wt/nemesis2)
+
+- **Implemented and passing, GameTest:** `All 4 required tests passed :)`; `NemesisTest` 12 420 checks, `NemesisBodyTest` 382, `NemesisLifeTest` and the new `NemesisDepthTest` 0 failed. The first full run of the depth test failed 715 checks for one reason (the recall was not repeatable because the anti-repeat memory of `NemesisLines.choose` changed between two calls; the test now clears it) and a later run failed one `PerfBudget` check that exposed a real gap (a memory of being killed, with no item and no known place, had no grammar clause: a fourth variant was added and the generator and the test now enforce a plain variant for every kind). `QuestTest` of another lane asserted `Mem.values().length == 17`; with the new `TOOK_FROM_YOU` it is `>= 17` (one-character change, same check of `Nemesis.tilt`). The depth test checks the save keys, graph invariants, temperaments, fairness caps, learning, fate, grief, betrayal, histories, encounter weights, the grammar in both languages, the bodies (collector, coward, duellist, berserker, counters at Level 20) and the 365-day plateau; `PerfBudget` checks the graph, a clan page's edges and a recall.
+- **Observed, capture client** (`-PnoctisPreview -PnoctisShowcase=nemesis2`): `docs/gallery/nemesis2-*.png`, the Bonds tab and a file with a temper, ties, quotes and a timeline, in English and Portuguese at GUI scales 1 to 3.
+- **Inferred, not observed:** the felt effect over a ten-hour game; the fairness of an ambush on a real weak player; the on-body brand, cloak and plates in daylight (the capture shows the Clans screen, not the world).
+- [ ] Open the Clans screen (`I`), the Bonds tab: edges appear for people you know, filters switch each kind off, clicking a name opens its file, nothing is cut at GUI scales 1, 2, 3 in English and Portuguese.
+- [ ] Open a file of a person you fought: How they fight, Ties, What they told you and Their life so far read well and match what happened.
+- [ ] Hit one Nemesis fifty times with the same weapon at Blood Level 20: a plate appears on its body and the file shows the counter; with a different weapon the damage is back to normal after a few days.
+- [ ] Meet a coward (flees, heals, comes back with escorts), a duellist (no escorts, waits when you are almost dead), a collector (takes an item, a cloak appears, killing it returns the item) and a berserker (frenzy below half health).
+- [ ] Spare ten persons over several days: some come over, some turn, most settle; a vengeance comes after you kill one that had kin; a bounty hunter comes when you have a price on your head.
+- [ ] A greeting after a fight names when, where and what: it never shows `%` or a key, and in Portuguese it is all Portuguese.
+- [ ] Both sides use the same JAR (network registrar 19, unchanged).
 
 ## Atlas polish (22/12/2026, branch wt/polish-atlas)
 
