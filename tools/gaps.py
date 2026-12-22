@@ -170,7 +170,7 @@ BREW_ITEMS = {
     'garlic_flask': ('round', 0xe8e0b8, 'Garlic Flask', 'Frasco de Alho'),
     'wolfsbane_flask': ('round', 0x6a8aff, 'Wolfsbane Flask', 'Frasco de Acônito'),
     'royal_vintage': ('decanter', 0xc0182f, 'Royal Vintage', 'Safra Real'),
-    'elder_draught': ('round', 0x88d0ee, "Elder's Draught", 'Poção do Ancião'),
+    'elder_draught': ('round', 0x88d0ee, "Elder's Draught", 'Beberagem do Ancião'),
     'eternal_decoction': ('conical', 0xf9c84c, 'Eternal Decoction', 'Decocção Eterna'),
 }
 SPARK = [(13, 3), (14, 4), (2, 5), (3, 4), (13, 12), (2, 12)]
@@ -219,7 +219,7 @@ def effects():
              'owlsight': ('Owlsight', 'Visão de Coruja'), 'barkskin': ('Barkskin', 'Pele de Casca')}
     for id, (en, pt) in names.items():
         for kind, fmt_en, fmt_pt in (('potion', 'Potion of %s', 'Poção de %s'), ('splash_potion', 'Splash Potion of %s', 'Poção Arremessável de %s'),
-                                     ('lingering_potion', 'Lingering Potion of %s', 'Poção Persistente de %s'), ('tipped_arrow', 'Arrow of %s', 'Flecha de %s')):
+                                     ('lingering_potion', 'Lingering Potion of %s', 'Poção Prolongada de %s'), ('tipped_arrow', 'Arrow of %s', 'Flecha de %s')):
             lang(f'item.minecraft.{kind}.effect.{id}', fmt_en % en, fmt_pt % pt)
 
 
@@ -409,7 +409,7 @@ ENCH_NAMES = {
     'bloodbound': ('Bloodbound', 'Pacto de Sangue', 'Held: more attack damage, paid for in maximum health.', 'Empunhado: mais dano de ataque, pago com vida máxima.'),
     'moonlit': ('Moonlit', 'Enluarado', 'Deals 1.5 extra damage per level at night.', 'Causa 1,5 de dano extra por nível à noite.'),
     'pack_hunter': ('Pack Hunter', 'Caçador de Matilha', 'Deals 0.75 extra damage per level for each ally within 8 blocks, up to four.', 'Causa 0,75 de dano extra por nível para cada aliado em 8 blocos, até quatro.'),
-    'beast_hide': ('Beast Hide', 'Couro de Fera', 'Worn: +0.5 armor and 5% knockback resistance per level.', 'Vestido: +0,5 de armadura e 5% de resistência a repulsão por nível.'),
+    'beast_hide': ('Beast Hide', 'Couro de Fera', 'Worn: +0.5 armor and 5% knockback resistance per level.', 'Vestido: +0,5 de armadura e 5% de resistência à repulsão por nível.'),
     'silver_bane': ('Silver Bane', 'Flagelo de Prata', 'Deals 2 extra damage per level to vampires and werewolves. From level III their wounds fester with Silver Poison.', 'Causa 2 de dano extra por nível a vampiros e lobisomens. A partir do nível III, as feridas infeccionam com Veneno de Prata.'),
     'hunters_mark': ('Hunter\'s Mark', 'Marca do Caçador', 'Hits mark the target as Glowing. Marked targets take 6% more damage per level.', 'Golpes marcam o alvo com Brilho. Alvos marcados sofrem 6% mais dano por nível.'),
     'silver_load': ('Silver Load', 'Carga de Prata', 'Projectiles deal 25% more damage per level to vampires and werewolves and inflict Silver Poison.', 'Projéteis causam 25% mais dano por nível a vampiros e lobisomens e causam Veneno de Prata.'),
@@ -824,7 +824,7 @@ def advancements():
     adv('v_vintage', NO('set_sanguine'), 'royal_vintage', 'Vintage of Kings', 'Hold a Royal Vintage', 'Safra dos Reis', 'Segure uma Safra Real', 'challenge', criteria=has('royal_vintage'))
     adv('w_band', 'noctis:form', 'howlers_band', "Howler's Band", "Hold a Howler's Band", 'Aliança do Uivador', 'Segure uma Aliança do Uivador', criteria=has('howlers_band'))
     adv('set_wildwood', NO('w_band'), 'packmate_charm', 'Wildwood Fetters', 'Wear all four pieces of the Wildwood Fetters', 'Grilhões da Floresta Selvagem', 'Vista as quatro peças dos Grilhões da Floresta Selvagem', 'goal')
-    adv('w_draught', NO('set_wildwood'), 'elder_draught', "Elder's Draught", "Hold an Elder's Draught", 'Poção do Ancião', 'Segure uma Poção do Ancião', 'challenge', criteria=has('elder_draught'))
+    adv('w_draught', NO('set_wildwood'), 'elder_draught', "Elder's Draught", "Hold an Elder's Draught", 'Beberagem do Ancião', 'Segure uma Beberagem do Ancião', 'challenge', criteria=has('elder_draught'))
     adv('h_seal', 'noctis:bounty', 'silver_seal_ring', 'Seal of Silver', 'Hold a Silver Seal Ring', 'Selo de Prata', 'Segure um Anel de Selo de Prata', criteria=has('silver_seal_ring'))
     adv('set_warden', NO('h_seal'), 'hunters_token', 'Dawnwarden Kit', 'Wear all four pieces of the Dawnwarden Kit', 'Kit do Guardião da Aurora', 'Vista as quatro peças do Kit do Guardião da Aurora', 'goal')
     adv('h_decoction', NO('set_warden'), 'eternal_decoction', 'Eternal Decoction', 'Hold an Eternal Decoction', 'Decocção Eterna', 'Segure uma Decocção Eterna', 'challenge', criteria=has('eternal_decoction'))

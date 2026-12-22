@@ -1,7 +1,7 @@
 @page structures_overview | cat=structures | icon=hollow_mist | see=struct_vesper,dungeons_overworld,factions_overview
 title: Structures: A Field Guide ¦ Estruturas: um guia de campo
 summary: Settlements, strongholds and dungeons: how they are placed, what rank means and how to find them. ¦ Assentamentos, fortalezas e masmorras: como são colocados, o que significa o posto e como encontrá-los.
-img: structures_overworld | Landmarks of the Overworld. ¦ Marcos do Mundo Superior.
+img: structures_overworld | Landmarks of the Overworld. ¦ Marcos da Superfície.
 Noctis places three families of structures: **settlements** (towns, cities, lodges and bastions where people live), **strongholds** (boss lairs and sanctums) and **dungeons** (ruins with spawners and chests). Each one lives in biomes that suit it. ¦ Noctis coloca três famílias de estruturas: **assentamentos** (vilas, cidades, alojamentos e bastiões onde pessoas vivem), **fortalezas** (covis e santuários de chefes) e **masmorras** (ruínas com geradores e baús). Cada uma vive em biomas que combinam com ela.
 # How the world is spread ¦ Como o mundo é espalhado
 - Every structure has its own spacing. Sets are ranked, and a set keeps clear of the sets above it, so a capital never stands next to another capital. ¦ Toda estrutura tem seu próprio espaçamento. Os conjuntos têm posto, e cada conjunto fica longe dos conjuntos acima dele, então uma capital nunca fica ao lado de outra capital.
@@ -19,7 +19,7 @@ Every settlement has a size class from 1 (a camp or a shrine) to 5 (a capital). 
 title: House Vesper ¦ Casa Vesper
 summary: Vesper Town, Manor, Castle, City, the Blood Cathedral and their outposts. ¦ Vila, Solar, Castelo e Cidade Vesper, a Catedral de Sangue e seus postos.
 img: vesper_town | Vesper Town. ¦ Vila Vesper.
-House Vesper is the great house of the vampires of the Overworld. Its places lie in dark forests, pale gardens and swamps. ¦ A Casa Vesper é a grande casa dos vampiros do Mundo Superior. Seus lugares ficam em florestas escuras, jardins pálidos e pântanos.
+House Vesper is the great house of the vampires of the Overworld. Its places lie in dark forests, pale gardens and swamps. ¦ A Casa Vesper é a grande casa dos vampiros da Superfície. Seus lugares ficam em florestas escuras, jardins pálidos e pântanos.
 T| Place ¦ Lugar | Rank ¦ Posto | Biomes ¦ Biomas
 R| Vesper Town ¦ Vila Vesper | 3 | Dark forest, pale garden ¦ Floresta escura, jardim pálido
 R| Vesper Castle ¦ Castelo Vesper | 4 | Dark forest ¦ Floresta escura
@@ -27,7 +27,7 @@ R| Vesper City ¦ Cidade Vesper | 5 | Dark forest, pale garden, swamp ¦ Florest
 R| Vesper Manor ¦ Solar Vesper | 2 | Dark forest, pale garden ¦ Floresta escura, jardim pálido
 R| Blood Cathedral ¦ Catedral de Sangue | 3 | Dark forest, pale garden, swamp ¦ Floresta escura, jardim pálido, pântano
 R| Scarlet Belfry ¦ Campanário Escarlate | 1 | Dark forest, pale garden, swamp ¦ Floresta escura, jardim pálido, pântano
-R| Velvet Caravan ¦ Caravana de Veludo | 1 | Dark forest, Thornlands of Gehena ¦ Floresta escura, Terras espinhosas de Gehena
+R| Velvet Caravan ¦ Caravana de Veludo | 1 | Dark forest, Thornlands of Gehena ¦ Floresta escura, Terras Espinhosas de Gehena
 R| Blood Shrine ¦ Santuário de Sangue | 1 | Nether wastes and crimson forest ¦ Ermos do Nether e floresta carmesim
 img: cathedral | The Blood Cathedral. ¦ A Catedral de Sangue.
 The cities are courts of nobles who sleep by day and wake at dusk: see [[npc_schedules|Schedules]]. The Blood Shrine in the Nether has a 50 percent chance of an Ascendant template in its treasure chests. ¦ As cidades são cortes de nobres que dormem de dia e acordam ao anoitecer: veja [[npc_schedules|Rotinas]]. O Santuário de Sangue no Nether tem 50 por cento de chance de um molde Ascendente em seus baús de tesouro.
@@ -101,21 +101,21 @@ img: limiar_sites | Sites of the Threshold. ¦ Sítios do Limiar.
 title: Cities and Strongholds of Gehena ¦ Cidades e fortalezas de Gehena
 summary: Courts, keeps, palaces and the ruins of the three vampire houses. ¦ Cortes, fortalezas, palácios e as ruínas das três casas vampíricas.
 T| Place ¦ Lugar | House ¦ Casa | Rank ¦ Posto | Biomes ¦ Biomas
-R| Thorn Court ¦ Corte dos Espinhos | Court of Thorns ¦ Corte dos Espinhos | 3 | Thornlands, Weeping Grove ¦ Terras espinhosas, Bosque chorão
-R| Thorn Capital ¦ Capital dos Espinhos | Court of Thorns ¦ Corte dos Espinhos | 5 | Thornlands, Weeping Grove ¦ Terras espinhosas, Bosque chorão
-R| Ivory Keep ¦ Fortaleza de Marfim | Pale Dynasty ¦ Dinastia Pálida | 3 | Ivory Wastes, Mirror Lakes ¦ Ermos de marfim, Lagos-espelho
-R| Pale Necropolis ¦ Necrópole Pálida | Pale Dynasty ¦ Dinastia Pálida | 4 | Ivory Wastes, Mirror Lakes, Hollow Deeps ¦ Ermos de marfim, Lagos-espelho, Profundezas ocas
-R| Cinder Palace ¦ Palácio de Cinzas | Cinder Pact ¦ Pacto de Cinzas | 3 | Ember Fen, Obsidian Spires ¦ Brejo ardente, Pináculos de obsidiana
-R| Forge City ¦ Cidade-Forja | Cinder Pact ¦ Pacto de Cinzas | 4 | Ember Fen, Obsidian Spires ¦ Brejo ardente, Pináculos de obsidiana
-R| Blood Ossuary ¦ Ossuário de Sangue | all vampire houses ¦ todas as casas vampíricas | 1 | Charnel Fields, Ivory Wastes, Frozen Catacombs, Glacier of Sorrow ¦ Campos fúnebres, Ermos de marfim, Catacumbas congeladas, Geleira do Pesar
-R| Blood Font ¦ Fonte de Sangue | all vampire houses ¦ todas as casas vampíricas | 1 | Thornlands, Weeping Grove, Ember Fen, Mirror Lakes ¦ Terras espinhosas, Bosque chorão, Brejo ardente, Lagos-espelho
-R| Vampire Graveyard ¦ Cemitério Vampírico | all vampire houses ¦ todas as casas vampíricas | 1 | Thornlands, Charnel Fields, Weeping Grove, Salt of Ashes, Penitent Dunes, Ivory Wastes ¦ Terras espinhosas, Campos fúnebres, Bosque chorão, Sal das cinzas, Dunas penitentes, Ermos de marfim
+R| Thorn Court ¦ Corte dos Espinhos | Court of Thorns ¦ Corte dos Espinhos | 3 | Thornlands, Weeping Grove ¦ Terras Espinhosas, Bosque Chorão
+R| Thorn Capital ¦ Capital dos Espinhos | Court of Thorns ¦ Corte dos Espinhos | 5 | Thornlands, Weeping Grove ¦ Terras Espinhosas, Bosque Chorão
+R| Ivory Keep ¦ Fortaleza de Marfim | Pale Dynasty ¦ Dinastia Pálida | 3 | Ivory Wastes, Mirror Lakes ¦ Ermos de Marfim, Lagos-espelho
+R| Pale Necropolis ¦ Necrópole Pálida | Pale Dynasty ¦ Dinastia Pálida | 4 | Ivory Wastes, Mirror Lakes, Hollow Deeps ¦ Ermos de Marfim, Lagos-espelho, Profundezas Ocas
+R| Cinder Palace ¦ Palácio de Cinzas | Cinder Pact ¦ Pacto de Cinzas | 3 | Ember Fen, Obsidian Spires ¦ Brejo Ardente, Pináculos de Obsidiana
+R| Forge City ¦ Cidade-Forja | Cinder Pact ¦ Pacto de Cinzas | 4 | Ember Fen, Obsidian Spires ¦ Brejo Ardente, Pináculos de Obsidiana
+R| Blood Ossuary ¦ Ossuário de Sangue | all vampire houses ¦ todas as casas vampíricas | 1 | Charnel Fields, Ivory Wastes, Frozen Catacombs, Glacier of Sorrow ¦ Campos Fúnebres, Ermos de Marfim, Catacumbas Congeladas, Geleira do Pesar
+R| Blood Font ¦ Fonte de Sangue | all vampire houses ¦ todas as casas vampíricas | 1 | Thornlands, Weeping Grove, Ember Fen, Mirror Lakes ¦ Terras Espinhosas, Bosque Chorão, Brejo Ardente, Lagos-espelho
+R| Vampire Graveyard ¦ Cemitério Vampírico | all vampire houses ¦ todas as casas vampíricas | 1 | Thornlands, Charnel Fields, Weeping Grove, Salt of Ashes, Penitent Dunes, Ivory Wastes ¦ Terras Espinhosas, Campos Fúnebres, Bosque Chorão, Sal das Cinzas, Dunas Penitentes, Ermos de Marfim
 R| Seraph Gate ¦ Portal do Serafim | Dawn Order ¦ Ordem da Aurora | 3 | Every surface biome ¦ Todo bioma de superfície
 img: gehena_cities | The great cities of Gehena. ¦ As grandes cidades de Gehena.
 Gehena chests carry an Exalted template with a 45 percent chance. A city never stands within 12 chunks of another settlement. ¦ Os baús de Gehena trazem um molde Exaltado com 45 por cento de chance. Uma cidade nunca fica a menos de 12 chunks de outro assentamento.
 
 @page dungeons_overworld | cat=structures | icon=silver_brand | see=structures_overview,gear_ladder
-title: Dungeons of the Overworld ¦ Masmorras do Mundo Superior
+title: Dungeons of the Overworld ¦ Masmorras da Superfície
 summary: Cathedrals, forts, asylums, catacombs and mines: spawners, chests and gear. ¦ Catedrais, fortes, asilos, catacumbas e minas: geradores, baús e equipamento.
 Dungeons have spawners and chests, no residents and no standing to lose. Bring a party and plenty of silver. ¦ Masmorras têm geradores e baús, nenhum morador e nenhuma reputação a perder. Leve um grupo e muita prata.
 T| Dungeon ¦ Masmorra | Where ¦ Onde
@@ -151,8 +151,8 @@ Exalted templates also drop from End city treasure and from the chests of the Ny
 title: Dungeons of Gehena ¦ Masmorras de Gehena
 summary: The Flesh Labyrinth, the Ivory Colossus, the Glacial Catacombs, the Sunken Cathedral. ¦ O Labirinto de Carne, o Colosso de Marfim, as Catacumbas Glaciais, a Catedral Submersa.
 T| Dungeon ¦ Masmorra | Where ¦ Onde
-R| Flesh Labyrinth ¦ Labirinto de Carne | The Maw, Vein Caverns, Hollow Deeps ¦ A Goela, Cavernas venosas, Profundezas ocas
-R| Ivory Colossus ¦ Colosso de Marfim | Ivory Wastes, Mirror Lakes ¦ Ermos de marfim, Lagos-espelho
-R| Glacial Catacombs ¦ Catacumbas Glaciais | Glacier of Sorrow, Frozen Catacombs ¦ Geleira do Pesar, Catacumbas congeladas
-R| Sunken Cathedral ¦ Catedral Submersa | Sanguine Sea ¦ Mar sanguíneo
+R| Flesh Labyrinth ¦ Labirinto de Carne | The Maw, Vein Caverns, Hollow Deeps ¦ A Goela, Cavernas Venosas, Profundezas Ocas
+R| Ivory Colossus ¦ Colosso de Marfim | Ivory Wastes, Mirror Lakes ¦ Ermos de Marfim, Lagos-espelho
+R| Glacial Catacombs ¦ Catacumbas Glaciais | Glacier of Sorrow, Frozen Catacombs ¦ Geleira do Pesar, Catacumbas Congeladas
+R| Sunken Cathedral ¦ Catedral Submersa | Sanguine Sea ¦ Mar Sanguíneo
 The giants keep their distance from the cities. The Seraph Gate on the surface is where the [[seraph|Hollow Seraph]] answers the Rite of Ascension. ¦ Os gigantes ficam longe das cidades. O Portal do Serafim na superfície é onde o [[seraph|Serafim Oco]] responde ao Rito da Ascensão.

@@ -23,6 +23,18 @@
 - [ ] A werewolf below 40% health in the dark: the claw hits harder, spells do not change.
 - [ ] Volley, the Crossbow Sentry, bleeding wounds and Bark Ward thorns hurt more at level 60 than at level 1; Thorn Volley on a single zombie takes about a nine ray fan's worth once, not many times.
 - [ ] Cast Hemorrhage Lance, Hunter's Mark, Night Rush, Judgment, Stormcaller, Grapple, Net Launcher from the side: a beam, bolt, lightning or chain is drawn; with Particles Minimal the cast still works.
+## Brazilian Portuguese pass (21/12/2026, branch wt/polish-ptbr)
+
+- **Implemented and passing:** `python tools/ptbr_lint.py` (0 problems on 26 513 keys; 458 on the file before the pass), `python tools/i18n_check.py` (pt_br 0 errors), `python tools/guide_check.py`, `python tools/check.py`, `build`, `runGameTestServer`.
+- **Observed (by reading):** the 551 changed values were compared line by line against the old ones; regenerating `gear.py`, `gear2.py`, `guide_build.py`, `dialogue_build.py`, `atlas_pt.py` and `place_names.py --build` reproduces `pt_br.json` exactly (no key falls back to the old text), and `es_es.json` and `en_us.json` are unchanged.
+- **Inferred:** the widths of the options screen come from the book-page glyph table (default font); a label cut by `MapUi.fit` would show `...`, so an overflow is ugly but never breaks the layout.
+- **Not observed (needs a person):**
+- [ ] Switch the client to Portuguese (Brazil). Open the options screen (key P in the map, or Controls) at GUI scale 1, 2, 3 and 4 on a 1280x720 window: no row label ends in `...`; the choices read `À direita`, `À esquerda`, `Todos os pontos`.
+- [ ] Open the Atlas tabs: the dimension tab reads `End` (not `Fim`), the first is `Superfície`; the structure names read `Bastião em Ruínas`, `Monumento do Oceano`, `Câmara do Desafio`.
+- [ ] Hold a Silver Lantern, a lingering Night Eyes potion, raw beast meat and an Elder's Draught: `Lampião de Prata`, `Poção Prolongada de Olhos da Noite`, `Carne Crua de Fera`, `Beberagem do Ancião`.
+- [ ] Open the Gazetteer: the item, the empty page and the chat lines all say `Livro de Lugares`.
+- [ ] Wear an Initiate vampire set: the boots and leggings read `(Iniciadas)`, the helmet `(Iniciado)`. Place a Draugr brazier: `Braseiro Votivo da Hoste Draugr`.
+- [ ] Read the guide pages Gear, Ores and Worlds: no `drops`, no `Mundo Superior`, every link text reads with its sentence (`na escada de equipamento`).
 
 ## Client optimization stage (21/12/2026, branch wt/optclient)
 

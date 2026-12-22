@@ -15,16 +15,16 @@ LINES = {
     },
     'pack': {
         'deal': [
-            ("Listen, %1$s. The old wolf at the head of my pack is slow. I am not. Stay out of my way when I move.", "Escute, %1$s. O lobo velho à frente da minha alcateia está lento. Eu não. Saia do meu caminho quando eu me mexer."),
-            ("I want the howl-stone. You want a friend in the pack. Same road.", "Eu quero a pedra do uivo. Você quer um amigo na alcateia. Mesmo caminho."),
+            ("Listen, %1$s. The old wolf at the head of my pack is slow. I am not. Stay out of my way when I move.", "Escute, %1$s. O lobo velho à frente da minha matilha está lento. Eu não. Saia do meu caminho quando eu me mexer."),
+            ("I want the howl-stone. You want a friend in the pack. Same road.", "Eu quero a pedra do uivo. Você quer um amigo na matilha. Mesmo caminho."),
             ("A pup that bites its leader is a leader. Remember I said it.", "Um filhote que morde o líder é líder. Lembre que eu disse."),
             ("Do not warn him. Do not help him. That is all.", "Não o avise. Não o ajude. É só isso."),
             ("When the snow comes I will move. Be somewhere else.", "Quando a neve vier eu me movo. Esteja em outro lugar."),
         ],
         'duel.accept': [("Teeth and nothing else. Come.", "Dentes e mais nada. Venha."), ("Good. I was tired of talking.", "Bom. Eu estava cansado de falar."), ("Aye. That is how it is done.", "Isso. É assim que se faz.")],
-        'duel.decline': [("Then you are a rabbit. Run.", "Então você é um coelho. Corra."), ("The pack will hear that you said no.", "A alcateia vai saber que você disse não."), ("Coward's breath. I can smell it.", "Hálito de covarde. Sinto o cheiro.")],
+        'duel.decline': [("Then you are a rabbit. Run.", "Então você é um coelho. Corra."), ("The pack will hear that you said no.", "A matilha vai saber que você disse não."), ("Coward's breath. I can smell it.", "Hálito de covarde. Sinto o cheiro.")],
         'paid': [("Meat for the pups. We are even.", "Carne para os filhotes. Estamos quites."), ("Hah. You pay well. Go.", "Hah. Você paga bem. Vá."), ("Good. I did not want to bite you anyway.", "Bom. Eu não queria morder você mesmo.")],
-        'freed': [("A wolf pays its debts. This is one.", "Um lobo paga suas dívidas. Esta é uma."), ("The pack will hear of this. In a good way.", "A alcateia vai saber disto. De um jeito bom."), ("I owe you. I hate that.", "Eu devo a você. Detesto isso.")],
+        'freed': [("A wolf pays its debts. This is one.", "Um lobo paga suas dívidas. Esta é uma."), ("The pack will hear of this. In a good way.", "A matilha vai saber disto. De um jeito bom."), ("I owe you. I hate that.", "Eu devo a você. Detesto isso.")],
     },
     'order': {
         'deal': [

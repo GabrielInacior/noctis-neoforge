@@ -1,7 +1,7 @@
 @page pact_vampire | cat=pacts | icon=calice | see=bl_vesper,veil_exposure,blood_energy
 title: The Vampire Pact ¦ O pacto do Vampiro
 summary: Blood is the resource, night is the ally and the sun is the enemy. ¦ O Sangue é o recurso, a noite é a aliada e o sol é o inimigo.
-img: vesper_town | A Vesper town under a red sky: the Overworld home of the vampire courts. ¦ Uma cidade Vesper sob um céu vermelho: o lar dos vampiros no Mundo Superior.
+img: vesper_town | A Vesper town under a red sky: the Overworld home of the vampire courts. ¦ Uma cidade Vesper sob um céu vermelho: o lar dos vampiros na Superfície.
 recipe: calice
 # What you are ¦ O que você é
 You hold the pact of Blood. Your resource is **Blood**; arts, forms and some gear spend it. Four bloodlines swear on this pact: [[bl_vesper|House Vesper]], [[bl_strigoi|Strigoi Brood]], [[bl_lilin|Lilin Coven]] and [[bl_draugr|Draugr Host]]. ¦ Você tem o pacto do Sangue. Seu recurso é o **Sangue**; artes, formas e parte do equipamento o gastam. Quatro linhagens juram sobre este pacto: [[bl_vesper|Casa Vesper]], [[bl_strigoi|Ninhada Strigoi]], [[bl_lilin|Sabá Lilin]] e [[bl_draugr|Hoste Draugr]].
@@ -54,7 +54,7 @@ You hold the pact of Focus and you stay human. Four bloodlines swear on it: [[bl
 # Tools of the Order ¦ Ferramentas da Ordem
 - **Bounty Board:** take a contract, slay the marked monsters and return. Each pays Blood XP, 40 Focus, emeralds and Ichor, and every third contract adds a Blank Rune. ¦ **Quadro de Recompensas:** aceite um contrato, mate os monstros marcados e volte. Cada um paga XP de Sangue, 40 de Foco, esmeraldas e Ícor, e a cada terceiro contrato soma uma Runa em Branco.
 recipe: bounty_board
-- **Warding Lantern:** a lantern of sunstone burns the undead and rival clan guards within 8 blocks. Ring your camp with them. ¦ **Lanterna de Proteção:** uma lanterna de pedra-solar queima os mortos-vivos e os guardas de clãs rivais em 8 blocos. Cerque seu acampamento com elas.
+- **Warding Lantern:** a lantern of sunstone burns the undead and rival clan guards within 8 blocks. Ring your camp with them. ¦ **Lanterna de Resguardo:** uma lanterna de pedra-solar queima os mortos-vivos e os guardas de clãs rivais em 8 blocos. Cerque seu acampamento com elas.
 recipe: warding_lantern
 - **Silver:** the Silver Brand and Silver Shot. See [[silver_gear|Silver]]. ¦ **Prata:** a Marca de Prata e a Bala de Prata. Veja [[silver_gear|Prata]].
 - **Warden Plate:** the first form. Resistance, speed and a glow that unmasks monsters. ¦ **Armadura do Guardião:** a primeira forma. Resistência, velocidade e um brilho que desmascara monstros.
@@ -108,4 +108,4 @@ R| 90 | An Inquisitor leads the party. Killing the Inquisitor cools the trail by
 - Rest in your Coffin: it calms Exposure. ¦ Descanse em seu Caixão: ele acalma a Exposição.
 - The Rite of Purity (two emeralds and a bloodrose petal) lowers Exposure by 50. ¦ O Rito da Pureza (duas esmeraldas e uma pétala de rosa-sangue) reduz a Exposição em 50.
 # The Blood Moon ¦ A Lua de Sangue
-The Rite of the Red Moon raises a Blood Moon in the Overworld at night. Until dawn, Eclipsed monsters stalk every bound soul. They pay 1.5x Blood XP and drop Eclipse Shards (rarely). It cannot be cast while a Blood Moon is up. ¦ O Rito da Lua Rubra ergue uma Lua de Sangue no Mundo Superior à noite. Até o amanhecer, monstros Eclipsados perseguem toda alma presa a um pacto. Eles pagam 1,5x de XP de Sangue e soltam Fragmentos do Eclipse (raramente). Não pode ser feito enquanto houver uma Lua de Sangue.
+The Rite of the Red Moon raises a Blood Moon in the Overworld at night. Until dawn, Eclipsed monsters stalk every bound soul. They pay 1.5x Blood XP and drop Eclipse Shards (rarely). It cannot be cast while a Blood Moon is up. ¦ O Rito da Lua Rubra ergue uma Lua de Sangue na Superfície à noite. Até o amanhecer, monstros Eclipsados perseguem toda alma presa a um pacto. Eles pagam 1,5x de XP de Sangue e soltam Fragmentos do Eclipse (raramente). Não pode ser feito enquanto houver uma Lua de Sangue.

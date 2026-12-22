@@ -14,7 +14,7 @@ R| `/noctis modify <art> <mod>` | Chooses the modifier (0 to 2) of an art, or -1
 R| `/noctis wheel` | Opens the quick wheel of equipped arts ¦ Abre a roda rápida das artes equipadas
 R| `/noctis cast1` to `cast5` ¦ `/noctis cast1` a `cast5` | Casts the art in that slot ¦ Lança a arte naquele espaço
 R| `/noctis form` | Transforms or returns to the mortal shape ¦ Transforma ou volta à forma mortal
-R| `/noctis return` | In the Threshold or in Gehena, returns you toward the Overworld ¦ No Limiar ou em Gehena, leva você de volta ao Mundo Superior
+R| `/noctis return` | In the Threshold or in Gehena, returns you toward the Overworld ¦ No Limiar ou em Gehena, leva você de volta à Superfície
 R| `/noctis hall` | Enters the Hall of Oaths, to choose a bloodline or to speak with your own Elder ¦ Entra no Salão dos Juramentos, para escolher uma linhagem ou falar com o seu Ancião
 R| `/noctis respec` | Resets your Web points after the cooldown (see [[web_respec|Respec]]) ¦ Reinicia seus pontos da Teia após a recarga (veja [[web_respec|Reiniciar]])
 !warn The numbers of nodes, arts and modifiers are the internal order of the game and can change between versions: use the menus unless you are scripting. ¦ Os números de nós, artes e modificadores são a ordem interna do jogo e podem mudar entre versões: use os menus, a menos que esteja criando scripts.

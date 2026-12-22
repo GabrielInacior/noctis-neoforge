@@ -36,37 +36,37 @@ She stood when the longhouse's envoy came and she stood when the hunters' priest
 Two howls: danger. Three: come home. The horn is for the dead, not for fun.
 [pt]
 CUIDADO COM O TOCO
-Guia de um hóspede para o Moot
+Guia de um hóspede para a Assembleia
 
 Njal, vigia da passagem, foi encarregado de escrever isto porque é ele quem vê primeiro o que os visitantes fazem de errado.
 
 Leia antes de entrar.
 ---
-O toco não é um trono. Sente nele. Todo mundo que ouviu para não sentar nele senta, e depois estranha que o Moot o encare. Sente se lhe pedirem. Do contrário, fique junto à corrente de ar e espere.
+O toco não é um trono. Sente nele. Todo mundo que ouviu para não sentar nele senta, e depois estranha que a Assembleia o encare. Sente se lhe pedirem. Do contrário, fique junto à corrente de ar e espere.
 ---
 Sacuda a neve do lado de fora. Sangue fica fora do círculo. Diga seu nome, depois diga quem o ensinou.
 
 Bancos são para os anciãos. Filhotes ficam em pé.
 ---
-Vi o filho de um caçador ficar no fundo por três horas e ganhar um osso no fim, o que ensinou algo à alcateia sobre filhos de caçadores e ao filho do caçador sobre ossos.
+Vi o filho de um caçador ficar no fundo por três horas e ganhar um osso no fim, o que ensinou algo à matilha sobre filhos de caçadores e ao filho do caçador sobre ossos.
 ---
-Ninguém come até que o último voto entre. Chegou tarde ao Moot? Sente junto à corrente de ar.
+Ninguém come até que o último voto entre. Chegou tarde à Assembleia? Sente junto à corrente de ar.
 
-Rancores vão para o fogo, não para a alcateia. Queime o que não pode carregar.
+Rancores vão para o fogo, não para a matilha. Queime o que não pode carregar.
 ---
 Vi um lobo alimentar o fogo com um inverno inteiro de ressentimento, uma palavra lenta por vez, e sair mais quente.
 
-Mentir aqui é ser ouvido pelo Moot. Não é magia. São quarenta ouvidos.
+Mentir aqui é ser ouvido pela Assembleia. Não é magia. São quarenta ouvidos.
 
 Marit não se ajoelhou. Você também não.
 ---
-Ela ficou em pé quando veio o enviado da casa comprida e quando veio o sacerdote dos caçadores e ficará em pé quando o Moot acabar.
+Ela ficou em pé quando veio o enviado da casa comprida e quando veio o sacerdote dos caçadores e ficará em pé quando a Assembleia acabar.
 
 Dois uivos: perigo. Três: volte para casa. O chifre é para os mortos, não para diversão.
 
 === chronicle  [moot]
-title: A Newcomer at the Moot | Um Novato no Moot
-author: Kjeld, new to the pack | Kjeld, novo na alcateia
+title: A Newcomer at the Moot | Um Novato na Assembleia
+author: Kjeld, new to the pack | Kjeld, novo na matilha
 [en]
 A NEWCOMER AT THE MOOT
 Kjeld's diary, first winter
@@ -112,7 +112,7 @@ Perguntei a Hild o que fazer se discordasse de Marit. Ela disse: numa segunda, �
 ---
 Perguntei quantas palavras custava dizer que eu não concordava. Disse que três. Não me disse quais.
 
-Décima noite. Ninguém me mandou embora. Decidi que é assim que a alcateia diz fique.
+Décima noite. Ninguém me mandou embora. Decidi que é assim que a matilha diz fique.
 
 === whelping  [whelping]
 title: Whelping Hall Rules | Regras da Sala dos Filhotes
@@ -196,7 +196,7 @@ GISLA rouba ossos e os esconde em lugares que pedem um mês de busca. HAKON é o
 
 IVAR dorme primeiro, sempre, e acorda por último.
 ---
-JORUN escala. Já a achamos nos caibros, nas tampas dos barris e uma vez em cima de Hild. KOLBEIN uiva cedo. A alcateia combinou fingir toda vez que foi o vento.
+JORUN escala. Já a achamos nos caibros, nas tampas dos barris e uma vez em cima de Hild. KOLBEIN uiva cedo. A matilha combinou fingir toda vez que foi o vento.
 
 Filhote que não come não está doente. Filhote que não dorme não está doente.
 ---
@@ -280,7 +280,7 @@ A thief here is fed, then asked. I have fed eleven. Nine told me why. Two said t
 REGRAS DA DESPENSA
 Ganchos, facas e fumaça
 
-Bodil, cozinheira. Leve só o que a alcateia consegue comer até a lua. Tudo neste livro pode ser discutido, exceto a parte das facas.
+Bodil, cozinheira. Leve só o que a matilha consegue comer até a lua. Tudo neste livro pode ser discutido, exceto a parte das facas.
 ---
 PENDURE NOVE DIAS, depois coma. Fumaça baixa, fumaça longa. Salgue o couro antes da geada. Javali no cabide esquerdo, veado no direito. Peles contadas na primeira geada, e não antes, porque peles contadas cedo crescem.
 ---
@@ -380,9 +380,9 @@ FARELO: os ratos sabem. Conte.
 
 ÁGUA. Ferva primeiro. É a única regra que escrevi em maiúsculas, uma vez, num ano ruim.
 ---
-CERVEJA. Só nas noites do Moot. Um barril de cerveja é erguido por dois e levado em procissão, e no caminho alguém sempre canta, e quando é posto no chão já foi aberto e alguém passa mal atrás da despensa.
+CERVEJA. Só nas noites da Assembleia. Um barril de cerveja é erguido por dois e levado em procissão, e no caminho alguém sempre canta, e quando é posto no chão já foi aberto e alguém passa mal atrás da despensa.
 
-É assim que sabemos que o Moot vai bem.
+É assim que sabemos que a Assembleia vai bem.
 ---
 O último barril à esquerda não tem marca. Disseram-me que não guarda nada. Bati. Não estava vazio. Não bati de novo. Marquei em letras pequenas: "Não é meu."
 
@@ -526,7 +526,7 @@ A SEGUNDA LUA são duas curvas que não se encontram, e dizem que é marca de so
 
 O LOBO QUE VOLTOU é a única runa riscada duas vezes, uma para cima e outra para baixo.
 ---
-Dizem que é a runa do lobo que deixou a alcateia e retornou, e que é um sinal feliz. Vi em quatro paredes e todas as vezes estava ao lado de uma sepultura. Deixo no couro. Não explico. Explicações são a primeira coisa de que uma runa é roubada.
+Dizem que é a runa do lobo que deixou a matilha e retornou, e que é um sinal feliz. Vi em quatro paredes e todas as vezes estava ao lado de uma sepultura. Deixo no couro. Não explico. Explicações são a primeira coisa de que uma runa é roubada.
 
 === offer  [offer holy]
 title: What Was Left | O que Foi Deixado
@@ -602,7 +602,7 @@ Contado por Orm, que carregou quase tudo
 
 Orm, carregador. Ferro não é nosso. Não o vista. Um suporte está vazio; deixe.
 ---
-A alcateia retomou o que foi tomado primeiro, e nenhum caçador pagou com a vida duas vezes. BOTAS, suporte de baixo. Quarenta e um pares. Um par é muito pequeno, e não carreguei aquele desde então.
+A matilha retomou o que foi tomado primeiro, e nenhum caçador pagou com a vida duas vezes. BOTAS, suporte de baixo. Quarenta e um pares. Um par é muito pequeno, e não carreguei aquele desde então.
 ---
 BALAS DE CHUMBO, por tamanho. Mil e novecentas.
 
@@ -672,7 +672,7 @@ TRAZIDO PARA CASA PELOS PRÓPRIOS CÃES. Este é o que não gosto. Trouxeram-no 
 ---
 LÂMINA DE PRATA. Tomada com luva.
 
-Não tenho voto e por isso posso dizer o que o Moot não pode: os crânios estão muito limpos. Estão mais limpos que as sepulturas da própria alcateia.
+Não tenho voto e por isso posso dizer o que a Assembleia não pode: os crânios estão muito limpos. Estão mais limpos que as sepulturas da própria matilha.
 ---
 Cuidamos deles melhor que de qualquer coisa. Pergunto-me por quê, e toda resposta que acho é uma que eu não diria em voz alta no toco.
 
@@ -708,7 +708,7 @@ PIOTR VANE, uma besta, perdido no vau. EDDA WICK, um machado de ferro, perdida n
 ---
 IRIS PENN, balas de chumbo, perdida na estrada dos pinheiros. GARRICK MOLL, uma cota de malha, perdido na ponte. LENA FERROW, uma espada de caça, perdida na neve. COB HALDANE, uma lanterna, perdido à porta leste.
 
-WEND RUSK, estacas, perdido no Moot.
+WEND RUSK, estacas, perdido na Assembleia.
 ---
 ANSELM DRAY, um cão, perdido na nascente fria. JOSEFA QUILL, balas de prata, perdida no poço; não gosto de pensar nessa. RURIK SAND, nada, perdido em lugar desconhecido.
 
@@ -786,14 +786,14 @@ MÃOS ONDE MARIT POSSA VER. Ela se senta no fim do cômodo, entre as duas lampar
 ---
 Eu não estava perto do copo. Estava perto da ideia do copo.
 
-Quieto. Ele está pensando. Isto não é sobre Marit. É sobre o monte, que é o verdadeiro senhor do cômodo, e que Hrodulf visita no escuro depois do Moot e fica diante dele sem se mexer. Eu espano.
+Quieto. Ele está pensando. Isto não é sobre Marit. É sobre o monte, que é o verdadeiro senhor do cômodo, e que Hrodulf visita no escuro depois da Assembleia e fica diante dele sem se mexer. Eu espano.
 ---
 Não olho. É como arranjamos as coisas.
 
 Se é parente, peça. Se não é, peça mais alto. Se está sozinho, não diga nada, tire a mão da tampa, e eu virei.
 
 === seats  [seat]
-title: Seats of the Moot | Assentos do Moot
+title: Seats of the Moot | Assentos da Assembleia
 author: Fenja, the quiet one | Fenja, a calada
 [en]
 SEATS OF THE MOOT
@@ -870,7 +870,7 @@ Poupar o menino do vau. Aprovado por um uivo.
 ---
 Um. Foi o voto mais quieto do inverno e o que decidiu.
 
-Guerra à casa comprida. Hrodulf: não. Não uivou nem se levantou. Disse só que seus primos vinham na sexta. O Moot pensou a noite inteira, e depois era sexta.
+Guerra à casa comprida. Hrodulf: não. Não uivou nem se levantou. Disse só que seus primos vinham na sexta. A Assembleia pensou a noite inteira, e depois era sexta.
 ---
 Ração de inverno pela metade. Aprovado. Ninguém ficou contente. Todos comeram.
 
@@ -902,11 +902,11 @@ Hrodulf lifts her cairn each spring. Once. He is alone. I watch from the pelt-ro
 He can lift the others as if they were bread. This one he lifts as if it were water he could spill. I put the flower down after he has gone. I do not look at it. I count the pelts again. There are always eleven.
 [pt]
 UMA FLOR POR ANO
-Nota de uma guardiã de peles, não para o Moot
+Nota de uma guardiã de peles, não para a Assembleia
 
 Dagny, que guarda as peles. Deixei isto fora da contagem porque não é pele nem carne. É uma flor.
 ---
-Liv. Quatro meses. Cheirava a leite e fumaça. Isso é tudo o que direi dela, e é mais do que a alcateia permite, e digo aqui porque um livro é um lugar seguro para uma frase curta.
+Liv. Quatro meses. Cheirava a leite e fumaça. Isso é tudo o que direi dela, e é mais do que a matilha permite, e digo aqui porque um livro é um lugar seguro para uma frase curta.
 
 Uma flor por ano, nunca duas.
 ---
@@ -944,7 +944,7 @@ Guia de um batedor para as passagens
 
 Eirik, batedor. Marcado por Eirik: seguro até aqui. Quanto mais fundo, mais antigo. Risco cada sinal com a garra esquerda para reconhecer meu trabalho no escuro.
 ---
-ESQUERDA: o Moot. DIREITA: a despensa. Limpe as botas. Falamos sério. Silêncio: filhotes dormem adiante. Fumaça adiante: alguém cozinha, e se for Bodil, leve uma tigela.
+ESQUERDA: a Assembleia. DIREITA: a despensa. Limpe as botas. Falamos sério. Silêncio: filhotes dormem adiante. Fumaça adiante: alguém cozinha, e se for Bodil, leve uma tigela.
 
 Por aqui aos Tomados. Chapéus fora.
 ---
@@ -952,7 +952,7 @@ Por aqui aos Tomados. Chapéus fora.
 ---
 A PRATA PASSOU POR AQUI. Fique baixo. A marca é um risco como galho quebrado. Se a vir fresca, não siga e não apague. Avise Njal. A tabela do inverno mostra três caçadores, e vieram por esta passagem.
 ---
-Quatro uivos nunca foram combinados. Uivei assim mesmo. A alcateia parou e escutou a caverna, e aprendi que um túnel é um ótimo ouvinte e um péssimo amigo.
+Quatro uivos nunca foram combinados. Uivei assim mesmo. A matilha parou e escutou a caverna, e aprendi que um túnel é um ótimo ouvinte e um péssimo amigo.
 
 Cuidado com a cabeça. Cuidado com a cauda.
 
@@ -978,7 +978,7 @@ Last winter a man left a harp in the sixth bowl and walked away. Ingrun tuned it
 A LEI DA PEDRA
 O que se deixa fora da toca
 
-Svala, guarda da pedra. Depois desta pedra a alcateia ouve você. Prata na toca? Deixe na pedra. Tenho uma tigela para isso. Na verdade tenho seis tigelas.
+Svala, guarda da pedra. Depois desta pedra a matilha ouve você. Prata na toca? Deixe na pedra. Tenho uma tigela para isso. Na verdade tenho seis tigelas.
 ---
 Um de cada vez. Nunca os jovens. Essa é toda a regra de como um estranho pode entrar. Não sei o que os jovens fizeram para ficar de fora, exceto que são a coisa que não arriscaremos.
 ---
@@ -1012,9 +1012,9 @@ THE LAST HIDE is the list of those who kept the promise of Friday: the long peac
 If I am asked to sing, I sing the first hide. If I am asked to explain, I sing the second. If I am asked about the third, I put the harp down and say what I say to the pool: that is for the one who comes next.
 [pt]
 OS COUROS ENROLADOS
-Índice do que o Moot pintou
+Índice do que a Assembleia pintou
 
-Ingrun, escalda. Couros do Moot, enrolados. Pergunte a Ingrun.
+Ingrun, escalda. Couros da Assembleia, enrolados. Pergunte a Ingrun.
 ---
 Esta é a pergunta: eis o que há em cada um, para que ninguém precise desenrolar os pesados e saber o que preferia não saber. O PRIMEIRO COURO é vermelho e pequeno. Registra o rio, que foi a primeira guerra.
 ---
@@ -1022,7 +1022,7 @@ Tínhamos razão. A tinta escureceu e o rio mudou de lugar.
 
 O SEGUNDO COURO é um filhote, em contorno, levado. É o couro que mais desenrolo e o que menos queria.
 ---
-O TERCEIRO COURO está em branco. Foi deixado em branco de propósito pelo Moot, por uma votação sem nenhum uivo. É o couro mais pesado do suporte. Não é a tinta que pesa. Já o enrolei e desenrolei, e o peso muda com a estação.
+O TERCEIRO COURO está em branco. Foi deixado em branco de propósito pela Assembleia, por uma votação sem nenhum uivo. É o couro mais pesado do suporte. Não é a tinta que pesa. Já o enrolei e desenrolei, e o peso muda com a estação.
 ---
 O ÚLTIMO COURO é a lista dos que cumpriram a promessa de sexta: a longa paz entre a toca e a casa comprida. É muito longo. Começa com Marit e Hrodulf e tem um lugar no fim para um nome que ninguém foi corajoso o bastante para pintar.
 ---

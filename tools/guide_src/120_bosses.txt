@@ -4,12 +4,12 @@ summary: Ten great bosses, the Sovereigns and the Kings: who, where, when, and w
 img: bosses_sheet | The great bosses of Noctis. ¦ Os grandes chefes de Noctis.
 Every boss is tuned for the Blood Level that opens it. Fight them in order and each is an even match; come far earlier and you will be hit for a large share of your health. ¦ Todo chefe é calibrado para o Nível de Sangue que o abre. Lute com eles em ordem e cada um é uma luta equilibrada; chegue muito antes e você será atingido por boa parte da sua vida.
 T| Boss ¦ Chefe | Where ¦ Onde | Blood Level ¦ Nível de Sangue | Calling it ¦ Como chamar
-R| [[gorged_one|The Gorged One]] ¦ [[gorged_one|O Saciado]] | Overworld ¦ Mundo Superior | 8 | Trial of Hunger ¦ Provação da Fome
-R| [[fenrath|Fenrath the Feral]] ¦ [[fenrath|Fenrath the Feral]] | Overworld ¦ Mundo Superior | 8 | Trial of the Wild ¦ Provação do Selvagem
-R| [[kael|Witchfinder Kael]] ¦ [[kael|Witchfinder Kael]] | Overworld ¦ Mundo Superior | 8 | Trial of Zeal ¦ Provação do Zelo
-R| [[maren|Countess Maren]] ¦ [[maren|Countess Maren]] | Overworld ¦ Mundo Superior | 18 | Challenge of Vesper ¦ Desafio de Vesper
-R| [[hrodulf|Hrodulf]] ¦ [[hrodulf|Hrodulf]] | Overworld ¦ Mundo Superior | 18 | Challenge of Frostfang ¦ Desafio de Frostfang
-R| [[aldric|Grandmaster Aldric]] ¦ [[aldric|Grandmaster Aldric]] | Overworld ¦ Mundo Superior | 18 | Challenge of the Dawn ¦ Desafio da Aurora
+R| [[gorged_one|The Gorged One]] ¦ [[gorged_one|O Saciado]] | Overworld ¦ Superfície | 8 | Trial of Hunger ¦ Provação da Fome
+R| [[fenrath|Fenrath the Feral]] ¦ [[fenrath|Fenrath the Feral]] | Overworld ¦ Superfície | 8 | Trial of the Wild ¦ Provação do Selvagem
+R| [[kael|Witchfinder Kael]] ¦ [[kael|Witchfinder Kael]] | Overworld ¦ Superfície | 8 | Trial of Zeal ¦ Provação do Zelo
+R| [[maren|Countess Maren]] ¦ [[maren|Countess Maren]] | Overworld ¦ Superfície | 18 | Challenge of Vesper ¦ Desafio de Vesper
+R| [[hrodulf|Hrodulf]] ¦ [[hrodulf|Hrodulf]] | Overworld ¦ Superfície | 18 | Challenge of Frostfang ¦ Desafio de Frostfang
+R| [[aldric|Grandmaster Aldric]] ¦ [[aldric|Grandmaster Aldric]] | Overworld ¦ Superfície | 18 | Challenge of the Dawn ¦ Desafio da Aurora
 R| [[bjarnulf|Jarl Bjarnulf]] ¦ [[bjarnulf|Jarl Bjarnulf]] | Bjornheim mead hall ¦ Salão de hidromel de Bjornheim | 18 | Enter the lair ¦ Entrar no covil
 R| [[sovereigns|The Sovereigns]] ¦ [[sovereigns|Os Soberanos]] | The Threshold ¦ O Limiar | 28 | Eye of Ender at a Pact Altar ¦ Olho de Ender em um Altar do Pacto
 R| [[vharn|Vharn]] ¦ [[vharn|Vharn]] | Nether | 40 | Rite of Cinders ¦ Rito das Cinzas

@@ -23,7 +23,7 @@ PT={
 'Keys':'Teclas',
 'Buttons':'Botões',
 'Relief or flat map (F)':'Relevo ou mapa plano (F)',
-'A Nemesis, last seen here (the ring grows as the sighting ages)':'Um Nêmese, visto por último aqui (o anel cresce com a idade do avistamento)',
+'A Nemesis, last seen here (the ring grows as the sighting ages)':'Um Nêmesis, visto por último aqui (o anel cresce com a idade do avistamento)',
 'A place a quest sends you to':'Um lugar para onde uma missão manda você',
 'A place is drawn in the colour of the house that held it when you saw it. The throne of an Elder takes the Elder\'s own colour. Ground you have not seen is dark.':'Um lugar é desenhado na cor da casa que o tinha quando você o viu. O trono de um Ancião leva a cor do próprio Ancião. O chão que você não viu fica escuro.',
 'An area to search or clear':'Uma área para vasculhar ou limpar',
@@ -55,7 +55,7 @@ PT={
 'Dungeon, mine or forge':'Masmorra, mina ou forja',
 'Dungeons and crypts':'Masmorras e criptas',
 'Edit waypoint':'Editar ponto de referência',
-'End':'Fim',
+'End':'End',
 'Every quest, not only the followed':'Todas as missões, não só as seguidas',
 'Filters':'Filtros',
 'Filters (G)':'Filtros (G)',
@@ -79,7 +79,7 @@ PT={
 'Markers':'Marcas',
 'Name':'Nome',
 'Names':'Nomes',
-'Nemeses':'Nêmeses',
+'Nemeses':'Nêmesis',
 'New waypoint':'Novo ponto de referência',
 'New waypoint at the view centre':'Novo ponto no centro da vista',
 'Not followed':'Não seguida',
@@ -137,7 +137,7 @@ PT={
 PT.update({'You have no quests to follow.':'Você não tem missões para seguir.','Stopped following %s':'Deixou de seguir %s','Following %s':'Seguindo %s',
  'Make a waypoint where you fall':'Marcar o lugar da queda','Pact power plate':'Placa de poder do pacto','Left':'Esquerda','Right':'Direita','Follow or unfollow quest':'Seguir ou deixar a missão','Waypoint':'Ponto de referência',
  'A cathedral':'Uma catedral','A mine':'Uma mina'})
-PT.update({'Structure models':'Modelos das estruturas','Hide the icon on a close model':'Ocultar o ícone num modelo próximo'})
+PT.update({'Structure models':'Modelos das estruturas','Hide the icon on a close model':'Ocultar ícone perto do modelo'})
 PT.update({k:v for k,v in PT_OLD.items() if k not in PT})
 # lines that are the same word in both languages but must exist in the file
 RAW={'noctis.t.nether.b5ed296386':'Nether','noctis.ui.atlas.compass.n':'N','noctis.ui.atlas.compass.s':'S','noctis.ui.atlas.compass.e':'L','noctis.ui.atlas.compass.w':'O'}
@@ -149,7 +149,7 @@ KEYS={'key.noctis.compass':('Show or hide the compass','Mostrar ou ocultar a bú
  'key.noctis.atlas_options':('Options of the compass and the map','Opções da bússola e do mapa'),
  'key.noctis.follow_quest':('Follow or stop following the quest','Seguir ou parar de seguir a missão')}
 
-PT_NEW={'Icon style': 'Estilo dos ícones', 'Skyrim (white)': 'Skyrim (branco)', 'Coloured': 'Colorido', 'Colour dot under waypoints': 'Ponto de cor sob os pontos de referência', 'A stronghold of the vampire courts': 'Uma fortaleza das cortes vampíricas', 'A den of the werewolf clans': 'Uma toca dos clãs de lobisomens', 'A post of the hunter orders': 'Um posto das ordens de caçadores', 'The arena of a boss': 'A arena de um chefe', 'A quest you do not follow': 'Uma missão que você não segue', 'A quest ready to hand in': 'Uma missão pronta para entregar', 'A lesser Nemesis (rank 1 or 2)': 'Um Nêmese menor (posto 1 ou 2)', 'A great Nemesis (rank 5 or 6)': 'Um grande Nêmese (posto 5 ou 6)', 'Compass and map options': 'Opções da bússola e do mapa', 'Compass': 'Bússola', 'Show the compass': 'Mostrar a bússola', 'Position': 'Posição', 'Top': 'Em cima', 'Bottom': 'Embaixo', 'Width': 'Largura', 'Opacity': 'Opacidade', 'Distances': 'Distâncias', 'Off': 'Desligado', 'Followed quest': 'Missão seguida', 'Every marker': 'Todos os marcadores', 'Blood Level': 'Nível de Sangue', 'Right of the strip': 'À direita da faixa', 'Left of the strip': 'À esquerda da faixa', 'The compass shows': 'A bússola mostra', 'Quest places': 'Lugares de missões', 'Discovered places': 'Lugares descobertos', 'Places at once': 'Lugares ao mesmo tempo', 'The Nemesis you track': 'O Nêmese que você rastreia', 'Your waypoints': 'Seus pontos de referência', 'Where you fell, your bed': 'Onde você caiu, sua cama', 'The Discovered line': 'A linha "Descoberto"', 'Title when a place is found': 'Título ao achar um lugar', 'In the world': 'No mundo', 'Waypoint beacons': 'Faróis dos pontos de referência', 'Beacons at once': 'Faróis ao mesmo tempo', 'Beacons fade out by': 'Faróis somem até', 'Keep the vanilla bars': 'Manter as barras originais', 'Hide the experience bar': 'Ocultar a barra de experiência', 'Map': 'Mapa', 'Quality': 'Qualidade', 'Low': 'Baixa', 'Medium': 'Média', 'High': 'Alta', 'Names': 'Nomes', 'Few': 'Poucos', 'Normal': 'Normal', 'Many': 'Muitos', 'Terrain memory': 'Memória do terreno', 'Disk cache': 'Cache em disco', 'Grid at the start': 'Grade ao abrir', 'Fog of war at the start': 'Névoa ao abrir', 'Key hints bar': 'Barra de dicas de teclas', 'Open the side panel': 'Abrir o painel lateral', 'Keys (change them in Controls)': 'Teclas (mude em Controles)', 'Open the map': 'Abrir o mapa', 'Show or hide the compass': 'Mostrar ou ocultar a bússola', 'Waypoint where you stand': 'Ponto onde você está', 'These options': 'Estas opções', 'Restore the defaults': 'Restaurar o padrão', 'Done': 'Pronto', 'Options of the compass and the map (P)': 'Opções da bússola e do mapa (P)', 'P: options of the compass and the map': 'P: opções da bússola e do mapa'}
+PT_NEW={'Icon style': 'Estilo dos ícones', 'Skyrim (white)': 'Skyrim (branco)', 'Coloured': 'Colorido', 'Colour dot under waypoints': 'Ponto de cor sob cada ponto', 'A stronghold of the vampire courts': 'Uma fortaleza das cortes vampíricas', 'A den of the werewolf clans': 'Uma toca dos clãs de lobisomens', 'A post of the hunter orders': 'Um posto das ordens de caçadores', 'The arena of a boss': 'A arena de um chefe', 'A quest you do not follow': 'Uma missão que você não segue', 'A quest ready to hand in': 'Uma missão pronta para entregar', 'A lesser Nemesis (rank 1 or 2)': 'Um Nêmesis menor (posto 1 ou 2)', 'A great Nemesis (rank 5 or 6)': 'Um grande Nêmesis (posto 5 ou 6)', 'Compass and map options': 'Opções da bússola e do mapa', 'Compass': 'Bússola', 'Show the compass': 'Mostrar a bússola', 'Position': 'Posição', 'Top': 'Em cima', 'Bottom': 'Embaixo', 'Width': 'Largura', 'Opacity': 'Opacidade', 'Distances': 'Distâncias', 'Off': 'Desligado', 'Followed quest': 'Missão seguida', 'Every marker': 'Todos os pontos', 'Blood Level': 'Nível de Sangue', 'Right of the strip': 'À direita', 'Left of the strip': 'À esquerda', 'The compass shows': 'A bússola mostra', 'Quest places': 'Lugares de missões', 'Discovered places': 'Lugares descobertos', 'Places at once': 'Lugares ao mesmo tempo', 'The Nemesis you track': 'O Nêmesis que você rastreia', 'Your waypoints': 'Seus pontos de referência', 'Where you fell, your bed': 'Onde você caiu, sua cama', 'The Discovered line': 'A linha "Descoberto"', 'Title when a place is found': 'Título ao achar um lugar', 'In the world': 'No mundo', 'Waypoint beacons': 'Faróis dos pontos de referência', 'Beacons at once': 'Faróis ao mesmo tempo', 'Beacons fade out by': 'Faróis somem até', 'Keep the vanilla bars': 'Manter as barras originais', 'Hide the experience bar': 'Ocultar a barra de experiência', 'Map': 'Mapa', 'Quality': 'Qualidade', 'Low': 'Baixa', 'Medium': 'Média', 'High': 'Alta', 'Names': 'Nomes', 'Few': 'Poucos', 'Normal': 'Normal', 'Many': 'Muitos', 'Terrain memory': 'Memória do terreno', 'Disk cache': 'Cache em disco', 'Grid at the start': 'Grade ao abrir', 'Fog of war at the start': 'Névoa ao abrir', 'Key hints bar': 'Barra de dicas de teclas', 'Open the side panel': 'Abrir o painel lateral', 'Keys (change them in Controls)': 'Teclas (mude em Controles)', 'Open the map': 'Abrir o mapa', 'Show or hide the compass': 'Mostrar ou ocultar a bússola', 'Waypoint where you stand': 'Ponto onde você está', 'These options': 'Estas opções', 'Restore the defaults': 'Restaurar o padrão', 'Done': 'Pronto', 'Options of the compass and the map (P)': 'Opções da bússola e do mapa (P)', 'P: options of the compass and the map': 'P: opções da bússola e do mapa'}
 
 def main():
  en=json.load(open(LANG/'en_us.json',encoding='utf8'))

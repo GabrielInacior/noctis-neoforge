@@ -29,7 +29,7 @@ Noctis assumes a world that once had no pacts. Three separate curses existed wit
 # The three curses and their pacts ¦ As três maldições e seus pactos
 T| Curse ¦ Maldição | Becomes the pact of ¦ Vira o pacto de | Your resource ¦ Seu recurso
 R| Hunger for blood ¦ Fome de sangue | Vampire ¦ Vampiro | Blood ¦ Sangue
-R| Madness of the moon ¦ Loucura da lua | Werewolf ¦ Lobisomem | Fury ¦ Fúria
+R| Madness of the moon ¦ Loucura Lunar | Werewolf ¦ Lobisomem | Fury ¦ Fúria
 R| Zeal that burns ¦ Zelo que queima | Hunter ¦ Caçador | Focus ¦ Foco
 # Why Gehena matters ¦ Por que Gehena importa
 Gehena is where the vampires say it all began: the first Blood Moon fell there and the first houses grew in its red light. That is why Gehena's houses behave like very old institutions and why the dimension is the last big destination of the game. ¦ Gehena é onde os vampiros dizem que tudo começou: a primeira Lua de Sangue caiu ali e as primeiras casas cresceram na sua luz vermelha. É por isso que as casas de Gehena se comportam como instituições muito antigas e por que a dimensão é o último grande destino do jogo.
@@ -109,7 +109,7 @@ Rada, Naamah and Steinar live in Gehena and do not appear as fighters until thei
 # Why it matters in play ¦ Por que importa no jogo
 - Maren is the Vesper boss at Blood Level 18: [[maren|Countess Maren]]. ¦ Maren é a chefe de Vesper no Nível de Sangue 18: [[maren|Condessa Maren]].
 - The other three need you to cross Gehena first: [[lore_gehena_courts|the Courts of Gehena]]. ¦ As outras três exigem que você atravesse Gehena antes: [[lore_gehena_courts|as Cortes de Gehena]].
-- Befriending, robbing or killing them is explained in [[lore_cracking|the Cracking]]. ¦ Fazer amizade, roubar ou matar é explicado em [[lore_cracking|a Rachadura]].
+- Befriending, robbing or killing them is explained in [[lore_cracking|the Cracking]]. ¦ Fazer amizade, roubar ou matar é explicado na [[lore_cracking|Rachadura]].
 link: maren
 link: kings
 
@@ -136,7 +136,7 @@ link: bjarnulf
 title: The Hunter Elders ¦ Os Anciãos caçadores
 summary: Aldric, Dorcas, Quell and Lamb: bloodlines, Seats and what each asks of an heir. ¦ Aldric, Dorcas, Quell e Lamb: linhagens, Sedes e o que cada um pede a um herdeiro.
 # In short ¦ Em resumo
-Four bloodlines swear the Silver Rule. Hunters have no cursed land: their country is the day side of the Overworld, and their Elders disagree about almost everything except that the Silver Rule is what separates a hunter from the thing they hunt. Only Aldric is a standing boss; the other three are wanderers. ¦ Quatro linhagens juram a Regra de Prata. Os caçadores não têm terra amaldiçoada: seu país é o lado diurno do Mundo Superior, e seus Anciãos discordam de quase tudo, menos de que a Regra de Prata é o que separa um caçador da coisa que ele caça. Só Aldric é um chefe fixo; os outros três são errantes.
+Four bloodlines swear the Silver Rule. Hunters have no cursed land: their country is the day side of the Overworld, and their Elders disagree about almost everything except that the Silver Rule is what separates a hunter from the thing they hunt. Only Aldric is a standing boss; the other three are wanderers. ¦ Quatro linhagens juram a Regra de Prata. Os caçadores não têm terra amaldiçoada: seu país é o lado diurno da Superfície, e seus Anciãos discordam de quase tudo, menos de que a Regra de Prata é o que separa um caçador da coisa que ele caça. Só Aldric é um chefe fixo; os outros três são errantes.
 T| Elder ¦ Ancião | Bloodline ¦ Linhagem | Kind ¦ Tipo | Seat ¦ Sede | What they ask ¦ O que pedem
 R| Grandmaster Aldric ¦ Grão-Mestre Aldric | Dawn | Awake, boss ¦ Desperto, chefe | Dawn Chapel ¦ Capela da Aurora | Knights who read the sentence twice ¦ Cavaleiros que leem a sentença duas vezes
 R| Marshal Dorcas Reed ¦ Marechal Dorcas Reed | Gunwarden | Wanderer ¦ Errante | Gunwarden Watchtower ¦ Torre de Vigia Gunwarden | Hands that can wait: one shot, at the right thing ¦ Mãos que sabem esperar: um tiro, na coisa certa
@@ -169,12 +169,12 @@ title: What Each World Is, in the Story ¦ O que cada mundo é, na história
 summary: A table of the six worlds with their role in the story and the gameplay they hold. ¦ Uma tabela dos seis mundos com seu papel na história e o jogo que cada um guarda.
 T| World ¦ Mundo | Role in the story ¦ Papel na história | Gameplay ¦ Jogo
 R| The Hall ¦ O Salão | The Compact's house, outside every world ¦ A casa do Pacto, fora de todos os mundos | Oaths, Echoes, Corona ¦ Juramentos, Ecos, Corona
-R| The Overworld ¦ O Mundo Superior | The mortal day, home of the Mother Houses and the Masquerade ¦ O dia mortal, lar das Casas-Mãe e da Máscara | First stages, factions, towns ¦ Primeiros estágios, facções, cidades
+R| The Overworld ¦ A Superfície | The mortal day, home of the Mother Houses and the Masquerade ¦ O dia mortal, lar das Casas-Mãe e da Máscara | First stages, factions, towns ¦ Primeiros estágios, facções, cidades
 R| The Threshold ¦ O Limiar | The borderland where the Firsts are bound and werewolves keep watch ¦ A fronteira onde os Primeiros estão presos e os lobisomens vigiam | Sovereigns, caves, spirits ¦ Soberanos, cavernas, espíritos
 R| The Nether ¦ O Nether | Vharn's realm ¦ O reino de Vharn | Stage IV, Red Abbey ¦ Estágio IV, Abadia Vermelha
 R| The End ¦ O End | Nyx's realm ¦ O reino de Nyx | Stage IV ¦ Estágio IV
 R| Gehena ¦ Gehena | The Cradle: the vampires' homeland and the empty fourteenth seat ¦ O Berço: a pátria dos vampiros e o décimo quarto assento vazio | Stages V and VI ¦ Estágios V e VI
-Hunters have no cursed land of their own: their country is the Overworld by day. ¦ Os caçadores não têm terra amaldiçoada própria: seu país é o Mundo Superior de dia.
+Hunters have no cursed land of their own: their country is the Overworld by day. ¦ Os caçadores não têm terra amaldiçoada própria: seu país é a Superfície de dia.
 link: world_overview
 link: gehena_world
 
@@ -220,7 +220,7 @@ T| Trial ¦ Provação | Pact ¦ Pacto | The failure ¦ A falha | Page ¦ Págin
 R| The Gorged One ¦ O Empanturrado | Vampire ¦ Vampiro | Lost to hunger ¦ Perdido para a fome | [[gorged_one|The Gorged One]] ¦ [[gorged_one|O Empanturrado]]
 R| Fenrath | Werewolf ¦ Lobisomem | Lost to the moon ¦ Perdido para a lua | [[fenrath|Fenrath]] ¦ [[fenrath|Fenrath]]
 R| Kael | Hunter ¦ Caçador | Lost to zeal ¦ Perdido para o zelo | [[kael|Kael]] ¦ [[kael|Kael]]
-Trials are at Blood Levels 6 to 8, before any Elder. How to start them is on [[trials|the Trials page]]. ¦ As provações ficam nos Níveis de Sangue 6 a 8, antes de qualquer Ancião. Como iniciá-las está em [[trials|a página das Provações]].
+Trials are at Blood Levels 6 to 8, before any Elder. How to start them is on [[trials|the Trials page]]. ¦ As provações ficam nos Níveis de Sangue 6 a 8, antes de qualquer Ancião. Como iniciá-las está na [[trials|página das Provações]].
 link: trials
 
 @page lore_cracking | cat=lore | icon=nemesis_signet | see=nemesis_overview,lore_hall,elders

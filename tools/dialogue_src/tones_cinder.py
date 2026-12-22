@@ -138,7 +138,7 @@ TONES = {
             ("A man owes the Pact his weight in coal. Collect the coal or collect the man; it pays {reward} either way.",
              "Um homem deve ao Pacto o próprio peso em carvão. Traga o carvão ou traga o homem; paga {reward} de qualquer jeito."),
             ("Carry this urn to the Spires and do not open it, {player}. If it speaks, walk faster.",
-             "Leve esta urna até os pináculos de obsidiana e não abra, {player}. Se ela falar, aperte o passo."),
+             "Leve esta urna até os Pináculos de Obsidiana e não abra, {player}. Se ela falar, aperte o passo."),
             ("It is ugly work, {reward} and {days} days. I say ugly first so you cannot say later that I hid it.",
              "O serviço é feio, {reward} e {days} dias. Digo feio primeiro para você não dizer depois que escondi."),
         ],

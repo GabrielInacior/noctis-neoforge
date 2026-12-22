@@ -32,7 +32,7 @@ PT = {
     'A roar of winter within 8 blocks: 5 damage and a deep freeze. Frozen foes shatter under heavy blows.':
         'Um rugido de inverno em 8 blocos: 5 de dano e um congelamento profundo. Inimigos congelados se estilhaçam com golpes pesados.',
     'Fur like iron for 8s: Resistance II, a ward, thorns and no knockback.':
-        'Pelo de ferro por 8 s: Resistência II, uma proteção, espinhos e nenhum recuo.',
+        'Pelo de ferro por 8 s: Resistência II, uma proteção, espinhos e nenhuma repulsão.',
     'Mark the ground, then split it with three widening shocks, 10 to 14 damage by ring, that throw monsters skyward.':
         'Marque o chão e depois rache-o com três tremores crescentes de 10 a 14 de dano conforme o anel, que lançam os monstros ao céu.',
     'Hurl a ball of sunlight that bursts in holy fire for 8 damage, doubled against the undead.':

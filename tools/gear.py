@@ -60,16 +60,16 @@ PARTS = ['helmet', 'chestplate', 'leggings', 'boots']
 METAL_ITEMS, MOB_DROPS, BLOCKS, LAMPS = LISTS['METAL_ITEMS'], LISTS['MOB_DROPS'], LISTS['BLOCKS'], LISTS['LAMPS']
 
 # ---------------------------------------------------------------- names (English, Brazilian Portuguese)
-MAT_PT = {'frostgold': 'Ouro-Geada', 'silver': 'Prata', 'spirit_iron': 'Ferro-Espírito', 'vermilion': 'Vermelhão', 'bloodstone': 'Pedra de Sangue',
+MAT_PT = {'frostgold': 'Ouro-geada', 'silver': 'Prata', 'spirit_iron': 'Ferro-espírito', 'vermilion': 'Vermelhão', 'bloodstone': 'Pedra de Sangue',
           'moonsteel': 'Aço-lunar', 'sunstone': 'Pedra-solar', 'gehenite': 'Gehenita',
-          'emerald': 'Esmeralda', 'lapis': 'Lápis-lazúli', 'wolfhide': 'Pele de Lobo', 'batskin': 'Pele de Morcego', 'shroud': 'Mortalha Espectral', 'boneplate': 'Osso Laminado', 'chitin': 'Quitina'}
+          'emerald': 'Esmeralda', 'lapis': 'Lápis-Lazúli', 'wolfhide': 'Pele de Lobo', 'batskin': 'Pele de Morcego', 'shroud': 'Mortalha Espectral', 'boneplate': 'Osso Laminado', 'chitin': 'Quitina'}
 KIND_PT = {'pickaxe': 'Picareta', 'axe': 'Machado', 'shovel': 'Pá', 'hoe': 'Enxada'}
 PART_PT = {'helmet': 'Capacete', 'chestplate': 'Peitoral', 'leggings': 'Calças', 'boots': 'Botas'}
 PART_EN = {'helmet': 'Helmet', 'chestplate': 'Chestplate', 'leggings': 'Leggings', 'boots': 'Boots'}
 METAL_NAMES = {
-    'raw_spirit_iron': ('Raw Spirit Iron', 'Ferro-Espírito Bruto'), 'spirit_iron_ingot': ('Spirit Iron Ingot', 'Lingote de Ferro-Espírito'),
-    'spirit_iron_nugget': ('Spirit Iron Nugget', 'Pepita de Ferro-Espírito'), 'raw_frostgold': ('Raw Frostgold', 'Ouro-Geada Bruto'),
-    'frostgold_ingot': ('Frostgold Ingot', 'Lingote de Ouro-Geada'), 'frostgold_nugget': ('Frostgold Nugget', 'Pepita de Ouro-Geada'),
+    'raw_spirit_iron': ('Raw Spirit Iron', 'Ferro-espírito Bruto'), 'spirit_iron_ingot': ('Spirit Iron Ingot', 'Lingote de Ferro-espírito'),
+    'spirit_iron_nugget': ('Spirit Iron Nugget', 'Pepita de Ferro-espírito'), 'raw_frostgold': ('Raw Frostgold', 'Ouro-geada Bruto'),
+    'frostgold_ingot': ('Frostgold Ingot', 'Lingote de Ouro-geada'), 'frostgold_nugget': ('Frostgold Nugget', 'Pepita de Ouro-geada'),
     'sunstone_shard': ('Sunstone Shard', 'Fragmento de Pedra-solar'),
     'vermilion_nugget': ('Vermilion Nugget', 'Pepita de Vermelhão'), 'gehenite_nugget': ('Gehenite Nugget', 'Pepita de Gehenita'),
     'werewolf_hide': ('Werewolf Hide', 'Couro de Lobisomem'), 'bat_membrane': ('Bat Membrane', 'Membrana de Morcego'),
@@ -79,20 +79,20 @@ METAL_NAMES = {
 EXTRA_NAMES = {
     'silver_dust': ('Silver Dust', 'Pó de Prata'), 'moonsilver_ingot': ('Moonsilver Ingot', 'Lingote de Prata-lunar'), 'dawngold_ingot': ('Dawngold Ingot', 'Lingote de Ouro-alvorada'),
     'fleetfoot_tonic': ('Fleetfoot Tonic', 'Tônico do Pé Ligeiro'), 'nightsight_tonic': ('Nightsight Tonic', 'Tônico da Visão Noturna'),
-    'wraith_draught': ('Wraith Draught', 'Poção do Espectro'), 'bonebinder_salve': ('Bonebinder Salve', 'Unguento Osso-firme'),
+    'wraith_draught': ('Wraith Draught', 'Beberagem do Espectro'), 'bonebinder_salve': ('Bonebinder Salve', 'Unguento Osso-firme'),
     'carapace_elixir': ('Carapace Elixir', 'Elixir da Carapaça'), 'sunlit_tonic': ('Sunlit Tonic', 'Tônico Solar'),
     'silver_shears': ('Silver Shears', 'Tesoura de Prata'), 'moonsilver_shears': ('Moonsilver Shears', 'Tesoura de Prata-lunar'),
     'silver_plating': ('Silver Plating', 'Placa de Prata'), 'moonsteel_tiles': ('Moonsteel Tiles', 'Ladrilhos de Aço-lunar'),
     'chiselled_moonsteel': ('Chiselled Moonsteel', 'Aço-lunar Cinzelado'), 'sunstone_bricks': ('Sunstone Bricks', 'Tijolos de Pedra-solar'),
-    'chiselled_sunstone': ('Chiselled Sunstone', 'Pedra-solar Cinzelada'), 'frostgold_plating': ('Frostgold Plating', 'Placa de Ouro-Geada'),
-    'spirit_iron_lattice': ('Spirit Iron Lattice', 'Treliça de Ferro-Espírito'), 'vermilion_tiles': ('Vermilion Tiles', 'Ladrilhos de Vermelhão'),
+    'chiselled_sunstone': ('Chiselled Sunstone', 'Pedra-solar Cinzelada'), 'frostgold_plating': ('Frostgold Plating', 'Placa de Ouro-geada'),
+    'spirit_iron_lattice': ('Spirit Iron Lattice', 'Treliça de Ferro-espírito'), 'vermilion_tiles': ('Vermilion Tiles', 'Ladrilhos de Vermelhão'),
     'gehenite_bricks': ('Gehenite Bricks', 'Tijolos de Gehenita'), 'bone_plating': ('Bone Plating', 'Placa de Osso'),
     'hide_patchwork': ('Hide Patchwork', 'Retalhos de Couro'), 'chitin_mosaic': ('Chitin Mosaic', 'Mosaico de Quitina'),
 }
 BLOCK_NAMES = {
     'sunstone_lamp': ('Sunstone Lamp', 'Lâmpada de Pedra-solar'), 'moonsteel_lamp': ('Moonsteel Lamp', 'Lâmpada de Aço-lunar'),
-    'spirit_iron_block': ('Block of Spirit Iron', 'Bloco de Ferro-Espírito'), 'raw_spirit_iron_block': ('Block of Raw Spirit Iron', 'Bloco de Ferro-Espírito Bruto'),
-    'frostgold_block': ('Block of Frostgold', 'Bloco de Ouro-Geada'), 'raw_frostgold_block': ('Block of Raw Frostgold', 'Bloco de Ouro-Geada Bruto'),
+    'spirit_iron_block': ('Block of Spirit Iron', 'Bloco de Ferro-espírito'), 'raw_spirit_iron_block': ('Block of Raw Spirit Iron', 'Bloco de Ferro-espírito Bruto'),
+    'frostgold_block': ('Block of Frostgold', 'Bloco de Ouro-geada'), 'raw_frostgold_block': ('Block of Raw Frostgold', 'Bloco de Ouro-geada Bruto'),
 }
 # the metals that have an ingot and a nugget here, with the raw form when the ore drops one
 METALS = {'spirit_iron': 'raw_spirit_iron', 'frostgold': 'raw_frostgold', 'vermilion': None, 'gehenite': None}

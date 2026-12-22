@@ -3,9 +3,9 @@ title: Tools of Noctis ¦ Ferramentas de Noctis
 summary: Pickaxes, axes, shovels and hoes of eight metals and gems, from stone level to above netherite. ¦ Picaretas, machados, pás e enxadas de oito metais e gemas, do nível da pedra a além da netherite.
 Every ore of the road now has a plain set of tools: a pickaxe, an axe, a shovel and a hoe. They are crafted like the vanilla ones, with a stick and the metal or gem, and they sit in the Arsenal tab of the creative inventory. They are not weapons of a bloodline: they have no pact wall, no rune sockets and no art power, only the damage, speed and durability of a tool. ¦ Todo minério da estrada agora tem um conjunto simples de ferramentas: picareta, machado, pá e enxada. São feitas como as vanilla, com um graveto e o metal ou a gema, e ficam na aba Arsenal do inventário criativo. Não são armas de linhagem: não têm parede de pacto, nem encaixe de runas, nem poder de arte, só o dano, a velocidade e a durabilidade de uma ferramenta.
 T| Material ¦ Material | Mines like ¦ Minera como | Durability ¦ Durabilidade | Speed ¦ Velocidade | Enchantability ¦ Encantabilidade | Made from ¦ Feito de
-R| Frostgold ¦ Ouro-Geada | Stone ¦ Pedra | 110 | 10.5 | 26 | Frostgold Ingot ¦ Lingote de Ouro-Geada
+R| Frostgold ¦ Ouro-geada | Stone ¦ Pedra | 110 | 10.5 | 26 | Frostgold Ingot ¦ Lingote de Ouro-geada
 R| Silver ¦ Prata | Iron ¦ Ferro | 200 | 6.5 | 22 | Silver Ingot ¦ Lingote de Prata
-R| Spirit Iron ¦ Ferro-Espírito | Iron ¦ Ferro | 420 | 6.5 | 14 | Spirit Iron Ingot ¦ Lingote de Ferro-Espírito
+R| Spirit Iron ¦ Ferro-espírito | Iron ¦ Ferro | 420 | 6.5 | 14 | Spirit Iron Ingot ¦ Lingote de Ferro-espírito
 R| Vermilion ¦ Vermelhão | Diamond ¦ Diamante | 1250 | 8.5 | 18 | Vermilion Ingot ¦ Lingote de Vermelhão
 R| Bloodstone ¦ Pedra de Sangue | Diamond ¦ Diamante | 1200 | 7.5 | 14 | Bloodstone ¦ Pedra de Sangue
 R| Moonsteel ¦ Aço-lunar | Diamond ¦ Diamante | 1400 | 8 | 16 | Moonsteel ¦ Aço-lunar
@@ -31,16 +31,16 @@ title: Metal Armour ¦ Armadura de metal
 summary: Ten plain sets of ore metal and gem, from lapis and frostgold to gehenite. ¦ Dez conjuntos simples de metal e gema de minério, do lápis-lazúli e do ouro-geada à gehenita.
 Metal armour is the plain layer under the bloodline armour: no pact wall, no runes, only protection, toughness and a small trait. Every set takes armour trims and can be repaired with its own metal on an anvil. ¦ A armadura de metal é a camada simples sob a armadura de linhagem: sem parede de pacto, sem runas, só proteção, resistência e um pequeno traço. Todo conjunto aceita acabamentos e pode ser reparado com o seu metal numa bigorna.
 T| Set ¦ Conjunto | Protection ¦ Proteção | Toughness ¦ Resistência | Trait ¦ Traço
-R| Frostgold ¦ Ouro-Geada | 12 | 0 | Powder snow does not freeze you; piglins accept it. ¦ A neve em pó não congela você; piglins aceitam.
+R| Frostgold ¦ Ouro-geada | 12 | 0 | Powder snow does not freeze you; piglins accept it. ¦ A neve em pó não congela você; piglins aceitam.
 R| Silver ¦ Prata | 14 | 0 | Each piece takes 4% less damage from vampires and werewolves. ¦ Cada peça sofre 4% menos dano de vampiros e lobisomens.
-R| Spirit Iron ¦ Ferro-Espírito | 17 | 0.5 | None: the plain iron of the Threshold. ¦ Nenhum: o ferro simples do Limiar.
+R| Spirit Iron ¦ Ferro-espírito | 17 | 0.5 | None: the plain iron of the Threshold. ¦ Nenhum: o ferro simples do Limiar.
 R| Moonsteel ¦ Aço-lunar | 19 | 1.5 | Sneaking is faster; full set: Speed I under the open night sky. ¦ Agachado anda mais rápido; conjunto completo: Velocidade I sob o céu noturno aberto.
 R| Sunstone ¦ Pedra-solar | 20 | 2 | Burn time 20% shorter per piece; full set: undead that strike you catch fire. ¦ O tempo de queima é 20% menor por peça; conjunto completo: mortos-vivos que o golpeiam pegam fogo.
 R| Vermilion ¦ Vermelhão | 22 | 2.5 | Burn time 12% shorter per piece. ¦ O tempo de queima é 12% menor por peça.
-R| Lapis ¦ Lápis-lazúli | 13 | 0 | Each piece: breathe longer and mine faster under water. Repaired with lapis lazuli. ¦ Cada peça: respira por mais tempo e minera mais rápido debaixo d'água. Consertada com lápis-lazúli.
+R| Lapis ¦ Lápis-Lazúli | 13 | 0 | Each piece: breathe longer and mine faster under water. Repaired with lapis lazuli. ¦ Cada peça: respira por mais tempo e minera mais rápido debaixo d'água. Consertada com lápis-lazúli.
 R| Emerald ¦ Esmeralda | 16 | 0.5 | Each piece: +0.5 luck. Repaired with emeralds. ¦ Cada peça: +0,5 de sorte. Consertada com esmeraldas.
 R| Bloodstone ¦ Pedra de Sangue | 21 | 2 | Full set: Bleeding cannot take hold. ¦ Conjunto completo: a Hemorragia não pega.
-R| Gehenite ¦ Gehenita | 26 | 4 | Fireproof; a little knockback resistance. ¦ À prova de fogo; um pouco de resistência a repulsão.
+R| Gehenite ¦ Gehenita | 26 | 4 | Fireproof; a little knockback resistance. ¦ À prova de fogo; um pouco de resistência à repulsão.
 Protection is the sum of the four pieces. Gehenite is made at a smithing table from the matching netherite piece, an Exalted template and a Gehenite Ingot. ¦ A proteção é a soma das quatro peças. A gehenita é feita na mesa de ferraria a partir da peça de netherite equivalente, um molde Exaltado e um Lingote de Gehenita.
 !tip Bloodline armour is still stronger at its tier: this layer is for the road to it, and for those who walk without a pact. ¦ A armadura de linhagem ainda é mais forte no seu nível: esta camada é para o caminho até ela, e para quem anda sem pacto.
 items: lapis_helmet frostgold_helmet silver_helmet emerald_helmet spirit_iron_helmet moonsteel_helmet sunstone_helmet bloodstone_helmet vermilion_helmet gehenite_helmet
@@ -50,13 +50,13 @@ recipe: gehenite_chestplate 1
 @page gear_mob_armor | cat=gear | icon=wolfhide_chestplate | see=gear_ore_armor,gear_metals,gear_tools
 title: Armour from Monsters ¦ Armadura de monstros
 summary: Five sets made of what monsters leave behind. ¦ Cinco conjuntos feitos do que os monstros deixam.
-Hides, membranes, shrouds, plates and shells fall from the creatures of the road. Looting adds to the chance and to the count of every drop, including the old ones. Each set is crafted from its drop and a binder. ¦ Couros, membranas, mortalhas, placas e carapaças caem das criaturas da estrada. Saque aumenta a chance e a quantidade de cada drop, inclusive dos antigos. Cada conjunto é feito do seu drop e de um ligante.
+Hides, membranes, shrouds, plates and shells fall from the creatures of the road. Looting adds to the chance and to the count of every drop, including the old ones. Each set is crafted from its drop and a binder. ¦ Couros, membranas, mortalhas, placas e carapaças caem das criaturas da estrada. Saque aumenta a chance e a quantidade de cada material, inclusive dos antigos. Cada conjunto é feito do seu material e de um ligante.
 T| Set ¦ Conjunto | Drop ¦ Drop | Binder ¦ Ligante | Protection ¦ Proteção | Trait ¦ Traço
 R| Wolfhide ¦ Pele de Lobo | Werewolf Hide: werewolves, hounds, wendigos ¦ Couro de Lobisomem: lobisomens, cães, wendigos | Leather ¦ Couro | 13 | Faster sneaking. ¦ Agachar é mais rápido.
 R| Batskin ¦ Pele de Morcego | Bat Membrane: bats, ferals, harpies, moths ¦ Membrana de Morcego: morcegos, ferais, harpias, mariposas | String ¦ Linha | 12 | Higher jump, softer landings. ¦ Pulo mais alto, quedas mais suaves.
 R| Wraithshroud ¦ Mortalha Espectral | Wraith Shroud: spirits, wraiths, wights; phantoms and vexes ¦ Mortalha de Espectro: espíritos, espectros, mortos; fantasmas e vexes | Ectoplasm ¦ Ectoplasma | 9 | Sneak while falling to drift down slowly. ¦ Agache ao cair para descer devagar.
 R| Boneplate ¦ Osso Laminado | Ossified Plate: ghouls, hulks, knights ¦ Placa Ossificada: carniçais, brutamontes, cavaleiros | Iron Nugget ¦ Pepita de Ferro | 17 | Full set: 15% less damage from the undead. ¦ Conjunto completo: 15% menos dano de mortos-vivos.
-R| Chitin ¦ Quitina | Fiend Chitin: spiders, scarabs, scorpions, crawlers ¦ Quitina Demoníaca: aranhas, escaravelhos, escorpiões, rastejantes | Slime Ball ¦ Bola de Gosma | 22 | Climbs one step; full set cures Poison. ¦ Sobe um degrau; conjunto completo cura Veneno.
+R| Chitin ¦ Quitina | Fiend Chitin: spiders, scarabs, scorpions, crawlers ¦ Quitina Demoníaca: aranhas, escaravelhos, escorpiões, rastejantes | Slime Ball ¦ Bola de Slime | 22 | Climbs one step; full set cures Poison. ¦ Sobe um degrau; conjunto completo cura Veneno.
 Bosses leave a guaranteed share of these materials: wolf and vampire elders leave hide and membrane, the Ossuary and Fiend lords plates and chitin, the Hollow Seraph and Nyx shrouds. ¦ Os chefes deixam uma parte garantida desses materiais: anciões lobos e vampiros deixam couro e membrana, os senhores do Ossuário e dos Demônios placas e quitina, o Serafim Oco e Nyx mortalhas.
 !tip Vanilla spiders, silverfish, phantoms and bats drop them too, at a lower rate, but only when a player lands the kill. ¦ Aranhas, traças-do-papel, fantasmas e morcegos vanilla também os soltam, em menor taxa, mas só quando um jogador dá o golpe final.
 items: werewolf_hide bat_membrane wraith_shroud ossified_plate fiend_chitin
@@ -66,12 +66,12 @@ recipe: chitin_chestplate 1
 @page gear_metals | cat=gear | icon=frostgold_ingot | see=gear_tools,ores_overview,ores_realms
 title: Ingots, Nuggets and Blocks ¦ Lingotes, pepitas e blocos
 summary: Spirit iron and frostgold, plus the nuggets and blocks that were missing. ¦ Ferro-espírito e ouro-geada, mais as pepitas e blocos que faltavam.
-The two metals of the Threshold are now items of their own: Spirit Iron and Frostgold drop as raw lumps from their ores, smelt to ingots, break into nuggets and press into blocks (raw lumps have a block of their own too). Vermilion and Gehenite gained the nugget they lacked. ¦ Os dois metais do Limiar agora são itens próprios: Ferro-Espírito e Ouro-Geada caem como pedaços brutos dos minérios, fundem em lingotes, se dividem em pepitas e se prensam em blocos (os pedaços brutos também têm bloco). Vermelhão e Gehenita ganharam a pepita que faltava.
+The two metals of the Threshold are now items of their own: Spirit Iron and Frostgold drop as raw lumps from their ores, smelt to ingots, break into nuggets and press into blocks (raw lumps have a block of their own too). Vermilion and Gehenite gained the nugget they lacked. ¦ Os dois metais do Limiar agora são itens próprios: Ferro-espírito e Ouro-geada caem como pedaços brutos dos minérios, fundem em lingotes, se dividem em pepitas e se prensam em blocos (os pedaços brutos também têm bloco). Vermelhão e Gehenita ganharam a pepita que faltava.
 Spirit iron and frostgold ingots can be smelted again into plain iron and gold ingots, so a trip to the Threshold still supplies every vanilla recipe. Silver, frostgold, spirit iron, vermilion and moonsteel tools and armour melt down to nuggets, sunstone ones to shards. ¦ Lingotes de ferro-espírito e ouro-geada podem ser fundidos de novo em lingotes de ferro e ouro comuns, então uma viagem ao Limiar ainda abastece toda receita vanilla. Ferramentas e armaduras de prata, ouro-geada, ferro-espírito e vermelhão derretem em pepitas.
 T| Item ¦ Item | Comes from ¦ Vem de
-R| Raw Spirit Iron ¦ Ferro-Espírito Bruto | Spirit Iron Ore ¦ Minério de Ferro-Espírito
-R| Raw Frostgold ¦ Ouro-Geada Bruto | Frostgold Ore ¦ Minério de Ouro-Geada
-R| Spirit Iron Ingot, Frostgold Ingot ¦ Lingote de Ferro-Espírito, de Ouro-Geada | Smelting the raw lump or the ore ¦ Fundir o pedaço bruto ou o minério
+R| Raw Spirit Iron ¦ Ferro-espírito Bruto | Spirit Iron Ore ¦ Minério de Ferro-espírito
+R| Raw Frostgold ¦ Ouro-geada Bruto | Frostgold Ore ¦ Minério de Ouro-geada
+R| Spirit Iron Ingot, Frostgold Ingot ¦ Lingote de Ferro-espírito, de Ouro-geada | Smelting the raw lump or the ore ¦ Fundir o pedaço bruto ou o minério
 R| Nuggets ¦ Pepitas | One ingot makes nine; nine make an ingot ¦ Um lingote faz nove; nove fazem um lingote
 R| Blocks ¦ Blocos | Nine ingots, or nine raw lumps ¦ Nove lingotes, ou nove pedaços brutos
 R| Sunstone Shard ¦ Fragmento de Pedra-solar | One Sunstone breaks into four; four make a Sunstone; melted sunstone tools and armour give shards ¦ Uma Pedra-solar se parte em quatro; quatro formam uma Pedra-solar; ferramentas e armaduras de pedra-solar derretidas dão fragmentos
@@ -84,13 +84,13 @@ recipe: frostgold_nugget 1
 
 @page gear_crafts | cat=gear | icon=moonsilver_ingot | see=gear_metals,gear_mob_armor,gear_tools
 title: Alloys, Tonics and Metalwork ¦ Ligas, tônicos e metalurgia
-summary: Silver dust, two alloys, shears, six tonics brewed from monster drops and twelve metal blocks. ¦ Pó de prata, duas ligas, tesouras, seis tônicos feitos de drops de monstros e doze blocos de metal.
+summary: Silver dust, two alloys, shears, six tonics brewed from monster drops and twelve metal blocks. ¦ Pó de prata, duas ligas, tesouras, seis tônicos feitos de materiais de monstros e doze blocos de metal.
 Beyond tools and armour, the road's metals and the monsters' leavings can be worked into smaller things. Everything here is crafted on a crafting table; nothing needs a brewing stand. ¦ Além de ferramentas e armaduras, os metais da estrada e o que os monstros deixam podem virar coisas menores. Tudo aqui é feito na mesa de trabalho; nada precisa de suporte de poções.
 # Alloys and dust ¦ Ligas e pó
 T| Item ¦ Item | Recipe ¦ Receita | Use ¦ Uso
 R| Silver Dust ¦ Pó de Prata | One Silver Ingot makes two ¦ Um Lingote de Prata faz dois | Moonsilver, and the old silver bombs ¦ Prata-lunar e as velhas bombas de prata
 R| Moonsilver Ingot ¦ Lingote de Prata-lunar | Moonsteel, Silver Ingot and Silver Dust make two ¦ Aço-lunar, Lingote de Prata e Pó de Prata fazem dois | Moonsilver shears; the pale alloy of the night ¦ Tesoura de prata-lunar; a liga pálida da noite
-R| Dawngold Ingot ¦ Lingote de Ouro-alvorada | Two Frostgold Ingots and two Sunstone Shards make two ¦ Dois Lingotes de Ouro-Geada e dois Fragmentos de Pedra-solar fazem dois | The Sunlit Tonic; the warm alloy of the day ¦ O Tônico Solar; a liga quente do dia
+R| Dawngold Ingot ¦ Lingote de Ouro-alvorada | Two Frostgold Ingots and two Sunstone Shards make two ¦ Dois Lingotes de Ouro-geada e dois Fragmentos de Pedra-solar fazem dois | The Sunlit Tonic; the warm alloy of the day ¦ O Tônico Solar; a liga quente do dia
 R| Silver Shears ¦ Tesoura de Prata | Two Silver Ingots ¦ Dois Lingotes de Prata | Shears with 260 uses ¦ Tesoura com 260 usos
 R| Moonsilver Shears ¦ Tesoura de Prata-lunar | Two Moonsilver Ingots ¦ Dois Lingotes de Prata-lunar | Shears with 700 uses ¦ Tesoura com 700 usos
 # Tonics ¦ Tônicos
@@ -98,8 +98,8 @@ Each tonic is a glass bottle and two ingredients, and gives back the bottle when
 T| Tonic ¦ Tônico | Ingredients ¦ Ingredientes | Effect ¦ Efeito
 R| Fleetfoot Tonic ¦ Tônico do Pé Ligeiro | Werewolf Hide, Sugar ¦ Couro de Lobisomem, Açúcar | Speed I, 90 seconds ¦ Velocidade I, 90 segundos
 R| Nightsight Tonic ¦ Tônico da Visão Noturna | Bat Membrane, Golden Carrot ¦ Membrana de Morcego, Cenoura Dourada | Night Vision, 3 minutes ¦ Visão Noturna, 3 minutos
-R| Wraith Draught ¦ Poção do Espectro | Wraith Shroud, Ectoplasm ¦ Mortalha de Espectro, Ectoplasma | Slow Falling, 60 seconds ¦ Queda Lenta, 60 segundos
-R| Bonebinder Salve ¦ Unguento Osso-firme | Ossified Plate, Slime Ball ¦ Placa Ossificada, Bola de Gosma | Resistance I, 45 seconds ¦ Resistência I, 45 segundos
+R| Wraith Draught ¦ Beberagem do Espectro | Wraith Shroud, Ectoplasm ¦ Mortalha de Espectro, Ectoplasma | Slow Falling, 60 seconds ¦ Queda Lenta, 60 segundos
+R| Bonebinder Salve ¦ Unguento Osso-firme | Ossified Plate, Slime Ball ¦ Placa Ossificada, Bola de Slime | Resistance I, 45 seconds ¦ Resistência I, 45 segundos
 R| Carapace Elixir ¦ Elixir da Carapaça | Fiend Chitin, Redstone ¦ Quitina Demoníaca, Redstone | Haste I, 60 seconds ¦ Pressa I, 60 segundos
 R| Sunlit Tonic ¦ Tônico Solar | Sunstone Shard, Dawngold Ingot ¦ Fragmento de Pedra-solar, Lingote de Ouro-alvorada | Fire Resistance, 2 minutes ¦ Resistência ao Fogo, 2 minutos
 # Metal and monster blocks ¦ Blocos de metal e de monstro
@@ -108,8 +108,8 @@ T| Block ¦ Bloco | Made from ¦ Feito de
 R| Silver Plating ¦ Placa de Prata | Silver Ingots ¦ Lingotes de Prata
 R| Moonsteel Tiles, Chiselled Moonsteel ¦ Ladrilhos de Aço-lunar, Aço-lunar Cinzelado | Moonsteel; two tiles ¦ Aço-lunar; dois ladrilhos
 R| Sunstone Bricks, Chiselled Sunstone ¦ Tijolos de Pedra-solar, Pedra-solar Cinzelada | Sunstone Shards; two bricks ¦ Fragmentos de Pedra-solar; dois tijolos
-R| Frostgold Plating ¦ Placa de Ouro-Geada | Frostgold Ingots ¦ Lingotes de Ouro-Geada
-R| Spirit Iron Lattice ¦ Treliça de Ferro-Espírito | Spirit Iron Ingots in a ring ¦ Lingotes de Ferro-Espírito em losango
+R| Frostgold Plating ¦ Placa de Ouro-geada | Frostgold Ingots ¦ Lingotes de Ouro-geada
+R| Spirit Iron Lattice ¦ Treliça de Ferro-espírito | Spirit Iron Ingots in a ring ¦ Lingotes de Ferro-espírito em losango
 R| Vermilion Tiles ¦ Ladrilhos de Vermelhão | Vermilion Ingots ¦ Lingotes de Vermelhão
 R| Gehenite Bricks ¦ Tijolos de Gehenita | Gehenite Ingots ¦ Lingotes de Gehenita
 R| Bone Plating ¦ Placa de Osso | Ossified Plates ¦ Placas Ossificadas

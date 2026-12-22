@@ -3,6 +3,7 @@
 Source of truth is English (`en_us.json`, extracted from the Java sources by `tools/i18n.py`). Every other lang file
 follows the decisions below. Check a language with `python tools/i18n_check.py --lang pt_br` (see [TOOLS](TOOLS.md)).
 When you add a term, add it here first, then translate. Brazilian Portuguese is the reference language.
+The Brazilian Portuguese decisions of 21/12/2026 (one name per concept, genders, contractions, what `tools/ptbr_lint.py` enforces) are in [PTBR_GLOSSARY.md](PTBR_GLOSSARY.md).
 
 ## Brazilian Portuguese (pt_br): voice and rules
 
@@ -17,7 +18,7 @@ When you add a term, add it here first, then translate. Brazilian Portuguese is 
   `Ardosiabissal` (deepslate; spelled as in vanilla), `Pedra-Negra` (blackstone), `Obsidiana`, `Basalto`, `Barro` (mud), `Musgo`, `Gelo`, `Neve`.
   Dimensions: `Superfície` (Overworld, as vanilla), `Nether`, `O End`. Mobs: `Esqueleto`, `Zumbi`, `Aldeão`, `Lobo`, `Morcego`, `Saqueador`, `Devastador` (ravager), `Golem`.
 - Capitalisation: names (blocks, items, entities, arts, bloodlines, titles, tabs) use Title Case with lowercase `de da do dos das e com em a o`.
-  Descriptions, tooltips and subtitles use sentence case. Biome and effect names follow vanilla: biomes sentence case, effects Title Case.
+  Descriptions, tooltips and subtitles use sentence case. Effect names follow vanilla (Title Case); vanilla biomes keep vanilla's sentence case, while Noctis biomes are place names in Title Case (21/12/2026, [PTBR_GLOSSARY](PTBR_GLOSSARY.md)).
 - Gender and agreement are always checked: `Escadas de Tijolos Strigoi`, `Laje de Tijolos Strigoi`, `Lustre Grandioso de Vesper`.
 - Proper names that are the mod's identity stay untranslated (below). The generic words around them are translated:
   `Strigoi Brick Stairs` becomes `Escadas de Tijolos Strigoi`; `Oath of the Arcanum` becomes `Juramento do Arcanum`.

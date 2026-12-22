@@ -40,7 +40,7 @@ TONES = {'rumour': {
         ('They go over the wall by night, the mortal ones. May whoever opens the way sleep well and be hard to find.', 'Saem pelo muro de noite, os mortais. Que quem abre o caminho durma bem e seja difícil de achar.'),
     ],
     'pale_deserters': [
-        ('A coach with no crest leaves the Ivory Wastes at the dark of the moon. It goes out heavy and comes back light.', 'Uma carruagem sem brasão deixa os Ermos de marfim na lua nova. Sai pesada e volta leve.'),
+        ('A coach with no crest leaves the Ivory Wastes at the dark of the moon. It goes out heavy and comes back light.', 'Uma carruagem sem brasão deixa os Ermos de Marfim na lua nova. Sai pesada e volta leve.'),
         ('Vael lost a cupbearer of two centuries. They searched the crypts. They did not think to search the roads.', 'Vael perdeu um copeiro de dois séculos. Revistaram as criptas. Não lhes ocorreu revistar as estradas.'),
         ('Even the Pale get homesick for somewhere they have never been.', 'Até os Pálidos sentem saudade de um lugar onde nunca estiveram.'),
         ('There is a merchant who sells mirrors and buys silence. Some of his mirror crates have air holes.', 'Há um mercador que vende espelhos e compra silêncio. Alguns caixotes de espelho dele têm furos para respirar.'),
@@ -65,7 +65,7 @@ TONES = {'rumour': {
     ],
     'cinder_pyres': [
         ('The chandler\'s boy buys pitch by the barrel. No house needs that many candles.', 'O rapaz da cerearia compra piche aos barris. Casa nenhuma precisa de tanta vela.'),
-        ('When the wind comes off the Ember Fen on rite nights, the wives bring the washing in.', 'Quando o vento vem do Brejo ardente em noite de rito, as mulheres recolhem a roupa do varal.'),
+        ('When the wind comes off the Ember Fen on rite nights, the wives bring the washing in.', 'Quando o vento vem do Brejo Ardente em noite de rito, as mulheres recolhem a roupa do varal.'),
         ('I have smelled a forge all my life. A forge does not smell of hair.', 'Cheirei forja a vida inteira. Forja não cheira a cabelo.'),
         ('They call it an offering. The offered were not consulted.', 'Chamam de oferenda. Os oferecidos não foram consultados.'),
     ],
@@ -85,7 +85,7 @@ TONES = {'rumour': {
         ('The herbalist bars her door on the outside now. She pays a boy to lift the bar at dawn.', 'A herbalista agora tranca a porta por fora. Paga um menino para erguer a tranca ao amanhecer.'),
         ('Claw marks on the inside of the drying shed. Fresh ones, every month.', 'Marcas de garra por dentro do secadouro. Novas, todo mês.'),
         ('She used to sing over the kettle. Now she stops in the middle of a word and listens to something.', 'Ela cantava por cima da chaleira. Agora para no meio de uma palavra e escuta alguma coisa.'),
-        ('When a healer starts buying her own cure in bulk, pray for the healer.', 'Quando a curandeira começa a comprar o próprio remédio aos fardos, reze pela curandeira.'),
+        ('When a healer starts buying her own cure in bulk, pray for the healer.', 'Quando a curandeira começa a comprar o próprio remédio por atacado, reze pela curandeira.'),
     ],
     'skarn_king_lie': [
         ('The ice king is coming back, Skarn says. Skarn has been saying it for nineteen winters.', 'O rei do gelo vai voltar, diz o Skarn. O Skarn diz isso há dezenove invernos.'),
