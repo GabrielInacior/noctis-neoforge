@@ -27,6 +27,19 @@
     {
      "go": "come",
      "text": "noctis.dlg.hesper_pre.start.o3"
+    },
+    {
+     "do": [
+      "conscience:-1"
+     ],
+     "go": "quick",
+     "if": [
+      "art:rejuvenate"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hesper_pre.start.o4",
+     "weight": "major",
+     "why": "noctis.dlg.hesper_pre.start.o4.why"
     }
    ]
   },

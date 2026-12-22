@@ -1271,3 +1271,7 @@ Design in [GEAR.md](GEAR.md) section 3.1. `python tools/tex_armor_gear.py` write
 - `python tools/tex_gear3.py` writes the waterskin states, the Farglass and template icons, seven trophy sheets, `textures/misc/moon_lens.png` and the trim patterns (64x32, eight greys of the vanilla palette). `python tools/tex_gear2.py` also writes the two cape textures (`textures/entity/cape/`), the shoulder-only worn layers and the redrawn whetstone, rope and hidewright icons.
 - Order after a change to `GearCraft.java`: `i18n.py`, `i18n_gear3_pt.py`, `gear3.py`, `guide_build.py`; check with `gear_check.py` (round three), `guide_check.py`, `i18n_check.py`. Look: `-PnoctisPreview -PnoctisShowcase=plaingear3` (capes on stands and on a walking player, trophies on a floor and on a wall, trimmed stands).
 
+
+## Story third round
+
+`tools/echo_data.py` (remarks and regard of past choices) is compiled by `story_build.py`. After editing Java strings of `Guidance`, `Prologue` or `Trials`: `python tools/i18n.py`, then `python tools/i18n_story3_pt.py`. Capture of the first night: `-PnoctisPreview -PnoctisShowcase=prologue` (`PrologueShowcase.java`, never in the JAR).

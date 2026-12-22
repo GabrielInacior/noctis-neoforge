@@ -96,7 +96,7 @@ SCENES.append(S('maren_audience', 'maren', {
     ]),
     'lesson': N(t("Straighten your back. Old blood answers to posture before it answers to thirst, and it will not rise for anyone who stands as if asking pardon. There; you felt that, and Vesper will collect for it in due course.",
                   "Endireite as costas. Sangue antigo atende à postura antes de atender à sede, e não se levanta por quem fica de pé como se pedisse perdão. Pronto; você sentiu, e Vesper vai cobrar por isso no devido tempo."), [
-        O(t("Thank you, Countess.", "Obrigado, Condessa."), 'end', do=['teach:noble_blood', 'esteem:vesper:-5']),
+        O(t("Thank you, Countess.", "Agradeço, Condessa."), 'end', do=['teach:noble_blood', 'esteem:vesper:-5']),
         O(t("What does Vesper collect?", "E o que Vesper cobra?"), 'debt'),
     ]),
     'debt': N(t("The Prince holds the city and I hold the Prince, much as one holds a candle: upright, and some distance from the face. A house is a long chain of people who were spared on a condition. My condition for you is simple, namely that on the night I ask for a name you will bring me the person attached to it, and you will not ask what they did.",
@@ -124,7 +124,7 @@ SCENES.append(S('maren_audience', 'maren', {
     'dominated': N(t("I felt it arrive, like a child's hand on the latch of a cathedral. It was nicely done and I shall tell no one, which means you now owe me for my silence as well. Go home before I become fond of you.",
                      "Eu senti chegar, como a mão de uma criança no trinco de uma catedral. Foi bem feito e não contarei a ninguém, o que significa que agora você também me deve o meu silêncio. Vá para casa antes que eu me afeiçoe."), end=True),
     'insult': N(t("It is. You will find that immortality is made almost entirely of sad hobbies, and that the alternative is making other people into them. The footman will show you out by the longer corridor.",
-                  "É, sim. Você vai descobrir que a imortalidade é feita quase só de passatempos tristes, e que a alternativa é fazer das outras pessoas um deles. O lacaio vai conduzi-lo à saída pelo corredor mais comprido."), [
+                  "É, sim. Você vai descobrir que a imortalidade é feita quase só de passatempos tristes, e que a alternativa é fazer das outras pessoas um deles. O lacaio vai levar você até a saída pelo corredor mais comprido."), [
         O(t("Forgive me, Countess. I spoke cheaply.", "Perdoe-me, Condessa. Falei barato."), 'debt'),
         O(t("I know the way out.", "Conheço o caminho."), 'end', do=['esteem:vesper:-4', 'grudge:+4']),
     ]),
@@ -146,7 +146,7 @@ SCENES.append(S('maren_pre', 'maren', {
     'sworn': N(t("Of course you have come. Every face on that wall that I loved tried this once, it is how one knows the cast was accurate. I shall not hold it against you for more than a century.",
                  "É claro que veio. Todo rosto daquela parede que eu amei tentou isso uma vez; é assim que se sabe que o molde saiu fiel. Não vou guardar mágoa por mais de um século."), end=True),
     'kept': N(t("Ah. Now I shall have to try properly to kill you, because if I lose to someone with manners I will be unbearable about it in Gehena.",
-                "Ah. Agora terei de me esforçar de verdade para matá-lo, porque, se eu perder para alguém bem-educado, ficarei insuportável por causa disso em Gehena."), end=True),
+                "Ah. Agora terei de me esforçar de verdade para matar você, porque, se eu perder para alguém bem-educado, ficarei insuportável por causa disso em Gehena."), end=True),
     'scorn': N(t("How very kind, to tell me in advance what sort of person I am about to drink.",
                  "Quanta gentileza, avisar de antemão que tipo de pessoa eu estou prestes a beber."), end=True),
 }, tags=['faction:vesper', 'boss:maren', 'phase:pre', 'kind:boss', 'trigger:boss_pre', 'wired:seat']))
@@ -184,15 +184,33 @@ SCENES.append(S('maren_post', 'maren', {
 
 # The heist (docs/PLAN_NEMESIS_CORE.md, Phase 2): the Seat opened by the player's own Mole. She sleeps; the Tessera is in her hand.
 SCENES.append(S('maren_heist', 'maren', {
-    'start': N(t("She sleeps upright, as the old do, one hand open on the arm of the chair. In the palm lies a tile of dull red glass, and her lips are moving. \"Describe me,\" she says, to nobody. \"Describe me, and be kind about it.\" The chairs of her Court are empty, and your Prince's lamp is burning on the stair.",
-                 "Ela dorme sentada, como os velhos, com uma das mãos aberta no braço da cadeira. Na palma jaz uma pedra de vidro vermelho fosco, e os lábios dela se mexem. \"Descreva-me\", diz, para ninguém. \"Descreva-me, e com bondade.\" As cadeiras da Corte estão vazias, e o lampião do seu Príncipe arde na escada."), [
+    'start': N(t("She sleeps upright, as the old do, one hand open on the arm of the chair. In the palm lies a tile of dull red glass, and her lips are moving. Describe me, she says, to nobody. Describe me, and be kind about it. The chairs of her Court are empty, and your Prince's lamp is burning on the stair.",
+                 "Ela dorme sentada, como os velhos, com uma das mãos aberta no braço da cadeira. Na palma jaz uma pedra de vidro vermelho fosco, e os lábios dela se mexem. Descreva-me, diz, para ninguém. Descreva-me, e com bondade. As cadeiras da Corte estão vazias, e o lampião do seu Príncipe arde na escada."), [
         O(t("[Lift the Tessera from her hand.]", "[Tirar a Tessera da mão dela.]"), 'lifted', do=['heist'], weight='defining',
           confirm=t("She will wake in ninety seconds and hunt you for seven nights. Your Prince's Order is spent. This cannot be undone.",
-                    "Ela acordará em noventa segundos e vai caçá-lo por sete noites. A Ordem do seu Príncipe se gasta. Isso não pode ser desfeito.")),
+                    "Ela acordará em noventa segundos e vai caçar você por sete noites. A Ordem do seu Príncipe se gasta. Isso não pode ser desfeito.")),
         O(t("[Draw the shawl over her knees, and go.]", "[Cobrir os joelhos dela com o xale, e ir embora.]"), 'tucked', do=['esteem:vesper:+2', 'conscience:+1']),
     ]),
-    'lifted': N(t("The glass is warm, and lighter than glass should be. Somewhere under the floor a bell begins, very slowly, as if it had been waiting years to be rung. In her sleep the Countess closes her hand on nothing and says, quite clearly, \"There you are.\"",
-                  "O vidro está morno, e mais leve do que vidro deveria ser. Em algum lugar sob o chão um sino começa, muito devagar, como se esperasse anos para ser tocado. Dormindo, a Condessa fecha a mão sobre o nada e diz, com toda a clareza: \"Aí está você.\""), end=True),
+    'lifted': N(t("The glass is warm, and lighter than glass should be. Somewhere under the floor a bell begins, very slowly, as if it had been waiting years to be rung. In her sleep the Countess closes her hand on nothing and says, quite clearly, There you are.",
+                  "O vidro está morno, e mais leve do que vidro deveria ser. Em algum lugar sob o chão um sino começa, muito devagar, como se esperasse anos para ser tocado. Dormindo, a Condessa fecha a mão sobre o nada e diz, com toda a clareza: Aí está você."), end=True),
     'tucked': N(t("She smiles in her sleep, which the plaster faces on the wall behind her never do. Your Prince will say nothing of this. You will not be so lucky the next time the door stands open.",
                   "Ela sorri dormindo, coisa que os rostos de gesso na parede atrás dela nunca fazem. O seu Príncipe não dirá nada. Você não terá a mesma sorte na próxima vez que a porta estiver aberta."), end=True),
 }, tags=['char:maren', 'faction:vesper', 'arc:1', 'kind:elder', 'lore', 'trigger:talk', 'wired:seat']))
+
+
+# Gated choices: every scene shows at least one locked reply (docs/DIALOGUE.md). Appended, so option numbers above never move.
+from dialogue_lib import N as _N, O as _O, T as _T  # noqa: E402
+
+
+def _gate(sid, node, text, go, cond, why, do=(), weight='minor', reply=None, leave=None):
+    nodes = next(s for s in SCENES if s['id'] == sid)['nodes']
+    if leave:  # the node was an ending: it now waits for a last word
+        nodes[node]['end'] = False
+        nodes[node]['options'].append(_O(_T(leave), 'end'))
+    if reply:
+        nodes[go] = _N(_T(reply), end=True)
+    nodes[node]['options'].append(_O(_T(text), go, if_=[cond], do=list(do), weight=weight, show=True, why=_T(why)))
+
+
+_gate('maren_heist', 'start', ('[Hum in a borrowed voice until her lips rest, and go.]', '[Cantarolar com uma voz emprestada até os lábios dela sossegarem, e sair.]'),
+      'tucked', 'art:masquerade', ('[Masquerade] you have not learned it', '[Disfarce] você não aprendeu essa arte'), do=['esteem:vesper:+2', 'conscience:+1'])

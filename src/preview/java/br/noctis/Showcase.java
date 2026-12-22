@@ -106,6 +106,7 @@ final class Showcase {
     else if (mode.equals("soundcheck")) SoundShowcase.tick(mc, time);
     else if (mode.equals("dialogue")) DialogueShowcase.tick(mc, time);
     else if (mode.equals("story")) StoryShowcase.tick(mc, time);
+    else if (mode.equals("prologue")) PrologueShowcase.tick(mc, time);
     else if (mode.equals("elders")) ElderShowcase.tick(mc, time);
     else if (mode.equals("compact")) CompactShowcase.tick(mc, time);
     else if (mode.equals("seats")) SeatsShowcase.tick(mc, time);

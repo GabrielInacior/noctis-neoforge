@@ -45,7 +45,7 @@ SCENES.append(S('chv_1', 'lucan', {
                  "Você morreu numa quinta-feira, o que achei de bom tom. Sente-se devagar; na primeira hora o corpo discute com o novo inquilino."), [
         O(t("I did not ask for this.", "Eu não pedi isso."), 'unasked', do=['flag:chv_defiant_first']),
         O(t("What is that sound? It is coming from the walls.", "Que barulho é esse? Vem das paredes."), 'heart'),
-        O(t("Thank you. I was dying anyway.", "Obrigado. Eu já estava morrendo."), 'thanks', do=['flag:chv_grateful_first', 'conscience:+1']),
+        O(t("Thank you. I was dying anyway.", "Agradeço. Eu já estava morrendo."), 'thanks', do=['flag:chv_grateful_first', 'conscience:+1']),
         O(t("[Lilin] There is Blood on your words. You planned me for years.", "[Lilin] Há Sangue nas suas palavras. Você me planejou por anos."), 'planned',
           if_=['line:lilin'], show=True, why=t("[Lilin Coven] only the Coven hears intent in the blood", "[Sabá Lilin] só o Sabá ouve a intenção no sangue")),
     ]),
@@ -126,7 +126,7 @@ SCENES.append(S('chv_2', 'lucan', {
     'sea_end': N(t("Did she finish it? Never mind, I do not want to know; some thoughts belong to the person who had them.",
                    "Ela terminou o pensamento? Deixe, não quero saber; alguns pensamentos pertencem a quem os teve."), end=True),
     'refuse': N(t("Then Bishop it is. You will smell of hay and the court will call you the Equerry for a decade, or you may take my wrist, which is older and much less sentimental.",
-                  "Então fica o Bispo. Você vai cheirar a feno e a corte vai chamá-lo de Estribeiro por uma década, ou pode tomar o meu pulso, que é mais velho e bem menos sentimental."), [
+                  "Então fica o Bispo. Você vai cheirar a feno e a corte vai chamar você de Estribeiro por uma década, ou pode tomar o meu pulso, que é mais velho e bem menos sentimental."), [
         O(t("The horse.", "O cavalo."), 'horse', do=['flag:chv_fed_animal', 'conscience:-1', 'esteem:vesper:-2']),
         O(t("Your wrist.", "O seu pulso."), 'wrist', do=['flag:chv_fed_sire', 'esteem:+3'], weight='major'),
     ]),
@@ -177,7 +177,7 @@ SCENES.append(S('chv_3', 'seraphine', {
     'dominate': N(t("And she goes back to her brasses humming. You have committed a small murder of one Wednesday; I find that I approve of the scale.",
                     "E ela volta aos metais cantarolando. Você cometeu um pequeno assassinato de uma quarta-feira; descubro que aprovo a escala."), end=True),
     'lie': N(t("Dead. You say it very well; Lucan taught you the eyes. I will have the word on file, fledgling, so that it can hang you later.",
-               "Morta. Você diz muito bem; o olhar foi o Lucan que ensinou. Vou arquivar a palavra, neófito, para que ela possa enforcá-lo depois."), end=True),
+               "Morta. Você diz muito bem; o olhar foi o Lucan que ensinou. Vou arquivar a palavra, neófito, para que ela possa levar você à forca depois."), end=True),
 }, tags=['kind:chain', 'faction:vesper', 'char:seraphine', 'arc:3', 'needs:pact:vampire', 'needs:flag:seen_chv_2']))
 
 # ------------------------------------------------------------------ 4. the lamplighter
@@ -206,7 +206,7 @@ SCENES.append(S('chv_4', 'edmund', {
     'veil': N(t("All the lamps go out at once and he does not scream. After a while he says: you poor devil, you don't need me any more, do you, you can see without them.",
                 "Todos os lampiões se apagam de uma vez e ele não grita. Depois de um tempo diz: coitado de você, nem precisa mais de mim, não é, enxerga sem eles."), end=True, speaker='narrator'),
     'hidden': N(t("Sundays, then. I'll bring the pipe and you bring the four shillings, and if anybody asks, you are my cousin from Hull who is shockingly pale.",
-                  "Domingos, então. Eu levo o cachimbo e você traz os quatro xelins, e se alguém perguntar, você é meu primo de Hull, escandalosamente pálido."), end=True),
+                  "Domingos, então. Eu levo o cachimbo e você traz os quatro xelins, e se alguém perguntar, você é da família, de Hull, com uma palidez escandalosa."), end=True),
     'freed': N(t("He weighs the purse in one hand and your face in the other, so to speak. Is it bad, he asks, whatever you are keeping me out of?",
                  "Ele pesa a bolsa numa mão e a sua cara na outra, por assim dizer. É ruim, pergunta, isso de que você está me tirando?"), [
         O(t("Worse. Go tonight.", "Pior. Vá hoje."), 'freed_go', do=['flag:chv_edmund_freed', 'conscience:-1', 'ripple:5d:set_chv_edmund_letter'], weight='major'),
@@ -240,7 +240,7 @@ SCENES.append(S('chv_4b', 'lucan', {
     ]),
     'caught': N(t("Twice. The second time for the spelling. He says he is not angry with you, which is a dreadful thing to do to a person, and I thought you should be warned before you opened it.",
                   "Duas vezes. A segunda pela ortografia. Ele diz que não está com raiva de você, que é uma coisa horrível de se fazer com alguém, e achei que devia avisar antes de você abrir."), [
-        O(t("Then let me read it alone.", "Então me deixe ler sozinho."), 'read', do=['esteem:+1']),
+        O(t("Then let me read it alone.", "Então me deixe ler a sós."), 'read', do=['esteem:+1']),
     ]),
     'read': N(t("It is four lines. It says that the sea is loud, that a doctor has lied to him cheerfully, that he has thought about what you did at lamp eighty every night, and then: was it to keep me safe, yes or no.",
                 "São quatro linhas. Dizem que o mar é barulhento, que um médico mentiu para ele com alegria, que ele pensa todas as noites no que você fez no octogésimo lampião, e então: foi para me proteger, sim ou não."), [

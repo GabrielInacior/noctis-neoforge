@@ -63,6 +63,21 @@
     {
      "go": "ask",
      "text": "noctis.dlg.w_trial_limiar.start.o3"
+    },
+    {
+     "do": [
+      "flag:w_enough_limiar",
+      "flag:w_shard_limiar",
+      "conscience:-2"
+     ],
+     "go": "enough",
+     "if": [
+      "line:moonhowl"
+     ],
+     "show": true,
+     "text": "noctis.dlg.w_trial_limiar.start.o4",
+     "weight": "major",
+     "why": "noctis.dlg.w_trial_limiar.start.o4.why"
     }
    ],
    "speaker": "narrator"

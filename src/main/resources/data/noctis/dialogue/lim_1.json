@@ -1,0 +1,58 @@
+{
+ "id": "lim_1",
+ "nodes": {
+  "pay": {
+   "end": true,
+   "line": "noctis.dlg.lim_1.pay"
+  },
+  "start": {
+   "line": "noctis.dlg.lim_1.start",
+   "options": [
+    {
+     "do": [
+      "flag:lim_asked",
+      "conscience:-1"
+     ],
+     "go": "yes",
+     "text": "noctis.dlg.lim_1.start.o1"
+    },
+    {
+     "do": [
+      "flag:lim_asked"
+     ],
+     "go": "pay",
+     "text": "noctis.dlg.lim_1.start.o2"
+    },
+    {
+     "do": [
+      "flag:lim_asked",
+      "conscience:-1"
+     ],
+     "go": "yes",
+     "if": [
+      "item:minecraft:amethyst_shard*4"
+     ],
+     "show": true,
+     "text": "noctis.dlg.lim_1.start.o3",
+     "why": "noctis.dlg.lim_1.start.o3.why"
+    }
+   ]
+  },
+  "yes": {
+   "end": true,
+   "line": "noctis.dlg.lim_1.yes"
+  }
+ },
+ "speaker": "ferryman",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "where:realm:limiar",
+  "thread:last_crossing",
+  "char:ferryman",
+  "arc:1",
+  "needs:flag:w_shard_limiar",
+  "needs:!flag:lim_asked"
+ ]
+}

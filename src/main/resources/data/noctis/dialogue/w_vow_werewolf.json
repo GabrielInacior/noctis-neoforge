@@ -1,6 +1,10 @@
 {
  "id": "w_vow_werewolf",
  "nodes": {
+  "answer": {
+   "end": true,
+   "line": "noctis.dlg.w_vow_werewolf.answer"
+  },
   "endure": {
    "end": true,
    "line": "noctis.dlg.w_vow_werewolf.endure"
@@ -10,8 +14,22 @@
    "line": "noctis.dlg.w_vow_werewolf.forget"
   },
   "later": {
-   "end": true,
-   "line": "noctis.dlg.w_vow_werewolf.later"
+   "line": "noctis.dlg.w_vow_werewolf.later",
+   "options": [
+    {
+     "go": "end",
+     "text": "noctis.dlg.w_vow_werewolf.later.o1"
+    },
+    {
+     "go": "answer",
+     "if": [
+      "level>=20"
+     ],
+     "show": true,
+     "text": "noctis.dlg.w_vow_werewolf.later.o2",
+     "why": "noctis.dlg.w_vow_werewolf.later.o2.why"
+    }
+   ]
   },
   "remember": {
    "end": true,

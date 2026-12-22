@@ -89,8 +89,16 @@
    "line": "noctis.dlg.masquerade_witness.threat"
   }
  },
- "speaker": "npc",
+ "speaker": "well_witness",
  "tags": [
-  "masquerade"
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "masquerade",
+  "char:well_witness",
+  "faction:vesper",
+  "where:town",
+  "needs:pact:vampire",
+  "needs:level>=4"
  ]
 }

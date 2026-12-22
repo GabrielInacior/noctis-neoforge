@@ -54,9 +54,9 @@ SCENES += elder('maren', 'vesper', dict(
            "Espero que sim; dei muito duro por isso. Acredite em tudo e depois repare que eu sou a única aqui que não negou nada. É o mais perto de uma carta de recomendação que a nossa gente tem a oferecer."),
     back_sworn=("A second look and then a yes. Those are the good marriages. Come into the house.",
                 "Um segundo olhar e depois um sim. São esses os bons casamentos. Entre na casa."),
-    q_leave=("I am still not ready.", "Ainda não estou pronto."),
+    q_leave=("I am still not ready.", "Ainda não é a hora."),
     left=("Then go on being unready, elegantly. The door is behind you and my opinion is in front of you.",
-          "Então continue não estando pronto, com elegância. A porta está atrás de você e a minha opinião, à sua frente."),
+          "Então deixe a hora não chegar, com elegância. A porta está atrás de você e a minha opinião, à sua frente."),
     own=("My own blood, come to look at the portrait. You hold yourself differently. Tell me nothing flattering for one full minute, and then tell me what you came for.",
          "O meu próprio sangue, vindo olhar o retrato. Você se porta de outro jeito. Não me diga nada lisonjeiro por um minuto inteiro e depois me diga a que veio."),
     q_task=("What does the house want of me now?", "O que a casa quer de mim agora?"),
@@ -85,16 +85,16 @@ SCENES += elder('rada', 'strigoi', dict(
     costs=("You will never be beautiful about it. The Vesper girls bleed a man on a sofa and he writes them a poem. You will do it in a ditch and he will scream. You will smell of cellar. In a fair fight at noon in a clean field you are nobody, so learn never once to be in one.",
            "Você nunca vai fazer isso bonito. As moças de Vesper sangram um homem no sofá e ele escreve um poema. Você vai fazer numa vala e ele vai gritar. Vai cheirar a porão. Numa luta justa, ao meio-dia, em campo limpo, você não é ninguém, então aprende a nunca estar em uma."),
     q_wants=("Everyone here wants something. What do you want?", "Todo mundo aqui quer alguma coisa. A senhora quer o quê?"),
-    wants=("I lived three hundred years under the floor of my own house. I heard my son's sons born, married, laid out. I never touched one. So every child of mine keeps one house of living people. You do not eat there. You kill what comes for them. They never know your name. That is the whole rent.",
-           "Morei trezentos anos debaixo do assoalho da minha própria casa. Ouvi os filhos do meu filho nascerem, casarem, serem velados. Nunca toquei em nenhum. Então todo filho meu guarda uma casa de gente viva. Lá você não come. O que vier atrás deles, você mata. Eles nunca sabem o teu nome. O aluguel é esse, inteiro."),
+    wants=("Three hundred years I lived under my own floor, hearing my son's sons born, married, laid out, and I never touched one. So every child of mine keeps one house of living people. You do not eat there, and you kill what comes for them. They never know your name. That is the whole rent.",
+           "Morei trezentos anos debaixo do meu próprio assoalho, ouvindo os filhos do meu filho nascerem, casarem, serem velados, e nunca toquei em nenhum. Então todo filho meu guarda uma casa de gente viva. Lá você não come, e o que vier atrás deles, você mata. Eles nunca sabem o teu nome. O aluguel é esse, inteiro."),
     q_rivals=("And the other altars? Would you speak of them?", "E os outros altares? A senhora fala deles?"),
     rivals=("Would I speak of them, he asks an old woman. Which one, which one, I have been waiting all century.", "Se eu falo deles, pergunta para uma velha. Qual, qual, estou esperando o século inteiro."),
     q_r1=("House Vesper.", "A Casa Vesper."),
     r1=("Maren. A lovely girl. I knew her when she still picked her teeth. She collects faces because she is frightened nobody will remember hers. I could tell her it was a pug nose and a chipped tooth and she would weep for a week. I am saving it for when she is rude to me.",
         "Maren. Uma moça encantadora. Conheci quando ela ainda palitava os dentes. Junta rostos porque morre de medo de ninguém lembrar o dela. Eu podia contar que era um nariz arrebitado e um dente lascado, e ela chorava uma semana. Estou guardando para quando ela for malcriada comigo."),
     q_r2=("The Lilin.", "As Lilin."),
-    r2=("Naamah talks to the sun. Nine centuries, she is writing it a letter. I have buried four husbands, I can tell her how this ends: he does not answer. Good with a fever, though. If a child in your house burns up one winter, go and beg her. Bring your own cup.",
-        "Naamah conversa com o sol. Faz nove séculos que escreve uma carta para ele. Enterrei quatro maridos, posso contar como isso acaba: ele não responde. Mas é boa com febre. Se uma criança da tua casa estiver ardendo num inverno, vai lá e implora. Leva a tua própria caneca."),
+    r2=("Naamah talks to the sun; nine centuries, she is writing it a letter. I have buried four husbands, I can tell her how this ends: he does not answer. Good with a fever, though. If a child in your house burns up one winter, go and beg her, and bring your own cup.",
+        "Naamah conversa com o sol; faz nove séculos que escreve uma carta para ele. Enterrei quatro maridos, posso contar como isso acaba: ele não responde. Mas é boa com febre. Se uma criança da tua casa arder num inverno, vai lá implorar, e leva a tua caneca."),
     q_more=("Wait. There is more I want to ask.", "Espera. Ainda quero perguntar mais."),
     again=("Ask. A question is cheap, it is the only thing left at old prices.", "Pergunta. Pergunta é barata, é a única coisa que não subiu de preço."),
     q_decide=("I have heard enough, grandmother.", "Já ouvi o bastante, vó."),
@@ -251,8 +251,8 @@ SCENES += elder('steinar', 'draugr', dict(
     task=("Be the last thing standing in a bad place. Get the plate, get the weight, climb the Web where it thickens the bone. When living men put a village behind them and run, you stay in the road in front of it. Nobody will thank you. Keep a list of who did not.",
           "Seja a última coisa de pé num lugar ruim. Arrume a placa, arrume o peso, suba a Teia por onde ela engrossa o osso. Quando os vivos derem as costas a uma aldeia e correrem, você fica na estrada, na frente dela. Ninguém vai agradecer. Mantenha uma lista de quem não agradeceu."),
     q_secret=("Tell me the truth about the horse.", "Me conte a verdade sobre o cavalo."),
-    secret=("I gave it to him. It was no loan. His girl had the lung sickness and the healer was two valleys off. She died anyway and he could not look at me after, or at the horse. So I called it a debt. A man will come to your door about a debt. He will not come to be forgiven.",
-            "Eu dei o cavalo. Não era empréstimo. A menina dele estava com o mal do pulmão e a curandeira ficava a dois vales. Ela morreu do mesmo jeito e ele não conseguia mais me olhar, nem olhar o cavalo. Então chamei de dívida. Um homem bate à sua porta por uma dívida. Para ser perdoado, ele não bate."),
+    secret=("I gave it to him; it was no loan. His girl had the lung sickness, the healer was two valleys off, and she died anyway. After, he could not look at me, or at the horse. So I called it a debt. A man will come to your door about a debt, but not to be forgiven.",
+            "Eu dei o cavalo; não era empréstimo. A menina dele estava com o mal do pulmão, a curandeira ficava a dois vales, e ela morreu do mesmo jeito. Depois ele não conseguia olhar para mim, nem para o cavalo. Então chamei de dívida. Um homem bate à sua porta por uma dívida, mas não para ser perdoado."),
     q_a=("He would have come, Steinar. In time.", "Ele teria vindo, Steinar. Com o tempo."),
     a=("Then I gave him nine hundred years of it. We will see. Stand watch with me a while.",
        "Então eu dei a ele novecentos anos de prazo. Vamos ver. Fique de vigia comigo um pouco."),
@@ -261,3 +261,51 @@ SCENES += elder('steinar', 'draugr', dict(
     q_bye=("I will get back to the road.", "Vou voltar para a estrada."),
     bye=("Walk heavy.", "Pise firme."),
 ))
+
+
+# Gated choices: every scene shows at least one locked reply (docs/DIALOGUE.md). Appended, so option numbers above never move.
+from dialogue_lib import N as _N, O as _O, T as _T  # noqa: E402
+
+
+def _gate(sid, node, text, go, cond, why, do=(), weight='minor', reply=None, leave=None):
+    nodes = next(s for s in SCENES if s['id'] == sid)['nodes']
+    if leave:  # the node was an ending: it now waits for a last word
+        nodes[node]['end'] = False
+        nodes[node]['options'].append(_O(_T(leave), 'end'))
+    if reply:
+        nodes[go] = _N(_T(reply), end=True)
+    nodes[node]['options'].append(_O(_T(text), go, if_=[cond], do=list(do), weight=weight, show=True, why=_T(why)))
+
+
+_gate('oath_vesper_first', 'decide', ('I have owed people before. Name the price once more, slowly.', 'Já devi a muita gente. Diga o preço outra vez, devagar.'),
+      'costs', 'level>=10', ('[Blood Level 10] you have not lived enough of it', '[Nível de Sangue 10] ainda falta viver mais disso'))
+_gate('oath_vesper_return', 'plea', ("I have held other people's receipts. Yours would be safe.", 'Já guardei recibos alheios. O seu estaria em boas mãos.'),
+      'vouch', 'level>=16', ('[Blood Level 16] you have not lived enough of it', '[Nível de Sangue 16] ainda falta viver mais disso'),
+      reply=('Would it. That is either a promise or a threat, and I am delighted not to know which. The frame will wait for you.', 'Estaria. Isso é promessa ou ameaça, e adoro não saber qual. A moldura espera por você.'))
+_gate('oath_vesper_own', 'start', ('Watch my rapier, Countess, and tell me what you would have done.', 'Veja o meu florete, Condessa, e diga o que a senhora teria feito.'),
+      'craft', 'art:blood_rapier', ('[Blood Rapier] you have not learned it', '[Florete de Sangue] você não aprendeu essa arte'),
+      reply=('Lower the wrist. You fight as though you meant it, and nobody of quality should be seen meaning anything.', 'Abaixe o pulso. Você luta como quem leva a sério, e gente de qualidade não é vista levando nada a sério.'))
+_gate('oath_strigoi_first', 'decide', ('I have slept in worse than cellars. Say again what you ask.', 'Já dormi em lugar pior que porão. Repete o que a senhora pede.'),
+      'wants', 'level>=10', ('[Blood Level 10] you have not lived enough of it', '[Nível de Sangue 10] ainda falta viver mais disso'))
+_gate('oath_strigoi_return', 'plea', ('I know which house I would keep, grandmother.', 'Eu já sei que casa guardaria, vó.'),
+      'vouch', 'level>=16', ('[Blood Level 16] you have not lived enough of it', '[Nível de Sangue 16] ainda falta viver mais disso'),
+      reply=('Do you. Do not tell me the street, the walls listen. Go and look at their door latch, and then come and tell me you are ready.', 'Sabe. Não me diz a rua, parede escuta. Vai olhar a tranca da porta deles e depois vem dizer que está na hora.'))
+_gate('oath_strigoi_own', 'start', ('I have the rot cloud now. Where should I never let it out?', 'Agora tenho a nuvem pútrida. Onde nunca devo soltar?'),
+      'craft', 'art:rot_cloud', ('[Rot Cloud] you have not learned it', '[Nuvem Pútrida] você não aprendeu essa arte'),
+      reply=('In a kitchen, a well or a house with a cradle. Everywhere else, child, hold your own nose and enjoy yourself.', 'Em cozinha, em poço e em casa com berço. No resto, criança, tapa o próprio nariz e aproveita.'))
+_gate('oath_lilin_first', 'decide', ("I have read enough to follow you. State the sentence's trouble again.", 'Já li o bastante para acompanhar. Explique outra vez o problema da frase.'),
+      'wants', 'level>=10', ('[Blood Level 10] you have not lived enough of it', '[Nível de Sangue 10] ainda falta viver mais disso'))
+_gate('oath_lilin_return', 'plea', ('I kept the grammar of what you told me. May I bring it back whole?', 'Guardei a gramática do que a senhora disse. Posso trazer inteira?'),
+      'vouch', 'level>=16', ('[Blood Level 16] you have not lived enough of it', '[Nível de Sangue 16] ainda falta viver mais disso'),
+      reply=('Bring it back with your own verbs in it. I have had nine centuries of people returning my words to me unimproved.', 'Traga com os seus próprios verbos. Há nove séculos me devolvem as minhas palavras sem melhora nenhuma.'))
+_gate('oath_lilin_own', 'start', ('Read my ward, Mother. Is there an error in it?', 'Leia o meu resguardo, Mãe. Há algum erro nele?'),
+      'craft', 'art:sigil_ward', ('[Sigil Ward] you have not learned it', '[Resguardo do Sigilo] você não aprendeu essa arte'),
+      reply=('One. You have written keep out where you meant come no closer, and a clever thing will take the difference. Correct it tonight.', 'Um. Você escreveu não entre onde queria dizer não chegue perto, e uma coisa esperta aproveita a diferença. Corrija hoje.'))
+_gate('oath_draugr_first', 'decide', ('I have carried heavy things a long way. Tell me the weight again.', 'Já carreguei coisa pesada por muito chão. Diga o peso outra vez.'),
+      'costs', 'level>=10', ('[Blood Level 10] you have not lived enough of it', '[Nível de Sangue 10] ainda falta viver mais disso'))
+_gate('oath_draugr_return', 'plea', ('I do not let a thing go either. I will be back for this one.', 'Eu também não largo as coisas. Volto para buscar esta.'),
+      'vouch', 'level>=16', ('[Blood Level 16] you have not lived enough of it', '[Nível de Sangue 16] ainda falta viver mais disso'),
+      reply=('That is the first thing you have said that could be entered. I will leave the line open and the date blank.', 'É a primeira coisa sua que dá para registrar. Deixo a linha aberta e a data em branco.'))
+_gate('oath_draugr_own', 'start', ('I stood my ground with iron will. Does that go on your list?', 'Aguentei firme com vontade de ferro. Isso entra na sua lista?'),
+      'craft', 'art:iron_will', ('[Iron Will] you have not learned it', '[Vontade de Ferro] você não aprendeu essa arte'),
+      reply=('It goes on the list of who did not run. It is a short list, and I do not waste ink on praise. There.', 'Entra na lista de quem não correu. É uma lista curta, e não gasto tinta com elogio. Pronto.'))

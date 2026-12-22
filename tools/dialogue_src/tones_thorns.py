@@ -11,7 +11,7 @@ TONES = {
             ("Welcome to the Court, darling. The wine is young, the roses are older, and nobody here has ever been poisoned by accident.",
              "Bem-vindo à Corte, meu bem. O vinho é novo, as rosas são mais velhas, e ninguém aqui jamais foi envenenado por acaso."),
             ("Oh, how fresh you look. We shall have to do something about that before the season turns.",
-             "Ah, como você está viçoso. Teremos de dar um jeito nisso antes que a estação mude."),
+             "Ah, que viço o seu. Teremos de dar um jeito nisso antes que a estação mude."),
             ("Petals on the stair and a place laid at table. Do sit, {player}; the thorns are only for show tonight.",
              "Pétalas na escada e um lugar posto à mesa. Sente-se, {player}; os espinhos são só enfeite esta noite."),
             ("There you are. We were wilting for want of a new scandal to feed upon.",
@@ -155,7 +155,7 @@ TONES = {
             ("I have everything I want. It is a dull sensation, and I suggest you do not envy it.",
              "Tenho tudo o que quero. É uma sensação tediosa, e sugiro que você não a inveje."),
             ("No work. But sit, and let me look at you; that is a task that never tires me.",
-             "Sem trabalho. Mas sente-se e deixe-me olhá-lo; essa é uma tarefa que nunca me cansa."),
+             "Sem trabalho. Mas sente-se e deixe-me olhar para você; essa é uma tarefa que nunca me cansa."),
         ],
         'night': [
             ("Night is when the garden opens its mouth, darling. Come and be sung to.",

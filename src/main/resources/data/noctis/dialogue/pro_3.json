@@ -1,0 +1,84 @@
+{
+ "id": "pro_3",
+ "nodes": {
+  "blood": {
+   "end": true,
+   "line": "noctis.dlg.pro_3.blood"
+  },
+  "moon": {
+   "end": true,
+   "line": "noctis.dlg.pro_3.moon"
+  },
+  "none": {
+   "line": "noctis.dlg.pro_3.none",
+   "options": [
+    {
+     "go": "end",
+     "text": "noctis.dlg.pro_3.none.o1"
+    },
+    {
+     "go": "noted",
+     "if": [
+      "item:minecraft:book*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.pro_3.none.o2",
+     "why": "noctis.dlg.pro_3.none.o2.why"
+    }
+   ]
+  },
+  "noted": {
+   "end": true,
+   "line": "noctis.dlg.pro_3.noted"
+  },
+  "silver": {
+   "end": true,
+   "line": "noctis.dlg.pro_3.silver"
+  },
+  "start": {
+   "line": "noctis.dlg.pro_3.start",
+   "options": [
+    {
+     "confirm": "noctis.dlg.pro_3.start.o1.confirm",
+     "do": [
+      "give:noctis:calice*1",
+      "flag:prologue_vampire"
+     ],
+     "go": "blood",
+     "text": "noctis.dlg.pro_3.start.o1",
+     "weight": "defining"
+    },
+    {
+     "confirm": "noctis.dlg.pro_3.start.o2.confirm",
+     "do": [
+      "give:noctis:presa*1",
+      "flag:prologue_werewolf"
+     ],
+     "go": "moon",
+     "text": "noctis.dlg.pro_3.start.o2",
+     "weight": "defining"
+    },
+    {
+     "confirm": "noctis.dlg.pro_3.start.o3.confirm",
+     "do": [
+      "give:noctis:medalha*1",
+      "flag:prologue_hunter"
+     ],
+     "go": "silver",
+     "text": "noctis.dlg.pro_3.start.o3",
+     "weight": "defining"
+    },
+    {
+     "go": "none",
+     "text": "noctis.dlg.pro_3.start.o4"
+    }
+   ]
+  }
+ },
+ "speaker": "wenna",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:prologue"
+ ]
+}

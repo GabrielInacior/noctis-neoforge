@@ -29,7 +29,7 @@ RUMOURS = {'ottoline_bankrupt': ('House Vesper dines on tallow and pewter now; t
 
 SCENES.append(S('ottoline_1', 'ottoline', {
     'start': N(t("How very kind of you to come when you were not invited. It saves one the postage. Sit; the tea is for your comfort, as neither of us can drink it.",
-                 "Que gentileza a sua vir sem ser convidado. Poupa-se o selo da carta. Sente-se; o chá é para o seu conforto, já que nenhum de nós dois pode bebê-lo."), [
+                 "Que gentileza a sua vir sem convite. Poupa-se o selo da carta. Sente-se; o chá é para o seu conforto, já que nenhum de nós dois pode bebê-lo."), [
         O(t("Why am I here, Seneschal?", "Por que estou aqui, Senescal?"), 'purpose'),
         O(t("Your candles are tallow. A House like this burns beeswax.", "Suas velas são de sebo. Uma casa destas queima cera de abelha."), 'tallow', do=['flag:ottoline_noticed_tallow']),
         O(t("[Dominate] Tell me what you want from me.", "[Dominar] Diga-me o que quer de mim."), 'dominate', if_=['art:dominate'], show=True,

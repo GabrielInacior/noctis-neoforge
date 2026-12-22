@@ -45,6 +45,15 @@
     {
      "go": "later",
      "text": "noctis.dlg.vault_throne.start.o3"
+    },
+    {
+     "go": "ring",
+     "if": [
+      "level>=50"
+     ],
+     "show": true,
+     "text": "noctis.dlg.vault_throne.start.o4",
+     "why": "noctis.dlg.vault_throne.start.o4.why"
     }
    ],
    "speaker": "narrator"

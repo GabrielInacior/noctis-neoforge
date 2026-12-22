@@ -63,6 +63,21 @@
      "go": "enough",
      "text": "noctis.dlg.w_trial_over.start.o3",
      "weight": "major"
+    },
+    {
+     "do": [
+      "flag:w_enough_over",
+      "flag:w_shard_over",
+      "conscience:-2"
+     ],
+     "go": "enough",
+     "if": [
+      "conscience<=-2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.w_trial_over.start.o4",
+     "weight": "major",
+     "why": "noctis.dlg.w_trial_over.start.o4.why"
     }
    ],
    "speaker": "narrator"

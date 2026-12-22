@@ -29,7 +29,7 @@ RUMOURS = {
 
 SCENES.append(S('cecily_1', 'cecily', {
     'start': N(t('Sit, sit, you are pale in an interesting way. I keep a record of everyone who comes through this Hospice, and I write it in blood because ink can be argued with. Your arm, please.',
-                 'Sente, sente, você está pálido de um jeito interessante. Mantenho um registro de todos que passam por este Hospício, e escrevo em sangue porque com tinta dá para discutir. O braço, por favor.'), [
+                 'Sente, sente, você está com uma palidez interessante. Mantenho um registro de todos que passam por este Hospício, e escrevo em sangue porque com tinta dá para discutir. O braço, por favor.'), [
         O(t('Take what you need.', 'Tire o que precisar.'), 'sting', do=['flag:cecily_patient', 'esteem:+3']),
         O(t('What do you want with it?', 'Para que você quer?'), 'why'),
         O(t('[Vampire] You would not like what is in me.', '[Vampiro] Você não ia gostar do que há em mim.'), 'delight', if_=['pact:vampire'], show=True,

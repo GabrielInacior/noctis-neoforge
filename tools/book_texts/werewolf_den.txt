@@ -54,9 +54,9 @@ Ninguém come até que o último voto entre. Chegou tarde à Assembleia? Sente j
 
 Rancores vão para o fogo, não para a matilha. Queime o que não pode carregar.
 ---
-Vi um lobo alimentar o fogo com um inverno inteiro de ressentimento, uma palavra lenta por vez, e sair mais quente.
+Vi um lobo alimentar o fogo com um inverno inteiro de ressentimento, palavra por palavra, e sair mais quente.
 
-Mentir aqui é ser ouvido pela Assembleia. Não é magia. São quarenta ouvidos.
+Mentir aqui é mentir à Assembleia. Não é magia. São quarenta ouvidos.
 
 Marit não se ajoelhou. Você também não.
 ---
@@ -380,7 +380,7 @@ FARELO: os ratos sabem. Conte.
 
 ÁGUA. Ferva primeiro. É a única regra que escrevi em maiúsculas, uma vez, num ano ruim.
 ---
-CERVEJA. Só nas noites da Assembleia. Um barril de cerveja é erguido por dois e levado em procissão, e no caminho alguém sempre canta, e quando é posto no chão já foi aberto e alguém passa mal atrás da despensa.
+CERVEJA. Só nas noites da Assembleia. Um barril de cerveja é erguido por dois e levado em procissão, no caminho alguém sempre canta, no chão ele já chega aberto e alguém passa mal atrás da despensa.
 
 É assim que sabemos que a Assembleia vai bem.
 ---

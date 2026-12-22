@@ -30,6 +30,21 @@
     {
      "go": "why",
      "text": "noctis.dlg.hos_1.start.o3"
+    },
+    {
+     "do": [
+      "quest.start:defence",
+      "flag:hos_night_asked",
+      "esteem:dawn:+6"
+     ],
+     "go": "yes",
+     "if": [
+      "art:consecrate"
+     ],
+     "show": true,
+     "text": "noctis.dlg.hos_1.start.o4",
+     "weight": "major",
+     "why": "noctis.dlg.hos_1.start.o4.why"
     }
    ]
   },

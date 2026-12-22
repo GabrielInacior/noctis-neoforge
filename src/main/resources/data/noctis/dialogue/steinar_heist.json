@@ -40,6 +40,19 @@
      ],
      "go": "lamp",
      "text": "noctis.dlg.steinar_heist.start.o3"
+    },
+    {
+     "do": [
+      "esteem:cinder:+2",
+      "conscience:+1"
+     ],
+     "go": "lamp",
+     "if": [
+      "art:iron_will"
+     ],
+     "show": true,
+     "text": "noctis.dlg.steinar_heist.start.o4",
+     "why": "noctis.dlg.steinar_heist.start.o4.why"
     }
    ]
   }

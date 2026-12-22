@@ -1,0 +1,75 @@
+{
+ "id": "lim_3",
+ "nodes": {
+  "child": {
+   "end": true,
+   "line": "noctis.dlg.lim_3.child"
+  },
+  "drowner": {
+   "end": true,
+   "line": "noctis.dlg.lim_3.drowner"
+  },
+  "soldier": {
+   "end": true,
+   "line": "noctis.dlg.lim_3.soldier"
+  },
+  "start": {
+   "line": "noctis.dlg.lim_3.start",
+   "options": [
+    {
+     "do": [
+      "flag:lim_named",
+      "flag:lim_name_child",
+      "conscience:-2"
+     ],
+     "go": "child",
+     "text": "noctis.dlg.lim_3.start.o1"
+    },
+    {
+     "do": [
+      "flag:lim_named",
+      "flag:lim_name_soldier",
+      "realm:dawn:pale:+3"
+     ],
+     "go": "soldier",
+     "text": "noctis.dlg.lim_3.start.o2"
+    },
+    {
+     "do": [
+      "flag:lim_named",
+      "flag:lim_name_drowner",
+      "conscience:+2"
+     ],
+     "go": "drowner",
+     "text": "noctis.dlg.lim_3.start.o3"
+    },
+    {
+     "do": [
+      "flag:lim_named",
+      "flag:lim_name_child",
+      "conscience:-2"
+     ],
+     "go": "child",
+     "if": [
+      "conscience<=-3"
+     ],
+     "show": true,
+     "text": "noctis.dlg.lim_3.start.o4",
+     "why": "noctis.dlg.lim_3.start.o4.why"
+    }
+   ]
+  }
+ },
+ "speaker": "ferryman",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "where:realm:limiar",
+  "thread:last_crossing",
+  "char:ferryman",
+  "arc:4",
+  "needs:flag:won_lim_vigil",
+  "needs:!flag:lim_named"
+ ]
+}

@@ -17,7 +17,7 @@ TONES = {
             ("Mind the dawn on your way out. It is rude, and it is punctual.", "Cuidado com a aurora na saída. É indelicada e pontual."),
             ("Your absence will be noted. So, I assure you, was your presence.", "Sua ausência será notada. Assim foi, garanto, a sua presença."),
             ("Take the side stair. The front hall has company, and company has opinions.", "Use a escada lateral. O saguão tem visitas, e visitas têm opiniões."),
-            ("Give my regards to whoever is fool enough to receive you next.", "Meus cumprimentos a quem for tolo bastante para recebê-lo a seguir."),
+            ("Give my regards to whoever is fool enough to receive you next.", "Meus cumprimentos a quem for tolo bastante para lhe abrir a porta a seguir."),
         ],
         'town': [
             ("{place} keeps its hours and its secrets. Most of the secrets are mine.", "{place} tem seus horários e seus segredos. A maioria dos segredos é minha."),
@@ -33,7 +33,7 @@ TONES = {
             ("Walk softly, {player}. The house has long ears and short patience.", "Ande com cuidado, {player}. A casa tem ouvidos longos e paciência curta."),
             ("There is talk. There is always talk. Yours is the kind that ends with a knife.", "Há rumores. Sempre há. O seu é do tipo que termina em faca."),
             ("I would not stand there, {player}. Not for any reason of mine.", "Eu não ficaria aí, {player}. E não por motivo meu."),
-            ("You are tolerated. Let us not confuse that with welcome.", "Você é tolerado. Não confundamos isso com boas-vindas."),
+            ("You are tolerated. Let us not confuse that with welcome.", "Toleramos você. Não confundamos isso com boas-vindas."),
             ("Someone has been writing letters about you, in a very good hand. I thought you ought to know.", "Alguém tem escrito cartas sobre você, em excelente caligrafia. Achei que deveria saber."),
             ("A friendly word before an unfriendly one: your debts are being counted by people who count slowly and collect quickly.", "Uma palavra amiga antes de uma inimiga: suas dívidas estão sendo contadas por quem conta devagar e cobra depressa."),
         ],

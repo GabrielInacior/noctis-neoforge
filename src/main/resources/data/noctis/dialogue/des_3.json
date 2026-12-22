@@ -44,6 +44,20 @@
      ],
      "go": "defiant",
      "text": "noctis.dlg.des_3.start.o3"
+    },
+    {
+     "do": [
+      "esteem:dawn:-8",
+      "conscience:+1",
+      "flag:des_lied"
+     ],
+     "go": "defiant",
+     "if": [
+      "esteem>=25"
+     ],
+     "show": true,
+     "text": "noctis.dlg.des_3.start.o4",
+     "why": "noctis.dlg.des_3.start.o4.why"
     }
    ],
    "speaker": "wilf"

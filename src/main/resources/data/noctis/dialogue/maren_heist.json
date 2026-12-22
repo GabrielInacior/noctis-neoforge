@@ -24,6 +24,19 @@
      ],
      "go": "tucked",
      "text": "noctis.dlg.maren_heist.start.o2"
+    },
+    {
+     "do": [
+      "esteem:vesper:+2",
+      "conscience:+1"
+     ],
+     "go": "tucked",
+     "if": [
+      "art:masquerade"
+     ],
+     "show": true,
+     "text": "noctis.dlg.maren_heist.start.o3",
+     "why": "noctis.dlg.maren_heist.start.o3.why"
     }
    ]
   },
