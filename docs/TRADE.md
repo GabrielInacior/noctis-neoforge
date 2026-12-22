@@ -44,7 +44,7 @@ Lines carried by all five residents of a faction (the number counts different go
 | Penitent Order | seeds and gardens (merchant) | 8 | 2 | 25 | 7 | 9 | 5 | 3 | **95** | 13 |
 | Bjornheim Hold | building stone and timber (merchant) | 7 | 1 | 19 | 3 | 8 | 4 | 6 | 3 | **554** |
 
-**Who can actually buy.** A faction does not serve someone whose standing with it is below zero, and rivals of your pact start at -20. So a new vampire reaches furniture, brews, relics and ores, but building blocks, furs, provisions, seeds and plain arms belong to the other pacts until standing with them is raised (tribute, peace). This rule is older than the specialties; whether a specialist should serve outsiders at a markup is an open decision.
+**Who can buy.** A customer whose standing with a house is 0 or better is served by all five residents. Below that (rivals start at -20) only the specialist of the house (the resident named in the table) sells, at 25% more, the open goods only: nothing that takes standing, no lessons, orders, repairs or back room. At -50 or lower, or when the house hunts the customer, nobody sells. So every specialty can be reached by travelling, whatever pact was sworn. `TradeTest.outsiders` checks all nine houses.
 
 **Basics.** Every faction sells a few blocks, pieces and plants in its own style, cobble, planks, logs, glass, wheat seeds, oak saplings, bone meal, coal, iron and copper.
 

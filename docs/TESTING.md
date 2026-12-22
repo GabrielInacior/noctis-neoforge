@@ -89,6 +89,8 @@ Checked by the generator and `HallTest`: every altar, lectern and the return sto
 - **GameTest** (`TradeTest.departments`, `loops`, `acquire`): each house is first in its own trade; every rotating line comes round; the exploit search still finds nothing with blocks, ores and seeds on sale; coins paid in by bags, off hand, chest (shift-click, cursor, swap, drag), full bags and ground, never twice; hoppers and creative players are not credited.
 - [ ] Walk a town of each faction and check the specialist's counter; scroll and search a long shelf.
 - **GameTest** (`TradeTest.gates`): no shelf, the back room included, carries a boss, key or Gehenite item or an Eternal blade; no recipe from bought goods reaches one; Limiar and Nether goods open only after the visit (the visit is recorded through `Market.visit`, not by travelling).
+- **GameTest** (`TradeTest.outsiders`): for all nine houses a customer below standing is served by the specialist alone, with no orders, repair or back room, at least 8 open goods and no rank goods; at open enmity not at all.
+- [ ] As a rival, walk up to a specialist (and a noble specialist by sneaking) and buy; check the dialogue note and the price reason.
 - [ ] Cross to the Limiar and the Nether in play and check the locks open; the lock text on screen.
 - [ ] The inventory wallet with JEI, the recipe book and potion effects open, at GUI scales 1 to 4.
 - [ ] Is a mined ore worth the walk? Recipe ceilings now hold 251 sale values down.
