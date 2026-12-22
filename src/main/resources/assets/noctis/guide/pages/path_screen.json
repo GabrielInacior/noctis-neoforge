@@ -1,0 +1,86 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "The **Path** screen (key U, or the fifth tab of the menus) holds everything that makes two characters of the same level different once the Blood Web is mostly taken. Nothing in it replaces the Web: every number it gives is small, capped by a table, and the Power Level reads it like the rest."
+  },
+  {
+   "t": "h",
+   "text": "Renown"
+  },
+  {
+   "t": "p",
+   "text": "Renown is what the world gives for deeds: a boss felled for the first time, a Nemesis, an Elite, a flawless fight, every fifth Blood Level, a feat. You spend it on respecs, on changing a doctrine and on rebinding a glyph. The total you ever earned (never lowered by spending) sets your **rank**: Unknown, Whispered, Known, Feared, Legend, Mythic. Each rank gives a title in its own colour that shows before your name."
+  },
+  {
+   "t": "h",
+   "text": "Doctrines"
+  },
+  {
+   "t": "p",
+   "text": "Three tiers, each with three oaths, per pact. Every oath gives and takes, so none is the best for everyone: a vampire may become a glass blade, a patient scholar or a husk that does not die. The first choice of a tier is free; changing it later costs Renown."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Tier",
+    "Opens at Blood Level",
+    "Change costs (Renown)"
+   ],
+   "rows": [
+    [
+     "=I",
+     "=38",
+     "=40"
+    ],
+    [
+     "=II",
+     "=52",
+     "=90"
+    ],
+    [
+     "=III",
+     "=78",
+     "=160"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Glyphs"
+  },
+  {
+   "t": "p",
+   "text": "Each art grows by use, to mastery rank 5. Rank 2 opens a glyph slot, rank 5 a second. A glyph changes what the art does: pierce, arc, burst, embers, siphon, surge, quicken, focus, ward. Glyphs of the first kind need an attack art; the others fit anything. Changing a filled slot costs Renown."
+  },
+  {
+   "t": "h",
+   "text": "Resonance"
+  },
+  {
+   "t": "p",
+   "text": "The six spokes of the Web are also the six kinds of arts, Callings and worn sets. Two arts of one spoke in your five slots, a Calling of tier two or three, or two worn pieces of a plain set of that spoke each count a point. Two points of a spoke pay a small bonus, three more, four the most. Only your best two spokes pay."
+  },
+  {
+   "t": "h",
+   "text": "Feats and titles"
+  },
+  {
+   "t": "p",
+   "text": "Feats are goals with a number: kills, bosses, a boss or a Nemesis without taking a hit, crossing Gehena in one day, a Calamity Power Level, mastering arts. Each pays Renown; a few pay a point of the Blood Web (ten in all) and some give a title you can wear."
+  },
+  {
+   "t": "h",
+   "text": "Torment and Paragon"
+  },
+  {
+   "t": "p",
+   "text": "From Blood Level 55 you may choose a **Torment** tier, up to X. Each tier makes monsters 15% tougher, bosses 10% tougher and the blows you take 5% harder, and pays 15% more Renown and Paragon. A tier opens when you fell a boss or a Nemesis in the tier below, and every five levels lift the ceiling. In a group the world is as hard as the gentlest tier chosen near the fight. At Blood Level 100 all experience becomes **Paragon** ranks: each is a point for six tracks, ten ranks a track, each worth a little."
+  },
+  {
+   "t": "callout",
+   "kind": "lore",
+   "text": "Milestones: every tenth Blood Level and every Power Level tier plays a short cue and writes in chat what grew: Power Level, health, damage a hit, speed."
+  }
+ ]
+}

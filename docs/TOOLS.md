@@ -1,5 +1,13 @@
 # Build and art tools
 
+## Progression layer (22/12/2026, branch wt/rpg2)
+
+- `python tools/prog_data.py` writes `src/main/resources/data/noctis/progression/{doctrines,glyphs,feats,meta}.json` and the 158 `noctis.prog.*` lines of en_us and pt_br from one table (`--check` validates counts and the Web point cap). Edit the numbers there, never in the JSON.
+- `python tools/prog_pt.py` writes the pt_br lines of the Path screen and its messages (the English text is the key, as in `atlas_pt.py`) and the Controls entry in all nine languages; run `tools/i18n.py` first.
+- `python tools/prog_sim.py` prints the calibration tables (every doctrine option against no doctrine per build, the 27 sets, the Paragon and resonance ceilings, Torment I to X); `--check` exits 1 on a problem, and `might_sim.py --check` runs it too.
+- `python tools/rpg_sim.py --depth` prints the 30 hour audit (hour by hour, dead zones, shared nodes, dominated builds, the three pacts, gear tiers); `--layer` includes the layer, `--depth-report` rewrites the generated block of docs/PROGRESSION.md.
+- Preview scene: `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=path` (the Path screen, a level 100 and a level 55 character, GUI scales 1 to 3). Shots in `run/screenshots/showcase_path_*.png`.
+
 ## Place names and ore legibility, second pass (21/12/2026)
 
 `python tools/place_names.py --review [N]` prints, per culture, the shares of names with an unsayable letter group (`HARSH`), 13 letters or more and the same ending twice, and N sample names; `--check` also enforces the harsh share (at most 1.0 percent), the 34 vanilla ids (`VANILLA_IDS` in `place_lex_text.py`, read from the client jar), the settlement article table (`siteart`, read from `WorldBrain.java` and the pt_br names) and the kinds in `MINOR` and `HIDDEN`. Word lists: `place_lex_words.py` (the dead, the pack and the sea are split by consonant and vowel joins; blocklists `BLOCK_WORD` and `BLOCK_SUBSTR` for en and pt_br). `tools/tex_realm_ores2.py` has `TUNE` (ring, gain and saturation per ore) and `COAL_RIM` (the rim, cool tint and ember specks of abyssal coal); `tools/ore_check.py` has a legibility gate (`INK_MIN`, vein pixels that differ from the host tile by CIELAB 20, needs numpy and Pillow, skipped without them).

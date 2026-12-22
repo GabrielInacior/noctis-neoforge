@@ -66,6 +66,24 @@ final class PerfBudget {
     test.assertTrue(b.settlements.size() > 300, "Perf budget: the brain holds hundreds of settlements (" + b.settlements.size() + ")");
     test.assertTrue(worstCycle < 400_000_000L, "Perf budget: no brain or realm cycle at 512 settlements takes 400 ms (" + worstCycle / 1_000_000 + " ms)");
     test.assertTrue(all / ticks < 400_000L, "Perf budget: the brain averages under 0.4 ms per tick at 512 settlements (" + all / ticks + " ns)");
+    // the progression layer: the cached bonus vector is read on every stat lookup, and recomputed once a second per player
+    var q = test.makeMockServerPlayerInLevel();
+    Noctis.put(q, "path", 1);
+    Noctis.put(q, "blevel", 90);
+    Progress.chooseDoctrine(q, 0, 0);
+    long t2 = System.nanoTime();
+    double sum = 0;
+    for (int i = 0; i < 200_000; i++) sum += Progress.bonus(q, Web.Stat.values()[i % Web.Stat.values().length]);
+    long read = (System.nanoTime() - t2) / 200_000;
+    t2 = System.nanoTime();
+    for (int i = 0; i < 20_000; i++) Progress.refresh(q);
+    long refresh = (System.nanoTime() - t2) / 20_000;
+    test.assertTrue(read < 5_000 && sum == sum, "Perf budget: reading the progression bonus costs under 5 us (" + read + " ns)");
+    test.assertTrue(refresh < 400_000, "Perf budget: recomputing the progression bonus (doctrines, Paragon, resonance) costs under 0.4 ms (" + refresh / 1000 + " us)");
+    long t3 = System.nanoTime();
+    for (int i = 0; i < 20_000; i++) ProgressNet.state(q);
+    test.assertTrue((System.nanoTime() - t3) / 20_000 < 400_000, "Perf budget: building the Path payload costs under 0.4 ms");
+    Progress.forget(q.getUUID());
     // a repeated payload is not sent again until it changes or its refresh comes
     p.tickCount = 5000;
     var same = new Ledger(-3, 1, 0, 0, 0, 0, 0, 0L, 0);

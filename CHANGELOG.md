@@ -1,5 +1,20 @@
 # Changelog
 
+## Depth round: doctrines, glyphs, feats, Torment, Paragon and the Path screen (22/12/2026, branch wt/rpg2)
+
+Design, audit and calibration: [docs/PROGRESSION.md](docs/PROGRESSION.md) "Depth round". Status: implemented, simulated and unit-tested; **not yet played by a person**.
+
+- **Audit** (`python tools/rpg_sim.py --depth`): the 30 hour road had dead zones (L70 to 90: 6.1 h with nothing new), tier gaps of 7.4 and 10.2 h between bloodline gear walls, a Web that is 100% taken by hour 28 so late choices stopped mattering, and a Bruiser beaten by Hybrid in every pact. The numbers are in the document.
+- **New layer** (no save compatibility, as agreed): 27 doctrines (three tiers of three oaths per pact, at Blood Level 38, 52 and 78, each gives and takes), Renown as the currency (bosses, Nemesis, Elites, flawless fights, feats), six Renown ranks with a coloured title before the player's name, 37 data-driven feats paying Renown, at most ten Web points and 24 titles, nine glyphs for arts from mastery rank 2 and 5, resonance between the arts in the slots, Callings and worn plain-gear sets, Torment tiers I to X from level 55, Paragon ranks at the cap (six tracks of ten), respec cost in Renown, and a power spike cue every tenth level and Power Level tier.
+- **Data**: `data/noctis/progression/{doctrines,glyphs,feats,meta}.json`, written by `tools/prog_data.py` with the 158 `noctis.prog.*` lines (en_us and pt_br). New Java: `ProgData`, `Progress`, `Feats`, `Glyphs`, `ProgressNet`, `ProgressScreen`. Small hooks: `Web.stat`, `Web.points`, `Web.gainXp`, `Web.Sync` (one extra field), `Might.stats`, `zoneBody`, `partyFactor`, `incoming`, `Mastery.gain/cost/cooldown`, `Spellcraft.hit` (one call after a landed discrete hit), `Noctis.kill`, the respec command, `UiKit.NAV` (a fifth tab) and the key U.
+- **Network**: two payloads (`progress` server to client, `progress_act` client to server) in the Ledger registrar, which is now **`'20'`** (it was `'19'`). Any branch that also bumps the registrar must take the larger number; client and server need the same JAR.
+- **Sim**: `tools/prog_sim.py` (part of `might_sim.py --check`) plays every doctrine option, the Paragon and resonance ceilings and Torment against the boss bands. `tools/rpg_sim.py --depth-report` rewrites the audit tables.
+- **Guide**: page "The Path" (en and pt_br). **Controls**: "Open the Path screen" (U) in all nine languages.
+- **Tests**: `DepthTest` (tables, rules, caps, respec, feat payouts once, persistence round trip, two players apart, payload round trips, absurd requests); `PactTest` expectations of Web points now count the points feats paid.
+- **Anti-farm**: kills of cheap spawns (spawner and summoned bodies that pay a tenth of Blood XP) do not count toward feats or streaks. Observed: `docs/gallery/rpg2-*.png` (Path screen tabs, GUI scales 1 and 3, power spike cue).
+- **Perf**: the bonus vector is cached per player and recomputed once a second; `PerfBudget` checks the read (under 5 us), the refresh and the payload build (under 0.4 ms each).
+- **Known gaps**: doctrines are stat-only; the Guard spoke and the Bruiser/Hybrid gap are untouched; no plain gear upgrade path or sockets; glyph numbers are not in the sim; L90 to 100 still has no new verb.
+
 ## Plain gear, round three: real capes, waterskin, Moon Farglass, trophies, trim patterns (22/12/2026, branch wt/polish-gear)
 
 Design, tables and weak points: [docs/GEAR.md](docs/GEAR.md) section 2.7.

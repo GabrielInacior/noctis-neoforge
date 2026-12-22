@@ -666,6 +666,17 @@
       "kings",
       "seraph"
      ]
+    },
+    {
+     "id": "path_screen",
+     "icon": "pilgrim_key",
+     "title": "The Path: Doctrines, Glyphs, Feats and Torment",
+     "summary": "The screen after the Blood Web: Renown, three doctrines, glyphs for the arts you master, feats with titles, Torment tiers and Paragon ranks.",
+     "see": [
+      "blood_level",
+      "web_overview",
+      "power_level"
+     ]
     }
    ]
   },

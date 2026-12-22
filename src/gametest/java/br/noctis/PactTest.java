@@ -511,6 +511,7 @@ public final class PactTest {
     bloodlines(test);
     PolishTest.run(test, p);
     ProgressionTest.run(test, p);
+    DepthTest.run(test, p);
     WebAuditDump.run();
     WebTest.run(test);
     GehenaGenTest.run(test);
@@ -666,7 +667,7 @@ public final class PactTest {
       Web.reset(p);
       Web.gainXp(p, 1000000);
       int freeNode = Bloodline.line(p) >= 0 ? 1 : 0; // a sworn character owns the innate form for free
-      test.assertTrue(Web.level(p) == Web.MAX_LEVEL && Web.points(p) == Web.earned(Web.MAX_LEVEL) - freeNode, "Blood Level cap");
+      test.assertTrue(Web.level(p) == Web.MAX_LEVEL && Web.points(p) == Web.earned(Web.MAX_LEVEL) + Progress.bonusPoints(p) - freeNode, "Blood Level cap");
       // The pact core: talents set their "tree" bit, powers need Blood Level, arts sit in the spokes.
       int talent = -1, power = -1;
       for (var t : Web.TALENT_OF.entrySet()) {
@@ -709,7 +710,7 @@ public final class PactTest {
       var boonFx = Web.effect(Web.boonEffect(Web.BOONS.get(boon), i));
       test.assertTrue(boonFx != null && p.hasEffect(boonFx), "Boon effect applied");
       Web.reset(p);
-      test.assertTrue(Web.points(p) == Web.earned(Web.MAX_LEVEL) - (Bloodline.line(p) >= 0 ? 1 : 0) && get(p, "tree") == 0, "Web reset");
+      test.assertTrue(Web.points(p) == Web.earned(Web.MAX_LEVEL) + Progress.bonusPoints(p) - (Bloodline.line(p) >= 0 ? 1 : 0) && get(p, "tree") == 0, "Web reset");
       // Every library art of this pact casts without error, with a target in front.
       var dummy = net.minecraft.world.entity.EntityType.ZOMBIE.create(level, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
       dummy.snapTo(p.getX() + p.getLookAngle().x * 2.5, p.getY(), p.getZ() + p.getLookAngle().z * 2.5, 0, 0);

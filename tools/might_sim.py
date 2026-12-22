@@ -226,7 +226,7 @@ def offence_index(t, kind):
 
 # ----------------------------------------------------------------------------------------- the player
 class Player:
-    def __init__(self, pact, level, build='Bruiser', gear=None, stage=None, mortal=False):
+    def __init__(self, pact, level, build='Bruiser', gear=None, stage=None, mortal=False, prog=None):
         self.pact, self.level, self.build = pact, level, build
         self.stage = stage or stage_of(level)
         tier = gear_tier(level) if gear is None else gear
@@ -234,6 +234,11 @@ class Player:
         g = gift(pact, level, self.stage) if not mortal else None
         self.g = g
         t, kind = web(build, level) if build and not mortal else ({}, 'melee')
+        if prog and not mortal:
+            # the progression layer (doctrines, paragon, resonance: docs/PROGRESSION.md "Depth round") adds to the Web totals, never below zero
+            t = dict(t)
+            for k, v in prog.items():
+                t[k] = max(0.0, t.get(k, 0) + v)
         self.t = t
         w = lambda k: t.get(k, 0)
         hearts = ELDER_HEARTS if level >= GATES['ELDERS'] and not mortal else 0
@@ -302,7 +307,7 @@ class Player:
 
     def rating(self):
         ref_hit = (REF_WEAPON + (self.g['claw'] if self.g else 0)) * (1 + (self.g['dmg'] if self.g else 0))
-        t, kind = web(self.build, self.level) if self.build and self.g else ({}, 'melee')
+        t = self.t if self.build and self.g else {}
         w = lambda k: t.get(k, 0)
         ref_hit *= (1 + w('DAMAGE') / 100)
         return rating(self.hp, ref_hit, SWING * (1 + (self.g['haste'] if self.g else 0) + w('ATTACK_SPEED') / 100), self.armor, self.tough,
@@ -1049,6 +1054,8 @@ def main():
     elif '--solve' in sys.argv:
         print(solve())
     elif '--check' in sys.argv:
+        import prog_sim   # the progression layer's doctrines, ceilings and Torment against the same bands (docs/PROGRESSION.md "Depth round")
+        problems = problems + ['progression: ' + q for q in prog_sim.evaluate()[1]]
         for p in problems:
             print('FAIL:', p)
         sys.exit(1 if problems else 0)

@@ -1,5 +1,25 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Depth round (22/12/2026, branch wt/rpg2)
+
+- **Implemented and passing, GameTest:** `DepthTest` (tables complete and bounded, doctrine rules and costs, Renown never negative, feats pay once and stay under the ten point cap, titles, glyph slots by mastery rank, Paragon points never pass the ranks, Torment ceiling, nothing leaks between two players, the state survives a copy of the player's data, payloads round trip, absurd requests change nothing). `PactTest` expectations of Web points count the bonus points.
+- **Measured, simulation (`python tools/might_sim.py --check`, passes; `python tools/prog_sim.py` prints the tables):** one doctrine option moves a boss margin by x0.80 to x1.30, three by x0.65 to x1.65; Paragon plus resonance ceilings at most x1.30 (x1.20 to x1.26 measured); Torment X at level 100 leaves margins x0.57 to x0.60 for the best build.
+- **Observed, preview client** (`-PnoctisPreview -PnoctisShowcase=path`): `docs/gallery/rpg2-*.png`, the Path screen at GUI scales 1 to 3.
+- **Inferred, not seen:** glyph riders in a real fight (pierce, arc, burst, embers, siphon are unit-tested for rules, not played); the feel of Torment and the cost of a doctrine change; the clone after death with a real client.
+- [ ] Reach Blood Level 38 as any pact: a chat line says a doctrine waits. Press U (or the Path tab): Doctrine tab, swear one of three; the Web and the numbers change; swear another: it costs 40 Renown and refuses without it.
+- [ ] Blood Levels 52 and 78: tiers II and III open one after the other; tier II is refused before tier I is chosen.
+- [ ] Kill a boss for the first time: Renown arrives (more at higher levels); kill it again: only 2. Kill a Nemesis (3) and an Elite (1).
+- [ ] Take a hit during a boss fight and kill it: no "flawless" feat; kill another without being hit: the feat and 5 Renown.
+- [ ] Cast one art until its mastery reaches rank 2: the Glyphs tab opens a slot; pierce or arc hits a second foe; the second slot needs rank 5; changing a glyph costs Renown; focus lowers the cost, quicken the cooldown, surge refunds energy, ward gives absorption.
+- [ ] Wear two pieces of a plain set and slot two arts of one spoke: the Sheet tab shows the spoke's resonance pips and a green bonus.
+- [ ] /noctis respec at level 10 or less: free; at level 40: costs Renown; a free token every 20 levels pays one.
+- [ ] Level 55: the Torment tab opens; Torment I makes monsters tougher; kill a boss in it and Torment II opens when the level allows; two players with different tiers: foes follow the lower one.
+- [ ] Every tenth Blood Level and a new Power Level tier: title, chord, ring of light and a chat line with Power Level, health, damage and speed before and after.
+- [ ] Blood Level 100: experience becomes Paragon ranks; spend points on the tracks, take one back for 5 Renown; the Sheet shows the growth of the Power Level by level.
+- [ ] Wear a feat title: it shows before your name in chat and on the nameplate in the colour of your Renown rank.
+- [ ] Die and respawn, relog, change dimension: Renown, doctrines, feats, glyphs and Torment are all still there; a second player sees none of them.
+- [ ] Path screen at GUI scales 1, 2 and 3 and in Portuguese: nothing is cut off or overlaps; the tabs, the cards and the lists scroll.
+- [ ] Both sides use the same JAR (network registrar 20).
 ## Atlas polish (22/12/2026, branch wt/polish-atlas)
 
 - **Implemented and passing, GameTest:** `AtlasTest` runs 22 240 checks with 0 failures (21 358 in `MinisTest`: models have at most 24 columns, at most six runs a cell and valid boxes, at least 800 thin runs, the five villages and the seven portals are different plans, a surface model is hidden without a pose, label slots, priority, clash and leader lines; `AtlasOptionsTest`: plate positions at 640 wide for both hands, `followTarget`, the map icons; `AtlasCompassTest.xpWatch`; `AtlasTest.waypoints`: the death-mark preference round trip and `fell`). Run `runGameTestServer`; the task prints FAILED with exit value 1 even when "All 4 required tests passed :)" is shown (observed, normal for this harness). `WorldBrainTest` has a timing budget that can fail on a loaded machine and hides the Atlas checks (seen once: rerun).

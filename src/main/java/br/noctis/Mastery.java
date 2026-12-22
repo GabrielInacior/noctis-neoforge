@@ -62,6 +62,8 @@ final class Mastery {
   /** Award experience; announces each new level. */
   static void gain(ServerPlayer p, Arts.Art a, int amount) {
     if (a == null || amount <= 0) return;
+    Glyphs.cast(p, a);
+    Feats.cast(p);
     int before = xp(p, a.id());
     if (levelOfXp(before) >= MAX) return;
     int after = before + amount;
@@ -71,6 +73,7 @@ final class Mastery {
       p.level().playSound(null, p.blockPosition(), Sounds.get("ui.art_equip"), SoundSource.PLAYERS, .8f, 1.3f);
       say(p, T.tr("§6✦ %s §7mastery rises: §f%s", a.title(), T.tr(NAMES[now])));
       Arts.sync(p);
+      if (now >= MAX) Feats.mastered(p);
     }
   }
 
@@ -109,12 +112,12 @@ final class Mastery {
 
   /** Energy cost multiplier: -5% a level. */
   static float cost(Player p, String id) {
-    return 1 - .05f * level(p, id);
+    return (1 - .05f * level(p, id)) * Glyphs.cost(p, id);
   }
 
   /** Cooldown multiplier: -6% a level, so Paragon recovers 30% faster. */
   static float cooldown(Player p, String id) {
-    return 1 - .06f * level(p, id);
+    return (1 - .06f * level(p, id)) * Glyphs.cooldown(p, id);
   }
 
   /** Duration multiplier for timed effects: +12% a level. */

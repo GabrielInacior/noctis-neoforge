@@ -1004,7 +1004,9 @@ final class Spellcraft {
     amount = Math.min(amount, Math.max(hitFloor(mult), t.getMaxHealth() * HIT_SHARE));
     Web.casting(p);
     if (gap <= 0) t.invulnerableTime = 0;
-    return t.hurtServer(l, src, amount);
+    boolean hurt = t.hurtServer(l, src, amount);
+    if (hurt && gap <= 0) Glyphs.rider(p, t, base, el, amount);
+    return hurt;
   }
 
   /**

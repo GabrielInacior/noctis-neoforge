@@ -111,6 +111,7 @@ public class Noctis {
     Arts.init();
     Bloodline.init();
     Might.init();
+    Progress.init();
     Spellcraft.powerHook = Might::spellMult; // spells, arts and powers grow with the Power Level (docs/MIGHT.md, docs/POWERS.md)
     Armory.init();
     Spoils.init();
@@ -418,6 +419,7 @@ public class Noctis {
                       && !active(p, "cool")
                       && !active(p, "reset")
                       && !active(p, "end")) {
+                    if (!Progress.payRespec(p)) return 0;
                     Web.reset(p);
                     data(p).putLong("reset", now(p) + Web.respecCooldown(Web.level(p)));
                   } else say(p, T.tr("§7Wait for form and respec cooldowns."));
@@ -742,6 +744,7 @@ public class Noctis {
     Bloodline.kill(p);
     Web.kill(p, (LivingEntity) e.getEntity());
     Web.killed(p);
+    Progress.kill(p, (LivingEntity) e.getEntity());
     Trinkets.kill(p);
     put(p, "xp", get(p, "xp") + 1);
     if (get(p, "path") != 1) {

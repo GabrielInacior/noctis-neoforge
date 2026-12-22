@@ -1,0 +1,276 @@
+{
+ "levels": [
+  38,
+  52,
+  78
+ ],
+ "cost": [
+  40,
+  90,
+  160
+ ],
+ "pacts": {
+  "1": [
+   [
+    {
+     "id": "predators_thirst",
+     "stats": {
+      "LIFESTEAL": 3,
+      "DAMAGE": 6,
+      "HEALTH": -6
+     }
+    },
+    {
+     "id": "veil_of_night",
+     "stats": {
+      "SPEED": 6,
+      "CRIT_CHANCE": 4,
+      "ARMOR": -2
+     }
+    },
+    {
+     "id": "blood_scholar",
+     "stats": {
+      "ART_POWER": 22,
+      "ENERGY_CAP": 10,
+      "DAMAGE": -4
+     }
+    }
+   ],
+   [
+    {
+     "id": "sanguine_tyrant",
+     "stats": {
+      "DAMAGE": 10,
+      "CRIT_DAMAGE": 20,
+      "ARMOR": -4
+     }
+    },
+    {
+     "id": "immortal_husk",
+     "stats": {
+      "HEALTH": 12,
+      "REGEN": 0.1,
+      "ARMOR": 3,
+      "ATTACK_SPEED": -6
+     }
+    },
+    {
+     "id": "dominion",
+     "stats": {
+      "ART_POWER": 26,
+      "COOLDOWN": 8,
+      "ENERGY_REGEN": 12,
+      "HEALTH": -6,
+      "DAMAGE": -6
+     }
+    }
+   ],
+   [
+    {
+     "id": "crimson_sovereign",
+     "stats": {
+      "LIFESTEAL": 3,
+      "DAMAGE": 14,
+      "CRIT_CHANCE": 5,
+      "HEALTH": -16
+     }
+    },
+    {
+     "id": "eternal_night",
+     "stats": {
+      "SPEED": 8,
+      "ATTACK_SPEED": 8,
+      "CRIT_CHANCE": 3,
+      "ARMOR": -6
+     }
+    },
+    {
+     "id": "elder_mind",
+     "stats": {
+      "ART_POWER": 40,
+      "COOLDOWN": 14,
+      "ENERGY_CAP": 20,
+      "DAMAGE": -6
+     }
+    }
+   ]
+  ],
+  "2": [
+   [
+    {
+     "id": "alphas_claim",
+     "stats": {
+      "DAMAGE": 8,
+      "KNOCKBACK": 12,
+      "SPEED": -3
+     }
+    },
+    {
+     "id": "pack_hunter",
+     "stats": {
+      "ATTACK_SPEED": 8,
+      "SPEED": 5,
+      "HEALTH": -6
+     }
+    },
+    {
+     "id": "thick_hide",
+     "stats": {
+      "ARMOR": 4,
+      "HEALTH": 8,
+      "ATTACK_SPEED": -5
+     }
+    }
+   ],
+   [
+    {
+     "id": "bloodmoon_frenzy",
+     "stats": {
+      "DAMAGE": 12,
+      "ATTACK_SPEED": 8,
+      "ARMOR": -5
+     }
+    },
+    {
+     "id": "lunar_warden",
+     "stats": {
+      "REGEN": 0.12,
+      "HEALTH": 10,
+      "TOUGHNESS": 1,
+      "DAMAGE": -8
+     }
+    },
+    {
+     "id": "howl_of_storms",
+     "stats": {
+      "ART_POWER": 28,
+      "COOLDOWN": 8,
+      "ENERGY_REGEN": 10,
+      "DAMAGE": -8
+     }
+    }
+   ],
+   [
+    {
+     "id": "primal_apex",
+     "stats": {
+      "DAMAGE": 16,
+      "CRIT_DAMAGE": 22,
+      "HEALTH": -14
+     }
+    },
+    {
+     "id": "unbroken",
+     "stats": {
+      "HEALTH": 18,
+      "ARMOR": 4,
+      "REGEN": 0.12,
+      "SPEED": -8,
+      "ATTACK_SPEED": -10
+     }
+    },
+    {
+     "id": "spirit_of_the_pack",
+     "stats": {
+      "DAMAGE": 9,
+      "LIFESTEAL": 3,
+      "SPEED": 8,
+      "ART_POWER": 40,
+      "ARMOR": -3,
+      "HEALTH": -4
+     }
+    }
+   ]
+  ],
+  "3": [
+   [
+    {
+     "id": "marksman",
+     "stats": {
+      "RANGED": 10,
+      "CRIT_CHANCE": 4,
+      "ARMOR": -2
+     }
+    },
+    {
+     "id": "trapper",
+     "stats": {
+      "ART_POWER": 18,
+      "COOLDOWN": 6,
+      "SPEED": -3
+     }
+    },
+    {
+     "id": "inquisitor",
+     "stats": {
+      "ARMOR": 4,
+      "TOUGHNESS": 1,
+      "HEALTH": 4,
+      "KNOCKBACK": 8,
+      "SPEED": -3,
+      "RANGED": -4
+     }
+    }
+   ],
+   [
+    {
+     "id": "deadeye_doctrine",
+     "stats": {
+      "RANGED": 14,
+      "CRIT_DAMAGE": 24,
+      "HEALTH": -8
+     }
+    },
+    {
+     "id": "silver_bulwark",
+     "stats": {
+      "ARMOR": 5,
+      "TOUGHNESS": 2,
+      "HEALTH": 8,
+      "ATTACK_SPEED": -6
+     }
+    },
+    {
+     "id": "artificer",
+     "stats": {
+      "ART_POWER": 26,
+      "ENERGY_CAP": 16,
+      "COOLDOWN": 10,
+      "DAMAGE": -6
+     }
+    }
+   ],
+   [
+    {
+     "id": "hand_of_the_order",
+     "stats": {
+      "DAMAGE": 10,
+      "RANGED": 10,
+      "CRIT_CHANCE": 6,
+      "ARMOR": -5
+     }
+    },
+    {
+     "id": "last_watch",
+     "stats": {
+      "HEALTH": 16,
+      "ARMOR": 5,
+      "TOUGHNESS": 1,
+      "REGEN": 0.12,
+      "SPEED": -6
+     }
+    },
+    {
+     "id": "master_of_traps",
+     "stats": {
+      "ART_POWER": 34,
+      "COOLDOWN": 14,
+      "ENERGY_REGEN": 14,
+      "HEALTH": -10
+     }
+    }
+   ]
+  ]
+ }
+}

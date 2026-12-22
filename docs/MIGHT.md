@@ -138,3 +138,7 @@ Weak spots, honest (updated 22/12/2026): the model now plays five builds per pac
 ## 9. Files
 
 New: `Might.java` (formulas and game loop), `MightNet.java` (payload), `MightClient.java` (HUD, aura, flash, threat), `tools/might_sim.py`, `MightTest.java`. Edited: `Bloodline` (every legacy art damage through `Spellcraft.legacyHit`, the Nightblade dash), `Web` (two lines for critical hooks, one for XP), `Fiends`, `Dread` (boss heals, party), `Sovereigns` (boss heals, party), `Clans`, `RaidForces`, `NemesisBody` (Nemesis eases), `Noctis` (init and the awakening), `Ledger` (registrar 14), `NoctisClient` (three lines), `WebScreen` (the sheet lines), `Config`, `tools/pacing_sim.py`.
+
+## 10. The Depth round (22/12/2026, branch wt/rpg2)
+
+The progression layer adds to the Web's totals and never replaces them: `Web.stat` adds `Progress.bonus` (doctrines, Paragon, resonance; a take stops at zero) and `Might.stats` reads the same vector, so the Power Level sees it. Torment enters through three places that already scale the world: `zoneBody` (monsters), `partyFactor` (bosses, with the lowest Torment of the bound players near the boss) and `incoming` (the blows a player takes from creatures). Doctrines are balanced in `tools/prog_sim.py`: one option moves a boss margin by x0.80 to x1.30 at most, and the Paragon plus resonance ceilings by at most x1.30. The Power Level of three doctrines against none is checked in `DepthTest` (under a quarter). Details: docs/PROGRESSION.md "Depth round".
