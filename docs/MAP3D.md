@@ -103,7 +103,7 @@ So the real blocks cost about twice the old relief close in, and stay above 90 f
 (about 940 MB either way). In both runs the **old relief drew almost nothing at 1200** (2 thousand triangles, two patches of land), so its
 times there are not a comparison. Its mesh code was not touched here; whether `main` does the same was not checked.
 
-Captures in `docs/gallery`: `map3d-village`, `map3d-castle` (and `map3d-old-castle`, the same view on the old relief: the castle is not there),
+Captures in `docs/gallery`: `map3d-village`, `map3d-castle` (and `map3d-old-castle`, the same view on the old relief, where the castle does not appear; it was placed by the test after the terrain was first read, so stale old samples may be part of the reason),
 `map3d-build`, `map3d-build-edited` (a pyramid added after the map had seen the place), `map3d-mountain`, `map3d-overview`, `map3d-nether`,
 `map3d-gehena`, `map3d-end`.
 
