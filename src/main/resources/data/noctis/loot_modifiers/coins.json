@@ -1,0 +1,58 @@
+{
+  "type": "noctis:coins",
+  "conditions": [],
+  "rules": [
+    {
+      "match": "noctis:chests/books/.*",
+      "chance": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    {
+      "match": "noctis:chests/(sovereign_dais|room_treasury|castle/(treasury|reliquary)|dungeons/.*_vault)",
+      "chance": 1.0,
+      "min": 120,
+      "max": 300,
+      "treasure": "silver_strongbox",
+      "treasure_chance": 0.2
+    },
+    {
+      "match": "noctis:chests/(dungeons/.*_rich|rich/.*|room_armoury|castle/(armoury|marshal|chancery))",
+      "chance": 0.9,
+      "min": 40,
+      "max": 110,
+      "treasure": "coin_purse",
+      "treasure_chance": 0.12
+    },
+    {
+      "match": "noctis:chests/.*",
+      "chance": 0.55,
+      "min": 5,
+      "max": 30,
+      "treasure": "coin_purse",
+      "treasure_chance": 0.04
+    },
+    {
+      "match": "noctis:(?!blocks/|injects/|templates/)[a-z_]+",
+      "chance": 0.55,
+      "min": 5,
+      "max": 30,
+      "treasure": "coin_purse",
+      "treasure_chance": 0.04
+    },
+    {
+      "match": "minecraft:chests/(ancient_city|end_city_treasure|bastion_treasure|stronghold_[a-z]+|woodland_mansion|trial_chambers/reward.*)",
+      "chance": 0.5,
+      "min": 20,
+      "max": 70,
+      "treasure": "coin_purse",
+      "treasure_chance": 0.06
+    },
+    {
+      "match": "minecraft:chests/.*",
+      "chance": 0.3,
+      "min": 2,
+      "max": 14
+    }
+  ]
+}

@@ -417,7 +417,8 @@ def load_loot_sources():
     for f in glob.glob(DATA + '/loot_modifiers/*.json'):
         d = load(f)
         tables = set(re.findall(r'"loot_table_id": "(noctis:[a-z0-9_/]+)"', json.dumps(d)))
-        mods[d['table']] = tables
+        if 'table' in d:  # the coin modifier adds money by table tier and carries no chest table of its own
+            mods[d['table']] = tables
     # injects: vanilla chests
     for tier, f in (('tier1', 1), ('tier2', 2), ('tier3', 3), ('tier4', 4)):
         pass

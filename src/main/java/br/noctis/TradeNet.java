@@ -137,7 +137,7 @@ final class TradeNet {
         StreamCodec.composite(ByteBufCodecs.stringUtf8(16), Line::tab, ByteBufCodecs.stringUtf8(160), Line::key, ByteBufCodecs.VAR_INT, Line::qty, Line::new);
   }
 
-  /** What the player asks for: {@code op} "deal" (the lines), "withdraw" (the first line's qty, in pennies), "deposit" or "close". */
+  /** What the player asks for: {@code op} "deal" (the lines) or "close". */
   record Act(String op, List<Line> lines) implements CustomPacketPayload {
     static final int LINES = 24;
     static final Type<Act> TYPE = new Type<>(Identifier.fromNamespaceAndPath("noctis", "shop_act"));
@@ -149,7 +149,18 @@ final class TradeNet {
     }
   }
 
+  /** The sum in the wallet, for the inventory readout. */
+  record Wallet(long pennies) implements CustomPacketPayload {
+    static final Type<Wallet> TYPE = new Type<>(Identifier.fromNamespaceAndPath("noctis", "wallet"));
+    static final StreamCodec<ByteBuf, Wallet> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_LONG, Wallet::pennies, Wallet::new);
+
+    public Type<Wallet> type() {
+      return TYPE;
+    }
+  }
+
   static void register(PayloadRegistrar r) {
+    r.playToClient(Wallet.TYPE, Wallet.CODEC);
     r.playToClient(View.TYPE, View.CODEC);
     r.playToServer(Act.TYPE, Act.CODEC, (msg, ctx) -> ctx.enqueueWork(() -> {
       if (ctx.player() instanceof ServerPlayer p) Market.act(p, msg);

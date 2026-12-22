@@ -19,7 +19,7 @@ import net.minecraft.network.chat.Component;
 final class QuestTemplates {
   private QuestTemplates() {}
 
-  /** Item that stands for the silver of a reward (Ores). */
+  /** The good a supply or an amends quest asks for when the generator names none. */
   static final String SILVER = "noctis:silver_ingot";
 
   /**
@@ -318,7 +318,7 @@ final class QuestTemplates {
     // Funeral: a quiet quest, a vigil at a grove.
     add(
         new Template(
-            "funeral", 1, 5, P_ANY, ALL_BLOCS, 5, 0, 0, .8, .0,
+            "funeral", 1, 5, P_ANY, ALL_BLOCS, 5, 0, 0, .8, .5,
             (c, t) -> !c.hasPlace() ? null : List.of(place(o(Kind.REACH_PLACE), c).stage(0), place(o(Kind.SURVIVE), c).goal(30).stage(1)),
             (q, c) -> {
               var p = new Quest.Plan().esteem(q.faction, 3);

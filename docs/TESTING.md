@@ -86,12 +86,24 @@ Checked by the generator and `HallTest`: every altar, lectern and the return sto
 
 ## Commerce (22/12/2026, branch wt/trade)
 
+- **GameTest** (`TradeTest.departments`, `loops`, `acquire`): each house is first in its own trade; every rotating line comes round; the exploit search still finds nothing with blocks, ores and seeds on sale; coins paid in by bags, off hand, chest (shift-click, cursor, swap, drag), full bags and ground, never twice; hoppers and creative players are not credited.
+- [ ] Walk a town of each faction and check the specialist's counter; scroll and search a long shelf.
+- **GameTest** (`TradeTest.gates`): no shelf, the back room included, carries a boss, key or Gehenite item or an Eternal blade; no recipe from bought goods reaches one; Limiar and Nether goods open only after the visit (the visit is recorded through `Market.visit`, not by travelling).
+- [ ] Cross to the Limiar and the Nether in play and check the locks open; the lock text on screen.
+- [ ] The inventory wallet with JEI, the recipe book and potion effects open, at GUI scales 1 to 4.
+- [ ] Is a mined ore worth the walk? Recipe ceilings now hold 251 sale values down.
+
 - **Implemented and passing, GameTest** (`TradeTest`, inside `pactos`): catalogue integrity; no recipe, station or villager trade followed by any sale, order, fence or gather contract yields silver; wallet; a purse that falls short buys nothing; price paid equals price shown; stock falls; made-up requests move nothing; saturation; buy back at the same price; a deal from across the map is refused. `LessonsTest`, `NpcBrainTest`, `RaidTest`, `DialogueTest`, `PactTest` and `PolishTest` moved from emeralds and merchant offers to the counter.
+- **Implemented and passing, GameTest** (`TradeTest.money`): farm guard; who carries a purse (spawner and beast carry none); only a player's kill drops it; treasury and vanilla chests hold coins and blocks do not; a Strongbox empties once; a one-time reward is paid once. Quest, dialogue and assault tests now check the wallet.
+- **Simulated** (`tools/income_sim.py`): income per hour against prices, on assumed activity.
+- **GameTest** (`TradeTest.deeds`, `RaidTest`): story thread, chapter, trial, capstone, Sovereign rule (full once, nothing inside three days, then 20% and 10% with no hoard), Elder, Nemesis and a raid turned away. The Sovereign rule and the chapter are called directly, not through a killed body or a clicked conversation.
 - **Observed, preview client** (`-PnoctisPreview -PnoctisShowcase=trade`): `docs/gallery/trade-*.png`, flat world.
 - **Inferred, not seen:** prices over many in-game days of a living realm; two players at one counter.
 - **To test (needs a person):**
 - [ ] Buy, sell, buy back, deliver an order and repair with mouse and with keys (1 to 4, Tab, arrows, Enter, Space) at GUI scale 1 to 4.
 - [ ] Is money too scarce or too plentiful in the first hours? Orders, contracts and chests against the price of a first weapon.
+- [ ] Money per hour as really played, early and late; a mob grinder built from natural spawns (the guard only shrinks it).
+- [ ] Finish a thread, a capstone and a Sovereign, and see the sum arrive.
 - [ ] A merchant at night: back room and fence; a town after an attack: bare shelves and surcharge.
 - [ ] Two players buy the last of a ware; walk away with the screen open.
 - [ ] Gamepad-less accessibility: every action reachable from the keyboard.

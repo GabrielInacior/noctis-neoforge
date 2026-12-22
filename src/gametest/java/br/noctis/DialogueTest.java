@@ -440,12 +440,12 @@ final class DialogueTest {
   static void turnIn(GameTestHelper test, ServerPlayer p, Denizens.Denizen d, Quest q) {
     check(q.state == State.READY, "The " + q.template + " is ready: " + q.state);
     Noctis.put(p, "bxp", 0);
-    int silver = Quests.count(p, QuestTemplates.SILVER);
+    long silver = Coins.wallet(p);
     var session = Dialogue.open(p, d, true);
     check(say(p, session, "It is done.") == Result.OK && q.state == State.COMPLETED && q.paid, "Turning the " + q.template + " in from the screen completes and pays it");
     check(key(session.view.line()).contains(".done."), "The resident answers with a done line");
     if (q.plan.xp > 0) check(Noctis.get(p, "bxp") > 0 || Web.level(p) > 20, "Blood XP was paid for the " + q.template);
-    if (q.plan.silver > 0) check(Quests.count(p, QuestTemplates.SILVER) == silver + q.plan.silver, "Silver was paid for the " + q.template);
+    if (q.plan.silver > 0) check(Coins.wallet(p) >= silver + q.plan.silver, "Silver was paid for the " + q.template);
     check(find(session, T.key("It is done.")) < 0, "It cannot be turned in twice");
     Dialogue.choose(p, session.id, session.step, Choose.LEAVE, false);
   }

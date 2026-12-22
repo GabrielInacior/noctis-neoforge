@@ -57,7 +57,9 @@ final class TradeShowcase {
   }
 
   private static void shot(Minecraft mc, int wait, String id) {
-    after(wait, () -> {
+    // toasts have to be gone from the frame that is grabbed, not only from the queue
+    after(wait, () -> mc.getToastManager().clear());
+    after(3, () -> {
       System.out.println("NOCTIS TRADESHOT " + id + " screen=" + (mc.screen == null ? "none" : mc.screen.getClass().getSimpleName()) + " gui=" + mc.getWindow().getGuiScaledWidth() + "x" + mc.getWindow().getGuiScaledHeight());
       if (mc.screen instanceof ShopScreen s) {
         var e = mc.level.getEntity(s.view.entity());
@@ -173,6 +175,7 @@ final class TradeShowcase {
   private static Denizen spawn(ServerPlayer p, int faction, int role, int rank, double x) {
     var d = Denizens.spawn(p.level(), BlockPos.containing(x, -60, 6.5), faction, role, rank);
     d.setNoAi(true);
+    d.setInvulnerable(true);
     d.snapTo(x, -60, 6.5, 180, 0);
     d.setYHeadRot(180);
     d.setYBodyRot(180);
@@ -297,6 +300,27 @@ final class TradeShowcase {
     shot(mc, 8, "confirm");
     close(mc, 10);
 
+    // what a deed pays, before it is taken: a chapter's first page, then the Journal's chapters
+    server(mc, 5, p -> {
+      put(p, "path", 1);
+      var b = Quests.book(Quests.server(p), p);
+      Quests.setFlag(b, "story_sworn");
+      Journals.changed(p);
+      var sc = Story.delivered().stream().filter(x -> Rewards.scene(x) > 0).findFirst().orElseThrow();
+      b.seen.remove(sc.id());
+      b.resume.clear();
+      Story.open(p, sc);
+    });
+    away(mc, 30);
+    shot(mc, 160, "dialogue_pays");
+    close(mc, 10);
+    after(20, DialogueClient::open);
+    after(25, () -> {
+      if (mc.screen instanceof JournalScreen j) j.select(4);
+    });
+    shot(mc, 30, "journal_pays");
+    close(mc, 10);
+
     // night, the back room
     server(mc, 5, p -> cmd(p, "time set 18000"));
     open(mc, 10, () -> merchant);
@@ -305,12 +329,80 @@ final class TradeShowcase {
     shot(mc, 20, "back_room");
     close(mc, 10);
 
+    // every house's own trade, at its own counter
+    server(mc, 5, p -> {
+      put(p, "path", 1);
+      put(p, "blevel", 90);
+      Coins.add(p, 120_000);
+    });
+    var houses = new int[][] {{0, 3}, {1, 0}, {2, 1}, {3, 2}, {4, 4}, {5, 1}, {6, 0}, {7, 0}, {8, 0}};
+    var names = new String[] {"furnisher", "hunt", "arms", "apothecary", "relics", "mines", "provisions", "seeds", "builder"};
+    var keepers = new Denizen[houses.length];
+    server(mc, 5, p -> {
+      for (int i = 0; i < houses.length; i++) keepers[i] = spawn(p, houses[i][0], houses[i][1], 4, .5 + i * 2);
+    });
+    for (int i = 0; i < houses.length; i++) {
+      int n = i;
+      // a house serves its own pact and turns a rival away
+      server(mc, 5, p -> {
+        put(p, "path", Denizens.FACTIONS[houses[n][0]].clan());
+        put(p, "line", 0);
+      });
+      open(mc, 20, () -> keepers[n]);
+      away(mc, 10);
+      shot(mc, 20, "house_" + names[n]);
+      close(mc, 10);
+    }
+    // a category filter and the search box, at the narrowest window
+    size(mc, 5, 854, 480, 4);
+    server(mc, 5, p -> put(p, "path", 2));
+    open(mc, 20, () -> keepers[8]);
+    after(20, () -> {
+      if (mc.screen instanceof ShopScreen s && !s.search("telh")) System.out.println("NOCTIS TRADESHOT no search box");
+    });
+    away(mc, 3);
+    shot(mc, 15, "builder_small");
+    close(mc, 10);
+
+    // the wallet under the inventory, survival and creative, at two scales
+    for (int scale : new int[] {2, 4}) {
+      size(mc, 10, scale == 2 ? 854 : 1280, scale == 2 ? 480 : 960, scale);
+      server(mc, 5, p -> p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL));
+      after(20, () -> mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player)));
+      away(mc, 10);
+      shot(mc, 20, "wallet_" + scale);
+      close(mc, 10);
+      server(mc, 5, p -> p.setGameMode(net.minecraft.world.level.GameType.CREATIVE));
+      after(20, () -> mc.setScreen(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player)));
+      after(10, () -> {
+        if (mc.screen instanceof net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen c) {
+          try {
+            var m = net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen.class.getDeclaredMethod("selectTab", net.minecraft.world.item.CreativeModeTab.class);
+            m.setAccessible(true);
+            m.invoke(c, net.minecraft.core.registries.BuiltInRegistries.CREATIVE_MODE_TAB.getValueOrThrow(net.minecraft.world.item.CreativeModeTabs.INVENTORY));
+          } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+          }
+        }
+      });
+      away(mc, 5);
+      shot(mc, 20, "wallet_creative_" + scale);
+      close(mc, 10);
+      server(mc, 5, p -> p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL));
+    }
+    size(mc, 5, 1280, 720, 3);
+
     // another people, another counter, English
     language(mc, 5, "en_us");
     server(mc, 30, p -> {
       cmd(p, "time set 6000");
       put(p, "path", 2);
       put(p, "line", 0);
+      // the last shots follow a walk among rivals: the customer must be alive and the keeper at the counter
+      p.setInvulnerable(true);
+      p.setHealth(p.getMaxHealth());
+      pack.setInvulnerable(true);
+      pack.snapTo(p.getX(), p.getY(), p.getZ() + 3, 180, 0);
     });
     open(mc, 20, () -> pack);
     away(mc, 30);

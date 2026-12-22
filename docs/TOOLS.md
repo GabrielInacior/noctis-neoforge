@@ -1324,9 +1324,10 @@ Design in [GEAR.md](GEAR.md) section 3.1. `python tools/tex_armor_gear.py` write
 `python tools/hall_build.py [--render]` writes the whole Hall ([HALL](HALL.md)): templates, `plan.json` and, with `--render`, top views in `run/hall`. Run `python tools/prop_lint.py hall/` and `python tools/support_lint.py hall/` after it. Capture with `gradlew runClient -PnoctisPreview -PnoctisShowcase=hall [-PnoctisIds=core,cut,vesper,...]`.
 ## Commerce
 
-- `python tools/trade_data.py` writes `data/noctis/trade/trade.json` (values and catalogues; `--check` is in `check.py`).
+- `python tools/trade_data.py` writes `data/noctis/trade/trade.json` (values and catalogues; `--check` is in `check.py`). It reads `tools/trade_catalog.py` (blocks by name, specialties, unsold list) and `Gear.java`; it fails on a mod block, seed or ore that is neither sold nor listed as unsold.
 - `python tools/coin_loot.py` turns emerald entries of chest loot into silver: **run it after any loot generator** (`check.py` fails if one is left).
-- `python tools/coin_art.py` draws the three coins (`--sheet` for review).
+- `python tools/coin_art.py` draws the three coins and the three treasures (`--sheet` for review).
+- `python tools/income_sim.py --table` compares income per hour with prices (`--check` is in `check.py`).
 - After editing shop texts: `python tools/i18n.py`, then `python tools/i18n_trade_pt.py`.
 - Captures: `./gradlew runClient -PnoctisPreview -PnoctisShowcase=trade`.
 

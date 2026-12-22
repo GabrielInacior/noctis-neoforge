@@ -108,6 +108,7 @@ final class Capstones {
     int r = open(p);
     if (r == 0) return;
     say(p, T.tr("§6✦ A Capstone Trial waits: §f%s§6. Find open ground.", T.tr(TITLES[get(p, "path")])));
+    say(p, T.tr("§6This trial pays %s.", Coins.words(Rewards.CAPSTONE[Math.clamp(open(p), 1, 3)])));
     say(p, Component.empty().append(T.tr("§d[Accept the trial]")).withStyle(s -> s.withClickEvent(new ClickEvent.RunCommand("/noctis trial start"))));
   }
 
@@ -203,6 +204,7 @@ final class Capstones {
     }
     Progress.seti(p, "ult", r.rank);
     Progress.addRenown(p, 60 * r.rank);
+    Rewards.once(p, "capstone:" + r.rank, Rewards.CAPSTONE[Math.clamp(r.rank, 1, 3)], T.tr("Capstone Trial"));
     Progress.play(p, T.tr("§6Trial won"), r.rank == 1 ? T.tr("§dUltimate Art: %s", Ultimate.name(r.pact)) : T.tr("§dUltimate Art rank %s", ProgData.roman(r.rank)), 1.3f);
     if (r.rank == 1) {
       say(p, T.tr("§d✦ Ultimate Art learned: §f%s", Ultimate.name(r.pact)));

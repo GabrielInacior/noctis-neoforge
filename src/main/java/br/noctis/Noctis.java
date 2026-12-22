@@ -181,6 +181,8 @@ public class Noctis {
     Ledger.init();
     Lessons.init();
     Coins.init();
+    Purses.init();
+    CoinLoot.init(bus);
     Market.init();
     ITEMS.register(bus);
     bus.addListener(Ledger::register);

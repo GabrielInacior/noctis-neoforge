@@ -215,12 +215,12 @@ final class AssaultTest {
     x.p.snapTo(x.home.x, x.p.getY(), x.home.z, 0, 0);
     check(Assaults.sabotage(x.p, code) && s.force < force, "Sabotage weakens the host: " + force + " to " + s.force);
     check(!Assaults.sabotage(x.p, code), "Sabotage works once");
-    var silver = Foundry.item("silver_ingot");
+    Coins.pay(x.p, Coins.wallet(x.p));
     check(!Assaults.pay(x.p, code), "No silver, no deal");
     var paid = false;
     for (int i = 0; i < 40 && !paid; i++) {
       s.flags &= ~Assaults.PARLEYED;
-      x.p.getInventory().add(new net.minecraft.world.item.ItemStack(silver, 48));
+      Coins.add(x.p, 48L * Rewards.ASSAULT);
       paid = Assaults.pay(x.p, code);
     }
     check(paid && x.r.sieges.isEmpty(), "A host can be bought off");

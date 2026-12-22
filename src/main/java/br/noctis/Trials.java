@@ -118,6 +118,7 @@ final class Trials {
     r.until = p.level().getGameTime() + LIMIT;
     RUNS.put(p.getUUID(), r);
     Noctis.data(p).putString(PENDING, t.id());
+    if (!t.id().equals("prologue") && !Rewards.paid(p, "trial:" + t.id())) Noctis.say(p, T.tr("§6This trial pays %s.", Coins.words(Rewards.TRIAL)));
   }
 
   static void stop(ServerPlayer p) {
@@ -208,13 +209,14 @@ final class Trials {
     return fallback;
   }
 
-  private static void win(ServerPlayer p, Run r) {
+  static void win(ServerPlayer p, Run r) {
     RUNS.remove(p.getUUID());
     Noctis.data(p).remove(PENDING);
     var s = Quests.server(p);
     Quests.setFlag(Quests.book(s, p), "won_" + r.trial.id());
     Quests.dirty(s);
     Journals.changed(p);
+    Rewards.once(p, "trial:" + r.trial.id(), Rewards.TRIAL, T.tr("Trial won"));
     title(p, T.tr("§6The night gives ground"), T.tr("§7You are still standing"));
     r.level.playSound(null, p.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 1.5f, 1f);
     r.level.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1, p.getZ(), 40, 1.5, 1, 1.5, .05);

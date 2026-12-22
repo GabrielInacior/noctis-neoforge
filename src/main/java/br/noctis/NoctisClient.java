@@ -64,6 +64,7 @@ public class NoctisClient {
     bus.addListener(NemesisClient::hud);
     bus.addListener(MightClient::hud);
     MightClient.init();
+    WalletHud.init();
     bus.addListener(NemesisClient::modifiers);
     NemesisClient.init();
     bus.addListener(Appearance::layers);
@@ -184,6 +185,7 @@ public class NoctisClient {
     e.register(ProgressNet.State.TYPE, (msg, ctx) -> ProgressNet.state = msg);
     DialogueClient.register(e);
     e.register(TradeNet.View.TYPE, (msg, ctx) -> ShopScreen.receive(msg));
+    e.register(TradeNet.Wallet.TYPE, (msg, ctx) -> WalletHud.receive(msg));
     NemesisClient.register(e);
     MightClient.register(e);
   }
