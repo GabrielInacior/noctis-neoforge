@@ -1,4 +1,4 @@
-@page progress_overview | cat=progress | icon=pilgrim_key | see=blood_level,journey,gear_ladder
+@page progress_overview | cat=progress | icon=pilgrim_key | see=road_of_realms,blood_level,journey,gear_ladder
 title: The Road: Stages and Blood Levels ¦ A estrada: estágios e Níveis de Sangue
 summary: Six stages, from the first night to the Hollow Seraph, and the Blood Level that opens each step. ¦ Seis estágios, da primeira noite ao Serafim Oco, e o Nível de Sangue que abre cada passo.
 **Blood Level** is the single gate of the game. Kills do not unlock anything by themselves; levels do, and every boss is tuned for the level that opens it. ¦ O **Nível de Sangue** é a única porta do jogo. Mortes não destravam nada sozinhas; níveis destravam, e cada chefe é calibrado para o nível que o abre.
@@ -23,6 +23,29 @@ check: pact oath seal trial stage2 elder sovereigns stage3 vharn nyx gehena king
 - [[stage_5|Stage 5]]: Gehena. ¦ [[stage_5|Estágio 5]]: Gehena.
 - [[stage_6|Stage 6]]: the endgame, kings and the Seraph. ¦ [[stage_6|Estágio 6]]: o fim de jogo, reis e o Serafim.
 !lore The numbers above come from a pacing model of 6 kills a minute: Blood Level 8 in about 12 minutes, 18 in 1.2 hours, 28 in 3 hours, 55 in 14 hours, 90 in 25 hours and 100 in 29 hours. Expect to be slower. ¦ Os números acima vêm de um modelo de ritmo de 6 mortes por minuto: Nível de Sangue 8 em cerca de 12 minutos, 18 em 1,2 hora, 28 em 3 horas, 55 em 14 horas, 90 em 25 horas e 100 em 29 horas. Espere ser mais lento.
+
+@page road_of_realms | cat=progress | icon=pilgrim_key | see=progress_overview,crimson_gate,sovereigns,limiar_world
+title: The Road of Realms ¦ A estrada dos reinos
+summary: The one chain through the Nether, the Limiar, the End and Gehena: what each realm asks, what only it gives and why to go back. ¦ A corrente única pelo Nether, o Limiar, o End e Gehena: o que cada reino pede, o que só ele dá e por que voltar.
+Each step opens the next. Your Journal shows the whole road in its first chapter, with the step in front of you and where it is. Nothing stops you from exploring early: a realm that asks more of you says so when you first cross. ¦ Cada passo abre o próximo. O seu Diário mostra a estrada inteira no primeiro capítulo, com o passo à sua frente e onde ele fica. Nada impede explorar cedo: um reino que pede mais de você avisa na primeira travessia.
+T| Step ¦ Passo | Level ¦ Nível | What to do ¦ O que fazer
+R| 1 | 6 | Win the Trial of your pact ¦ Vencer a Provação do seu pacto
+R| 2 | 18 | Bring Blaze Rods from the Nether ¦ Trazer Varas de Blaze do Nether
+R| 3 | 28 | Fell a [[sovereigns|Sovereign]] in the Limiar ¦ Derrotar um [[sovereigns|Soberano]] no Limiar
+R| 4 | 40 | Slay [[vharn|Vharn]] and give the key his Cinder Heart ¦ Derrotar [[vharn|Vharn]] e dar à chave o Coração de Cinzas
+R| 5 | 50 | Slay [[nyx|Nyx]] and give the key her Void Eye ¦ Derrotar [[nyx|Nyx]] e dar à chave o Olho do Vazio
+R| 6 | 55 | Frame the [[crimson_gate|Crimson Gate]] with Mirror Silver and enter Gehena ¦ Erguer o [[crimson_gate|Portal Carmesim]] com Prata Espelhada e entrar em Gehena
+R| 7 | 70 | Defeat a [[kings|King]] of Gehena ¦ Derrotar um [[kings|Rei]] de Gehena
+R| 8 | 90 | Wake the [[seraph|Hollow Seraph]] with a Spirit Pearl of the Limiar ¦ Despertar o [[seraph|Serafim Oco]] com uma Pérola Espiritual do Limiar
+# What only each realm gives ¦ O que só cada reino dá
+T| Realm ¦ Reino | Only there ¦ Só lá | Daily tithe ¦ Tributo diário
+R| Nether | Cinnabar, the Ascendant metal; Vharn ¦ Cinábrio, o metal Ascendente; Vharn | 12 kills: Cinnabar, Ichor ¦ 12 mortes: Cinábrio, Ícor
+R| Limiar | Mirror Silver, Spirit Quartz, Spirit Iron; the Sovereigns ¦ Prata Espelhada, Quartzo Espiritual, Ferro Espiritual; os Soberanos | 10 kills: Mirror Silver, Spirit Quartz, Spirit Pearl ¦ 10 mortes: Prata Espelhada, Quartzo Espiritual, Pérola Espiritual
+R| End | The Void Eye; Nyx ¦ O Olho do Vazio; Nyx | 12 kills: Eclipse Shard, Blank Rune ¦ 12 mortes: Fragmento do Eclipse, Runa em Branco
+R| Gehena | Gehenite, the Exalted metal; the Kings and the Seraph ¦ Gehenita, o metal Exaltado; os Reis e o Serafim | 12 kills: Raw Gehenite, Ichor, a Silver Crown ¦ 12 mortes: Gehenita Bruta, Ícor, uma Coroa de Prata
+- The tithe is paid once each Minecraft day in each realm, to anyone bound to a pact. ¦ O tributo é pago uma vez por dia do Minecraft em cada reino, a quem tem um pacto.
+- The first crossing into each of these realms pays silver and a fifth of a level of Blood XP. ¦ A primeira travessia para cada um desses reinos paga prata e um quinto de nível de XP de Sangue.
+!tip The Limiar is the werewolves' country and Gehena the vampires'. The road takes every pact through both: hunters hold the Order's oldest warrants in each. ¦ O Limiar é a terra dos lobisomens e Gehena, a dos vampiros. A estrada leva todo pacto pelas duas: os caçadores carregam em cada uma os mandados mais antigos da Ordem.
 
 @page blood_level | cat=progress | icon=blood_vial | see=progress_overview,web_overview
 title: Blood XP and Blood Level ¦ XP de Sangue e Nível de Sangue

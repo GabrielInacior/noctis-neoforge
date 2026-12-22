@@ -247,6 +247,10 @@ assert _r.returncode==0,_r.stdout+_r.stderr
 _r=subprocess.run([sys.executable,'-I',str(root/'tools/atlas_minis.py'),'--check'],capture_output=True,text=True,encoding='utf8',timeout=600)
 print((_r.stdout.strip().splitlines() or [''])[-1])
 assert _r.returncode==0,_r.stdout+_r.stderr
+# The Road of Realms: every step's requirement is obtainable in survival and each realm really is the source of what the road takes from it (tools/road_check.py).
+_r=subprocess.run([sys.executable,str(root/'tools/road_check.py')],capture_output=True,text=True,encoding='utf8')
+print(_r.stdout.strip().splitlines()[-1] if _r.stdout.strip() else _r.stderr)
+assert _r.returncode==0,'road_check failed: '+_r.stdout+_r.stderr
 # The campaign spine: every flag read is set and every flag set is read, every story scene, thread step and ending is reachable, every speaker has a name, en/pt agree (tools/story_check.py; docs/LORE.md 'Story depth round').
 _r=subprocess.run([sys.executable,str(root/'tools/story_check.py')],capture_output=True,text=True,encoding='utf8')
 print((_r.stdout.strip().splitlines() or [''])[0 if _r.returncode==0 else -1])

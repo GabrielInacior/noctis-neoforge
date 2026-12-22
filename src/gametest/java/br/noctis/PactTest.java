@@ -525,6 +525,7 @@ public final class PactTest {
     bloodlines(test);
     PolishTest.run(test, p);
     ProgressionTest.run(test, p);
+    RoadTest.run(test, p);
     DepthTest.run(test, p);
     WebAuditDump.run();
     WebTest.run(test);
@@ -1097,6 +1098,9 @@ public final class PactTest {
     p.setItemInHand(
         InteractionHand.OFF_HAND,
         new net.minecraft.world.item.ItemStack(Foundry.item("cinder_heart")));
+    put(p, "wins", 0);
+    test.assertTrue(!Gehena.route(p) && get(p, "gateStage") == 1, "The key waits for a Sovereign of the Limiar");
+    put(p, "wins", 1);
     test.assertTrue(Gehena.route(p) && get(p, "gateStage") == 2, "Attune Nether");
     p.teleportTo(end, .5, 80, .5, java.util.Set.of(), 0, 0, true);
     p.setItemInHand(

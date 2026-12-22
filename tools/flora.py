@@ -2148,7 +2148,7 @@ def build_gate():
 
 def build_recipes():
     """Ingredients are checked against the vanilla item list and this mod's item definitions."""
-    recipe('profane_obsidian', ['obsidian', 'noctis:blood_vial', 'noctis:blood_vial', '#noctis:profane_catalysts'], 1)
+    recipe('profane_obsidian', ['obsidian', 'noctis:blood_vial', 'noctis:mirror_silver', '#noctis:profane_catalysts'], 1)
     itag('noctis:profane_catalysts', 'hemolite', 'ichor')
     recipe('blood_brazier', ['iron_bars', 'iron_bars', 'netherrack', 'noctis:blood_vial', 'noctis:bloodstone', 'noctis:hemolite'], 1, 'decorations')
     recipe('thornglow_bulb', ['noctis:thorn_bramble', 'noctis:thorn_bramble', 'noctis:hemolite', 'glowstone_dust'], 1)
