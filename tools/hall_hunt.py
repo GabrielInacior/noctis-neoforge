@@ -20,19 +20,19 @@ def dawn(d):
         ang = math.degrees(math.atan2(v, SU - u))
         dist = math.hypot(SU - u, v)
         ray = abs(((ang + 9) % 18) - 9) < 2.2 and 5 < dist < 27
-        r.set(u, v, 0, 'gold_block' if ray and abs(v) < 8 else 'cut_sandstone' if ray else 'smooth_quartz' if (u + v) % 2 else 'calcite')
+        r.set(u, v, 0, 'gold_block' if ray and abs(v) < 8 else 'smooth_quartz' if ray else 'smooth_stone' if abs(v) > 8 else 'cut_sandstone' if (u // 2 + v // 2) % 2 else 'smooth_sandstone')
     for u in range(0, 31):
         for v in (-15, 15):
             for y in range(1, 13):
                 m = u % 6
-                b = 'quartz_bricks' if y in (1, 12) else 'calcite'
+                b = 'quartz_bricks' if y == 12 else 'smooth_sandstone' if y < 4 else 'calcite'
                 if m == 0:
                     b = 'quartz_pillar[axis=y]'
                 elif 2 <= m <= 4 and 4 <= y <= 10 and not (y == 10 and m != 3):
                     b = 'yellow_stained_glass' if m == 3 else 'white_stained_glass'
                 r.set(u, v, y, b)
                 if 'glass' in b:
-                    r.set(u, v + (1 if v > 0 else -1), y, 'ochre_froglight' if (u + y) % 3 == 0 else 'smooth_sandstone')
+                    r.set(u, v + (1 if v > 0 else -1), y, 'ochre_froglight' if (u + y) % 5 == 0 else 'smooth_sandstone')
     # tall nave on quartz columns, clerestory above the aisles, pointed vault with gold ribs
     top = lambda v: 17 + int(round(6 * math.sqrt(max(0, 1 - (abs(v) / 9.5) ** 1.6))))
     for u in range(1, 30):
@@ -146,8 +146,15 @@ def dawn(d):
 def gunwarden(d):
     r = d.r
     for u, v in box_cells():
-        n = noise(u, v, 4, 131)
-        r.set(u, v, 0, 'coarse_dirt' if n > .55 else 'dirt_path' if n > .42 else 'packed_mud' if n > .25 else 'gravel')
+        m = math.hypot(u - 14, v)
+        ang = math.degrees(math.atan2(v, u - 14)) % 45
+        if abs(v) >= 10:
+            f = 'spruce_planks' if u % 4 else 'stripped_spruce_wood'
+        elif m < 6.5:
+            f = 'polished_andesite' if 5.3 < m or min(ang, 45 - ang) * math.pi / 180 * m < .7 and (ang < 22 or ang > 23) else 'stone_bricks'
+        else:
+            f = 'polished_andesite' if abs(v) <= 1 else 'packed_mud'
+        r.set(u, v, 0, f)
     # palisade of sharpened logs on three sides
     for u in range(0, 31):
         for v in range(-15, 16):
@@ -283,12 +290,10 @@ def arcanum(d):
         ang = math.degrees(math.atan2(v, u - CU))
         f = 'polished_blackstone_bricks'
         if o <= R:
-            f = 'black_concrete' if rr < 10 else 'dark_prismarine'
+            f = 'polished_blackstone' if rr < 10 else 'dark_prismarine'
             if 3.4 < rr < 4.2 or 6.6 < rr < 7.3 or 9.6 < rr < 10.4:
                 f = 'waxed_cut_copper'
-            elif rr < 9.6 and abs(((ang + 15) % 30) - 15) * math.pi / 180 * rr < .5 and rr > 4.2:
-                f = 'waxed_copper_block'
-            elif rr < 9.6 and h(u, v, 5) < .08:
+            elif rr < .8 or abs(rr - 8) < .5 and abs(((ang + 30) % 60) - 30) < 4:
                 f = 'pearlescent_froglight'
         r.set(u, v, 0, f)
     for u in range(0, 31):
@@ -327,36 +332,30 @@ def arcanum(d):
                 r.set(u, v, y, 'waxed_cut_copper' if abs(u - CU) <= 0 or v == 0 else 'deepslate_tiles')
             if h(u, v, 77) < .075 and abs(v) > 0 and u != CU:
                 r.set(u, v, y0, 'pearlescent_froglight' if h(u, v, 78) < .5 else 'pearlescent_froglight')
-    # the orrery: a sun on a chain, two brass rings, planets riding them
+    # the armillary: a sun inside three brass rings, one level, one upright, one leaning, a world riding each
+    CY = 13
     x, z = r.xz(CU, 0)
-    hang(r.w, x, z, 14, 'shroomlight')
-    for du, dv, dy in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, -1)):
-        r.set(CU + du, dv, 14 + dy, 'ochre_froglight')
-    for rad, y, block in ((4.6, 13, 'waxed_cut_copper_slab[type=top]'), (8.2, 12, 'waxed_weathered_cut_copper_slab[type=top]')):
-        for u, v in box_cells():
-            if rad - .55 <= math.hypot(u - CU, v) < rad + .55:
-                r.set(u, v, y, block)
-        for k in range(4):
-            a = math.radians(k * 90 + (45 if rad > 6 else 0) + 20)
-            u, v = round(CU + rad * math.cos(a)), round(rad * math.sin(a))
-            xx, zz = r.xz(u, v)
-            yy = y + 1
-            while yy < 40 and not r.w.has(xx, yy, zz):
-                r.w.set(xx, yy, zz, 'iron_chain')
-                yy += 1
-    for i, (rad, deg, y, b) in enumerate(((4.6, 60, 13, 'lapis_block'), (4.6, 235, 13, 'raw_copper_block'), (8.2, 100, 12, 'prismarine_bricks'),
-                                          (8.2, 215, 12, 'redstone_block'), (8.2, 320, 12, 'amethyst_block'))):
-        a = math.radians(deg)
-        u, v = round(CU + rad * math.cos(a)), round(rad * math.sin(a))
-        for du in (-1, 0, 1):                                              # a ball, not a cross: the corners come off
-            for dv in (-1, 0, 1):
-                for dy in (-1, 0, 1):
-                    if abs(du) + abs(dv) + abs(dy) < 3:
-                        shell = {'lapis_block': 'blue', 'raw_copper_block': 'orange', 'prismarine_bricks': 'cyan', 'redstone_block': 'red', 'amethyst_block': 'purple'}[b]
-                        r.set(u + du, v + dv, y - 1 + dy, b if (du, dv, dy) == (0, 0, 0) else f'{shell}_stained_glass')
-    d.emit(CU, 0, 14, 'orbit:end_rod:6.4', 5, (0, 0, 0), .05, 2)
-    d.emit(CU, 0, 11, 'orbit:enchant:9.6', 6, (0, 0, 0), -.03, 2)
-    d.emit(CU, 0, 2, 'enchant', 12, (3, 3, .5), 1.0, 4)
+
+    def ring(rad, block, point):
+        for t in range(0, 360, 3):
+            a = math.radians(t)
+            du, dv, dy = point(rad * math.cos(a), rad * math.sin(a))
+            r.set(CU + int(round(du)), int(round(dv)), CY + int(round(dy)), block)
+
+    ring(7.2, 'gold_block', lambda p, q: (0, p, q))
+    ring(4.8, 'waxed_weathered_cut_copper', lambda p, q: (p * .7, q, p * .7))
+    for du in (-1, 0, 1):
+        for dv in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                if abs(du) + abs(dv) + abs(dy) < 3:
+                    r.set(CU + du, dv, CY + dy, 'ochre_froglight')
+    hang(r.w, x, z, CY + 2, 'iron_chain')
+    hang(r.w, x, z, CY + 8, 'iron_chain')
+    for dv in range(2, 8):                                                # the arm the worlds ride on
+        r.set(CU, dv, CY, 'iron_chain[axis=V]')
+        r.set(CU, -dv, CY, 'iron_chain[axis=V]')
+    for dv, dy, b in ((7, 0, 'lapis_block'), (-5, 5, 'redstone_block'), (-5, -5, 'emerald_block')):
+        r.set(CU - 1, dv, CY + dy, b)
     r.set(CU, 0, 1, 'library_globe[facing=B]')
     # instruments and study: the great telescope, desks, shelves of scrolls, a mapping table
     for k in range(10):
@@ -446,9 +445,11 @@ def house(d, u0, u1, v0, v1, height, wall, roof, lit, side):
 def nightblade(d):
     r = d.r
     for u, v in box_cells():
-        f = pick(('cobbled_deepslate', 'deepslate_tiles', 'cobbled_deepslate', 'mud_bricks', 'polished_blackstone_bricks'), u, v)
+        f = 'polished_blackstone' if abs(v) == 4 else 'cobbled_deepslate' if abs(v) < 4 else 'deepslate_tiles' if abs(v) < 9 else 'deepslate_bricks'
+        if u % 6 == 0 and abs(v) < 4:
+            f = 'polished_blackstone_bricks'
         r.set(u, v, 0, f)
-        if 2 < u < 20 and abs(v) < 7 and noise(u, v, 2, 141) > .74 and abs(v) > 1:
+        if v == 5 and 3 < u < 21:
             r.set(u, v, -1, 'deepslate')
             r.set(u, v, 0, 'water[level=0]')
     for u in range(0, 31):                                                # the walls behind the houses
@@ -465,7 +466,7 @@ def nightblade(d):
         v0, v1 = (-14, -9) if side < 0 else (9, 14)
         house(d, u0, u1, v0, v1, height, wall, roof, lit, side)
     # lines and ropes strung over the alley, lanterns on them
-    for u, y in ((4, 8), (11, 10), (18, 7)):
+    for u, y in ((4, 7), (11, 7), (18, 6)):
         for v in range(-8, 9):
             r.set(u, v, y, 'iron_chain[axis=V]')
         for v in (-6, -1, 4):
@@ -507,16 +508,23 @@ def nightblade(d):
                     continue
                 corner = abs(v) == 6
                 r.set(u, v, y, 'polished_blackstone' if corner else 'deepslate_tiles' if y % 6 == 0 else 'deepslate_bricks')
-    for v in range(-5, 6):
-        for y in range(11, 22):
+    for v in range(-6, 7):                                                # white face, black rim, twelve marks, two hands
+        for y in range(10, 23):
             rr = math.hypot(v, y - 16)
-            if rr <= 5.2:
-                b = 'polished_blackstone' if rr > 4.3 else 'pearlescent_froglight' if rr > .8 else 'gold_block'
-                if (v == 0 and 16 < y <= 20) or (y == 16 and -3 <= v < 0):
+            if rr <= 6.4:
+                b = 'black_concrete' if rr > 5.6 else 'quartz_block'
+                if 3.9 < rr <= 4.7 and (v == 0 or y == 16):
                     b = 'black_concrete'
-                elif 3.2 < rr <= 4.3 and (v == 0 or y == 16 or abs(abs(v) - abs(y - 16)) == 0):
+                if (v == 0 and 16 <= y <= 18) or (y == 16 and 0 <= v <= 2):
                     b = 'black_concrete'
-                r.set(27, v, y, b)
+                if rr < .8:
+                    b = 'gold_block'
+                r.set(26, v, y, b)
+                r.set(27, v, y, 'polished_blackstone')
+    for v in (-7, 7):
+        r.set(26, v, 16, 'polished_blackstone')
+        r.set(27, v, 16, 'polished_blackstone')
+        r.set(26, v, 17, 'soul_lantern[hanging=false]')
     for k in range(7):
         for v in range(-6 + k, 7 - k):
             for u in range(27, 31):

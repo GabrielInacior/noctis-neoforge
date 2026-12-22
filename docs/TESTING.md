@@ -14,6 +14,10 @@ Implemented and checked by machine: generator walk and floating checks, `support
 - [ ] First entry right after a server start on a slow machine (the Hall may still be placing).
 - [ ] The Vault door at the centre seal, and the Vault's way back.
 - [ ] Frame rate in the rotunda looking down a wing.
+- [ ] Turn round at the arrival: the organ stands over you, under the rose window; walk under the loft without bumping.
+- [ ] Climb and descend every threshold stair without jumping; try both stairs into the deep and the four bridges.
+- [ ] Fall off a bridge or balustrade: no damage, and you can walk back up.
+- [ ] The balcony thrones are scenery (no way up): check that this does not read as a bug.
 ## Nemesis and named voice bodies (22/12/2026, branch wt/looks)
 
 - **Implemented and passing, GameTest** (`NemesisLookTest`, inside `pactos`): every composed part exists and is painted, all thirty weapons have a model, 20000 random looks wear what they claim, the look survives the name, a glaive reaches further, every named voice has a distinct body.

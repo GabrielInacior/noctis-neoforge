@@ -1,5 +1,15 @@
 # Changelog
 
+## Hall of Oaths, second round: levels, thresholds, towers (22/12/2026, branch wt/hall)
+
+[docs/HALL.md](docs/HALL.md). Status: implemented, captured in the preview client; **no person has walked it**.
+
+- Arrival on a terrace over a flared nave; the rotunda sunken round a bridged deep, with a hung blood-glass heart, a balcony of thrones and colossi at the three doors.
+- A great organ on a loft over the arrival door (two new pipe blocks); the rose window raised above it.
+- Every domain stands at its own height behind a themed threshold with a stair and windows; corners cut so no footprint is a rectangle; towers outside.
+- Galleries rebuilt as a progression (hall of colossi, gates, thresholds, end).
+- Redesigned: Strigoi maw, Moonhowl gate (crescent), Frostfang lodge, Draugr floor, sword and banners, Arcanum armillary, Nightblade clock, Lilin colours, Dawn's floor; patterned floors instead of random speckle.
+
 ## The Hall of Oaths rebuilt as one cathedral (22/12/2026, branch wt/hall)
 
 Design and the thirteen domains: [docs/HALL.md](docs/HALL.md). Status: implemented, GameTest green, captured in the preview client; **no person has walked it**.
