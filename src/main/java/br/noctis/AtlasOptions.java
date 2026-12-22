@@ -35,6 +35,26 @@ final class AtlasOptions {
     }
   }
 
+  /** Where the pact's power plate (the energy readout and the selected art) sits: left of the hotbar as before, right of it, or off (the shapeshift timer stays). */
+  enum Plate {
+    LEFT, RIGHT, OFF
+  }
+
+  /**
+   * The left edge of the power plate in GUI pixels, and whether it had to move up a row. {@code guiWidth} is the screen, {@code right} the placement,
+   * {@code offhandGap} the room the offhand slot takes on the left (30 when it is shown there) and {@code indicator} the room the attack indicator of the hotbar takes
+   * on the right of a right-handed player (24 when it is shown). Pure, so the tests run it.
+   */
+  static int plateX(int guiWidth, Plate side, int offhandGap, int indicator, boolean leftHanded) {
+    int plate = 56;
+    if (side == Plate.RIGHT) {
+      int x = guiWidth / 2 + 91 + 6 + (leftHanded ? offhandGap : indicator);
+      return x + plate <= guiWidth - 3 ? x : -1;
+    }
+    int x = guiWidth / 2 - 151 - (leftHanded ? 0 : offhandGap);
+    return x >= 3 ? x : -1;
+  }
+
   /** Narrowest and widest compass strip in GUI pixels (the baked picture is {@link CompassMath#MAX_WIDTH} wide). */
   static final int MIN_STRIP = 140, MAX_STRIP = CompassMath.MAX_WIDTH;
 
@@ -80,5 +100,12 @@ final class AtlasOptions {
 
   static int clampFade(int blocks) {
     return Math.clamp(blocks, 300, 5000);
+  }
+
+  /** What the follow key does, from the live state: the id to toggle and the message, or null when there is nothing to follow. Pure over the state. */
+  static String[] followTarget(AtlasNet.State st) {
+    if (!st.follows().isEmpty()) return new String[] {st.follows().getFirst(), "stop"};
+    for (var q : st.quests()) if (!st.follows().contains(q.id())) return new String[] {q.id(), "start"};
+    return null;
   }
 }

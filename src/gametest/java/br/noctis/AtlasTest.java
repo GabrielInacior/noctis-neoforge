@@ -53,7 +53,9 @@ final class AtlasTest {
       AtlasMapTest.run(test);
       AtlasPlacesTest.run();
       AtlasOptionsTest.run();
+      int before = checks;
       MinisTest.run();
+      LOG.info("[AtlasTest] the models and the label rules ran {} checks", checks - before);
     } catch (RuntimeException e) {
       check(false, "The Atlas test threw " + e);
       LOG.error("[AtlasTest] exception", e);
@@ -294,6 +296,19 @@ final class AtlasTest {
     int autos = 0;
     for (var m : list) if (m.auto()) autos++;
     check(autos == 1 && list.size() <= Marks.CAP && list.getLast().x() == 8, "There is one death mark, the last one, and it never pushes the list over the cap: " + autos + " " + list.size());
+    e.marks.clear();
+    // the death mark is the player's setting and the server honours it: off makes no waypoint
+    check(e.deathMark, "The death mark is on for a new player");
+    check(AtlasServer.fell(p) && e.marks.size() == 1 && e.marks.get(0).auto(), "A player who fell gets a death waypoint");
+    e.marks.clear();
+    AtlasServer.act(p, new AtlasNet.Act(AtlasNet.Act.PREF, AtlasNet.Act.PREF_DEATH, 0, 0, 0));
+    check(!e.deathMark, "The client's setting reaches the server");
+    check(!AtlasServer.fell(p) && e.marks.isEmpty(), "With the setting off no death waypoint is made");
+    check(!AtlasData.Entry.load(e.save()).deathMark, "The setting is saved");
+    AtlasServer.act(p, new AtlasNet.Act(AtlasNet.Act.PREF, "no_such_setting", 0, 1, 0));
+    check(!e.deathMark, "An unknown setting changes nothing");
+    AtlasServer.act(p, new AtlasNet.Act(AtlasNet.Act.PREF, AtlasNet.Act.PREF_DEATH, 0, 1, 0));
+    check(e.deathMark && AtlasServer.fell(p) && e.marks.size() == 1, "Turned back on, the next fall is marked");
     e.marks.clear();
   }
 

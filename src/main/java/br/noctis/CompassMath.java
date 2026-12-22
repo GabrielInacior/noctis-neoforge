@@ -93,4 +93,27 @@ final class CompassMath {
     }
     return count;
   }
+
+  /**
+   * The experience flash without the vanilla method: vanilla shows the experience bar for five seconds after the experience changes, and this counts the same
+   * five seconds from the first sample that differs from the one before. The first sample after a login is not a change. Pure state, no game classes.
+   */
+  static final class XpWatch {
+    static final int TICKS = 100;
+    private int total = Integer.MIN_VALUE, level = Integer.MIN_VALUE;
+    private long changed = Long.MIN_VALUE / 2;
+
+    /** Feeds one sample (the game time, the total experience points and the level); returns whether the bar should flash now. */
+    boolean sample(long now, int totalPoints, int levels) {
+      if (total != Integer.MIN_VALUE && (totalPoints != total || levels != level)) changed = now;
+      total = totalPoints;
+      level = levels;
+      return now >= changed && now - changed < TICKS;
+    }
+
+    void reset() {
+      total = level = Integer.MIN_VALUE;
+      changed = Long.MIN_VALUE / 2;
+    }
+  }
 }

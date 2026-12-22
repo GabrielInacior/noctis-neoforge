@@ -182,24 +182,36 @@ final class WorldMarks {
       int sx = px[i], sy = py[i];
       int alpha = (dist[i] < 12 ? 120 + dist[i] * 10 : 255) * fade(dist[i], fadeFrom, fadeTo) / 255;
       // the beam: from the spot up to the icon, fading upward
-      if (project(x[i] - ex, y[i] - ey, z[i] - ez, yaw, pitch, fov, w, h, b)) {
-        int by = Math.round(b[1]);
-        int y0 = Math.max(minY, Math.min(sy, by) - 40), y1 = Math.min(h, Math.max(sy, by));
-        if (y1 > y0) g.fillGradient(sx, y0, sx + 1, y1, CompassMath.withAlpha(color[i], 0), CompassMath.withAlpha(color[i], Math.min(alpha, 150)));
-      }
-      g.blit(RenderPipelines.GUI_TEXTURED, CompassHud.SMALL, sx - CompassHud.CS / 2, sy - CompassHud.CS / 2, icon[i] * CompassHud.CS, 0, CompassHud.CS, CompassHud.CS, CompassHud.SHEET_S, CompassHud.CS, CompassMath.withAlpha(color[i], alpha));
+      boolean beam = project(x[i] - ex, y[i] - ey, z[i] - ez, yaw, pitch, fov, w, h, b);
+      int by = beam ? Math.round(b[1]) : Integer.MIN_VALUE;
+      beacon(g, sx, sy, by, Math.max(minY, Math.min(sy, beam ? by : sy) - 40), h, icon[i], color[i], alpha);
     }
     // the name and the distance, below the icon, for the one marker nearest the middle of the view only (the others stay clean); the plate covers the beam
     if (label >= 0) {
-      int sx = px[label], sy = py[label];
-      int alpha = fade(dist[label], fadeFrom, fadeTo);
-      int tw = Math.max(font.width(name[label]), font.width(far[label]));
-      int y0 = sy + CompassHud.CS / 2 + 3;
-      g.fill(sx - tw / 2 - 4, y0, sx + tw / 2 + 4, y0 + 24, CompassMath.withAlpha(0xff120d0a, Math.min(alpha, 0xc0)));
-      g.centeredText(font, name[label], sx, y0 + 3, CompassMath.withAlpha(0xfff4e8cc, alpha));
-      g.centeredText(font, far[label], sx, y0 + 13, CompassMath.withAlpha(0xffb8aa94, alpha));
+      plate(g, font, px[label], py[label], name[label], far[label], fade(dist[label], fadeFrom, fadeTo));
     }
   }
+
+  /**
+   * One beacon: the beam from the spot on the ground ({@code groundY}, or MIN_VALUE for none) up to the icon at ({@code sx}, {@code sy}), starting no higher than {@code top} and ending no
+   * lower than {@code bottom}, then the icon. Shared with the preview of the options screen, so what the screen shows is what the world draws.
+   */
+  static void beacon(GuiGraphicsExtractor g, int sx, int sy, int groundY, int top, int bottom, int ic, int col, int alpha) {
+    int y0 = top, y1 = Math.min(bottom, Math.max(sy, groundY));
+    if (groundY != Integer.MIN_VALUE && y1 > y0) g.fillGradient(sx, y0, sx + 1, y1, CompassMath.withAlpha(col, 0), CompassMath.withAlpha(col, Math.min(alpha, 150)));
+    g.blit(RenderPipelines.GUI_TEXTURED, CompassHud.SMALL, sx - CompassHud.CS / 2, sy - CompassHud.CS / 2, ic * CompassHud.CS, 0, CompassHud.CS, CompassHud.CS, CompassHud.SHEET_S, CompassHud.CS, CompassMath.withAlpha(col, alpha));
+  }
+
+  /** The name and the distance in a plate below the icon (the plate covers the beam). Height {@link #PLATE_H}. */
+  static void plate(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, int sx, int sy, String label, String distance, int alpha) {
+    int tw = Math.max(font.width(label), font.width(distance));
+    int y0 = sy + CompassHud.CS / 2 + 3;
+    g.fill(sx - tw / 2 - 4, y0, sx + tw / 2 + 4, y0 + PLATE_H, CompassMath.withAlpha(0xff120d0a, Math.min(alpha, 0xc0)));
+    g.centeredText(font, label, sx, y0 + 3, CompassMath.withAlpha(0xfff4e8cc, alpha));
+    g.centeredText(font, distance, sx, y0 + 13, CompassMath.withAlpha(0xffb8aa94, alpha));
+  }
+
+  static final int PLATE_H = 24;
 
   private static final int[] ix = new int[MAX], iy = new int[MAX];
 

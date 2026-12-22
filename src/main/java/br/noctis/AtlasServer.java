@@ -36,6 +36,7 @@ final class AtlasServer {
     var e = data.entry(p.getUUID(), s.overworld().getGameTime());
     if (Quests.enabled() && sync(s, p, e)) data.setDirty();
     if (probe(s, p, e)) data.setDirty();
+    if (retryPoses(s, p, e)) data.setDirty();
     push(s, p, false);
   }
 
@@ -65,6 +66,7 @@ final class AtlasServer {
     LAST.remove(ev.getEntity().getUUID());
     PROBE.remove(ev.getEntity().getUUID());
     RATE.remove(ev.getEntity().getUUID());
+    POSE_AT.remove(ev.getEntity().getUUID());
   }
 
   @SubscribeEvent
@@ -203,6 +205,13 @@ final class AtlasServer {
         sites(s, p);
         return;
       }
+      case AtlasNet.Act.PREF -> {
+        if (AtlasNet.Act.PREF_DEATH.equals(m.id())) {
+          e.deathMark = m.x() != 0;
+          data.setDirty();
+        }
+        return;
+      }
       case AtlasNet.Act.FOLLOW -> {
         var b = Quests.peek(p);
         var q = b == null ? null : b.find(NemesisData.uuid(m.id()));
@@ -267,15 +276,21 @@ final class AtlasServer {
 
   @SubscribeEvent
   static void died(net.neoforged.neoforge.event.entity.living.LivingDeathEvent ev) {
-    if (!(ev.getEntity() instanceof ServerPlayer p)) return;
+    if (ev.getEntity() instanceof ServerPlayer p) fell(p);
+  }
+
+  /** The player fell: a death waypoint where, unless the player turned it off (the setting lives on the server, sent by the client). Returns whether one was made. */
+  static boolean fell(ServerPlayer p) {
     var s = Quests.server(p);
     int dim = Atlas.dim(p.level());
-    if (!Marks.dimOk(dim)) return;
+    if (!Marks.dimOk(dim)) return false;
     var data = AtlasData.of(s);
     var e = data.entry(p.getUUID(), s.overworld().getGameTime());
+    if (!e.deathMark) return false;
     Marks.death(e.marks, dim, p.getBlockX(), p.getBlockY(), p.getBlockZ());
     data.setDirty();
     marks(p, e);
+    return true;
   }
 
   // ------------------------------------------------------------------ discovery
@@ -353,6 +368,7 @@ final class AtlasServer {
     long key = Atlas.pack(dim, type, place.x, place.z);
     if (!e.discover(key)) return;
     int pose = p.level() instanceof ServerLevel level && Atlas.dim(level) == dim ? poseAt(level, place.sid, place.x, place.z) : MiniPose.NONE;
+    if (pose == NO_JIGSAW) pose = MiniPose.NONE;
     e.poses.put(key, pose);
     data.setDirty();
     byte owner = owner(s, key);
@@ -373,22 +389,89 @@ final class AtlasServer {
     return MiniPose.NONE;
   }
 
-  /** The pose of the structure with this id whose box holds the point, read from its chunk when that chunk is loaded; {@link MiniPose#NONE} when it is not. */
+  /** Answer of {@link #poseAt} for a structure that was found and has no jigsaw piece: there is no pose to wait for. */
+  static final int NO_JIGSAW = Integer.MIN_VALUE;
+
+  /** Places whose pose is still unknown and was asked for on this run, per player, so a retry that finds nothing is not repeated every second. */
+  private static final Map<UUID, Long> POSE_AT = new HashMap<>();
+
+  /**
+   * The pose of the structure with this id whose box holds the point, read when its chunk is loaded: the start in the chunk of the point, or in the chunk the
+   * point's chunk refers to (a structure starts in one chunk and reaches many). {@link MiniPose#NONE} when the chunk of the point or the chunk of the start is not
+   * loaded (ask again later), {@link #NO_JIGSAW} when the start was read and has no jigsaw piece.
+   */
   static int poseAt(ServerLevel level, String sid, int x, int z) {
     var chunk = level.getChunkSource().getChunkNow(x >> 4, z >> 4);
     if (chunk == null) return MiniPose.NONE;
     var registry = level.registryAccess().lookupOrThrow(Registries.STRUCTURE);
+    String path = sid.substring(sid.indexOf(':') + 1);
     for (var en : chunk.getAllStarts().entrySet()) {
       var id = registry.getKey(en.getKey());
-      var st = en.getValue();
-      if (id == null || !sid.equals(id.getNamespace() + ":" + id.getPath()) || st == null || !st.isValid()) continue;
-      var box = st.getBoundingBox();
-      if (x < box.minX() - 8 || x > box.maxX() + 8 || z < box.minZ() - 8 || z > box.maxZ() + 8) continue;
-      var c = box.getCenter();
-      int pose = pose(st, c.getX(), c.getZ());
-      return pose == MiniPose.NONE ? MiniPose.NONE : rebase(pose, c.getX() - x, c.getZ() - z);
+      int r = poseOf(en.getValue(), id == null ? null : id.getPath(), path, x, z);
+      if (r != MiniPose.NONE) return r;
+    }
+    for (var en : chunk.getAllReferences().entrySet()) {
+      var id = registry.getKey(en.getKey());
+      if (id == null || !path.equals(id.getPath())) continue;
+      for (long l : en.getValue()) {
+        var start = level.getChunkSource().getChunkNow(net.minecraft.world.level.ChunkPos.getX(l), net.minecraft.world.level.ChunkPos.getZ(l));
+        if (start == null) continue;
+        int r = poseOf(start.getStartForStructure(en.getKey()), path, path, x, z);
+        if (r != MiniPose.NONE) return r;
+      }
     }
     return MiniPose.NONE;
+  }
+
+  private static int poseOf(net.minecraft.world.level.levelgen.structure.StructureStart st, String idPath, String path, int x, int z) {
+    if (idPath == null || !path.equals(idPath) || st == null || !st.isValid()) return MiniPose.NONE;
+    var box = st.getBoundingBox();
+    if (x < box.minX() - 8 || x > box.maxX() + 8 || z < box.minZ() - 8 || z > box.maxZ() + 8) return MiniPose.NONE;
+    var c = box.getCenter();
+    int pose = pose(st, c.getX(), c.getZ());
+    return pose == MiniPose.NONE ? NO_JIGSAW : rebase(pose, c.getX() - x, c.getZ() - z);
+  }
+
+  /** How many places without a pose are asked about in one pass. */
+  static final int POSE_TRIES = 8;
+
+  /**
+   * A place found while its chunk was not loaded (the name registry found it, or the chunk unloaded between the probe and the pose) has no pose, and the map
+   * does not draw a model it could turn the wrong way. Every five seconds the places of this dimension that still have none are looked up again, a few at a
+   * time, in the chunks that are loaded; a pose that is found is saved and sent. Cost: one pass over at most 4096 keys every five seconds, and a chunk lookup for
+   * the (few) keys without a pose.
+   */
+  static boolean retryPoses(MinecraftServer s, ServerPlayer p, AtlasData.Entry e) {
+    if (!(p.level() instanceof ServerLevel level)) return false;
+    long now = level.getGameTime();
+    var last = POSE_AT.get(p.getUUID());
+    if (last != null && now - last < 100) return false;
+    POSE_AT.put(p.getUUID(), now);
+    int dim = Atlas.dim(level), tries = 0;
+    var keys = new ArrayList<Long>();
+    for (long key : e.found.toLongArray()) {
+      if (Atlas.packDim(key) != dim || e.poses.get(key) != MiniPose.NONE) continue;
+      var place = Atlas.place(Atlas.packType(key));
+      if (place == null || tries >= POSE_TRIES) continue;
+      int x = Atlas.packX(key), z = Atlas.packZ(key);
+      if (level.getChunkSource().getChunkNow(x >> 4, z >> 4) == null) continue;
+      tries++;
+      int pose = poseAt(level, place.id(), x, z);
+      if (pose == MiniPose.NONE || pose == NO_JIGSAW) continue;
+      e.poses.put(key, pose);
+      keys.add(key);
+    }
+    if (keys.isEmpty()) return false;
+    long[] ks = new long[keys.size()];
+    byte[] owners = new byte[ks.length];
+    int[] poses = new int[ks.length];
+    for (int i = 0; i < ks.length; i++) {
+      ks[i] = keys.get(i);
+      owners[i] = owner(s, ks[i]);
+      poses[i] = e.poses.get(ks[i]);
+    }
+    AtlasNet.send(p, new AtlasNet.Sites(false, ks, owners, poses));
+    return true;
   }
 
   /** The same pose measured from another reference point: the offset gains the shift between the two (the key of a named place is its settlement centre, not the box centre). */

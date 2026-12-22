@@ -137,10 +137,13 @@ final class QuickCast {
   static void draw(GuiGraphicsExtractor g, Minecraft mc, Ledger a) {
     // Reserve the left margin of the hotbar. A left-handed player has the offhand on the right.
     boolean left = mc.player.getMainArm() == net.minecraft.world.entity.HumanoidArm.LEFT;
-    int gap = mc.player.getOffhandItem().isEmpty() || left ? 0 : 30;
-    int x = g.guiWidth() / 2 - 151 - gap, y = g.guiHeight() - 22;
-    if (x < 3) {
-      x = g.guiWidth() / 2 - 151;
+    int gap = mc.player.getOffhandItem().isEmpty() ? 0 : 30;
+    var side = AtlasConfig.plate();
+    int indicator = mc.options.attackIndicator().get() == net.minecraft.client.AttackIndicatorStatus.HOTBAR ? 24 : 0;
+    // the plate sits left of the hotbar (past the offhand slot of a right-handed player) or right of it (past the offhand slot of a left-handed one, or the attack indicator); with no room it moves up a row
+    int x = AtlasOptions.plateX(g.guiWidth(), side == AtlasOptions.Plate.OFF ? AtlasOptions.Plate.LEFT : side, gap, indicator, left), y = g.guiHeight() - 22;
+    if (x < 0) {
+      x = side == AtlasOptions.Plate.RIGHT ? Math.max(3, g.guiWidth() - 59) : g.guiWidth() / 2 - 151;
       y -= 25;
     }
     int tint =
@@ -153,6 +156,10 @@ final class QuickCast {
         };
     // The plate is pixel art, one frame per bloodline (tools/hud.py). Before an Oath only the
     // text and bar part of the frame is shown.
+    if (side == AtlasOptions.Plate.OFF) {
+      formCounter(g, mc, x, y - (hintUntil > mc.player.tickCount ? 34 : 20), tint);
+      return;
+    }
     String frame = "plate_" + (a.line() < 0 ? Bloodline.LINES[(a.path() - 1) * 4].id() : Bloodline.LINES[a.line()].id());
     if (a.line() < 0) UiKit.blit(g, frame, x + 21, y, 21, 0, 35, 22, 56, 22);
     else UiKit.blit(g, frame, x, y, 0, 0, 56, 22, 56, 22);

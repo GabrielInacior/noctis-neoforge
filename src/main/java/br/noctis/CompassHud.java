@@ -378,27 +378,58 @@ final class CompassHud {
 
   // ------------------------------------------------------------------ the vanilla locator bar
 
+  private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("noctis");
   private static java.lang.invoke.MethodHandle prioritiseXp;
   private static boolean reflected;
+  /** How the experience flash is decided, for the log and the tests: "vanilla" (its own method, by reflection) or "watch" (the {@link XpWatch} below). */
+  static String xpMode = "unknown";
+  private static final CompassMath.XpWatch WATCH = new CompassMath.XpWatch();
 
-  /** Whether vanilla would show the experience bar right now instead of the locator (it does for five seconds after the experience changes): its private {@code willPrioritizeExperienceInfo}, read by reflection once. */
-  private static boolean xpPriority(Minecraft mc) {
-    if (!reflected) {
-      reflected = true;
+  /**
+   * Looks for the vanilla method once, with the exact name first and then by shape (a private method with no argument that returns boolean and has "Experience"
+   * and "Prioritize" in its name, in case Mojang renames it), and logs what was found. Nothing here can throw: when no method is found the {@link XpWatch}
+   * decides, so the experience bar still flashes after the experience changes. Returns the mode.
+   */
+  static String selfCheck() {
+    if (reflected) return xpMode;
+    reflected = true;
+    try {
+      java.lang.reflect.Method found = null;
       try {
-        var m = net.minecraft.client.gui.Gui.class.getDeclaredMethod("willPrioritizeExperienceInfo");
-        m.setAccessible(true);
-        prioritiseXp = java.lang.invoke.MethodHandles.lookup().unreflect(m);
-      } catch (ReflectiveOperationException | RuntimeException e) {
-        prioritiseXp = null; // the fallback below: the locator is hidden and so is the number, the experience bar never flashes
+        found = net.minecraft.client.gui.Gui.class.getDeclaredMethod("willPrioritizeExperienceInfo");
+      } catch (NoSuchMethodException e) {
+        for (var m : net.minecraft.client.gui.Gui.class.getDeclaredMethods())
+          if (m.getParameterCount() == 0 && m.getReturnType() == boolean.class && m.getName().contains("Experience") && m.getName().contains("Priorit")) found = m;
+      }
+      if (found != null) {
+        found.setAccessible(true);
+        prioritiseXp = java.lang.invoke.MethodHandles.lookup().unreflect(found);
+        xpMode = "vanilla";
+        LOG.info("[Atlas] locator bar: using the vanilla method {} to know when the experience bar shows", found.getName());
+        return xpMode;
+      }
+    } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+      LOG.warn("[Atlas] locator bar: the vanilla experience method could not be used ({})", e.toString());
+    }
+    prioritiseXp = null;
+    xpMode = "watch";
+    LOG.warn("[Atlas] locator bar: the vanilla method for the experience flash was not found in this Minecraft; the Atlas follows the experience itself (the bar shows for five seconds after it changes)");
+    return xpMode;
+  }
+
+  /** Whether the experience bar should show right now instead of the locator (five seconds after the experience changes). */
+  private static boolean xpPriority(Minecraft mc) {
+    selfCheck();
+    if (prioritiseXp != null) {
+      try {
+        return (boolean) prioritiseXp.invoke(mc.gui);
+      } catch (Throwable e) {
+        prioritiseXp = null;
+        xpMode = "watch";
+        LOG.warn("[Atlas] locator bar: the vanilla experience method failed ({}); the Atlas follows the experience itself from now on", e.toString());
       }
     }
-    if (prioritiseXp == null) return false;
-    try {
-      return (boolean) prioritiseXp.invoke(mc.gui);
-    } catch (Throwable e) {
-      return false;
-    }
+    return WATCH.sample(mc.level == null ? 0 : mc.level.getGameTime(), mc.player.totalExperience, mc.player.experienceLevel);
   }
 
   /**
@@ -434,6 +465,7 @@ final class CompassHud {
 
   /** Forgets the baked picture so the next frame bakes again (after a resource reload or leaving the world). */
   static void reset() {
+    WATCH.reset();
     if (tex != null) {
       Minecraft.getInstance().getTextureManager().release(STRIP);
       tex = null;

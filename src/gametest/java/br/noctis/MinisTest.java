@@ -16,6 +16,8 @@ final class MinisTest {
     meshes(lib);
     picking();
     wire();
+    labels();
+    variants(lib);
   }
 
   private static MiniData.Library library() {
@@ -35,22 +37,31 @@ final class MinisTest {
     for (var p : Atlas.PLACES) if (p != null && lib.find(p.id()) == null) missing.append(' ').append(p.id());
     check(missing.isEmpty(), "Every place of the atlas has a miniature, missing:" + missing);
     var castle = lib.find("vesper_castle");
-    check(castle != null && castle.cols() >= 4 && castle.rows() >= 4 && castle.cols() <= 18 && castle.rows() <= 18, "A castle is a small grid");
+    check(castle != null && castle.cols() >= 4 && castle.rows() >= 4 && castle.cols() <= MiniData.MAX_COLS && castle.rows() <= MiniData.MAX_COLS, "A castle is a small grid (at most " + MiniData.MAX_COLS + " columns)");
     if (castle != null) {
       check(castle.maxHeight() > 10 && castle.cells() >= 20, "A castle has height and cells: " + castle.maxHeight() + " / " + castle.cells());
       check(lib.find("noctis:vesper_castle") == castle && lib.find("minecraft:vesper_castle") == null, "A namespaced id finds its own miniature only");
     }
     check(lib.find("village_plains") != null && lib.find("minecraft:village_plains") == lib.find("village_plains"), "A vanilla village has a generic miniature");
     check(lib.find(null) == null && lib.find("no_such_structure") == null, "An unknown id has no miniature");
-    int tall = 0, runs = 0;
+    int tall = 0, runs = 0, thin = 0;
     for (var m : lib.byId().values()) {
-      check(m.extent() <= 18 * 12 && m.extent() >= 4, m.id() + " has a sane size: " + m.extent());
+      check(m.extent() <= MiniData.MAX_COLS * 12 && m.extent() >= 4, m.id() + " has a sane size: " + m.extent());
       check(m.maxHeight() > 0 && m.maxHeight() < 256, m.id() + " has a sane height: " + m.maxHeight());
       check(m.anchorX() >= 0 && m.anchorX() <= m.cols() * m.c() && m.anchorZ() >= 0 && m.anchorZ() <= m.rows() * m.c(), m.id() + " turns about a point inside its footprint");
       if (m.maxHeight() >= 40) tall++;
       runs += m.top().length;
+      for (int c = 0; c < m.cells(); c++) {
+        check(m.runs(c) <= MiniData.MAX_RUNS, m.id() + " has at most " + MiniData.MAX_RUNS + " runs a cell");
+        for (int r = m.start()[c]; r < m.start()[c + 1]; r++) {
+          char b = m.box()[r];
+          if (!(MiniData.Mini.x0(b) < MiniData.Mini.x1(b) && MiniData.Mini.z0(b) < MiniData.Mini.z1(b))) check(false, m.id() + " has a run with an empty box in cell " + c);
+          if (!MiniData.Mini.full(b)) thin++;
+        }
+      }
     }
     check(tall >= 5 && runs > 1000, "Towers and spires are kept (" + tall + " tall models, " + runs + " runs)");
+    check(thin >= 800, "Thin features (walls, pillars, arches) are kept as runs that do not fill their cell: " + thin);
     boolean threw = false;
     try {
       MiniData.parse(new byte[] {1, 2, 3});
@@ -197,6 +208,56 @@ final class MinisTest {
     check(out[0] == 7, "The nearest comes first");
   }
 
+  /** The five villages and the seven ruined portals are different models, not one plan under five names. */
+  private static void variants(MiniData.Library lib) {
+    var villages = new java.util.HashSet<String>();
+    for (var id : new String[] {"village_plains", "village_desert", "village_savanna", "village_snowy", "village_taiga"}) {
+      var m = lib.find(id);
+      check(m != null, id + " has a miniature");
+      if (m != null) villages.add(m.cols() + "x" + m.rows() + ":" + java.util.Arrays.hashCode(m.top()) + ":" + java.util.Arrays.hashCode(m.color()));
+    }
+    check(villages.size() == 5, "The five villages are five different plans: " + villages.size());
+    var portals = new java.util.HashSet<String>();
+    for (var m : lib.byId().values())
+      if (m.id().contains("ruined_portal")) portals.add(m.cols() + "x" + m.rows() + ":" + java.util.Arrays.hashCode(m.top()) + ":" + java.util.Arrays.hashCode(m.color()));
+    check(portals.size() >= 7, "Ruined portals come in at least seven plans: " + portals.size());
+    var igloo = lib.find("igloo");
+    check(igloo != null && igloo.extent() <= 40, "An igloo is a small model");
+  }
+
+  private static void labels() {
+    int[] out = new int[2];
+    MapLabels.slot(0, 100, 50, 7, 40, out);
+    check(out[0] == 107 && out[1] == 46, "Slot 0 is right of the icon, on its line");
+    MapLabels.slot(1, 100, 50, 7, 40, out);
+    check(out[0] == 53 && out[1] == 46, "Slot 1 is left of the icon, its end at the icon");
+    MapLabels.slot(2, 100, 50, 7, 40, out);
+    check(out[0] == 80 && out[1] == 33, "Slot 2 is centred above the icon");
+    MapLabels.slot(3, 100, 50, 7, 40, out);
+    check(out[0] == 80 && out[1] == 58, "Slot 3 is centred below the icon");
+    check(!MapLabels.leader(3) && MapLabels.leader(4) && MapLabels.leader(7), "The four corner slots are joined to their icon by a line");
+    // every slot of one icon is different, so a crowd has eight places to try
+    var seen = new java.util.HashSet<String>();
+    for (int k = 0; k < MapLabels.SLOTS; k++) {
+      MapLabels.slot(k, 100, 50, 7, 40, out);
+      seen.add(out[0] + "," + out[1]);
+    }
+    check(seen.size() == MapLabels.SLOTS, "The eight slots are eight different places");
+    int[] taken = {10, 10, 50, 21, 60, 10, 80, 21};
+    int[] owner = {-1, 3};
+    check(MapLabels.clash(taken, owner, 8, 9, 30, 12, 20), "A name over another name or icon is a clash");
+    check(!MapLabels.clash(taken, owner, 8, 9, 100, 12, 20) && !MapLabels.clash(taken, owner, 8, 9, 30, 40, 20), "Clear ground is no clash");
+    check(!MapLabels.clash(taken, owner, 8, 3, 65, 12, 10) && MapLabels.clash(taken, owner, 8, 9, 65, 12, 10), "A name may overlap its own icon and no other");
+    check(MapLabels.shorten("Castle Vharndale of the Ashen Court").equals("Castle Vharndale"), "The far view drops the clause after 'of'");
+    check(MapLabels.shorten("Village").equals("Village") && MapLabels.shorten(null).isEmpty(), "A short name is kept");
+    var longName = MapLabels.shorten("The Extraordinarily Long Winded Wandering Name Without Clauses");
+    check(longName.length() <= MapLabels.SHORT_MAX + 1 && longName.endsWith("\u2026") && longName.startsWith("The Extraordinarily"), "A long name is cut at a word with an ellipsis: " + longName);
+    check(MapLabels.key(255, 900, 5) < MapLabels.key(9, 0, 1) && MapLabels.key(9, 10, 40) < MapLabels.key(9, 20, 1) && MapLabels.key(9, 10, 1) < MapLabels.key(9, 10, 2), "Higher rank first, then nearer the middle, then the index");
+    check(MapLabels.index(MapLabels.key(7, 123, 4097)) == 4097, "The index comes back out of the key");
+    MapLabels.leaderEnd(100, 50, 120, 60, 30, out);
+    check(out[0] == 120 && out[1] == 60, "A leader line ends at the corner of the plate nearest the icon");
+  }
+
   private static void wire() {
     long[] keys = {Atlas.pack(0, 3, -9, 9), Atlas.pack(4, 40, 300000, -300000)};
     int[] poses = {MiniPose.pack(2, false, 12, -9, 70), MiniPose.NONE};
@@ -221,8 +282,11 @@ final class MinisTest {
     check(placed != null && placed.turn == 2 && placed.mini == lib.find("vesper_castle"), "A site with a pose is placed turned as the server said");
     if (placed != null) check(Math.abs(placed.x - (-9 + 12 + 0.5)) < 0.01 && Math.abs(placed.z - (9 - 9 + 0.5)) < 0.01, "and about the centre of the key, not the name's centre: " + placed.x + ", " + placed.z);
     var bare = new AtlasPlaces.Site(0, 10, -1, 20, Atlas.place(Atlas.type("noctis", "vesper_castle")), 0, 0, net.minecraft.network.chat.Component.empty(), net.minecraft.network.chat.Component.empty(), "", 0, 0, 0);
-    var onRelief = MiniPlace.place(lib, bare, (x, z) -> MapSample.pack(70, 5, false, 0, false) | MapSample.KNOWN);
-    check(onRelief != null && onRelief.turn == 0 && Math.abs(onRelief.base - 70) < 0.01, "A site with no pose stands on the relief, turned north: " + (onRelief == null ? "null" : onRelief.base));
+    var hidden = MiniPlace.place(lib, bare, (x, z) -> MapSample.pack(70, 5, false, 0, false) | MapSample.KNOWN);
+    check(hidden == null, "A structure whose pose the server has not sent is not drawn (a wrong turn is worse than none)");
+    var village = new AtlasPlaces.Site(0, 10, -1, 20, Atlas.place(Atlas.type("minecraft", "village_plains")), 0, 0, net.minecraft.network.chat.Component.empty(), net.minecraft.network.chat.Component.empty(), "", 0, 0, 0);
+    var onRelief = MiniPlace.place(lib, village, (x, z) -> MapSample.pack(70, 5, false, 0, false) | MapSample.KNOWN);
+    check(onRelief != null && onRelief.turn == 0 && Math.abs(onRelief.base - 70) < 0.01, "A vanilla model has no pose to know: it stands on the relief, turned north: " + (onRelief == null ? "null" : onRelief.base));
     var nothing = new AtlasPlaces.Site(0, 10, -1, 20, new Atlas.Place("no_such_structure", Atlas.Kind.RUIN, "", "x"), 0, 0, net.minecraft.network.chat.Component.empty(), net.minecraft.network.chat.Component.empty(), "", 0, 0, 0);
     check(MiniPlace.place(lib, nothing, (x, z) -> 0) == null, "A place with no miniature is not placed");
   }

@@ -87,6 +87,21 @@ final class Atlas {
       I_DROP = 27, I_HEART = 28,
       I_QUEST_OFF = 29, I_QUEST_DONE = 30, I_V_CASTLE = 31, I_W_DEN = 32, I_H_POST = 33, I_BOSS = 34, I_NEM_LOW = 35, I_NEM_HIGH = 36, I_COUNT = 37;
 
+  /** Map-only icons (no cell on the compass sheets, so they exist only in the markers of the map and its legend): a cathedral and a mine have a picture of their own. */
+  static final int V_CATHEDRAL = 64, V_MINE = 65;
+
+  /**
+   * The icon of a place on the map: {@link #iconFor} except that a cathedral and a mine keep the pictures made for them (the compass keeps the icon of
+   * the kind, it has no cell for them). A boss arena stays a skull. Pure.
+   */
+  static int mapIconFor(Place p, int realm) {
+    int base = iconFor(p, realm);
+    if (base == I_BOSS) return base;
+    if (p.id().contains("cathedral")) return V_CATHEDRAL;
+    if (p.id().endsWith("_mine")) return V_MINE;
+    return base;
+  }
+
   static int icon(Kind k) {
     return I_TOWN + k.ordinal();
   }
@@ -122,6 +137,8 @@ final class Atlas {
       case I_BOSS -> A_BOSS;
       case I_SHRINE -> A_SHRINE;
       case I_CAMP -> A_CAMP;
+      case V_CATHEDRAL -> A_CATHEDRAL;
+      case V_MINE -> A_MINE;
       default -> -1;
     };
   }

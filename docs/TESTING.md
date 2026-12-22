@@ -1,5 +1,18 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Atlas polish (22/12/2026, branch wt/polish-atlas)
+
+- **Implemented and passing, GameTest:** `AtlasTest` runs 22 240 checks with 0 failures (21 358 in `MinisTest`: models have at most 24 columns, at most six runs a cell and valid boxes, at least 800 thin runs, the five villages and the seven portals are different plans, a surface model is hidden without a pose, label slots, priority, clash and leader lines; `AtlasOptionsTest`: plate positions at 640 wide for both hands, `followTarget`, the map icons; `AtlasCompassTest.xpWatch`; `AtlasTest.waypoints`: the death-mark preference round trip and `fell`). Run `runGameTestServer`; the task prints FAILED with exit value 1 even when "All 4 required tests passed :)" is shown (observed, normal for this harness). `WorldBrainTest` has a timing budget that can fail on a loaded machine and hides the Atlas checks (seen once: rerun).
+- **Observed, capture client** (`-PnoctisPreview -PnoctisShowcase=atlaspolish -PnoctisNatural -PnoctisNormal -PnoctisSeed=7`): `docs/gallery/atlas-polish-*.png` (before and after sheet of the models, five villages, portals, castle, town, cathedral, mine, label crowd at three zooms, options screen at GUI scales 1, 2, 3 in English and Portuguese, plate left, right and off, map at scales 1, 3 and in Portuguese). The log line `[Atlas] locator bar: using the vanilla method ...` appears once at startup.
+- **Inferred, not observed:** the compass fallback (only the pure watch is tested); the pose retry after a real chunk unload.
+- [ ] Press the follow key (Controls, "Follow or stop following the quest", unbound by default) with a quest focused: it follows or unfollows and says so; with no quest it says so.
+- [ ] Options, "Pact power plate": Left, Right and Off, with an offhand item, with a shield and at GUI scales 1 to 3; the form counter stays when it is Off.
+- [ ] Options, "Make a waypoint where you fall": switch it off, die on a dedicated server, no skull waypoint appears; switch it on, die, it appears. Relog and check the choice stayed.
+- [ ] Options: the beacon preview follows the three sliders and dims when the beacons are off; scroll to the end at GUI scale 1 and 3 in English and Portuguese, nothing is cut off.
+- [ ] Map: stand near a vanilla village, unload and reload the chunks, the model appears with the right orientation or is hidden, never wrong.
+- [ ] Map: a busy region (many structures close together) at the default and the far zoom: names do not overlap, followed quest names come first, proper names are kept.
+- [ ] Both sides use the same JAR (network registrar 19).
+
 ## Client optimization stage (21/12/2026, branch wt/optclient)
 
 - **Implemented and passing, GameTest:** `PerfBudget` (inside `pactos`) checks the translation helpers that every screen now leans on: `T.s` with arguments formats every call afresh, a bare `%` and a leading colour code survive, `T.format` reads `%2$s` and `%%` and leaves `%5d` as typed, `T.key` is stable, 400 000 repeated calls cost under 20 us each.

@@ -128,6 +128,7 @@ final class Showcase {
     else if (mode.equals("atlasmap")) AtlasShowcase.map(mc, time);
     else if (mode.equals("atlasminis")) AtlasShowcase.minis(mc, time);
     else if (mode.equals("atlasminibench")) AtlasShowcase.miniBench(mc, time);
+    else if (mode.equals("atlaspolish")) AtlasPolishShowcase.tick(mc, time);
     else if (mode.equals("atlasbench")) AtlasShowcase.bench(mc, time);
     else if (mode.equals("atlasworld")) AtlasShowcase.world(mc, time);
     else if (mode.equals("atlasoptions")) AtlasShowcase.options(mc, time);

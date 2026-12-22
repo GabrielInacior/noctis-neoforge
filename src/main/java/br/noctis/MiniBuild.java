@@ -13,8 +13,6 @@ final class MiniBuild {
   static final int SKIRT = 4;
   /** How far a run is pulled in from its cell's edge, blocks, so its walls never share a plane with the relief under it. */
   static final float INSET = 0.12f;
-  /** A spire is this share of the cell narrower on each side. */
-  static final float SPIRE = 0.30f;
   /** A little brighter than the relief so a model stands out of the ground it stands on, in 1/256. */
   static final int POP = 336;
 
@@ -92,7 +90,7 @@ final class MiniBuild {
     int cols = (m.cols() + 1) / 2, rows = (m.rows() + 1) / 2, cells = cols * rows;
     int[] start = new int[cells + 1];
     byte[] top = new byte[m.top().length], color = new byte[m.top().length];
-    boolean[] narrow = new boolean[m.top().length];
+    char[] box = new char[m.top().length];
     int k = 0, filled = 0;
     for (int j = 0; j < rows; j++)
       for (int i = 0; i < cols; i++) {
@@ -113,26 +111,26 @@ final class MiniBuild {
         for (int r = m.start()[best]; r < m.start()[best + 1]; r++) {
           top[k] = m.top()[r];
           color[k] = m.color()[r];
-          narrow[k] = m.narrow()[r];
+          box[k] = m.box()[r];
           k++;
         }
       }
     start[cells] = k;
-    return new MiniData.Mini(m.id(), m.surface(), m.c() * 2, cols, rows, m.anchorX(), m.anchorZ(), m.ground(), start, java.util.Arrays.copyOf(top, k), java.util.Arrays.copyOf(color, k), java.util.Arrays.copyOf(narrow, k), m.maxHeight(), filled, m.blockColor(), m.blockHeight(), m.slot());
+    return new MiniData.Mini(m.id(), m.surface(), m.c() * 2, cols, rows, m.anchorX(), m.anchorZ(), m.ground(), start, java.util.Arrays.copyOf(top, k), java.util.Arrays.copyOf(color, k), java.util.Arrays.copyOf(box, k), m.maxHeight(), filled, m.blockColor(), m.blockHeight(), m.slot());
   }
 
   private static void full(Sink s, MiniData.Mini m, int turn, boolean mirror, float[] topOut) {
     int c = m.c();
+    float u = c / 15f;
     for (int j = 0; j < m.rows(); j++)
       for (int i = 0; i < m.cols(); i++) {
         int cell = j * m.cols() + i;
         int n = m.runs(cell);
         if (n == 0) continue;
-        float x0 = i * c - m.anchorX(), x1 = x0 + c, z0 = j * c - m.anchorZ(), z1 = z0 + c;
+        float cx0 = i * c - m.anchorX(), cz0 = j * c - m.anchorZ();
         int grain = grain(i, j);
         // a side that touches another cell of the model has no inset (the two walls are one plane and the hidden part is cut away: no crack shows between cells); an outer side is pulled in a little
-        float insW = i > 0 && m.runs(cell - 1) > 0 ? 0 : INSET, insE = i + 1 < m.cols() && m.runs(cell + 1) > 0 ? 0 : INSET;
-        float insN = j > 0 && m.runs(cell - m.cols()) > 0 ? 0 : INSET, insS = j + 1 < m.rows() && m.runs(cell + m.cols()) > 0 ? 0 : INSET;
+        boolean hasW = i > 0 && m.runs(cell - 1) > 0, hasE = i + 1 < m.cols() && m.runs(cell + 1) > 0, hasN = j > 0 && m.runs(cell - m.cols()) > 0, hasS = j + 1 < m.rows() && m.runs(cell + m.cols()) > 0;
         int base = 0;
         for (int r = 0; r < n; r++) {
           int run = m.start()[cell] + r;
@@ -141,30 +139,31 @@ final class MiniBuild {
             base = t;
             continue;
           }
-          boolean narrow = m.narrow()[run];
-          float sp = narrow ? c * SPIRE : 0;
-          float rx0 = x0 + (narrow ? sp : insW), rx1 = x1 - (narrow ? sp : insE), rz0 = z0 + (narrow ? sp : insN), rz1 = z1 - (narrow ? sp : insS);
+          char bx = m.box()[run];
+          int bx0 = MiniData.Mini.x0(bx), bx1 = MiniData.Mini.x1(bx), bz0 = MiniData.Mini.z0(bx), bz1 = MiniData.Mini.z1(bx);
+          // the run is drawn between its bounds; a side on the edge of the cell is pulled in unless a neighbouring cell continues it
+          float rx0 = cx0 + bx0 * u + (bx0 == 0 && !hasW ? INSET : 0), rx1 = cx0 + bx1 * u - (bx1 == 15 && !hasE ? INSET : 0);
+          float rz0 = cz0 + bz0 * u + (bz0 == 0 && !hasN ? INSET : 0), rz1 = cz0 + bz1 * u - (bz1 == 15 && !hasS ? INSET : 0);
           boolean first = base == 0 && (r == 0);
           float yb = first ? -SKIRT : base;
           boolean last = r == n - 1;
-          boolean topFace = last || m.narrow()[run + 1];
+          boolean topFace = last || m.box()[run + 1] != bx || m.color(run + 1) == MiniData.GAP;
           int argb = MapSample.PALETTE[m.color(run)];
           float[] segs = new float[8];
           for (int f = 0; f < 4; f++) {
             int di = f == 0 ? -1 : f == 2 ? 1 : 0, dj = f == 1 ? -1 : f == 3 ? 1 : 0;
-            // what the neighbour hides of this wall: its solid, full width runs
+            // what the neighbour hides of this wall: its solid runs that reach the same edge and cover the whole width of this wall
             int ns = 0;
             segs[ns++] = yb;
             segs[ns++] = t;
-            if (!narrow) {
-              int ni = i + di, nj = j + dj;
-              if (ni >= 0 && nj >= 0 && ni < m.cols() && nj < m.rows()) {
-                int ncell = nj * m.cols() + ni, nbase = 0;
-                for (int q = 0; q < m.runs(ncell); q++) {
-                  int nr = m.start()[ncell] + q, nt = m.top(nr);
-                  if (m.color(nr) != MiniData.GAP && !m.narrow()[nr]) ns = cut(segs, ns, nbase == 0 && q == 0 ? -SKIRT : nbase, nt);
-                  nbase = nt;
-                }
+            boolean onEdge = f == 0 ? bx0 == 0 : f == 2 ? bx1 == 15 : f == 1 ? bz0 == 0 : bz1 == 15;
+            int ni = i + di, nj = j + dj;
+            if (onEdge && ni >= 0 && nj >= 0 && ni < m.cols() && nj < m.rows()) {
+              int ncell = nj * m.cols() + ni, nbase = 0;
+              for (int q = 0; q < m.runs(ncell); q++) {
+                int nr = m.start()[ncell] + q, nt = m.top(nr);
+                if (m.color(nr) != MiniData.GAP && covers(m.box()[nr], f, bx0, bx1, bz0, bz1)) ns = cut(segs, ns, nbase == 0 && q == 0 ? -SKIRT : nbase, nt);
+                nbase = nt;
               }
             }
             int wf = MiniPose.face(f, turn, mirror);
@@ -182,6 +181,20 @@ final class MiniBuild {
           base = t;
         }
       }
+  }
+
+  /**
+   * Whether a neighbour's run, with the bounds {@code nb}, reaches the edge it shares with the wall on side {@code f} (0 west, 1 north, 2 east, 3 south) and covers the whole width
+   * of that wall (the wall's bounds are x0 x1 z0 z1, in fifteenths): then the two faces are one plane and the wall is hidden where the neighbour is solid.
+   */
+  static boolean covers(char nb, int f, int bx0, int bx1, int bz0, int bz1) {
+    int nx0 = MiniData.Mini.x0(nb), nx1 = MiniData.Mini.x1(nb), nz0 = MiniData.Mini.z0(nb), nz1 = MiniData.Mini.z1(nb);
+    return switch (f) {
+      case 0 -> nx1 == 15 && nz0 <= bz0 && nz1 >= bz1;
+      case 2 -> nx0 == 0 && nz0 <= bz0 && nz1 >= bz1;
+      case 1 -> nz1 == 15 && nx0 <= bx0 && nx1 >= bx1;
+      default -> nz0 == 0 && nx0 <= bx0 && nx1 >= bx1;
+    };
   }
 
   /** Removes the interval [lo, hi] from the intervals in segs (pairs, at most four); returns the new count of numbers. */

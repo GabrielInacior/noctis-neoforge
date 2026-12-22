@@ -104,12 +104,17 @@ final class MiniPlace {
     return h[n / 2];
   }
 
-  /** The model of a discovered place for the current world: placed at its pose, or on the relief when the server sent none. Null when the place has no model. */
+  /**
+   * The model of a discovered place for the current world: placed at its pose. A model of a real template with no pose is not placed (null: only its icon and name show) because it
+   * could be turned the wrong way; a generic model of a vanilla type (no orientation of its own) stands on the relief. Null also when the place has no model.
+   */
   static Placed place(MiniData.Library lib, AtlasPlaces.Site site, java.util.function.IntBinaryOperator sample) {
     var mini = lib.find(site.place().id());
     if (mini == null) return null;
     int pose = site.pose();
     boolean known = MiniPose.known(pose);
+    // a model of a real template is built in one orientation: with no pose from the server it could stand turned the wrong way, so it is not drawn (the icon and the name are) until the pose arrives; the server retries when the chunk loads
+    if (mini.surface() && !known) return null;
     // the pose is measured from the key of the atlas, which is the centre of the structure's box; a named place carries its own settlement centre
     int kx = site.atlasKey() != 0 ? Atlas.packX(site.atlasKey()) : site.x(), kz = site.atlasKey() != 0 ? Atlas.packZ(site.atlasKey()) : site.z();
     double x = kx + (known ? MiniPose.ox(pose) : 0) + 0.5, z = kz + (known ? MiniPose.oz(pose) : 0) + 0.5;

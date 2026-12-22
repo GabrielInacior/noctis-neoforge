@@ -328,7 +328,7 @@ final class MapScreen extends Screen {
         sub.insert(0, TC.s("Seat of an Elder") + (sub.isEmpty() ? "" : "  -  "));
       }
       var model = models ? MiniPlace.place(lib, site, store::sample) : null;
-      var m = new Marker(Waypoints.Type.SITE, Atlas.iconFor(place, AtlasFilter.realmOf(owner)), false, site.x() + .5, groundAt(site.x(), site.z()), site.z() + .5, dim, color, site.name().getString(), sub.toString(), 0, 0, AtlasPlaces.rank(place), "", false, true, owner, model);
+      var m = new Marker(Waypoints.Type.SITE, Atlas.mapIconFor(place, AtlasFilter.realmOf(owner)), false, site.x() + .5, groundAt(site.x(), site.z()), site.z() + .5, dim, color, site.name().getString(), sub.toString(), 0, 0, AtlasPlaces.rank(place), "", false, true, owner, model);
       if (keep(m, query)) {
         markers.add(m);
         if (model != null) placed.add(model);
@@ -697,9 +697,14 @@ final class MapScreen extends Screen {
     return y < 28 || y > height - 24;
   }
 
-  /** Rectangles of the labels already placed this frame (x0, y0, x1, y1), so two names never overprint. */
-  private final int[] taken = new int[4 * 64];
+  /** Rectangles taken this frame (x0, y0, x1, y1): the icons of the markers in view first, then the plates of the names as they are placed; {@code takenOwner} is the marker an icon belongs to, -1 for a plate. */
+  private final int[] taken = new int[4 * 200];
+  private final int[] takenOwner = new int[200];
   private final long[] cand = new long[512];
+  private final int[] slotAt = new int[2];
+  private final int[] lead = new int[2];
+  /** Hashes of the names written this frame, so the same name twice in a crowd (several "Village") is written once, on the nearest to the middle. */
+  private final int[] written = new int[64];
 
   /** How much a marker's name matters when names crowd: the followed quest and the tracked Nemesis first, then waypoints, then places by {@link AtlasPlaces#rank}. */
   private static int prio(Marker m) {
@@ -712,59 +717,116 @@ final class MapScreen extends Screen {
     };
   }
 
+  /** The radius of a marker's icon on the screen, for the room it takes and the side its name starts on. */
+  private static int iconRadius(Marker m) {
+    return Atlas.art(m.icon()) >= 0 ? 11 : m.big() ? 9 : 7;
+  }
+
   /**
    * Names beside the places, on a dark plate so they read on any ground. When the view is far out only the names of high rank are candidates (towns and
    * strongholds first, then bosses, then the rest as the camera comes down); the marker under the cursor always gets its name. Candidates are
-   * sorted by rank (then by nearness to the middle of the screen) and placed one by one: the right of the icon, then the left, then above; a name that
-   * would overprint one already placed (or sit under a panel) is not drawn, and shows when the cursor rests on its icon. At most 18 names, no allocation but the sort key array.
+   * sorted by rank (then by nearness to the middle of the screen) and placed one by one in the first free slot of {@link MapLabels#SLOTS}: right, left, above,
+   * below, then the four corners (those are joined to the icon by a thin line). A slot is free when it overprints no plate already placed, **no icon of any
+   * marker in view** and nothing of the chrome. Seen from far away a name that finds no room is tried again in its short form ({@link MapLabels#shorten}: "Castle
+   * Vharndale" for "Castle Vharndale of the Ashen Court"; the proper name is never cut), and the same name twice is written once. At most 8, 18 or 36 names by the setting.
+   * No allocation but the sort.
    */
   private void labels(GuiGraphicsExtractor g) {
     if (cam.dist > (flat ? 1500 : 1000) || markers.isEmpty()) return;
     var detail = AtlasConfig.labels();
     int minRank = Math.max(0, (cam.dist > (flat ? 900 : 620) ? 62 : cam.dist > (flat ? 520 : 380) ? 44 : 0) + detail.rankShift);
     if (cam.dist <= (flat ? 520 : 380) && detail.rankShift > 0) minRank = 0;
-    int nc = 0;
+    boolean far = cam.dist > (flat ? 520 : 380);
+    int nc = 0, n = 0;
+    // the icons in view are obstacles for every name but their own
+    int icons = 0;
+    for (int i = 0; i < markers.size() && icons < takenOwner.length - 40; i++) {
+      var m = markers.get(i);
+      if (!at(m, pt) || !inMap(pt)) continue;
+      int r = iconRadius(m), cx = Math.round(pt[0]), cy = Math.round(pt[1]);
+      taken[n++] = cx - r + 2;
+      taken[n++] = cy - r + 2;
+      taken[n++] = cx + r - 2;
+      taken[n++] = cy + r - 2;
+      takenOwner[icons++] = i;
+    }
     for (int i = 0; i < markers.size() && nc < cand.length; i++) {
       var m = markers.get(i);
       if (m.label().isEmpty() || (i != hover && prio(m) < minRank)) continue;
       if (!at(m, pt) || !inMap(pt)) continue;
       float dx = pt[0] - width / 2f, dy = pt[1] - height / 2f;
-      int centre = (int) Math.min(0xfffff, dx * dx + dy * dy);
       // sort key: higher rank first, then nearer the middle of the screen; the hovered marker before everything
-      long rank = i == hover ? 255 : Math.min(254, prio(m));
-      cand[nc++] = (255 - rank) << 40 | (long) centre << 14 | i;
+      cand[nc++] = MapLabels.key(i == hover ? 255 : Math.min(254, prio(m)), (int) (dx * dx + dy * dy), i);
     }
     java.util.Arrays.sort(cand, 0, nc);
-    int n = 0, shown = 0;
+    int shown = 0, texts = 0;
     for (int c = 0; c < nc && shown < detail.labels; c++) {
-      int i = (int) (cand[c] & 0x3fff);
+      int i = MapLabels.index(cand[c]);
       var m = markers.get(i);
       if (!at(m, pt)) continue;
-      int w = font.width(m.label()), r = Atlas.art(m.icon()) >= 0 ? 11 : m.big() ? 9 : 7, cx = Math.round(pt[0]), cy = Math.round(pt[1]) - 4;
-      // the right of the icon, then the left, then above
-      int placed = -1, bx = 0, by = 0;
-      for (int tryAt = 0; tryAt < 3 && placed < 0; tryAt++) {
-        int x = tryAt == 0 ? cx + r : tryAt == 1 ? cx - r - w : cx - w / 2, y = tryAt == 2 ? cy - 12 : cy;
-        if (x < 34 || y < 30 || x + w > width - 6 || y > height - 28) continue;
-        if (panelTab >= 0 && x < px + pw + 4 && x + w > px && y < py + ph && y + 9 > py) continue;
-        if (x + w > width - 150 && y > height - 70) continue;
-        boolean clash = false;
-        for (int k = 0; k < n; k += 4) if (x - 2 < taken[k + 2] && x + w + 2 > taken[k] && y - 1 < taken[k + 3] && y + 10 > taken[k + 1]) clash = true;
-        if (clash) continue;
-        placed = tryAt;
-        bx = x;
-        by = y;
+      int hash = m.label().hashCode();
+      boolean twice = false;
+      for (int k = 0; k < texts; k++) if (written[k] == hash) twice = true;
+      if (twice && i != hover) continue;
+      int r = iconRadius(m), cx = Math.round(pt[0]), cy = Math.round(pt[1]);
+      String text = m.label();
+      int w = font.width(text), slot = -1, bx = 0, by = 0;
+      // the whole name first; far away, a name that finds no room is tried again short
+      for (int form = 0; form < 2 && slot < 0; form++) {
+        if (form == 1) {
+          String sh = far ? MapLabels.shorten(m.label()) : text;
+          if (sh.equals(text)) break;
+          text = sh;
+          w = font.width(text);
+        }
+        for (int k = 0; k < MapLabels.SLOTS && slot < 0; k++) {
+          MapLabels.slot(k, cx, cy, r, w, slotAt);
+          int x = slotAt[0], y = slotAt[1];
+          if (x < 34 || y < 30 || x + w > width - 6 || y > height - 28) continue;
+          if (panelTab >= 0 && x < px + pw + 4 && x + w > px && y < py + ph && y + 9 > py) continue;
+          if (x + w > width - 150 && y > height - 70) continue;
+          if (MapLabels.clash(taken, takenOwner, n, i, x, y, w)) continue;
+          slot = k;
+          bx = x;
+          by = y;
+        }
       }
-      if (placed < 0) continue;
-      if (n + 4 <= taken.length) {
-        taken[n++] = bx - 2;
+      if (slot < 0 && i == hover) {
+        // the name under the pointer is always written, over whatever is there
+        MapLabels.slot(0, cx, cy, r, w, slotAt);
+        slot = 0;
+        bx = Math.clamp(slotAt[0], 34, Math.max(34, width - 6 - w));
+        by = Math.clamp(slotAt[1], 30, Math.max(30, height - 28));
+      }
+      if (slot < 0) continue;
+      if (n + 4 <= taken.length && n / 4 < takenOwner.length) {
+        takenOwner[n / 4] = -1;
+        taken[n++] = bx - MapLabels.PAD;
         taken[n++] = by - 1;
-        taken[n++] = bx + w + 2;
-        taken[n++] = by + 10;
+        taken[n++] = bx + w + MapLabels.PAD;
+        taken[n++] = by + MapLabels.HEIGHT - 1;
+      }
+      if (texts < written.length) written[texts++] = hash;
+      if (MapLabels.leader(slot)) {
+        MapLabels.leaderEnd(cx, cy, bx, by, w, lead);
+        line(g, cx, cy, lead[0], lead[1], r - 3, i == hover ? 0xd0ffe5b4 : 0x90d8c8a8);
       }
       g.fill(bx - 2, by - 1, bx + w + 2, by + 10, i == hover ? 0xd0201810 : 0x90140f0a);
-      g.text(font, m.label(), bx, by, i == hover ? 0xffffe5b4 : m.shown() ? 0xfff4e8cc : 0xff9a8e80, true);
+      g.text(font, text, bx, by, i == hover ? 0xffffe5b4 : m.shown() ? 0xfff4e8cc : 0xff9a8e80, true);
       shown++;
+    }
+  }
+
+  /** A thin dotted line of one pixel dots from an icon's edge ({@code skip} pixels out of its middle) to a plate, for a name that could not stand beside its icon. */
+  private static void line(GuiGraphicsExtractor g, int x0, int y0, int x1, int y1, int skip, int color) {
+    double len = Math.hypot(x1 - x0, y1 - y0);
+    if (len < skip + 3) return;
+    int steps = (int) Math.min(40, len);
+    for (int k = 0; k <= steps; k++) {
+      double f = (double) k / steps;
+      if (f * len < skip) continue;
+      int x = (int) Math.round(x0 + (x1 - x0) * f), y = (int) Math.round(y0 + (y1 - y0) * f);
+      g.fill(x, y, x + 1, y + 1, color);
     }
   }
 
@@ -855,7 +917,7 @@ final class MapScreen extends Screen {
       x += tw[i] + gap;
     }
     UiKit.panel(g, pact, search.isFocused() ? 1 : 2, sx - 4, 6, searchW + 8, 18);
-    MapUi.glyph(g, MapUi.G_SEARCH, sx + searchW - 9, 9, search.isFocused() ? GOLD : DIM);
+    MapUi.art(g, Atlas.A_SEARCH, sx + searchW - 5, 15, 0);
     search.setX(sx + 2);
     search.setY(10);
     search.setWidth(searchW - 14);
@@ -869,7 +931,7 @@ final class MapScreen extends Screen {
     // ---- the rail of buttons on the left
     String[] tips = {TC.s("Quests (Q)"), TC.s("Filters (G)"), TC.s("Waypoints (W)"), TC.s("Legend (L)")};
     int[] glyphs = {MapUi.G_SCROLL, MapUi.G_FILTER, MapUi.G_FLAG, MapUi.G_BOOK};
-    int[] arts = {Atlas.A_QUESTS, Atlas.A_FILTER, -1, Atlas.A_LEGEND};
+    int[] arts = {Atlas.A_QUESTS, Atlas.A_FILTER, Atlas.A_FLAG, Atlas.A_LEGEND};
     for (int i = 0; i < 4; i++) {
       int y = railY(i);
       boolean over = mx >= 8 && mx < 28 && my >= y && my < y + 20;
@@ -1230,7 +1292,11 @@ final class MapScreen extends Screen {
     y = head(g, TC.s("Ground"), x, y, top, bottom);
     y = row(g, mx, my, x, y, w, top, bottom, AtlasFilter.EXPLORED_ONLY, TC.s("Only markers on explored ground"), -1, 0);
     y += 4;
-    y = head(g, TC.s("Layers"), x, y, top, bottom);
+    if (inView(y, 16, top, bottom)) {
+      MapUi.art(g, Atlas.A_LAYERS, x + 8, y + 6, 0);
+      g.text(font, TC.s("Layers"), x + 20, y + 2, 0xffb89878, false);
+    }
+    y += 17;
     y = row(g, mx, my, x, y, w, top, bottom, AtlasFilter.TERRAIN, TC.s("Terrain"), -1, 0);
     y = row(g, mx, my, x, y, w, top, bottom, AtlasFilter.MODELS, TC.s("Structure models"), -1, 0);
     y = row(g, mx, my, x, y, w, top, bottom, AtlasFilter.MARKERS, TC.s("Markers"), -1, 0);
@@ -1341,6 +1407,8 @@ final class MapScreen extends Screen {
       {Atlas.I_W_DEN, 0xff9ccbef, TC.s("A den of the werewolf clans")},
       {Atlas.I_H_POST, 0xffe3ad66, TC.s("A post of the hunter orders")},
       {Atlas.I_BOSS, 0xffe9d9b8, TC.s("The arena of a boss")},
+      {Atlas.V_CATHEDRAL, 0xffe9d9b8, TC.s("A cathedral")},
+      {Atlas.V_MINE, 0xffe9d9b8, TC.s("A mine")},
       {Atlas.I_CRYPT, 0xffe9d9b8, TC.s("Crypt or necropolis")},
       {Atlas.I_LAIR, 0xffe9d9b8, TC.s("Seat of an Elder or a lair")},
       {Atlas.I_DUNGEON, 0xffe9d9b8, TC.s("Dungeon, mine or forge")},
