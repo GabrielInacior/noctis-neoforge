@@ -8,6 +8,9 @@ root = Path(__file__).resolve().parents[1]
 
 PT = {
     'Cross to the Limiar first': 'Atravesse o Limiar primeiro',
+    "Outsider's price": 'Preço de forasteiro',
+    'Silver is silver. You will pay what strangers pay.': 'Prata é prata. Você paga o que os forasteiros pagam.',
+    '%s only sells to you, at a stranger\'s price.': '%s só vende para você, e a preço de forasteiro.',
     'Walk the Nether first': 'Pise no Nether primeiro',
     'furniture': 'móveis',
     'furs and the hunt': 'peles e caça',

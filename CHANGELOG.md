@@ -85,6 +85,7 @@ Design: [docs/TRADE.md](docs/TRADE.md), "Departments and specialties". Implement
 
 - Counters sell building blocks, furniture, seeds, ores and plain arms besides what they sold; nine departments with new icons and a search box.
 - Boss, realm and gate items are no longer sold anywhere (Primordial Core, Eclipse Shard, Elder Heart, trophies, Gehenite, Eternal blades); Limiar and Nether goods need a visit first.
+- A house's specialist sells to rivals too (+25%, no rank goods); only open enmity closes the counter. Every noble keeps gems and charms; Frostfang's hunters carry meats, leathers and field supplies.
 - Each of the nine factions has a specialty with far more lines, a lower price and larger stock; rotating shelves change every two days.
 
 ## Money for deeds (22/12/2026, branch wt/trade)

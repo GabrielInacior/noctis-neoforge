@@ -225,11 +225,13 @@ final class Dialogue {
     characterOf(d);
     var heard = new ArrayList<Component>();
     int tier = Denizens.tier(p, d.faction());
-    Ladder.Meet meet = tier < 0 ? Ladder.Meet.REFUSED : Ladder.meet(p, d, night, heard::add);
-    s.refused = meet != Ladder.Meet.OK;
+    Ladder.Meet meet = tier < 0 && !Market.serves(p, d) ? Ladder.Meet.REFUSED : Ladder.meet(p, d, night, heard::add);
+    // a specialist sells to a stranger and does nothing else for them
+    s.refused = meet != Ladder.Meet.OK || tier < 0;
     var greeting = greeting(p, d, s, meet, tier, night);
     Component note = heard.isEmpty() ? Component.empty() : heard.getFirst();
-    if (tier < 0) note = T.tr("%s does not deal with its enemies.", Denizens.FACTIONS[d.faction()].title());
+    if (tier < 0) note = meet == Ladder.Meet.OK ? T.tr("%s only sells to you, at a stranger's price.", Denizens.FACTIONS[d.faction()].title())
+        : T.tr("%s does not deal with its enemies.", Denizens.FACTIONS[d.faction()].title());
     Component n = note;
     s.page = () -> hub(p, d, s, greeting, n);
     render(p, d, s);
@@ -405,7 +407,7 @@ final class Dialogue {
 
   private static Component greeting(ServerPlayer p, Denizen d, Session s, Ladder.Meet meet, int tier, boolean night) {
     String topic;
-    if (tier < 0) topic = "hostile";
+    if (tier < 0 && meet != Ladder.Meet.OK) topic = "hostile";
     else if (meet == Ladder.Meet.REFUSED || meet == Ladder.Meet.AFRAID) topic = "refuse";
     else if (night && moon(p) == MoonPhase.FULL_MOON && s.rng.nextInt(2) == 0) topic = "moon_full";
     else if (night && s.rng.nextInt(3) == 0) topic = "night";
@@ -482,6 +484,8 @@ final class Dialogue {
       acts.add(act(T.tr("Show me what you have."), T.tr("Trade"), () -> trade(p, d)));
     }
     if (open) SceneTalk.acts(p, d, acts);
+    if (!open && Market.outsider(p, d.faction()) && Market.willing(p, d))
+      acts.add(act(T.tr("Show me what you have."), T.tr("Trade"), () -> trade(p, d)));
     acts.add(act(T.tr("Farewell."), null, () -> close(p)));
     return new Page(null, false, line, note, slots, acts);
   }
