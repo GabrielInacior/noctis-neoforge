@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 from scipy import signal
 
+import music_perc as P
 import music_score as M
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -294,16 +295,131 @@ def vampire():
     return plain(M.VAMPIRE, 3, 66, [a, b], .8, {7: 1.15})
 
 
+# ------------------------------------------------------------------------- the wolves' drums, the hunters' march
+def band(bars, bpm, passes):
+    """The wing's score played `passes` times, with an empty bus for the organ, one for the drums and one for far voices."""
+    parts, evs = score(bars, 4, True)
+    beats = len(bars) * 4 * passes
+    return parts, evs, [Organ(beats, bpm, 4, True) for _ in range(3)]
+
+
+def organ_pass(o, parts, bars, r, reg, gain):
+    s, inner, ped = reg
+    for v, part in enumerate(parts):
+        for n in part:
+            o.note(M.Note(n.t + r * len(bars) * 4, n.d, n.m), s if v == 0 else ped if v == 3 else inner,
+                   gain * (.72 if v in (1, 2) else 1.0), pedal=v == 3)
+
+
+def hit(bus, beat, sound, gain, g, loose=.008, pan=0.0):
+    """A stroke by a person: a little early or late, a little harder or softer."""
+    bus.add(sound, bus.time(beat) + g.uniform(-loose, loose), gain * g.uniform(.82, 1.12), pan)
+
+
 def werewolf():
-    a = ([('horn8', 1.3), ('flute8', .4)], [('flute8', .6), ('gedeckt16', .2)], [('sub16', 1), ('bass8', .35)])
-    b = ([('horn8', 1), ('principal8', .5), ('principal4', .25)], [('principal8', .45), ('flute8', .4)], [('sub16', 1), ('bass8', .5)])
-    return plain(M.WEREWOLF, 4, 63, [a, b], .85, {3: 1.1, 7: 1.15})
+    """Three rounds of the call, the circle closing: great drum, seeds and soft frame drums; toms; everyone, and voices far off."""
+    bars = M.WEREWOLF
+    parts, _, (o, d, far) = band(bars, 84, 3)
+    organ_pass(o, parts, bars, 0, ([('horn8', 1.2), ('flute8', .35)], [('gedeckt16', .5)], [('sub16', .8)]), .7)
+    organ_pass(o, parts, bars, 1, ([('horn8', 1.25), ('flute8', .4)], [('flute8', .5), ('gedeckt16', .3)], [('sub16', .9), ('bass8', .3)]), .75)
+    organ_pass(o, parts, bars, 2, ([('horn8', 1.1), ('principal8', .55), ('principal4', .3)], [('principal8', .4)], [('sub16', 1), ('bass8', .5)]), .85)
+    takes = {f: [getattr(P, f)(n) for n in range(5)] for f in ('great_drum', 'frame_drum', 'frame_slap', 'rattle', 'bone')}
+    toms = {f: [P.low_tom(n, f) for n in range(3)] for f in (68, 82, 104)}
+    g = rng('wolf-hands')
+
+    def one(name):
+        return takes[name][int(g.integers(5))]
+
+    for bar in range(24):
+        r, last = bar // 8, bar % 8 == 7
+        # twelve pulses to the bar: the feet keep four, the drums argue in three against them
+        def at(step):
+            return bar * 4 + step / 3
+        for step, v in ((0, 1.0), (2, .45)) if r == 0 else ((0, 1.0), (2, .5), (6, .85), (8, .4)) if r == 1 else ((0, 1.0), (3, .6), (6, .95), (8, .5), (9, .7)):
+            hit(d, at(step), one('great_drum'), .34 * v, g)
+        for step in range(12):
+            hit(d, at(step), one('rattle'), (.14 if step % 3 == 0 else .065) * (.7 + .25 * r), g, .006, .25)
+        # the frame drums are there from the first step, held back: a visitor who only looks in still hears them
+        for step, open_ in ((0, 1), (2, 0), (3, 1), (5, 0), (7, 1), (9, 0), (10, 1)):
+            hit(d, at(step), one('frame_drum' if open_ else 'frame_slap'), (.36 if open_ else .26) * (.6 if r == 0 else 1.0), g, .009, -.3)
+        if r >= 1:
+            for step in (4, 8) if bar % 2 == 0 else (4, 8, 11):
+                hit(d, at(step), toms[82][int(g.integers(3))], .36, g, .009, .35)
+        if r == 0 and bar % 2 == 1:
+            for step in (6, 9):
+                hit(d, at(step), one('bone'), .2, g, pan=.4)
+        if r == 2:
+            for step in (1, 4, 6, 7, 10):
+                hit(d, at(step), one('bone'), .18, g, .007, .45)
+            for step in (0, 4, 8):
+                hit(d, at(step), toms[104][int(g.integers(3))], .28, g, .01, -.45)
+        if last:        # the fill that hands over to the next round
+            for k, step in enumerate(range(6, 12)):
+                hit(d, at(step), toms[(104, 104, 82, 82, 68, 68)[k]][int(g.integers(3))], .2 + .05 * k, g, .007)
+                hit(d, at(step + .5), one('frame_slap'), .06 + .022 * k, g, .006, -.3)
+    for bar, n, top, pan in ((11, 0, 440, -.5), (17, 1, 440, .4), (18, 2, 587.3, -.3), (21, 3, 440, .5), (22, 4, 523.3, -.4)):
+        far.add(P.howl(n, top), far.time(bar * 4 + 1), .11, pan)
+    # the drums lead and the organ calls over them
+    return reverberate(o.buf, .7, True) * .55 + reverberate(d.buf, .2, True, 2.2) * 4.2 + reverberate(far.buf, 1.8, True) * 1.4
 
 
 def hunter():
-    a = ([('principal8', 1), ('flute8', .4)], [('principal8', .45), ('flute8', .3)], [('sub16', .8), ('bass8', .7)])
-    b = ([('principal8', .9), ('principal4', .6), ('oboe8', .5)], [('principal8', .55)], [('sub16', .9), ('bass8', .8)])
-    return plain(M.HUNTER, 4, 76, [a, b], .65, {3: 1.08, 7: 1.15})
+    """The watch: a clock that never stops, a bell for the hour, the chorale; then the field drum and the forge."""
+    bars = M.HUNTER
+    parts, evs, (o, d, far) = band(bars, 76, 3)
+    organ_pass(o, parts, bars, 0, ([('principal8', 1), ('flute8', .4)], [('flute8', .45)], [('sub16', .7)]), .62)
+    organ_pass(o, parts, bars, 1, ([('principal8', 1), ('principal4', .4), ('oboe8', .5)], [('principal8', .45)], [('sub16', .8), ('bass8', .6)]), .74)
+    organ_pass(o, parts, bars, 2, ([('principal8', .9), ('principal4', .65), ('fifteenth', .25), ('trumpet8', .55)],
+                                   [('principal8', .55), ('principal4', .2)], [('sub16', 1), ('bass8', .8), ('posaune16', .4)]), .82)
+    snares = [P.snare(n) for n in range(7)]
+    ticks = [[P.tick(n, tock) for n in range(4)] for tock in (False, True)]
+    anvils = [P.anvil(n) for n in range(4)]
+    drums = {m: [P.timpani(n, m) for n in range(3)] for m in (38, 45)}
+    g = rng('hunter-hands')
+
+    def snare(beat, v, loose=.006):
+        hit(d, beat, snares[int(g.integers(7))], v, g, loose, -.2)
+
+    def roll(start, length, v0, v1):
+        n = int(length * 8)          # eight strokes to the beat
+        for k in range(n):
+            snare(start + k * length / n, v0 + (v1 - v0) * k / n, .004)
+
+    def kettle(beat, m, v):
+        hit(d, beat, drums[m][int(g.integers(3))], v, g, .008, .15)
+
+    for bar in range(24):
+        r, b = bar // 8, bar * 4
+        for k in range(8):           # tick, tock, on every half beat: the one thing that is not loose
+            d.add(ticks[k % 2][int(g.integers(4))], d.time(b + k / 2), (.055 if k % 2 == 0 else .04) * (1.5 if r == 0 else 1.0), .45)
+        chord_bass = next(e for e in evs if e.t <= (bar % 8) * 4 + 1e-6 < e.t + e.d)
+        root = 38 if 2 in M.chord(chord_bass.name)[1] else 45
+        if bar % 4 == 0:
+            far.add(P.iron_bell(bar % 3, 62), far.time(b), .3 if r else .36, .1)
+        kettle(b, root, .2 + .07 * r)
+        if r >= 1:
+            kettle(b + 2.5, root, .11 + .04 * r)
+            # the watch's beat: accent, drag, accent, three to the step
+            for beat, v in ((0, .2), (1, .12), (1.5, .07), (1.75, .08), (2, .17), (3, .13), (3 + 1 / 3, .08), (3 + 2 / 3, .1)):
+                snare(b + beat, v * (1 if r == 1 else 1.25))
+            if bar % 2 == 1:
+                hit(d, b + 2, anvils[int(g.integers(4))], .14 if r == 1 else .19, g, .004, -.35)
+        if r == 2:
+            hit(d, b + 1, anvils[int(g.integers(4))], .09, g, .004, .3)
+        if bar in (7, 15):           # the roll that calls up the next verse
+            roll(b + 2, 2, .03, .2)
+            for k in range(4):
+                kettle(b + 3 + k / 4, 45, .09 + .04 * k)
+        if bar == 19:
+            roll(b + 3, 1, .04, .17)
+        if bar == 23:                # and the one that dies away into the clock again
+            roll(b + 2, 2, .2, .02)
+    for r in range(3):
+        for bar, m in ((0, 38), (2, 45), (4, 46), (6, 38)):
+            start = (r * 8 + bar) * 4
+            t0, t1 = far.time(start), far.time(start + 7.6)
+            far.add(P.throat(440 * 2 ** ((m - 69) / 12), t1 - t0, f'watch{r}/{bar}'), t0, .1 + .02 * r, -.15)
+    return reverberate(o.buf, .6, True) * .52 + reverberate(d.buf, .22, True, 2.4) * 7.5 + reverberate(far.buf, .8, True) * 1.7
 
 
 def swell():
@@ -322,8 +438,8 @@ TRACKS = {
     'music.hall': (hall, True, 'loop', -18.0, 3.0, None),
     'music.hall_hush': (hush, False, 'loop', -24.0, 2.0, None),
     'music.hall_vampire': (vampire, False, 'loop', -21.0, 2.0, None),
-    'music.hall_wolf': (werewolf, False, 'loop', -21.0, 2.0, None),
-    'music.hall_hunter': (hunter, False, 'loop', -21.0, 2.0, None),
+    'music.hall_wolf': (werewolf, False, 'loop', -19.0, 2.0, None),
+    'music.hall_hunter': (hunter, False, 'loop', -19.5, 2.0, None),
     'hall.organ_swell': (swell, False, 'shot', -15.0, 2.0, 'The great organ swells'),
     'hall.organ_arrival': (arrival, False, 'shot', -18.0, 2.0, 'An organ chord sounds'),
 }
@@ -349,8 +465,14 @@ def master(x, stereo, kind, lufs):
     x = x * gain
     ceiling = 10 ** (-2.0 / 20)
     peak = np.abs(x).max()
-    if peak > ceiling:       # no limiter: the whole track comes down, the dynamics stay as played
+    if peak > ceiling and stereo:       # the great piece: no limiter, the dynamics stay as played
         x *= ceiling / peak
+    elif peak > ceiling:                # mono pieces (drum strokes, the swell): hold only the peaks, a few ms round each (round the loop too)
+        from scipy.ndimage import maximum_filter1d, uniform_filter1d
+        k = int(SR * .008) | 1
+        mode = 'wrap' if kind == 'loop' else 'nearest'
+        env = maximum_filter1d(np.abs(x), k, mode=mode)
+        x = x * uniform_filter1d(np.minimum(1.0, ceiling / np.maximum(env, 1e-9)), k, mode=mode)
     return x.astype(np.float32)
 
 

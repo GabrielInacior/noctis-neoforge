@@ -7,6 +7,8 @@ Status: implemented and measured by machine; **nobody has listened to it, in gam
 - **A synthetic pipe organ** (`tools/music_organ.py`): principal, flute, celeste, reed and 16' pedal ranks built by additive synthesis, chiff, detuned pipes, a stone-nave reverb.
 - **An original piece** of 3 min 37 s in D minor, 64 bars (`tools/music_score.py`): intro, theme, theme with a deceptive close, a reed song in F, a climbing sequence, development over pedal points, full-organ climax, one flute to end on the dominant. It loops on itself.
 - **Wings and moments**: a theme for each pact in its wing, a hushed version while an Elder speaks, an organ chord on arrival and a swell at the oath. All on the Music slider; the game's own music is silent in the Hall (not in the Seats or the Vault, which share the dimension).
+- **Drums for the wolves** (owner's request): synthesized great drum, frame drums, toms, gourd rattle and bone clicks (`tools/music_perc.py`), three against four under the horn call, building over three rounds, with far howl-like voices in the third.
+- **The hunters' own sound** (owner's request): a great clock ticking, an iron bell, timpani, field-drum beats and rolls, anvil strikes from the forge and a low male drone under the organ chorale.
 - Replaces the old `music.hall` chorale.
 
 ## Bodies that match the words: Nemeses and named voices (22/12/2026, branch wt/looks)
