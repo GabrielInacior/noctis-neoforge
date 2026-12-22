@@ -910,6 +910,7 @@ final class Nemesis {
       b.addRumour(WorldBrain.Cause.OTHER, p.getPlainTextName(), 20 + 8 * n.rank, dim(l), at.getX(), at.getZ(), l.getGameTime(), 1 << n.faction);
     }
     Sounds.to(p, "nemesis.fall", 1, 1);
+    Rewards.pay(p, (long) Rewards.NEMESIS * n.rank, T.tr("%s is dead", plain(n)));
     Noctis.say(p, T.tr("§a%s is dead. %s of its clan are afraid.", plain(n), scared));
   }
 

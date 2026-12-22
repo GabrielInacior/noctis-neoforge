@@ -55,6 +55,7 @@ Noctis turns Minecraft into a gothic RPG about blood, packs and orders. You bind
 - [Might: the power fantasy](docs/MIGHT.md): the turn jump, growth, the Power Level, the world rebalance and the spell hook.
 - [Polish pass](docs/POLISH.md) and the [gaps audit](docs/GAPS.md).
 - [Screenshot gallery](docs/GALLERY.md), which separates natural terrain generation from staged previews.
+- [Title screen](docs/TITLE.md): the blood moon scene, its layers and costs.
 - [Build and authoring tools](docs/TOOLS.md): Java, Python, Blockbench and preview runs.
 - [Town interiors](docs/INTERIORS.md): the furnishing engine, its rules, the per-building checklist, stair direction, sealed voids and reachability (`tools/voidfill.py`).
 - [Dungeon and structure interiors](docs/INTERIORS_STRUCTURES.md): the room engine for dungeons, the ranked list of the 59 structures outside the towns, audit before and after, the generator-level rebuilds of seraph_gate, ember_bastion, penitent_monastery, vesper_manor, blood_cathedral and cinder_palace, the eighth batch (reachability audit, cathedral crypt, manor wings, monastery drums, open-air singles) the ninth (thorn_court towers and houses, big timber villages, road camps, ritual pit, loot-tier check) and the tenth (rooms by function in thorn_court, vharn_citadel, fang_hold, hunter_village, vesper_city and the nyx_sanctum nave).

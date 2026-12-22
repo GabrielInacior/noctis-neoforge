@@ -206,12 +206,12 @@ final class QuestFamilies {
       case "rivalry" -> {
         var n = contender(p, d);
         if (n == null) return null;
-        double a = rng.nextDouble() * Math.PI * 2, r = 100 + rng.nextDouble() * 60;
+        var post = Hunt.ground((ServerLevel) d.level(), rng, d.blockPosition(), 140, 220);
         ctx =
             ctx.nemesis(n.id, n.name)
                 .item("minecraft:paper", 1)
                 .tier(0, (int) Nemesis.power(n))
-                .place(dim, d.getBlockX() + (int) Math.round(Math.cos(a) * r), 0, d.getBlockZ() + (int) Math.round(Math.sin(a) * r), 12);
+                .place(dim, post.getX(), 0, post.getZ(), 12);
         extra.put("targetFaction", Integer.toString(n.faction));
         extra.put("targetRank", Integer.toString(n.rank + 1));
       }
@@ -457,13 +457,15 @@ final class QuestFamilies {
       q.param("span", Integer.toString((int) dist));
       Quests.dirty(s);
     } else if (dist < num(q.param("span")) * .5 && p.distanceToSqr(d) < 32 * 32 && l.getDifficulty() != Difficulty.PEACEFUL) {
+      var rng = new Random(q.id.getLeastSignificantBits());
+      var lair = Hunt.hidden(l, d.getBlockX(), d.getBlockZ(), 24, 36, rng);
+      if (lair == null) return;
       q.param("ambushed", "1");
       Quests.dirty(s);
-      var rng = new Random(q.id.getLeastSignificantBits());
       int clan = p.getRandom().nextInt(3) + 1;
       if (clan == Noctis.get(p, "path")) clan = clan % 3 + 1;
       for (int i = 0; i < 2 + q.tier / 2; i++) {
-        var at = ring(l, d.getBlockX(), d.getBlockZ(), 14, 20, rng);
+        var at = ring(l, lair.getX(), lair.getZ(), 0, 4, rng);
         var m = at == null ? null : Clans.spawn(l, at, clan, i == 2 ? 1 : 0);
         if (m != null) m.setTarget(i % 2 == 0 ? p : d);
       }
@@ -556,7 +558,8 @@ final class QuestFamilies {
     int n = 2 + done + q.tier / 2;
     Entity giver = q.giver == null ? null : l.getEntity(q.giver);
     for (int i = 0; i < n; i++) {
-      var at = ring(l, sx, sz, 20, 28, rng);
+      var at = Hunt.hidden(l, sx, sz, 24, 36, rng);
+      if (at == null) at = ring(l, sx, sz, 28, 36, rng);
       var m = at == null ? null : Clans.spawn(l, at, num(q.param("clan")), i % 3 == 2 ? 1 : 0);
       if (m == null) continue;
       m.setTarget(i % 2 == 1 && giver instanceof LivingEntity g && g.isAlive() ? g : p);

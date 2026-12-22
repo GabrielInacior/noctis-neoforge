@@ -1,0 +1,104 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Each step opens the next. Your Journal shows the whole road in its first chapter, with the step in front of you and where it is. Nothing stops you from exploring early: a realm that asks more of you says so when you first cross."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Step",
+    "Level",
+    "What to do"
+   ],
+   "rows": [
+    [
+     "=1",
+     "=6",
+     "Win the Trial of your pact"
+    ],
+    [
+     "=2",
+     "=18",
+     "Bring Blaze Rods from the Nether"
+    ],
+    [
+     "=3",
+     "=28",
+     "Fell a [[sovereigns|Sovereign]] in the Limiar"
+    ],
+    [
+     "=4",
+     "=40",
+     "Slay [[vharn|Vharn]] and give the key his Cinder Heart"
+    ],
+    [
+     "=5",
+     "=50",
+     "Slay [[nyx|Nyx]] and give the key her Void Eye"
+    ],
+    [
+     "=6",
+     "=55",
+     "Frame the [[crimson_gate|Crimson Gate]] with Mirror Silver and enter Gehena"
+    ],
+    [
+     "=7",
+     "=70",
+     "Defeat a [[kings|King]] of Gehena"
+    ],
+    [
+     "=8",
+     "=90",
+     "Wake the [[seraph|Hollow Seraph]] with a Spirit Pearl of the Limiar"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "What only each realm gives"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Realm",
+    "Only there",
+    "Daily tithe"
+   ],
+   "rows": [
+    [
+     "=Nether",
+     "Cinnabar, the Ascendant metal; Vharn",
+     "12 kills: Cinnabar, Ichor"
+    ],
+    [
+     "=Limiar",
+     "Mirror Silver, Spirit Quartz, Spirit Iron; the Sovereigns",
+     "10 kills: Mirror Silver, Spirit Quartz, Spirit Pearl"
+    ],
+    [
+     "=End",
+     "The Void Eye; Nyx",
+     "12 kills: Eclipse Shard, Blank Rune"
+    ],
+    [
+     "=Gehena",
+     "Gehenite, the Exalted metal; the Kings and the Seraph",
+     "12 kills: Raw Gehenite, Ichor, a Silver Crown"
+    ]
+   ]
+  },
+  {
+   "t": "ul",
+   "items": [
+    "The tithe is paid once each Minecraft day in each realm, to anyone bound to a pact.",
+    "The first crossing into each of these realms pays silver and a fifth of a level of Blood XP."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "The Limiar is the werewolves' country and Gehena the vampires'. The road takes every pact through both: hunters hold the Order's oldest warrants in each."
+  }
+ ]
+}

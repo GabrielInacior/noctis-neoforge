@@ -120,6 +120,9 @@ final class AtlasConfig {
               "The vanilla locator bar that takes the bar's place on servers is always hidden: the compass replaces it. Blood Level stays on the compass either way.")
           .define("hideExperienceBar", false);
 
+  static final ModConfigSpec.BooleanValue WALLET =
+      B.comment("Show the silver wallet under the inventory (read only).").define("walletInInventory", true);
+
   static final ModConfigSpec SPEC = B.build();
 
   static boolean hideXp() {

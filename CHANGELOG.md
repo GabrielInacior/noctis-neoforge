@@ -9,6 +9,43 @@
 - Measured: 20 us per chunk on the client thread, 430 bytes per chunk on disk, about 10 ms frames (old relief 5 ms) while turning the view.
 - Design, captures and limits in [docs/MAP3D.md](docs/MAP3D.md).
 
+## Quests that lead somewhere real (22/12/2026, branch wt/hunts)
+
+Every quest is now either **targeted** (a marked place or person; what waits there appears only when you travel to it) or an **open search** (nothing spawned, nothing marked, any kill counts, the journal says where). Table: [docs/QUESTS.md](docs/QUESTS.md). Status: implemented, GameTest green; **no person has played it**.
+
+- Some culls offered by guards and elders are now nests: a marked area far off, a pack with a leader that gathers when you arrive (night creatures only after dark).
+- Hunt, bounty and relic sites are farther from the giver, on dry land away from homes and settlements; the Nemesis and the relic's guards are never raised next to you.
+- House contracts and the Bounty Board say where to look. A Gehena or Limiar cull or contract only names creatures that spawn in that realm.
+- Offers and the journal show the kind, and say how to do each step. Open culls no longer put a marker on the giver.
+- Escort ambushes, siege waves and the two realm trials no longer appear beside the player or on the spot where they were asked for.
+- Fixed: a relic lost before the turn-in is laid again (the quest could not be finished). Fixed: a siege wave forgot its third and later attackers (the list was cut at 96 characters).
+## Hall of Oaths, third round: compact and direct (22/12/2026, branch wt/hall)
+
+[docs/HALL.md](docs/HALL.md). Owner feedback: too big and long. Status: implemented, captured in the preview client; **no person has walked it**.
+
+- Galleries and wings removed. One rotunda with thirteen doors: six on the floor, six on a balcony, one den under the arrival.
+- Rooms are fifteen by fifteen with the set piece behind the altar. The longest walk from the centre fell from 149 to 34 blocks; about 43,000 blocks instead of 190,000.
+- The organ moved to the back of the arrival. The wing generators are replaced by `tools/hall_rooms.py`.
+## The Road of Realms (22/12/2026, branch wt/realms2)
+
+Status: implemented and covered by the GameTest and `tools/road_check.py`; **not played by a person**. Audit and design: [PROGRESSION_REALMS](docs/PROGRESSION_REALMS.md).
+
+- **One chain:** Trial, Nether, Limiar (Sovereign), Vharn, Nyx, Gehena, a King, the Seraph. Shown in the Journal (first chapter), the Atlas, the `Next:` line and a new guide page.
+- **New gates:** the Pilgrim Key takes Vharn's heart only after a Sovereign of the Limiar has fallen; Profane Obsidian now needs Mirror Silver (in place of one Blood Vial); the Rite of Ascension also takes a Spirit Pearl.
+- **First crossing** of Nether, Limiar, End and Gehena: title, a line per pact, silver and Blood XP, once.
+- **Daily tithe** in each of those realms for killing 10 to 12 monsters.
+- **Fixed:** the Vesper Castle hoard no longer drops a Primordial Core; the progression audit no longer counts deltas cinnabar as Overworld.
+## Title screen: blood moon over the castle (22/12/2026, branch wt/title)
+
+Status: implemented, captured in the preview client at several sizes; **not yet watched by a person in play**.
+
+- **Scene** behind the title screen: Gehena's blood moon with halo, a gothic castle on its crag, causeway, ruined chapel window and gargoyle, mountains, forest; drifting clouds and mist, bats, flickering windows, a running culvert, embers and ash, occasional lightning, mouse parallax. Blurred behind the menus opened from the title. All art original (`tools/title_art.py`). See [docs/TITLE.md](docs/TITLE.md).
+- The vanilla splash text is hidden while the scene is on.
+- **Noctis wordmark** replaces the Minecraft logo. Vanilla and other mods' buttons are untouched (screen events; no screen is replaced).
+- Common config `titleScene` (default true) restores the Minecraft panorama and logo. "Hide Lightning Flashes" in Accessibility stops the lightning.
+- Access transformer added: `TitleScreen.logoRenderer` and `TitleScreen.splash`.
+- Music unchanged: the title already plays `music.menu` (config `menuMusic`, Music slider).
+
 ## Fewer keys, one gate for menus (22/12/2026, branch wt/ui3)
 
 Status: implemented, gate covered by the GameTest, captured in the preview client; **not used by a person in play**.
@@ -39,6 +76,24 @@ Status: implemented and measured by machine; **nobody has listened to it, in gam
 - **Drums for the wolves** (owner's request): synthesized great drum, frame drums, toms, gourd rattle and bone clicks (`tools/music_perc.py`), three against four under the horn call, building over three rounds, with far howl-like voices in the third.
 - **The hunters' own sound** (owner's request): a great clock ticking, an iron bell, timpani, field-drum beats and rolls, anvil strikes from the forge and a low male drone under the organ chorale.
 - Replaces the old `music.hall` chorale.
+## Every house its own trade (22/12/2026, branch wt/trade)
+
+Design: [docs/TRADE.md](docs/TRADE.md), "Departments and specialties". Implemented and GameTested; **not played**.
+
+- Counters sell building blocks, furniture, seeds, ores and plain arms besides what they sold; nine departments with new icons and a search box.
+- Boss, realm and gate items are no longer sold anywhere (Primordial Core, Eclipse Shard, Elder Heart, trophies, Gehenite, Eternal blades); Limiar and Nether goods need a visit first.
+- Each of the nine factions has a specialty with far more lines, a lower price and larger stock; rotating shelves change every two days.
+
+## Money for deeds (22/12/2026, branch wt/trade)
+
+Design: [docs/TRADE.md](docs/TRADE.md). Status: implemented and GameTested; income is simulated, **not measured in play**.
+
+- Journal quests, story threads, dialogue chapters, contracts, the bounty board, trials, capstones, bosses, Elders, Nemesis kills, raids and the first night pay silver; offers show the sum first.
+- Chests hold coins and treasure (Coin Purse, Strongbox, Silver Hoard) through a configurable global loot modifier; vanilla chests a few.
+- Humanoid and house enemies drop purses when a player kills them, with a farm guard; beasts do not.
+- Coins go into the wallet by themselves however they arrive; the counter only shows it. `/noctis money pay <player> <amount>` replaces withdrawing.
+- A Sovereign's full purse and hoard are paid once per player and boss; repeats wait three in-game days and pay 20%, then 10%.
+- Chapters delivered outside town residents now pay too (they paid nothing).
 
 ## Bodies that match the words: Nemeses and named voices (22/12/2026, branch wt/looks)
 
@@ -163,6 +218,15 @@ Design and numbers: [docs/FACTION_AI.md](docs/FACTION_AI.md) section 15. Status:
 - **Safety:** raiders (town and hearth raids) break and burn nothing unless `raidGriefing` is set; then `mobGriefing` and NeoForge events still apply.
 - **Config:** `townRaids`, `raidFrequency`, `townRaidMaxActive`, `townRaidGraceDays`, `townRaidCooldownDays`, `townRaidWarningDays`, `raidGriefing`.
 - **Network:** unchanged (`'20'`). Guide page "Attacks on Towns" (en and pt_br); `tools/i18n_raids_pt.py`.
+## Structures on real ground (22/12/2026, branch wt/ground)
+
+Status: implemented, measured with a headless worldgen probe and looked at in preview screenshots; **not tested in survival play**. Details: [docs/GENERATION.md](docs/GENERATION.md) "Real-terrain pass". Only newly generated chunks change.
+
+- Castles, cathedrals, camps and villages rest on the ground: support under every built column, natural embankments, lake sites floored at the water line, no trees or hills left inside rooms.
+- The Gallows Fort places all its tiles again (18 of 18), and the Blood Citadel, Bone Basilica and Cinder Forge regain the tiles that were silently dropped.
+- Nether and End structures got piers and crags instead of hanging over lava or the void; the Bone Basilica stands higher.
+- Lanterns at head height were raised or recessed.
+- New tools: `ground_probe.py`, `repair_jigsaws.py`, `fix_lamps.py`; preview scene `ground`. Map models rebaked.
 
 ## Final optimization round (22/12/2026, branch wt/opt3)
 

@@ -165,8 +165,10 @@ public class Noctis {
     Assaults.init();
     Nemesis.init();
     QuestFamilies.init();
+    Hunt.init();
     SceneTalk.init();
     Guidance.init();
+    Road.init();
     Prologue.init();
     Trials.init();
     NemesisBody.init();
@@ -179,6 +181,8 @@ public class Noctis {
     Ledger.init();
     Lessons.init();
     Coins.init();
+    Purses.init();
+    CoinLoot.init(bus);
     Market.init();
     ITEMS.register(bus);
     bus.addListener(Ledger::register);

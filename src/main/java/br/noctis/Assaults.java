@@ -252,7 +252,7 @@ final class Assaults {
         .append(button(s, "defend", T.tr("Stand with the town"), T.tr("Fight for the town when the assault comes.")))
         .append(button(s, "attack", T.tr("Join the attackers"), T.tr("Fight for the host when the assault comes.")))
         .append(button(s, "warn", T.tr("Warn them"), T.tr("In the town: its guard makes ready.")))
-        .append(button(s, "pay", T.tr("Buy them off: %s silver", price(s)), T.tr("In the town or at the host's home: they may turn back.")))
+        .append(button(s, "pay", T.tr("Buy them off: %s", Coins.words((long) price(s) * Rewards.ASSAULT)), T.tr("In the town or at the host's home: they may turn back.")))
         .append(button(s, "sabotage", T.tr("Sabotage"), T.tr("At the host's home or beside its column: weaken it, if you are not caught.")));
     Noctis.say(p, row);
     p.sendOverlayMessage(T.tr("§c%s is under threat", place));
@@ -334,10 +334,9 @@ final class Assaults {
       Noctis.say(p, T.tr("§7They will not hear you again."));
       return false;
     }
-    Item silver = Foundry.item("silver_ingot");
-    int cost = price(s);
-    if (!p.isCreative() && p.getInventory().countItem(silver) < cost) {
-      Noctis.say(p, T.tr("§7You need %s silver ingots.", cost));
+    long cost = (long) price(s) * Rewards.ASSAULT;
+    if (!p.isCreative() && Coins.wallet(p) < cost) {
+      Noctis.say(p, T.tr("§7You need %s in your wallet.", Coins.words(cost)));
       return false;
     }
     long now = l.getGameTime();
@@ -348,7 +347,7 @@ final class Assaults {
       r.setDirty();
       return false;
     }
-    if (!p.isCreative()) p.getInventory().clearOrCountMatchingItems(x -> x.is(silver), cost, p.inventoryMenu.getCraftSlots());
+    if (!p.isCreative()) Coins.pay(p, cost);
     s.side.putIfAbsent(p.getUUID(), DEFEND);
     b.adjustEsteem(p.getUUID(), p.getPlainTextName(), s.defender, 8, now);
     b.adjustEsteem(p.getUUID(), p.getPlainTextName(), s.attacker, 3, now);
@@ -792,7 +791,7 @@ final class Assaults {
     if (n.tier() == Tier.SACKED) out.add(T.tr("§7Shelves are half empty and prices are up until the town recovers."));
     if (n.side() == DEFEND) out.add(T.tr("§7Your standing with %s rises by %s.", def, n.standing()));
     if (n.side() == ATTACK) out.add(T.tr("§7Your standing with %s rises by %s, and %s will not forget.", att, n.standing(), def));
-    if (n.silver() > 0) out.add(T.tr("§aYour share: %s silver ingots.", n.silver()));
+    if (n.silver() > 0) out.add(T.tr("§aYour share: %s.", Coins.words((long) n.silver() * Rewards.ASSAULT)));
     return out;
   }
 
@@ -803,7 +802,7 @@ final class Assaults {
       if (p == null || p.tickCount < 100) continue;
       for (var line : lines(n)) Noctis.say(p, line);
       if (n.silver() > 0) {
-        give(p, new ItemStack(Foundry.item("silver_ingot"), n.silver()));
+        Coins.add(p, (long) n.silver() * Rewards.ASSAULT);
         if (n.tier() == Tier.CRUSHED && n.side() == DEFEND) give(p, new ItemStack(Foundry.item(Denizens.FACTIONS[n.defender()].gem())));
         Web.gainXp(p, n.tier() == Tier.CRUSHED ? 220 : 120);
       }

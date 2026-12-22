@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
 
 /**
@@ -18,7 +17,7 @@ final class GroundedTest {
   /** Structures that keep a beard on purpose: placed at an absolute height (Nether, End, floating) or on the ocean floor, never on a hill. */
   static final java.util.Set<String> KEPT = java.util.Set.of("basalt_prison", "blood_citadel", "bone_basilica", "cinder_forge", "hunters_last_stand", "nyx_sanctum", "sunken_cathedral", "vesper_blood_shrine", "vharn_citadel", "void_observatory");
 
-  static final Grounded.Rules RULES = new Grounded.Rules(5, 14, 12, 60, 6, 40, 0.5f, "minecraft:stone_bricks", false);
+  static final Grounded.Rules RULES = new Grounded.Rules(5, 14, 12, 60, 6, 40, 0.5f, "minecraft:stone_bricks", false, false);
 
   static void run(GameTestHelper test) {
     List<int[]> site = List.of(new int[] {0, 0, 127, 127, 64});
@@ -43,6 +42,9 @@ final class GroundedTest {
     var pit = Grounded.survey(site, floor0, RULES, (x, z) -> (x > 25 && x < 105 && z > 25 && z < 105) ? 60 : 90, sea);
     test.assertTrue(!pit.ok(), "A pit under a third of the footprint is refused (" + pit + ")");
 
+    var gorge = Grounded.survey(site, floor0, RULES, (x, z) -> x > 112 && z > 112 ? 40 : 90, sea);
+    test.assertTrue(!gorge.ok(), "A corner over a gorge is refused even when nine tenths are flat (" + gorge + ")");
+
     var reg = test.getLevel().registryAccess().lookupOrThrow(Registries.STRUCTURE);
     int grounded = 0;
     List<String> bad = new ArrayList<>();
@@ -52,9 +54,9 @@ final class GroundedTest {
       var s = e.getValue();
       if (s instanceof Grounded g) {
         grounded++;
-        if (s.terrainAdaptation() != TerrainAdjustment.NONE) bad.add(id + " is grounded and still beards the terrain");
+        if (!g.rules.anchor() && s.terrainAdaptation() != TerrainAdjustment.NONE) bad.add(id + " is grounded and still beards the terrain");
         if (g.rules.layer() < 0 || g.rules.maxFill() <= 0) bad.add(id + " has no usable ground rules");
-      } else if (!KEPT.contains(id.getPath()) && s.step() == GenerationStep.Decoration.SURFACE_STRUCTURES && s.terrainAdaptation() != TerrainAdjustment.NONE) {
+      } else if (!KEPT.contains(id.getPath()) && s.terrainAdaptation() != TerrainAdjustment.NONE) {
         bad.add(id + " stands on the surface with a " + s.terrainAdaptation() + " beard and no grounding");
       }
     }

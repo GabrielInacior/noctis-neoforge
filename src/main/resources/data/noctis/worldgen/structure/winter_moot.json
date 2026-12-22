@@ -12,7 +12,7 @@
     "absolute": -3
   },
   "start_pool": "noctis:winter_moot",
-  "step": "surface_structures",
+  "step": "top_layer_modification",
   "terrain_adaptation": "none",
   "use_expansion_hack": false,
   "ground": {

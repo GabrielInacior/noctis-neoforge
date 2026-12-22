@@ -473,7 +473,7 @@ final class Web {
       case Noctis.TRIALS -> T.n("§6The Trials are open • Call one at a Pact Altar");
       case Noctis.STAGE_2 -> T.n("§6Your blood stirs • Win a Trial to awaken Stage II");
       case Noctis.ELDERS -> T.n("§6The elders have noticed you • Their challenges are open at a Pact Altar");
-      case Noctis.STAGE_3 -> T.n("§6Your blood is ripe • Defeat the three Sovereigns to ascend to Stage III");
+      case Noctis.STAGE_3 -> T.n("§6Your blood is ripe • Fell the Sovereigns of the Limiar: one opens the road to Gehena, three give Stage III");
       case Noctis.VHARN -> T.n("§6The Nether stirs • Vharn will answer the Rite of Cinders");
       case Noctis.NYX -> T.n("§6The void turns toward you • Nyx will answer the Rite of the Void");
       case Noctis.GEHENA -> T.n("§6The Crimson Gate will open for you • Attune the Pilgrim Key first");

@@ -609,9 +609,22 @@
      "title": "The Road: Stages and Blood Levels",
      "summary": "Six stages, from the first night to the Hollow Seraph, and the Blood Level that opens each step.",
      "see": [
+      "road_of_realms",
       "blood_level",
       "journey",
       "gear_ladder"
+     ]
+    },
+    {
+     "id": "road_of_realms",
+     "icon": "pilgrim_key",
+     "title": "The Road of Realms",
+     "summary": "The one chain through the Nether, the Limiar, the End and Gehena: what each realm asks, what only it gives and why to go back.",
+     "see": [
+      "progress_overview",
+      "crimson_gate",
+      "sovereigns",
+      "limiar_world"
      ]
     },
     {

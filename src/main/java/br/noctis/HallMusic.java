@@ -35,7 +35,7 @@ final class HallMusic {
   static boolean here() {
     var mc = Minecraft.getInstance();
     var p = mc.player;
-    return p != null && mc.level != null && mc.level.dimension() == Hall.KEY && Hall.musicAt(p.getX(), p.getZ(), 0) >= 0;
+    return p != null && mc.level != null && mc.level.dimension() == Hall.KEY && Hall.musicAt(p.getX(), p.getY(), p.getZ(), 0) >= 0;
   }
 
   /** The organ's great chords are played by the server; the music makes room for them. */
@@ -55,7 +55,7 @@ final class HallMusic {
       place = -1;
       duck = 0;
     } else {
-      place = mc.level.dimension() == Hall.KEY ? Hall.musicAt(mc.player.getX(), mc.player.getZ(), place) : -1;
+      place = mc.level.dimension() == Hall.KEY ? Hall.musicAt(mc.player.getX(), mc.player.getY(), mc.player.getZ(), place) : -1;
       if (duck > 0) duck--;
     }
     int want = place < 0 || duck > 0 ? -1 : mc.screen instanceof DialogueScreen ? 4 : place;

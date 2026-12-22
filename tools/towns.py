@@ -4442,7 +4442,7 @@ def loot_table(kind, S):
     if kind in ('treasury', 'hoard'):
         charms = [_e(x, 3) for x in c['charms']] + ([_e(gem[1], 3)] if gem else [])
         pools.append(_pool(1, charms + [{'type': 'minecraft:empty', 'weight': 0 if kind == 'hoard' else 10}]))
-        rare = [_e('eclipse_shard', 4, 1, 2), _e('gehenite_ingot', 4, 1, 3), _e('elder_heart', 1), _e('primordial_core', 1 if kind == 'hoard' else 0)]
+        rare = [_e('eclipse_shard', 4, 1, 2), _e('gehenite_ingot', 4, 1, 3), _e('elder_heart', 1), _e('primordial_core', 1 if kind == 'hoard' and S.gehena else 0)]
         pools.append(_pool(1, [e for e in rare if e['weight']] + [{'type': 'minecraft:empty', 'weight': 6 if kind == 'treasury' else 1}]))
     return {'type': 'minecraft:chest', 'pools': pools}
 
