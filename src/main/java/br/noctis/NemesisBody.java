@@ -1198,14 +1198,14 @@ final class NemesisBody {
     }
   }
 
-  /** Venal: sixteen emeralds in the hand make it stand aside for a day. */
+  /** Venal: three Silver Crowns in the hand make it stand aside for a day. */
   static void bribe(PlayerInteractEvent.EntityInteract e) {
     if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getTarget() instanceof Mob m) || e.getHand() != net.minecraft.world.InteractionHand.MAIN_HAND) return;
     var n = recordOf(m);
     if (n == null || n.bloc() != 2 || !has(n, 11) || RaidForces.unit(m) || NemesisVerbs.downed(m)) return;
     var held = p.getMainHandItem();
-    if (!held.is(Items.EMERALD) || held.getCount() < 16) return;
-    held.shrink(16);
+    if (!held.is(Foundry.item("silver_crown")) || held.getCount() < 3) return;
+    held.shrink(3);
     e.setCanceled(true);
     e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
     var l = (ServerLevel) m.level();

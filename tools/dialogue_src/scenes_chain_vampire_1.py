@@ -162,9 +162,9 @@ SCENES.append(S('chv_3', 'seraphine', {
     'room': N(t("An attic over the bell-ropes, smelling of tallow and mice. Lettie has pushed a washstand against the door and is holding a fire iron in both hands, and she says, very steadily: please do it from the front.",
                 "Um sótão sobre as cordas dos sinos, com cheiro de sebo e de rato. Lettie empurrou o lavatório contra a porta, segura um atiçador com as duas mãos e diz, com a voz firme: por favor, faça de frente."), [
         O(t("Do it from the front.", "Fazer de frente."), 'kill', do=['flag:chv_breach_dead', 'conscience:+2', 'esteem:vesper:+4'], weight='major'),
-        O(t("Give her thirty emeralds and a ticket to the coast.", "Dar a ela trinta esmeraldas e uma passagem para o litoral."), 'buy',
-          if_=['item:minecraft:emerald*30'], show=True, why=t("[30 emeralds] your purse is too light", "[30 esmeraldas] a sua bolsa está leve demais"),
-          do=['take:minecraft:emerald*30', 'flag:chv_breach_bought', 'conscience:-1', 'ripple:6d:witness_talks'], weight='major'),
+        O(t("Give her six crowns and a ticket to the coast.", "Dar a ela seis coroas e uma passagem para o litoral."), 'buy',
+          if_=['item:noctis:silver*600'], show=True, why=t("[6 crowns] your purse is too light", "[6 coroas] a sua bolsa está leve demais"),
+          do=['take:noctis:silver*600', 'flag:chv_breach_bought', 'conscience:-1', 'ripple:6d:witness_talks'], weight='major'),
         O(t("[Dominate] You slept through Wednesday, Lettie.", "[Dominar] Você dormiu a quarta-feira inteira, Lettie."), 'dominate',
           if_=['art:dominate'], show=True, why=t("[Dominate] you need the art", "[Dominar] você precisa da arte"),
           do=['flag:chv_breach_dominated'], weight='major'),

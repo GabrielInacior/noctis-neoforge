@@ -76,12 +76,12 @@
     },
     {
      "do": [
-      "take:minecraft:emerald*12",
+      "take:noctis:silver*200",
       "flag:chw_farmer_paid"
      ],
      "go": "pay",
      "if": [
-      "item:minecraft:emerald*12"
+      "item:noctis:silver*200"
      ],
      "show": true,
      "text": "noctis.dlg.chw_2.sheep.o3",

@@ -313,12 +313,9 @@ public final class PactTest {
     test.assertTrue(Denizens.FACTIONS[hold].clan() == 2, "Bjornheim is a werewolf faction");
     test.assertTrue(Denizens.roleTitle(Denizens.FACTIONS[hold], 4).equals("Jarl") && Denizens.rankTitle(Denizens.FACTIONS[hold], 5).equals("High Jarl"), "Bjornheim titles");
     for (int role = 0; role < Denizens.ROLES.length; role++) {
-      var trades = Denizens.trades(hold, role);
-      test.assertTrue(!trades.isEmpty(), "Bjornheim trades " + role);
-      for (var t : trades) {
-        test.assertTrue(Denizens.it(t.sell()) != net.minecraft.world.item.Items.AIR, "Trade ware " + t.sell());
-        test.assertTrue(Denizens.it(t.buy()) != net.minecraft.world.item.Items.AIR, "Trade price " + t.buy());
-      }
+      var shop = TradeData.shop("bjorn/" + Denizens.ROLES[role]);
+      test.assertTrue(shop != null && !shop.wares().isEmpty(), "Bjornheim trades " + role);
+      for (var w : shop.wares()) test.assertTrue(Market.item(w.item()) != net.minecraft.world.item.Items.AIR, "Trade ware " + w.item());
     }
     test.assertTrue(Eggs.ALL.stream().anyMatch(e -> e.id().equals("bjorn_folk_spawn_egg")) && Eggs.ALL.stream().anyMatch(e -> e.id().equals("jarl_bjarnulf_spawn_egg")), "Bjornheim eggs");
     for (String role : Denizens.ROLES)
@@ -537,6 +534,7 @@ public final class PactTest {
     RaidTest.run(test, p);
     RealmTest.run(test, p);
     AssaultTest.run(test);
+    TradeTest.run(test, p);
     PerfBudget.run(test, p);
     NemesisTest.run(test, p);
     NemesisBodyTest.run(test, p);
@@ -981,9 +979,7 @@ public final class PactTest {
         for (int role = 0; role < Denizens.ROLES.length; role++) {
           var d = Denizens.spawn(realm, spot.offset(-3, 0, 0), f, role, 4);
           test.assertTrue(d != null && d.faction() == f && d.role() == role, "Denizen " + f + "/" + role);
-          d.offeredTier = 4;
-          d.updateTrades(realm);
-          test.assertTrue(role == 4 || !d.getOffers().isEmpty(), "Denizen trades " + f + "/" + role);
+          test.assertTrue(!Market.book(realm.getServer()).view(p, d, net.minecraft.network.chat.Component.empty()).tabs().getFirst().rows().isEmpty(), "Denizen trades " + f + "/" + role);
           d.discard();
         }
       int dawn = 2;

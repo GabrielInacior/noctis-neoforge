@@ -738,27 +738,14 @@ final class NpcBrainTest {
     long now = l.getGameTime();
     int[][] pct = {{0, 0, 0}, {25, 0, -5}, {50, 0, -10}, {75, 0, -15}, {-25, 0, 10}, {-24, 0, 0}, {90, 1, 25}, {90, 2, 40}, {0, 5, 40}, {-100, 7, 40}};
     for (var c : pct) check(test, Ladder.pricePct(c[0], c[1]) == c[2], "Price percent at esteem " + c[0] + " rung " + c[1]);
-    check(test, Ladder.priceDiff(1, 25) == 1 && Ladder.priceDiff(8, 25) == 2 && Ladder.priceDiff(24, 40) == 10 && Ladder.priceDiff(8, -10) == -1 && Ladder.priceDiff(24, -15) == -4 && Ladder.priceDiff(3, -15) == 0 && Ladder.priceDiff(5, 0) == 0, "Price differences are whole emeralds, never below one for a markup and never a discount on a small price");
     var spot = at(test, 10, -10);
     p.snapTo(spot.getX() + .5, spot.getY(), spot.getZ() + .5, 0, 0);
     var merchant = folk(test, spot.offset(1, 0, 0), DAWN, 0, 4);
     var noble = folk(test, spot.offset(-1, 0, 0), DAWN, 4, 4);
-    merchant.offeredTier = 4;
-    merchant.offeredLevel = 100;
-    merchant.updateTrades(l);
-    check(test, !merchant.getOffers().isEmpty(), "The merchant has wares");
-    Ladder.reprice(p, merchant);
-    for (var o : merchant.getOffers()) check(test, o.getSpecialPriceDiff() == 0, "Neutral prices");
+    check(test, Market.standingPct(Market.ctx(p, merchant)) == 0, "Neutral prices");
     check(test, Ladder.meet(p, merchant, true) == Ladder.Meet.OK && merchant.mind.saw(id, Mem.MET), "A stranger is served and noted");
     b.setGrudge(id, name, DAWN, 12, now);
-    Ladder.reprice(p, merchant);
-    boolean dearer = false;
-    for (var o : merchant.getOffers()) {
-      int base = o.getBaseCostA().getCount();
-      check(test, o.getSpecialPriceDiff() == Ladder.priceDiff(base, 25) && o.getCostA().getCount() >= base, "Cold shoulder: dearer");
-      dearer |= o.getCostA().getCount() > base;
-    }
-    check(test, dearer, "At least one price really rose");
+    check(test, Market.standingPct(Market.ctx(p, merchant)) == 25, "Cold shoulder: dearer");
     check(test, Ladder.meet(p, merchant, true) == Ladder.Meet.OK && Ladder.meet(p, noble, true) == Ladder.Meet.REFUSED, "Cold shoulder: the merchant still deals, the noble gives no contract");
     p.setShiftKeyDown(true);
     check(test, Ladder.meet(p, noble, true) == Ladder.Meet.OK, "Sneaking, you may still see the noble's wares");
@@ -767,14 +754,7 @@ final class NpcBrainTest {
     check(test, Ladder.meet(p, merchant, true) == Ladder.Meet.REFUSED, "Warning: the merchant refuses service");
     b.setGrudge(id, name, DAWN, 0, now);
     b.adjustEsteem(id, name, DAWN, 80, now);
-    Ladder.reprice(p, merchant);
-    boolean cheaper = false;
-    for (var o : merchant.getOffers()) {
-      int base = o.getBaseCostA().getCount();
-      check(test, o.getSpecialPriceDiff() <= 0 && o.getCostA().getCount() <= base, "A friend pays less");
-      cheaper |= o.getCostA().getCount() < base;
-    }
-    check(test, cheaper, "At least one price really fell");
+    check(test, Market.standingPct(Market.ctx(p, merchant)) < 0, "A friend pays less");
     // talk: friends hear rumours, the wronged are remembered, the frightened run
     long t0 = l.getGameTime();
     b.log(t0, WorldBrain.Kind.RELATION, VESPER, THORNS, -1, 0, 0, WorldBrain.Rel.WAR.ordinal(), "");

@@ -40,7 +40,7 @@
     {
      "do": [
       "take:noctis:nightshade*3",
-      "give:minecraft:emerald*9",
+      "give:noctis:silver*200",
       "flag:eirik_brew_known",
       "esteem:bjorn:+6"
      ],

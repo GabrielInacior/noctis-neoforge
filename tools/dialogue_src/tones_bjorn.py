@@ -126,8 +126,8 @@ TONES = {
              "Eu digo o preço, você me chama de ladrão, a gente se abraça, bebe, e aí começa. Sente."),
             ("I have {item} fit for a jarl. I also have {item} fit for a jarl's cousin, and it looks remarkably similar.",
              "Tenho {item} digno de um jarl. Tenho também {item} digno do primo de um jarl, e é espantosamente parecido."),
-            ("Emeralds on the board where I can see them. I trust you like a brother, and I have met my brothers.",
-             "Esmeraldas em cima da mesa, à vista. Confio em você como num irmão, e eu conheço os meus irmãos."),
+            ("Silver on the board where I can see it. I trust you like a brother, and I have met my brothers.",
+             "Prata em cima da mesa, à vista. Confio em você como num irmão, e eu conheço os meus irmãos."),
         ],
         'work_ask': [
             ("A bear has taken three thralls off the woodpath, and it is no kin of ours. {reward} for its head.",

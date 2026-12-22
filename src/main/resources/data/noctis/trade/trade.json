@@ -1,0 +1,8096 @@
+{
+ "shops": {
+  "ashen/alchemist": {
+   "favour": [
+    "spirit_pearl",
+    "cursed_bone"
+   ],
+   "taboo": [
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "herbs",
+    "spoils",
+    "brews",
+    "seeds"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "beast_draught",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "wildheart_salve",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "spiritstone",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "bonebinder_salve",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "mandrake",
+     "level": 1,
+     "n": 4,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    }
+   ]
+  },
+  "ashen/merchant": {
+   "favour": [
+    "spirit_pearl",
+    "cursed_bone"
+   ],
+   "taboo": [
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "food",
+    "herbs",
+    "hides",
+    "seeds",
+    "misc"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "minecraft:beef",
+     "level": 1,
+     "n": 6,
+     "restock": 8,
+     "stock": 12,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "minecraft:bone",
+     "level": 1,
+     "n": 6,
+     "restock": 8,
+     "stock": 12,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "beast_jerky",
+     "level": 1,
+     "n": 2,
+     "restock": 3,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "spirit_quartz",
+     "level": 1,
+     "n": 3,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "spirit_pearl",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "bloodmaw_lantern",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "moonpetal_seeds",
+     "level": 1,
+     "n": 3,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    }
+   ]
+  },
+  "ashen/noble": {
+   "favour": [
+    "spirit_pearl",
+    "cursed_bone"
+   ],
+   "taboo": [
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "gems",
+    "spoils",
+    "relics",
+    "charms"
+   ],
+   "wares": [
+    {
+     "every": 7,
+     "item": "fang_crown",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 7,
+     "item": "fang_pendant",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "spirit_pearl",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "beast_pelt",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 10,
+     "item": "elder_heart",
+     "level": 28,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "cost": "eclipse_shard",
+     "costCount": 1,
+     "every": 14,
+     "item": "primordial_core",
+     "level": 70,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    },
+    {
+     "cost": "eclipse_shard",
+     "costCount": 2,
+     "every": 14,
+     "item": "eternal_bloodmaw_blade",
+     "level": 70,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    }
+   ]
+  },
+  "ashen/scholar": {
+   "favour": [
+    "spirit_pearl",
+    "cursed_bone"
+   ],
+   "taboo": [
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "runes",
+    "misc",
+    "charms",
+    "supplies",
+    "deco"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "codex_frost",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 3,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "blank_rune",
+     "level": 1,
+     "n": 2,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 3,
+     "item": "oath_bloodmaw",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 3,
+     "item": "oath_moonhowl",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_frenzy",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_tide",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_fang",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_stag",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_leech",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 4
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_lupus",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 4
+    }
+   ]
+  },
+  "ashen/smith": {
+   "favour": [
+    "spirit_pearl",
+    "cursed_bone"
+   ],
+   "taboo": [
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "metals",
+    "gear",
+    "ammo"
+   ],
+   "wares": [
+    {
+     "every": 2,
+     "item": "initiate_bloodmaw_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_bloodmaw_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_bloodmaw_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_bloodmaw_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_bloodmaw_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "bloodmaw_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "bloodmaw_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "bloodmaw_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "bloodmaw_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "bloodmaw_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 3,
+     "item": "ripper_cleaver",
+     "level": 6,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "ascendant_bloodmaw_helmet",
+     "level": 18,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_bloodmaw_chestplate",
+     "level": 18,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_bloodmaw_leggings",
+     "level": 18,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_bloodmaw_boots",
+     "level": 18,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_bloodmaw_blade",
+     "level": 18,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 5,
+     "item": "exalted_bloodmaw_blade",
+     "level": 40,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "initiate_moonhowl_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "initiate_moonhowl_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "initiate_moonhowl_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "initiate_moonhowl_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "initiate_moonhowl_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 3,
+     "item": "moonhowl_glaive",
+     "level": 6,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 1,
+     "item": "hidewrights_kit",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 3,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "moonsteel",
+     "level": 1,
+     "n": 1,
+     "restock": 3,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "silver_arrow",
+     "level": 1,
+     "n": 8,
+     "restock": 3,
+     "stock": 6,
+     "tier": 1
+    }
+   ]
+  },
+  "bjorn/alchemist": {
+   "favour": [
+    "beast_pelt",
+    "minecraft:honeycomb"
+   ],
+   "taboo": [
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "herbs",
+    "spoils",
+    "brews",
+    "seeds"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "barkskin_salve",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "beast_draught",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "minecraft:honeycomb",
+     "level": 1,
+     "n": 6,
+     "restock": 5,
+     "stock": 10,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "minecraft:honey_bottle",
+     "level": 1,
+     "n": 3,
+     "restock": 5,
+     "stock": 10,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "bandage",
+     "level": 1,
+     "n": 3,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    }
+   ]
+  },
+  "bjorn/merchant": {
+   "favour": [
+    "beast_pelt",
+    "minecraft:honeycomb"
+   ],
+   "taboo": [
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "food",
+    "herbs",
+    "hides",
+    "seeds",
+    "misc"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "minecraft:honey_bottle",
+     "level": 1,
+     "n": 3,
+     "restock": 8,
+     "stock": 12,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "root_stew",
+     "level": 1,
+     "n": 2,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "beast_pelt",
+     "level": 1,
+     "n": 2,
+     "restock": 4,
+     "stock": 8,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "moonsteel",
+     "level": 1,
+     "n": 1,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "minecraft:cooked_porkchop",
+     "level": 1,
+     "n": 4,
+     "restock": 6,
+     "stock": 10,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "bjorn_lantern",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "wolfsbane",
+     "level": 1,
+     "n": 4,
+     "restock": 4,
+     "stock": 8,
+     "tier": 2
+    }
+   ]
+  },
+  "bjorn/noble": {
+   "favour": [
+    "beast_pelt",
+    "minecraft:honeycomb"
+   ],
+   "taboo": [
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "gems",
+    "spoils",
+    "relics",
+    "charms"
+   ],
+   "wares": [
+    {
+     "every": 7,
+     "item": "fang_crown",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 7,
+     "item": "pelt_girdle",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "rime_heart",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "moonsteel",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 10,
+     "item": "elder_heart",
+     "level": 28,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "cost": "eclipse_shard",
+     "costCount": 1,
+     "every": 14,
+     "item": "primordial_core",
+     "level": 70,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    },
+    {
+     "cost": "eclipse_shard",
+     "costCount": 2,
+     "every": 14,
+     "item": "eternal_bjorn_blade",
+     "level": 70,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    }
+   ]
+  },
+  "bjorn/scholar": {
+   "favour": [
+    "beast_pelt",
+    "minecraft:honeycomb"
+   ],
+   "taboo": [
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "runes",
+    "misc",
+    "charms",
+    "supplies",
+    "deco"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "codex_frost",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 3,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "blank_rune",
+     "level": 1,
+     "n": 2,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 3,
+     "item": "oath_bjorn",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_aegis",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_ward",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_stag",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_haste",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_gale",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 4
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_lupus",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 4
+    }
+   ]
+  },
+  "bjorn/smith": {
+   "favour": [
+    "beast_pelt",
+    "minecraft:honeycomb"
+   ],
+   "taboo": [
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "metals",
+    "gear",
+    "ammo"
+   ],
+   "wares": [
+    {
+     "every": 2,
+     "item": "initiate_bjorn_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_bjorn_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_bjorn_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_bjorn_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_bjorn_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "bjorn_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "bjorn_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "bjorn_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "bjorn_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "bjorn_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 3,
+     "item": "skullsplitter",
+     "level": 6,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "ascendant_bjorn_helmet",
+     "level": 18,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_bjorn_chestplate",
+     "level": 18,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_bjorn_leggings",
+     "level": 18,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_bjorn_boots",
+     "level": 18,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_bjorn_blade",
+     "level": 18,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 5,
+     "item": "exalted_bjorn_blade",
+     "level": 40,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "minecraft:iron_axe",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 3,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "moonsteel_arrow",
+     "level": 1,
+     "n": 8,
+     "restock": 3,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "moonsteel_whetstone",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 1
+    }
+   ]
+  },
+  "black": {
+   "favour": [],
+   "taboo": [],
+   "wants": [],
+   "wares": [
+    {
+     "every": 1,
+     "item": "blood_vial",
+     "level": 1,
+     "n": 4,
+     "restock": 4,
+     "stock": 4,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "ichor",
+     "level": 1,
+     "n": 4,
+     "restock": 3,
+     "stock": 3,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "moonsteel",
+     "level": 1,
+     "n": 4,
+     "restock": 3,
+     "stock": 3,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "silver_ingot",
+     "level": 1,
+     "n": 6,
+     "restock": 3,
+     "stock": 3,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "gehenite_ingot",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "vintage_mist",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 2,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "sigil_mist",
+     "level": 1,
+     "n": 2,
+     "restock": 2,
+     "stock": 2,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "eclipse_shard",
+     "level": 40,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "rune_sanguis",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "rune_lupus",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "rune_sol",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "spirit_pearl",
+     "level": 1,
+     "n": 3,
+     "restock": 2,
+     "stock": 2,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "royal_garnet",
+     "level": 1,
+     "n": 2,
+     "restock": 2,
+     "stock": 2,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "veil_silver",
+     "level": 1,
+     "n": 2,
+     "restock": 2,
+     "stock": 2,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "cinder_opal",
+     "level": 1,
+     "n": 2,
+     "restock": 2,
+     "stock": 2,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "stormheart_decoction",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 2,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "zealot_sigil",
+     "level": 1,
+     "n": 2,
+     "restock": 2,
+     "stock": 2,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "rime_heart",
+     "level": 1,
+     "n": 2,
+     "restock": 2,
+     "stock": 2,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "elder_heart",
+     "level": 55,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "crimson_scythe",
+     "level": 14,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "carrion_sickle",
+     "level": 14,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "hemomancer_staff",
+     "level": 14,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "grave_greatsword",
+     "level": 14,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "moonclaw",
+     "level": 14,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "moonhowl_glaive",
+     "level": 14,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "ripper_cleaver",
+     "level": 14,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "thornroot_staff",
+     "level": 14,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "skullsplitter",
+     "level": 14,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "sunlance",
+     "level": 14,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "silver_flintlock",
+     "level": 14,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "sigil_tome",
+     "level": 14,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "twin_kukris",
+     "level": 14,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    }
+   ]
+  },
+  "cinder/alchemist": {
+   "favour": [
+    "ember_core",
+    "cursed_bone"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "herbs",
+    "spoils",
+    "brews",
+    "seeds"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "dancing_star",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "vintage_noble",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "sigil_bats",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "blood_vial",
+     "level": 1,
+     "n": 4,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "minecraft:glowstone_dust",
+     "level": 1,
+     "n": 4,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    }
+   ]
+  },
+  "cinder/merchant": {
+   "favour": [
+    "ember_core",
+    "cursed_bone"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "food",
+    "herbs",
+    "hides",
+    "seeds",
+    "misc"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "blood_vial",
+     "level": 1,
+     "n": 2,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "minecraft:coal",
+     "level": 1,
+     "n": 8,
+     "restock": 8,
+     "stock": 12,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "minecraft:blaze_powder",
+     "level": 1,
+     "n": 2,
+     "restock": 3,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "ember_core",
+     "level": 1,
+     "n": 2,
+     "restock": 3,
+     "stock": 6,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "cinder_opal",
+     "level": 1,
+     "n": 2,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "draugr_lantern",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "minecraft:fire_charge",
+     "level": 1,
+     "n": 4,
+     "restock": 3,
+     "stock": 6,
+     "tier": 2
+    }
+   ]
+  },
+  "cinder/noble": {
+   "favour": [
+    "ember_core",
+    "cursed_bone"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "gems",
+    "spoils",
+    "relics",
+    "charms"
+   ],
+   "wares": [
+    {
+     "every": 7,
+     "item": "vesper_heart",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 7,
+     "item": "bone_ward",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "cinder_opal",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "ember_core",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 10,
+     "item": "elder_heart",
+     "level": 28,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "cost": "eclipse_shard",
+     "costCount": 1,
+     "every": 14,
+     "item": "primordial_core",
+     "level": 70,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    },
+    {
+     "cost": "eclipse_shard",
+     "costCount": 2,
+     "every": 14,
+     "item": "eternal_draugr_blade",
+     "level": 70,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    }
+   ]
+  },
+  "cinder/scholar": {
+   "favour": [
+    "ember_core",
+    "cursed_bone"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "runes",
+    "misc",
+    "charms",
+    "supplies",
+    "deco"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "codex_vesper",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 3,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "blank_rune",
+     "level": 1,
+     "n": 2,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 3,
+     "item": "oath_draugr",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_ember",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_brand",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_fang",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_powder",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_fortune",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 4
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_sanguis",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 4
+    }
+   ]
+  },
+  "cinder/smith": {
+   "favour": [
+    "ember_core",
+    "cursed_bone"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "metals",
+    "gear",
+    "ammo"
+   ],
+   "wares": [
+    {
+     "every": 2,
+     "item": "initiate_draugr_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_draugr_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_draugr_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_draugr_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_draugr_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "draugr_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "draugr_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "draugr_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "draugr_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "draugr_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 3,
+     "item": "grave_greatsword",
+     "level": 6,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "ascendant_draugr_helmet",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_draugr_chestplate",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_draugr_leggings",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_draugr_boots",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_draugr_blade",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 5,
+     "item": "exalted_draugr_blade",
+     "level": 40,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "vermilion_whetstone",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 5,
+     "tier": 1
+    },
+    {
+     "every": 3,
+     "item": "gehenite_ingot",
+     "level": 55,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 3
+    },
+    {
+     "every": 1,
+     "item": "minecraft:iron_ingot",
+     "level": 1,
+     "n": 4,
+     "restock": 5,
+     "stock": 10,
+     "tier": 1
+    }
+   ]
+  },
+  "dawn/alchemist": {
+   "favour": [
+    "silver_ingot",
+    "vampire_fang"
+   ],
+   "taboo": [
+    "blood_vial",
+    "ichor"
+   ],
+   "wants": [
+    "herbs",
+    "spoils",
+    "brews",
+    "seeds"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "mender_decoction",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "vampire_oil",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "beast_oil",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "silver_dust_bomb",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "garlic_decoction",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "garlic",
+     "level": 1,
+     "n": 8,
+     "restock": 8,
+     "stock": 16,
+     "tier": 1
+    }
+   ]
+  },
+  "dawn/merchant": {
+   "favour": [
+    "silver_ingot",
+    "vampire_fang"
+   ],
+   "taboo": [
+    "blood_vial",
+    "ichor"
+   ],
+   "wants": [
+    "food",
+    "herbs",
+    "hides",
+    "seeds",
+    "misc"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "garlic",
+     "level": 1,
+     "n": 8,
+     "restock": 8,
+     "stock": 16,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "minecraft:bread",
+     "level": 1,
+     "n": 4,
+     "restock": 8,
+     "stock": 16,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "bandage",
+     "level": 1,
+     "n": 3,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "silver_ingot",
+     "level": 1,
+     "n": 1,
+     "restock": 4,
+     "stock": 8,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "sunstone",
+     "level": 1,
+     "n": 2,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "dawn_lantern",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "garlic_flask",
+     "level": 1,
+     "n": 2,
+     "restock": 3,
+     "stock": 6,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "garlic_braid",
+     "level": 1,
+     "n": 1,
+     "restock": 3,
+     "stock": 6,
+     "tier": 1
+    }
+   ]
+  },
+  "dawn/noble": {
+   "favour": [
+    "silver_ingot",
+    "vampire_fang"
+   ],
+   "taboo": [
+    "blood_vial",
+    "ichor"
+   ],
+   "wants": [
+    "gems",
+    "spoils",
+    "relics",
+    "charms"
+   ],
+   "wares": [
+    {
+     "every": 7,
+     "item": "dawn_sigil",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 7,
+     "item": "silver_seal_ring",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "sunstone",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "garlic_charm",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 10,
+     "item": "elder_heart",
+     "level": 28,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "cost": "eclipse_shard",
+     "costCount": 1,
+     "every": 14,
+     "item": "primordial_core",
+     "level": 70,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    },
+    {
+     "cost": "eclipse_shard",
+     "costCount": 2,
+     "every": 14,
+     "item": "eternal_dawn_blade",
+     "level": 70,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    }
+   ]
+  },
+  "dawn/scholar": {
+   "favour": [
+    "silver_ingot",
+    "vampire_fang"
+   ],
+   "taboo": [
+    "blood_vial",
+    "ichor"
+   ],
+   "wants": [
+    "runes",
+    "misc",
+    "charms",
+    "supplies",
+    "deco"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "codex_dawn",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 3,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "blank_rune",
+     "level": 1,
+     "n": 2,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 3,
+     "item": "oath_dawn",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 3,
+     "item": "oath_nightblade",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_ember",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_ward",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_aegis",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_lunar",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_fortune",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 4
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_sol",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 4
+    }
+   ]
+  },
+  "dawn/smith": {
+   "favour": [
+    "silver_ingot",
+    "vampire_fang"
+   ],
+   "taboo": [
+    "blood_vial",
+    "ichor"
+   ],
+   "wants": [
+    "metals",
+    "gear",
+    "ammo"
+   ],
+   "wares": [
+    {
+     "every": 2,
+     "item": "initiate_dawn_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_dawn_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_dawn_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_dawn_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_dawn_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "dawn_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "dawn_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "dawn_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "dawn_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "dawn_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 3,
+     "item": "sunlance",
+     "level": 6,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "ascendant_dawn_helmet",
+     "level": 18,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_dawn_chestplate",
+     "level": 18,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_dawn_leggings",
+     "level": 18,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_dawn_boots",
+     "level": 18,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_dawn_blade",
+     "level": 18,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 5,
+     "item": "exalted_dawn_blade",
+     "level": 40,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "initiate_nightblade_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "initiate_nightblade_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "initiate_nightblade_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "initiate_nightblade_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "initiate_nightblade_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 3,
+     "item": "twin_kukris",
+     "level": 6,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 3,
+     "item": "pepperbox_revolver",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "cost": "gehenite_ingot",
+     "costCount": 2,
+     "every": 6,
+     "item": "ember_pistol",
+     "level": 55,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "cost": "primordial_core",
+     "costCount": 1,
+     "every": 10,
+     "item": "eclipse_handcannon",
+     "level": 70,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    },
+    {
+     "every": 1,
+     "item": "silver_bolt",
+     "level": 1,
+     "n": 8,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "sunstone_whetstone",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 1
+    }
+   ]
+  },
+  "fence": {
+   "favour": [],
+   "taboo": [],
+   "wants": [
+    "ammo",
+    "brews",
+    "charms",
+    "deco",
+    "food",
+    "gear",
+    "gems",
+    "herbs",
+    "hides",
+    "metals",
+    "misc",
+    "relics",
+    "runes",
+    "seeds",
+    "spoils",
+    "supplies"
+   ],
+   "wares": []
+  },
+  "frostfang/alchemist": {
+   "favour": [
+    "beast_pelt",
+    "rime_heart"
+   ],
+   "taboo": [
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "herbs",
+    "spoils",
+    "brews",
+    "seeds"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "beast_draught",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "moon_draught",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "barkskin_salve",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "rootstone",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "wolfsbane",
+     "level": 1,
+     "n": 4,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "moonpetal",
+     "level": 1,
+     "n": 4,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    }
+   ]
+  },
+  "frostfang/merchant": {
+   "favour": [
+    "beast_pelt",
+    "rime_heart"
+   ],
+   "taboo": [
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "food",
+    "herbs",
+    "hides",
+    "seeds",
+    "misc"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "minecraft:cooked_beef",
+     "level": 1,
+     "n": 4,
+     "restock": 8,
+     "stock": 12,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "minecraft:cooked_cod",
+     "level": 1,
+     "n": 4,
+     "restock": 8,
+     "stock": 12,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "beast_jerky",
+     "level": 1,
+     "n": 2,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "wolfsbane_seeds",
+     "level": 1,
+     "n": 3,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "moonsteel",
+     "level": 1,
+     "n": 1,
+     "restock": 4,
+     "stock": 8,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "beast_pelt",
+     "level": 1,
+     "n": 2,
+     "restock": 3,
+     "stock": 6,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "frost_lantern",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "wolfsbane_flask",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 3
+    }
+   ]
+  },
+  "frostfang/noble": {
+   "favour": [
+    "beast_pelt",
+    "rime_heart"
+   ],
+   "taboo": [
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "gems",
+    "spoils",
+    "relics",
+    "charms"
+   ],
+   "wares": [
+    {
+     "every": 7,
+     "item": "fang_crown",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 7,
+     "item": "rimeheart_amulet",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "rime_heart",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "moonsteel",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 10,
+     "item": "elder_heart",
+     "level": 28,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "cost": "eclipse_shard",
+     "costCount": 1,
+     "every": 14,
+     "item": "primordial_core",
+     "level": 70,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    },
+    {
+     "cost": "eclipse_shard",
+     "costCount": 2,
+     "every": 14,
+     "item": "eternal_frost_blade",
+     "level": 70,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    }
+   ]
+  },
+  "frostfang/scholar": {
+   "favour": [
+    "beast_pelt",
+    "rime_heart"
+   ],
+   "taboo": [
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "runes",
+    "misc",
+    "charms",
+    "supplies",
+    "deco"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "codex_frost",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 3,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "blank_rune",
+     "level": 1,
+     "n": 2,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 3,
+     "item": "oath_frost",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 3,
+     "item": "oath_thornhide",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_rime",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_hoarfrost",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_aurora",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_fang",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_gale",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 4
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_lupus",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 4
+    }
+   ]
+  },
+  "frostfang/smith": {
+   "favour": [
+    "beast_pelt",
+    "rime_heart"
+   ],
+   "taboo": [
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "metals",
+    "gear",
+    "ammo"
+   ],
+   "wares": [
+    {
+     "every": 2,
+     "item": "initiate_frost_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_frost_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_frost_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_frost_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_frost_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "frost_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "frost_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "frost_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "frost_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "frost_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 3,
+     "item": "moonclaw",
+     "level": 6,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "ascendant_frost_helmet",
+     "level": 18,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_frost_chestplate",
+     "level": 18,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_frost_leggings",
+     "level": 18,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_frost_boots",
+     "level": 18,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_frost_blade",
+     "level": 18,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 5,
+     "item": "exalted_frost_blade",
+     "level": 40,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "initiate_thornhide_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "initiate_thornhide_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "initiate_thornhide_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "initiate_thornhide_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "initiate_thornhide_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 3,
+     "item": "thornroot_staff",
+     "level": 6,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 3,
+     "item": "bone_recurve",
+     "level": 1,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "cost": "gehenite_ingot",
+     "costCount": 2,
+     "every": 6,
+     "item": "gehenite_warbow",
+     "level": 55,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "cost": "primordial_core",
+     "costCount": 1,
+     "every": 10,
+     "item": "starfall_bow",
+     "level": 70,
+     "n": 1,
+     "pact": 2,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    },
+    {
+     "every": 1,
+     "item": "moonsteel_arrow",
+     "level": 1,
+     "n": 8,
+     "restock": 3,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "moonsteel_whetstone",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    }
+   ]
+  },
+  "pale/alchemist": {
+   "favour": [
+    "grave_dust",
+    "ectoplasm"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "herbs",
+    "spoils",
+    "brews",
+    "seeds"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "vintage_eclipse",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "vintage_noble",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "void_oil",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 2
+    },
+    {
+     "every": 5,
+     "item": "wraith_draught",
+     "level": 28,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 1,
+     "item": "mandrake",
+     "level": 1,
+     "n": 4,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    }
+   ]
+  },
+  "pale/merchant": {
+   "favour": [
+    "grave_dust",
+    "ectoplasm"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "food",
+    "herbs",
+    "hides",
+    "seeds",
+    "misc"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "blood_vial",
+     "level": 1,
+     "n": 2,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "grave_dust",
+     "level": 1,
+     "n": 3,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "minecraft:paper",
+     "level": 1,
+     "n": 8,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "veil_silver",
+     "level": 1,
+     "n": 2,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "ectoplasm",
+     "level": 1,
+     "n": 2,
+     "restock": 3,
+     "stock": 6,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "strigoi_lantern",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    }
+   ]
+  },
+  "pale/noble": {
+   "favour": [
+    "grave_dust",
+    "ectoplasm"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "gems",
+    "spoils",
+    "relics",
+    "charms"
+   ],
+   "wares": [
+    {
+     "every": 7,
+     "item": "vesper_heart",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 7,
+     "item": "veil_silver_ring",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "veil_silver",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "ectoplasm",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 10,
+     "item": "elder_heart",
+     "level": 28,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "cost": "eclipse_shard",
+     "costCount": 1,
+     "every": 14,
+     "item": "primordial_core",
+     "level": 70,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    },
+    {
+     "cost": "eclipse_shard",
+     "costCount": 2,
+     "every": 14,
+     "item": "eternal_strigoi_blade",
+     "level": 70,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    }
+   ]
+  },
+  "pale/scholar": {
+   "favour": [
+    "grave_dust",
+    "ectoplasm"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "runes",
+    "misc",
+    "charms",
+    "supplies",
+    "deco"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "codex_vesper",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 3,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "blank_rune",
+     "level": 1,
+     "n": 2,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 3,
+     "item": "oath_strigoi",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_shade",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_gloam",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_barrow",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_miasma",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_ward",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 4
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_sanguis",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 4
+    }
+   ]
+  },
+  "pale/smith": {
+   "favour": [
+    "grave_dust",
+    "ectoplasm"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "metals",
+    "gear",
+    "ammo"
+   ],
+   "wares": [
+    {
+     "every": 2,
+     "item": "initiate_strigoi_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_strigoi_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_strigoi_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_strigoi_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_strigoi_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "strigoi_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "strigoi_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "strigoi_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "strigoi_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "strigoi_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 3,
+     "item": "carrion_sickle",
+     "level": 6,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "ascendant_strigoi_helmet",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_strigoi_chestplate",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_strigoi_leggings",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_strigoi_boots",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_strigoi_blade",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 5,
+     "item": "exalted_strigoi_blade",
+     "level": 40,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 1,
+     "item": "armourers_kit",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 3,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "spirit_iron_whetstone",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "minecraft:iron_ingot",
+     "level": 1,
+     "n": 3,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    }
+   ]
+  },
+  "penitent/alchemist": {
+   "favour": [
+    "zealot_sigil",
+    "silver_ingot"
+   ],
+   "taboo": [
+    "blood_vial",
+    "ichor"
+   ],
+   "wants": [
+    "herbs",
+    "spoils",
+    "brews",
+    "seeds"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "owlsight_decoction",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "necrophage_oil",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "moon_dust",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "samum",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "stormheart_decoction",
+     "level": 18,
+     "n": 1,
+     "restock": 1,
+     "stock": 3,
+     "tier": 3
+    },
+    {
+     "every": 1,
+     "item": "moonpetal",
+     "level": 1,
+     "n": 4,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    }
+   ]
+  },
+  "penitent/merchant": {
+   "favour": [
+    "zealot_sigil",
+    "silver_ingot"
+   ],
+   "taboo": [
+    "blood_vial",
+    "ichor"
+   ],
+   "wants": [
+    "food",
+    "herbs",
+    "hides",
+    "seeds",
+    "misc"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "minecraft:bread",
+     "level": 1,
+     "n": 4,
+     "restock": 8,
+     "stock": 14,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "garlic",
+     "level": 1,
+     "n": 8,
+     "restock": 8,
+     "stock": 12,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "silver_dust",
+     "level": 1,
+     "n": 4,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "silver_shot",
+     "level": 1,
+     "n": 16,
+     "restock": 5,
+     "stock": 10,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "bandage",
+     "level": 1,
+     "n": 3,
+     "restock": 4,
+     "stock": 8,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "arcanum_lantern",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "cinder_opal",
+     "level": 1,
+     "n": 2,
+     "restock": 1,
+     "stock": 3,
+     "tier": 3
+    }
+   ]
+  },
+  "penitent/noble": {
+   "favour": [
+    "zealot_sigil",
+    "silver_ingot"
+   ],
+   "taboo": [
+    "blood_vial",
+    "ichor"
+   ],
+   "wants": [
+    "gems",
+    "spoils",
+    "relics",
+    "charms"
+   ],
+   "wares": [
+    {
+     "every": 7,
+     "item": "dawn_sigil",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 7,
+     "item": "zealots_seal",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "zealot_sigil",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "garlic_charm",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 10,
+     "item": "elder_heart",
+     "level": 28,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "cost": "eclipse_shard",
+     "costCount": 1,
+     "every": 14,
+     "item": "primordial_core",
+     "level": 70,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    },
+    {
+     "cost": "eclipse_shard",
+     "costCount": 2,
+     "every": 14,
+     "item": "eternal_arcanum_blade",
+     "level": 70,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    }
+   ]
+  },
+  "penitent/scholar": {
+   "favour": [
+    "zealot_sigil",
+    "silver_ingot"
+   ],
+   "taboo": [
+    "blood_vial",
+    "ichor"
+   ],
+   "wants": [
+    "runes",
+    "misc",
+    "charms",
+    "supplies",
+    "deco"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "codex_dawn",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 3,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "blank_rune",
+     "level": 1,
+     "n": 2,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 3,
+     "item": "oath_arcanum",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 3,
+     "item": "oath_gunwarden",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_sigil",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_powder",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_hex",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_vitae",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_ward",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 4
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_sol",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 4
+    }
+   ]
+  },
+  "penitent/smith": {
+   "favour": [
+    "zealot_sigil",
+    "silver_ingot"
+   ],
+   "taboo": [
+    "blood_vial",
+    "ichor"
+   ],
+   "wants": [
+    "metals",
+    "gear",
+    "ammo"
+   ],
+   "wares": [
+    {
+     "every": 2,
+     "item": "initiate_arcanum_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_arcanum_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_arcanum_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_arcanum_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_arcanum_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "arcanum_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "arcanum_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "arcanum_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "arcanum_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "arcanum_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 3,
+     "item": "sigil_tome",
+     "level": 6,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "ascendant_arcanum_helmet",
+     "level": 18,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_arcanum_chestplate",
+     "level": 18,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_arcanum_leggings",
+     "level": 18,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_arcanum_boots",
+     "level": 18,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_arcanum_blade",
+     "level": 18,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 5,
+     "item": "exalted_arcanum_blade",
+     "level": 40,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "initiate_gunwarden_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "initiate_gunwarden_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "initiate_gunwarden_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "initiate_gunwarden_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "initiate_gunwarden_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 3,
+     "item": "silver_flintlock",
+     "level": 6,
+     "n": 1,
+     "pact": 3,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 1,
+     "item": "silver_arrow",
+     "level": 1,
+     "n": 8,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "silver_shot",
+     "level": 1,
+     "n": 16,
+     "restock": 5,
+     "stock": 10,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "silver_whetstone",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 1
+    }
+   ]
+  },
+  "thorns/alchemist": {
+   "favour": [
+    "hemolite",
+    "bloodrose_petal"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "herbs",
+    "spoils",
+    "brews",
+    "seeds"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "sigil_bats",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "sigil_mist",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "vintage_mist",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 2
+    },
+    {
+     "every": 6,
+     "item": "elder_draught",
+     "level": 55,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    },
+    {
+     "every": 1,
+     "item": "bloodrose_petal",
+     "level": 1,
+     "n": 4,
+     "restock": 5,
+     "stock": 10,
+     "tier": 1
+    }
+   ]
+  },
+  "thorns/merchant": {
+   "favour": [
+    "hemolite",
+    "bloodrose_petal"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "food",
+    "herbs",
+    "hides",
+    "seeds",
+    "misc"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "blood_vial",
+     "level": 1,
+     "n": 2,
+     "restock": 5,
+     "stock": 10,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "bloodrose_petal",
+     "level": 1,
+     "n": 4,
+     "restock": 5,
+     "stock": 10,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "hemolite",
+     "level": 1,
+     "n": 4,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "mandrake_seeds",
+     "level": 1,
+     "n": 2,
+     "restock": 3,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "royal_garnet",
+     "level": 1,
+     "n": 2,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "lilin_lantern",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "ichor",
+     "level": 1,
+     "n": 2,
+     "restock": 3,
+     "stock": 6,
+     "tier": 2
+    }
+   ]
+  },
+  "thorns/noble": {
+   "favour": [
+    "hemolite",
+    "bloodrose_petal"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "gems",
+    "spoils",
+    "relics",
+    "charms"
+   ],
+   "wares": [
+    {
+     "every": 7,
+     "item": "vesper_heart",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 7,
+     "item": "umbral_quartz_clasp",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "royal_garnet",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "mirror_silver",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 10,
+     "item": "elder_heart",
+     "level": 28,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "cost": "eclipse_shard",
+     "costCount": 1,
+     "every": 14,
+     "item": "primordial_core",
+     "level": 70,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    },
+    {
+     "cost": "eclipse_shard",
+     "costCount": 2,
+     "every": 14,
+     "item": "eternal_lilin_blade",
+     "level": 70,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    }
+   ]
+  },
+  "thorns/scholar": {
+   "favour": [
+    "hemolite",
+    "bloodrose_petal"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "runes",
+    "misc",
+    "charms",
+    "supplies",
+    "deco"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "codex_vesper",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 3,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "blank_rune",
+     "level": 1,
+     "n": 2,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 3,
+     "item": "oath_lilin",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_briar",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_thorn",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_hex",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_venom",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_haste",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 4
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_sanguis",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 4
+    }
+   ]
+  },
+  "thorns/smith": {
+   "favour": [
+    "hemolite",
+    "bloodrose_petal"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "metals",
+    "gear",
+    "ammo"
+   ],
+   "wares": [
+    {
+     "every": 2,
+     "item": "initiate_lilin_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_lilin_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_lilin_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_lilin_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_lilin_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "lilin_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "lilin_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "lilin_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "lilin_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "lilin_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 3,
+     "item": "hemomancer_staff",
+     "level": 6,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "ascendant_lilin_helmet",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_lilin_chestplate",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_lilin_leggings",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_lilin_boots",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_lilin_blade",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 5,
+     "item": "exalted_lilin_blade",
+     "level": 40,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "vermilion_whetstone",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "minecraft:iron_ingot",
+     "level": 1,
+     "n": 3,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    }
+   ]
+  },
+  "vesper/alchemist": {
+   "favour": [
+    "blood_vial",
+    "bloodrose_petal"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "herbs",
+    "spoils",
+    "brews",
+    "seeds"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "vintage_noble",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "vintage_eclipse",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "vintage_mist",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "sigil_mist",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 6,
+     "tier": 2
+    },
+    {
+     "every": 3,
+     "item": "vintage_sire",
+     "level": 28,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 4
+    },
+    {
+     "every": 1,
+     "item": "nightshade",
+     "level": 1,
+     "n": 4,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    }
+   ]
+  },
+  "vesper/merchant": {
+   "favour": [
+    "blood_vial",
+    "bloodrose_petal"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "food",
+    "herbs",
+    "hides",
+    "seeds",
+    "misc"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "blood_vial",
+     "level": 1,
+     "n": 2,
+     "restock": 6,
+     "stock": 12,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "bloodrose_seeds",
+     "level": 1,
+     "n": 3,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "nightshade_seeds",
+     "level": 1,
+     "n": 3,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "ichor",
+     "level": 1,
+     "n": 2,
+     "restock": 3,
+     "stock": 6,
+     "tier": 2
+    },
+    {
+     "every": 1,
+     "item": "bloodstone",
+     "level": 1,
+     "n": 2,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "vesper_lantern",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 4,
+     "item": "royal_vintage",
+     "level": 55,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    }
+   ]
+  },
+  "vesper/noble": {
+   "favour": [
+    "blood_vial",
+    "bloodrose_petal"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "gems",
+    "spoils",
+    "relics",
+    "charms"
+   ],
+   "wares": [
+    {
+     "every": 7,
+     "item": "vesper_heart",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 7,
+     "item": "bone_ring",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "veil_silver_ring",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "royal_garnet",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 2
+    },
+    {
+     "every": 10,
+     "item": "elder_heart",
+     "level": 28,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "cost": "eclipse_shard",
+     "costCount": 1,
+     "every": 14,
+     "item": "primordial_core",
+     "level": 70,
+     "n": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    },
+    {
+     "cost": "eclipse_shard",
+     "costCount": 2,
+     "every": 14,
+     "item": "eternal_vesper_blade",
+     "level": 70,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    }
+   ]
+  },
+  "vesper/scholar": {
+   "favour": [
+    "blood_vial",
+    "bloodrose_petal"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "runes",
+    "misc",
+    "charms",
+    "supplies",
+    "deco"
+   ],
+   "wares": [
+    {
+     "every": 1,
+     "item": "codex_vesper",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 3,
+     "tier": 1
+    },
+    {
+     "every": 1,
+     "item": "blank_rune",
+     "level": 1,
+     "n": 2,
+     "restock": 4,
+     "stock": 8,
+     "tier": 1
+    },
+    {
+     "every": 3,
+     "item": "oath_vesper",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_claret",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_vitae",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 2
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_leech",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_umbra",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 3
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_thorn",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 4
+    },
+    {
+     "cost": "blank_rune",
+     "costCount": 1,
+     "every": 2,
+     "item": "rune_sanguis",
+     "level": 1,
+     "n": 1,
+     "restock": 1,
+     "stock": 2,
+     "tier": 4
+    }
+   ]
+  },
+  "vesper/smith": {
+   "favour": [
+    "blood_vial",
+    "bloodrose_petal"
+   ],
+   "taboo": [
+    "garlic",
+    "silver_ingot",
+    "silver_nugget",
+    "raw_silver"
+   ],
+   "wants": [
+    "metals",
+    "gear",
+    "ammo"
+   ],
+   "wares": [
+    {
+     "every": 2,
+     "item": "initiate_vesper_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_vesper_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_vesper_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_vesper_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "initiate_vesper_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 1
+    },
+    {
+     "every": 2,
+     "item": "vesper_helmet",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "vesper_chestplate",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "vesper_leggings",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "vesper_boots",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "vesper_blade",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 3,
+     "item": "crimson_scythe",
+     "level": 6,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "every": 2,
+     "item": "ascendant_vesper_helmet",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_vesper_chestplate",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_vesper_leggings",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_vesper_boots",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 2,
+     "item": "ascendant_vesper_blade",
+     "level": 18,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 5,
+     "item": "exalted_vesper_blade",
+     "level": 40,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "every": 3,
+     "item": "sanguine_scythe",
+     "level": 1,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 2
+    },
+    {
+     "cost": "gehenite_ingot",
+     "costCount": 2,
+     "every": 6,
+     "item": "gehenite_reaper",
+     "level": 55,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 3
+    },
+    {
+     "cost": "primordial_core",
+     "costCount": 1,
+     "every": 10,
+     "item": "last_night",
+     "level": 70,
+     "n": 1,
+     "pact": 1,
+     "restock": 1,
+     "stock": 1,
+     "tier": 4
+    },
+    {
+     "every": 2,
+     "item": "silver_whetstone",
+     "level": 1,
+     "n": 1,
+     "restock": 2,
+     "stock": 4,
+     "tier": 1
+    }
+   ]
+  }
+ },
+ "values": {
+  "arcanum_blade": [
+   264,
+   132,
+   "gear"
+  ],
+  "arcanum_boots": [
+   176,
+   88,
+   "gear"
+  ],
+  "arcanum_chestplate": [
+   352,
+   176,
+   "gear"
+  ],
+  "arcanum_helmet": [
+   220,
+   110,
+   "gear"
+  ],
+  "arcanum_lantern": [
+   40,
+   6,
+   "deco"
+  ],
+  "arcanum_leggings": [
+   308,
+   154,
+   "gear"
+  ],
+  "armourers_kit": [
+   100,
+   12,
+   "supplies"
+  ],
+  "ascendant_arcanum_blade": [
+   672,
+   336,
+   "gear"
+  ],
+  "ascendant_arcanum_boots": [
+   448,
+   224,
+   "gear"
+  ],
+  "ascendant_arcanum_chestplate": [
+   896,
+   448,
+   "gear"
+  ],
+  "ascendant_arcanum_helmet": [
+   560,
+   280,
+   "gear"
+  ],
+  "ascendant_arcanum_leggings": [
+   784,
+   392,
+   "gear"
+  ],
+  "ascendant_bjorn_blade": [
+   672,
+   336,
+   "gear"
+  ],
+  "ascendant_bjorn_boots": [
+   448,
+   224,
+   "gear"
+  ],
+  "ascendant_bjorn_chestplate": [
+   896,
+   448,
+   "gear"
+  ],
+  "ascendant_bjorn_helmet": [
+   560,
+   280,
+   "gear"
+  ],
+  "ascendant_bjorn_leggings": [
+   784,
+   392,
+   "gear"
+  ],
+  "ascendant_bloodmaw_blade": [
+   672,
+   336,
+   "gear"
+  ],
+  "ascendant_bloodmaw_boots": [
+   448,
+   224,
+   "gear"
+  ],
+  "ascendant_bloodmaw_chestplate": [
+   896,
+   448,
+   "gear"
+  ],
+  "ascendant_bloodmaw_helmet": [
+   560,
+   280,
+   "gear"
+  ],
+  "ascendant_bloodmaw_leggings": [
+   784,
+   392,
+   "gear"
+  ],
+  "ascendant_dawn_blade": [
+   672,
+   336,
+   "gear"
+  ],
+  "ascendant_dawn_boots": [
+   448,
+   224,
+   "gear"
+  ],
+  "ascendant_dawn_chestplate": [
+   896,
+   448,
+   "gear"
+  ],
+  "ascendant_dawn_helmet": [
+   560,
+   280,
+   "gear"
+  ],
+  "ascendant_dawn_leggings": [
+   784,
+   392,
+   "gear"
+  ],
+  "ascendant_draugr_blade": [
+   672,
+   336,
+   "gear"
+  ],
+  "ascendant_draugr_boots": [
+   448,
+   224,
+   "gear"
+  ],
+  "ascendant_draugr_chestplate": [
+   896,
+   448,
+   "gear"
+  ],
+  "ascendant_draugr_helmet": [
+   560,
+   280,
+   "gear"
+  ],
+  "ascendant_draugr_leggings": [
+   784,
+   392,
+   "gear"
+  ],
+  "ascendant_frost_blade": [
+   672,
+   336,
+   "gear"
+  ],
+  "ascendant_frost_boots": [
+   448,
+   224,
+   "gear"
+  ],
+  "ascendant_frost_chestplate": [
+   896,
+   448,
+   "gear"
+  ],
+  "ascendant_frost_helmet": [
+   560,
+   280,
+   "gear"
+  ],
+  "ascendant_frost_leggings": [
+   784,
+   392,
+   "gear"
+  ],
+  "ascendant_gunwarden_blade": [
+   672,
+   336,
+   "gear"
+  ],
+  "ascendant_gunwarden_boots": [
+   448,
+   224,
+   "gear"
+  ],
+  "ascendant_gunwarden_chestplate": [
+   896,
+   448,
+   "gear"
+  ],
+  "ascendant_gunwarden_helmet": [
+   560,
+   280,
+   "gear"
+  ],
+  "ascendant_gunwarden_leggings": [
+   784,
+   392,
+   "gear"
+  ],
+  "ascendant_lilin_blade": [
+   672,
+   336,
+   "gear"
+  ],
+  "ascendant_lilin_boots": [
+   448,
+   224,
+   "gear"
+  ],
+  "ascendant_lilin_chestplate": [
+   896,
+   448,
+   "gear"
+  ],
+  "ascendant_lilin_helmet": [
+   560,
+   280,
+   "gear"
+  ],
+  "ascendant_lilin_leggings": [
+   784,
+   392,
+   "gear"
+  ],
+  "ascendant_moonhowl_blade": [
+   672,
+   336,
+   "gear"
+  ],
+  "ascendant_moonhowl_boots": [
+   448,
+   224,
+   "gear"
+  ],
+  "ascendant_moonhowl_chestplate": [
+   896,
+   448,
+   "gear"
+  ],
+  "ascendant_moonhowl_helmet": [
+   560,
+   280,
+   "gear"
+  ],
+  "ascendant_moonhowl_leggings": [
+   784,
+   392,
+   "gear"
+  ],
+  "ascendant_nightblade_blade": [
+   672,
+   336,
+   "gear"
+  ],
+  "ascendant_nightblade_boots": [
+   448,
+   224,
+   "gear"
+  ],
+  "ascendant_nightblade_chestplate": [
+   896,
+   448,
+   "gear"
+  ],
+  "ascendant_nightblade_helmet": [
+   560,
+   280,
+   "gear"
+  ],
+  "ascendant_nightblade_leggings": [
+   784,
+   392,
+   "gear"
+  ],
+  "ascendant_strigoi_blade": [
+   672,
+   336,
+   "gear"
+  ],
+  "ascendant_strigoi_boots": [
+   448,
+   224,
+   "gear"
+  ],
+  "ascendant_strigoi_chestplate": [
+   896,
+   448,
+   "gear"
+  ],
+  "ascendant_strigoi_helmet": [
+   560,
+   280,
+   "gear"
+  ],
+  "ascendant_strigoi_leggings": [
+   784,
+   392,
+   "gear"
+  ],
+  "ascendant_thornhide_blade": [
+   672,
+   336,
+   "gear"
+  ],
+  "ascendant_thornhide_boots": [
+   448,
+   224,
+   "gear"
+  ],
+  "ascendant_thornhide_chestplate": [
+   896,
+   448,
+   "gear"
+  ],
+  "ascendant_thornhide_helmet": [
+   560,
+   280,
+   "gear"
+  ],
+  "ascendant_thornhide_leggings": [
+   784,
+   392,
+   "gear"
+  ],
+  "ascendant_vesper_blade": [
+   672,
+   336,
+   "gear"
+  ],
+  "ascendant_vesper_boots": [
+   448,
+   224,
+   "gear"
+  ],
+  "ascendant_vesper_chestplate": [
+   896,
+   448,
+   "gear"
+  ],
+  "ascendant_vesper_helmet": [
+   560,
+   280,
+   "gear"
+  ],
+  "ascendant_vesper_leggings": [
+   784,
+   392,
+   "gear"
+  ],
+  "bandage": [
+   14,
+   2,
+   "supplies"
+  ],
+  "barkskin_salve": [
+   200,
+   44,
+   "brews"
+  ],
+  "beast_draught": [
+   90,
+   28,
+   "brews"
+  ],
+  "beast_jerky": [
+   12,
+   4,
+   "food"
+  ],
+  "beast_oil": [
+   200,
+   44,
+   "brews"
+  ],
+  "beast_pelt": [
+   12,
+   8,
+   "spoils"
+  ],
+  "bjorn_blade": [
+   264,
+   132,
+   "gear"
+  ],
+  "bjorn_boots": [
+   176,
+   88,
+   "gear"
+  ],
+  "bjorn_chestplate": [
+   352,
+   176,
+   "gear"
+  ],
+  "bjorn_helmet": [
+   220,
+   110,
+   "gear"
+  ],
+  "bjorn_lantern": [
+   40,
+   6,
+   "deco"
+  ],
+  "bjorn_leggings": [
+   308,
+   154,
+   "gear"
+  ],
+  "blank_rune": [
+   40,
+   6,
+   "runes"
+  ],
+  "blood_vial": [
+   10,
+   6,
+   "spoils"
+  ],
+  "bloodmaw_blade": [
+   264,
+   132,
+   "gear"
+  ],
+  "bloodmaw_boots": [
+   176,
+   88,
+   "gear"
+  ],
+  "bloodmaw_chestplate": [
+   352,
+   176,
+   "gear"
+  ],
+  "bloodmaw_helmet": [
+   220,
+   110,
+   "gear"
+  ],
+  "bloodmaw_lantern": [
+   40,
+   6,
+   "deco"
+  ],
+  "bloodmaw_leggings": [
+   308,
+   154,
+   "gear"
+  ],
+  "bloodrose_petal": [
+   4,
+   3.5,
+   "herbs"
+  ],
+  "bloodrose_seeds": [
+   8,
+   1,
+   "seeds"
+  ],
+  "bloodstone": [
+   40,
+   24,
+   "gems"
+  ],
+  "bone_recurve": [
+   160,
+   60,
+   "gear"
+  ],
+  "bone_ring": [
+   240,
+   40,
+   "charms"
+  ],
+  "bone_ward": [
+   240,
+   40,
+   "charms"
+  ],
+  "bonebinder_salve": [
+   100,
+   12,
+   "supplies"
+  ],
+  "carrion_sickle": [
+   420,
+   160,
+   "gear"
+  ],
+  "cinder_opal": [
+   60,
+   36,
+   "gems"
+  ],
+  "codex_dawn": [
+   30,
+   2,
+   "deco"
+  ],
+  "codex_frost": [
+   30,
+   2,
+   "deco"
+  ],
+  "codex_vesper": [
+   30,
+   2,
+   "deco"
+  ],
+  "crimson_scythe": [
+   420,
+   160,
+   "gear"
+  ],
+  "cursed_bone": [
+   8,
+   5,
+   "spoils"
+  ],
+  "dancing_star": [
+   320,
+   60,
+   "brews"
+  ],
+  "dawn_blade": [
+   264,
+   132,
+   "gear"
+  ],
+  "dawn_boots": [
+   176,
+   88,
+   "gear"
+  ],
+  "dawn_chestplate": [
+   352,
+   176,
+   "gear"
+  ],
+  "dawn_helmet": [
+   220,
+   110,
+   "gear"
+  ],
+  "dawn_lantern": [
+   40,
+   6,
+   "deco"
+  ],
+  "dawn_leggings": [
+   308,
+   154,
+   "gear"
+  ],
+  "dawn_sigil": [
+   320,
+   0,
+   "relics"
+  ],
+  "draugr_blade": [
+   264,
+   132,
+   "gear"
+  ],
+  "draugr_boots": [
+   176,
+   88,
+   "gear"
+  ],
+  "draugr_chestplate": [
+   352,
+   176,
+   "gear"
+  ],
+  "draugr_helmet": [
+   220,
+   110,
+   "gear"
+  ],
+  "draugr_lantern": [
+   40,
+   6,
+   "deco"
+  ],
+  "draugr_leggings": [
+   308,
+   154,
+   "gear"
+  ],
+  "eclipse_handcannon": [
+   900,
+   300,
+   "gear"
+  ],
+  "eclipse_shard": [
+   200,
+   80,
+   "relics"
+  ],
+  "ectoplasm": [
+   12,
+   8,
+   "spoils"
+  ],
+  "elder_draught": [
+   600,
+   100,
+   "brews"
+  ],
+  "elder_heart": [
+   480,
+   160,
+   "relics"
+  ],
+  "ember_core": [
+   16,
+   10,
+   "spoils"
+  ],
+  "ember_pistol": [
+   400,
+   160,
+   "gear"
+  ],
+  "eternal_arcanum_blade": [
+   2600,
+   900,
+   "gear"
+  ],
+  "eternal_bjorn_blade": [
+   2600,
+   900,
+   "gear"
+  ],
+  "eternal_bloodmaw_blade": [
+   2600,
+   900,
+   "gear"
+  ],
+  "eternal_dawn_blade": [
+   2600,
+   900,
+   "gear"
+  ],
+  "eternal_draugr_blade": [
+   2600,
+   900,
+   "gear"
+  ],
+  "eternal_frost_blade": [
+   2600,
+   900,
+   "gear"
+  ],
+  "eternal_gunwarden_blade": [
+   2600,
+   900,
+   "gear"
+  ],
+  "eternal_lilin_blade": [
+   2600,
+   900,
+   "gear"
+  ],
+  "eternal_moonhowl_blade": [
+   2600,
+   900,
+   "gear"
+  ],
+  "eternal_nightblade_blade": [
+   2600,
+   900,
+   "gear"
+  ],
+  "eternal_strigoi_blade": [
+   2600,
+   900,
+   "gear"
+  ],
+  "eternal_thornhide_blade": [
+   2600,
+   900,
+   "gear"
+  ],
+  "eternal_vesper_blade": [
+   2600,
+   900,
+   "gear"
+  ],
+  "exalted_arcanum_blade": [
+   1200,
+   500,
+   "gear"
+  ],
+  "exalted_bjorn_blade": [
+   1200,
+   500,
+   "gear"
+  ],
+  "exalted_bloodmaw_blade": [
+   1200,
+   500,
+   "gear"
+  ],
+  "exalted_dawn_blade": [
+   1200,
+   500,
+   "gear"
+  ],
+  "exalted_draugr_blade": [
+   1200,
+   500,
+   "gear"
+  ],
+  "exalted_frost_blade": [
+   1200,
+   500,
+   "gear"
+  ],
+  "exalted_gunwarden_blade": [
+   1200,
+   500,
+   "gear"
+  ],
+  "exalted_lilin_blade": [
+   1200,
+   500,
+   "gear"
+  ],
+  "exalted_moonhowl_blade": [
+   1200,
+   500,
+   "gear"
+  ],
+  "exalted_nightblade_blade": [
+   1200,
+   500,
+   "gear"
+  ],
+  "exalted_strigoi_blade": [
+   1200,
+   500,
+   "gear"
+  ],
+  "exalted_thornhide_blade": [
+   1200,
+   500,
+   "gear"
+  ],
+  "exalted_vesper_blade": [
+   1200,
+   500,
+   "gear"
+  ],
+  "fang_crown": [
+   320,
+   0,
+   "relics"
+  ],
+  "fang_pendant": [
+   240,
+   40,
+   "charms"
+  ],
+  "frost_blade": [
+   264,
+   132,
+   "gear"
+  ],
+  "frost_boots": [
+   176,
+   88,
+   "gear"
+  ],
+  "frost_chestplate": [
+   352,
+   176,
+   "gear"
+  ],
+  "frost_helmet": [
+   220,
+   110,
+   "gear"
+  ],
+  "frost_lantern": [
+   40,
+   6,
+   "deco"
+  ],
+  "frost_leggings": [
+   308,
+   154,
+   "gear"
+  ],
+  "garlic": [
+   1.2,
+   1.0,
+   "herbs"
+  ],
+  "garlic_braid": [
+   20,
+   4,
+   "deco"
+  ],
+  "garlic_charm": [
+   240,
+   40,
+   "charms"
+  ],
+  "garlic_decoction": [
+   200,
+   44,
+   "brews"
+  ],
+  "garlic_flask": [
+   24,
+   2,
+   "supplies"
+  ],
+  "gehenite_ingot": [
+   240,
+   110,
+   "metals"
+  ],
+  "gehenite_reaper": [
+   400,
+   160,
+   "gear"
+  ],
+  "gehenite_warbow": [
+   400,
+   160,
+   "gear"
+  ],
+  "grappling_hook": [
+   90,
+   8,
+   "supplies"
+  ],
+  "grave_dust": [
+   8,
+   5,
+   "spoils"
+  ],
+  "grave_greatsword": [
+   420,
+   160,
+   "gear"
+  ],
+  "gunwarden_blade": [
+   264,
+   132,
+   "gear"
+  ],
+  "gunwarden_boots": [
+   176,
+   88,
+   "gear"
+  ],
+  "gunwarden_chestplate": [
+   352,
+   176,
+   "gear"
+  ],
+  "gunwarden_helmet": [
+   220,
+   110,
+   "gear"
+  ],
+  "gunwarden_lantern": [
+   40,
+   6,
+   "deco"
+  ],
+  "gunwarden_leggings": [
+   308,
+   154,
+   "gear"
+  ],
+  "hemolite": [
+   10,
+   6,
+   "gems"
+  ],
+  "hemomancer_staff": [
+   420,
+   160,
+   "gear"
+  ],
+  "herb_pouch": [
+   90,
+   8,
+   "supplies"
+  ],
+  "hidewrights_kit": [
+   100,
+   12,
+   "supplies"
+  ],
+  "ichor": [
+   30,
+   10,
+   "spoils"
+  ],
+  "initiate_arcanum_blade": [
+   96,
+   48,
+   "gear"
+  ],
+  "initiate_arcanum_boots": [
+   64,
+   32,
+   "gear"
+  ],
+  "initiate_arcanum_chestplate": [
+   128,
+   64,
+   "gear"
+  ],
+  "initiate_arcanum_helmet": [
+   80,
+   40,
+   "gear"
+  ],
+  "initiate_arcanum_leggings": [
+   112,
+   56,
+   "gear"
+  ],
+  "initiate_bjorn_blade": [
+   96,
+   48,
+   "gear"
+  ],
+  "initiate_bjorn_boots": [
+   64,
+   32,
+   "gear"
+  ],
+  "initiate_bjorn_chestplate": [
+   128,
+   64,
+   "gear"
+  ],
+  "initiate_bjorn_helmet": [
+   80,
+   40,
+   "gear"
+  ],
+  "initiate_bjorn_leggings": [
+   112,
+   56,
+   "gear"
+  ],
+  "initiate_bloodmaw_blade": [
+   96,
+   48,
+   "gear"
+  ],
+  "initiate_bloodmaw_boots": [
+   64,
+   32,
+   "gear"
+  ],
+  "initiate_bloodmaw_chestplate": [
+   128,
+   64,
+   "gear"
+  ],
+  "initiate_bloodmaw_helmet": [
+   80,
+   40,
+   "gear"
+  ],
+  "initiate_bloodmaw_leggings": [
+   112,
+   56,
+   "gear"
+  ],
+  "initiate_dawn_blade": [
+   96,
+   48,
+   "gear"
+  ],
+  "initiate_dawn_boots": [
+   64,
+   32,
+   "gear"
+  ],
+  "initiate_dawn_chestplate": [
+   128,
+   64,
+   "gear"
+  ],
+  "initiate_dawn_helmet": [
+   80,
+   40,
+   "gear"
+  ],
+  "initiate_dawn_leggings": [
+   112,
+   56,
+   "gear"
+  ],
+  "initiate_draugr_blade": [
+   96,
+   48,
+   "gear"
+  ],
+  "initiate_draugr_boots": [
+   64,
+   32,
+   "gear"
+  ],
+  "initiate_draugr_chestplate": [
+   128,
+   64,
+   "gear"
+  ],
+  "initiate_draugr_helmet": [
+   80,
+   40,
+   "gear"
+  ],
+  "initiate_draugr_leggings": [
+   112,
+   56,
+   "gear"
+  ],
+  "initiate_frost_blade": [
+   96,
+   48,
+   "gear"
+  ],
+  "initiate_frost_boots": [
+   64,
+   32,
+   "gear"
+  ],
+  "initiate_frost_chestplate": [
+   128,
+   64,
+   "gear"
+  ],
+  "initiate_frost_helmet": [
+   80,
+   40,
+   "gear"
+  ],
+  "initiate_frost_leggings": [
+   112,
+   56,
+   "gear"
+  ],
+  "initiate_gunwarden_blade": [
+   96,
+   48,
+   "gear"
+  ],
+  "initiate_gunwarden_boots": [
+   64,
+   32,
+   "gear"
+  ],
+  "initiate_gunwarden_chestplate": [
+   128,
+   64,
+   "gear"
+  ],
+  "initiate_gunwarden_helmet": [
+   80,
+   40,
+   "gear"
+  ],
+  "initiate_gunwarden_leggings": [
+   112,
+   56,
+   "gear"
+  ],
+  "initiate_lilin_blade": [
+   96,
+   48,
+   "gear"
+  ],
+  "initiate_lilin_boots": [
+   64,
+   32,
+   "gear"
+  ],
+  "initiate_lilin_chestplate": [
+   128,
+   64,
+   "gear"
+  ],
+  "initiate_lilin_helmet": [
+   80,
+   40,
+   "gear"
+  ],
+  "initiate_lilin_leggings": [
+   112,
+   56,
+   "gear"
+  ],
+  "initiate_moonhowl_blade": [
+   96,
+   48,
+   "gear"
+  ],
+  "initiate_moonhowl_boots": [
+   64,
+   32,
+   "gear"
+  ],
+  "initiate_moonhowl_chestplate": [
+   128,
+   64,
+   "gear"
+  ],
+  "initiate_moonhowl_helmet": [
+   80,
+   40,
+   "gear"
+  ],
+  "initiate_moonhowl_leggings": [
+   112,
+   56,
+   "gear"
+  ],
+  "initiate_nightblade_blade": [
+   96,
+   48,
+   "gear"
+  ],
+  "initiate_nightblade_boots": [
+   64,
+   32,
+   "gear"
+  ],
+  "initiate_nightblade_chestplate": [
+   128,
+   64,
+   "gear"
+  ],
+  "initiate_nightblade_helmet": [
+   80,
+   40,
+   "gear"
+  ],
+  "initiate_nightblade_leggings": [
+   112,
+   56,
+   "gear"
+  ],
+  "initiate_strigoi_blade": [
+   96,
+   48,
+   "gear"
+  ],
+  "initiate_strigoi_boots": [
+   64,
+   32,
+   "gear"
+  ],
+  "initiate_strigoi_chestplate": [
+   128,
+   64,
+   "gear"
+  ],
+  "initiate_strigoi_helmet": [
+   80,
+   40,
+   "gear"
+  ],
+  "initiate_strigoi_leggings": [
+   112,
+   56,
+   "gear"
+  ],
+  "initiate_thornhide_blade": [
+   96,
+   48,
+   "gear"
+  ],
+  "initiate_thornhide_boots": [
+   64,
+   32,
+   "gear"
+  ],
+  "initiate_thornhide_chestplate": [
+   128,
+   64,
+   "gear"
+  ],
+  "initiate_thornhide_helmet": [
+   80,
+   40,
+   "gear"
+  ],
+  "initiate_thornhide_leggings": [
+   112,
+   56,
+   "gear"
+  ],
+  "initiate_vesper_blade": [
+   96,
+   48,
+   "gear"
+  ],
+  "initiate_vesper_boots": [
+   64,
+   32,
+   "gear"
+  ],
+  "initiate_vesper_chestplate": [
+   128,
+   64,
+   "gear"
+  ],
+  "initiate_vesper_helmet": [
+   80,
+   40,
+   "gear"
+  ],
+  "initiate_vesper_leggings": [
+   112,
+   56,
+   "gear"
+  ],
+  "last_night": [
+   900,
+   300,
+   "gear"
+  ],
+  "lilin_blade": [
+   264,
+   132,
+   "gear"
+  ],
+  "lilin_boots": [
+   176,
+   88,
+   "gear"
+  ],
+  "lilin_chestplate": [
+   352,
+   176,
+   "gear"
+  ],
+  "lilin_helmet": [
+   220,
+   110,
+   "gear"
+  ],
+  "lilin_lantern": [
+   40,
+   6,
+   "deco"
+  ],
+  "lilin_leggings": [
+   308,
+   154,
+   "gear"
+  ],
+  "mandrake": [
+   4,
+   3.5,
+   "herbs"
+  ],
+  "mandrake_seeds": [
+   10,
+   2,
+   "seeds"
+  ],
+  "mender_decoction": [
+   90,
+   28,
+   "brews"
+  ],
+  "minecraft:amethyst_shard": [
+   8,
+   4,
+   "misc"
+  ],
+  "minecraft:apple": [
+   3,
+   1.5,
+   "food"
+  ],
+  "minecraft:arrow": [
+   5,
+   2.5,
+   "misc"
+  ],
+  "minecraft:baked_potato": [
+   6,
+   3,
+   "food"
+  ],
+  "minecraft:beef": [
+   6,
+   3,
+   "food"
+  ],
+  "minecraft:blaze_powder": [
+   14,
+   7,
+   "misc"
+  ],
+  "minecraft:bone": [
+   3,
+   1.5,
+   "hides"
+  ],
+  "minecraft:book": [
+   9,
+   3,
+   "misc"
+  ],
+  "minecraft:bread": [
+   6,
+   3,
+   "food"
+  ],
+  "minecraft:carrot": [
+   2,
+   1,
+   "food"
+  ],
+  "minecraft:charcoal": [
+   5,
+   3,
+   "metals"
+  ],
+  "minecraft:coal": [
+   5,
+   3,
+   "metals"
+  ],
+  "minecraft:cooked_beef": [
+   9,
+   4,
+   "food"
+  ],
+  "minecraft:cooked_cod": [
+   6,
+   3,
+   "food"
+  ],
+  "minecraft:cooked_porkchop": [
+   9,
+   4,
+   "food"
+  ],
+  "minecraft:copper_ingot": [
+   5,
+   3,
+   "metals"
+  ],
+  "minecraft:diamond": [
+   130,
+   60,
+   "gems"
+  ],
+  "minecraft:emerald": [
+   36,
+   18,
+   "gems"
+  ],
+  "minecraft:ender_pearl": [
+   22,
+   10,
+   "misc"
+  ],
+  "minecraft:feather": [
+   3,
+   1.5,
+   "hides"
+  ],
+  "minecraft:fire_charge": [
+   12,
+   4,
+   "misc"
+  ],
+  "minecraft:glass_bottle": [
+   3,
+   1,
+   "misc"
+  ],
+  "minecraft:glow_berries": [
+   3,
+   1.5,
+   "food"
+  ],
+  "minecraft:glowstone_dust": [
+   8,
+   4,
+   "misc"
+  ],
+  "minecraft:gold_ingot": [
+   24,
+   14,
+   "metals"
+  ],
+  "minecraft:golden_apple": [
+   100,
+   20,
+   "misc"
+  ],
+  "minecraft:gunpowder": [
+   5,
+   2.5,
+   "misc"
+  ],
+  "minecraft:honey_bottle": [
+   9,
+   4,
+   "food"
+  ],
+  "minecraft:honeycomb": [
+   3,
+   1.5,
+   "food"
+  ],
+  "minecraft:iron_axe": [
+   70,
+   25,
+   "gear"
+  ],
+  "minecraft:iron_ingot": [
+   14,
+   9,
+   "metals"
+  ],
+  "minecraft:iron_nugget": [
+   2,
+   1.4,
+   "metals"
+  ],
+  "minecraft:lapis_lazuli": [
+   8,
+   4,
+   "misc"
+  ],
+  "minecraft:leather": [
+   6,
+   4,
+   "hides"
+  ],
+  "minecraft:moss_block": [
+   3,
+   1,
+   "misc"
+  ],
+  "minecraft:oak_log": [
+   3,
+   1,
+   "misc"
+  ],
+  "minecraft:paper": [
+   1.5,
+   0.6,
+   "misc"
+  ],
+  "minecraft:phantom_membrane": [
+   14,
+   7,
+   "misc"
+  ],
+  "minecraft:porkchop": [
+   6,
+   3,
+   "food"
+  ],
+  "minecraft:potato": [
+   2,
+   1,
+   "food"
+  ],
+  "minecraft:quartz": [
+   8,
+   4,
+   "misc"
+  ],
+  "minecraft:redstone": [
+   8,
+   4,
+   "misc"
+  ],
+  "minecraft:rotten_flesh": [
+   1.5,
+   0.6,
+   "misc"
+  ],
+  "minecraft:spider_eye": [
+   5,
+   2.5,
+   "misc"
+  ],
+  "minecraft:string": [
+   3,
+   1.5,
+   "hides"
+  ],
+  "minecraft:sweet_berries": [
+   2,
+   1,
+   "food"
+  ],
+  "minecraft:vine": [
+   3,
+   1,
+   "misc"
+  ],
+  "minecraft:wheat": [
+   2,
+   1,
+   "food"
+  ],
+  "mirror_silver": [
+   30,
+   18,
+   "gems"
+  ],
+  "moon_draught": [
+   140,
+   36,
+   "brews"
+  ],
+  "moon_dust": [
+   320,
+   60,
+   "brews"
+  ],
+  "moonclaw": [
+   420,
+   160,
+   "gear"
+  ],
+  "moonhowl_blade": [
+   264,
+   132,
+   "gear"
+  ],
+  "moonhowl_boots": [
+   176,
+   88,
+   "gear"
+  ],
+  "moonhowl_chestplate": [
+   352,
+   176,
+   "gear"
+  ],
+  "moonhowl_glaive": [
+   420,
+   160,
+   "gear"
+  ],
+  "moonhowl_helmet": [
+   220,
+   110,
+   "gear"
+  ],
+  "moonhowl_lantern": [
+   40,
+   6,
+   "deco"
+  ],
+  "moonhowl_leggings": [
+   308,
+   154,
+   "gear"
+  ],
+  "moonpetal": [
+   3,
+   2.5,
+   "herbs"
+  ],
+  "moonpetal_seeds": [
+   8,
+   1,
+   "seeds"
+  ],
+  "moonsteel": [
+   24,
+   16,
+   "metals"
+  ],
+  "moonsteel_arrow": [
+   9,
+   1.5,
+   "ammo"
+  ],
+  "moonsteel_whetstone": [
+   60,
+   6,
+   "supplies"
+  ],
+  "necrophage_oil": [
+   260,
+   48,
+   "brews"
+  ],
+  "nightblade_blade": [
+   264,
+   132,
+   "gear"
+  ],
+  "nightblade_boots": [
+   176,
+   88,
+   "gear"
+  ],
+  "nightblade_chestplate": [
+   352,
+   176,
+   "gear"
+  ],
+  "nightblade_helmet": [
+   220,
+   110,
+   "gear"
+  ],
+  "nightblade_lantern": [
+   40,
+   6,
+   "deco"
+  ],
+  "nightblade_leggings": [
+   308,
+   154,
+   "gear"
+  ],
+  "nightshade": [
+   2.4,
+   2,
+   "herbs"
+  ],
+  "nightshade_seeds": [
+   6,
+   1,
+   "seeds"
+  ],
+  "oath_arcanum": [
+   300,
+   0,
+   "gear"
+  ],
+  "oath_bjorn": [
+   300,
+   0,
+   "gear"
+  ],
+  "oath_bloodmaw": [
+   300,
+   0,
+   "gear"
+  ],
+  "oath_dawn": [
+   300,
+   0,
+   "gear"
+  ],
+  "oath_draugr": [
+   300,
+   0,
+   "gear"
+  ],
+  "oath_frost": [
+   300,
+   0,
+   "gear"
+  ],
+  "oath_gunwarden": [
+   300,
+   0,
+   "gear"
+  ],
+  "oath_lilin": [
+   300,
+   0,
+   "gear"
+  ],
+  "oath_moonhowl": [
+   300,
+   0,
+   "gear"
+  ],
+  "oath_nightblade": [
+   300,
+   0,
+   "gear"
+  ],
+  "oath_strigoi": [
+   300,
+   0,
+   "gear"
+  ],
+  "oath_thornhide": [
+   300,
+   0,
+   "gear"
+  ],
+  "oath_vesper": [
+   300,
+   0,
+   "gear"
+  ],
+  "owlsight_decoction": [
+   200,
+   44,
+   "brews"
+  ],
+  "pelt_girdle": [
+   240,
+   40,
+   "charms"
+  ],
+  "pepperbox_revolver": [
+   160,
+   60,
+   "gear"
+  ],
+  "primordial_core": [
+   600,
+   200,
+   "relics"
+  ],
+  "raw_moonsteel": [
+   18,
+   12,
+   "metals"
+  ],
+  "raw_silver": [
+   11,
+   8,
+   "metals"
+  ],
+  "rime_heart": [
+   30,
+   18,
+   "spoils"
+  ],
+  "rimeheart_amulet": [
+   420,
+   70,
+   "charms"
+  ],
+  "ripper_cleaver": [
+   420,
+   160,
+   "gear"
+  ],
+  "root_stew": [
+   12,
+   4,
+   "food"
+  ],
+  "rootstone": [
+   260,
+   48,
+   "brews"
+  ],
+  "rope": [
+   30,
+   4,
+   "supplies"
+  ],
+  "rope_ladder": [
+   30,
+   4,
+   "supplies"
+  ],
+  "royal_garnet": [
+   60,
+   36,
+   "gems"
+  ],
+  "royal_vintage": [
+   600,
+   100,
+   "brews"
+  ],
+  "rune_aegis": [
+   200,
+   50,
+   "runes"
+  ],
+  "rune_aurora": [
+   180,
+   50,
+   "runes"
+  ],
+  "rune_barrow": [
+   160,
+   50,
+   "runes"
+  ],
+  "rune_brand": [
+   200,
+   50,
+   "runes"
+  ],
+  "rune_briar": [
+   160,
+   50,
+   "runes"
+  ],
+  "rune_claret": [
+   160,
+   50,
+   "runes"
+  ],
+  "rune_ember": [
+   200,
+   50,
+   "runes"
+  ],
+  "rune_fang": [
+   180,
+   50,
+   "runes"
+  ],
+  "rune_feather": [
+   160,
+   50,
+   "runes"
+  ],
+  "rune_fortune": [
+   200,
+   50,
+   "runes"
+  ],
+  "rune_frenzy": [
+   200,
+   50,
+   "runes"
+  ],
+  "rune_gale": [
+   160,
+   50,
+   "runes"
+  ],
+  "rune_gloam": [
+   200,
+   50,
+   "runes"
+  ],
+  "rune_haste": [
+   160,
+   50,
+   "runes"
+  ],
+  "rune_hex": [
+   200,
+   50,
+   "runes"
+  ],
+  "rune_hoarfrost": [
+   180,
+   50,
+   "runes"
+  ],
+  "rune_leech": [
+   180,
+   50,
+   "runes"
+  ],
+  "rune_lunar": [
+   160,
+   50,
+   "runes"
+  ],
+  "rune_lupus": [
+   260,
+   50,
+   "runes"
+  ],
+  "rune_miasma": [
+   200,
+   50,
+   "runes"
+  ],
+  "rune_powder": [
+   180,
+   50,
+   "runes"
+  ],
+  "rune_rime": [
+   160,
+   50,
+   "runes"
+  ],
+  "rune_sanguis": [
+   260,
+   50,
+   "runes"
+  ],
+  "rune_shade": [
+   180,
+   50,
+   "runes"
+  ],
+  "rune_sigil": [
+   160,
+   50,
+   "runes"
+  ],
+  "rune_sol": [
+   260,
+   50,
+   "runes"
+  ],
+  "rune_stag": [
+   200,
+   50,
+   "runes"
+  ],
+  "rune_thorn": [
+   180,
+   50,
+   "runes"
+  ],
+  "rune_tide": [
+   180,
+   50,
+   "runes"
+  ],
+  "rune_umbra": [
+   200,
+   50,
+   "runes"
+  ],
+  "rune_venom": [
+   180,
+   50,
+   "runes"
+  ],
+  "rune_vitae": [
+   160,
+   50,
+   "runes"
+  ],
+  "rune_ward": [
+   180,
+   50,
+   "runes"
+  ],
+  "samum": [
+   320,
+   60,
+   "brews"
+  ],
+  "sanguine_scythe": [
+   160,
+   60,
+   "gear"
+  ],
+  "sigil_bats": [
+   260,
+   48,
+   "brews"
+  ],
+  "sigil_mist": [
+   260,
+   48,
+   "brews"
+  ],
+  "sigil_tome": [
+   420,
+   160,
+   "gear"
+  ],
+  "silver_arrow": [
+   5,
+   1,
+   "ammo"
+  ],
+  "silver_bolt": [
+   5,
+   1,
+   "ammo"
+  ],
+  "silver_dust": [
+   8,
+   4,
+   "metals"
+  ],
+  "silver_dust_bomb": [
+   260,
+   48,
+   "brews"
+  ],
+  "silver_flintlock": [
+   420,
+   160,
+   "gear"
+  ],
+  "silver_ingot": [
+   16,
+   11,
+   "metals"
+  ],
+  "silver_nugget": [
+   2,
+   1.2,
+   "metals"
+  ],
+  "silver_seal_ring": [
+   240,
+   40,
+   "charms"
+  ],
+  "silver_shot": [
+   5,
+   1,
+   "ammo"
+  ],
+  "silver_whetstone": [
+   60,
+   6,
+   "supplies"
+  ],
+  "silverbloom": [
+   4,
+   3.5,
+   "herbs"
+  ],
+  "skullsplitter": [
+   420,
+   160,
+   "gear"
+  ],
+  "spirit_iron_whetstone": [
+   60,
+   6,
+   "supplies"
+  ],
+  "spirit_pearl": [
+   30,
+   18,
+   "gems"
+  ],
+  "spirit_quartz": [
+   10,
+   6,
+   "gems"
+  ],
+  "spiritstone": [
+   320,
+   60,
+   "brews"
+  ],
+  "starfall_bow": [
+   900,
+   300,
+   "gear"
+  ],
+  "stormheart_decoction": [
+   260,
+   48,
+   "brews"
+  ],
+  "strigoi_blade": [
+   264,
+   132,
+   "gear"
+  ],
+  "strigoi_boots": [
+   176,
+   88,
+   "gear"
+  ],
+  "strigoi_chestplate": [
+   352,
+   176,
+   "gear"
+  ],
+  "strigoi_helmet": [
+   220,
+   110,
+   "gear"
+  ],
+  "strigoi_lantern": [
+   40,
+   6,
+   "deco"
+  ],
+  "strigoi_leggings": [
+   308,
+   154,
+   "gear"
+  ],
+  "sunlance": [
+   420,
+   160,
+   "gear"
+  ],
+  "sunstone": [
+   40,
+   24,
+   "gems"
+  ],
+  "sunstone_arrow": [
+   9,
+   1.5,
+   "ammo"
+  ],
+  "sunstone_whetstone": [
+   60,
+   6,
+   "supplies"
+  ],
+  "thornhide_blade": [
+   264,
+   132,
+   "gear"
+  ],
+  "thornhide_boots": [
+   176,
+   88,
+   "gear"
+  ],
+  "thornhide_chestplate": [
+   352,
+   176,
+   "gear"
+  ],
+  "thornhide_helmet": [
+   220,
+   110,
+   "gear"
+  ],
+  "thornhide_lantern": [
+   40,
+   6,
+   "deco"
+  ],
+  "thornhide_leggings": [
+   308,
+   154,
+   "gear"
+  ],
+  "thornroot_staff": [
+   420,
+   160,
+   "gear"
+  ],
+  "travelling_cloak": [
+   90,
+   8,
+   "supplies"
+  ],
+  "twin_kukris": [
+   420,
+   160,
+   "gear"
+  ],
+  "umbral_quartz_clasp": [
+   420,
+   70,
+   "charms"
+  ],
+  "vampire_fang": [
+   14,
+   10,
+   "spoils"
+  ],
+  "vampire_oil": [
+   140,
+   36,
+   "brews"
+  ],
+  "veil_silver": [
+   60,
+   36,
+   "gems"
+  ],
+  "veil_silver_ring": [
+   420,
+   70,
+   "charms"
+  ],
+  "vermilion_whetstone": [
+   60,
+   6,
+   "supplies"
+  ],
+  "vesper_blade": [
+   264,
+   132,
+   "gear"
+  ],
+  "vesper_boots": [
+   176,
+   88,
+   "gear"
+  ],
+  "vesper_chestplate": [
+   352,
+   176,
+   "gear"
+  ],
+  "vesper_heart": [
+   320,
+   0,
+   "relics"
+  ],
+  "vesper_helmet": [
+   220,
+   110,
+   "gear"
+  ],
+  "vesper_lantern": [
+   40,
+   6,
+   "deco"
+  ],
+  "vesper_leggings": [
+   308,
+   154,
+   "gear"
+  ],
+  "vintage_eclipse": [
+   140,
+   36,
+   "brews"
+  ],
+  "vintage_mist": [
+   200,
+   44,
+   "brews"
+  ],
+  "vintage_noble": [
+   90,
+   28,
+   "brews"
+  ],
+  "vintage_sire": [
+   320,
+   60,
+   "brews"
+  ],
+  "void_oil": [
+   320,
+   60,
+   "brews"
+  ],
+  "wildheart_salve": [
+   140,
+   36,
+   "brews"
+  ],
+  "wolfsbane": [
+   3,
+   2.5,
+   "herbs"
+  ],
+  "wolfsbane_flask": [
+   24,
+   2,
+   "supplies"
+  ],
+  "wolfsbane_sachet": [
+   24,
+   2,
+   "supplies"
+  ],
+  "wolfsbane_seeds": [
+   6,
+   1,
+   "seeds"
+  ],
+  "wraith_draught": [
+   600,
+   100,
+   "brews"
+  ],
+  "zealot_sigil": [
+   18,
+   12,
+   "spoils"
+  ],
+  "zealots_seal": [
+   420,
+   70,
+   "charms"
+  ]
+ }
+}

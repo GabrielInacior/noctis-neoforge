@@ -70,8 +70,13 @@ final class LessonsTest {
     return c == null ? "none" : c.getContents() instanceof TranslatableContents t ? t.getKey() : c.getString();
   }
 
+  static int lessonRows(Denizen d, ServerPlayer p) {
+    var view = Market.book(p.level().getServer()).view(p, d, Component.empty());
+    return (int) view.tabs().getFirst().rows().stream().filter(r -> r.key().startsWith("lesson:")).count();
+  }
+
   static boolean offered(Denizen d, ServerPlayer p, Arts.Art a) {
-    return Lessons.offers(d, p).stream().anyMatch(o -> Lessons.art(o.getResult()) == a);
+    return Lessons.offers(d, p).stream().anyMatch(o -> o.art() == a);
   }
 
   static InteractionResult read(ServerPlayer p, Arts.Art a) {
@@ -151,21 +156,20 @@ final class LessonsTest {
     check(said.size() == 2 && key(said.get(1)).equals(T.key("§7%s does not trust you enough: standing %s of %s needed.")), "The scholar explains the standing: " + said);
     standing(p, lilin, 10);
     check(offered(scholar, p, bolt), "At the standing and the level the lesson is offered");
-    check(Lessons.offers(scholar, p).stream().allMatch(o -> Bloodline.pact(Lessons.art(o.getResult()).line()) == 1 && Lessons.art(o.getResult()).line() == lilin), "A house with a patron line teaches that line only");
+    check(Lessons.offers(scholar, p).stream().allMatch(o -> Bloodline.pact(o.art().line()) == 1 && o.art().line() == lilin), "A house with a patron line teaches that line only");
 
     // the teacher's rank: one above their own
     put(p, "blevel", 100);
     standing(p, lilin, 100);
-    check(Lessons.offers(scholar, p).stream().allMatch(o -> Lessons.rank(Lessons.art(o.getResult())) <= 2), "A rank 1 scholar teaches up to rank 2");
+    check(Lessons.offers(scholar, p).stream().allMatch(o -> Lessons.rank(o.art()) <= 2), "A rank 1 scholar teaches up to rank 2");
     var senior = Denizens.spawn(test.getLevel(), p.blockPosition(), 3, 3, 4);
     bodies.add(senior);
     senior.setNoAi(true);
     var all = Lessons.offers(senior, p);
-    check(all.stream().anyMatch(o -> Lessons.rank(Lessons.art(o.getResult())) == 5), "A rank 4 scholar teaches the highest rank");
-    check(all.stream().noneMatch(o -> !Lessons.teachable(Lessons.art(o.getResult()))), "No scholar sells a great form");
+    check(all.stream().anyMatch(o -> Lessons.rank(o.art()) == 5), "A rank 4 scholar teaches the highest rank");
+    check(all.stream().noneMatch(o -> !Lessons.teachable(o.art())), "No scholar sells a great form");
     for (var o : all) {
-      var cost = o.getCostA();
-      check(cost.getCount() > 0 && cost.getCount() <= cost.getMaxStackSize() && o.getCostB().getCount() <= 64, "Every price fits in a payment slot: " + Lessons.art(o.getResult()).id() + " " + cost);
+      check(o.price() > 0 && o.ichor() <= 64, "Every lesson has a price: " + o.art().id() + " " + o.price());
     }
 
     // other residents, the player's own house, a player with no school
@@ -183,21 +187,17 @@ final class LessonsTest {
     check(Lessons.offers(senior, p).isEmpty() && key(Lessons.refusal(p, bolt, 9)).equals(T.key("§7Swear an Oath first: blood with no school cannot hold a foreign art.")), "Without an Oath nothing is taught");
     put(p, "line", Bloodline.VESPER + 1);
 
-    // through the real trading path, then again for another customer of the same scholar
+    // through the real counter: the lessons stand at the head of the scholar's wares, and each customer sees their own
+    scholar.snapTo(p.getX() + 1, p.getY(), p.getZ(), 0, 0);
     scholar.trade(p);
-    check(scholar.getTradingPlayer() == p, "The scholar trades with the student");
-    var wares = scholar.getOffers();
+    check(Market.SESSIONS.containsKey(p.getUUID()) && Market.SESSIONS.get(p.getUUID()).npc().equals(scholar.getUUID()), "The scholar trades with the student");
     int here = Lessons.offers(scholar, p).size();
-    check(here > 0 && wares.stream().filter(Lessons::isScroll).count() == here && Lessons.isScroll(wares.get(0)), "The lessons are at the top of the scholar's wares: " + here);
-    scholar.setTradingPlayer(null);
-    scholar.trade(p);
-    check(scholar.getOffers().stream().filter(Lessons::isScroll).count() == here, "Opening the trade twice does not duplicate the lessons");
-    scholar.setTradingPlayer(null);
+    var wares = lessonRows(scholar, p);
+    check(here > 0 && wares == here, "The lessons are in the scholar's wares: " + here + "/" + wares);
     var other = student(test, 100);
     put(other, "line", lilin + 1);
-    scholar.trade(other);
-    check(scholar.getOffers().stream().noneMatch(Lessons::isScroll), "The next customer, who is Lilin, is not shown the last one's lessons");
-    scholar.setTradingPlayer(null);
+    check(lessonRows(scholar, other) == 0, "The next customer, who is Lilin, is not shown the last one's lessons");
+    Market.SESSIONS.remove(p.getUUID());
 
     // everything known
     for (var a : Arts.ALL) if (a.line() == lilin && Lessons.teachable(a)) Lessons.learn(p, a);

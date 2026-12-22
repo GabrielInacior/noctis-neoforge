@@ -1,5 +1,14 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Nemesis and named voice bodies (22/12/2026, branch wt/looks)
+
+- **Implemented and passing, GameTest** (`NemesisLookTest`, inside `pactos`): every composed part exists and is painted, all thirty weapons have a model, 20000 random looks wear what they claim, the look survives the name, a glaive reaches further, every named voice has a distinct body.
+- **Observed, preview client** (`-PnoctisShowcase=looks`): thirty weapon cases, all marks front and back, mid-blows, the thirty-two voices, the dossier portrait.
+- **Inferred, not observed:** frame cost with many Nemeses at once (meshes are cached; not measured), animation while walking and fighting at speed.
+- [ ] Fight one of each grip: the blow reads and the longer reach feels fair.
+- [ ] Meet Wenna on a first night: the name plate shows and she walks and talks as before.
+- [ ] Invisibility, glowing outline and F3+B hitboxes on a Nemesis and on Wenna.
+- [ ] A crowded raid with several Nemeses: frame time.
 ## Hall of Oaths cathedral (22/12/2026, branch wt/hall)
 
 Implemented and checked by machine: generator walk and floating checks, `support_lint`/`prop_lint` on `hall/`, `HallTest` (altars walkable from the door on the placed world, rigs, sounds, particles, lecterns, return stone). Observed: preview captures (`docs/gallery/hall2-*.png`). Not tested by a person:
@@ -18,15 +27,17 @@ Implemented and checked by machine: generator walk and floating checks, `support
 - [ ] Climb and descend every threshold stair without jumping; try both stairs into the deep and the four bridges.
 - [ ] Fall off a bridge or balustrade: no damage, and you can walk back up.
 - [ ] The balcony thrones are scenery (no way up): check that this does not read as a bug.
-## Nemesis and named voice bodies (22/12/2026, branch wt/looks)
+## Commerce (22/12/2026, branch wt/trade)
 
-- **Implemented and passing, GameTest** (`NemesisLookTest`, inside `pactos`): every composed part exists and is painted, all thirty weapons have a model, 20000 random looks wear what they claim, the look survives the name, a glaive reaches further, every named voice has a distinct body.
-- **Observed, preview client** (`-PnoctisShowcase=looks`): thirty weapon cases, all marks front and back, mid-blows, the thirty-two voices, the dossier portrait.
-- **Inferred, not observed:** frame cost with many Nemeses at once (meshes are cached; not measured), animation while walking and fighting at speed.
-- [ ] Fight one of each grip: the blow reads and the longer reach feels fair.
-- [ ] Meet Wenna on a first night: the name plate shows and she walks and talks as before.
-- [ ] Invisibility, glowing outline and F3+B hitboxes on a Nemesis and on Wenna.
-- [ ] A crowded raid with several Nemeses: frame time.
+- **Implemented and passing, GameTest** (`TradeTest`, inside `pactos`): catalogue integrity; no recipe, station or villager trade followed by any sale, order, fence or gather contract yields silver; wallet; a purse that falls short buys nothing; price paid equals price shown; stock falls; made-up requests move nothing; saturation; buy back at the same price; a deal from across the map is refused. `LessonsTest`, `NpcBrainTest`, `RaidTest`, `DialogueTest`, `PactTest` and `PolishTest` moved from emeralds and merchant offers to the counter.
+- **Observed, preview client** (`-PnoctisPreview -PnoctisShowcase=trade`): `docs/gallery/trade-*.png`, flat world.
+- **Inferred, not seen:** prices over many in-game days of a living realm; two players at one counter.
+- **To test (needs a person):**
+- [ ] Buy, sell, buy back, deliver an order and repair with mouse and with keys (1 to 4, Tab, arrows, Enter, Space) at GUI scale 1 to 4.
+- [ ] Is money too scarce or too plentiful in the first hours? Orders, contracts and chests against the price of a first weapon.
+- [ ] A merchant at night: back room and fence; a town after an attack: bare shelves and surcharge.
+- [ ] Two players buy the last of a ware; walk away with the screen open.
+- [ ] Gamepad-less accessibility: every action reachable from the keyboard.
 
 ## UI design system (22/12/2026, branch wt/ui3)
 

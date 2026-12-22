@@ -32,9 +32,8 @@ final class PolishTest {
     test.assertTrue(Enchants.SCHOOL.size() == 19, "Nineteen enchantments");
     for (String adv : new String[] {"road_level_8", "road_level_100", "anvil", "radiant", "amulet", "regalia", "cure", "elder_brew", "set_sanguine", "w_draught", "h_decoction", "oath", "gehena"})
       test.assertTrue(level.getServer().getAdvancements().get(id(adv)) != null, "Advancement " + adv);
-    var trades = access.lookupOrThrow(Registries.VILLAGER_TRADE);
-    for (String t : new String[] {"farmer/2/garlic_emerald", "cleric/2/emerald_rosewater", "weaponsmith/5/emerald_enchanted_silver_brand", "librarian/3/emerald_and_book_noctis_book", "cartographer/3/emerald_and_compass_dungeon_map", "wandering_trader/emerald_blank_rune"})
-      test.assertTrue(trades.get(ResourceKey.create(Registries.VILLAGER_TRADE, id(t))).isPresent(), "Trade " + t);
+    // the villagers stay vanilla: the mod adds no trade of its own to them (docs/TRADE.md)
+    test.assertTrue(access.lookupOrThrow(Registries.VILLAGER_TRADE).listElementIds().noneMatch(k -> k.identifier().getNamespace().equals("noctis")), "No Noctis villager trades");
     for (String t : new String[] {"tier1_rich", "tier2_vault", "tier3_vanilla", "tier4_rich"})
       test.assertTrue(level.getServer().reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, id("injects/" + t))) != net.minecraft.world.level.storage.loot.LootTable.EMPTY, "Loot " + t);
 

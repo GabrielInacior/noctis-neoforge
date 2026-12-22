@@ -41,14 +41,14 @@
    "options": [
     {
      "do": [
-      "take:minecraft:emerald*3",
+      "take:noctis:silver*60",
       "give:minecraft:bone*1",
       "flag:tallow_met",
       "flag:tallow_fake_bought"
      ],
      "go": "sold",
      "if": [
-      "item:minecraft:emerald*3"
+      "item:noctis:silver*60"
      ],
      "show": true,
      "text": "noctis.dlg.tallow_1.start.o1",
