@@ -48,3 +48,4 @@ tools/__pycache__/
 
 # third-party comparison pictures stay local (docs/STRUCTURE_BENCHMARK.md)
 docs/gallery/benchmark-local/
+run-probe/

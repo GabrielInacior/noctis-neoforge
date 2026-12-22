@@ -1,5 +1,17 @@
 # Build and art tools
 
+## Real-worldgen probe and grounding tools (22/12/2026, branch wt/ground)
+
+The lints read templates; these read the world. Design and numbers: [GENERATION.md](GENERATION.md) "Real-terrain pass".
+
+- `python tools/ground_probe.py run --seeds 26012026,777 --per 2 --out build/probe/after` starts a dedicated server per seed (run directory `run-probe/`, ignored by git, world thrown away; needs `JAVA_HOME`), finds up to `--per` instances of every Noctis structure in every dimension within `--radius` chunks (default 900), generates them with the real generator and writes one JSON line per instance. About 5 s per instance plus the search; a two-seed run takes about an hour. `--ids a,b` limits it.
+- `python tools/ground_probe.py table <dir> [--before <dir>]` prints the per-structure table (markdown); `worst <dir>` prints the worst instance of each structure as input for the photographs.
+- The Java side is `src/probe/java/br/noctis/GroundProbe.java`, compiled only with `-PnoctisProbe=<file>` (never in the jar).
+- Photographs: `NOCTIS_GROUND=<worst.jsonl> ./gradlew.bat runClient -PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisSeed=<seed> -PnoctisShowcase=ground` (`src/preview/java/br/noctis/GroundShots.java`): two low views per structure from opposite corners, `run/screenshots/showcase_ground_<id>_<n>.png`.
+- `python tools/repair_jigsaws.py [--check]` rebuilds the parent half of a dungeon connector that a later template pass overwrote, and widens a structure's distance box when a tile falls outside it (both made the game drop tiles silently).
+- `python tools/fix_lamps.py [--dry]` lifts lanterns that hang at head height up their chain, or into a thick ceiling.
+- `tools/generate.py` runs `grounding.py`, `waterproof.py`, `fix_lamps.py` and `repair_jigsaws.py` in that order after the generators.
+
 ## Progression layer (22/12/2026, branch wt/rpg2)
 
 - `python tools/prog_data.py` writes `src/main/resources/data/noctis/progression/{doctrines,glyphs,feats,meta}.json` and the 158 `noctis.prog.*` lines of en_us and pt_br from one table (`--check` validates counts and the Web point cap). Edit the numbers there, never in the JSON.

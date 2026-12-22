@@ -80,6 +80,7 @@ final class Showcase {
     else if (mode.equals("structs")) StructShowcase.tick(mc, time);
     else if (mode.equals("genscan")) GenScan.tick(mc, time);
     else if (mode.equals("castlewalk")) CastleWalk.tick(mc, time);
+    else if (mode.equals("ground")) GroundShots.tick(mc, time);
     else if (mode.equals("benchwalk")) BenchWalk.tick(mc, time);
     else if (mode.equals("gehena")) gehena(mc, time);
     else if (mode.equals("lstructs")) limiarStructs(mc, time);
