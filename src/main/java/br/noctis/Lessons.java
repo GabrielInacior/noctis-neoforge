@@ -248,7 +248,7 @@ final class Lessons {
       learn(p, a);
       if (!p.isCreative()) stack.shrink(1);
       level.playSound(null, p.blockPosition(), Sounds.get("ui.art_equip"), SoundSource.PLAYERS, 1, .8f);
-      say(p, T.tr("§d✦ %s §7learned • Equip it in the Art Library (L)", a.title()));
+      say(p, T.tr("§d✦ %s §7learned • Equip it in the Art Library (K, Arts tab)", a.title()));
       return InteractionResult.SUCCESS;
     }
 

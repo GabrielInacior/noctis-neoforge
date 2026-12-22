@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:raw_silver"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:gear/purified_silver",
+      "noctis:raw_silver_block",
+      "noctis:smelting/silver_ingot_from_blasting_raw_silver",
+      "noctis:smelting/silver_ingot_from_smelting_raw_silver"
+    ]
+  }
+}

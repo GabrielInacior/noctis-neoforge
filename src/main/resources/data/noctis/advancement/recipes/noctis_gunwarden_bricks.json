@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:gunwarden_bricks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:gunwarden_brazier",
+      "noctis:gunwarden_brick_slab",
+      "noctis:gunwarden_brick_stairs",
+      "noctis:gunwarden_crest",
+      "noctis:gunwarden_inlay",
+      "noctis:gunwarden_pinnacle"
+    ]
+  }
+}

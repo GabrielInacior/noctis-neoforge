@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#noctis:recycle_moonsteel"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:smelting/moonsteel_nugget_from_blasting_moonsteel_gear",
+      "noctis:smelting/moonsteel_nugget_from_smelting_moonsteel_gear"
+    ]
+  }
+}

@@ -25,6 +25,22 @@
 - [ ] Limiar (Blood Level 20, after the lamp's flame there): stand quietly; the Ferryman asks for glass; carry 4 amethyst shards; hold the ford (3 waves); die once and check it returns.
 - [ ] Gehena (55): the ledger question, the collectors, the golden apple, the Steward.
 - [ ] Talk to Dawn residents after saving the ferry or hiding deserters: some greetings mention it; prices move.
+## Audit fixes (22/12/2026, branch wt/fixes1)
+
+- **Implemented and passing, GameTest:** `FixesTest` (inside `pactos`): a torch-lit room spawns no Noctis monster and a dark one does; no form key survives a death clone; `vharn`, `nyx`, `blood_50` load; every Noctis recipe has an unlock; a lair survives the waking of its boss and an abandoned boss heals in full; the Elixir clears Blood Level, the progression layer, mastery and forms.
+- **Reproduced before the fix:** the same test against the previous code (the light, death, advancement, recipe, lair and Elixir parts).
+- **Not observed (needs a person):**
+- [ ] New world, mortal, first three nights: a few zombies, archers and bats of Noctis, no Grave Champion, Grave Herald or Feral Brute near spawn; a torch-lit house and a village stay clear; nothing spawns under trees by day.
+- [ ] After day 12, or far from spawn: the full roster appears.
+- [ ] Die in an innate form, in Bat Form and in an art form: the respawned body is normal and cannot fly.
+- [ ] Pick up an ingot, a garlic and a silver item: the matching recipes appear in the green book, not all of them at once.
+- [ ] Wake a lair boss, run 60 blocks away: it stays; come back after 20 seconds: full health. Stand on a pillar: a warning, then it drags you down. Shoot from outside the arena: no damage.
+- [ ] `/kill` a lair boss: the lair wakes it again about two minutes later. Kill it yourself: it does not.
+- [ ] Kill Nyx over the void: the Void Eye is in your inventory.
+- [ ] A night hunter still follows you.
+- [ ] Controls screen: no red conflict on the Art Library (`,`) or Quick Arts (`Z`).
+- [ ] Drink the Elixir at a high level: Blood Level 1, the Path screen empty, no leftover bonus hearts or speed.
+- [ ] Put the JAR in a launcher: the mod list shows the new licence text.
 
 ## Final optimization round (22/12/2026, branch wt/opt3)
 

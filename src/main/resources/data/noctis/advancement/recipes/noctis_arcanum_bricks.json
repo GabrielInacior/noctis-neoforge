@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:arcanum_bricks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:arcanum_brazier",
+      "noctis:arcanum_brick_slab",
+      "noctis:arcanum_brick_stairs",
+      "noctis:arcanum_crest",
+      "noctis:arcanum_inlay",
+      "noctis:arcanum_pinnacle"
+    ]
+  }
+}

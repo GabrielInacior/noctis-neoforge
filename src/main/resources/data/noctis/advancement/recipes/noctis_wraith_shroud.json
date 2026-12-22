@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:wraith_shroud"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:gear/shroud_boots",
+      "noctis:gear/shroud_chestplate",
+      "noctis:gear/shroud_helmet",
+      "noctis:gear/shroud_leggings",
+      "noctis:gear/shroud_pin",
+      "noctis:gear/wraith_draught",
+      "noctis:gear/wraith_mantle"
+    ]
+  }
+}

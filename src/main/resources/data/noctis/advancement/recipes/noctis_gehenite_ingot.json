@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:gehenite_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:armory/gehenite_bulwark",
+      "noctis:gear/gehenite_bricks",
+      "noctis:gear/gehenite_nugget_from_gehenite_ingot",
+      "noctis:gehenite_block",
+      "noctis:gehenite_girdle"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:deepslate_sunstone_ore"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:smelting/sunstone_from_blasting_deepslate_sunstone_ore",
+      "noctis:smelting/sunstone_from_smelting_deepslate_sunstone_ore"
+    ]
+  }
+}

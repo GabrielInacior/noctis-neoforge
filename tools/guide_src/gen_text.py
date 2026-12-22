@@ -81,7 +81,7 @@ MILESTONES = {
     'seal': (('Take a Seal (Blood Level 2)', 'Obter um Selo (Nível de Sangue 2)'), ('Use the Atlas on the pattern at the Threshold chapel or stone circle.', 'Use o Atlas no padrão da capela ou do círculo de pedras do Limiar.')),
     'rite': (('Perform a rite at a Pact Altar', 'Realizar um rito em um Altar do Pacto'), ('Drop the offerings, light the candles and use the Atlas on the altar.', 'Jogue as oferendas, acenda as velas e use o Atlas no altar.')),
     'form': (('Transform for the first time', 'Transformar-se pela primeira vez'), ('Press V with 30 energy.', 'Aperte V com 30 de energia.')),
-    'signature': (('Use your bloodline signature art', 'Usar a arte assinatura da sua linhagem'), ('Equip it in the Art Library (L) and cast it from the wheel.', 'Equipe-a na Biblioteca de Artes (L) e lance-a pela roda.')),
+    'signature': (('Use your bloodline signature art', 'Usar a arte assinatura da sua linhagem'), ('Equip it in the Art Library (K, Arts tab) and cast it from the wheel.', 'Equipe-a na Biblioteca de Artes (K, aba Artes) e lance-a pela roda.')),
     'trial': (('Win a Trial (Blood Level 6)', 'Vencer uma Provação (Nível de Sangue 6)'), ('Trial rites call the Gorged One, Fenrath or Kael.', 'Os ritos de Provação chamam o Empanturrado, Fenrath ou Kael.')),
     'stage2': (('Reach Stage II (Blood Level 8)', 'Alcançar o Estágio II (Nível de Sangue 8)'), ('Needs Blood Level 8 and one Trial victory.', 'Exige Nível de Sangue 8 e uma vitória em Provação.')),
     'elder': (('Defeat an Elder (Blood Level 18)', 'Derrotar um Ancião (Nível de Sangue 18)'), ('Challenge rites call Maren, Hrodulf or Aldric.', 'Os ritos de Desafio chamam Maren, Hrodulf ou Aldric.')),

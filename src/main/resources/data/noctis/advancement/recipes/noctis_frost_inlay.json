@@ -1,0 +1,49 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:frost_inlay"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:frost_armchair",
+      "noctis:frost_capital",
+      "noctis:frost_corbel",
+      "noctis:frost_curtain",
+      "noctis:frost_desk",
+      "noctis:frost_hutch",
+      "noctis:frost_pendant",
+      "noctis:frost_pew_left",
+      "noctis:frost_pew_middle",
+      "noctis:frost_pew_right",
+      "noctis:frost_pillar",
+      "noctis:frost_plinth",
+      "noctis:frost_roof_cross",
+      "noctis:frost_runner",
+      "noctis:frost_sconce",
+      "noctis:frost_screen",
+      "noctis:frost_settle",
+      "noctis:frost_tent_pole",
+      "noctis:frost_tent_ridge",
+      "noctis:frost_tent_roof",
+      "noctis:frost_torch",
+      "noctis:frost_trunk",
+      "noctis:frost_valance",
+      "noctis:frost_votives",
+      "noctis:frost_wares"
+    ]
+  }
+}

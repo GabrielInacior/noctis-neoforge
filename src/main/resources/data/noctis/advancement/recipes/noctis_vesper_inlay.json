@@ -1,0 +1,49 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:vesper_inlay"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:vesper_armchair",
+      "noctis:vesper_capital",
+      "noctis:vesper_corbel",
+      "noctis:vesper_curtain",
+      "noctis:vesper_desk",
+      "noctis:vesper_hutch",
+      "noctis:vesper_pendant",
+      "noctis:vesper_pew_left",
+      "noctis:vesper_pew_middle",
+      "noctis:vesper_pew_right",
+      "noctis:vesper_pillar",
+      "noctis:vesper_plinth",
+      "noctis:vesper_roof_cross",
+      "noctis:vesper_runner",
+      "noctis:vesper_sconce",
+      "noctis:vesper_screen",
+      "noctis:vesper_settle",
+      "noctis:vesper_tent_pole",
+      "noctis:vesper_tent_ridge",
+      "noctis:vesper_tent_roof",
+      "noctis:vesper_torch",
+      "noctis:vesper_trunk",
+      "noctis:vesper_valance",
+      "noctis:vesper_votives",
+      "noctis:vesper_wares"
+    ]
+  }
+}

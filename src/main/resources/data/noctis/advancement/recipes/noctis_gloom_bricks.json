@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:gloom_bricks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:bat_gargoyle",
+      "noctis:gloom_brick_slab",
+      "noctis:gloom_brick_stairs",
+      "noctis:gloom_brick_wall",
+      "noctis:salon/vesper_fireplace",
+      "noctis:vesper_tracery"
+    ]
+  }
+}

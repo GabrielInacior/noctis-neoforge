@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:silverroot_lapis_ore"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:smelting/lapis_lazuli_from_blasting_silverroot_lapis_ore",
+      "noctis:smelting/lapis_lazuli_from_smelting_silverroot_lapis_ore"
+    ]
+  }
+}

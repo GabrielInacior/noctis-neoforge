@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:bloodrose_petal"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:blood_vial",
+      "noctis:salon/thorn_carpet",
+      "noctis:salon/thorn_fountain",
+      "noctis:salon/thorn_rose_trellis",
+      "noctis:salon/thorn_rug_corner",
+      "noctis:salon/thorn_rug_edge"
+    ]
+  }
+}

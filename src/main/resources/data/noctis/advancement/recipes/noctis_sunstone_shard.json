@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:sunstone_shard"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:gear/dawngold_ingot",
+      "noctis:gear/sunstone_arrow",
+      "noctis:gear/sunstone_bricks",
+      "noctis:gear/sunstone_from_shards",
+      "noctis:gear/sunstone_lamp",
+      "noctis:gear/sunstone_lantern",
+      "noctis:gear/sunstone_whetstone"
+    ]
+  }
+}

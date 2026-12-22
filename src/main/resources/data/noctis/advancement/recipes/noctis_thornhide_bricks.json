@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:thornhide_bricks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:thornhide_brazier",
+      "noctis:thornhide_brick_slab",
+      "noctis:thornhide_brick_stairs",
+      "noctis:thornhide_crest",
+      "noctis:thornhide_inlay",
+      "noctis:thornhide_pinnacle"
+    ]
+  }
+}

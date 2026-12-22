@@ -295,20 +295,26 @@ final class Fiends {
               RegisterSpawnPlacementsEvent.Operation.REPLACE);
         }
         // Flyers of the open sea have no floor to stand on: they may appear in the air above the water.
-        else if (KINDS[i].flying() && aquatic(KINDS[i]))
+        else if (KINDS[i].flying() && aquatic(KINDS[i])) {
+          Kind kind = KINDS[i];
           e.register(h.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-              (type, level, reason, pos, random) -> level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL,
+              (type, level, reason, pos, random) -> SpawnGate.air(kind, level, reason, pos, random),
               RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        }
         // Creatures of the blood seas and lakes spawn in the blood (it is in the water fluid tag) or on dry ground beside it.
-        else if (aquatic(KINDS[i]))
+        else if (aquatic(KINDS[i])) {
+          Kind kind = KINDS[i];
           e.register(h.get(), (level, pos, type) -> SpawnPlacementTypes.ON_GROUND.isSpawnPositionOk(level, pos, type)
                   || SpawnPlacementTypes.IN_WATER.isSpawnPositionOk(level, pos, type), Heightmap.Types.OCEAN_FLOOR,
-              (type, level, reason, pos, random) -> Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random),
+              (type, level, reason, pos, random) -> SpawnGate.land(kind, type, level, reason, pos, random),
               RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        else
+        }
+        else {
+          Kind kind = KINDS[i];
           e.register(h.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-              (type, level, reason, pos, random) -> Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random),
+              (type, level, reason, pos, random) -> SpawnGate.land(kind, type, level, reason, pos, random),
               RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        }
       }
     });
   }
