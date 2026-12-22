@@ -1,9 +1,9 @@
 @page bestiary_overview | cat=bestiary_ow | icon=ectoplasm | see=bestiary_limiar_overview,bestiary_gehena_overview,survival_basics
-title: Bestiary: The Overworld ¦ Bestiário: o Mundo Superior
-summary: The creatures that stalk the surface, with habitat, tricks and drops. ¦ As criaturas que rondam a superfície, com habitat, truques e drops.
-img: fiends_sheet | Creatures of the Overworld. ¦ Criaturas do Mundo Superior.
-Each entry shows the creature, its health and damage, where it lives, the trick that makes it dangerous and what it leaves behind. Drops are listed by chance: knowing which creature carries which material lets you hunt for what you need. ¦ Cada entrada mostra a criatura, sua vida e dano, onde ela vive, o truque que a torna perigosa e o que ela deixa para trás. Os drops são listados por chance: saber qual criatura carrega qual material permite caçar o que você precisa.
-!tip Silver hurts vampires and werewolves more; the Warding Lantern burns the undead around your home. See [[survival_basics|Survival Basics]] and [[estate_blocks|Estate Blocks]]. ¦ A prata fere mais vampiros e lobisomens; a Lanterna de Proteção queima os mortos-vivos ao redor da sua casa. Veja [[survival_basics|Noções de sobrevivência]] e [[estate_blocks|Blocos da propriedade]].
+title: Bestiary: The Overworld ¦ Bestiário: a Superfície
+summary: The creatures that stalk the surface, with habitat, tricks and drops. ¦ As criaturas que rondam a superfície, com habitat, truques e espólios.
+img: fiends_sheet | Creatures of the Overworld. ¦ Criaturas da Superfície.
+Each entry shows the creature, its health and damage, where it lives, the trick that makes it dangerous and what it leaves behind. Drops are listed by chance: knowing which creature carries which material lets you hunt for what you need. ¦ Cada entrada mostra a criatura, sua vida e dano, onde ela vive, o truque que a torna perigosa e o que ela deixa para trás. Os espólios são listados por chance: saber qual criatura carrega qual material permite caçar o que você precisa.
+!tip Silver hurts vampires and werewolves more; the Warding Lantern burns the undead around your home. See [[survival_basics|Survival Basics]] and [[estate_blocks|Estate Blocks]]. ¦ A prata fere mais vampiros e lobisomens; a Lanterna de Resguardo queima os mortos-vivos ao redor da sua casa. Veja [[survival_basics|Noções de sobrevivência]] e [[estate_blocks|Blocos da propriedade]].
 index: bestiary_ow
 
 @page bestiary_limiar_overview | cat=bestiary_limiar | icon=spirit_quartz | see=limiar_world,limiar_biomes,bestiary_overview
@@ -17,5 +17,5 @@ index: bestiary_limiar
 title: Bestiary: Gehena ¦ Bestiário: Gehena
 summary: The native horrors of Gehena, grouped by biome tier. ¦ Os horrores nativos de Gehena, agrupados por nível de bioma.
 img: gehena_views | Gehena, the realm below. ¦ Gehena, o reino de baixo.
-These pages open at Blood Level 40. The deeper the biome, the harder the creature: see the three tiers in [[gehena_biomes|the biomes]]. ¦ Estas páginas abrem no Nível de Sangue 40. Quanto mais fundo o bioma, mais difícil a criatura: veja os três níveis em [[gehena_biomes|os biomas]].
+These pages open at Blood Level 40. The deeper the biome, the harder the creature: see the three tiers in [[gehena_biomes|the biomes]]. ¦ Estas páginas abrem no Nível de Sangue 40. Quanto mais fundo o bioma, mais difícil a criatura: veja os três níveis nos [[gehena_biomes|biomas]].
 index: bestiary_gehena

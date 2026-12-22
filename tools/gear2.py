@@ -51,7 +51,7 @@ VANILLA = {'emerald', 'lapis_lazuli'}
 
 NAMES = {
     # whetstones
-    'spirit_iron_whetstone': ('Spirit Iron Whetstone', 'Pedra de Amolar de Ferro-Espírito'), 'silver_whetstone': ('Silver Whetstone', 'Pedra de Amolar de Prata'),
+    'spirit_iron_whetstone': ('Spirit Iron Whetstone', 'Pedra de Amolar de Ferro-espírito'), 'silver_whetstone': ('Silver Whetstone', 'Pedra de Amolar de Prata'),
     'moonsteel_whetstone': ('Moonsteel Whetstone', 'Pedra de Amolar de Aço-lunar'), 'sunstone_whetstone': ('Sunstone Whetstone', 'Pedra de Amolar de Pedra-solar'),
     'vermilion_whetstone': ('Vermilion Whetstone', 'Pedra de Amolar de Vermelhão'),
     'armourers_kit': ("Armourer's Kit", 'Kit do Armeiro'), 'hidewrights_kit': ("Hidewright's Kit", 'Kit do Peleiro'),
@@ -61,14 +61,14 @@ NAMES = {
     'travelling_cloak': ('Travelling Cloak', 'Capa de Viajante'), 'wraith_mantle': ('Wraith Mantle', 'Manto Espectral'), 'miners_headlamp': ("Miner's Headlamp", 'Capacete de Mineiro com Lamparina'),
     'hide_satchel': ('Hide Satchel', 'Alforje de Couro'), 'batskin_quiver': ('Batskin Quiver', 'Aljava de Pele de Morcego'), 'herb_pouch': ('Herb Pouch', 'Bolsa de Ervas'),
     'rope': ('Rope', 'Corda'), 'grappling_hook': ('Grappling Hook', 'Gancho de Escalada'),
-    'purified_silver': ('Purified Silver', 'Prata Purificada'), 'purified_spirit_iron': ('Purified Spirit Iron', 'Ferro-Espírito Purificado'),
-    'purified_frostgold': ('Purified Frostgold', 'Ouro-Geada Purificado'), 'purified_moonsteel': ('Purified Moonsteel', 'Aço-lunar Purificado'),
-    'raw_beast_meat': ('Raw Beast Meat', 'Carne Bruta de Fera'), 'beast_jerky': ('Beast Jerky', 'Charque de Fera'), 'root_stew': ('Root Stew', 'Ensopado de Raízes'),
+    'purified_silver': ('Purified Silver', 'Prata Purificada'), 'purified_spirit_iron': ('Purified Spirit Iron', 'Ferro-espírito Purificado'),
+    'purified_frostgold': ('Purified Frostgold', 'Ouro-geada Purificado'), 'purified_moonsteel': ('Purified Moonsteel', 'Aço-lunar Purificado'),
+    'raw_beast_meat': ('Raw Beast Meat', 'Carne Crua de Fera'), 'beast_jerky': ('Beast Jerky', 'Charque de Fera'), 'root_stew': ('Root Stew', 'Ensopado de Raízes'),
     'bone_ring': ('Bone Ring', 'Anel de Osso'), 'wolfhide_belt': ('Wolfhide Belt', 'Cinto de Pele de Lobo'), 'membrane_charm': ('Membrane Charm', 'Amuleto de Membrana'),
     'shroud_pin': ('Shroud Pin', 'Broche de Mortalha'), 'chitin_clasp': ('Chitin Clasp', 'Fecho de Quitina'),
 }
 BLOCK_NAMES = {
-    'silver_lantern': ('Silver Lantern', 'Lanterna de Prata'), 'moonsteel_lantern': ('Moonsteel Lantern', 'Lanterna de Aço-lunar'), 'sunstone_lantern': ('Sunstone Lantern', 'Lanterna de Pedra-solar'),
+    'silver_lantern': ('Silver Lantern', 'Lampião de Prata'), 'moonsteel_lantern': ('Moonsteel Lantern', 'Lampião de Aço-lunar'), 'sunstone_lantern': ('Sunstone Lantern', 'Lampião de Pedra-solar'),
     'rope_ladder': ('Rope Ladder', 'Escada de Corda'), 'forge_bench': ('Forge Bench', 'Bancada de Forja'),
 }
 POTION_NAMES = {  # id: (english, portuguese) of the thing the potion is "of"
@@ -78,7 +78,7 @@ POTION_NAMES = {  # id: (english, portuguese) of the thing the potion is "of"
 EFFECT_NAMES = dict(POTION_NAMES, holy_water=('Hallowed', 'Consagração'))
 EFFECT_ID = {'holy_water': 'hallowed'}
 FORMS = [('potion', 'Potion of %s', 'Poção de %s'), ('splash_potion', 'Splash Potion of %s', 'Poção Arremessável de %s'),
-         ('lingering_potion', 'Lingering Potion of %s', 'Poção Persistente de %s'), ('tipped_arrow', 'Arrow of %s', 'Flecha de %s')]
+         ('lingering_potion', 'Lingering Potion of %s', 'Poção Prolongada de %s'), ('tipped_arrow', 'Arrow of %s', 'Flecha de %s')]
 
 HANDHELD = {'grappling_hook'}
 

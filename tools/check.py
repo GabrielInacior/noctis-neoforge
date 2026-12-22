@@ -207,6 +207,10 @@ import subprocess
 r=subprocess.run([sys.executable,str(root/'tools/i18n.py'),'--check'],capture_output=True,text=True,encoding='utf8')
 print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else '')
 assert r.returncode==0,r.stdout+r.stderr
+# Brazilian Portuguese: articles and contractions, European forms, English leftovers, one name per concept, options-screen widths (tools/ptbr_lint.py; docs/PTBR_GLOSSARY.md).
+r=subprocess.run([sys.executable,str(root/'tools/ptbr_lint.py')],capture_output=True,text=True,encoding='utf8')
+print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else '')
+assert r.returncode==0,r.stdout+r.stderr
 # The Guide book: pages, links, lang keys, recipes, pictures (tools/guide_check.py; docs/GUIDE.md).
 r=subprocess.run([sys.executable,str(root/'tools/guide_check.py')],capture_output=True,text=True,encoding='utf8')
 print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else '')

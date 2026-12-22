@@ -7,7 +7,7 @@ Besides weapons and rites, Noctis gives builders a full set of blocks. Look in t
 - [[furniture|Furniture]]: pews, desks, wardrobes, beds, rugs and more. ¦ [[furniture|Móveis]]: bancos de igreja, escrivaninhas, guarda-roupas, camas, tapetes e mais.
 - [[lighting|Lamps, braziers and banners]]. ¦ [[lighting|Lâmpadas, braseiros e estandartes]].
 - [[coffins|Coffins]]: the vampire bed, which also skips the day. ¦ [[coffins|Caixões]]: a cama do vampiro, que também pula o dia.
-- [[estate_blocks|Estate blocks]]: the Warding Lantern, the Howl Stone and the Bounty Board. ¦ [[estate_blocks|Blocos da propriedade]]: a Lanterna de Proteção, a Pedra do Uivo e o Quadro de Recompensas.
+- [[estate_blocks|Estate blocks]]: the Warding Lantern, the Howl Stone and the Bounty Board. ¦ [[estate_blocks|Blocos da propriedade]]: a Lanterna de Resguardo, a Pedra do Uivo e o Quadro de Recompensas.
 # Styles ¦ Estilos
 T| Style ¦ Estilo | Look ¦ Aparência
 R| Vesper | Dark brick, red velvet, black iron and candles ¦ Tijolo escuro, veludo vermelho, ferro negro e velas
@@ -85,8 +85,8 @@ items: coffin vesper_coffin vesper_standing_coffin vesper_cross_gravestone
 
 @page estate_blocks | cat=building | icon=warding_lantern | see=estate,npc_contracts,building_overview
 title: Estate Blocks ¦ Blocos da propriedade
-summary: The Warding Lantern, the Howl Stone and the Bounty Board. ¦ A Lanterna de Proteção, a Pedra do Uivo e o Quadro de Recompensas.
-# Warding Lantern ¦ Lanterna de Proteção
+summary: The Warding Lantern, the Howl Stone and the Bounty Board. ¦ A Lanterna de Resguardo, a Pedra do Uivo e o Quadro de Recompensas.
+# Warding Lantern ¦ Lanterna de Resguardo
 recipe: warding_lantern
 Every two seconds, while a player is within 32 blocks, it strikes the undead and Vesper or Frostfang raiders within 8 blocks: 2 magic damage, two seconds of fire and a brief glow. It leaves bosses alone. ¦ A cada dois segundos, enquanto um jogador estiver a até 32 blocos, ela fere os mortos-vivos e os invasores de Vesper ou Frostfang a até 8 blocos: 2 de dano mágico, dois segundos de fogo e um brilho breve. Ela não afeta chefes.
 # Howl Stone ¦ Pedra do Uivo

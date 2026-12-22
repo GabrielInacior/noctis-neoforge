@@ -298,10 +298,10 @@ def lang_entries():
             en['noctis.place.%s.%d' % (k, i)], pt['noctis.place.%s.%d' % (k, i)] = p[0], p[1]
             en['noctis.place.%s.%d.t' % (k, i)], pt['noctis.place.%s.%d.t' % (k, i)] = TX.text_form(p[0], p[1])
     # the Gazetteer a chest of a library may hold (loot_table/injects/gazetteer.json): its pages are written when its reader opens it
-    en['noctis.gazetteer.name'], pt['noctis.gazetteer.name'] = 'Gazetteer', 'Registro de Lugares'
+    en['noctis.gazetteer.name'], pt['noctis.gazetteer.name'] = 'Gazetteer', 'Livro de Lugares'
     en['noctis.gazetteer.lore'], pt['noctis.gazetteer.lore'] = 'Its pages fill with the places you have found.', 'Suas p\u00e1ginas se enchem com os lugares que voc\u00ea encontrou.'
     en['noctis.gazetteer.page'] = '\u00a7l\u00a76Gazetteer\u00a7r\n\n\u00a77Blank for now.\n\nOpen it again once you have walked to a named place, and the page will be written for you.'
-    pt['noctis.gazetteer.page'] = '\u00a7l\u00a76Gazetteiro\u00a7r\n\n\u00a77Em branco por enquanto.\n\nAbra-o de novo depois de chegar a um lugar com nome, e a p\u00e1gina ser\u00e1 escrita para voc\u00ea.'
+    pt['noctis.gazetteer.page'] = '\u00a7l\u00a76Livro de Lugares\u00a7r\n\n\u00a77Em branco por enquanto.\n\nAbra-o de novo depois de chegar a um lugar com nome, e a p\u00e1gina ser\u00e1 escrita para voc\u00ea.'
     for prep, forms in TX.IN.items():
         for art, word in forms.items():
             en['noctis.place.in.%s.%s' % (prep, art or 'n')] = '%s'

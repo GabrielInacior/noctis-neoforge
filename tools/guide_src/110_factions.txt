@@ -101,7 +101,7 @@ title: Contracts ¦ Contratos
 summary: Jobs from nobles: what they ask and what they pay. ¦ Serviços de nobres: o que pedem e o que pagam.
 A noble gives one contract at a time. Talk to any noble of the same faction to turn it in. ¦ Um nobre dá um contrato por vez. Fale com qualquer nobre da mesma facção para entregá-lo.
 T| Kind ¦ Tipo | What it asks ¦ O que pede
-R| Slay ¦ Abater | 6 to 11 creatures, plus 2 per rank, of a kind of the realm you are in: the Overworld, Gehena, or the Limiar (its spirits and stray wolves) ¦ 6 a 11 criaturas, mais 2 por posto, de um tipo do reino em que você está: Mundo Superior, Gehena ou Limiar (seus espíritos e lobos errantes)
+R| Slay ¦ Abater | 6 to 11 creatures, plus 2 per rank, of a kind of the realm you are in: the Overworld, Gehena, or the Limiar (its spirits and stray wolves) ¦ 6 a 11 criaturas, mais 2 por posto, de um tipo do reino em que você está: Superfície, Gehena ou Limiar (seus espíritos e lobos errantes)
 R| Guards ¦ Guardas | 3 guards, plus 1 per rank, of a rival clan ¦ 3 guardas, mais 1 por posto, de um clã rival
 R| Bring ¦ Trazer | 4 to 9 items, plus 1 per rank, such as blood vials, ichor, garlic, wolfsbane, fangs or pelts; in the Limiar the goods of the Limiar (spirit pearls, spirit quartz, mirror silver, silverbloom) ¦ 4 a 9 itens, mais 1 por posto, como frascos de sangue, ícor, alho, acônito, presas ou peles; no Limiar, os bens do Limiar (pérolas-espírito, quartzo-espírito, prata-espelho, flor-de-prata)
 R| Boss ¦ Chefe | Rank 4 and up: one of the three Trial bosses ¦ Posto 4 em diante: um dos três chefes de Provação
@@ -334,7 +334,7 @@ The world also starts stories from its own state: plague where people starve, a 
 
 @page faction_vesper | cat=factions | icon=bloodstone | see=struct_vesper,faction_thorns
 title: House Vesper ¦ Casa Vesper
-summary: The old court of the Overworld, wealthy, patient and cruel. ¦ A velha corte do Mundo Superior, rica, paciente e cruel.
+summary: The old court of the Overworld, wealthy, patient and cruel. ¦ A velha corte da Superfície, rica, paciente e cruel.
 K| Bloc ¦ Bloco | Night Courts ¦ Cortes da Noite
 K| Pact ¦ Pacto | Vampire ¦ Vampiro
 K| Patron ¦ Patrona | House Vesper ¦ Casa Vesper
@@ -380,7 +380,7 @@ K| Patron ¦ Patrona | Lilin Coven ¦ Sabá Lilin
 K| Gem ¦ Gema | Royal Garnet ¦ Granada Real
 K| Places ¦ Lugares | [[struct_gehena|Thorn Court, Thorn Capital]] ¦ [[struct_gehena|Corte dos Espinhos, Capital dos Espinhos]]
 K| King ¦ Rei | [[kings|Ilyra the First]] ¦ [[kings|Ilyra the First]]
-Rules the Thornlands, the Weeping Grove, the Sanguine Sea, the Vein Caverns and the Maw. It spares vampires in good standing. ¦ Governa as Terras espinhosas, o Bosque chorão, o Mar sanguíneo, as Cavernas venosas e a Goela. Poupa vampiros em boa reputação.
+Rules the Thornlands, the Weeping Grove, the Sanguine Sea, the Vein Caverns and the Maw. It spares vampires in good standing. ¦ Governa as Terras Espinhosas, o Bosque Chorão, o Mar Sanguíneo, as Cavernas Venosas e a Goela. Poupa vampiros em boa reputação.
 !lore Story: the Court of Thorns is regent over Mother Naamah (Lilin). See [[lore_gehena_courts|the Courts of Gehena]]. ¦ História: a Corte de Espinhos é regente de Mãe Naamah (Lilin). Veja [[lore_gehena_courts|as Cortes de Gehena]].
 
 @page faction_pale | cat=factions | icon=veil_silver | see=gehena_houses,kings
@@ -392,7 +392,7 @@ K| Patron ¦ Patrona | Strigoi Brood ¦ Ninhada Strigoi
 K| Gem ¦ Gema | Veil Silver ¦ Prata do Véu
 K| Places ¦ Lugares | [[struct_gehena|Ivory Keep, Pale Necropolis]] ¦ [[struct_gehena|Fortaleza de Marfim, Necrópole Pálida]]
 K| King ¦ Rei | [[kings|Vael of the Hollow]] ¦ [[kings|Vael of the Hollow]]
-Rules the Ivory Wastes, the Mirror Lakes and the Hollow Deeps. It spares vampires in good standing. ¦ Governa os Ermos de marfim, os Lagos-espelho e as Profundezas ocas. Poupa vampiros em boa reputação.
+Rules the Ivory Wastes, the Mirror Lakes and the Hollow Deeps. It spares vampires in good standing. ¦ Governa os Ermos de Marfim, os Lagos-espelho e as Profundezas Ocas. Poupa vampiros em boa reputação.
 !lore Story: the Pale Dynasty is regent over Baba Rada (Strigoi). See [[lore_gehena_courts|the Courts of Gehena]]. ¦ História: a Dinastia Pálida é regente de Baba Rada (Strigoi). Veja [[lore_gehena_courts|as Cortes de Gehena]].
 
 @page faction_cinder | cat=factions | icon=cinder_opal | see=gehena_houses,kings
@@ -404,18 +404,18 @@ K| Patron ¦ Patrona | Draugr Host ¦ Hoste Draugr
 K| Gem ¦ Gema | Cinder Opal ¦ Opala de Cinzas
 K| Places ¦ Lugares | [[struct_gehena|Cinder Palace, Forge City]] ¦ [[struct_gehena|Palácio de Cinzas, Cidade-Forja]]
 K| King ¦ Rei | [[kings|Sareth the Unburnt]] ¦ [[kings|Sareth the Unburnt]]
-Rules the Ember Fen and the Obsidian Spires. ¦ Governa o Brejo ardente e os Pináculos de obsidiana.
+Rules the Ember Fen and the Obsidian Spires. ¦ Governa o Brejo Ardente e os Pináculos de Obsidiana.
 !lore Story: the Cinder Pact is regent over Steinar Unpaid (Draugr). See [[lore_gehena_courts|the Courts of Gehena]]. ¦ História: o Pacto de Cinzas é regente de Steinar, o Não Pago (Draugr). Veja [[lore_gehena_courts|as Cortes de Gehena]].
 
 @page faction_ashen | cat=factions | icon=iolite | see=gehena_houses,struct_gehena
 title: The Ashen Pack ¦ A Matilha Cinzenta
-summary: The werewolves of the Glacier of Sorrow and the Charnel Fields. ¦ Os lobisomens da Geleira do Pesar e dos Campos fúnebres.
+summary: The werewolves of the Glacier of Sorrow and the Charnel Fields. ¦ Os lobisomens da Geleira do Pesar e dos Campos Fúnebres.
 K| Bloc ¦ Bloco | Moon Packs ¦ Matilhas da Lua
 K| Pact ¦ Pacto | Werewolf ¦ Lobisomem
 K| Patron ¦ Patrona | Bloodmaw Ravagers ¦ Devastadores Bloodmaw
 K| Gem ¦ Gema | Veil Silver, Iolite ¦ Prata do Véu, Iolita
 K| Places ¦ Lugares | [[struct_threshold|Ashen Warren, Ashen Warcamp]] ¦ [[struct_threshold|Toca Cinzenta, Acampamento de Guerra Cinzento]]
-Keeps its warrens in the Threshold, the werewolves' country, and sends war hosts into Gehena. It has no king. ¦ Governa a Geleira do Pesar, as Catacumbas congeladas e os Campos fúnebres, o chão mais difícil do jogo. Não tem rei.
+Keeps its warrens in the Threshold, the werewolves' country, and sends war hosts into Gehena. It has no king. ¦ Governa a Geleira do Pesar, as Catacumbas Congeladas e os Campos Fúnebres, o chão mais difícil do jogo. Não tem rei.
 !lore Story: the Ashen Pack is the clan of Dagan the Lean (Bloodmaw), living in the ruins of Gehena. See [[lore_elders_werewolf|the werewolf Elders]]. ¦ História: o Bando Cinzento é o clã de Dagan, o Magro (Bloodmaw), que vive nas ruínas de Gehena. Veja [[lore_elders_werewolf|os Anciãos lobisomens]].
 
 @page faction_penitent | cat=factions | icon=saltpetre | see=gehena_houses,struct_gehena
@@ -426,7 +426,7 @@ K| Pact ¦ Pacto | Hunter ¦ Caçador
 K| Patron ¦ Patrona | Arcanum
 K| Gem ¦ Gema | Cinder Opal, Saltpetre ¦ Opala de Cinzas, Salitre
 K| Places ¦ Lugares | [[struct_dawn|Penitent Monastery]] ¦ [[struct_dawn|Mosteiro Penitente]]
-Keeps its monasteries in the Overworld's dry lands and sends war hosts into Gehena. It stands with the Dawn Order (+25) and has no king. ¦ Governa o Sal das cinzas e as Dunas penitentes. Apoia a Ordem da Aurora (+25) e não tem rei.
+Keeps its monasteries in the Overworld's dry lands and sends war hosts into Gehena. It stands with the Dawn Order (+25) and has no king. ¦ Governa o Sal das Cinzas e as Dunas Penitentes. Apoia a Ordem da Aurora (+25) e não tem rei.
 !lore Story: the Penitent Order is the clan of Magister Quell (Arcanum), come to Gehena to atone. See [[lore_gehena_courts|the Courts of Gehena]]. ¦ História: a Ordem dos Penitentes é o clã do Magister Quell (Arcanum), que veio a Gehena para expiar. Veja [[lore_gehena_courts|as Cortes de Gehena]].
 
 @page faction_bjorn | cat=factions | icon=bjorn_blade | see=struct_bjornheim,faction_frostfang

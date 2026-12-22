@@ -12,14 +12,14 @@ title: The Five Herbs ¦ As cinco ervas
 summary: Garlic, wolfsbane, nightshade, mandrake and moonpetal. ¦ Alho, acônito, beladona, mandrágora e pétala-da-lua.
 img: alchemy | Herbs and brews of the alchemy stations. ¦ Ervas e preparos das estações de alquimia.
 # Getting seeds ¦ Conseguindo sementes
-Breaking short grass, tall grass or ferns gives a one in twelve chance of dropping a random herb: garlic itself or the seeds of wolfsbane, nightshade, mandrake or moonpetal. Creative players do not get drops. Garlic is planted directly; the others are planted as seeds. ¦ Quebrar grama curta, grama alta ou samambaias dá uma chance de um em doze de soltar uma erva aleatória: o próprio alho ou as sementes de acônito, beladona, mandrágora ou pétala-da-lua. Jogadores no criativo não recebem drops. O alho é plantado diretamente; os outros são plantados como sementes.
+Breaking short grass, tall grass or ferns gives a one in twelve chance of dropping a random herb: garlic itself or the seeds of wolfsbane, nightshade, mandrake or moonpetal. Creative players do not get drops. Garlic is planted directly; the others are planted as seeds. ¦ Quebrar grama curta, grama alta ou samambaias dá uma chance de um em doze de soltar uma erva aleatória: o próprio alho ou as sementes de acônito, beladona, mandrágora ou pétala-da-lua. Jogadores no criativo não recebem itens. O alho é plantado diretamente; os outros são plantados como sementes.
 items: garlic wolfsbane_seeds nightshade_seeds mandrake_seeds moonpetal_seeds
 # Growing rules ¦ Regras de crescimento
 T| Plant ¦ Planta | Grows when ¦ Cresce quando | Used for ¦ Usado para
 R| Garlic ¦ Alho | Any light ¦ Qualquer luz | Garlic Ward decoction, vampire oil, Garlic Charm and Braid ¦ Decocção do Resguardo de Alho, óleo de vampiro, Amuleto e Trança de Alho
 R| Wolfsbane ¦ Acônito | Any light ¦ Qualquer luz | Bane, beast oil, Stormheart, wolf fetish, Wolfsbane Sachet ¦ Ruína, óleo de fera, Coração de Tempestade, fetiche do lobo, Sachê de Acônito
 R| Nightshade ¦ Beladona | Only in shade: light level 11 or lower ¦ Só na sombra: nível de luz 11 ou menos | Mistform, Sunshield, Owlsight ¦ Forma de Névoa, Escudo Solar, Visão de Coruja
-R| Mandrake ¦ Mandrágora | Any light ¦ Qualquer luz | Barkskin, beast draught, bear fetish, rootstone ¦ Pele de Casca, poção da fera, fetiche do urso, pedra-raiz
+R| Mandrake ¦ Mandrágora | Any light ¦ Qualquer luz | Barkskin, beast draught, bear fetish, rootstone ¦ Pele de Casca, beberagem da fera, fetiche do urso, pedra-raiz
 R| Moonpetal ¦ Pétala-da-Lua | Only under the night sky ¦ Só sob o céu da noite | Moonfury, Wildheart, stag fetish, spiritstone, moon dust ¦ Fúria Lunar, Coração Selvagem, fetiche do cervo, pedra-espírito, pó lunar
 # Dangers ¦ Perigos
 - Eating garlic sickens vampires: 4 magic damage, ten seconds of nausea and twenty of weakness. ¦ Comer alho adoece os vampiros: 4 de dano mágico, dez segundos de enjoo e vinte de fraqueza.

@@ -16,7 +16,7 @@ CAT = {
     'structures': ('Structures', 'Estruturas'),
     'factions': ('Factions and Society', 'Facções e sociedade'),
     'bosses': ('Bosses', 'Chefes'),
-    'bestiary_ow': ('Bestiary: Overworld', 'Bestiário: Mundo Superior'),
+    'bestiary_ow': ('Bestiary: Overworld', 'Bestiário: Superfície'),
     'bestiary_limiar': ('Bestiary: Threshold', 'Bestiário: Limiar'),
     'bestiary_gehena': ('Bestiary: Gehena', 'Bestiário: Gehena'),
     'building': ('Building and Decor', 'Construção e decoração'),
@@ -35,11 +35,11 @@ CAT_SUMMARY = {
     'rites': ('Pact Altar rites, trials and the three alchemy stations.', 'Ritos do Altar do Pacto, provações e as três estações de alquimia.'),
     'gear': ('Five tiers, smithing, runes, sockets and amulets.', 'Cinco níveis, forja, runas, encaixes e amuletos.'),
     'ores': ('Where every ore and rare material comes from.', 'De onde vem cada minério e material raro.'),
-    'world': ('The Overworld, the Threshold, the Nether, the End and Gehena.', 'O Mundo Superior, o Limiar, o Nether, o End e Gehena.'),
+    'world': ('The Overworld, the Threshold, the Nether, the End and Gehena.', 'A Superfície, o Limiar, o Nether, o End e Gehena.'),
     'structures': ('Every town, castle, crypt and dungeon worth finding.', 'Cada cidade, castelo, cripta e masmorra que vale encontrar.'),
     'factions': ('Nine factions, their people, grudges, bounties and peace.', 'Nove facções, sua gente, rancores, recompensas e paz.'),
     'bosses': ('Every boss: where, when, how to win and what it drops.', 'Cada chefe: onde, quando, como vencer e o que solta.'),
-    'bestiary_ow': ('Creatures that stalk the Overworld.', 'Criaturas que rondam o Mundo Superior.'),
+    'bestiary_ow': ('Creatures that stalk the Overworld.', 'Criaturas que rondam a Superfície.'),
     'bestiary_limiar': ('Spirits that live only in the Threshold.', 'Espíritos que vivem apenas no Limiar.'),
     'bestiary_gehena': ('The native horrors of Gehena.', 'Os horrores nativos de Gehena.'),
     'building': ('Furniture, lamps, stained glass and coffins.', 'Móveis, lâmpadas, vitrais e caixões.'),
@@ -149,7 +149,7 @@ BL_TEXT = {
         'A feiticeira de sangue. +20 de capacidade de Sangue, toda arte custa 3 a menos e a visão noturna nunca some. Dardo de Sangue lança um projétil de 9 de dano que devolve 3 de vida a você, e um conjunto completo restaura 2 de Sangue a cada arte. A arma é a Hemomancer Staff.')],
     'draugr': [(
         'The living wall. +4 armor, +20% knockback resistance and half sun damage, at the price of being 5% slower. Grave Cleave drives a shockwave 8 blocks ahead for 8 damage and throws foes into the air. A full set adds more armor with every tier. The weapon is the Grave Greatsword.',
-        'A muralha viva. +4 de armadura, +20% de resistência a repulsão e metade do dano do sol, ao custo de ser 5% mais lento. Corte Sepulcral lança uma onda de choque 8 blocos à frente com 8 de dano e arremessa os inimigos ao ar. Um conjunto completo soma mais armadura a cada nível. A arma é a Grave Greatsword.')],
+        'A muralha viva. +4 de armadura, +20% de resistência à repulsão e metade do dano do sol, ao custo de ser 5% mais lento. Corte Sepulcral lança uma onda de choque 8 blocos à frente com 8 de dano e arremessa os inimigos ao ar. Um conjunto completo soma mais armadura a cada nível. A arma é a Grave Greatsword.')],
     'frost': [(
         'The warrior wolf. Every hit slows the target and freezing cannot hurt you. Lunge dashes you forward and your next hit within 3 seconds deals 6 more. A full set adds damage while you are wounded. The weapon is the Moonclaw.',
         'O lobo guerreiro. Cada golpe retarda o alvo e o congelamento não o fere. Investida lança você para a frente e seu próximo golpe em até 3 segundos causa 6 a mais. Um conjunto completo soma dano enquanto você está ferido. A arma é a Moonclaw.')],
@@ -176,5 +176,5 @@ BL_TEXT = {
         'O assassino. Golpes pelas costas causam 50% a mais e você é 5% mais rápido. Passo Sombrio coloca você atrás da criatura que você olha, e seu próximo golpe em até 3 segundos causa o dobro. Um conjunto completo faz as facadas nas costas baterem mais forte. A arma é o par Twin Kukris.')],
     'bjorn': [(
         'The Jarl of the hold, the only werewolf line with a bear form. +3 hearts, 25% knockback resistance, and you mend while nobody has struck you for 8 seconds; hits above 80% health land 2 harder. Shieldwall plants your feet: less damage for 5 seconds, a ward of 4 hearts and everything within 5 blocks hurled back. The weapon is the Skullsplitter Greataxe.',
-        'O Jarl da fortaleza, a única linhagem de lobisomem com forma de urso. +3 corações, 25% de resistência a repulsão, e você se recupera enquanto ninguém o atinge por 8 segundos; golpes acima de 80% da vida causam 2 a mais. Muralha de Escudos finca seus pés: menos dano por 5 segundos, uma proteção de 4 corações e tudo em 5 blocos é arremessado para trás. A arma é a Skullsplitter Greataxe.')],
+        'O Jarl da fortaleza, a única linhagem de lobisomem com forma de urso. +3 corações, 25% de resistência à repulsão, e você se recupera enquanto ninguém o atinge por 8 segundos; golpes acima de 80% da vida causam 2 a mais. Muralha de Escudos finca seus pés: menos dano por 5 segundos, uma proteção de 4 corações e tudo em 5 blocos é arremessado para trás. A arma é a Skullsplitter Greataxe.')],
 }

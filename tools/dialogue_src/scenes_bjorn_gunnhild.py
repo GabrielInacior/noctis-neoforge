@@ -151,7 +151,7 @@ SCENES.append(S('gunnhild_teach', 'gunnhild', {
         o("Another night.", "Outra noite.", 'out'),
     ]),
     'houses': n("Hear it as it was sung: five houses share the blood-land. Court of Thorns, rose-rotten, holds the thorn woods and the red sea; the Pale Dynasty, mirror-misers, hold the ivory wastes; the Cinder Pact holds ember fen and black spire. Those three drink. The Ashen Pack runs on the glacier with fang and hunger, and the Penitent Order kneels in the salt with silver, and neither of those two has a king.",
-                "Ouça como foi cantado: cinco casas dividem a terra de sangue. A Corte dos Espinhos, podre de rosas, tem os espinheiros e o mar vermelho; a Dinastia Pálida, avara de espelhos, tem os ermos de marfim; o Pacto de Cinzas tem o brejo ardente e os pináculos negros. Essas três bebem. A Matilha Cinzenta corre na geleira com presa e fome, a Ordem Penitente se ajoelha no sal com prata, e nenhuma dessas duas tem rei.", [
+                "Ouça como foi cantado: cinco casas dividem a terra de sangue. A Corte dos Espinhos, podre de rosas, tem os espinheiros e o mar vermelho; a Dinastia Pálida, avara de espelhos, tem os Ermos de Marfim; o Pacto de Cinzas tem o Brejo Ardente e os pináculos negros. Essas três bebem. A Matilha Cinzenta corre na geleira com presa e fome, a Ordem Penitente se ajoelha no sal com prata, e nenhuma dessas duas tem rei.", [
         o("Tell me of the three kings.", "Me fale dos três reis.", 'kings'),
         o("Something else.", "Outra coisa.", 'start'),
         o("That is enough.", "É o bastante.", 'out'),

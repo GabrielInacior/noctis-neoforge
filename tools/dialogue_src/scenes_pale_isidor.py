@@ -169,7 +169,7 @@ SCENES.append(S('isidor_teach', 'isidor', {
         O(t("Nothing today.", "Nada por hoje."), 'bye', do=['esteem:pale:+1']),
     ]),
     'runes': N(t("A rune begins as a Blank Rune, which smiths and scholars sell and grave knights drop. Marry it to a reagent and the reagent decides the kind: flint or bone for Fang, a feather for Gale, blaze powder for Ember, an ender pearl for Umbra. The grain says choose the reagent before you choose the fight.",
-                 "Uma runa começa como Runa em Branco, que ferreiros e eruditos vendem e cavaleiros tumulares deixam cair. Case-a com um reagente e o reagente decide o tipo: sílex ou osso para Fang, uma pena para Gale, pó de blaze para Ember, pérola do Ender para Umbra. O veio diz para escolher o reagente antes de escolher a briga."), [
+                 "Uma runa começa como Runa em Branco, que ferreiros e eruditos vendem e cavaleiros tumulares deixam cair. Case-a com um reagente e o reagente decide o tipo: sílex ou osso para Fang, uma pena para Gale, pó de blaze para Ember, pérola de Ender para Umbra. O veio diz para escolher o reagente antes de escolher a briga."), [
         O(t("And how does it get into the steel?", "E como ela entra no aço?"), 'sockets'),
         O(t("Can a poor rune become a good one?", "Uma runa ruim pode virar uma boa?"), 'quality'),
         O(t("Back to the other questions.", "Voltar às outras perguntas."), 'start'),
@@ -200,7 +200,7 @@ SCENES.append(S('isidor_teach', 'isidor', {
         O(t("Back to the other questions.", "Voltar às outras perguntas."), 'start'),
     ]),
     'templates': N(t("The Pact template you can make cold: seven of your pact stone, a diamond, cobbled deepslate. Ascendant ones come off Elders and Overworld Sovereigns, Exalted off Nyx and the kings of Gehena or out of our chests, Eternal off the Seraph. Find one and it copies like a netherite template, so only the first is ever a tragedy.",
-                     "O molde de Pacto você faz a frio: sete da pedra do seu pacto, um diamante, ardósia lapidada. Os de Ascendente vêm dos Anciãos e dos Soberanos do Mundo Superior, os de Exaltado de Nyx, dos reis de Gehena ou dos nossos baús, os de Eterno do Serafim. Ache um e ele se copia como um molde de netherite, então só o primeiro chega a ser uma tragédia."), [
+                     "O molde de Pacto você faz a frio: sete da pedra do seu pacto, um diamante, ardósia lapidada. Os de Ascendente vêm dos Anciãos e dos Soberanos da Superfície, os de Exaltado de Nyx, dos reis de Gehena ou dos nossos baús, os de Eterno do Serafim. Ache um e ele se copia como um molde de netherite, então só o primeiro chega a ser uma tragédia."), [
         O(t("When can I wear what I have made?", "Quando posso vestir o que fiz?"), 'walls'),
         O(t("Back to the other questions.", "Voltar às outras perguntas."), 'start'),
     ]),

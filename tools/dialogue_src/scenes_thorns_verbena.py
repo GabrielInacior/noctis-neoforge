@@ -62,7 +62,7 @@ SCENES.append(S('verbena_1', 'verbena', {
 # ------------------------------------------------------------------ 2: the lotus and the girl
 SCENES.append(S('verbena_2', 'verbena', {
     'start': N(t("There is a flower on the Pale's mirror lakes that closes a skin the way a letter is sealed. I want one. I also want the name of the little thrall who has been selling my petals to the apothecaries, by the ounce, as mine.",
-                 "Há uma flor nos lagos-espelho dos Pálidos que fecha uma pele como se lacra uma carta. Quero uma. Quero também o nome da servinha que anda vendendo as minhas pétalas aos boticários, por onça, dizendo que são minhas."), [
+                 "Há uma flor nos Lagos-espelho dos Pálidos que fecha uma pele como se lacra uma carta. Quero uma. Quero também o nome da servinha que anda vendendo as minhas pétalas aos boticários, por onça, dizendo que são minhas."), [
         O(t("I will bring the flower. What happens to the thrall?", "Trago a flor. O que acontece com a serva?"), 'pruning'),
         O(t("I have a mirror lotus with me.", "Trouxe um lótus-espelho comigo."), 'handed', if_=['item:noctis:mirror_lotus*1'], show=True,
           why=t("[Item] you carry no mirror lotus", "[Item] você não traz um lótus-espelho"), do=['take:noctis:mirror_lotus*1', 'esteem:+5'], weight='major'),

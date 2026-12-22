@@ -62,7 +62,7 @@ T={
  'Signature attack':('Ataque marcante','Ataque insignia','Attaque signature','Signaturangriff','Attacco distintivo','Коронная атака','标志攻击','代表攻撃'),
  'Smithing table':('Mesa de ferraria','Mesa de herrería','Table de forgeron','Schmiedetisch','Tavolo del fabbro','Кузнечный стол','锻造台','鍛冶台'),
  'Stonecutter':('Cortador de pedras','Cortapiedras','Tailleur de pierre','Steinsäge','Taglierocce','Камнерез','切石机','石切台'),
- 'The Overworld':('O Mundo Superior','El Mundo Superior','L\'Overworld','Die Oberwelt','L\'Overworld','Верхний мир','主世界','オーバーワールド'),
+ 'The Overworld':('A Superfície','El Mundo Superior','L\'Overworld','Die Oberwelt','L\'Overworld','Верхний мир','主世界','オーバーワールド'),
  'The Threshold':('O Limiar','El Umbral','Le Seuil','Die Schwelle','La Soglia','Порог','界门','境界'),
  'This page unlocks at Blood Level %s. Keep hunting: the Guide opens a chapter when you are ready for it.':('Esta página abre no Nível de Sangue %s. Continue a caçar: o Guia abre um capítulo quando você estiver pronto para ele.','Esta página se abre en el nivel de sangre %s. Sigue cazando: la Guía abre un capítulo cuando estás listo para él.','Cette page s\'ouvre au niveau de sang %s. Continuez la chasse : le Guide ouvre un chapitre quand vous êtes prêt.','Diese Seite öffnet sich bei Blutstufe %s. Jage weiter: Der Leitfaden öffnet ein Kapitel, sobald du bereit bist.','Questa pagina si apre al Livello di Sangue %s. Continua a cacciare: la Guida apre un capitolo quando sei pronto.','Эта страница откроется на уровне крови %s. Продолжайте охоту: руководство открывает главу, когда вы готовы.','此页在血之等级 %s 解锁。继续狩猎吧：当你准备好时，指南会开启新的章节。','このページは血のレベル%sで解放されます。狩りを続けましょう。準備が整うと、ガイドが章を開きます。'),
  'Tip':('Dica','Consejo','Astuce','Tipp','Consiglio','Совет','提示','ヒント'),

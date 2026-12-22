@@ -50,7 +50,7 @@ SCENES.append(S('pell_1', 'pell', {
 
 SCENES.append(S('pell_2', 'pell', {
     'start': N(t("Feast day in the Obsidian Spires. The crowd goes quiet for the man with the torch, who wears a hood and walks to the pyre carefully, and under his breath he is counting.",
-                 "Dia de festa nos Pináculos de obsidiana. A multidão se cala para o homem da tocha, que usa capuz e caminha até a pira com cuidado, e vai contando baixinho."), [
+                 "Dia de festa nos Pináculos de Obsidiana. A multidão se cala para o homem da tocha, que usa capuz e caminha até a pira com cuidado, e vai contando baixinho."), [
         O(t("Wait for him at his stall afterwards.", "Esperar por ele na banca, depois."), 'after', do=['flag:pell_pyres_known', 'conscience:-1']),
         O(t("Say his name, now, in front of them.", "Dizer o nome dele, agora, na frente de todos."), 'named', do=['flag:pell_pyres_known', 'conscience:+2']),
         O(t("[Grave Step] Get to the man on the pyre first.", "[Passo Sepulcral] Chegar antes ao homem na pira."), 'victim', if_=['art:grave_step'], show=True,
@@ -82,7 +82,7 @@ SCENES.append(S('pell_2', 'pell', {
 
 SCENES.append(S('pell_3', 'pell', {
     'start': N(t("There is a caravan leaving for the Overworld on the new moon, salt and tallow, and they never weigh the tallow man. I could be the tallow man. I need someone to tell me it is allowed.",
-                 "Tem uma caravana saindo para o Mundo Superior na lua nova, sal e sebo, e ninguém nunca pesa o homem do sebo. Eu podia ser o homem do sebo. Preciso que alguém me diga que pode."), [
+                 "Tem uma caravana saindo para a Superfície na lua nova, sal e sebo, e ninguém nunca pesa o homem do sebo. Eu podia ser o homem do sebo. Preciso que alguém me diga que pode."), [
         O(t("It is allowed. Go.", "Pode. Vá."), 'go'),
         O(t("[New moon] It leaves tonight. I will walk you to it.", "[Lua nova] Ela sai hoje. Eu levo você até lá."), 'walk', if_=['moon:new'], show=True,
           why=t("[New moon] the caravan waits for a dark sky", "[Lua nova] a caravana espera um céu escuro"), do=['flag:pell_free', 'quest.complete:escort', 'rumour:cinder_pyres', 'esteem:cinder:-6', 'conscience:-3'], weight='major'),
@@ -105,12 +105,12 @@ SCENES.append(S('pell_3', 'pell', {
     'box': N(t("All of it, yes, take it, it was pyre wages anyway. Count it in the other room, would you? I do not want to hear a number.",
                "Tudo, sim, leve, era salário de pira mesmo. Conte na outra sala, por favor? Não quero ouvir número nenhum."), end=True),
     'last': N(t("For a week nothing can be burned in the Obsidian Spires, because there is nothing to burn it with. They never find a body. They do find, swept into a neat row on the steps outside, every wick from his stall.",
-                "Por uma semana não se queima nada nos Pináculos de obsidiana, porque não há com que queimar. Nunca acham um corpo. Acham, sim, postos em fileira nos degraus lá fora, todos os pavios da banca dele."), end=True, speaker='narrator'),
+                "Por uma semana não se queima nada nos Pináculos de Obsidiana, porque não há com que queimar. Nunca acham um corpo. Acham, sim, postos em fileira nos degraus lá fora, todos os pavios da banca dele."), end=True, speaker='narrator'),
 }, tags=['char:pell', 'faction:cinder', 'arc:3', 'kind:arc', 'needs:flag:seen_pell_2', 'needs:flag:pell_pyres_known']))
 
 SCENES.append(S('pell_4a', 'pell', {
     'start': N(t("A Cinder caravan camped off an Overworld road, and behind the last wagon a young man is selling candles by the piece. Good weight, honest wick, he is saying. Then he sees you and drops the lot.",
-                 "Uma caravana das Cinzas acampada à beira de uma estrada do Mundo Superior, e atrás da última carroça um rapaz vende velas por unidade. Bom peso, pavio honesto, ele vai dizendo. Então vê você e derruba tudo."), [
+                 "Uma caravana das Cinzas acampada à beira de uma estrada da Superfície, e atrás da última carroça um rapaz vende velas por unidade. Bom peso, pavio honesto, ele vai dizendo. Então vê você e derruba tudo."), [
         O(t("Help him pick them up.", "Ajudar a catar as velas."), 'pick', do=['conscience:-1']),
         O(t("How many, Pell?", "Quantas são, Pell?"), 'many'),
         O(t("[Esteem] Come and eat with me.", "[Estima] Venha comer comigo."), 'eat', if_=['esteem>=15'], show=True,

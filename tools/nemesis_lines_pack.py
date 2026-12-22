@@ -4,7 +4,7 @@ LINES = {
         ("I smelled you a mile off. Let us see what you are worth.", "Senti seu cheiro a uma milha. Vamos ver quanto você vale."),
         ("You walk loud for someone in my woods.", "Você anda alto para quem está em meus bosques."),
         ("Nose says mortal. Eyes say trouble. Both are right.", "O nariz diz mortal. Os olhos dizem encrenca. Ambos acertam."),
-        ("The pack has been talking about you, %1$s. None of it was kind.", "A alcateia anda falando de você, %1$s. Nada foi gentil."),
+        ("The pack has been talking about you, %1$s. None of it was kind.", "A matilha anda falando de você, %1$s. Nada foi gentil."),
         ("Stand where I can see you. I do not like surprises I cannot bite.", "Fique onde eu possa ver. Não gosto de surpresas que não posso morder."),
         ("You smell of fear and iron. Good. I like both.", "Você cheira a medo e ferro. Bom. Gosto dos dois."),
         ("This is our ground. The grass knows it. Do you?", "Este chão é nosso. A grama sabe. Você sabe?"),
@@ -18,7 +18,7 @@ LINES = {
     ],
     'catch': [
         ("The moon sees everything.", "A lua vê tudo."),
-        ("A pack is stronger than its strongest.", "Uma alcateia é mais forte que o mais forte dela."),
+        ("A pack is stronger than its strongest.", "Uma matilha é mais forte que o mais forte dela."),
         ("Snow keeps no secrets.", "A neve não guarda segredos."),
         ("Bite first, ask when it bleeds.", "Morda primeiro, pergunte quando sangrar."),
         ("Only the cold is honest.", "Só o frio é honesto."),
@@ -28,7 +28,7 @@ LINES = {
         ("Hunger teaches faster than a teacher.", "A fome ensina mais rápido que um mestre."),
         ("Run if you must. We like a chase.", "Corra se precisar. Gostamos de perseguição."),
         ("Teeth are the only law.", "Dentes são a única lei."),
-        ("The den is wherever the pack sleeps.", "A toca é onde a alcateia dorme."),
+        ("The den is wherever the pack sleeps.", "A toca é onde a matilha dorme."),
         ("A scar is a story that fights back.", "Uma cicatriz é uma história que revida."),
         ("Mind the wind. It tells on you.", "Cuidado com o vento. Ele entrega você."),
         ("No wolf dies alone. It only seems that way.", "Nenhum lobo morre sozinho. Só parece."),
@@ -59,7 +59,7 @@ LINES = {
         ("Running again, or have you found your legs for fighting?", "Fugindo de novo, ou achou as pernas para lutar?"),
         ("You ran %2$s. I followed to the river. You swim well.", "Você fugiu %2$s. Segui até o rio. Você nada bem."),
         ("The one who bolted. Do not worry. I am not angry. I am hungry.", "O que disparou. Não se preocupe. Não estou bravo. Estou com fome."),
-        ("The pack laughed at your tracks. They have not stopped.", "A alcateia riu das suas pegadas. Ainda não pararam."),
+        ("The pack laughed at your tracks. They have not stopped.", "A matilha riu das suas pegadas. Ainda não pararam."),
         ("You turned your back %2$s. It is still the most interesting part of you.", "Você virou as costas %2$s. Ainda é a parte mais interessante de você."),
         ("Back to finish it? Then stand, and do not turn.", "Voltou para terminar? Então fique, e não vire."),
     ],
@@ -70,7 +70,7 @@ LINES = {
     'again.SPARED': [
         ("You let me live once. I have thought about that every night since.", "Você me deixou viver uma vez. Pensei nisso todas as noites desde então."),
         ("Mercy. We do not have the word. I had to ask the old ones what it meant.", "Misericórdia. Não temos a palavra. Tive que perguntar aos velhos o que significava."),
-        ("I owe you a life, %1$s. The pack keeps that count.", "Devo uma vida a você, %1$s. A alcateia guarda essa conta."),
+        ("I owe you a life, %1$s. The pack keeps that count.", "Devo uma vida a você, %1$s. A matilha guarda essa conta."),
         ("%2$s you could have ended me. You did not. I have not slept easy.", "%2$s você podia ter me acabado. Não fez. Não durmo bem desde então."),
         ("The howl-stone knows what you did. It is thinking.", "A pedra do uivo sabe o que você fez. Está pensando."),
         ("A debt of teeth. We repay in the same coin. Which kind do you want?", "Uma dívida de dentes. Pagamos na mesma moeda. Que tipo você quer?"),
@@ -80,7 +80,7 @@ LINES = {
         ("You took my place at the fire, %1$s. I have been cold since.", "Você tomou meu lugar à fogueira, %1$s. Passei frio desde então."),
         ("A wolf with no rank is a wolf with nothing to lose.", "Um lobo sem posto é um lobo sem nada a perder."),
         ("%2$s you left me in the mud. I have been digging out ever since.", "%2$s você me deixou na lama. Venho me desenterrando desde então."),
-        ("The pack laughs at me now. I am going to make them stop.", "A alcateia ri de mim agora. Vou fazê-los parar."),
+        ("The pack laughs at me now. I am going to make them stop.", "A matilha ri de mim agora. Vou fazê-los parar."),
         ("You shamed me, %1$s. Shame is a thing wolves bite back.", "Você me envergonhou, %1$s. Vergonha é coisa que lobo morde de volta."),
     ],
     'again.YOU_KILLED_KIN': [
@@ -94,12 +94,12 @@ LINES = {
     'again.BETRAYED': [
         ("Oathbreaker. There is nothing left to say between us.", "Traidor de juramentos. Não resta nada a dizer entre nós."),
         ("You shared my fire, %1$s, and you lied at it. The wolf in me does not forget.", "Você dividiu minha fogueira, %1$s, e mentiu nela. O lobo em mim não esquece."),
-        ("A pack member who turns is worse than any hunter.", "Quem da alcateia vira as costas é pior que qualquer caçador."),
+        ("A pack member who turns is worse than any hunter.", "Quem da matilha vira as costas é pior que qualquer caçador."),
         ("Your word was a pelt with no animal in it.", "Sua palavra era uma pele sem bicho dentro."),
     ],
     'again.FAVOUR': [
         ("I owe you, and I hate owing. Walk carefully.", "Eu devo a você, e detesto dever. Ande com cuidado."),
-        ("A favour. The pack keeps count of those. Do not spend it all at once.", "Um favor. A alcateia guarda a conta. Não gaste tudo de uma vez."),
+        ("A favour. The pack keeps count of those. Do not spend it all at once.", "Um favor. A matilha guarda a conta. Não gaste tudo de uma vez."),
         ("You were kind to me %2$s. I am still deciding what to do about that.", "Você foi gentil comigo %2$s. Ainda decido o que fazer a respeito."),
         ("Whatever happens, I will remember the bread.", "Aconteça o que acontecer, vou lembrar do pão."),
     ],
@@ -119,7 +119,7 @@ LINES = {
         ("You swore to me by the stone. The stone heard.", "Você jurou a mim pela pedra. A pedra ouviu."),
         ("A broken oath is a limp that never heals.", "Um juramento quebrado é um mancar que nunca sara."),
         ("You said you would come. I waited in the snow.", "Você disse que viria. Esperei na neve."),
-        ("The pack does not make promises. You made one. And broke it.", "A alcateia não faz promessas. Você fez uma. E quebrou."),
+        ("The pack does not make promises. You made one. And broke it.", "A matilha não faz promessas. Você fez uma. E quebrou."),
     ],
     'again.USED_SILVER': [
         ("Silver. My shoulder still sings when the weather turns.", "Prata. Meu ombro ainda canta quando o tempo vira."),
@@ -139,7 +139,7 @@ LINES = {
     'again.DECLINED': [
         ("You would not meet me fair. I remember a coward's back.", "Você não me enfrentou limpo. Lembro das costas de um covarde."),
         ("A challenge refused is a bite not taken. I am still hungry.", "Desafio recusado é mordida não dada. Ainda estou com fome."),
-        ("You looked away when I called you out. The pack saw.", "Você desviou o olhar quando chamei. A alcateia viu."),
+        ("You looked away when I called you out. The pack saw.", "Você desviou o olhar quando chamei. A matilha viu."),
     ],
     'again.HONOURED': [
         ("You fought me fair. Wolves do not forget that.", "Você lutou comigo limpo. Lobos não esquecem isso."),
@@ -148,13 +148,13 @@ LINES = {
     ],
     'again.BRIBED': [
         ("You bought me once. Do not think the price stays the same.", "Você me comprou uma vez. Não pense que o preço continua igual."),
-        ("The pack eats well on your coin. I did not say thank you.", "A alcateia comeu bem com sua moeda. Eu não agradeci."),
+        ("The pack eats well on your coin. I did not say thank you.", "A matilha comeu bem com sua moeda. Eu não agradeci."),
         ("Hah. A purse. As if I would take it again.", "Hah. Uma bolsa. Como se eu fosse aceitar de novo."),
     ],
     'again.BLACKMAILED': [
         ("You hold my secret. Do not squeeze it too hard.", "Você segura meu segredo. Não aperte demais."),
         ("I will do it. But I will remember the weight of the leash.", "Eu farei. Mas vou lembrar o peso da coleira."),
-        ("The pack does not like being owned. Neither do I.", "A alcateia não gosta de ter dono. Eu também não."),
+        ("The pack does not like being owned. Neither do I.", "A matilha não gosta de ter dono. Eu também não."),
     ],
     'bark.hurt_low': [
         ("You are leaking, %1$s. The pups will find you easily.", "Você está vazando, %1$s. Os filhotes acharão você fácil."),
@@ -221,12 +221,12 @@ LINES = {
         ("You bleed me. Hah! Let us see how deep.", "Você me sangra. Hah! Vamos ver quão fundo."),
         ("The moon is watching. Do not shame me.", "A lua está olhando. Não me envergonhe."),
         ("I will not die in a wet field.", "Não vou morrer num campo molhado."),
-        ("Pack! Pack, to me!", "Alcateia! Alcateia, a mim!"),
+        ("Pack! Pack, to me!", "Matilha! Matilha, a mim!"),
     ],
     'bark.minions': [
         ("Howl, my cubs. Howl for the kill.", "Uivem, meus filhotes. Uivem pela matança."),
         ("Come, come. The prey is slow.", "Venham, venham. A presa é lenta."),
-        ("Pack! Close in!", "Alcateia! Fechem o cerco!"),
+        ("Pack! Close in!", "Matilha! Fechem o cerco!"),
     ],
     'bark.shield': [
         ("A wooden plate. I will eat it for breakfast.", "Um prato de madeira. Vou comer no café da manhã."),
@@ -246,7 +246,7 @@ LINES = {
     ],
     'gloat': [
         ("Down. Where you belong.", "Embaixo. Onde você pertence."),
-        ("Next time, bring a pack.", "Da próxima vez, traga uma alcateia."),
+        ("Next time, bring a pack.", "Da próxima vez, traga uma matilha."),
         ("The snow takes the rest.", "A neve leva o resto."),
         ("Good fight. Better meal.", "Boa luta. Melhor refeição."),
         ("The pups will hear of this tonight.", "Os filhotes ficarão sabendo esta noite."),
@@ -257,13 +257,13 @@ LINES = {
     'respect': [
         ("That was a fight. A real one. Go.", "Isso foi uma luta. Uma de verdade. Vá."),
         ("You have a wolf in you, %1$s. I will not say it twice.", "Você tem um lobo dentro, %1$s. Não direi duas vezes."),
-        ("The pack saw it. We will speak of it.", "A alcateia viu. Falaremos disso."),
+        ("The pack saw it. We will speak of it.", "A matilha viu. Falaremos disso."),
         ("Well bitten. Come back when the scab falls.", "Bem mordido. Volte quando a casca cair."),
         ("I yield the ground. Tonight. Not forever.", "Cedo o chão. Esta noite. Não para sempre."),
     ],
     'last': [
         ("The moon... is... closing her eye.", "A lua... está... fechando o olho."),
-        ("Tell the pack I did not run.", "Diga à alcateia que não corri."),
+        ("Tell the pack I did not run.", "Diga à matilha que não corri."),
         ("It is cold. It is so cold.", "Está frio. Está tão frio."),
         ("My cubs... keep them from the silver.", "Meus filhotes... mantenham-nos longe da prata."),
         ("Howl for me. Once. That is all.", "Uive por mim. Uma vez. É tudo."),
@@ -273,7 +273,7 @@ LINES = {
     ],
     'plea': [
         ("Wait. Wait! I can lead you to the den.", "Espere. Espere! Posso levar você à toca."),
-        ("Mercy, %1$s. The pack does not know the word, but I do.", "Misericórdia, %1$s. A alcateia não conhece a palavra, mas eu conheço."),
+        ("Mercy, %1$s. The pack does not know the word, but I do.", "Misericórdia, %1$s. A matilha não conhece a palavra, mas eu conheço."),
         ("I have cubs. Pups. Do not do this in front of them.", "Tenho filhotes. Não faça isto diante deles."),
         ("You won. The ground is yours. Take it.", "Você venceu. O chão é seu. Tome."),
         ("Do not make me beg. Please.", "Não me faça implorar. Por favor."),
@@ -294,19 +294,19 @@ LINES = {
     'surrender': [
         ("I am done. You have won this one.", "Chega. Você venceu esta."),
         ("Enough. Back off. I will walk.", "Basta. Recue. Eu vou andando."),
-        ("The pack calls off the hunt. For now.", "A alcateia encerra a caçada. Por ora."),
+        ("The pack calls off the hunt. For now.", "A matilha encerra a caçada. Por ora."),
     ],
     'betrayal': [
-        ("The pack comes first. Always. I am sorry, %1$s.", "A alcateia vem primeiro. Sempre. Sinto muito, %1$s."),
+        ("The pack comes first. Always. I am sorry, %1$s.", "A matilha vem primeiro. Sempre. Sinto muito, %1$s."),
         ("I had cubs to feed. You understand.", "Eu tinha filhotes a alimentar. Você entende."),
         ("You smelled the trap. You came anyway. That is on you.", "Você sentiu cheiro da armadilha. Veio mesmo assim. Culpa sua."),
-        ("A wolf does not have friends. It has the pack.", "Lobo não tem amigos. Tem alcateia."),
+        ("A wolf does not have friends. It has the pack.", "Lobo não tem amigos. Tem matilha."),
         ("Blood is thicker than a promise.", "Sangue é mais grosso que promessa."),
         ("I liked you. That was never going to be enough.", "Gostei de você. Isso nunca ia bastar."),
     ],
     'challenge': [
-        ("Fight me fair, %1$s. No tricks, no pack. Teeth only.", "Lute comigo limpo, %1$s. Sem truques, sem alcateia. Só dentes."),
-        ("I call you out. Before the stone. Before the pack. Say yes.", "Eu chamo você. Diante da pedra. Diante da alcateia. Diga sim."),
+        ("Fight me fair, %1$s. No tricks, no pack. Teeth only.", "Lute comigo limpo, %1$s. Sem truques, sem matilha. Só dentes."),
+        ("I call you out. Before the stone. Before the pack. Say yes.", "Eu chamo você. Diante da pedra. Diante da matilha. Diga sim."),
         ("One against one. The loser leaves the ground.", "Um contra um. O perdedor deixa o chão."),
         ("Whatever you carry, I carry %6$s. Come.", "Seja lá o que você carregue, eu carrego %6$s. Venha."),
         ("If you are what they say, you will not run.", "Se você é o que dizem, não vai correr."),
@@ -333,7 +333,7 @@ LINES = {
         ("A wolf hunts the weakness, not the strength.", "Lobo caça a fraqueza, não a força."),
     ],
     'exec': [
-        ("This one broke the law of the pack. You will see the price.", "Este quebrou a lei da alcateia. Você vai ver o preço."),
+        ("This one broke the law of the pack. You will see the price.", "Este quebrou a lei da matilha. Você vai ver o preço."),
         ("A stranger must witness. That is the old way.", "Um forasteiro deve testemunhar. É o jeito antigo."),
         ("Throat or exile. The stranger decides.", "Garganta ou exílio. O forasteiro decide."),
         ("We do not kill our own lightly. Watch closely.", "Não matamos os nossos de leve. Observe bem."),

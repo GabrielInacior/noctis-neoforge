@@ -18,7 +18,7 @@ check: pact oath seal trial stage2 elder sovereigns stage3 vharn nyx gehena king
 # The six stages ¦ Os seis estágios
 - [[stage_1|Stage 1]]: the first night. ¦ [[stage_1|Estágio 1]]: a primeira noite.
 - [[stage_2|Stage 2]]: first oath and first rites. ¦ [[stage_2|Estágio 2]]: primeiro juramento e primeiros ritos.
-- [[stage_3|Stage 3]]: mid Overworld gear and the Nether. ¦ [[stage_3|Estágio 3]]: equipamento do Mundo Superior e o Nether.
+- [[stage_3|Stage 3]]: mid Overworld gear and the Nether. ¦ [[stage_3|Estágio 3]]: equipamento da Superfície e o Nether.
 - [[stage_4|Stage 4]]: the End and elite gear. ¦ [[stage_4|Estágio 4]]: o End e o equipamento de elite.
 - [[stage_5|Stage 5]]: Gehena. ¦ [[stage_5|Estágio 5]]: Gehena.
 - [[stage_6|Stage 6]]: the endgame, kings and the Seraph. ¦ [[stage_6|Estágio 6]]: o fim de jogo, reis e o Serafim.
@@ -39,7 +39,7 @@ Every Blood Level gives two points for the [[web_overview|Blood Web]], and every
 # Dimension windows ¦ Janelas por dimensão
 Each dimension pays in full while you are inside its level window, then fades to a quarter, so the road keeps leading outward. ¦ Cada dimensão paga integralmente enquanto você está dentro da sua janela de níveis e depois cai para um quarto, então a estrada sempre leva para fora.
 T| Dimension ¦ Dimensão | Full pay until ¦ Pagamento total até | Fades to 25% at ¦ Cai a 25% em | Multiplier ¦ Multiplicador
-R| Overworld ¦ Mundo Superior | 18 | 40 | x1
+R| Overworld ¦ Superfície | 18 | 40 | x1
 R| Nether | 25 | 60 | x1.5
 R| End | 40 | 75 | x2
 R| Gehena | flat ¦ fixo | - | x0.4
@@ -68,21 +68,21 @@ Raiders, bounty hunters, named enemies and the horrors of the Overworld grow wit
 
 @page stage_1 | cat=progress | icon=initiate_vesper_helmet | see=first_night,first_relic,ores_overworld
 title: Stage 1: The First Night ¦ Estágio 1: A primeira noite
-summary: Blood Level 1 and up. The Overworld, Initiate gear and the first relic. ¦ Nível de Sangue 1 em diante. O Mundo Superior, equipamento Iniciado e a primeira relíquia.
-K| Where ¦ Onde | Overworld, Threshold, Hall of Oaths ¦ Mundo Superior, Limiar, Salão dos Juramentos
+summary: Blood Level 1 and up. The Overworld, Initiate gear and the first relic. ¦ Nível de Sangue 1 em diante. A Superfície, equipamento Iniciado e a primeira relíquia.
+K| Where ¦ Onde | Overworld, Threshold, Hall of Oaths ¦ Superfície, Limiar, Salão dos Juramentos
 K| Gear ¦ Equipamento | Initiate (Blood Level 1) ¦ Iniciado (Nível de Sangue 1)
 K| Gate ¦ Porta | None: the first relic and the first night ¦ Nenhuma: a primeira relíquia e a primeira noite
 # Goals ¦ Objetivos
 - Bind a pact, swear an oath and learn the controls: [[first_night|Your first night]]. ¦ Firme um pacto, faça um juramento e aprenda os controles: [[first_night|Sua primeira noite]].
-- Mine Bloodstone, Moonsteel or Sunstone, and smelt Silver: [[ores_overworld|Overworld ores]]. ¦ Minere Pedra de Sangue, Aço-lunar ou Pedra-solar, e funda Prata: [[ores_overworld|Minérios do Mundo Superior]].
-- Craft Initiate gear (an iron piece, your pact mineral and a bloodline reagent). Details in [[gear_ladder|the gear ladder]]. ¦ Fabrique equipamento Iniciado (uma peça de ferro, o mineral do seu pacto e um reagente da linhagem). Detalhes em [[gear_ladder|a escada de equipamento]].
+- Mine Bloodstone, Moonsteel or Sunstone, and smelt Silver: [[ores_overworld|Overworld ores]]. ¦ Minere Pedra de Sangue, Aço-lunar ou Pedra-solar, e funda Prata: [[ores_overworld|Minérios da Superfície]].
+- Craft Initiate gear (an iron piece, your pact mineral and a bloodline reagent). Details in [[gear_ladder|the gear ladder]]. ¦ Fabrique equipamento Iniciado (uma peça de ferro, o mineral do seu pacto e um reagente da linhagem). Detalhes na [[gear_ladder|escada de equipamento]].
 - Hunt for Blood Vials (20% per monster kill) and bring a Blood Press online: [[estate|The Estate]]. ¦ Cace Frascos de Sangue (20% por monstro morto) e ligue uma Prensa de Sangue: [[estate|A Propriedade]].
 - At Blood Level 2 take a Seal ([[seals|Seals]]) and craft the [[threshold_mirror|Threshold Mirror]]. ¦ No Nível de Sangue 2 obtenha um Selo ([[seals|Selos]]) e fabrique o [[threshold_mirror|Espelho do Limiar]].
 
 @page stage_2 | cat=progress | icon=pact_upgrade_template | see=trials,gear_ladder,seals
 title: Stage 2: Oath, Seal and Trials ¦ Estágio 2: Juramento, Selo e Provações
 summary: Blood Levels 2 to 17. Trials, Adept gear and the awakening of Stage II. ¦ Níveis de Sangue 2 a 17. Provações, equipamento Adepto e o despertar do Estágio II.
-K| Where ¦ Onde | Overworld, Threshold ¦ Mundo Superior, Limiar
+K| Where ¦ Onde | Overworld, Threshold ¦ Superfície, Limiar
 K| Gear ¦ Equipamento | Adept (wall at Blood Level 6) ¦ Adepto (limite no Nível de Sangue 6)
 K| Gates ¦ Portas | Level 2 altar and Seal; level 6 Trials; level 8 Stage II ¦ Nível 2 altar e Selo; nível 6 Provações; nível 8 Estágio II
 # Goals ¦ Objetivos
@@ -95,14 +95,14 @@ check: seal trial stage2 rune alchemy
 @page stage_3 | cat=progress | icon=ascendant_upgrade_template | see=elders,sovereigns,nether_end
 title: Stage 3: Elders, Sovereigns and the Nether ¦ Estágio 3: Anciãos, Soberanos e o Nether
 summary: Blood Levels 18 to 39. Ascendant gear, the three elders and the Sovereigns of the Threshold. ¦ Níveis de Sangue 18 a 39. Equipamento Ascendente, os três anciãos e os Soberanos do Limiar.
-K| Where ¦ Onde | Overworld, Nether ¦ Mundo Superior, Nether
+K| Where ¦ Onde | Overworld, Nether ¦ Superfície, Nether
 K| Gear ¦ Equipamento | Ascendant (wall at Blood Level 18) ¦ Ascendente (limite no Nível de Sangue 18)
 K| Gates ¦ Portas | Level 18 Elders; level 28 Sovereigns and Stage III ¦ Nível 18 Anciãos; nível 28 Soberanos e Estágio III
 # Goals ¦ Objetivos
 - Challenge the elders ([[elders|Elders]]) for Elder Hearts, permanent extra hearts (up to three). ¦ Desafie os anciãos ([[elders|Anciãos]]) por Corações de Ancião, corações extras permanentes (até três).
 - Defeat the three [[sovereigns|Sovereigns of the Threshold]] to reach Stage III: capacity 140 and your form heals you. ¦ Derrote os três [[sovereigns|Soberanos do Limiar]] para alcançar o Estágio III: capacidade 140 e sua forma cura você.
 - Mine Cinnabar in the Nether for Vermilion Ingots, the material of Ascendant gear: [[ores_nether_gehena|Nether and Gehena ores]]. ¦ Minere Cinabre no Nether para obter Lingotes de Vermelhão, o material do equipamento Ascendente: [[ores_nether_gehena|Minérios do Nether e de Gehena]].
-- Use the Pilgrim Key in the Overworld at Blood Level 2 to begin the road: [[crimson_gate|The Crimson Gate]]. ¦ Use a Chave do Peregrino no Mundo Superior no Nível de Sangue 2 para começar a estrada: [[crimson_gate|O Portal Carmesim]].
+- Use the Pilgrim Key in the Overworld at Blood Level 2 to begin the road: [[crimson_gate|The Crimson Gate]]. ¦ Use a Chave do Peregrino na Superfície no Nível de Sangue 2 para começar a estrada: [[crimson_gate|O Portal Carmesim]].
 check: elder sovereigns stage3
 
 @page stage_4 | cat=progress | icon=exalted_upgrade_template | unlock=28 | see=vharn,nyx,crimson_gate
@@ -114,7 +114,7 @@ K| Gates ¦ Portas | Level 40 Vharn; level 50 Nyx ¦ Nível 40 Vharn; nível 50 
 # Goals ¦ Objetivos
 - Level 40: the Rite of Cinders in the Nether calls [[vharn|Vharn]]. His Cinder Heart attunes your Pilgrim Key. ¦ Nível 40: o Rito das Cinzas no Nether chama [[vharn|Vharn]]. O Coração de Cinzas dele sintoniza sua Chave do Peregrino.
 - Level 50: the Rite of the Void in the End calls [[nyx|Nyx]]. Her Void Eye completes the key and she drops the Exalted Template. ¦ Nível 50: o Rito do Vazio no End chama [[nyx|Nyx]]. O Olho do Vazio dela completa a chave e ela solta o Molde Exaltado.
-- Mine the Overworld, Nether and End more deeply: the End pays double Blood XP up to level 40. ¦ Explore mais fundo o Mundo Superior, o Nether e o End: o End paga o dobro de XP de Sangue até o nível 40.
+- Mine the Overworld, Nether and End more deeply: the End pays double Blood XP up to level 40. ¦ Explore mais fundo a Superfície, o Nether e o End: o End paga o dobro de XP de Sangue até o nível 40.
 check: vharn nyx
 
 @page stage_5 | cat=progress | icon=gehenite_ingot | unlock=40 | see=crimson_gate,gehena_world,ores_nether_gehena

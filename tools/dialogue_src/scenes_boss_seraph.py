@@ -48,7 +48,7 @@ SCENES.append(S('seraph_pre', 'seraph', {
         O(t("I plead nothing.", "Não alego nada."), 'fight', do=['conscience:-1']),
     ]),
     'witness': N(t("Second nocturn. They had bread in the oven and a cough they meant to see about, and the bread burned for an hour before anyone came. Thou art the only one living who is obliged to know that.",
-                   "Segundo noturno. Havia pão no forno e uma tosse de que pretendia cuidar, e o pão queimou por uma hora antes que alguém chegasse. És a única pessoa viva que tem a obrigação de saber disso."), [
+                   "Segundo noturno. Havia pão no forno e uma tosse de que pretendia cuidar, e o pão queimou por uma hora antes que alguém chegasse. Você é a única pessoa viva que tem a obrigação de saber disso."), [
         O(t("Then I know it. I will go on knowing it.", "Então sei. E vou continuar sabendo."), 'fight', do=['flag:seraph_confessed', 'conscience:-3'], weight='major'),
         O(t("I would do it again.", "Eu faria de novo."), 'fight', do=['conscience:+3', 'grudge:+5'], weight='major'),
     ]),

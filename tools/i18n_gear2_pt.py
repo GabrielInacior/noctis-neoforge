@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 PT = {
     '+0.5 damage; take 5%% less from monsters.': '+0,5 de dano; recebe 5%% menos de monstros.',
-    '+1 armor, +10%% knockback resistance.': '+1 de armadura, +10%% de resistência a empurrão.',
-    '+1 armor, +1 toughness.': '+1 de armadura, +1 de robustez.',
+    '+1 armor, +10%% knockback resistance.': '+1 de armadura, +10%% de resistência à repulsão.',
+    '+1 armor, +1 toughness.': '+1 de armadura, +1 de resistência da armadura.',
     '3%% chance to slip a blow; +4%% speed at night.': '3%% de chance de escapar de um golpe; +4%% de velocidade à noite.',
     'Take 6%% less from the undead; night vision in the dark.': 'Recebe 6%% menos dos mortos-vivos; visão noturna no escuro.',
     'Blessed': 'Abençoado', 'Bloodied': 'Sangrento', 'Keen': 'Afiado', 'Moonlit': 'Lunar', 'Silvered': 'Prateado', 'Sunlit': 'Solar', 'Searing': 'Abrasador',

@@ -135,7 +135,7 @@ def vine():
     return im
 
 
-BLOCKS = {'elderwood_log': ('Elderwood Log', 'Tronco de Madeira-Ancestral'), 'moon_fern': ('Moon Fern', 'Samambaia-da-Lua'), 'moon_vine': ('Moon Vine', 'Trepadeira-da-Lua')}
+BLOCKS = {'elderwood_log': ('Elderwood Log', 'Tronco de Madeira-ancestral'), 'moon_fern': ('Moon Fern', 'Samambaia-da-Lua'), 'moon_vine': ('Moon Vine', 'Trepadeira-da-Lua')}
 
 
 def build():

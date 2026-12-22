@@ -70,10 +70,10 @@ TITLE = {
     'vesper_manor/quiet': 'A Regra Silenciosa da Casa', 'vesper_manor/nursery': 'Uma Carta da Ama', 'vesper_manor/girl': 'O que a Menina Perguntou',
     'vharn_citadel/fire': 'Por que Guardei o Fogo', 'vharn_citadel/gate': 'Sobre o Portão', 'vharn_citadel/smith': 'A Queixa do Ferreiro',
     'vigil_chapel/vigil': 'O Livro da Vigília',
-    'werewolf_den/moot_law': 'A Lei do Moot', 'werewolf_den/lifting_song': 'A Canção do Erguer', 'werewolf_den/hanging_book': 'O Livro dos Pendurados', 'werewolf_den/pool_watch': 'O que o Poço Mostra',
+    'werewolf_den/moot_law': 'A Lei da Assembleia', 'werewolf_den/lifting_song': 'A Canção do Erguer', 'werewolf_den/hanging_book': 'O Livro dos Pendurados', 'werewolf_den/pool_watch': 'O que o Poço Mostra',
     'werewolf_den/the_taken': 'Os Tomados', 'werewolf_den/howl_count': 'A Contagem dos Uivos', 'werewolf_den/three_wars': 'As Três Guerras', 'werewolf_den/pup_chart': 'A Contagem dos Dentes',
     'werewolf_den/bedtime': 'A História de Cada Noite', 'werewolf_den/meat_tally': 'A Contagem da Carne', 'werewolf_den/last_answers': 'As Últimas Respostas do Poço',
     'werewolf_den/offerings': 'O que Deixamos', 'werewolf_den/kin_ledger': 'O que os Parentes Pedem', 'werewolf_den/vault_ledger': 'O Monte',
     'winter_lodge/rule': 'A Regra do Abrigo',
-    'winter_moot/moot': 'Regras do Moot',
+    'winter_moot/moot': 'Regras da Assembleia',
 }

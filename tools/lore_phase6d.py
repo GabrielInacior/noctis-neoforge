@@ -58,7 +58,7 @@ The rota is full. It was always full. | A escala está cheia. Sempre esteve.
 Vials by the pound. Ingots by the pair. | Frascos por libra. Lingotes por par.
 Ledger of the tithe: the sum is not the point. | Livro do dízimo: a soma não é o ponto.
 The Prioress reads aloud on Sundays. | A Priora lê em voz alta aos domingos.
-Letters from the Overworld go unanswered. | Cartas do Mundo Superior ficam sem resposta.
+Letters from the Overworld go unanswered. | Cartas da Superfície ficam sem resposta.
 Do not leave the Abbey by the road. | Não deixe a Abadia pela estrada.
 The Nether is loud. The Abbey is not. | O Nether é barulhento. A Abadia não.
 Keep the door. Someone may need it. | Guarde a porta. Alguém pode precisar.
