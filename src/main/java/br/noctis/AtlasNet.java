@@ -39,7 +39,11 @@ final class AtlasNet {
    * A live quest: its group ({@link Atlas.Group} ordinal), its title, what to do now and whether it is ready to hand in, so the Journal and the side
    * panel of the map can list them without opening the Journal.
    */
-  record Info(String id, int group, Component title, Component sub, boolean ready) {
+  record Info(String id, int group, Component title, Component sub, boolean ready, java.util.Map<String, Component> slots) {
+    Info(String id, int group, Component title, Component sub, boolean ready) {
+      this(id, group, title, sub, ready, java.util.Map.of());
+    }
+
     Info(String id, int group) {
       this(id, group, Component.empty(), Component.empty(), false);
     }
@@ -65,6 +69,7 @@ final class AtlasNet {
         text(b, q.title());
         text(b, q.sub());
         b.writeBoolean(q.ready());
+        DialogueNet.slots(b, q.slots());
       }
       b.writeUtf(s.tracked, 40);
       b.writeVarInt(s.points.size());
@@ -92,7 +97,7 @@ final class AtlasNet {
       for (int i = 0; i < fn; i++) follows.add(b.readUtf(40));
       int qn = Math.min(QUESTS, b.readVarInt());
       var quests = new ArrayList<Info>();
-      for (int i = 0; i < qn; i++) quests.add(new Info(b.readUtf(40), b.readByte(), text(b), text(b), b.readBoolean()));
+      for (int i = 0; i < qn; i++) quests.add(new Info(b.readUtf(40), b.readByte(), text(b), text(b), b.readBoolean(), DialogueNet.slots(b)));
       String tracked = b.readUtf(40);
       int n = Math.min(MAX, b.readVarInt());
       var points = new ArrayList<Point>();

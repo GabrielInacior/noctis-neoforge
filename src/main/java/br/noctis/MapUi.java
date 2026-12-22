@@ -76,11 +76,6 @@ final class MapUi {
     UiKit.scrollbar(g, skin(), x, y, h, scroll, max, view);
   }
 
-  /** A line of text cut to a width with an ellipsis, so a long name or a long translation never runs into its neighbour. */
-  static String fit(Font font, String s, int w) {
-    return UiKit.fit(font, s, w);
-  }
-
   /** A distance for a label: "93 m", "1.2 km". */
   static String distance(double blocks) {
     if (blocks < 1000) return Math.round(blocks) + " m";

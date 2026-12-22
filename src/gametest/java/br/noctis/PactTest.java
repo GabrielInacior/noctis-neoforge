@@ -348,11 +348,23 @@ public final class PactTest {
     test.assertTrue(Noctis.formScale(2, Bloodline.BJORN, 3) > Noctis.formScale(2, Bloodline.BLOODMAW, 3), "The great bear is bigger than any wolf");
   }
 
+  /** The menu gate (docs/UI.md, menu flow): a mortal or a player with no bloodline reaches no locked screen by any way in. */
+  private static void menus() {
+    for (int screen = 0; screen < 4; screen++)
+      for (int path = 0; path < 4; path++)
+        for (int line = -1; line < 2; line++) {
+          boolean want = screen == Menus.PACT || path > 0 && line >= 0;
+          if (Menus.allowed(screen, path, line) != want) throw new IllegalStateException("menu gate: screen " + screen + " path " + path + " line " + line);
+        }
+    if (Menus.allowed(Menus.WEB, 0, -1) || Menus.allowed(Menus.PATH, 1, -1) || !Menus.allowed(Menus.PACT, 0, -1)) throw new IllegalStateException("menu gate");
+  }
+
   static void run(GameTestHelper test) {
     if (System.getProperty("noctis.perf") != null) { // the cost harness runs alone (PerfTest)
       test.succeed();
       return;
     }
+    menus();
     if (System.getProperty("noctis.simonly") != null) {
       BrainSimTest.run(test);
       test.succeed();

@@ -1,5 +1,25 @@
 # Changelog
 
+## Fewer keys, one gate for menus (22/12/2026, branch wt/ui3)
+
+Status: implemented, gate covered by the GameTest, captured in the preview client; **not used by a person in play**.
+
+- **Six default keys** (K pact hub, M world hub, R cast, Z wheel, V form, G scroll). The rest are unbound but bindable. Existing `options.txt` files keep their old bindings until reset in Controls.
+- **Removed** the Web's S, B, N and the map's Q, G, W, L, P, T, R, F, H shortcuts (each has a button; F1 still lists the keys). Shift+H is gone; the hints bar is a map option.
+- **Pact Menu** tabs are its own pages only; Web, Arts and Path are in the bar. **Map, Journal and Factions** share a tab strip.
+- **Gating** (`Menus.allowed`): locked screens are not drawn, cycled to, hotkeyed or offered in the inventory, which gains an Accessories button.
+- **The Guide belongs to its book** (owner decision): no key, tab, cycle step or button opens it, and it has no menu bar. A lost Noctis Atlas is crafted from a book and black dye (recipe unlocks on picking up black dye).
+- Messages, JEI and guide text print the bound key instead of a letter.
+
+## Interface, second pass: nothing cut, the HUD in the kit, portraits (22/12/2026, branch wt/ui3)
+
+Status: implemented and captured in the preview client; **not used by a person in play**.
+
+- **No cut text.** Ellipses removed: text wraps, cards grow, panes scroll or go to one column (Path, glyphs, feats, Journal, Guide, Clans, map lists); where a single line must fit it is scaled, never cut. Runeforge, Sanguine Anvil and Accessories windows are 232 px wide. Quest titles on the map fill their `{place}` marker (`AtlasNet.Info` now carries the slots; same jar on both sides).
+- **HUD.** Compass, map frame, hotbar art plate (old `plate_*.png` and `tools/hud.py` removed), Nemesis plate and tracker use the kit. The mod's standing boons (no particles, ambient or renewed within 30 s) no longer draw effect squares on the HUD or inventory. Above 20 health the hearts stay one row (client option `compactHealth`, on by default). Titles wider than the screen are scaled to fit.
+- **Blood Web and Art Library.** Node frames, seals and links redrawn by `tools/ui_kit.py`; empty art slots use the kit; the build summary is a window with its own scroll.
+- **Portraits.** A speaker with no body shows a hand-composed bust (`tools/ui_portraits.py`, table in `Portraits.java`, hooded stranger as fallback); the empty diamond is gone. The confirmation box before a defining answer never leaves the screen.
+- **Also.** Composed empty states on Clans; higher contrast for muted and faint text; Pact Menu header rearranged; narrow Blood Web bar; pause-menu button no longer clipped in pt_br; map zoom buttons clear of the position line; "An ambusher" article.
 ## Bodies that match the words: Nemeses and named voices (22/12/2026, branch wt/looks)
 
 Design: [docs/NEMESIS.md](docs/NEMESIS.md) section 13. Status: implemented, GameTest green, captured in the preview client; **no person has played or fought them**.

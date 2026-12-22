@@ -5,11 +5,11 @@
    "src": "guide/blood_web",
    "w": 480,
    "h": 300,
-   "cap": "The Blood Web (`J`): the pact core in the middle and six spokes around it."
+   "cap": "The Blood Web: the pact core in the middle and six spokes around it."
   },
   {
    "t": "p",
-   "text": "Press `J` once you have sworn an oath. The Web is one map shared by all pacts, with the pact's own core in the middle. Every Blood Level gives two points, and every fifth level one more: spend them on nodes that touch what you already own. The Web opens from the centre outwards, ring by ring: the first rings are open at level 1, the middle rings open between levels 5 and 30, the outer rings between 35 and 55, and the six keystones at the rim wait for level 67."
+   "text": "Once you have sworn an oath, open the Blood Web tab of the Pact Menu (`key:book`). The Web is one map shared by all pacts, with the pact's own core in the middle. Every Blood Level gives two points, and every fifth level one more: spend them on nodes that touch what you already own. The Web opens from the centre outwards, ring by ring: the first rings are open at level 1, the middle rings open between levels 5 and 30, the outer rings between 35 and 55, and the six keystones at the rim wait for level 67."
   },
   {
    "t": "h",
@@ -18,11 +18,11 @@
   {
    "t": "ul",
    "items": [
-    "Drag to pan and scroll to zoom. `F` fits the whole web on screen; `R` centres the view. The small map in the corner shows the whole web: click or drag on it to jump.",
+    "Drag to pan and scroll to zoom. `key:web_fit` fits the whole web on screen; `key:web_recenter` centres the view. The small map in the corner shows the whole web: click or drag on it to jump.",
     "Hover a node to read its requirements and click it to take it. A node needs a Blood Level and a neighbour you already own, and costs one point.",
     "Art nodes need the Blood Level of the art they hold.",
     "The Web hides what you cannot reach yet: nodes far beyond your road, or far above your level, show only as dim shapes. Hover a lit node and the tooltip says exactly what blocks it: the level, a node to take first, or no points left.",
-    "`N` jumps to the next worthwhile node you can take now, `S` highlights the nodes that raise one stat, and `B` shows the totals of your build."
+    "The buttons at the top jump to the next worthwhile node you can take now, highlight the nodes that raise one stat, and show the totals of your build."
    ]
   },
   {

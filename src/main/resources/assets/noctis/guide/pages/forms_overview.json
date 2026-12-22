@@ -9,7 +9,7 @@
   },
   {
    "t": "p",
-   "text": "Every pact has an **innate form** that grows with your stage (Nightwing, Direwolf and Warden Plate), and bloodlines teach more: the ancient, primal and supreme forms. Learn a form in the Web, bind it in the Art Library and cast it with `V`. A form takes the form slot, so your five wheel slots stay free."
+   "text": "Every pact has an **innate form** that grows with your stage (Nightwing, Direwolf and Warden Plate), and bloodlines teach more: the ancient, primal and supreme forms. Learn a form in the Web, bind it in the Art Library and cast it with `key:form`. A form takes the form slot, so your five wheel slots stay free."
   },
   {
    "t": "ul",
@@ -17,7 +17,7 @@
     "The innate form costs 30 energy, lasts 12 seconds and recovers in 35 seconds. Talents can lower the cost to 20, extend it to 20 seconds or heal you when you transform.",
     "Stage II adds resistance while transformed; Stage III heals 1 HP every two seconds.",
     "The form grows with the stage: a small bat or wolf in Stage I, larger in Stage II and the full monster in Stage III.",
-    "Casting again, or pressing `V` while transformed, ends the form.",
+    "Casting again, or pressing `key:form` while transformed, ends the form.",
     "The HUD shows a counter while a form is on. [[mastery|Mastery]] lengthens it by half a level at a time until it never ends."
    ]
   },

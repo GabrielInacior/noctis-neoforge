@@ -367,7 +367,7 @@ final class MapScreen extends Screen {
     g.fillGradient(0, 0, width, height, 0xff231d17, 0xff120f0c);
   }
 
-  /** The aged paper frame and the soft shadow inside it: drawn after the relief, before the markers. */
+  /** The frame and the soft shadow inside it: drawn after the relief, before the markers. */
   private void frame(GuiGraphicsExtractor g) {
     int sh = Math.max(18, Math.min(width, height) / 12);
     g.fillGradient(0, 0, width, sh, 0xc0120d0a, 0x00120d0a);
@@ -378,20 +378,24 @@ final class MapScreen extends Screen {
       g.fill(i, sh, i + 2, height - sh, c);
       g.fill(width - i - 2, sh, width - i, height - sh, c);
     }
-    int paper = 0xffcdb98e, edge = 0xff7a6644, ink = 0xff3a2e1c;
-    int b = 4;
-    g.fill(0, 0, width, b, paper);
-    g.fill(0, height - b, width, height, paper);
-    g.fill(0, 0, b, height, paper);
-    g.fill(width - b, 0, width, height, paper);
-    g.fill(b, b, width - b, b + 1, edge);
-    g.fill(b, height - b - 1, width - b, height - b, edge);
-    g.fill(b, b, b + 1, height - b, edge);
-    g.fill(width - b - 1, b, width - b, height - b, edge);
-    g.fill(0, 0, width, 1, ink);
-    g.fill(0, height - 1, width, height, ink);
-    g.fill(0, 0, 1, height, ink);
-    g.fill(width - 1, 0, width, height, ink);
+    var s = MapUi.skin();
+    // the frame of the kit, quiet: outline, one brass rule, outline
+    rim(g, 0, s.outline());
+    rim(g, 1, s.dark());
+    rim(g, 2, s.metalDark());
+    rim(g, 3, s.outline());
+    for (int[] c : new int[][] {{1, 1}, {width - 6, 1}, {1, height - 6}, {width - 6, height - 6}}) {
+      g.fill(c[0], c[1], c[0] + 5, c[1] + 5, s.outline());
+      g.fill(c[0] + 1, c[1] + 1, c[0] + 4, c[1] + 4, s.metal());
+      g.fill(c[0] + 2, c[1] + 2, c[0] + 3, c[1] + 3, s.metalLight());
+    }
+  }
+
+  private void rim(GuiGraphicsExtractor g, int i, int c) {
+    g.fill(i, i, width - i, i + 1, c);
+    g.fill(i, height - i - 1, width - i, height - i, c);
+    g.fill(i, i, i + 1, height - i, c);
+    g.fill(width - i - 1, i, width - i, height - i, c);
   }
 
   /** Drifting bands of haze over the unknown: the fog layer. A few gradients, no texture. */
@@ -908,8 +912,7 @@ final class MapScreen extends Screen {
       boolean over = mx >= x && mx < x + tw[i] && my >= 6 && my < 24;
       boolean on = TABS[i] == dim;
       MapUi.button(g, x, 6, tw[i], 18, over, on);
-      String name = MapUi.fit(font, T.tr(Atlas.DIM_SHORT[TABS[i]]).getString(), tw[i] - 4);
-      g.centeredText(font, Component.literal(name), x + tw[i] / 2, 11, on || over ? 0xffffe5b4 : MUTED);
+      UiKit.caption(g, font, T.tr(Atlas.DIM_SHORT[TABS[i]]).getString(), x, 6, tw[i], 18, on || over ? 0xffffe5b4 : MUTED);
       if (TABS[i] == here) g.fill(x + tw[i] - 6, 8, x + tw[i] - 3, 11, 0xff9cdeb2);
       final int d = TABS[i];
       final int n = i + 1;
@@ -927,9 +930,16 @@ final class MapScreen extends Screen {
     boolean cogOver = mx >= 8 && mx < 28 && my >= 5 && my < 25;
     MapUi.button(g, 8, 5, 20, 20, cogOver, false);
     MapUi.glyphIn(g, MapUi.G_COG, 8, 5, 20, 20, cogOver ? INK : MUTED);
-    hits.add(new Hit(8, 5, 20, 20, this::options, null, TC.s("Options of the compass and the map (P)")));
+    hits.add(new Hit(8, 5, 20, 20, this::options, null, TC.s("Options of the compass and the map")));
+    int wx = 34, wy = height - 21;
+    UiKit.worldNav(g, font, NoctisClient.current == null ? 0 : NoctisClient.current.path(), 0, mx, my, wx, wy);
+    for (int i = 0, tx = wx; i < UiKit.WORLD.length; i++) {
+      int bw = font.width(TC.s(UiKit.WORLD[i])) + 10, target = i;
+      if (i > 0) hits.add(new Hit(tx, wy, bw, 15, () -> UiKit.goWorld(target), null, TC.s(UiKit.WORLD[i])));
+      tx += bw + 2;
+    }
     // ---- the rail of buttons on the left
-    String[] tips = {TC.s("Quests (Q)"), TC.s("Filters (G)"), TC.s("Waypoints (W)"), TC.s("Legend (L)")};
+    String[] tips = {TC.s("Quests"), TC.s("Filters"), TC.s("Waypoints"), TC.s("Legend")};
     int[] glyphs = {MapUi.G_SCROLL, MapUi.G_FILTER, MapUi.G_FLAG, MapUi.G_BOOK};
     int[] arts = {Atlas.A_QUESTS, Atlas.A_FILTER, Atlas.A_FLAG, Atlas.A_LEGEND};
     for (int i = 0; i < 4; i++) {
@@ -948,15 +958,15 @@ final class MapScreen extends Screen {
       hits.add(new Hit(8, y, 20, 20, () -> panel(p), null, tips[i]));
     }
     int ty = railY(4) + 6;
-    tool(g, mx, my, 8, ty, MapUi.G_LOCATE, false, TC.s("Centre on you (R)"), this::locate);
-    tool(g, mx, my, 8, ty + 23, flat ? MapUi.G_FLAT : MapUi.G_CUBE, flat, flat ? TC.s("Flat map: switch to the relief (F)") : TC.s("Relief: switch to the flat map (F)"), () -> flat(!flat));
-    tool(g, mx, my, 8, ty + 46, MapUi.G_ROSE, cam.pitch > 85 && !flat, TC.s("Top view (T)"), () -> {
+    tool(g, mx, my, 8, ty, MapUi.G_LOCATE, false, TC.s("Centre on you"), this::locate);
+    tool(g, mx, my, 8, ty + 23, flat ? MapUi.G_FLAT : MapUi.G_CUBE, flat, flat ? TC.s("Flat map: switch to the relief") : TC.s("Relief: switch to the flat map"), () -> flat(!flat));
+    tool(g, mx, my, 8, ty + 46, MapUi.G_ROSE, cam.pitch > 85 && !flat, TC.s("Top view"), () -> {
       if (flat) return;
       cam.pitch = cam.pitch > 80 ? 52 : 90;
       vPitch = 0;
       cam.touch();
     });
-    tool(g, mx, my, 8, ty + 69, MapUi.G_PIN, false, TC.s("Waypoint at your position (B)"), () -> AtlasClient.ask(AtlasNet.MarkAct.here("", 0, 0)));
+    tool(g, mx, my, 8, ty + 69, MapUi.G_PIN, false, TC.s("Waypoint at your position"), () -> AtlasClient.ask(AtlasNet.MarkAct.here("", 0, 0)));
     // ---- the side panel
     if (panelTab >= 0) panel(g, mx, my);
     // ---- the place under the mouse
@@ -1022,39 +1032,39 @@ final class MapScreen extends Screen {
     }
     String world = T.tr(Atlas.DIM_NAME[dim]).getString();
     int w = font.width(s);
-    int left = panelTab >= 0 ? px + pw + 8 : 34;
+    // the world tabs hold the bottom left corner
+    int left = Math.max(panelTab >= 0 ? px + pw + 8 : 34, 42 + UiKit.worldWidth(font));
     g.text(font, s, left, y, MUTED, true);
     g.text(font, world, left + w + (w > 0 ? 10 : 0), y, GOLD, true);
   }
 
   /** The keys, on a dim strip above the readout: the longest of three texts that fits beside the controls; the last, "H: all the keys", always fits (the full list is the help overlay). */
   private void hintLine(GuiGraphicsExtractor g) {
-    int left = panelTab >= 0 ? px + pw + 8 : 34;
+    // the world tabs hold the bottom left corner
+    int left = Math.max(panelTab >= 0 ? px + pw + 8 : 34, 42 + UiKit.worldWidth(font));
     int room = width - 136 - left;
-    String[] all = {TC.s("Drag: turn   Right-drag: move   Wheel: zoom   Click: waypoint   Right-click: menu   B: waypoint here   T: top   F: flat   H: all keys"), TC.s("Drag: turn   Wheel: zoom   Click: waypoint   H: all keys"), TC.s("H: all keys")};
+    String[] all = {TC.s("Drag: turn   Right-drag: move   Wheel: zoom   Click: waypoint   Right-click: menu   F1: all keys"), TC.s("Drag: turn   Wheel: zoom   Click: waypoint   F1: all keys"), TC.s("F1: all keys")};
     String hint = all[all.length - 1];
     for (var h : all)
       if (font.width(h) <= room) {
         hint = h;
         break;
       }
-    hint = MapUi.fit(font, hint, Math.max(40, room));
-    int w = font.width(hint);
+    int w = Math.min(font.width(hint), Math.max(40, room));
     g.fill(left - 3, height - 25, left + w + 3, height - 14, 0x80100a14);
-    g.text(font, hint, left, height - 23, MUTED, false);
-    hits.add(new Hit(left - 3, height - 25, w + 6, 11, () -> help = true, null, TC.s("Show all the keys (H)")));
+    UiKit.shrunk(g, font, hint, left, height - 23, w, MUTED);
+    hits.add(new Hit(left - 3, height - 25, w + 6, 11, () -> help = true, null, TC.s("Show all the keys (F1)")));
   }
 
   /** The list of every shortcut, one line each (wrapped when drawn). */
   private static String[] keyList() {
     return new String[] {
-      TC.s("Drag: turn and tilt the map"), TC.s("Right-drag or arrows: move the map"), TC.s("Wheel, + and -: zoom"), TC.s("Click the map: new waypoint"), TC.s("Right-click: menu"), TC.s("B: waypoint where you stand"),
-      TC.s("T: top view, F: flat map"), TC.s("R: centre on you, A and D: turn"), TC.s("1 to 5: choose the world"), TC.s("/: search, Esc: clear it"), TC.s("Q, G, W, L: the panels, Tab: hide the panel"), TC.s("P: options of the compass and the map"),
-      TC.s("H or F1: all the keys, Shift+H: show or hide the hints bar")
+      TC.s("Drag: turn and tilt the map"), TC.s("Right-drag or arrows: move the map"), TC.s("Wheel, + and -: zoom"), TC.s("Click the map: new waypoint"), TC.s("Right-click: menu"),
+      TC.s("A and D: turn"), TC.s("1 to 5: choose the world"), TC.s("/: search, Esc: clear it"), TC.s("Tab: show or hide the panel"), TC.s("F1: all the keys")
     };
   }
 
-  /** The overlay with every key: a glass panel over the map, closed by H, F1, Esc or a click. Scrolls with the wheel when the window is too small. */
+  /** The overlay with every key: a glass panel over the map, closed by F1, Esc or a click. Scrolls with the wheel when the window is too small. */
   private void helpOverlay(GuiGraphicsExtractor g) {
     g.fill(0, 0, width, height, 0x90000000);
     int w = Math.min(width - 24, 340);
@@ -1080,7 +1090,7 @@ final class MapScreen extends Screen {
 
   /** The zoom buttons and the scale ruler at the bottom right. */
   private void controls(GuiGraphicsExtractor g, int mx, int my) {
-    int bx = width - 10 - 20, by = height - 30;
+    int bx = width - 10 - 20, by = height - 38;
     tool(g, mx, my, bx, by, MapUi.G_PLUS, false, TC.s("Zoom in (+)"), () -> zoom(1));
     tool(g, mx, my, bx - 23, by, MapUi.G_DOWN, false, TC.s("Zoom out (-)"), () -> zoom(-1));
     // scale: a bar for a round number of blocks, about 80 px at the target
@@ -1148,7 +1158,7 @@ final class MapScreen extends Screen {
       boolean over = mx >= x && mx < x + w && my >= y && my < y + 16;
       g.fill(px + 6, bottom + 1, px + pw - 6, bottom + 2, 0xff4a3442);
       MapUi.button(g, x, y, w, 16, over, false);
-      g.centeredText(font, Component.literal(MapUi.fit(font, TC.s("Restore the defaults"), w - 8)), x + w / 2, y + 4, over ? INK : MUTED);
+      UiKit.caption(g, font, TC.s("Restore the defaults"), x, y, w, 16, over ? INK : MUTED);
       hits.add(new Hit(x, y, w, 16, () -> setBits(AtlasFilter.DEFAULT), null, ""));
     }
   }
@@ -1186,10 +1196,13 @@ final class MapScreen extends Screen {
           y += 13;
         }
         boolean followed = st.follows().contains(q.id());
-        if (inView(y, 26, top, bottom)) {
-          int vy = Math.max(y, top), vh = Math.min(24, bottom - vy);
+        var titles = font.split(q.title(), w - 62);
+        var subs = font.split(q.sub(), w - 16);
+        int rowH = 4 + 10 * (titles.size() + subs.size());
+        if (inView(y, rowH + 2, top, bottom)) {
+          int vy = Math.max(y, top), vh = Math.min(rowH, bottom - vy);
           boolean over = mx >= x - 2 && mx < x + w + 2 && my >= vy && my < vy + vh;
-          if (over) g.fill(x - 3, y - 1, x + w + 3, y + 25, 0x30ffffff);
+          if (over) g.fill(x - 3, y - 1, x + w + 3, y + rowH + 1, 0x30ffffff);
           boolean pinOver = over && mx < x + 13;
           MapUi.glyph(g, MapUi.G_PIN, x, y + 5, followed ? 0xffffd86a : pinOver ? INK : DIM);
           if (!followed) g.fill(x + 4, y + 9, x + 7, y + 12, 0xff140f18);
@@ -1198,9 +1211,16 @@ final class MapScreen extends Screen {
           if (mk != null && mk.dim() == here) dist = MapUi.distance(Math.hypot(mk.x() - mc.player.getX(), mk.z() - mc.player.getZ()));
           else if (mk != null) dist = T.tr(Atlas.DIM_SHORT[mk.dim()]).getString();
           int dw = font.width(dist);
-          marquee(g, q.title().getString(), x + 15, y + 1, w - 18 - (dw > 0 ? dw + 4 : 0), q.ready() ? 0xff9cdeb2 : followed ? INK : 0xffcbbfae, over, top, bottom);
           if (dw > 0) g.text(font, dist, x + w - dw, y + 1, MUTED, false);
-          marquee(g, q.sub().getString(), x + 15, y + 12, w - 16, mk == null ? DIM : MUTED, over, top, bottom);
+          int ty = y + 1;
+          for (var line : titles) {
+            g.text(font, line, x + 15, ty, q.ready() ? 0xff9cdeb2 : followed ? INK : 0xffcbbfae, false);
+            ty += 10;
+          }
+          for (var line : subs) {
+            g.text(font, line, x + 15, ty + 1, mk == null ? DIM : MUTED, false);
+            ty += 10;
+          }
           if (vh > 0) {
             final var qq = q;
             hits.add(new Hit(x - 2, vy, 15, vh, () -> AtlasClient.ask(new AtlasNet.Act(AtlasNet.Act.FOLLOW, qq.id(), 0, 0, 0)), null, followed ? TC.s("Stop following") : TC.s("Follow this quest")));
@@ -1214,31 +1234,10 @@ final class MapScreen extends Screen {
             }, () -> openQuestMenu(qq, mx, my), mk == null ? TC.s("This quest has no place on the map.") : TC.s("Click to centre the map on it, right-click for more")));
           }
         }
-        y += 27;
+        y += rowH + 3;
       }
     }
     return y - y0 + 4;
-  }
-
-  /**
-   * A line that does not fit is cut with an ellipsis; while the pointer is on its row it scrolls to the end and back instead, so the whole title can be read
-   * (a long quest title was cut for good before). Clipped to the panel view with a scissor of its own inside the panel's.
-   */
-  private void marquee(GuiGraphicsExtractor g, String text, int x, int y, int w, int color, boolean hovered, int top, int bottom) {
-    int tw = font.width(text);
-    if (tw <= w || !hovered) {
-      g.text(font, MapUi.fit(font, text, w), x, y, color, false);
-      return;
-    }
-    // pause at the start, walk to the end, pause, walk back
-    double span = tw - w, cycle = 2 * span + 2 * 600.0 / 20; // pixels of travel plus pauses (a pixel every 20 ms)
-    double t = (System.nanoTime() / 20_000_000L) % (long) Math.max(1, cycle);
-    double off = t < 30 ? 0 : t < 30 + span ? t - 30 : t < 60 + span ? span : Math.max(0, span - (t - 60 - span));
-    int y0 = Math.max(y - 1, top), y1 = Math.min(y + 10, bottom);
-    if (y1 <= y0) return;
-    g.enableScissor(x, y0, x + w, y1);
-    g.text(font, text, x - (int) off, y, color, false);
-    g.disableScissor();
   }
 
   private static int groupColor(Atlas.Group grp) {
@@ -1320,11 +1319,13 @@ final class MapScreen extends Screen {
   }
 
   private int row(GuiGraphicsExtractor g, int mx, int my, int x, int y, int w, int top, int bottom, int bit, String label, int icon, int tint) {
-    if (inView(y, 14, top, bottom)) {
+    var words = font.split(Component.literal(label), w - 16 - (icon >= 0 ? 12 : tint != 0 ? 8 : 0));
+    int rh = 4 + 10 * words.size();
+    if (inView(y, rh, top, bottom)) {
       boolean on = AtlasFilter.on(bits, bit);
-      int vy = Math.max(y, top), vh = Math.min(14, bottom - vy);
+      int vy = Math.max(y, top), vh = Math.min(rh, bottom - vy);
       boolean over = mx >= x - 2 && mx < x + w + 2 && my >= vy && my < vy + vh;
-      if (over) g.fill(x - 3, y - 1, x + w + 3, y + 13, 0x28ffffff);
+      if (over) g.fill(x - 3, y - 1, x + w + 3, y + rh - 1, 0x28ffffff);
       MapUi.box(g, x, y + 1, on, over);
       int tx = x + 14;
       if (icon >= 0) {
@@ -1334,10 +1335,10 @@ final class MapScreen extends Screen {
         g.fill(tx, y + 4, tx + 4, y + 8, on ? tint : MapUi.alpha(tint, 90));
         tx += 8;
       }
-      marquee(g, label, tx, y + 3, x + w - tx - 2, on ? INK : DIM, over, top, bottom);
+      for (int i = 0; i < words.size(); i++) g.text(font, words.get(i), tx, y + 3 + i * 10, on ? INK : DIM, false);
       if (vh > 0) hits.add(new Hit(x - 2, vy, w + 4, vh, () -> setBits(AtlasFilter.flip(bits, bit)), null, ""));
     }
-    return y + 15;
+    return y + rh + 1;
   }
 
   private int marksList(GuiGraphicsExtractor g, int mx, int my, int y, int top, int bottom) {
@@ -1349,14 +1350,14 @@ final class MapScreen extends Screen {
       boolean over = mx >= x && mx < x + w && my >= vy && my < vy + vh;
       MapUi.button(g, x, y, w, 16, over, false);
       MapUi.glyph(g, MapUi.G_PLUS, x + 3, y + 2, over ? GOLD : MUTED);
-      g.text(font, MapUi.fit(font, TC.s("New waypoint at the view centre"), w - 20), x + 17, y + 4, over ? INK : MUTED, false);
+      UiKit.shrunk(g, font, TC.s("New waypoint at the view centre"), x + 17, y + 4, w - 20, over ? INK : MUTED);
       hits.add(new Hit(x, vy, w, vh, () -> openEditor(0, dim, (int) cam.x, (int) groundAt((int) cam.x, (int) cam.z), (int) cam.z), null, ""));
     }
     y += 20;
     if (inView(y, 10, top, bottom)) g.text(font, TC.s("%s of %s waypoints", list.size(), Marks.CAP), x, y, DIM, false);
     y += 13;
     if (list.isEmpty()) {
-      for (var r : font.split(Component.literal(TC.s("Click the map to place a waypoint, or press B to mark where you stand.")), w)) {
+      for (var r : font.split(Component.literal(TC.s("Click the map to place a waypoint, or use the pin button to mark where you stand.")), w)) {
         if (inView(y, 10, top, bottom)) g.text(font, r, x, y, DIM, false);
         y += 10;
       }
@@ -1376,7 +1377,7 @@ final class MapScreen extends Screen {
         g.blit(RenderPipelines.GUI_TEXTURED, CompassHud.SMALL, x + 6, y + 5, m.cell() * CompassHud.CS, 0, CompassHud.CS, CompassHud.CS, CompassHud.SHEET_S, CompassHud.CS, tint);
         String dist = m.dim() == here ? MapUi.distance(Math.hypot(m.x() + .5 - pl.getX(), m.z() + .5 - pl.getZ())) : T.tr(Atlas.DIM_SHORT[m.dim()]).getString();
         int dw = font.width(dist);
-        g.text(font, MapUi.fit(font, label(m), w - 36), x + 19, y + 2, m.shown() ? INK : DIM, false);
+        UiKit.shrunk(g, font, label(m), x + 19, y + 2, w - 36, m.shown() ? INK : DIM);
         g.text(font, dist, x + 19, y + 11, DIM, false);
         MapUi.glyph(g, m.shown() ? MapUi.G_EYE : MapUi.G_EYE_OFF, eyeX, y + 4, eyeOver ? GOLD : m.shown() ? MUTED : DIM);
         if (vh > 0) {
@@ -1444,8 +1445,8 @@ final class MapScreen extends Screen {
     g.text(font, TC.s("Buttons"), x, y, 0xffb89878, false);
     y += 12;
     Object[][] tools = {
-      {MapUi.G_SCROLL, TC.s("Quests (Q)")}, {MapUi.G_FILTER, TC.s("Filters (G)")}, {MapUi.G_FLAG, TC.s("Waypoints (W)")}, {MapUi.G_BOOK, TC.s("Legend (L)")},
-      {MapUi.G_LOCATE, TC.s("Centre on you (R)")}, {MapUi.G_CUBE, TC.s("Relief or flat map (F)")}, {MapUi.G_ROSE, TC.s("Top view (T)")}, {MapUi.G_PIN, TC.s("Waypoint at your position (B)")}
+      {MapUi.G_SCROLL, TC.s("Quests")}, {MapUi.G_FILTER, TC.s("Filters")}, {MapUi.G_FLAG, TC.s("Waypoints")}, {MapUi.G_BOOK, TC.s("Legend")},
+      {MapUi.G_LOCATE, TC.s("Centre on you")}, {MapUi.G_CUBE, TC.s("Relief or flat map")}, {MapUi.G_ROSE, TC.s("Top view")}, {MapUi.G_PIN, TC.s("Waypoint at your position")}
     };
     for (var t : tools) {
       var lines = font.split(Component.literal((String) t[1]), w - 22);
@@ -1491,11 +1492,18 @@ final class MapScreen extends Screen {
     int w = 0;
     for (var l : lines) w = Math.max(w, font.width(l));
     w = Math.min(w, Math.max(120, width / 3));
-    int h = lines.length * 10 + 8;
+    var rows = new ArrayList<net.minecraft.util.FormattedCharSequence>();
+    var tone = new ArrayList<Integer>();
+    for (int i = 0; i < lines.length; i++)
+      for (var r : font.split(Component.literal(lines[i]), w)) {
+        rows.add(r);
+        tone.add(i == 0 ? 0xffffe5b4 : i == lines.length - 1 && lines.length > 1 ? DIM : MUTED);
+      }
+    int h = rows.size() * 10 + 8;
     int x = Math.min(width - w - 16, mx + 12), y = Math.min(height - h - 4, my + 12);
     if (y < 4) y = 4;
     MapUi.glass(g, x, y, w + 10, h, false);
-    for (int i = 0; i < lines.length; i++) g.text(font, MapUi.fit(font, lines[i], w), x + 5, y + 4 + i * 10, i == 0 ? 0xffffe5b4 : i == lines.length - 1 && lines.length > 1 ? DIM : MUTED, false);
+    for (int i = 0; i < rows.size(); i++) g.text(font, rows.get(i), x + 5, y + 4 + i * 10, tone.get(i), false);
   }
 
   private void toastLine(GuiGraphicsExtractor g) {
@@ -1527,7 +1535,7 @@ final class MapScreen extends Screen {
       boolean over = mx >= menuX + 2 && mx < menuX + menuW - 2 && my >= y && my < y + 15;
       if (over) g.fill(menuX + 2, y, menuX + menuW - 2, y + 15, 0x40ffffff);
       MapUi.glyph(g, it.glyph(), menuX + 5, y + 2, over ? GOLD : it.color());
-      g.text(font, MapUi.fit(font, it.label(), menuW - 28), menuX + 20, y + 4, over ? 0xffffe5b4 : INK, false);
+      UiKit.shrunk(g, font, it.label(), menuX + 20, y + 4, menuW - 28, over ? 0xffffe5b4 : INK);
       modal.add(new Hit(menuX + 2, y, menuW - 4, 15, it.run(), null, ""));
     }
   }
@@ -1659,7 +1667,7 @@ final class MapScreen extends Screen {
     }
     int by = y + h - 20;
     String pos = "X " + editX + "  Z " + editZ + "  - " + T.tr(Atlas.DIM_SHORT[editDim]).getString();
-    g.text(font, MapUi.fit(font, pos, w - 16), x + 8, y + h - 34, DIM, false);
+    UiKit.shrunk(g, font, pos, x + 8, y + h - 34, w - 16, DIM);
     int bw = (w - 16 - 8) / 3;
     String del = TC.s("Delete");
     String[] labels = {editId == 0 ? TC.s("Place") : TC.s("Save"), editId == 0 ? TC.s("Cancel") : del, editId == 0 ? "" : TC.s("Cancel")};
@@ -1668,7 +1676,7 @@ final class MapScreen extends Screen {
       int bx = x + 8 + i * (bw + 4);
       boolean over = mx >= bx && mx < bx + bw && my >= by && my < by + 16;
       MapUi.button(g, bx, by, bw, 16, over, i == 0);
-      g.centeredText(font, Component.literal(MapUi.fit(font, labels[i], bw - 6)), bx + bw / 2, by + 4, i == 0 ? GOLD : labels[i].equals(del) ? MapUi.RED : INK);
+      UiKit.caption(g, font, labels[i], bx, by, bw, 16, i == 0 ? GOLD : labels[i].equals(del) ? MapUi.RED : INK);
       final int k = i;
       modal.add(new Hit(bx, by, bw, 16, () -> {
         if (k == 0) saveEditor();
@@ -1855,7 +1863,7 @@ final class MapScreen extends Screen {
       return search.keyPressed(e);
     }
     if (help) {
-      if (k == 256 || k == 72 || k == 290 || AtlasMod.MAP.matches(e)) help = false;
+      if (k == 256 || k == 290 || AtlasMod.MAP.matches(e)) help = false;
       return true;
     }
     if (k == 256 || AtlasMod.MAP.matches(e)) {
@@ -1873,26 +1881,7 @@ final class MapScreen extends Screen {
     }
     float step = cam.dist * 0.04f;
     switch (k) {
-      case 84 -> { // T
-        if (!flat) {
-          cam.pitch = cam.pitch > 80 ? 52 : 90;
-          cam.touch();
-        }
-      }
-      case 70 -> flat(!flat); // F
-      case 82 -> locate(); // R
-      case 72 -> { // H: the help overlay, with Shift the hint line
-        if (e.hasShiftDown()) {
-          hints = !hints;
-          AtlasConfig.hints(hints);
-        } else help = true;
-      }
       case 290 -> help = true; // F1
-      case 80 -> options(); // P
-      case 81 -> panel(P_QUESTS); // Q
-      case 71 -> panel(P_FILTERS); // G
-      case 87 -> panel(P_MARKS); // W
-      case 76 -> panel(P_LEGEND); // L
       case 258 -> panelTab = panelTab >= 0 ? -1 : P_QUESTS; // Tab
       case 47 -> focus(search); // /
       case 265 -> cam.pan(0, step * 6);

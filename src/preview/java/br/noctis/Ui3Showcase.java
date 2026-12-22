@@ -29,6 +29,7 @@ final class Ui3Showcase {
   private static boolean built;
   private static int at, idle;
   private static String tag = "a";
+  private static int pact = 1;
   private static Set<String> only;
   private static Denizens.Denizen bellamy, lucan;
 
@@ -74,6 +75,19 @@ final class Ui3Showcase {
 
   private static void open(Minecraft mc, int wait, java.util.function.Supplier<net.minecraft.client.gui.screens.Screen> s) {
     after(wait, () -> mc.setScreen(s.get()));
+  }
+
+  private static DialogueNet.View story(String who, String slug, int confirm) {
+    var name = slug.equals("a") ? Component.literal(who) : Component.translatableWithFallback("noctis.story.name." + slug, who);
+    var options = java.util.List.of(
+        new DialogueNet.Opt(Component.literal("Light the lamp and keep the watch with me until the bell, whatever walks out of the dark."), Component.empty(), false, Component.empty(), 2),
+        new DialogueNet.Opt(Component.literal("Who taught you to do this?"), Component.empty(), false, Component.empty(), 0),
+        new DialogueNet.Opt(Component.literal("Not tonight."), Component.empty(), false, Component.empty(), 0));
+    return new DialogueNet.View(9000, 1, false, -1, name, Component.empty(), Component.empty(), name, false,
+        Component.literal("The lamp is going out, and I have trimmed it every night for forty one years. Sit a moment. There is a name in the register that nobody has said aloud since before your mother was born, and I think you were sent to hear it."),
+        Component.empty(), options, confirm,
+        Component.literal("Once the lamp is lit your name is written beside hers. The register cannot be scraped clean, and every House that reads it will know what you chose to remember, and will answer you in kind for the rest of your nights."),
+        java.util.Map.of(), -1);
   }
 
   private static void close(Minecraft mc) {
@@ -163,9 +177,24 @@ final class Ui3Showcase {
         only.addAll(java.util.Arrays.asList(t[5].split(",")));
       }
       window(mc, Integer.parseInt(t[1]), Integer.parseInt(t[2]), Integer.parseInt(t[3]));
+      pact = t.length > 6 ? Integer.parseInt(t[6]) : 1;
+      become(mc, pact);
       walk(mc);
     }
     if (!lang.equals("en_us")) language(mc, "en_us");
+  }
+
+  /** Rebuilds the character as the given pact (0 is a mortal), so every material of the kit is seen in game. */
+  private static void become(Minecraft mc, int to) {
+    server(mc, 5, p -> {
+      put(p, "path", to);
+      put(p, "line", to == 0 ? 0 : Bloodline.linesOf(to)[0] + 1);
+      Web.reset(p);
+      if (to != 0) WebShowcase.walk(p, to, 3);
+      Web.sync(p);
+      Ledger.screen(p, -3);
+    });
+    after(20, () -> {});
   }
 
   private static boolean want(String group) {
@@ -177,6 +206,7 @@ final class Ui3Showcase {
   }
 
   private static void walk(Minecraft mc) {
+    final int of = Math.max(1, pact);
     if (want("book")) {
       server(mc, 5, p -> {
         p.setGameMode(GameType.CREATIVE);
@@ -203,19 +233,19 @@ final class Ui3Showcase {
       close(mc);
     }
     if (want("arts")) {
-      open(mc, 5, () -> new ArtScreen(1));
+      open(mc, 5, () -> new ArtScreen(of));
       shot(mc, 20, "arts");
       close(mc);
     }
     if (want("guide")) {
-      after(5, () -> GuideScreen.open(null));
+      after(5, () -> GuideScreen.open(0));
       shot(mc, 25, "guide_home");
       after(2, () -> GuideScreen.openPage("alchemy"));
       shot(mc, 15, "guide_page");
       close(mc);
     }
     if (want("path")) {
-      open(mc, 5, () -> new ProgressScreen(1));
+      open(mc, 5, () -> new ProgressScreen(of));
       for (int t = 0; t < 5; t++) {
         int tab = t;
         after(4, () -> { if (mc.screen instanceof ProgressScreen s) { s.tab = tab; s.scroll = 0; } });
@@ -224,7 +254,7 @@ final class Ui3Showcase {
       close(mc);
     }
     if (want("codex")) {
-      after(5, () -> CodexScreen.open(1));
+      after(5, () -> CodexScreen.open(of));
       after(3, () -> { if (mc.screen instanceof CodexScreen s) { s.chapter = 2; s.entry = 1; } });
       shot(mc, 12, "codex");
       after(2, () -> CodexScreen.open(0));
@@ -255,9 +285,49 @@ final class Ui3Showcase {
       server(mc, 8, p -> Dialogue.open(p, bellamy));
       shot(mc, 80, "dialogue");
       close(mc);
-      open(mc, 8, () -> new HallScreen(Bloodline.VESPER, null));
+      open(mc, 8, () -> new HallScreen(Bloodline.linesOf(of)[0], null));
       shot(mc, 20, "hall");
       close(mc);
+    }
+    if (want("story")) {
+      // a story voice with no body in the world, the question before a defining answer, and a long title
+      for (String who : new String[] {"Wenna Sallow, Lamp-Warden", "Hallam Wick, Lampwright", "A Stranger at the Gate"}) {
+        String slug = who.split("[ ,]")[0].toLowerCase(java.util.Locale.ROOT);
+        open(mc, 5, () -> new DialogueScreen(story(who, slug, -1)));
+        shot(mc, 60, "story_" + slug);
+        close(mc);
+      }
+      open(mc, 5, () -> new DialogueScreen(story("Hallam Wick, Lampwright", "hallam", 0)));
+      shot(mc, 30, "story_confirm");
+      close(mc);
+      after(8, () -> {
+        mc.gui.setTimes(0, 200, 10);
+        mc.gui.setSubtitle(T.tr("Something remembers you"));
+        mc.gui.setTitle(T.tr("The lamp is going out and nobody is left to trim it"));
+      });
+      shot(mc, 20, "story_title");
+      after(2, () -> mc.gui.clearTitles());
+    }
+    if (want("flow")) {
+      // the book in the hand, the key of the pact hub, its Guide tab, and the three world tabs
+      after(5, () -> GuideScreen.open(0));
+      shot(mc, 25, "flow_guide_item");
+      close(mc);
+      after(5, () -> NoctisClient.command(""));
+      shot(mc, 30, "flow_hub");
+      close(mc);
+      open(mc, 8, MapScreen::new);
+      shot(mc, 50, "flow_map");
+      after(2, () -> UiKit.goWorld(1));
+      shot(mc, 30, "flow_journal");
+      after(2, () -> UiKit.goWorld(2));
+      shot(mc, 30, "flow_factions");
+      close(mc);
+      server(mc, 30, p -> cmd(p, "gamemode survival"));
+      open(mc, 30, () -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+      shot(mc, 15, "flow_inventory");
+      close(mc);
+      server(mc, 2, p -> cmd(p, "gamemode creative"));
     }
     if (want("map")) {
       open(mc, 8, MapScreen::new);
@@ -286,7 +356,7 @@ final class Ui3Showcase {
           m.box.setItem(2, Runes.stack(Runes.VITAE, Runes.RADIANT));
           m.box.setItem(Forge.CATALYST, new ItemStack(Foundry.item("ichor"), 3));
           return m;
-        }, Component.literal("Runeforge")));
+        }, T.tr("Runeforge")));
       });
       shot(mc, 25, "runeforge");
       close(mc);
@@ -296,7 +366,7 @@ final class Ui3Showcase {
         m.box.setItem(1, new ItemStack(Foundry.item("blood_vial"), 12));
         m.box.setItem(2, new ItemStack(Foundry.item("ichor"), 6));
         return m;
-      }, Component.literal("Sanguine Anvil"))));
+      }, T.tr("Sanguine Anvil"))));
       shot(mc, 25, "anvil");
       close(mc);
       open(mc, 10, () -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));

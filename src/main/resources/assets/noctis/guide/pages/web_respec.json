@@ -2,7 +2,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "Open the Pact Menu (`K`) and use Respec, then confirm. It clears every node you took and gives the points back. Your Blood Level and Blood XP stay. Until Blood Level 10 you can respec every five seconds; after that you wait a minute, plus six seconds for every level above 10, up to ten minutes at the cap."
+   "text": "Open the Pact Menu (`key:book`) and use Respec, then confirm. It clears every node you took and gives the points back. Your Blood Level and Blood XP stay. Until Blood Level 10 you can respec every five seconds; after that you wait a minute, plus six seconds for every level above 10, up to ten minutes at the cap."
   },
   {
    "t": "ul",
