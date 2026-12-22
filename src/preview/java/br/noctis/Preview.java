@@ -94,6 +94,13 @@ public final class Preview {
   public static void tick(ClientTickEvent.Post e) {
     mc = Minecraft.getInstance();
     if (mc.getOverlay() != null) return;
+    if ("title".equals(System.getProperty("noctis.showcase"))) { // stays on the title screen: no world
+      if (time > 0 || mc.screen instanceof TitleScreen) {
+        time++;
+        TitleShowcase.tick(mc);
+      }
+      return;
+    }
     if (!opened && mc.screen instanceof TitleScreen) {
       opened = true;
       mc.options.pauseOnLostFocus = false;

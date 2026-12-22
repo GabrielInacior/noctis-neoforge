@@ -1,5 +1,10 @@
 # Build and art tools
 
+## Title scene (22/12/2026, branch wt/title)
+
+- `python tools/title_art.py` writes `textures/gui/title/*.png` (layers, sprites, wordmark) and `scene.json` (layer places, lit windows). Seeded, so the same script gives the same art. `--mock DIR` also renders stand-in screens at several window sizes without the game; `--mock DIR --comp b` or `c` shows the two rejected compositions.
+- `./gradlew runClient -PnoctisPreview -PnoctisShowcase=title` stays on the title screen, walks the window sizes and GUI scales, measures the draw time and quits (`TitleShowcase.java`, never in the JAR). Shots are `run/screenshots/showcase_title_*.png`. A fresh `run/options.txt` needs `onboardAccessibility:false`.
+
 ## UI kit (22/12/2026, branch wt/ui3)
 
 - `python tools/ui_kit.py` writes `textures/gui/ui/{mortal,vampire,werewolf,hunter}.png` (window, button, card, well, pane, tab, chip, keycap, check, lock, close, slot) and the tooltip sprites. Grids are in the script, colours are read from `Skin.java`. `--sheet` rewrites `docs/gallery/ui3-stylesheet.png`, `--mock FILE` draws a mock of the Path screen, `--check` (wired into `tools/check.py`) fails on stale sheets. See [UI.md](UI.md).

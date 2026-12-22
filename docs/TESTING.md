@@ -1,5 +1,17 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Title screen (22/12/2026, branch wt/title)
+
+- **Observed, preview client** (`-PnoctisShowcase=title`): 854x480 (GUI 2), 1280x720 (GUI 1, 3), 1920x1080 (GUI 2, 3, 4), 2560x1080 (GUI 4), mouse at two corners, a forced lightning strike, the Options screen (blurred scene), the toggle off.
+- **Measured:** about 0.2 to 0.3 ms of CPU a frame to build the scene (development client, one machine). GPU time was not measured. Frames stay at the 60 the game caps menus to.
+- **Not observed (needs a person):**
+- [ ] Watch the title for a minute: motion, flicker and lightning feel calm, nothing shimmers.
+- [ ] Cold start: the fade from the Mojang loading screen looks right.
+- [ ] Options, Singleplayer, Multiplayer, Mods and back; change language and resource packs on the way.
+- [ ] `titleScene = false` gives the plain Minecraft title.
+- [ ] Ultrawide beyond 21:9 and 4:3 windows (only the maths covers them).
+- [ ] With other mods that add title buttons or their own title screen.
+
 ## Keys and menu flow (22/12/2026, branch wt/ui3)
 
 - **Automated:** `PactTest.menus` (the gate for every screen, pact and bloodline).
