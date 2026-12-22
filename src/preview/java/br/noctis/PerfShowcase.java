@@ -492,7 +492,7 @@ final class PerfShowcase {
 
   static void spells() {
     stage(1, 0, 90, false);
-    server(p -> SpellShowcase.stage(p, 1, Bloodline.linesOf(1)[0], true));
+    server(p -> SpellShowcase.stage(p, 1, Bloodline.linesOf(1)[0], true, false));
     wait(30);
     once(() -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
     wait(10);

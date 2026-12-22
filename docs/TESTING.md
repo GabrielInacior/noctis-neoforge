@@ -12,6 +12,17 @@
 - [ ] Map: stand near a vanilla village, unload and reload the chunks, the model appears with the right orientation or is hidden, never wrong.
 - [ ] Map: a busy region (many structures close together) at the default and the far zoom: names do not overlap, followed quest names come first, proper names are kept.
 - [ ] Both sides use the same JAR (network registrar 19).
+## Spells, second polish (22/12/2026, branch wt/polish-spells)
+
+- **Implemented and passing, GameTest:** `MightTest` (artGear x1.25 at level 1 and x1.8 at 100, clamps; `hitEnergy` and `blowEnergy` over every pact and level; `hitFloor`; `spellMult(pact, level, stage)` per pact; a wounded werewolf's rage x1.15 on `playerAttack` and x1.0 on `indirectMagic`), `SpellTest` section 11 (Thorn Volley once per cast, Volley arrow base damage x2 under a hook of 2 and held by `hitFloor` under 1000, `scaled` bound), the hit-cap assertion now `max(hitFloor, 25%)`, and the `artfx` test (every art must raise a prop at tick 0: the first Icicle Lance recipe failed this and was fixed).
+- **Measured, simulation (`python tools/might_sim.py --check`, passes):** arts rotation share of the weapon 47 to 54% from level 5 to 100 for the three pacts, boss margins and five builds inside their bands; before and after table in BALANCE.md.
+- **Observed, preview client:** sequence sheets of all powers, pact arts and 156 bloodline arts in docs/gallery (`spells-seq-*`, `spells-blood-*`); beams, bolts and chains show from the side. Chain Lightning and Deadeye are faint; some Arcanum props still read as boxes (POWERS section 9).
+- **Inferred, not seen:** the energy flow in a live fight (blows paying energy, the HUD bar), the feel of the rotation at level 1 (about one art in two seconds of energy), cues in a four player fight, Particles set to Decreased or Minimal, daylight visibility of the bolts.
+- [ ] A level 1 vampire, werewolf and hunter: hit zombies with the weapon and the energy bar rises with each blow; an art can be cast every few swings; at the same time the weapon is still clearly the main damage.
+- [ ] Level 30 and 60: cast five arts in a rotation on a Warden-class boss with a build of your choice: the fight is shorter than with the weapon alone but not trivial; no art one-shots anything.
+- [ ] A werewolf below 40% health in the dark: the claw hits harder, spells do not change.
+- [ ] Volley, the Crossbow Sentry, bleeding wounds and Bark Ward thorns hurt more at level 60 than at level 1; Thorn Volley on a single zombie takes about a nine ray fan's worth once, not many times.
+- [ ] Cast Hemorrhage Lance, Hunter's Mark, Night Rush, Judgment, Stormcaller, Grapple, Net Launcher from the side: a beam, bolt, lightning or chain is drawn; with Particles Minimal the cast still works.
 
 ## Client optimization stage (21/12/2026, branch wt/optclient)
 

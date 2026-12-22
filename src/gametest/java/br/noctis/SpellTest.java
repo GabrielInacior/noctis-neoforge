@@ -69,6 +69,17 @@ final class SpellTest {
     return least;
   }
 
+  /** The base damage of an arrow (a private field of the vanilla class: read through reflection, the test only needs the number). */
+  private static double baseDamage(net.minecraft.world.entity.projectile.arrow.AbstractArrow arrow) {
+    try {
+      var f = net.minecraft.world.entity.projectile.arrow.AbstractArrow.class.getDeclaredField("baseDamage");
+      f.setAccessible(true);
+      return f.getDouble(arrow);
+    } catch (ReflectiveOperationException e) {
+      return -1;
+    }
+  }
+
   private static void clean(GameTestHelper test, net.minecraft.server.level.ServerPlayer p) {
     test.getLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(60), e -> e != p && !(e instanceof net.minecraft.server.level.ServerPlayer)).forEach(e -> e.discard());
     test.getLevel().getEntitiesOfClass(Fx.Prop.class, p.getBoundingBox().inflate(80)).forEach(e -> e.discard());
@@ -453,7 +464,7 @@ final class SpellTest {
     test.assertTrue(artMight / artBase > want * .85f && artMight / artBase < want * 1.15f, "with Might the art is scaled by Might.spellMult once (" + want + "), measured x" + artMight / artBase + " (squared would be " + want * want + ")");
     Spellcraft.powerHook = x -> 1000.0; // a runaway multiplier meets the cap of one hit
     float capped = artHit(p, dummy, Bloodline.VESPER);
-    test.assertTrue(capped <= Spellcraft.HIT_FLOOR + dummy.getMaxHealth() * Spellcraft.HIT_SHARE + 1f, "a legacy art obeys the per-hit cap: " + capped);
+    test.assertTrue(capped <= Math.max(Spellcraft.hitFloor(1000f), dummy.getMaxHealth() * Spellcraft.HIT_SHARE) + 1f, "a legacy art obeys the per-hit cap: " + capped);
     Spellcraft.powerHook = null;
     // the combo and the element rules apply too: Dawn's art is HOLY, so a zombie (undead) takes double
     put(p, "path", 3);
@@ -470,6 +481,50 @@ final class SpellTest {
     test.assertTrue(!Spellcraft.legacyHit(p, test.makeMockServerPlayerInLevel(), 6, Bloodline.VESPER), "a legacy art never hurts another player");
     clean(test, p);
     checks += 8;
+    // 11. The pact arts are scaled once as well, and struck once per cast.
+    clean(test, p);
+    put(p, "path", 2);
+    put(p, "line", Bloodline.FROST + 1);
+    put(p, "blevel", 60);
+    p.teleportTo(level, home.x, 120, home.z, java.util.Set.of(), 0, 0, true);
+    Spellcraft.powerHook = x -> 2.0;
+    var tv = zombie(test, p, 3);
+    float single = Float.MAX_VALUE, volley = Float.MAX_VALUE;
+    for (int i = 0; i < 8; i++) {
+      tv.setHealth(tv.getMaxHealth());
+      tv.invulnerableTime = 0;
+      Spellcraft.clearGates();
+      float hp0 = tv.getHealth();
+      Spellcraft.hit(p, tv, 6, Spellcraft.Element.NATURE);
+      single = Math.min(single, hp0 - tv.getHealth());
+    }
+    for (int i = 0; i < 8; i++) {
+      tv.setHealth(tv.getMaxHealth());
+      tv.invulnerableTime = 0;
+      tv.removeAllEffects();
+      Spellcraft.clearGates();
+      float hp1 = tv.getHealth();
+      Arts.cast(p, Arts.ALL.get(Arts.index("thorn_volley")));
+      volley = Math.min(volley, hp1 - tv.getHealth());
+    }
+    test.assertTrue(single > 0 && volley >= single * .5f && volley <= single * 1.5f, "Thorn Volley strikes a creature once per cast (nine rays crossed it at every step before): one hit " + single + ", the cast " + volley);
+    clean(test, p);
+    double[] arrowBase = new double[3];
+    double[] mults = {0, 2, 1000};
+    for (int k = 0; k < 3; k++) {
+      final double m = mults[k];
+      Spellcraft.powerHook = k == 0 ? null : x -> m;
+      var level2 = test.getLevel();
+      level2.getEntitiesOfClass(net.minecraft.world.entity.projectile.arrow.Arrow.class, p.getBoundingBox().inflate(120)).forEach(e -> e.discard());
+      Arts.cast(p, Arts.ALL.get(Arts.index("volley")));
+      var arrows = level2.getEntitiesOfClass(net.minecraft.world.entity.projectile.arrow.Arrow.class, p.getBoundingBox().inflate(120));
+      arrowBase[k] = arrows.isEmpty() ? -1 : baseDamage(arrows.get(0));
+      arrows.forEach(e -> e.discard());
+    }
+    test.assertTrue(arrowBase[0] > 0 && Math.abs(arrowBase[1] / arrowBase[0] - 2) < .05 && arrowBase[2] <= Spellcraft.hitFloor(1000f) / 2.2 + 1e-6 && arrowBase[2] > arrowBase[1], "Volley arrows carry the spell power once and obey the per-hit floor: " + java.util.Arrays.toString(arrowBase));
+    test.assertTrue(Spellcraft.scaled(p, 4) <= Spellcraft.hitFloor(1000f) && Spellcraft.scaled(p, 0) == 0, "Spellcraft.scaled is held under the floor");
+    clean(test, p);
+    checks += 3;
     Spellcraft.powerHook = productionHook;
     System.out.println("NOCTIS SPELLS " + checks + " checks passed");
   }

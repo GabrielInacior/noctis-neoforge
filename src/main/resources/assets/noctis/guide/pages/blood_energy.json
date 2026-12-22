@@ -17,7 +17,8 @@
    "items": [
     "Your pact's own refill: feeding (vampire), kills (werewolf and hunter). See the pact pages.",
     "An offering of Ichor at a Pact Altar: +60 energy and regeneration. Offers share a 60 second cooldown.",
-    "The Blood Web: Energy Gain nodes raise every refill."
+    "The Blood Web: Energy Gain nodes raise every refill.",
+    "Every blow of a blade or a missile on a hostile creature feeds your arts: a werewolf gains the most, a vampire a little less, a hunter least (the hunter's energy is mostly time). The gain is largest at the start and eases as your arts and gear grow. Half of it is free; gear with energy per hit adds the rest. Spells never feed themselves."
    ]
   },
   {

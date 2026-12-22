@@ -327,7 +327,8 @@ final class ArtFx {
     recipe("coven_circle", "lilin_hex_glyph ZONE life200 | !lilin_hex_brand RING n3 more1 sz0.74 y.1 life30");
     recipe("sanguine_volley", "lilin_blood_drop FAN n3 ph14 r1 y1.2 sz1.1 spd.6 life14");
     recipe("puppet_strings", "lilin_marionette OVER sz0.85 y.2 life40 | lilin_hex_glyph TARGET r.9 life40");
-    recipe("moon_eclipse", "@lilin_hex_glyph CASTER r2 life20 | lilin_eclipse AIM sz1.1 y.1 life24 | lilin_ward_rune RING n6 more1 sz.8 life14");
+    // the eclipse is a disc over the ring, not a wall: a smaller disc, three runes and a shorter life
+    recipe("moon_eclipse", "@lilin_hex_glyph CASTER r2 life16 | lilin_eclipse AIM sz.6 y.1 life16 | lilin_ward_rune RING n3 more1 sz.6 life10");
     recipe("hemorrhage_storm", "lilin_hex_glyph AIM r1.8 life34 | lilin_boil_orb RAIN n5 more1 sz1.1 life18 gap2 dly6");
     recipe("familiar", "lilin_hex_glyph CASTER r1.6 life28");
     recipe("lilith_ascendant", "lilin_ward_rune ORBIT n4 more1 life70 | lilin_hex_glyph CASTER r2.5 life40 | lilin_eclipse BEHIND r1.4 y.4 sz.8 life40 from3");
@@ -351,7 +352,8 @@ final class ArtFx {
     recipe("ice_hide", "frost_ice_plate ORBIT n4 more1 life60 | frost_snowflake_orbit ORBIT n1 life60 from3");
     recipe("shatter_strike", "frost_ice_block TARGET sz.9 life14 | frost_claw TARGET sz1.2 ph45 life10 from3");
     recipe("blizzard", "frost_snowflake ZONE sz1.19 life200 | !frost_snowflake RING n4 more1 r2.4 sz.7 y.2 life26 | !frost_ice_lance RAIN n3 more1 sz1.1 life9 from3");
-    recipe("icicle_lance", "frost_ice_lance SHOT sz1.2 grow.06 | frost_ice_lance_thrust FRONT sz.9 r.5 life12 from3");
+    // the lance itself is the beam of the cue; the props are a frost flower where it ends and one pale shard at the hand
+    recipe("icicle_lance", "frost_snowflake TARGET sz.28 y.8 life10 from3 | frost_ice_lance_thrust FRONT sz.4 r.4 life8");
     recipe("winter_pack", "frost_snowflake CASTER sz0.89 life22");
     recipe("avalanche", "frost_rime_ring AIM r2.4 life30 | frost_boulder RAIN n4 more2 sz1.3 gap2 life18 dly6 | frost_snowflake AIM sz1.19 life24 from2 dly14");
     recipe("frozen_tomb", "frost_ice_block TARGET sz1.3 life50 | frost_snowflake OVER y.4 sz.6 life40 from3");
@@ -394,7 +396,8 @@ final class ArtFx {
     recipe("thornwall", "thornhide_briar LINE n6 more2 sz1 gap1 life200 | !thornhide_vine LINE n3 sz.7 life30");
     recipe("storm_of_leaves", "thornhide_leaves FAN n4 more1 r2.6 ph30 sz1 life18 | thornhide_thorn_dart BURST n5 spd.45 sz0.87 life8 from3");
     recipe("lifebloom", "thornhide_bloom RING n6 more2 r2.4 sz.9 life30 | thornhide_bloom CASTER sz0.92 life30");
-    recipe("earthquake", "@thornhide_vine RINGC n6 r1.6 sz.8 life16 | thornhide_briar RING n8 more2 sz.9 life16 | thornhide_vine CASTER sz1.13 life18 from3");
+    // the ground shocks: a few briars at the rim and one vine at the feet; the nine old roots filled the screen
+    recipe("earthquake", "@thornhide_vine RINGC n4 r1.6 sz.6 life12 | thornhide_briar RING n5 more1 sz.7 life12 | thornhide_vine CASTER sz.8 life14 from3");
     recipe("elder_stag", "thornhide_antler_aura CASTER sz1.2 life70 | thornhide_leaves_orbit ORBIT n3 more1 life70 | thornhide_bloom RINGC n5 r2.4 sz.7 life36 from3");
     // ===== Dawn Order: holy light
     recipe("smite", "dawn_smite_pillar TARGET sz1.07 life14 | dawn_embers TARGET sz.9 life30 | dawn_sun_burst OVER y.5 sz0.7 life10 from3");
@@ -419,7 +422,8 @@ final class ArtFx {
     recipe("turret", "gunwarden_smoke CASTER sz.9 life20");
     recipe("ricochet", "gunwarden_bullet SHOT sz1.1 spd2 | gunwarden_impact HITS n3 y1 sz.9 arr1");
     recipe("smoke_and_powder", "gunwarden_smoke CASTER sz.8 life40 | gunwarden_smoke RING n6 more1 r2.6 sz.75 life34 | gunwarden_muzzle_flash CASTER y.3 sz1.1");
-    recipe("deadeye", "gunwarden_muzzle_flash FRONT r.9 y.3 sz.85 | gunwarden_bullet SHOT sz.8 spd2.6 | gunwarden_impact TARGET y.3 sz1.2 arr1");
+    // the bullet is the bolt of the cue (a tight fast streak); the props are the flash at the muzzle and the spark where it lands
+    recipe("deadeye", "gunwarden_muzzle_flash FRONT r.9 y.3 sz.85 | gunwarden_impact TARGET y.3 sz1.0 arr1");
     recipe("powder_keg", "gunwarden_powder_keg CASTER sz1 life1200 | *gunwarden_blast CASTER sz1.1 life26 | *gunwarden_stave BURST n6 spd.25 sz1.5 life16 | *gunwarden_muzzle_flash CASTER y.3 sz1.2");
     recipe("high_noon", "gunwarden_smoke CASTER sz.8 life30 | gunwarden_casing BURST n6 more2 spd.18 sz.8 life14 | gunwarden_muzzle_flash RINGC n6 r1.2 y1 sz.9");
     // ===== Arcanum: arcane geometry
@@ -429,7 +433,8 @@ final class ArtFx {
     recipe("mirror_image", "arcanum_rune_ring_aura CASTER life40 | arcanum_crystal_orbit ORBIT n3 more1 life60");
     recipe("alchemical_flask", "arcanum_flask SHOT sz1.25 spd1.1 | arcanum_glyph_circle AIM r1.4 life20 | arcanum_crystal AIM sz.8 life14 from3");
     recipe("time_glyph", "arcanum_glyph_circle ZONE life200 | arcanum_hourglass ZONE sz1.2 life200 | !arcanum_crystal_orbit RING n4 more1 r2 sz.5 life26");
-    recipe("chain_lightning", "arcanum_crystal HITS n5 sz.6 y.3 life10 | arcanum_rune_ring TARGET sz.45 y.8 life12 from3");
+    // the arc is the lightning of the cue; one small rune ring marks each foe it reaches (it used to be a crystal and a ring each)
+    recipe("chain_lightning", "arcanum_rune_ring HITS n5 sz.18 y.7 life9");
     recipe("homunculus", "arcanum_glyph_circle CASTER r1.5 life26 | arcanum_rift FRONT r1.8 sz.8 life22");
     recipe("philosophers_ward", "arcanum_rune_ring_aura CASTER life60 | arcanum_tome ORBIT n2 more1 life60");
     recipe("starfall", "arcanum_glyph_circle AIM r2.2 life32 | arcanum_star RAIN n5 more2 sz1.1 gap2 dly6 life16");
