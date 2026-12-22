@@ -1,5 +1,18 @@
 # Testing • Noctis 0.3 (alpha)
 
+## 3D map of real blocks (22/12/2026, branch wt/minimap3d)
+
+**Automated** (`VoxelMapTest`, inside the Atlas test): tower, bridge, hidden cave, cave mouth, room with a door, snow paint, floating
+island; a flat tile meshes to one quad; a one block wall survives three levels; the store round trip; a real chunk captured, edited and
+captured again.
+
+**Observed** (preview client, `-PnoctisShowcase=map3d` and `map3drealms`, with `-PnoctisNormal -PnoctisNatural`): village, castle, mountain,
+player build and a live addition, top and far views, Nether, Gehena, Limiar, End; numbers in [MAP3D](MAP3D.md) section 6.
+
+**To test:** a dedicated server with two players; a long session (memory, disk cap, eviction); GUI scales and pt_br of the two new options;
+resource pack reload with the map open; changing dimension with the map open; waypoints and quest rings over tall builds; the Nether seen
+from two very different heights; a weak graphics card.
+
 ## Keys and menu flow (22/12/2026, branch wt/ui3)
 
 - **Automated:** `PactTest.menus` (the gate for every screen, pact and bloodline).
