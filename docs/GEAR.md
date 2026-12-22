@@ -175,6 +175,34 @@ Code: `GearCraft.java` (waterskin, Farglass, trophies, trim table, registration,
 
 All of it is written by deterministic generators: `tools/tex_materials_gear.py` (13 icons, 4 block textures: the ingot bar of `item17_ingots.py` with an own ramp and mark per metal; lumps; five monster materials drawn on their own grids), `tools/tex_tools_gear.py` (32 icons: a shared diagonal handle with an own wood, wrap, collar and pommel per material, 32 head masks of 4 kinds x 8 shapes, shading derived from the mask in the vanilla way, 1 pixel outline), `tools/tex_armor_gear.py` (44 icons reusing the half-map renderer of `tools/gear_tiers.py`, 22 worn layers painted per UV face with a surface pattern per set). No vanilla pixel is read at generation time; vanilla sprites are only read by `tools/gear_sheet.py` to build the review sheets.
 
+### 3.1 Armour art pass (wt/armour-art, 22/12/2026; **implemented**, observed on armour stands and on a simulated player in the preview client)
+
+All 15 plain-gear armour sets (7 ore, lapis, emerald, bloodstone, 5 monster) x 4 pieces were redrawn and given a 3D silhouette. Item ids, names, stats, recipes and equipment assets are unchanged; only textures, new rig and glow assets and one client-only render layer changed. Sheets: `docs/gallery/armour-art-icons-{ore,gem,mob}.png` (60 icons at 8x beside vanilla iron, diamond, netherite), `armour-art-worn-*.png` (flat worn layers), `armour-art-compare-*.png` (before and after, icons and worn), `armour-art-ingame-*.png` (armour stands, front, back and side, next to vanilla), `armour-art-cave-glow.png` (dark room).
+
+**How it is built.** `tools/gear_armour_kit.py` holds one 5-tone ramp triple per set (with a hue shift, a 1 px outline tone) and one shader (light from the top left, bevel highlights, clustered half-step grain, a left-right form shade); `gear_armour_pat.py` the patterns (lames, scales, lamellar, facets, plates, folds, carapace, fur, membrane); `gear_armour_worn.py` and `gear_armour_designs.py` the worn layers (an ASCII design per set, one grid per face, the vanilla UV boxes), `gear_armour_icons.py` the icons (half-map designs, mirrored). `tools/tex_armor_gear.py` writes them all. `tools/gear_armour_rigs.py` builds the relief: for each piece a small rig (`rigs/armor_<set>_<piece>.json`, plus `blockbench/armor_*.bbmodel` and a skin, and a `_glow.png` where the set glows) with the regalia kit, the same mechanism the bloodline armours use, drawn by `ArmourGlow` on players and armour stands. The flat layer stays the base, so a renderer without the extra layer (or a mob wearing the armour) still shows a complete set.
+
+**Glow.** `ArmourGlow` is a client-only render layer. It draws (1) `textures/entity/equipment/humanoid_glow/<set>.png` and `humanoid_leggings_glow/<set>.png` (11 sets) with the emissive `eyes` type on a copy of the armour mesh inflated by 0.15 px, and (2) the rig, with its own `_glow.png`. The inflation is needed: at 0.02 the glow lost the depth test against the armour and stayed dark.
+
+| Set | Silhouette (3D relief) | Motif and palette (flat) | Glows |
+|---|---|---|---|
+| frostgold | tiered golden crown with pale blue spikes, golden pauldrons with blue enamel caps, blue sash | warm gold, pale-blue enamel, snowflake studs | no |
+| silver | closed barbute with a crest, fluted pauldrons, wolf-bane sigil | cool silver-blue filigree, violet sigil gem | no (sigil bright) |
+| spirit iron | three tall wisp spikes, layered ghost plates, rune spine | teal-grey layered plates with bright teal rune lines | rune lines, cuffs |
+| moonsteel | crescent halo over a star circlet, moon pauldrons | dark blue steel, silver edges, gold crescent | crescent, star, gems |
+| sunstone | ray halo, sun disc on the chest, layered sodes | gold-orange, bright cream rays | rays, disc, toes |
+| vermilion | kabuto with a gold maedate crest, wide layered sode, shikoro | red lacquer, gold borders and lacing | no |
+| gehenite | long horns, spiked pauldrons, jagged rim | blackened plates, ember veins | veins, eye slit, horn tips, buckle |
+| lapis | flat-top helm with gold crown band, gold-edged pauldrons | deep blue, gold flecks, scale mail | no |
+| emerald | spiked crystal crown, faceted pauldrons | faceted green, gold trim, pale gem | no |
+| bloodstone | spiked iron crown, spiked pauldrons, cabochon gems | dark iron, crimson cabochons | no |
+| wolfhide | pointed wolf ears, fur mantle, claws, tail | brown hide, pale fur, straps | no |
+| batskin | ears, antennae, membrane wings, webbed pauldrons | dark violet membrane, red eyes | eyes, gem |
+| wraithshroud | deep hood and drape, torn hem | pale blue-grey rags, ectoplasm | eyes, heart, hem |
+| boneplate | tusks, horns, lamellar plates | bone lamellae lashed with leather | no |
+| chitin | antennae, mandibles, dorsal plates, overlapping segments | magenta carapace with teal sheen | eyes |
+
+**Remaining limits (candid).** Lapis is the plainest set: deep blue with gold, but its chest has no big focal motif. The moonsteel crescent reads as a thin white ribbon from the front. The chitin eyes are two bright amber blocks, striking in the dark, garish in daylight. Frostgold and sunstone hat-shell bands look like headbands at some angles. The shroud hood hangs like hair from behind. The `.replace` and `[:0] or` leftovers in `gear_armour_designs.py` strings are harmless (output checked) but untidy. The extra rigs and the glow layer are **not observed** with a held item in the off hand, the elytra, a swimming or crouching pose, other mods' armour layers, or the vanilla trim overlay on top of the 3D relief. A mob wearing the armour shows only the flat layers. The glow needs no shader pack but is untested with one. Cost: one extra mesh draw per worn glowing piece and one rig draw per worn piece (535 cubes in all sets together; at most about 45 per piece).
+
 ## 4. What is weak or unverified (candid)
 
 - Worn model: the 22 layers were **observed** on armour stands in the preview client (front and back, daylight: `docs/gallery/gear_worn_*.png`), not on a moving player; arms with a held item, the elytra and a player's own skin layer were not looked at. The boneplate set reads as banded bone more than as plates, the wraithshroud hem tears only on the lowest three rows.

@@ -46,6 +46,18 @@ Design: [GEAR.md](GEAR.md) section 2.7. **Implemented:** real capes for the two 
 5. Trim templates: craft both, duplicate each (seven materials and a rock block), apply them at a smithing table to a plain Noctis set, a vanilla set and with several materials (gold, copper, diamond, amethyst, lapis, netherite): the pattern shows on the worn model in the material colour. The icon in the inventory does not show the trim (known).
 6. Icons: compare the silver and spirit-iron whetstones, the rope and the hidewright's kit at 1x in the inventory and the creative tab.
 7. `./gradlew.bat build`, `runGameTestServer`, `unzip -l build/libs/noctis-*.jar | grep -iE "Showcase|Preview|CastleWalk|GenScan"` prints nothing.
+## Plain gear armour art pass (22/12/2026, branch wt/armour-art)
+
+Design: [GEAR.md](GEAR.md) section 3.1. **Observed passing:** `gear_check.py` (15 sets x 4), `check.py`, `i18n_check.py` (pt_br 0 errors), `guide_check.py`, `ore_check.py`, the required GameTest run, jar free of preview classes (see the final run in the commit message). **Observed in the preview client** (`-PnoctisShowcase=armourart`): every set on armour stands, daylight and dark, front, back and side; gehenite, sunstone and wolfhide on a simulated player; glow visible in the dark.
+- [ ] Wear each of the 15 sets (full set) in survival, first and third person: the horns, crests, halos, ears and tails follow the head and body, do not clip the camera in first person and do not sink into the neck or shoulders when looking up or down.
+- [ ] Crouch, swim, glide with an elytra and sleep: relief pieces move with the body parts (no floating pauldrons), the elytra stays visible.
+- [ ] Hold a shield, a bow drawn and a trident: arm relief (pauldrons, cuffs) does not hide the held item.
+- [ ] In a dark cave and at night: gehenite, sunstone, moonsteel, spirit iron, wraithshroud, batskin and chitin glow where intended and nothing else glows; in daylight the glow does not look washed out.
+- [ ] Apply a trim from a vanilla template and one of the two Noctis templates over each set: the trim stays on the flat layer and the relief does not z-fight with it.
+- [ ] Put the armour on an armour stand (small and normal) and a zombie: the stand shows relief and glow, the zombie shows the flat layers only.
+- [ ] Open the inventory, creative tab and the Guide: the 60 icons read at 1x next to vanilla iron, diamond and netherite (no muddy cluster, distinct per set).
+- [ ] With a shader pack and with Sodium-like renderers if present: the glow layer and rigs still draw.
+- [ ] Frame rate with ten players in full relief armour (about 45 cubes per piece): no visible drop.
 
 ## Plain gear, round two (21/12/2026, branch wt/gear2)
 
