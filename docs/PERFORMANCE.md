@@ -115,6 +115,12 @@ Cycles are spread by design (`Realm.cycleAt`: 100@61, 1200@733, 1200@907, 600@39
 
 **Nemesis depth round (22/12/2026, headless GameTest, `PerfBudget` and `NemesisDepthTest`).** Saved Nemesis book over 365 simulated days: 31.7 / 33.4 / 34.7 / 33.1 KB at days 100 / 200 / 300 / 365 (it was 19.6 KB before the relations graph, 14 beats and 3 quotes a person and the temperament fields; it plateaus because edges are capped at 240, beats at 14, quotes at 3 and the chronicle at 200). One faction-day 0.012 ms; a simulated year of 9 clans 116 to 150 ms. The graph of a full book (392 edges) is read in 0.44 ms, one clan's page of edges cut to what the player knows in 0.57 ms (at most 90 links and 24 outer persons in the payload), a recall composed in 16 us. Nothing ticks per frame: the graph is built when the Clans screen asks, bonds change once a day, the temperaments are derived, not stored. The depth budgets were added to `PerfBudget` (graph under 40 ms, clan page edges under 40 ms, recall under 0.4 ms).
 
+## The people of the towns (22/12/2026, branch wt/people)
+
+What keeps them cheap: bodies exist only within 80 blocks of a town's edge (gone beyond 128), at most 110 townsfolk a level; a body farther than 56 blocks from every player has no AI (`isEffectiveAi` false, the order expires in 45 ticks); townsfolk have no memory and no entity scans of their own, think every 2 s and ask for a path at most every 3 s (15 s when there is none); the town's blocks are read once, about 1.2 ms a tick, one town at a time; the population pass runs once a second. Townsfolk, keepers and extra guards are never saved. Measurements are in the table below; budgets are enforced by `PopulaceTest` (four towns ticked by hand under 25 ms a tick, the population pass under 40 ms a second).
+
+PEOPLE_NUMBERS
+
 ## Budgets
 
 Enforced in two places. `PerfBudget` (GameTest, run inside the required `pactos` test, thresholds about 40 times the quiet-machine figure so only a real regression fails): a full Nemesis book (daily tick worst under 400 ms, mean under 40 ms, per-tick check mean under 0.4 ms), the brain at 512 settlements for two days (worst cycle under 400 ms, mean under 0.4 ms per tick), a repeated HUD payload is held back until it changes or the refresh comes, the dialogue scripts load. `python tools/perf_report.py budget live.json scale.json` checks the percentiles of a harness run against these (exit 1 when broken):

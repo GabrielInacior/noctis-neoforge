@@ -183,7 +183,7 @@ final class TownLook {
     {"noble", "prop.candle"}, // pale: relics and curios
     {"smith", "prop.pickaxe"}, // cinder: ores
     {"merchant", "prop.sack"}, // ashen: provisions
-    {"alchemist", "prop.hoe"}, // penitent: seeds and gardens
+    {"merchant", "prop.hoe"}, // penitent: seeds and gardens
     {"merchant", "prop.pickaxe"}, // bjorn: building stone and timber
   };
 

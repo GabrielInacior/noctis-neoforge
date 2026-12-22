@@ -355,12 +355,12 @@ final class Denizens {
     NpcBrain.Mind mind = new NpcBrain.Mind();
     /** A keeper made by {@link Populace} for a town without one: never saved, made again when the town wakes. */
     boolean virtual;
-    /** No player near: the body stands where it is (set by Populace; not saved). */
-    boolean dormant;
+    /** While no player is near (until this game time) the body stands where it is (set by Populace; not saved). */
+    long dormantUntil;
 
     @Override
     public boolean isEffectiveAi() {
-      return !dormant && super.isEffectiveAi();
+      return level().getGameTime() >= dormantUntil && super.isEffectiveAi();
     }
 
     @Override
@@ -411,7 +411,7 @@ final class Denizens {
     @Override
     protected void registerGoals() {
       goalSelector.addGoal(0, new FloatGoal(this));
-      goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Monster.class, 8, .6, .7));
+      goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Monster.class, 8, .6, .7, e -> NpcBrain.threat(e, faction())));
       goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Player.class, p -> p instanceof ServerPlayer sp && NpcBrain.inForm(sp) && NpcBrain.formReaction(bloc(), Noctis.get(sp, "path")) > 0,
           10, .6, .8, EntitySelector.NO_CREATIVE_OR_SPECTATOR));
       goalSelector.addGoal(2, new OpenDoorGoal(this, true));

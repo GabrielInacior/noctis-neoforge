@@ -62,8 +62,8 @@ class TownFolk extends PathfinderMob {
   int index;
   BlockPos home, work, gather, target;
   Slot slot = Slot.WORK;
-  /** No player near: the body stands where it is and costs next to nothing. */
-  boolean dormant;
+  /** While no player is near (until this game time) the body stands where it is and costs next to nothing. */
+  long dormantUntil;
   private long pathAt;
   long struck;
   private int failures;
@@ -116,9 +116,13 @@ class TownFolk extends PathfinderMob {
     goalSelector.addGoal(6, new RandomLookAroundGoal(this));
   }
 
+  boolean dormant() {
+    return level().getGameTime() < dormantUntil;
+  }
+
   @Override
   public boolean isEffectiveAi() {
-    return !dormant && super.isEffectiveAi();
+    return !dormant() && super.isEffectiveAi();
   }
 
   @Override

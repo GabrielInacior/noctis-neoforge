@@ -115,7 +115,7 @@ final class TownBarks {
   /** Somebody near a player may say something in passing, above the hot bar. Rare on purpose. */
   static void ambient(ServerPlayer p, long now) {
     if (p.isSpectator() || now - LAST.getOrDefault(p.getUUID(), -QUIET) < QUIET) return;
-    var near = p.level().getEntitiesOfClass(TownFolk.class, new AABB(p.blockPosition()).inflate(6, 3, 6), f -> f.isAlive() && !f.dormant && f.hasLineOfSight(p));
+    var near = p.level().getEntitiesOfClass(TownFolk.class, new AABB(p.blockPosition()).inflate(6, 3, 6), f -> f.isAlive() && !f.dormant() && f.hasLineOfSight(p));
     if (near.isEmpty() || p.getRandom().nextInt(3) != 0) return;
     var f = near.get(p.getRandom().nextInt(near.size()));
     LAST.put(p.getUUID(), now);

@@ -25,7 +25,11 @@ final class PopulaceTest {
 
   private static final int SIZE = 40;
 
+  /** What was built, so that it is taken down again: the platforms would shadow the ground later tests read. */
+  private static final java.util.Set<BlockPos> BUILT = new java.util.HashSet<>();
+
   private static void set(ServerLevel l, BlockPos p, BlockState s) {
+    BUILT.add(p.immutable());
     l.setBlock(p, s, Block.UPDATE_CLIENTS);
   }
 
@@ -107,13 +111,15 @@ final class PopulaceTest {
 
     var c = test.absolutePos(new BlockPos(4, 30, 4));
     build(l, c);
+    // earlier tests leave residents and guards about: the town starts empty
+    for (var m : l.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(c).inflate(96, 48, 96), x -> x instanceof Denizens.Denizen || x instanceof net.minecraft.world.entity.raid.Raider || x instanceof TownFolk)) m.discard();
     var s = brain.settle(WorldBrain.faction("dawn"), l.dimension().identifier(), "dawn_bastion", c.getX(), c.getY(), c.getZ(), SIZE / 2, 3, l.getGameTime());
     long before = blocks(l, c);
 
     var town = new Populace.Town(s.id);
     town.layout = new TownLayout(l, s);
     long scan0 = System.nanoTime();
-    for (int i = 0; i < 100 && !town.layout.done(); i++) town.layout.step(l, 50_000_000);
+    for (int i = 0; i < 100 && !town.layout.done(); i++) town.layout.step(l, 50_000_000, false);
     long scanNs = System.nanoTime() - scan0;
     test.assertTrue(town.layout.done() && town.layout.count() > 40, "The town is read from its blocks (" + town.layout.count() + " spots)");
     for (var list : town.layout.spots)
@@ -205,13 +211,14 @@ final class PopulaceTest {
     var mobs = new ArrayList<Mob>();
     String[] hosts = {"vesper", "frostfang", "dawn", "thorns"};
     long passNs = 0;
+    Populace.unticked = true;
     for (int i = 0; i < 4; i++) {
       var at = c.offset(0, 0, (i + 1) * (SIZE + 24));
       build(l, at);
       var st = brain.settle(WorldBrain.faction(hosts[i]), l.dimension().identifier(), "vesper_town", at.getX(), at.getY(), at.getZ(), SIZE / 2, 4, l.getGameTime());
       var t = new Populace.Town(st.id);
       t.layout = new TownLayout(l, st);
-      while (!t.layout.done()) t.layout.step(l, 50_000_000);
+      while (!t.layout.done()) t.layout.step(l, 50_000_000, false);
       Populace.tend(l, st, t, later, Populace.MAX_FOLK);
       long t0 = System.nanoTime();
       for (int k = 0; k < 20; k++) Populace.tend(l, st, t, later + k * 20, Populace.MAX_FOLK);
@@ -220,6 +227,7 @@ final class PopulaceTest {
       mobs.addAll(bodies(t));
       mobs.addAll(t.guards);
     }
+    Populace.unticked = false;
     for (var mob : mobs) mob.tickCount = 0;
     int ticks = 200;
     for (var mob : mobs) mob.tick();
@@ -231,8 +239,8 @@ final class PopulaceTest {
       }
     double awake = (System.nanoTime() - t0) / 1e6 / ticks;
     for (var t : all) {
-      for (var f : t.folk.values()) f.dormant = true;
-      for (var d : t.keepers.values()) d.dormant = true;
+      for (var f : t.folk.values()) f.dormantUntil = Long.MAX_VALUE;
+      for (var d : t.keepers.values()) d.dormantUntil = Long.MAX_VALUE;
     }
     t0 = System.nanoTime();
     for (int k = 0; k < ticks; k++)
@@ -248,6 +256,9 @@ final class PopulaceTest {
     test.assertTrue(passNs < 40_000_000, "Perf budget: the population pass of four towns stays under 40 ms a second (" + passNs / 1000 + " us)");
 
     for (var t : all) t.send();
+    // top down, without neighbour updates or drops
+    for (var p : BUILT.stream().sorted((a, b) -> b.getY() - a.getY()).toList()) l.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+    BUILT.clear();
     brain.reset();
     NpcBrain.GROUPS.clear();
     book.census.clear();

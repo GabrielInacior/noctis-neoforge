@@ -1,5 +1,17 @@
 # Testing • Noctis 0.3 (alpha)
 
+## The people of the towns (22/12/2026, branch wt/people)
+
+- **Automated:** `PopulaceTest` (inside the required `pactos` test): spots read from built blocks (none in a sealed box or on a roof), townsfolk by size, keepers for the five trades, guards, everyone on a free floor, no block changed, nothing saved, the dead and vacancies across a save, fallen town empties and refills slowly, same people on waking, barks by state, four towns inside the tick budget.
+- **Observed, preview client** (`-PnoctisShowcase=people -PnoctisNatural -PnoctisNormal`): see `docs/gallery/people-*.png`.
+- **Not observed (needs a person):**
+- [ ] Walk into a town of each faction in an old world: people appear, nobody inside walls, in the air or on roofs.
+- [ ] Stay for a full day: vampire towns stir at dusk, hunter towns empty at night, wolves gather at dusk.
+- [ ] Trade with a keeper, leave, come back: same name, shop and stock.
+- [ ] Kill townsfolk and a guard, let a siege hit: fewer people, then slowly back.
+- [ ] Listen for the barks (right click and in passing) in both languages; are they too frequent?
+- [ ] A dedicated server with two players in two towns: tick time.
+
 ## Keys and menu flow (22/12/2026, branch wt/ui3)
 
 - **Automated:** `PactTest.menus` (the gate for every screen, pact and bloodline).

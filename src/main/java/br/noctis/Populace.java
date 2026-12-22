@@ -245,6 +245,8 @@ final class Populace extends SavedData {
   static final Map<UUID, Town> TOWNS = new HashMap<>();
   /** Tests drive the system by hand. */
   static boolean auto = true;
+  /** A test that builds its towns and peoples them within one tick: the entity sections are never "loaded" yet. */
+  static boolean unticked;
   /** Cost counters: nanoseconds in the system, ticks seen, the longest tick. */
   static long statTicks, statNanos, statMaxNanos;
 
@@ -253,7 +255,7 @@ final class Populace extends SavedData {
     bus.addListener(ServerTickEvent.Post.class, Perf.w("Populace.onTick", Populace::onTick));
     bus.addListener(Populace::onDeath);
     bus.addListener(Populace::onHurt);
-    bus.addListener(Populace::onJoin);
+    bus.addListener(net.neoforged.bus.api.EventPriority.HIGH, Populace::onJoin);
     bus.addListener((ServerStoppedEvent e) -> TOWNS.clear());
   }
 
@@ -265,10 +267,8 @@ final class Populace extends SavedData {
     if (Config.townsfolk() && Config.brain()) {
       for (var t : TOWNS.values()) {
         var l = levelOf(server, t.id);
-        if (l != null && t.layout != null && !t.layout.done()) {
-          t.layout.step(l, SCAN_BUDGET);
-          break; // one town is read at a time
-        }
+        // one town is read at a time; one waiting for its chunks does not hold up the others
+        if (l != null && t.layout != null && !t.layout.done() && t.layout.step(l, SCAN_BUDGET, now - t.woke > 200)) break;
       }
       if (now % 20 == 7) pass(server, now);
       if (now % 200 == 11) for (var p : server.getPlayerList().getPlayers()) TownBarks.ambient(p, now);
@@ -329,6 +329,11 @@ final class Populace extends SavedData {
           TOWNS.remove(s.id);
           continue;
         }
+        if (t.layout.done() && t.layout.partial && d <= 16 && now - t.woke > 600) {
+          t.layout = new TownLayout(l, s);
+          t.woke = now - SETTLE_IN;
+          continue;
+        }
         if (t.layout.done() && now - t.woke >= SETTLE_IN) alive += tend(l, s, t, now, MAX_FOLK - alive);
       }
     }
@@ -346,7 +351,7 @@ final class Populace extends SavedData {
 
   /** A free standing place near the spot, or null: the blocks may have changed since the town was read. */
   private static BlockPos place(ServerLevel l, BlockPos at) {
-    if (at == null || !l.isPositionEntityTicking(at)) return null;
+    if (at == null || !l.isLoaded(at)) return null;
     return TownLayout.standable(l, at) ? at : null;
   }
 
@@ -362,7 +367,7 @@ final class Populace extends SavedData {
    * once (the player is still arriving); later comers never appear beside a player.
    */
   static int tend(ServerLevel l, WorldBrain.Settlement s, Town t, long now, int room) {
-    if (!l.areEntitiesLoaded(ChunkPos.containing(new BlockPos(s.x, s.y, s.z)).pack())) return 0;
+    if (!unticked && !l.areEntitiesLoaded(ChunkPos.containing(new BlockPos(s.x, s.y, s.z)).pack())) return 0;
     var book = book(l.getServer());
     var c = book.census(s.id);
     float fortune = fortune(s);
@@ -441,8 +446,10 @@ final class Populace extends SavedData {
     t.everFilled = true;
 
     // far from every player a body is only a statue
-    for (var f : t.folk.values()) f.dormant = l.getNearestPlayer(f, DORMANT) == null;
-    for (var d : l.getEntitiesOfClass(Denizens.Denizen.class, box)) d.dormant = l.getNearestPlayer(d, DORMANT) == null;
+    // (the order runs out by itself, so that nobody is left frozen if the town stops being tended)
+    long until = l.getGameTime() + 45;
+    for (var f : t.folk.values()) f.dormantUntil = l.getNearestPlayer(f, DORMANT) == null ? until : 0;
+    for (var d : l.getEntitiesOfClass(Denizens.Denizen.class, box)) d.dormantUntil = l.getNearestPlayer(d, DORMANT) == null ? until : 0;
     return added;
   }
 
@@ -597,6 +604,7 @@ final class Populace extends SavedData {
     if (now - c.guardLost < GUARD_REFILL && c.guardLost > 0) return;
     var box = new AABB(s.x - s.radius - 8, s.y - 16, s.z - s.radius - 8, s.x + s.radius + 8, s.y + 80, s.z + s.radius + 8);
     int have = l.getEntitiesOfClass(Raider.class, box, r -> r.isAlive() && Clans.faction(r) == clan && NpcBrain.isGuard(r)).size();
+    have = Math.max(have, t.guards.size()); // ours count even where the entities around them are not loaded yet
     int want = Math.round(GUARDS[s.tier] * c.level);
     int budget = first ? want : 2;
     for (int i = 0; have < want && budget > 0 && i < want * 3; i++) {

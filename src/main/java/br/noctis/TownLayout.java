@@ -40,8 +40,10 @@ final class TownLayout {
   private final WorldBrain.Settlement s;
   private final int r, x0, z0, w, y0, h;
   /** 0 nothing, 1 a spot, 2 a door or a step: walked through, never stood on. */
-  private final byte[] cells;
-  private final byte[] near;
+  private byte[] cells;
+  private byte[] near;
+  /** Some of the town was not loaded when it was read: it is read again when a player walks in. */
+  boolean partial;
   private final List<int[]> chunks = new ArrayList<>();
   private int next;
   private List<BoundingBox> pieces;
@@ -68,20 +70,28 @@ final class TownLayout {
     return done;
   }
 
-  /** Reads chunks until the time is spent. A chunk that is not loaded is waited for: returns false and tries it again later. */
-  boolean step(ServerLevel l, long budgetNanos) {
-    if (done) return true;
+  /**
+   * Reads chunks until the time is spent. A chunk that is not loaded is waited for (returns false) unless {@code giveUp}, when it
+   * is left out. Returns true if anything was done.
+   */
+  boolean step(ServerLevel l, long budgetNanos, boolean giveUp) {
+    if (done) return false;
+    int from = next;
     long t0 = System.nanoTime();
     if (pieces == null) pieces = pieces(l);
     while (next < chunks.size()) {
       var c = chunks.get(next);
       var chunk = l.getChunkSource().getChunkNow(c[0], c[1]);
-      if (chunk == null) return false;
-      read(l, c[0], c[1]);
+      if (chunk == null) {
+        if (!giveUp) return next > from;
+        partial = true;
+      } else read(l, c[0], c[1]);
       next++;
-      if (System.nanoTime() - t0 > budgetNanos) return false;
+      if (System.nanoTime() - t0 > budgetNanos) return true;
     }
     finish(l);
+    cells = null;
+    near = null;
     return done = true;
   }
 

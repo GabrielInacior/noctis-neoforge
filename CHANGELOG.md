@@ -1,5 +1,17 @@
 # Changelog
 
+## The towns have people (22/12/2026, branch wt/people)
+
+Status: implemented, covered by `PopulaceTest`; captures and measurements in the preview client; **not used by a person in play**. Details: [docs/POPULATION.md](docs/POPULATION.md).
+
+- Every settlement is peopled while a player is near, old worlds included: townsfolk by size (7 to 36, at most 110 a level), guards (2 to 8), and a keeper for every trade the structure left empty.
+- New body `noctis:townsfolk` (labourers, farmhands, miners, carriers, sweepers, tavern regulars, clerks, lamplighters, travellers and more) with a day by pact, never saved, no block ever changed.
+- Residents and townsfolk now have composed bodies (faces, hair, hats, faction clothes, the tool of the work) instead of one rig per faction and trade. New tools in the parts atlas: pickaxe, hoe, fork, broom, basket, buckets.
+- Barks in `en_us` and `pt_br` that follow siege, alarm, ruin, hunger, war, standing and beast shape.
+- Losses last: the dead are replaced after a day, a raided or fallen town holds fewer people and fills again slowly. Killing a townsperson is a crime like killing a resident.
+- Residents no longer flee from their own town's guards.
+- Server config `townsfolk`.
+
 ## Fewer keys, one gate for menus (22/12/2026, branch wt/ui3)
 
 Status: implemented, gate covered by the GameTest, captured in the preview client; **not used by a person in play**.
