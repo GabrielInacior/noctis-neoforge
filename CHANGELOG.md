@@ -154,6 +154,15 @@ Design and numbers: [docs/FACTION_AI.md](docs/FACTION_AI.md) section 15. Status:
 - **Safety:** raiders (town and hearth raids) break and burn nothing unless `raidGriefing` is set; then `mobGriefing` and NeoForge events still apply.
 - **Config:** `townRaids`, `raidFrequency`, `townRaidMaxActive`, `townRaidGraceDays`, `townRaidCooldownDays`, `townRaidWarningDays`, `raidGriefing`.
 - **Network:** unchanged (`'20'`). Guide page "Attacks on Towns" (en and pt_br); `tools/i18n_raids_pt.py`.
+## Structures on real ground (22/12/2026, branch wt/ground)
+
+Status: implemented, measured with a headless worldgen probe and looked at in preview screenshots; **not tested in survival play**. Details: [docs/GENERATION.md](docs/GENERATION.md) "Real-terrain pass". Only newly generated chunks change.
+
+- Castles, cathedrals, camps and villages rest on the ground: support under every built column, natural embankments, lake sites floored at the water line, no trees or hills left inside rooms.
+- The Gallows Fort places all its tiles again (18 of 18), and the Blood Citadel, Bone Basilica and Cinder Forge regain the tiles that were silently dropped.
+- Nether and End structures got piers and crags instead of hanging over lava or the void; the Bone Basilica stands higher.
+- Lanterns at head height were raised or recessed.
+- New tools: `ground_probe.py`, `repair_jigsaws.py`, `fix_lamps.py`; preview scene `ground`. Map models rebaked.
 
 ## Final optimization round (22/12/2026, branch wt/opt3)
 

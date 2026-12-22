@@ -15,7 +15,7 @@
     "absolute": 0
   },
   "start_pool": "noctis:fang_hold",
-  "step": "surface_structures",
+  "step": "top_layer_modification",
   "terrain_adaptation": "none",
   "use_expansion_hack": false,
   "ground": {
