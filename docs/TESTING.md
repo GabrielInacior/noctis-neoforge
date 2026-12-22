@@ -2002,3 +2002,15 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] In a client, find a Limiar and a Gehena area by flying: the terrain, strata bands in the Glass Cliffs and the cavern floors look the same as before (the rewrite is proved equal block by block in `surface_balance.py`, not seen).
 - [ ] With two players near each other, one a vampire: the other sees the form at once on joining and after a dimension change; the HUD bars still move when energy changes; the Nemesis plate still appears, updates when the fight changes it, and clears when you walk away.
 - [ ] With the harness off, check the game log has no `[Perf]` lines.
+
+## Attacks on towns (22/12/2026, branch wt/raids)
+
+Automated: `AssaultTest` (arrival repro, gates, choices, four outcomes, recovery, prisoners, live fight, block safety, a year on three seeds). By a person:
+
+- [ ] New world: visit towns by day and night for several days; nobody is attacked.
+- [ ] Past day 12, wait near a town (or speed time) for an ultimatum: the cause, the days left and the five buttons read well; `/noctis siege` repeats them.
+- [ ] Click each choice in its right and wrong place; sabotage and pay say what happened.
+- [ ] Stay in the town through the assault on each side: waves, guards, no hunting by your own side, the report and the silver.
+- [ ] Ignore one: the report arrives later, the town is changed (banner, burnt or occupied, prices), prisoners can be freed at the raiders' home, and the town recovers over days.
+- [ ] Leave in the middle of a fight, and quit and reload during one: no stray attackers remain.
+- [ ] With a claim mod or `mobGriefing false` and `raidGriefing true`: nothing protected is broken.

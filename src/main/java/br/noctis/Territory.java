@@ -172,26 +172,4 @@ final class Territory {
     int clan = Denizens.FACTIONS[s.faction].clan();
     return clan;
   }
-
-  /**
-   * The faction whose raiders come to a post by night: the faction that owns the settlement is at war with, or on the brink of
-   * war with, the nearest enemy. Returns -1 when the settlement has no enemy within reach and the night is quiet.
-   */
-  static int rival(ServerLevel l, BlockPos pos) {
-    if (!Config.brain()) return -1;
-    var b = WorldBrain.get(l);
-    var s = b.within(l.dimension().identifier(), pos.getX(), pos.getZ(), 40, -1);
-    if (s == null) return -1;
-    var r = Realm.book(l);
-    int best = -1, worst = -24;
-    for (int f = 0; f < F; f++) {
-      if (f == s.faction) continue;
-      int rel = b.relation(s.faction, f) - (r.atWar(s.faction, f) ? 50 : 0);
-      if (rel < worst && Diplomacy.gap(b, s.faction, f) <= 900) {
-        worst = rel;
-        best = f;
-      }
-    }
-    return best;
-  }
 }

@@ -52,6 +52,34 @@ final class Config {
       B.comment("Blood Level a player needs before a faction will really march on them (earlier they only hang war banners).")
           .defineInRange("raidMinLevel", 18, 1, 100);
 
+  static final ModConfigSpec.BooleanValue TOWN_RAIDS =
+      B.comment(
+              "Wars may send armies against towns (docs/FACTION_AI.md section 15): an ultimatum, a muster, a march and an",
+              "assault with lasting consequences. Set false and no settlement is ever attacked.")
+          .define("townRaids", true);
+
+  static final ModConfigSpec.DoubleValue RAID_FREQUENCY =
+      B.comment("How often raids happen, on towns and on homes: 0 turns them off, 0.5 halves them, 2.0 doubles them.")
+          .defineInRange("raidFrequency", 1.0, 0.0, 3.0);
+
+  static final ModConfigSpec.IntValue TOWN_RAID_MAX =
+      B.comment("Most attacks on towns under way in the whole world at once.").defineInRange("townRaidMaxActive", 2, 1, 6);
+
+  static final ModConfigSpec.IntValue TOWN_RAID_GRACE =
+      B.comment("In-game days at the start of a world in which no town is attacked.").defineInRange("townRaidGraceDays", 12, 0, 200);
+
+  static final ModConfigSpec.IntValue TOWN_RAID_COOLDOWN =
+      B.comment("In-game days a town is left alone after an attack on it ends.").defineInRange("townRaidCooldownDays", 90, 1, 400);
+
+  static final ModConfigSpec.DoubleValue TOWN_RAID_WARNING =
+      B.comment("In-game days between the ultimatum and the muster of the host.").defineInRange("townRaidWarningDays", 1.5, 0.25, 7.0);
+
+  static final ModConfigSpec.BooleanValue RAID_GRIEFING =
+      B.comment(
+              "Let raiders of a home raid break and burn blocks (still subject to mobGriefing and to claim mods). Off by default:",
+              "a raid never damages a player's build.")
+          .define("raidGriefing", false);
+
   static final ModConfigSpec.BooleanValue NEMESIS =
       B.comment(
               "The Nemesis system (docs/NEMESIS.md): named individuals of the nine factions who rise through a rank chart,",
@@ -180,9 +208,65 @@ final class Config {
     }
   }
 
+  static boolean townRaids() {
+    try {
+      return TOWN_RAIDS.get() && WORLD_BRAIN.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
+  static double raidFrequency() {
+    try {
+      return RAID_FREQUENCY.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 1.0;
+    }
+  }
+
+  static int townRaidMaxActive() {
+    try {
+      return TOWN_RAID_MAX.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 2;
+    }
+  }
+
+  static int townRaidGraceDays() {
+    try {
+      return TOWN_RAID_GRACE.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 12;
+    }
+  }
+
+  static int townRaidCooldownDays() {
+    try {
+      return TOWN_RAID_COOLDOWN.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 90;
+    }
+  }
+
+  static double townRaidWarningDays() {
+    try {
+      return TOWN_RAID_WARNING.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 1.5;
+    }
+  }
+
+  static boolean raidGriefing() {
+    try {
+      return RAID_GRIEFING.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return false;
+    }
+  }
+
   static boolean raids() {
     try {
-      return RAIDS.get() && WORLD_BRAIN.get();
+      return RAIDS.get() && RAID_FREQUENCY.get() > 0 && WORLD_BRAIN.get();
     } catch (IllegalStateException | NullPointerException e) {
       return true;
     }
