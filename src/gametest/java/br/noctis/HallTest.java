@@ -72,5 +72,6 @@ final class HallTest {
     HallLife.books(hall);
     for (var l : plan.lecterns()) test.assertTrue(hall.getBlockEntity(l.pos()) instanceof LecternBlockEntity be && be.hasBook(), "Lectern " + l.book() + " holds its book");
     test.assertTrue(hall.getBlockState(plan.returnStone()).is(Decor.base("hall_return_stone")), "Exit intact");
+    test.assertTrue(hall.getBlockState(new net.minecraft.core.BlockPos(0, Hall.FLOOR + 14, 51)).is(Flora.block("hall_organ_pipe")), "The organ stands over the door");
   }
 }

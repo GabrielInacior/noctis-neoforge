@@ -103,13 +103,20 @@ final class HallShowcase {
     String only = System.getProperty("noctis.ids", "");
     var want = only.isEmpty() ? null : java.util.Set.of(only.split(","));
     if (want == null || want.contains("core")) {
-      view(mc, "00_arrival", 100, v(0, 2.7, 68), v(0, 12, 0));
-      view(mc, "01_nave", 40, v(0, 5, 44), v(0, 14, 0));
-      view(mc, "02_rotunda", 60, v(10, 5, 18), v(-4, 19, -8));
-      view(mc, "03_corona", 40, v(0, 2.7, 9), v(0, 30, -4));
-      view(mc, "04_north", 60, v(0, 9, 19), v(0, 8, -110));
-      view(mc, "05_west", 40, v(-27, 6, 0), v(-100, 7, 0));
-      view(mc, "06_outside", 100, v(88, 80, 100), v(0, 8, -20));
+      view(mc, "00_arrival", 100, v(0, 8.6, 45), v(0, 9.5, 0));
+      view(mc, "00b_organ", 40, v(0, 7.6, 40), v(0, 18, 52));
+      view(mc, "00c_organ_far", 40, v(0, 1.7, -4), v(0, 13, 52));
+      view(mc, "01_stair", 50, v(3, 8.6, 41), v(-2, 5, 0));
+      view(mc, "02_brink", 60, v(5, 2.6, 22), v(-3, 3, -10));
+      view(mc, "03_deep", 50, v(-12, -4.4, 6), v(2, 6, -3));
+      view(mc, "04_north", 60, v(0, 4, 12), v(0, 6, -60));
+      view(mc, "05_west", 40, v(-28, 2.6, 2), v(-80, 4, 0));
+      view(mc, "05b_thresholds", 60, v(-50, 2.6, 2), v(-68, 4, -8));
+      view(mc, "05c_window", 60, v(-58, 5, 3), v(-62, 2, -30));
+      view(mc, "05d_wolfway", 60, v(1, 2.6, -48), v(0, 6, -90));
+      view(mc, "05e_huntway", 60, v(48, 2.6, -2), v(90, 5, 2));
+      view(mc, "05f_balcony", 40, v(10, 12.6, 12), v(-18, 8, -8));
+      view(mc, "06_outside", 100, v(72, 68, 72), v(0, 4, -26));
     }
     var lines = new String[] {"vesper", "strigoi", "lilin", "draugr", "frost", "moonhowl", "bloodmaw", "thornhide", "bjorn", "dawn", "gunwarden", "arcanum", "nightblade"};
     for (var line : lines) {
@@ -124,8 +131,8 @@ final class HallShowcase {
           var door = d.door();
           double fx = -d.front().getX(), fz = -d.front().getZ(), rx = -fz, rz = fx;
           double scale = line.equals("bjorn") ? 1.15 : 1;
-          eye[0] = new Vec3(door.getX() + .5 + fx * shot[0] * scale + rx * shot[1], Hall.FLOOR + shot[2], door.getZ() + .5 + fz * shot[0] * scale + rz * shot[1]);
-          eye[1] = new Vec3(door.getX() + .5 + fx * shot[3] * scale + rx * shot[4], Hall.FLOOR + shot[5], door.getZ() + .5 + fz * shot[3] * scale + rz * shot[4]);
+          eye[0] = new Vec3(door.getX() + .5 + fx * shot[0] * scale + rx * shot[1], door.getY() - 1 + shot[2], door.getZ() + .5 + fz * shot[0] * scale + rz * shot[1]);
+          eye[1] = new Vec3(door.getX() + .5 + fx * shot[3] * scale + rx * shot[4], door.getY() - 1 + shot[5], door.getZ() + .5 + fz * shot[3] * scale + rz * shot[4]);
           double dx = eye[1].x - eye[0].x, dy = eye[1].y - eye[0].y, dz = eye[1].z - eye[0].z;
           float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz)), pitch = (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)));
           p.getAbilities().flying = true;
@@ -145,15 +152,15 @@ final class HallShowcase {
       server(mc, 5, p -> {
         var l = hall(p);
         var pos = new BlockPos.MutableBlockPos();
-        for (int x = -106; x <= 106; x++)
-          for (int z = -140; z <= 76; z++)
-            for (int y = Hall.FLOOR + 10; y < Hall.FLOOR + 62; y++)
+        for (int x = -125; x <= 125; x++)
+          for (int z = -165; z <= 70; z++)
+            for (int y = Hall.FLOOR + 12; y < Hall.FLOOR + 62; y++)
               if (!l.getBlockState(pos.set(x, y, z)).isAir()) l.setBlock(pos, Blocks.AIR.defaultBlockState(), 2 | 16);
       });
-      view(mc, "07_cutaway", 200, v(0, 125, 50), v(0, 0, -34));
-      view(mc, "08_cut_vamp", 80, v(-70, 55, 34), v(-72, 0, -2));
-      view(mc, "09_cut_wolf", 80, v(34, 62, -36), v(-2, 0, -90));
-      view(mc, "10_cut_hunt", 80, v(70, 55, 34), v(72, 0, -2));
+      view(mc, "07_cutaway", 200, v(0, 115, 40), v(0, 0, -45));
+      view(mc, "08_cut_vamp", 80, v(-78, 65, 45), v(-78, 0, -2));
+      view(mc, "09_cut_wolf", 80, v(45, 72, -40), v(-2, 0, -100));
+      view(mc, "10_cut_hunt", 80, v(78, 65, 45), v(78, 0, -2));
     }
     after(20, () -> {});
   }

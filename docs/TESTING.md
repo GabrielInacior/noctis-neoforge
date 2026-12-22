@@ -55,6 +55,10 @@ Implemented and checked by machine: generator walk and floating checks, `support
 - [ ] First entry right after a server start on a slow machine (the Hall may still be placing).
 - [ ] The Vault door at the centre seal, and the Vault's way back.
 - [ ] Frame rate in the rotunda looking down a wing.
+- [ ] Turn round at the arrival: the organ stands over you, under the rose window; walk under the loft without bumping.
+- [ ] Climb and descend every threshold stair without jumping; try both stairs into the deep and the four bridges.
+- [ ] Fall off a bridge or balustrade: no damage, and you can walk back up.
+- [ ] The balcony thrones are scenery (no way up): check that this does not read as a bug.
 ## Commerce (22/12/2026, branch wt/trade)
 
 - **Implemented and passing, GameTest** (`TradeTest`, inside `pactos`): catalogue integrity; no recipe, station or villager trade followed by any sale, order, fence or gather contract yields silver; wallet; a purse that falls short buys nothing; price paid equals price shown; stock falls; made-up requests move nothing; saturation; buy back at the same price; a deal from across the map is refused. `LessonsTest`, `NpcBrainTest`, `RaidTest`, `DialogueTest`, `PactTest` and `PolishTest` moved from emeralds and merchant offers to the counter.

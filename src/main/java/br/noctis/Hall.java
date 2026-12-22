@@ -142,6 +142,9 @@ final class Hall {
       var holder = Foundry.BLOCKS.registerBlock(id, Altar::new, p -> p.strength(-1, 3600000).sound(SoundType.STONE).lightLevel(s -> 8).noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK));
       Foundry.items.put(id, ITEMS.registerSimpleBlockItem(id, holder));
     }
+    // the pipes of the organ over the arrival door (scenery only; models and textures by tools/hall_organ.py)
+    for (var pipe : new String[] {"hall_organ_pipe", "hall_organ_mouth"})
+      Foundry.BLOCKS.registerBlock(pipe, net.minecraft.world.level.block.Block::new, p -> p.strength(-1, 3600000).sound(SoundType.METAL).noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK));
     var stone = Foundry.BLOCKS.registerBlock("hall_return_stone", ReturnStone::new, p -> p.strength(-1, 3600000).sound(SoundType.STONE).lightLevel(s -> 10).noOcclusion().noLootTable().pushReaction(PushReaction.BLOCK));
     Foundry.items.put("hall_return_stone", ITEMS.registerSimpleBlockItem("hall_return_stone", stone));
     var events = NeoForge.EVENT_BUS;
@@ -377,7 +380,7 @@ final class Hall {
         p.setHealth(p.getMaxHealth());
       }
       // Never let anyone fall out of the hall, nor stay in it without a pact.
-      if (p.getY() < FLOOR - 8) arrive(p, (ServerLevel) p.level());
+      if (p.getY() < FLOOR - 16) arrive(p, (ServerLevel) p.level());
       if (get(p, "path") == 0) leave(p);
     }
   }

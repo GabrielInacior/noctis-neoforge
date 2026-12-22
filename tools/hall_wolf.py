@@ -46,11 +46,15 @@ def frost(d):
     r = d.r
     for u, v in box_cells():
         n = noise(u, v, 4, 31)
-        f = 'blue_ice' if n > .72 else 'packed_ice' if n > .58 else 'snow_block'
+        f = 'snow_block'
+        if abs(v) <= 2 and u < 22:
+            f = 'spruce_planks' if u % 3 else 'stripped_spruce_wood'
+        elif 4.6 <= math.hypot(u - 14, v - 7) < 6:
+            f = 'packed_ice'
         if math.hypot(u - 14, v - 7) < 4.6:
             f = 'blue_ice' if h(u, v) < .7 else 'ice'
         r.set(u, v, 0, f)
-        if f == 'snow_block' and h(u, v, 3) < .2 and abs(v) > 2:
+        if f == 'snow_block' and h(u, v, 3) < .07 and abs(v) > 3:
             r.set(u, v, 1, 'snow[layers=%d]' % (1 + int(h(u, v, 4) * 3)))
     cliffs(d, lambda u, v, y, top: 'snow_block' if y >= top - 1 else pick(('packed_ice', 'packed_ice', 'blue_ice', 'stone', 'stone', 'calcite'), u // 2, v // 2, y // 3), 9, 21, 41)
     for u, v in box_cells():                                              # icicles from the overhangs
@@ -67,26 +71,19 @@ def frost(d):
     for u in range(5, 19):
         for v in range(-14, -4):
             r.set(u, v, 0, 'spruce_planks')
-        for k in range(6):
-            for side, face in ((-14 + k, 'R'), (-4 - k, 'L')):
-                r.set(u, side, 1 + k * 1 + (0), 'dark_oak_stairs[facing=%s]' % face) if False else None
-                r.set(u, side, 2 + k, 'dark_oak_stairs[facing=%s]' % face)
-                r.set(u, side, 1 + k, 'dark_oak_planks')
-        r.set(u, -9, 8, 'spruce_log[axis=U]')
-        r.set(u, -10, 7, 'dark_oak_planks')
-        r.set(u, -8, 7, 'dark_oak_planks')
-    for u in (5, 18):
-        for k in range(6):
-            r.set(u, -14 + k, 1 + k, 'stripped_spruce_log[axis=y]')
-            r.set(u, -4 - k, 1 + k, 'stripped_spruce_log[axis=y]')
-    for v in range(-13, -5):                                              # gable of the far end
-        for y in range(1, 9 - abs(v + 9)):
-            r.set(18, v, y, 'spruce_planks')
-    for u in range(5, 19):                                                # clear the doorway side of the lodge floor
-        for y in range(1, 4):
-            for v in (-7, -6):
-                if y < 3 and r.get(u, v, y) and 'planks' in r.get(u, v, y) and u != 18:
-                    r.set(u, v, y, 'air')
+    for u in (6, 10, 14, 18):                                             # four crossed frames with their horns
+        for k in range(8):
+            for v in (-13 + k, -5 - k):
+                r.set(u, v, 1 + k, 'stripped_spruce_log[axis=y]')
+                r.set(u, v + (1 if v < -9 else -1), 1 + k, 'stripped_spruce_log[axis=y]') if k < 7 else None
+        r.set(u, -11, 9, 'spruce_fence')
+        r.set(u, -7, 9, 'spruce_fence')
+    for u in range(6, 19):
+        r.set(u, -9, 8, 'stripped_spruce_log[axis=U]')
+        for k in range(3):                                                # hides only low down; the sky shows between
+            if (u - 6) % 4 != 2:
+                r.set(u, -13 + k, 1 + k, 'brown_wool' if (u + k) % 3 else 'white_wool')
+                r.set(u, -5 - k, 1 + k, 'brown_wool' if (u + k) % 3 else 'white_wool') if u > 12 else None
     r.set(11, -9, 1, 'frost_hearth[facing=R,lit=true]')
     d.emit(11, -9, 2, 'campfire_cosy_smoke', 1, (.2, .2, 0), 0, 16)
     d.sound(11, -9, 1, 'block.campfire.crackle', 30, .8)
@@ -149,7 +146,8 @@ def moonhowl(d):
     r = d.r
     for u, v in box_cells():
         n = noise(u, v, 4, 51)
-        f = 'moss_block' if n > .62 else 'pale_moss_block' if n < .34 else 'grass_block'
+        ring = math.hypot(u - 14, v)
+        f = 'pale_moss_block' if 8.6 <= ring < 10.4 else 'calcite' if 12.6 <= ring < 13.4 else 'grass_block' if ring < 12.6 else 'moss_block'
         rr = math.hypot(u - 14, v)
         if 4.4 <= rr < 5.6:
             f = 'calcite'
@@ -202,24 +200,18 @@ def moonhowl(d):
     r.set(6, 7, 1, 'hide_drum')
     r.set(8, 8, 1, 'hide_drum')
     r.set(5, 9, 1, 'frost_rune_stone[facing=B]') if False else r.set(5, 9, 1, 'howl_stone')
-    # the moon gate: a ring of pale stone with the whole moon set in it
+    # the moon gate: a great crescent standing on two feet, the open night inside it
     for v in range(-12, 13):
         for y in range(1, 27):
-            rr = math.hypot(v, y - 13)
-            if 9.4 <= rr <= 11.4:
-                r.set(29, v, y, 'calcite' if rr < 10.6 else 'polished_diorite')
-                r.set(28, v, y, 'diorite_wall') if 10.2 < rr < 10.9 and y % 3 == 0 and False else None
-            elif rr < 7.6:
-                crater = noise(v, y, 3, 9)
-                r.set(29, v, y, 'pearlescent_froglight' if crater < .56 else 'white_concrete' if crater < .72 else 'calcite')
-            elif rr < 9.4 and y <= 3:
+            outer = math.hypot(v, y - 13)
+            inner = math.hypot(v - 4.2, y - 15.4)
+            if outer <= 11.4 and inner > 8.8:
+                edge = inner <= 10.0
+                r.set(29, v, y, 'pearlescent_froglight' if edge else 'quartz_bricks' if outer > 10.3 else 'calcite')
+                if not edge and 6 < outer <= 10.3:
+                    r.set(30, v, y, 'calcite')
+            if y <= 4 and abs(v) <= 9:
                 r.set(29, v, y, 'calcite')
-            if y <= 4 and rr > 9.4 and abs(v) <= 9:
-                r.set(29, v, y, 'calcite')
-    for k in range(8):                                                    # the eight phases hold the disc in the ring
-        a = math.radians(k * 45 + 22.5)
-        for t in (7.6, 8.4, 9.0):
-            r.set(29, round(t * math.cos(a)), round(13 + t * math.sin(a)), 'iron_bars' if False else 'calcite')
     d.emit(27, 0, 13, 'end_rod', 3, (.5, 8, 8), .004, 6)
     for u in range(22, 28):
         for v in range(-5, 6):
@@ -253,7 +245,8 @@ def bloodmaw(d):
     r = d.r
     for u, v in box_cells():
         n = noise(u, v, 4, 71)
-        r.set(u, v, 0, 'red_sand' if n > .55 else 'coarse_dirt' if n > .38 else 'terracotta' if n > .25 else 'red_sandstone')
+        ring = int(math.hypot(u - 13, v)) % 6
+        r.set(u, v, 0, 'red_terracotta' if ring == 0 else 'cut_red_sandstone' if ring == 3 else 'red_sandstone')
     cliffs(d, lambda u, v, y, top: ('terracotta', 'red_terracotta', 'orange_terracotta', 'brown_terracotta', 'red_sandstone', 'red_terracotta', 'granite')[(y + int(noise(u, v, 6, 5) * 3)) % 7], 8, 19, 81)
     # the pit: two steps down, ringed with sharpened stakes, stairs on the near side
     CU = 13
@@ -373,7 +366,9 @@ def thornhide(d):
     r = d.r
     for u, v in box_cells():
         n = noise(u, v, 4, 91)
-        r.set(u, v, 0, 'moss_block' if n > .55 else 'grass_block' if n > .4 else 'rooted_dirt' if n > .28 else 'mud')
+        ang = math.degrees(math.atan2(v, 27 - u))
+        root = abs(((ang + 16) % 32) - 16) * math.pi / 180 * math.hypot(27 - u, v) < 1.1
+        r.set(u, v, 0, 'rooted_dirt' if root else 'grass_block' if abs(v) < 4 else 'moss_block')
     cliffs(d, lambda u, v, y, top: 'oak_leaves' if y > top - 3 else pick(('oak_log[axis=y]', 'dark_oak_wood', 'mossy_cobblestone', 'oak_leaves', 'mangrove_roots'), u // 1, v, y // 4), 7, 14, 101)
     # a brook from wall to wall, crossed by a bridge of living root
     for u, v in box_cells():
@@ -409,7 +404,7 @@ def thornhide(d):
                 r.set(u, v, y, 'azalea_leaves' if h(u, v, y) < .3 else 'flowering_azalea_leaves' if h(u, v, y) > .92 else 'oak_leaves')
     for bu, bv in ((5, -7), (5, 7), (11, -9), (11, 9), (19, -8), (19, 8), (25, -6), (25, 6)):   # lamps the grove grows
         x, z = r.xz(bu, bv)
-        hang(r.w, x, z, 7, 'shroomlight')
+        hang(r.w, x, z, 7, 'lantern[hanging=true]')
     for u in (5, 15, 23):                                                 # boughs that tie the trunks to the leaves
         for v in range(-12, 13):
             y = 19 - int((v / 15.0) ** 2 * 8) - 3
