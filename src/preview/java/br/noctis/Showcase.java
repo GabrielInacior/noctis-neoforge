@@ -58,6 +58,10 @@ final class Showcase {
       NemesisShowcase.tick(mc, time);
       return;
     }
+    if (mode.equals("raids")) {
+      RaidShowcase.tick(mc, time);
+      return;
+    }
     if (mode.equals("realm")) {
       RealmShowcase.tick(mc, time);
       return;

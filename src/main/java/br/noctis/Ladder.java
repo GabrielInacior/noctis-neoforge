@@ -379,8 +379,14 @@ final class Ladder {
     var b = WorldBrain.get(p.level());
     int f = d.faction();
     int pct = pricePct(b.esteem(p.getUUID(), f), b.rung(p.getUUID(), f));
-    pct += Economy.priceShift(Realm.book(p.level().getServer()), f);
+    var realm = Realm.book(p.level().getServer());
+    pct += Economy.priceShift(realm, f);
+    var town = b.within(p.level().dimension().identifier(), d.blockPosition().getX(), d.blockPosition().getZ(), 40, -1);
+    int scar = Assaults.surcharge(realm, town);
+    pct += scar;
     for (var offer : d.getOffers()) offer.setSpecialPriceDiff(priceDiff(offer.getBaseCostA().getCount(), pct));
+    // a town that was sacked has bare shelves: every other ware is gone until it recovers
+    if (scar >= 20) for (int i = 1; i < d.getOffers().size(); i += 2) d.getOffers().get(i).setToOutOfStock();
   }
 
   /** A word from the ledger, in the manner of the pact: the houses tell of intrigue, the packs of ground won and lost, the Order of crimes and sightings. */

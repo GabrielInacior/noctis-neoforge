@@ -643,6 +643,8 @@ final class RaidForces {
   static boolean act(ServerLevel l, Raids.Raid r, BlockPos at, int bloc, int kind) {
     var s = l.getBlockState(at);
     if (s.isAir()) return false;
+    boolean opening = bloc == 0 && kind != Defences.LIGHT;
+    if (!opening && !Assaults.mayDamage(l, null, at)) return false;
     switch (bloc) {
       case 0 -> {
         if (kind == Defences.LIGHT) {
@@ -694,7 +696,7 @@ final class RaidForces {
   // ---- rams
 
   private static void ram(ServerLevel l, Raids.Raid r, Mob m, long now, int bloc) {
-    if (bloc == 0 || r.edits >= EDIT_BUDGET || !due(now, m, 40)) return;
+    if (bloc == 0 || r.edits >= EDIT_BUDGET || !due(now, m, 40) || !(Assaults.griefOverride != null ? Assaults.griefOverride : Config.raidGriefing())) return;
     var at = m.blockPosition();
     var pos = new BlockPos.MutableBlockPos();
     for (int dy = 0; dy <= 1; dy++)
@@ -704,7 +706,7 @@ final class RaidForces {
           var s = l.getBlockState(pos);
           if (s.isAir() || s.getDestroySpeed(l, pos) > 3f || s.getDestroySpeed(l, pos) < 0) continue;
           boolean breakable = s.getBlock() instanceof DoorBlock || s.getBlock() instanceof FenceGateBlock || s.is(BlockTags.PLANKS) || s.is(BlockTags.FENCES) || s.is(BlockTags.WOODEN_DOORS) || s.is(Blocks.GLASS) || s.is(BlockTags.WOODEN_TRAPDOORS);
-          if (!breakable) continue;
+          if (!breakable || !Assaults.mayDamage(l, m, pos)) continue;
           l.destroyBlock(pos, false);
           l.playSound(null, pos, SoundEvents.WOOD_BREAK, SoundSource.HOSTILE, 1.4f, .6f);
           r.edits++;
@@ -896,7 +898,7 @@ final class RaidForces {
       var pos = spot(l, c, a, Math.max(10, RING - 22) + i, 5 + i);
       if (pos == null || !l.getBlockState(pos).isAir()) continue;
       if (i < MAX_NETS) {
-        l.setBlock(pos, Blocks.COBWEB.defaultBlockState(), 3);
+        if (!Assaults.place(l, pos.immutable(), Blocks.COBWEB.defaultBlockState())) continue;
         r.nets.add(pos.asLong());
       } else r.snares.add(pos.asLong());
       placed++;
