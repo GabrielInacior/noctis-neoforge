@@ -231,7 +231,7 @@ final class Might {
 
   /** Makes a native (already raised to the cap) an Elite when {@code roll} (uniform in [0, 1)) falls under the chance. True when it did. */
   static boolean elite(net.minecraft.world.entity.Mob m, int level, double roll) {
-    if (roll >= eliteChance(level) || m.getPersistentData().getIntOr("mightElite", 0) != 0) return false;
+    if (roll >= eliteChance(level) + (level > NATIVE_CAP ? ProgData.T_ELITE * Progress.tormentNear(m.level(), m.position()) : 0) || m.getPersistentData().getIntOr("mightElite", 0) != 0) return false;
     var name = m.getName();
     rezone(m, level, 1.0, 1.0, false);
     setHealth(m, fullHealth(m) * ELITE_HP);
@@ -306,9 +306,13 @@ final class Might {
   /** The party factor of a boss right now: living, bound, non-spectating players near it. */
   static double partyFactor(LivingEntity boss) {
     if (!(boss.level() instanceof ServerLevel l)) return 1;
-    int n = 0;
-    for (var p : l.players()) if (p.isAlive() && !p.isSpectator() && !p.isCreative() && get(p, "path") != 0 && p.distanceToSqr(boss) < PARTY_RANGE * PARTY_RANGE) n++;
-    return partyFactor(n);
+    int n = 0, torment = Integer.MAX_VALUE;
+    for (var p : l.players()) {
+      if (!p.isAlive() || p.isSpectator() || p.isCreative() || get(p, "path") == 0 || p.distanceToSqr(boss) >= PARTY_RANGE * PARTY_RANGE) continue;
+      n++;
+      torment = Math.min(torment, Progress.tormentOf(p));
+    }
+    return partyFactor(n) * (n == 0 ? 1 : ProgData.bossHp(torment));
   }
 
   /** Self-heal of a body whose health is virtual: past the 1024 limit one point of the bar is worth many points of damage, so a heal is held to a thousandth of the bar. */
@@ -376,6 +380,7 @@ final class Might {
     double k = difficultyEase(difficulty);
     var z = zone(level, easeHp * k, easeDmg * k);
     if (z[0] <= 1.001 && z[1] <= 1.001) return;
+    z[0] *= ProgData.mobHp(Progress.tormentNear(m.level(), m.position()));
     double before = fullHealth(m);
     var dmg = m.getAttribute(Attributes.ATTACK_DAMAGE);
     if (m.getPersistentData().getIntOr("xpHp", 0) == 0) m.getPersistentData().putInt("xpHp", (int) Math.round(before));
@@ -457,12 +462,12 @@ final class Might {
     int f = get(p, "path");
     var g = gift(f, Web.level(p), Noctis.stage(p));
     var t = Web.totals(p);
-    double web = f == 0 ? 0 : t.stat()[Web.Stat.DAMAGE.ordinal()] / 100;
-    double haste = f == 0 ? 0 : t.stat()[Web.Stat.ATTACK_SPEED.ordinal()] / 100;
-    double crit = f == 0 ? 0 : t.stat()[Web.Stat.CRIT_CHANCE.ordinal()] / 100 + g.crit;
-    double critDmg = f == 0 ? 0 : t.stat()[Web.Stat.CRIT_DAMAGE.ordinal()] / 100 + g.critDmg;
-    double steal = f == 0 ? 0 : t.stat()[Web.Stat.LIFESTEAL.ordinal()] / 100 + g.steal;
-    double regen = f == 0 ? 0 : t.stat()[Web.Stat.REGEN.ordinal()] + g.regen;
+    double web = f == 0 ? 0 : (t.stat()[Web.Stat.DAMAGE.ordinal()] + Progress.bonus(p, Web.Stat.DAMAGE)) / 100;
+    double haste = f == 0 ? 0 : (t.stat()[Web.Stat.ATTACK_SPEED.ordinal()] + Progress.bonus(p, Web.Stat.ATTACK_SPEED)) / 100;
+    double crit = f == 0 ? 0 : (t.stat()[Web.Stat.CRIT_CHANCE.ordinal()] + Progress.bonus(p, Web.Stat.CRIT_CHANCE)) / 100 + g.crit;
+    double critDmg = f == 0 ? 0 : (t.stat()[Web.Stat.CRIT_DAMAGE.ordinal()] + Progress.bonus(p, Web.Stat.CRIT_DAMAGE)) / 100 + g.critDmg;
+    double steal = f == 0 ? 0 : (t.stat()[Web.Stat.LIFESTEAL.ordinal()] + Progress.bonus(p, Web.Stat.LIFESTEAL)) / 100 + g.steal;
+    double regen = f == 0 ? 0 : t.stat()[Web.Stat.REGEN.ordinal()] + Progress.bonus(p, Web.Stat.REGEN) + g.regen;
     return new Stats(
         p.getMaxHealth(),
         (REF_WEAPON + g.claw) * (1 + web) * (1 + g.dmg),
@@ -679,6 +684,7 @@ final class Might {
     var g = gift(f, Web.level(p), Noctis.stage(p));
     double take = 1 - g.ward;
     if (f == 3 && kin(e.getSource().getEntity())) take *= KIN_TAKE;
+    if (e.getSource().getEntity() instanceof net.minecraft.world.entity.Mob) take *= ProgData.damage(Progress.tormentOf(p));
     double dealt = e.getAmount() * take;
     if (e.getSource().getEntity() instanceof net.minecraft.world.entity.Mob) dealt = Math.min(dealt, p.getMaxHealth() * MOB_HIT_CAP);
     e.setAmount((float) dealt);

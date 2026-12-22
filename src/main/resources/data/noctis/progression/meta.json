@@ -1,0 +1,171 @@
+{
+ "ranks": [
+  {
+   "need": 0,
+   "hue": 10129306,
+   "points": 0
+  },
+  {
+   "need": 40,
+   "hue": 12101320,
+   "points": 0
+  },
+  {
+   "need": 150,
+   "hue": 14921062,
+   "points": 1
+  },
+  {
+   "need": 450,
+   "hue": 14705999,
+   "points": 0
+  },
+  {
+   "need": 1200,
+   "hue": 16767050,
+   "points": 1
+  },
+  {
+   "need": 3000,
+   "hue": 16743129,
+   "points": 0
+  }
+ ],
+ "tracks": [
+  {
+   "id": "vitality",
+   "stat": "HEALTH",
+   "per": 0.5
+  },
+  {
+   "id": "might",
+   "stat": "DAMAGE",
+   "per": 0.8
+  },
+  {
+   "id": "precision",
+   "stat": "CRIT_DAMAGE",
+   "per": 1.6
+  },
+  {
+   "id": "arcana",
+   "stat": "ART_POWER",
+   "per": 1.2
+  },
+  {
+   "id": "guard",
+   "stat": "ARMOR",
+   "per": 0.3
+  },
+  {
+   "id": "shadow",
+   "stat": "SPEED",
+   "per": 0.4
+  }
+ ],
+ "paragon": {
+  "perTrack": 10,
+  "xpBase": 20000,
+  "xpStep": 600,
+  "tracks": 6
+ },
+ "torment": {
+  "max": 10,
+  "levelFrom": 55,
+  "levelStep": 5,
+  "mobHp": 0.15,
+  "bossHp": 0.1,
+  "dmg": 0.05,
+  "reward": 0.15,
+  "elite": 0.02
+ },
+ "renown": {
+  "bossFirst": 12,
+  "bossRepeat": 2,
+  "nemesis": 3,
+  "elite": 1,
+  "levelFive": 2,
+  "flawless": 5,
+  "respecFreeBelow": 10,
+  "respecBase": 6,
+  "freeEvery": 20,
+  "freeMax": 3,
+  "cap": 999999,
+  "bonusPointCap": 10
+ },
+ "resonance": {
+  "threshold": [
+   2,
+   3,
+   4
+  ],
+  "top": 2,
+  "spokes": [
+   {
+    "stat": "HEALTH",
+    "values": [
+     2,
+     4,
+     7
+    ]
+   },
+   {
+    "stat": "DAMAGE",
+    "values": [
+     3,
+     6,
+     10
+    ]
+   },
+   {
+    "stat": "CRIT_CHANCE",
+    "values": [
+     2,
+     4,
+     6
+    ]
+   },
+   {
+    "stat": "ART_POWER",
+    "values": [
+     4,
+     8,
+     13
+    ]
+   },
+   {
+    "stat": "ARMOR",
+    "values": [
+     1.5,
+     3,
+     5
+    ]
+   },
+   {
+    "stat": "SPEED",
+    "values": [
+     2,
+     4,
+     6
+    ]
+   }
+  ]
+ },
+ "gearTags": {
+  "frostgold": 4,
+  "silver": 2,
+  "spirit_iron": 3,
+  "moonsteel": 5,
+  "sunstone": 0,
+  "vermilion": 1,
+  "gehenite": 4,
+  "lapis": 3,
+  "emerald": 2,
+  "bloodstone": 0,
+  "wolfhide": 1,
+  "batskin": 5,
+  "wraithshroud": 3,
+  "boneplate": 4,
+  "chitin": 1
+ }
+}

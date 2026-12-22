@@ -1,0 +1,337 @@
+{
+ "feats": [
+  {
+   "id": "hundred_cuts",
+   "kind": "kills",
+   "key": "",
+   "target": 100,
+   "points": 0,
+   "renown": 5,
+   "title": false
+  },
+  {
+   "id": "thousand_cuts",
+   "kind": "kills",
+   "key": "",
+   "target": 1000,
+   "points": 1,
+   "renown": 15,
+   "title": true
+  },
+  {
+   "id": "ten_thousand_teeth",
+   "kind": "kills",
+   "key": "",
+   "target": 10000,
+   "points": 0,
+   "renown": 40,
+   "title": true
+  },
+  {
+   "id": "giant_killer",
+   "kind": "bosses",
+   "key": "",
+   "target": 5,
+   "points": 1,
+   "renown": 12,
+   "title": true
+  },
+  {
+   "id": "throne_breaker",
+   "kind": "bosses",
+   "key": "",
+   "target": 20,
+   "points": 0,
+   "renown": 40,
+   "title": true
+  },
+  {
+   "id": "untouched",
+   "kind": "flawless_boss",
+   "key": "",
+   "target": 1,
+   "points": 1,
+   "renown": 15,
+   "title": true
+  },
+  {
+   "id": "unscarred",
+   "kind": "flawless_nemesis",
+   "key": "",
+   "target": 1,
+   "points": 1,
+   "renown": 15,
+   "title": true
+  },
+  {
+   "id": "ghost_of_the_hunt",
+   "kind": "flawless_boss",
+   "key": "",
+   "target": 5,
+   "points": 0,
+   "renown": 40,
+   "title": true
+  },
+  {
+   "id": "named_and_slain",
+   "kind": "nemesis",
+   "key": "",
+   "target": 10,
+   "points": 1,
+   "renown": 20,
+   "title": true
+  },
+  {
+   "id": "bane_of_names",
+   "kind": "nemesis",
+   "key": "",
+   "target": 25,
+   "points": 0,
+   "renown": 40,
+   "title": true
+  },
+  {
+   "id": "gehena_in_a_day",
+   "kind": "gehena_day",
+   "key": "",
+   "target": 1200,
+   "points": 1,
+   "renown": 25,
+   "title": true
+  },
+  {
+   "id": "by_a_thread",
+   "kind": "thread",
+   "key": "",
+   "target": 1,
+   "points": 0,
+   "renown": 15,
+   "title": true
+  },
+  {
+   "id": "rampage",
+   "kind": "streak",
+   "key": "",
+   "target": 8,
+   "points": 0,
+   "renown": 10,
+   "title": true
+  },
+  {
+   "id": "massacre",
+   "kind": "streak30",
+   "key": "",
+   "target": 20,
+   "points": 0,
+   "renown": 20,
+   "title": false
+  },
+  {
+   "id": "hellbound",
+   "kind": "dim",
+   "key": "nether",
+   "target": 1,
+   "points": 0,
+   "renown": 5,
+   "title": false
+  },
+  {
+   "id": "void_touched",
+   "kind": "dim",
+   "key": "end",
+   "target": 1,
+   "points": 0,
+   "renown": 8,
+   "title": false
+  },
+  {
+   "id": "gehena_walker",
+   "kind": "dim",
+   "key": "gehena",
+   "target": 50,
+   "points": 1,
+   "renown": 20,
+   "title": true
+  },
+  {
+   "id": "elite_hunter",
+   "kind": "elites",
+   "key": "",
+   "target": 10,
+   "points": 0,
+   "renown": 10,
+   "title": false
+  },
+  {
+   "id": "elite_bane",
+   "kind": "elites",
+   "key": "",
+   "target": 100,
+   "points": 0,
+   "renown": 30,
+   "title": true
+  },
+  {
+   "id": "level_25",
+   "kind": "level",
+   "key": "",
+   "target": 25,
+   "points": 0,
+   "renown": 5,
+   "title": false
+  },
+  {
+   "id": "level_50",
+   "kind": "level",
+   "key": "",
+   "target": 50,
+   "points": 1,
+   "renown": 10,
+   "title": false
+  },
+  {
+   "id": "level_75",
+   "kind": "level",
+   "key": "",
+   "target": 75,
+   "points": 0,
+   "renown": 15,
+   "title": false
+  },
+  {
+   "id": "level_100",
+   "kind": "level",
+   "key": "",
+   "target": 100,
+   "points": 0,
+   "renown": 25,
+   "title": true
+  },
+  {
+   "id": "bloodbound",
+   "kind": "tier",
+   "key": "",
+   "target": 2,
+   "points": 0,
+   "renown": 8,
+   "title": false
+  },
+  {
+   "id": "calamity",
+   "kind": "tier",
+   "key": "",
+   "target": 4,
+   "points": 0,
+   "renown": 20,
+   "title": true
+  },
+  {
+   "id": "mythic",
+   "kind": "tier",
+   "key": "",
+   "target": 5,
+   "points": 0,
+   "renown": 40,
+   "title": true
+  },
+  {
+   "id": "apprentice_of_arts",
+   "kind": "mastered",
+   "key": "",
+   "target": 1,
+   "points": 0,
+   "renown": 8,
+   "title": false
+  },
+  {
+   "id": "master_of_arts",
+   "kind": "mastered",
+   "key": "",
+   "target": 5,
+   "points": 0,
+   "renown": 20,
+   "title": true
+  },
+  {
+   "id": "thousand_casts",
+   "kind": "casts",
+   "key": "",
+   "target": 1000,
+   "points": 0,
+   "renown": 15,
+   "title": false
+  },
+  {
+   "id": "glyphwright",
+   "kind": "glyphs",
+   "key": "",
+   "target": 6,
+   "points": 0,
+   "renown": 10,
+   "title": true
+  },
+  {
+   "id": "doctrine_sworn",
+   "kind": "doctrine",
+   "key": "",
+   "target": 3,
+   "points": 0,
+   "renown": 15,
+   "title": true
+  },
+  {
+   "id": "perfect_pitch",
+   "kind": "resonance",
+   "key": "",
+   "target": 4,
+   "points": 0,
+   "renown": 12,
+   "title": true
+  },
+  {
+   "id": "paragon_ten",
+   "kind": "paragon",
+   "key": "",
+   "target": 10,
+   "points": 0,
+   "renown": 15,
+   "title": false
+  },
+  {
+   "id": "paragon_sixty",
+   "kind": "paragon",
+   "key": "",
+   "target": 60,
+   "points": 0,
+   "renown": 60,
+   "title": true
+  },
+  {
+   "id": "torment_one",
+   "kind": "torment",
+   "key": "",
+   "target": 1,
+   "points": 0,
+   "renown": 15,
+   "title": false
+  },
+  {
+   "id": "torment_five",
+   "kind": "torment",
+   "key": "",
+   "target": 5,
+   "points": 0,
+   "renown": 30,
+   "title": true
+  },
+  {
+   "id": "torment_ten",
+   "kind": "torment",
+   "key": "",
+   "target": 10,
+   "points": 0,
+   "renown": 80,
+   "title": true
+  }
+ ]
+}

@@ -32,7 +32,8 @@ public class NoctisClient {
       WHEEL = new KeyMapping("key.noctis.radial", GLFW.GLFW_KEY_X, CATEGORY),
       WEB = new KeyMapping("key.noctis.web", GLFW.GLFW_KEY_J, CATEGORY),
       LIBRARY = new KeyMapping("key.noctis.arts", GLFW.GLFW_KEY_L, CATEGORY),
-      GUIDE = new KeyMapping("key.noctis.guide", GLFW.GLFW_KEY_H, CATEGORY);
+      GUIDE = new KeyMapping("key.noctis.guide", GLFW.GLFW_KEY_H, CATEGORY),
+      PATH = new KeyMapping("key.noctis.path", GLFW.GLFW_KEY_U, CATEGORY);
   // Keys that only work inside the mod's menus. They sit in the GUI conflict context, so they never
   // clash with movement or hotbar keys, and every one of them can be rebound in Controls.
   static final net.neoforged.neoforge.client.settings.IKeyConflictContext MENU = net.neoforged.neoforge.client.settings.KeyConflictContext.GUI;
@@ -105,7 +106,7 @@ public class NoctisClient {
         (net.minecraft.server.packs.resources.ResourceManagerReloadListener) rm -> PanelBake.drop()));
     BloodClient.init(bus);
     NeoForge.EVENT_BUS.addListener(PactShortcuts::attach);
-    NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) -> PlaceNet.clear());
+    NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) -> {PlaceNet.clear(); ProgressNet.state = null;});
     NeoForge.EVENT_BUS.addListener(QuickCast::scroll);
     SkyClient.init();
     SoundLoops.init();
@@ -155,6 +156,7 @@ public class NoctisClient {
     e.register(WEB);
     e.register(LIBRARY);
     e.register(GUIDE);
+    e.register(PATH);
     e.register(DialogueClient.JOURNAL);
     e.register(NemesisClient.CLANS);
     e.register(CYCLE);
@@ -172,6 +174,7 @@ public class NoctisClient {
     e.register(Arts.Sync.TYPE, (msg, ctx) -> ArtScreen.sync = msg);
     e.register(Forms.State.TYPE, (msg, ctx) -> QuickCast.form = msg);
     e.register(Guide.Sync.TYPE, (msg, ctx) -> Guide.progress = msg);
+    e.register(ProgressNet.State.TYPE, (msg, ctx) -> ProgressNet.state = msg);
     DialogueClient.register(e);
     NemesisClient.register(e);
     MightClient.register(e);
@@ -283,6 +286,7 @@ public class NoctisClient {
       else if (WEB.consumeClick()) {if(current==null || current.line()<0) command(""); else mc.setScreen(new WebScreen());}
       else if (LIBRARY.consumeClick()) {if(current==null || current.line()<0) command(""); else mc.setScreen(new ArtScreen(current.path()));}
       else if (GUIDE.consumeClick()) GuideScreen.open(null);
+      else if (PATH.consumeClick()) {if(current==null || current.line()<0) command(""); else mc.setScreen(new ProgressScreen(current.path()));}
       else if (DialogueClient.JOURNAL.consumeClick()) DialogueClient.open();
     }
     if (!mc.isPaused()) casts.removeIf(this::animate);

@@ -81,10 +81,10 @@ final class UiKit {
     if (big) g.nextStratum();
   }
 
-  static final String[] NAV = {T.n("Pact Menu"), T.n("Blood Web"), T.n("Arts"), T.n("Guide")};
+  static final String[] NAV = {T.n("Pact Menu"), T.n("Blood Web"), T.n("Arts"), T.n("Guide"), T.n("Path")};
 
   static net.minecraft.client.KeyMapping navKey(int i) {
-    return i == 0 ? NoctisClient.BOOK : i == 1 ? NoctisClient.WEB : i == 2 ? NoctisClient.LIBRARY : NoctisClient.GUIDE;
+    return i == 0 ? NoctisClient.BOOK : i == 1 ? NoctisClient.WEB : i == 2 ? NoctisClient.LIBRARY : i == 3 ? NoctisClient.GUIDE : NoctisClient.PATH;
   }
 
   /** Width of the shared navigation bar, for layouts that need to leave room for it. */
@@ -132,6 +132,7 @@ final class UiKit {
       NoctisClient.command("");
     } else if (target == 1) mc.setScreen(new WebScreen());
     else if (target == 3) GuideScreen.open(null);
+    else if (target == 4) mc.setScreen(new ProgressScreen(pact));
     else mc.setScreen(new ArtScreen(pact));
   }
 

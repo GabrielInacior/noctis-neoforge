@@ -436,12 +436,17 @@ final class Web {
   static final int START_POINTS = 4;
 
   static int points(Player p) {
-    return earned(level(p)) - spent(bits(p));
+    return earned(level(p)) + Progress.bonusPoints(p) - spent(bits(p));
   }
 
   static void gainXp(ServerPlayer p, int xp) {
-    if (get(p, "path") == 0 || level(p) >= MAX_LEVEL) return;
+    if (get(p, "path") == 0) return;
+    if (level(p) >= MAX_LEVEL) {
+      Progress.paragonXp(p, xp);
+      return;
+    }
     int total = get(p, "bxp") + xp, level = level(p);
+    int from = level;
     boolean up = false;
     while (level < MAX_LEVEL && total >= need(level)) {
       total -= need(level);
@@ -456,6 +461,7 @@ final class Web {
       p.level().sendParticles(ParticleTypes.DAMAGE_INDICATOR, p.getX(), p.getY() + 1, p.getZ(), 20, .4, .6, .4, .1);
       if (level >= 50) Deeds.award(p, "blood_50");
       milestone(p, level);
+      for (int l = from + 1; l <= level; l++) Progress.leveled(p, l);
     }
     sync(p);
   }
@@ -646,6 +652,8 @@ final class Web {
   static double stat(Player p, Stat stat) {
     double v = totals(p).stat[stat.ordinal()];
     if (!(p instanceof ServerPlayer)) return v;
+    double extra = Progress.bonus(p, stat);
+    if (extra != 0) v = Math.max(0, v + extra); // a doctrine that takes cannot take a stat under zero
     return switch (stat) {
       case KNOCKBACK -> v + Callings.knockback(p);
       case ARMOR -> Callings.armor(p, v);
@@ -778,7 +786,12 @@ final class Web {
 
   // ------------------------------------------------------------------ network
 
-  record Sync(int level, int xp, int need, long[] bits) implements CustomPacketPayload {
+  record Sync(int level, int xp, int need, long[] bits, int bonus) implements CustomPacketPayload {
+    /** Points that feats and Renown ranks paid on top of the levels (see {@link Progress}); a client counts them with the rest. */
+    Sync(int level, int xp, int need, long[] bits) {
+      this(level, xp, need, bits, 0);
+    }
+
     static final Type<Sync> TYPE = new Type<>(Identifier.fromNamespaceAndPath("noctis", "web"));
     static final StreamCodec<FriendlyByteBuf, Sync> CODEC =
         StreamCodec.of(
@@ -787,8 +800,9 @@ final class Web {
               b.writeVarInt(s.xp);
               b.writeVarInt(s.need);
               b.writeLongArray(s.bits);
+              b.writeVarInt(s.bonus);
             },
-            b -> new Sync(b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readLongArray()));
+            b -> new Sync(b.readVarInt(), b.readVarInt(), b.readVarInt(), b.readLongArray(), b.readVarInt()));
 
     public Type<Sync> type() {
       return TYPE;
@@ -797,13 +811,13 @@ final class Web {
     int points() {
       int n = 0;
       for (long x : bits) n += Long.bitCount(x);
-      return earned(level) - (n - 1);
+      return earned(level) + bonus - (n - 1);
     }
   }
 
   static void sync(ServerPlayer p) {
     Arts.sync(p);
     if (p.connection != null && p.connection.hasChannel(Sync.TYPE))
-      Perf.send(p, new Sync(level(p), get(p, "bxp"), need(level(p)), bits(p)));
+      Perf.send(p, new Sync(level(p), get(p, "bxp"), need(level(p)), bits(p), Progress.bonusPoints(p)));
   }
 }
