@@ -20,6 +20,17 @@
 - [ ] Night vision and the Web boons run without squares on screen; a potion you drink still shows its square.
 - [ ] Runeforge and Anvil: shift-click and hover every slot at the new width.
 - [ ] Click through the Path screen at GUI scale 3 and 4: glyph list and detail scroll separately.
+## The Hall's organ (22/12/2026, branch wt/music)
+
+- **Checked by machine:** no parallel fifths or octaves and no voice crossing in any piece (`music_score.check`, asserted at every render; the automatic alto and tenor obey it); no clipped samples; loop seams without a step (wrap-around notes and reverb); per-section levels rise to the climax; the tune sits above its accompaniment. `HallTest`: each altar is in its pact's music region, the arenas in none, the seven sound files exist.
+- **Not verified:** how any of it sounds; the cross-fades, ducking and restarts in a running client.
+- [ ] Listen to `docs/audio/music_hall.ogg` through, twice in a row: the seam, the climax, anything harsh or muddy.
+- [ ] Listen to `docs/audio/music_hall_wolf.ogg` and `music_hall_hunter.ogg`: do the drums sound like skins and people, do the howls and the low voices convince or should they go, is the great drum too boomy on small speakers?
+- [ ] In game: arrive (chord, then the music fades in), walk into each wing and back, speak with an Elder, swear an oath.
+- [ ] Music slider at 0, then up again while standing in the Hall; F3+T; pause menu.
+- [ ] Domain sounds still audible under the music; Vault and Seat arenas have no organ.
+- [ ] Dedicated server with a client: the arrival chord and the swell are heard by their player only.
+
 ## Nemesis and named voice bodies (22/12/2026, branch wt/looks)
 
 - **Implemented and passing, GameTest** (`NemesisLookTest`, inside `pactos`): every composed part exists and is painted, all thirty weapons have a model, 20000 random looks wear what they claim, the look survives the name, a glaive reaches further, every named voice has a distinct body.
@@ -94,6 +105,16 @@ Checked by the generator and `HallTest`: every altar, lectern and the return sto
 - [ ] Controls screen: no red conflict on the Art Library (`,`) or Quick Arts (`Z`).
 - [ ] Drink the Elixir at a high level: Blood Level 1, the Path screen empty, no leftover bonus hearts or speed.
 - [ ] Put the JAR in a launcher: the mod list shows the new licence text.
+## Structures on real ground (22/12/2026, branch wt/ground)
+
+- [x] Probe, seed 26012026, all structures, before and after; seed 777 after.
+- [x] Preview screenshots of the structures from low angles (seed 26012026); Limiar sites hidden by canopy.
+- [x] Build, GameTest (4 of 4), jar check, check.py, check_dungeons.py, prop_lint, support_lint.
+- [ ] check_books.py reports 4 errors (black_cathedral bylines, werewolf_den pages) in text this branch did not edit.
+- [ ] Walk into ten structures of different biomes in survival: doors reachable, no floating parts, rooms free of terrain and water.
+- [ ] Nether: enter the citadels and the basilica from outside; report chests that need digging.
+- [ ] End: the observatories have no bridge; decide whether that is wanted.
+- [ ] A world that already had these chunks keeps the old placement; new chunks only.
 
 ## Final optimization round (22/12/2026, branch wt/opt3)
 

@@ -28,6 +28,17 @@ Status: implemented and captured in the preview client; **not used by a person i
 - **Blood Web and Art Library.** Node frames, seals and links redrawn by `tools/ui_kit.py`; empty art slots use the kit; the build summary is a window with its own scroll.
 - **Portraits.** A speaker with no body shows a hand-composed bust (`tools/ui_portraits.py`, table in `Portraits.java`, hooded stranger as fallback); the empty diamond is gone. The confirmation box before a defining answer never leaves the screen.
 - **Also.** Composed empty states on Clans; higher contrast for muted and faint text; Pact Menu header rearranged; narrow Blood Web bar; pause-menu button no longer clipped in pt_br; map zoom buttons clear of the position line; "An ambusher" article.
+## An organ for the Hall of Oaths (22/12/2026, branch wt/music)
+
+Status: implemented and measured by machine; **nobody has listened to it, in game or out**. Copies to hear: `docs/audio/`.
+
+- **A synthetic pipe organ** (`tools/music_organ.py`): principal, flute, celeste, reed and 16' pedal ranks built by additive synthesis, chiff, detuned pipes, a stone-nave reverb.
+- **An original piece** of 3 min 37 s in D minor, 64 bars (`tools/music_score.py`): intro, theme, theme with a deceptive close, a reed song in F, a climbing sequence, development over pedal points, full-organ climax, one flute to end on the dominant. It loops on itself.
+- **Wings and moments**: a theme for each pact in its wing, a hushed version while an Elder speaks, an organ chord on arrival and a swell at the oath. All on the Music slider; the game's own music is silent in the Hall (not in the Seats or the Vault, which share the dimension).
+- **Drums for the wolves** (owner's request): synthesized great drum, frame drums, toms, gourd rattle and bone clicks (`tools/music_perc.py`), three against four under the horn call, building over three rounds, with far howl-like voices in the third.
+- **The hunters' own sound** (owner's request): a great clock ticking, an iron bell, timpani, field-drum beats and rolls, anvil strikes from the forge and a low male drone under the organ chorale.
+- Replaces the old `music.hall` chorale.
+
 ## Bodies that match the words: Nemeses and named voices (22/12/2026, branch wt/looks)
 
 Design: [docs/NEMESIS.md](docs/NEMESIS.md) section 13. Status: implemented, GameTest green, captured in the preview client; **no person has played or fought them**.
@@ -151,6 +162,15 @@ Design and numbers: [docs/FACTION_AI.md](docs/FACTION_AI.md) section 15. Status:
 - **Safety:** raiders (town and hearth raids) break and burn nothing unless `raidGriefing` is set; then `mobGriefing` and NeoForge events still apply.
 - **Config:** `townRaids`, `raidFrequency`, `townRaidMaxActive`, `townRaidGraceDays`, `townRaidCooldownDays`, `townRaidWarningDays`, `raidGriefing`.
 - **Network:** unchanged (`'20'`). Guide page "Attacks on Towns" (en and pt_br); `tools/i18n_raids_pt.py`.
+## Structures on real ground (22/12/2026, branch wt/ground)
+
+Status: implemented, measured with a headless worldgen probe and looked at in preview screenshots; **not tested in survival play**. Details: [docs/GENERATION.md](docs/GENERATION.md) "Real-terrain pass". Only newly generated chunks change.
+
+- Castles, cathedrals, camps and villages rest on the ground: support under every built column, natural embankments, lake sites floored at the water line, no trees or hills left inside rooms.
+- The Gallows Fort places all its tiles again (18 of 18), and the Blood Citadel, Bone Basilica and Cinder Forge regain the tiles that were silently dropped.
+- Nether and End structures got piers and crags instead of hanging over lava or the void; the Bone Basilica stands higher.
+- Lanterns at head height were raised or recessed.
+- New tools: `ground_probe.py`, `repair_jigsaws.py`, `fix_lamps.py`; preview scene `ground`. Map models rebaked.
 
 ## Final optimization round (22/12/2026, branch wt/opt3)
 

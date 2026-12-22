@@ -15,7 +15,8 @@ import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * The sounds only the listener can decide on (client side, loaded by NoctisClient): the heartbeat of a dying player, the inside of blood,
- * the Overworld night, the one-shots of Gehena and the music of the Limiar, the Hall and a boss. Ids and levels: docs/SOUND_HOOKS.md.
+ * the Overworld night, the one-shots of Gehena and the music of the Limiar and a boss. The Hall has its own ({@link HallMusic}).
+ * Ids and levels: docs/SOUND_HOOKS.md.
  */
 final class SoundLoops {
   private SoundLoops() {}
@@ -33,6 +34,7 @@ final class SoundLoops {
   static void init() {
     NeoForge.EVENT_BUS.addListener(SoundLoops::tick);
     NeoForge.EVENT_BUS.addListener(SoundLoops::music);
+    HallMusic.init();
   }
 
   static void tick(ClientTickEvent.Post e) {
@@ -153,12 +155,14 @@ final class SoundLoops {
     Music pick = null;
     if (l == null) {
       if (Config.SPEC.isLoaded() && Config.MENU_MUSIC.get()) pick = track("music.menu", 20, 600, true);
+    } else if (HallMusic.here()) {
+      e.setMusic(null); // the organ has the Hall to itself (HallMusic)
+      return;
     } else if (boss) pick = track("music.boss", 0, 20, true);
     else if (COMBAT.on()) pick = track("music.combat", 0, 100, true);
     else
       pick = switch (l.dimension().identifier().toString()) {
         case "noctis:limiar" -> track("music.limiar", 100, 600, false);
-        case "noctis:hall" -> track("music.hall", 100, 600, false);
         default -> HUNTERS.on() ? track("music.hunters", 100, 600, false) : null;
       };
     if (pick != null) e.setMusic(pick);

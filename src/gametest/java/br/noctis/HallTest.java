@@ -68,6 +68,15 @@ final class HallTest {
       test.assertTrue(!d.emitters().isEmpty() && !d.sounds().isEmpty() && !d.residents().isEmpty() && !d.approach().isEmpty() && !d.swear().isEmpty(), line + " is alive");
       for (var r : d.residents()) rigs.add(r.rig());
     }
+    // the organ: each altar stands in its own pact's music, the door and the seal in the great piece, the arenas in none
+    for (var d : plan.domains().values())
+      test.assertTrue(Hall.musicAt(d.altar().getX(), d.altar().getY(), d.altar().getZ(), 0) == Bloodline.pact(d.line()), "The altar of " + Bloodline.LINES[d.line()].id() + " hears its wing");
+    test.assertTrue(Hall.musicAt(plan.spawn().getX(), plan.spawn().getY(), plan.spawn().getZ(), 0) == 0 && Hall.musicAt(0, Hall.FLOOR + 1, 0, 2) == 0, "The arrival and the rotunda hear the great piece");
+    test.assertTrue(Hall.musicAt(SeatArena.BASE_X, 0, 0, 0) == -1 && Hall.musicAt(Vault.BASE_X, 0, 0, 0) == -1, "The Seats and the Vault have no organ");
+    for (String id : new String[] {"music.hall", "music.hall_hush", "music.hall_vampire", "music.hall_wolf", "music.hall_hunter", "hall.organ_swell", "hall.organ_arrival"}) {
+      var path = "/assets/noctis/sounds/organ/" + id.substring(id.indexOf('.') + 1).replace("organ_", "") + ".ogg";
+      test.assertTrue(Sounds.ALL.containsKey(id) && HallTest.class.getResource(path) != null, "Organ sound " + id);
+    }
     for (var rig : rigs) test.assertTrue(HallTest.class.getResource("/assets/noctis/rigs/" + rig + ".json") != null, "Rig " + rig);
     HallLife.books(hall);
     for (var l : plan.lecterns()) test.assertTrue(hall.getBlockEntity(l.pos()) instanceof LecternBlockEntity be && be.hasBook(), "Lectern " + l.book() + " holds its book");

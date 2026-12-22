@@ -44,6 +44,34 @@ LIMITS = {
 # chunk centre or four points 11 blocks round it (this replaces the old `noctis:dry_jigsaw` type of the realms pass)
 DRY = {'pack_camp', 'moon_shrine', 'wolf_den', 'moonhowl_circle', 'thornhide_grove', 'ashen_warren', 'ashen_warcamp', 'penitent_monastery',
        'blood_ossuary', 'blood_font', 'vampire_graveyard'}
+# Surface jigsaws that never had a beard (`terrain_adaptation: none`) yet stand on the land: the single camps and halls and the dungeons whose
+# entrance building is on the surface. Laid at the height of one point they floated on every slope (tools/ground_probe.py), so they are grounded too;
+# the survey and the fill follow only the columns the templates build at floor level, so the depths below are left alone. ferry_landing and
+# bjorn_longship are meant to stand in the water and keep their own projection.
+PLAIN = {'bloodmaw_camp', 'dawn_chapel', 'draugr_barrow', 'frost_longhouse', 'nightblade_hideout', 'strigoi_crypt', 'vesper_manor', 'silver_mine',
+         'werewolf_den', 'glacial_catacombs', 'sunken_catacombs'}
+# Structures at an absolute height (Nether, End): never surveyed or moved, only given something to stand on (`ground.anchor`): piers through air
+# and lava, a hanging crag over the End void. They also generate in the last decoration step, so basalt columns, deltas and the like cannot grow
+# through their rooms afterwards.
+ANCHOR = {'basalt_prison': 'minecraft:blackstone', 'blood_citadel': 'minecraft:blackstone', 'bone_basilica': 'minecraft:blackstone',
+          'cinder_forge': 'minecraft:blackstone', 'hunters_last_stand': 'minecraft:blackstone', 'vesper_blood_shrine': 'minecraft:blackstone',
+          'vharn_citadel': 'minecraft:blackstone', 'astral_observatory': 'minecraft:end_stone', 'end_ossuary': 'minecraft:end_stone',
+          'nyx_sanctum': 'minecraft:end_stone', 'void_cathedral': 'minecraft:end_stone', 'void_observatory': 'minecraft:end_stone'}
+# Every dry structure generates in the last decoration step: trees, ground disks and blobs, lakes, springs, dripstone and basalt columns all ran
+# after `surface_structures` and grew through walls and rooms. Only the three that stand in water keep their step.
+WET = {'sunken_cathedral', 'bjorn_longship', 'ferry_landing'}
+
+
+def anchored(d, name):
+    g = dict(layer=0, depth=40 if d.get('start_height', {}).get('absolute', 0) < 30 else 32, fallback=ANCHOR[name], anchor=True)
+    out = dict(d)
+    out['type'] = 'noctis:grounded'
+    out['terrain_adaptation'] = 'none'
+    out['step'] = 'top_layer_modification'
+    out['ground'] = g
+    return out
+
+
 DEFAULT = dict(max_fill=14, max_cut=12, max_wet=60, pad=6, depth=40, quantile=0.5)
 # Surface structures that keep a vanilla beard on purpose (absolute height in the Nether, the End or the sea). `--check` fails on any other beard, so a generator
 # that writes a plain `minecraft:jigsaw` for a surface settlement (tools/towns.py did, and vesper_castle lost its grounding in phase 9) cannot pass unnoticed.
@@ -51,13 +79,15 @@ BEARD_KEPT = {'basalt_prison', 'blood_citadel', 'bone_basilica', 'cinder_forge',
               'vesper_blood_shrine', 'vharn_citadel', 'void_observatory'}
 
 
-def convertible(d):
+def convertible(d, name=''):
     if d.get('type') == 'noctis:dry_jigsaw':  # retired type: same jigsaw fields, flooded-ground check now lives in `ground.dry`
         return d.get('step') == 'surface_structures' and isinstance(d.get('start_height'), dict) and 'absolute' in d['start_height']
     if d.get('type') != 'minecraft:jigsaw':
         return False
-    return (d.get('terrain_adaptation') in BEARDS and d.get('project_start_to_heightmap') == 'WORLD_SURFACE_WG'
-            and d.get('step') == 'surface_structures' and isinstance(d.get('start_height'), dict) and 'absolute' in d['start_height'])
+    projected = d.get('project_start_to_heightmap') == 'WORLD_SURFACE_WG' and isinstance(d.get('start_height'), dict) and 'absolute' in d['start_height']
+    if name in PLAIN:
+        return projected
+    return projected and d.get('terrain_adaptation') in BEARDS and d.get('step') == 'surface_structures'
 
 
 def convert(d, name):
@@ -77,7 +107,9 @@ def convert(d, name):
 def ground_json(d, name):
     """The JSON a generator should write for a surface jigsaw: grounded with the limits of `name` and the water setting of tools/waterproof.py.
     Anything that is not a convertible surface jigsaw comes back unchanged (it only gets the waterproof field). tools/towns.py calls this when it writes a settlement."""
-    out = convert(d, name) if convertible(d) else dict(d)
+    out = anchored(d, name) if name in ANCHOR else convert(d, name) if convertible(d, name) else dict(d)
+    if name not in WET:
+        out['step'] = 'top_layer_modification'
     if name not in {'bjorn_longship', 'ferry_landing', 'drowned_abbey', 'sunken_cathedral'}:
         out['liquid_settings'] = 'ignore_waterlogging'
     return out
@@ -89,6 +121,18 @@ def main():
     changed, rows, bad = 0, [], []
     for f in sorted(DIR.glob('*.json')):
         d = json.loads(f.read_text(encoding='utf-8'))
+        if f.stem not in WET:
+            want = anchored(d, f.stem) if f.stem in ANCHOR else dict(d, step='top_layer_modification')
+            if want != d:
+                if check:
+                    bad.append(f.stem + ' (not anchored or not generated last)')
+                elif not dry:
+                    f.write_text(json.dumps(want, indent=2), encoding='utf-8')
+                d = want
+                changed += 1
+        if f.stem in ANCHOR:
+            rows.append((f.stem, 'anchored ' + ANCHOR[f.stem], 0, 0, 0, 0))
+            continue
         if d.get('type') == 'noctis:grounded':
             g = dict(DEFAULT)
             g.update(LIMITS.get(f.stem, {}))
@@ -105,7 +149,7 @@ def main():
                 changed += 1
             rows.append((f.stem, 'grounded', g['layer'], g['max_fill'], g['max_cut'], g['max_wet']))
             continue
-        if convertible(d):
+        if convertible(d, f.stem):
             bad.append(f.stem)
             nd = convert(d, f.stem)
             if not dry and not check:

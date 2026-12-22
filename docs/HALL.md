@@ -71,16 +71,20 @@ turning round at the arrival and from the rotunda through the south arch. The pi
 
 ![The organ](gallery/hall2-organ.png)
 
-## Music regions
+## Music
 
-The music work decides the piece by position. For this plan, with `y` relative to the hall floor:
+The Hall has an organ in sound (`tools/music_organ.py`, `HallMusic`): the great piece in the rotunda and the arrival, a theme per
+pact in its rooms, a hushed version during an Elder's conversation, a chord on arrival and a swell at the oath. `Hall.musicAt`
+decides by position (heights from the hall floor):
 
-- wolf (north): `z < -16`, or `y < -1` and `z > 16` (the den);
-- vampire (west): `x < -16`;
-- hunter (east): `x > 16`;
-- the great piece: everywhere else (rotunda, arrival).
+| Piece | Where |
+|---|---|
+| wolf | north rooms (`-z > 16`), and the den (`y < -1` and `z > 16`) |
+| vampire | west rooms (`x < -16`) |
+| hunter | east rooms (`x > 16`) |
+| the great piece | everywhere else |
 
-Leave a threshold of about two blocks before going back (14 instead of 16).
+The piece already playing holds on two blocks closer in, so a doorway does not flap.
 
 ## How it is built
 
