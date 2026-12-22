@@ -477,7 +477,7 @@ final class Denizens {
       }
       var f = FACTIONS[faction()];
       int tier = tier(p, faction());
-      if (tier < 0) {
+      if (tier < 0 && !Market.serves(p, this)) {
         say(p, T.tr("%s §7turns away. %s does not deal with its enemies.", T.col(f.color, getName()), f.title()));
         level().playSound(null, blockPosition(), Sounds.get("npc." + voice() + ".no"), net.minecraft.sounds.SoundSource.NEUTRAL, 1, .9f);
         return InteractionResult.SUCCESS;
@@ -487,7 +487,7 @@ final class Denizens {
         return InteractionResult.SUCCESS;
       }
       // Nobles give contracts; sneak to see their wares instead.
-      if (role() == 4 && !p.isShiftKeyDown()) {
+      if (role() == 4 && !p.isShiftKeyDown() && tier >= 0) {
         talk(p, this);
         return InteractionResult.SUCCESS;
       }

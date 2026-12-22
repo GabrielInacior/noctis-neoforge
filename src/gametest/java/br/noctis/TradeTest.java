@@ -47,6 +47,7 @@ final class TradeTest {
     acquire(test);
     departments(test);
     gates(test);
+    outsiders(test);
     System.out.println("NOCTIS TRADE checks " + checks);
   }
 
@@ -554,6 +555,45 @@ final class TradeTest {
       Noctis.put(p, "blevel", 100);
     }
     d.discard();
+  }
+
+  /** Every house's specialty can be reached by a rival, dearer and without rank goods; open enmity closes the counter. */
+  private static void outsiders(GameTestHelper test) {
+    var p = NpcBrainTest.survivor(test);
+    p.getAbilities().instabuild = false;
+    for (int f = 0; f < Denizens.FACTIONS.length; f++) {
+      p.getPersistentData().remove("noctis");
+      // the customer is sworn to another pact, so every house of the two others starts below standing
+      Noctis.put(p, "path", Denizens.FACTIONS[f].clan() % 3 + 1);
+      Noctis.put(p, "blevel", 100);
+      int line = OathStanding.PATRONS[f];
+      Noctis.put(p, "oath_" + Bloodline.LINES[line].id(), -20 - OathStanding.standing(p, line));
+      String name = Denizens.FACTIONS[f].id();
+      ok(test, Market.outsider(p, f), name + ": the customer is not a stranger");
+      for (int role = 0; role < Denizens.ROLES.length; role++) {
+        var d = Denizens.spawn(test.getLevel(), p.blockPosition().offset(1, 0, 0), f, role, 3);
+        d.setNoAi(true);
+        boolean keeper = role == Market.SPECIALIST[f];
+        ok(test, Market.serves(p, d) == keeper, name + ": a stranger is " + (keeper ? "refused by the specialist" : "served by " + Denizens.ROLES[role]));
+        if (keeper) {
+          var view = Market.book(test.getLevel().getServer()).view(p, d, Component.empty());
+          var tabs = view.tabs().stream().map(tab -> tab.id()).toList();
+          ok(test, !tabs.contains("order") && !tabs.contains("repair") && !tabs.contains("black"), name + ": a stranger is given more than buying and selling: " + tabs);
+          long open = view.tabs().getFirst().rows().stream().filter(r -> !r.locked()).count();
+          ok(test, open >= 8, name + ": only " + open + " goods open to a stranger");
+          var c = Market.ctx(p, d);
+          var ranked = new TradeData.Ware("silver_ingot", 1, 1, 1, 1, 2, 1, null, 0, 0, 0, false);
+          ok(test, !Market.lock(c, ranked).getString().isEmpty(), name + ": a stranger is sold rank goods");
+          // open enmity
+          Noctis.put(p, "oath_" + Bloodline.LINES[line].id(), -100);
+          ok(test, !Market.serves(p, d), name + ": an open enemy is served");
+          Noctis.put(p, "oath_" + Bloodline.LINES[line].id(), 0);
+          Noctis.put(p, "oath_" + Bloodline.LINES[line].id(), -20 - OathStanding.standing(p, line));
+        }
+        d.discard();
+      }
+    }
+    p.getPersistentData().remove("noctis");
   }
 }
 
