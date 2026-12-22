@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:flintlock_pistol"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:armory/double_barrel",
+      "noctis:armory/ember_pistol",
+      "noctis:armory/pepperbox_revolver"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:vesper_shingle_slab"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:vesper_eave_bracket",
+      "noctis:vesper_gutter",
+      "noctis:vesper_ridge_cap"
+    ]
+  }
+}

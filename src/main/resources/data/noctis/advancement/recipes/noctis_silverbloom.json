@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:silverbloom"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:initiate_thornhide_blade",
+      "noctis:initiate_thornhide_boots",
+      "noctis:initiate_thornhide_chestplate",
+      "noctis:initiate_thornhide_helmet",
+      "noctis:initiate_thornhide_leggings",
+      "noctis:thornhide_lantern"
+    ]
+  }
+}

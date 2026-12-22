@@ -1183,3 +1183,43 @@ Builds beaten at once on fight time and margin by another build of the same pact
 Plain gear has no wall: Frostgold 12, Silver 14, Spirit Iron 17, Moonsteel 19, Sunstone 20, Vermilion 22, Gehenite 26 armour points. It sits under the bloodline tier of the same era (the sums are in docs/GEAR.md), so it is a stepping stone and a socket carrier, never a skip: the first plain set above a tier is Gehenite (26, Blood Level 55 at the earliest), under Exalted (28, wall 40).
 
 <!-- DEPTH:END -->
+
+## Verbs, Guard spoke, Capstone Trials, tempering and grafts (22/12/2026, branch wt/verbs)
+
+Status: implemented, unit-tested in the game test server and simulated. **Not played by a person**; every number below is a simulator's or a design choice until it is.
+
+### Verbs (tiers II and III)
+
+Data: `tools/verb_data.py` -> `doctrines.json` (`verb`), run by `Verbs.java`. A doctrine that carries a verb keeps half of its old numbers (`VERB_STATS` in `tools/prog_data.py`). Damage numbers are base units multiplied by the art power, like an art's. The full list with trigger and text is the guide page `verbs`.
+
+| Pact | Tier II | Tier III |
+|---|---|---|
+| Vampire | Execute (execution), Retort (counter), Thrall (summon on kill) | Crimson Tide (kill chain), Night Step (dodge), Resonant Blood (on art) |
+| Werewolf | Frenzy (kill stacks), Moonwell (stance), Storm Howl (on art) | Apex Pounce (dodge leap), Refuse Death (counter), Call of the Pack (summon) |
+| Hunter | Marked Quarry (execution mark), Riposte (sneak counter), Trip Charge (dodge) | Order (alternating blade and shot), Vigil (stance), Trap Field (on art) |
+
+A "dodge" is a sneak tapped while sprinting. No verb scans the world each tick: one flag read per bound player for the dodge, a position check every 5 ticks for stances, everything else from events.
+
+### Verb and glyph calibration (simulated, `python tools/verb_sim.py`, part of `might_sim.py --check`)
+
+- One verb moves a boss margin by x1.00 to x1.29 (band x0.99 to x1.40); a tier II and tier III pair by x1.00 to x1.59 (band up to x1.60). Kill-triggered verbs are worth nothing on a lone boss by design.
+- On a pack each verb is worth +8% to +82% of the weapon's output (rough model: four bodies an area, one death every 3 s).
+- The USE table of the simulator (how often a dodge or stance is really used) is an assumption.
+- Glyphs: on a boss one glyph is at most x1.09 total output, the two best x1.17. On a pack the spreading glyphs add +50% to +80% of an art. Changed numbers: Piercing 60% -> 50%, Arc 40% -> 35%, Burst 30% -> 25%, Embers 12% -> 5% a tick, Surge 25% -> 15% refund, Focus 15% -> 20% cost.
+
+### Signature mechanic: three proposals, one built
+
+1. **Nemesis Grafting** (built): take one trait of a slain Nemesis, strength and weakness both; its clan smells it.
+2. Blood Debt: the damage a Nemesis dealt to you is stored and paid back at the next meeting. Rejected: a number nobody sees, and it rewards losing.
+3. Battle scars in the world: fights leave ground that both sides later use. Rejected for now: needs world writes and a worldgen-safe cleanup, a poor fit for the budget.
+
+See [NEMESIS](NEMESIS.md) "Grafts".
+
+Captures (preview client, `-PnoctisShowcase=verbs`, staged characters on a flat world): [Crimson Tide](gallery/verbs-crimson-tide.png), [Storm Howl](gallery/verbs-storm-howl.png), [Trap Field](gallery/verbs-trap-field.png), [Mirror of Thirst](gallery/verbs-trial-1.png), [Moon Alpha](gallery/verbs-trial-2.png), [Warden of Ash](gallery/verbs-trial-3.png), [Dawn Judgement](gallery/verbs-dawn-judgement.png), [Red Eclipse](gallery/verbs-red-eclipse.png).
+
+### Capstone Trials (the level 90 to 100 stretch)
+
+`Capstones.java` and `Ultimate.java`. Ranks I, II, III open at 90, 95, 100; a champion (a scaled Fiend, health = the character's own sustained damage x 70, 90 or 110 s) in a ring of 16, with a marked-ground slam and one mechanic per pact. Rank I grants the Ultimate Art (Red Eclipse, Primal Moon, Dawn Judgement), II charges 30% faster, III adds duration or a wave. **Not simulated and not played**: the fight length is set from the damage formula, the difficulty (slam 20% to 32% of health) is a guess. The added play time (three fights with failures, then an ultimate to learn) has not been measured; it does not by itself close the 3.7 h gap of the audit.
+## Oblivion (22/12/2026, branch wt/fixes1)
+
+The Elixir of Oblivion ends a character. It clears the pact, bloodline, Blood Level and Blood XP, the Web, learned arts and their mastery, the wheel, the seal, victories, key attunement, any form, and the whole layer on top of the Web (Renown, doctrines, glyphs, feats and their Web points, titles, Paragon, Torment). What the world remembers about the person stays: clan standing, the Compact's bonds, Nemeses, story and dialogue flags, places. Feats can be earned again, which gives nothing extra because what they paid was cleared too. Elder Hearts already absorbed are kept, as before.

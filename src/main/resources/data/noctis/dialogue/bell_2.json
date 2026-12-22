@@ -55,6 +55,18 @@
      ],
      "go": "right",
      "text": "noctis.dlg.bell_2.start.o3"
+    },
+    {
+     "do": [
+      "flag:bell_solved"
+     ],
+     "go": "right",
+     "if": [
+      "conscience<=-2"
+     ],
+     "show": true,
+     "text": "noctis.dlg.bell_2.start.o4",
+     "why": "noctis.dlg.bell_2.start.o4.why"
     }
    ],
    "speaker": "gideon"

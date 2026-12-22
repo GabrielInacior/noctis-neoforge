@@ -151,6 +151,8 @@ public class Noctis {
     Ores.init();
     RealmOres.init();
     Gear.init();
+    Temper.register();
+    Temper.init();
     GearKit.init(bus);
     GearCraft.init(bus);
     WorldBrain.init();
@@ -160,9 +162,13 @@ public class Noctis {
     Raids.init();
     Parties.init();
     Territory.init();
+    Assaults.init();
     Nemesis.init();
     QuestFamilies.init();
     SceneTalk.init();
+    Guidance.init();
+    Prologue.init();
+    Trials.init();
     NemesisBody.init();
     NemesisVerbs.init();
     NemesisTalk.init();
@@ -172,6 +178,8 @@ public class Noctis {
     Dialogue.init();
     Ledger.init();
     Lessons.init();
+    Coins.init();
+    Market.init();
     ITEMS.register(bus);
     bus.addListener(Ledger::register);
     registerTab(bus);
@@ -202,6 +210,7 @@ public class Noctis {
     d.remove("end");
     d.remove("feeding");
     d.remove("proclamation");
+    if (e.isWasDeath()) Forms.strip(d);
     e.getEntity().getPersistentData().put("noctis", d);
   }
 
@@ -312,7 +321,7 @@ public class Noctis {
                     int node = -1;
                     for (var t : Web.TALENT_OF.entrySet()) if (t.getValue() == s) node = t.getKey();
                     if (get(p, "path") == 0 || skill(p, s) || !Web.take(p, node))
-                      say(p, T.tr("§cTake it in the Blood Web (J): it needs points, Blood Level and a path."));
+                      say(p, T.tr("§cTake it in the Blood Web (Pact Menu, %s): it needs points, Blood Level and a path.", net.minecraft.network.chat.Component.keybind("key.noctis.book")));
                     menu(p);
                     return 1;
                   }));
@@ -517,6 +526,7 @@ public class Noctis {
           say(p, T.tr("§cSneak and use to erase your pact and skills."));
         else if (id != 4 && f != 0) say(p, T.tr("§7Your soul is already bound."));
         else {
+          if (id == 4) forgetCharacter(p);
           put(p, "path", id == 4 ? 0 : id);
           put(p, "wins", 0);
           put(p, "trials", 0);
@@ -551,6 +561,26 @@ public class Noctis {
       }
       return InteractionResult.SUCCESS;
     }
+  }
+
+  /**
+   * The Elixir of Oblivion ends a character (docs/PROGRESSION.md "Oblivion"): whatever was earned as this creature goes with it, so that a new
+   * pact starts clean. What the world remembers about the person (clan standing, the Compact's bonds, Nemeses, story, places) stays.
+   */
+  private static void forgetCharacter(ServerPlayer p) {
+    Forms.end(p);
+    var d = data(p);
+    Forms.strip(d);
+    d.remove("pg");
+    d.remove("blevel");
+    d.remove("bxp");
+    for (String k : java.util.List.copyOf(d.keySet())) if (k.startsWith("mx.")) d.remove(k);
+    Progress.forget(p.getUUID());
+    p.getAbilities().mayfly = p.isCreative() || p.isSpectator();
+    if (!p.getAbilities().mayfly) p.getAbilities().flying = false;
+    p.onUpdateAbilities();
+    Progress.refresh(p);
+    Progress.sync(p);
   }
 
   static void travel(ServerPlayer p) {

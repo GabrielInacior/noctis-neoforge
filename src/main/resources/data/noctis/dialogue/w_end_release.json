@@ -1,6 +1,10 @@
 {
  "id": "w_end_release",
  "nodes": {
+  "ask": {
+   "end": true,
+   "line": "noctis.dlg.w_end_release.ask"
+  },
   "book": {
    "end": true,
    "line": "noctis.dlg.w_end_release.book",
@@ -43,6 +47,15 @@
      ],
      "go": "book",
      "text": "noctis.dlg.w_end_release.start.o2"
+    },
+    {
+     "go": "ask",
+     "if": [
+      "level>=60"
+     ],
+     "show": true,
+     "text": "noctis.dlg.w_end_release.start.o3",
+     "why": "noctis.dlg.w_end_release.start.o3.why"
     }
    ],
    "speaker": "narrator"

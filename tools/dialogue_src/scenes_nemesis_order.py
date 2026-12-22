@@ -87,7 +87,7 @@ SCENES.append(S('nem_taunt_order', 'nemesis', {
     ]),
     'venal': n("Well, now. A figure is named, with a supplement for perjury and a smaller one for wear on the conscience. It is depressingly reasonable.",
                "Bom, veja bem. Sai um valor, com um adicional por perjúrio e outro menor por desgaste de consciência. É deprimente de tão razoável.", [
-        o("Pay it.", "Pagar.", 'end', ['take:minecraft:emerald*16', 'grudge:-2', 'rumour:nemesis_secrets']),
+        o("Pay it.", "Pagar.", 'end', ['take:noctis:silver*300', 'grudge:-2', 'rumour:nemesis_secrets']),
         o("I wanted only to hear the price.", "Eu só queria ouvir o preço.", 'fight', ['rumour:nemesis_secrets', 'grudge:+2']),
     ], sp='narrator'),
     'zealot': n("Then you were raised for me to put down a second time, so that my faith might have exercise! {nemesis} is shining with it. It is impossible to insult anybody who has just been handed a miracle and a torch.",

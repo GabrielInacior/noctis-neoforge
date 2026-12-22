@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:catacomb_slate_bricks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:catacomb_slate_brick_slab",
+      "noctis:catacomb_slate_brick_stairs",
+      "noctis:survival/catacomb_slate_brick_wall"
+    ]
+  }
+}

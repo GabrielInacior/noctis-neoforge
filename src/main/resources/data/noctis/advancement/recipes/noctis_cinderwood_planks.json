@@ -1,0 +1,40 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:cinderwood_planks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:cinderwood_slab",
+      "noctis:cinderwood_stairs",
+      "noctis:salon/cinder_bellows",
+      "noctis:salon/cinder_bookcase",
+      "noctis:salon/cinder_coal_bin",
+      "noctis:salon/cinder_hanging_sign",
+      "noctis:salon/cinder_ingot_rack",
+      "noctis:salon/cinder_library_wall",
+      "noctis:salon/cinder_market_stall",
+      "noctis:salon/cinder_tool_wall",
+      "noctis:survival/cinderwood_button",
+      "noctis:survival/cinderwood_door",
+      "noctis:survival/cinderwood_fence",
+      "noctis:survival/cinderwood_fence_gate",
+      "noctis:survival/cinderwood_pressure_plate",
+      "noctis:survival/cinderwood_trapdoor"
+    ]
+  }
+}

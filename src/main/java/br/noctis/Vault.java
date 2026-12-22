@@ -105,7 +105,7 @@ final class Vault {
       e.setCanceled(true);
       e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
       throne(p);
-    } else if (Hall.inHall(p) && Math.abs(at.getX() - Hall.originX(pact)) <= 1 && Math.abs(at.getZ()) <= 1 && at.getY() == Hall.FLOOR) {
+    } else if (Hall.inHall(p) && Math.abs(at.getX()) <= 1 && Math.abs(at.getZ()) <= 1 && at.getY() == Hall.FLOOR) {
       e.setCanceled(true);
       e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
       if (!open(p)) {
@@ -149,7 +149,7 @@ final class Vault {
     int pact = Math.max(1, Noctis.get(p, "path"));
     if (!(p.level().getServer().getLevel(Hall.KEY) instanceof ServerLevel hall)) return;
     p.setDeltaMovement(0, 0, 0);
-    p.teleportTo(hall, Hall.originX(pact) + .5, Hall.FLOOR + 1, Hall.SPAWN_Z, Set.of(), 0, 0, true);
+    p.teleportTo(hall, .5, Hall.FLOOR + 1, 4.5, Set.of(), 0, 0, true);
     p.setDeltaMovement(0, 0, 0);
   }
 
@@ -267,7 +267,7 @@ final class Vault {
   /** A column of light over the inlay of the crossing, for the one whose Corona is whole. */
   static void door(ServerPlayer p, ServerLevel l) {
     int pact = Noctis.get(p, "path");
-    double cx = Hall.originX(pact) + .5, cz = .5;
+    double cx = .5, cz = .5;
     int h = deed(p) == NO ? 0xffd860 : deed(p) == RELEASE ? 0xd0283c : deed(p) == MEND ? 0x6fd0ff : 0xffe9a8;
     for (int i = 0; i < 4; i++) l.sendParticles(p, new DustParticleOptions(h, 1.2f), true, false, cx + Math.cos(p.tickCount * .2 + i * 1.57) * .8, Hall.FLOOR + 1.2 + i * .35, cz + Math.sin(p.tickCount * .2 + i * 1.57) * .8, 1, 0, 0, 0, 0);
   }

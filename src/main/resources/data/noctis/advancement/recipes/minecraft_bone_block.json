@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:bone_block"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:crypt/bone_throne",
+      "noctis:crypt/ossuary_wall",
+      "noctis:crypt/skull_candles",
+      "noctis:gore/chained_skeleton",
+      "noctis:gore/ribcage",
+      "noctis:gore/slumped_skeleton"
+    ]
+  }
+}

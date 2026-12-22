@@ -20,14 +20,14 @@
     },
     {
      "do": [
-      "take:minecraft:emerald*16",
+      "take:noctis:silver*300",
       "flag:ulf_bought_out",
       "conscience:-2",
       "esteem:+10"
      ],
      "go": "bought",
      "if": [
-      "item:minecraft:emerald*16"
+      "item:noctis:silver*300"
      ],
      "show": true,
      "text": "noctis.dlg.ulf_3.choice.o2",
@@ -37,7 +37,7 @@
     {
      "do": [
       "flag:ulf_cut",
-      "give:minecraft:emerald*6",
+      "give:noctis:silver*100",
       "conscience:+2",
       "esteem:-6"
      ],

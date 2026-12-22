@@ -92,13 +92,13 @@ final class VerdictShowcase {
   private static BlockPos altar;
 
   private static Dread.Boss echo() {
-    var all = hall.getEntitiesOfClass(Dread.Boss.class, new AABB(Hall.originX(1) - 40, Hall.FLOOR - 4, -40, Hall.originX(1) + 40, Hall.FLOOR + 30, 40));
+    var all = hall.getEntitiesOfClass(Dread.Boss.class, new AABB(-40, Hall.FLOOR - 4, -40, 40, Hall.FLOOR + 30, 40));
     return all.isEmpty() ? null : all.getFirst();
   }
 
   /** Looks at the altar of Vesper from three blocks toward the crossing. */
   private static void stand(ServerPlayer p) {
-    double ox = Hall.originX(1) + .5;
+    double ox = .5;
     double dx = ox - (altar.getX() + .5), dz = .5 - (altar.getZ() + .5);
     double len = Math.max(.001, Math.sqrt(dx * dx + dz * dz));
     look(p, hall, altar.getX() + .5 + dx / len * 3, Hall.FLOOR + 1, altar.getZ() + .5 + dz / len * 3, altar.getX() + .5, Hall.FLOOR + 2, altar.getZ() + .5);
@@ -137,7 +137,7 @@ final class VerdictShowcase {
     server(mc, 40, p -> {
       if (altar == null) {
         var found = new BlockPos[1];
-        double ox = Hall.originX(1);
+        double ox = 0;
         for (int x = (int) ox - 30; x <= ox + 30 && found[0] == null; x++)
           for (int z = -30; z <= 30 && found[0] == null; z++)
             for (int y = Hall.FLOOR; y <= Hall.FLOOR + 3; y++) {
@@ -188,7 +188,7 @@ final class VerdictShowcase {
     after(10, () -> mc.setScreen(null));
     server(mc, 20, p -> {
       log("after befriend: tessera " + Compact.how(p, 0) + " ending " + data(p).getIntOr(Verdict.ENDING, 0));
-      double ox = Hall.originX(1) + .5;
+      double ox = .5;
       look(p, hall, ox, Hall.FLOOR + 6.2, 1.0, ox, Hall.FLOOR + 7.6, -4.5);
     });
     after(2, () -> mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN));
@@ -228,7 +228,7 @@ final class VerdictShowcase {
     });
     server(mc, 60, p -> {
       log("after kill: tessera " + Compact.how(p, 0) + " orphaned " + Verdict.orphaned(p) + " ending " + data(p).getIntOr(Verdict.ENDING, 0) + " lifted " + Verdict.lifted(p));
-      double ox = Hall.originX(1) + .5;
+      double ox = .5;
       look(p, hall, ox, Hall.FLOOR + 6.2, 1.0, ox, Hall.FLOOR + 7.6, -4.5);
     });
     shot(mc, 40, "fell_chat");

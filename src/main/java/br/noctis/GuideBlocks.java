@@ -29,14 +29,13 @@ import net.minecraft.world.item.ItemStack;
 final class GuideBlocks {
   private GuideBlocks() {}
 
-  static final int TEXT = 0xffd3c1bf, MUTED = 0xffac91a2, GOLD = 0xffe3ad66, PALE = 0xffffe5b4, LINK = 0xff8fd0ff,
-      CODE = 0xfff0c070, GREEN = 0xff9cdeb2, RED = 0xffe0354f, LINE = 0xff694657, DARK = 0xff120f1c;
+  static final int TEXT = Skin.MORTAL.text(), MUTED = Skin.MORTAL.muted(), GOLD = Skin.MORTAL.accent(), PALE = Skin.MORTAL.bright(), LINK = 0xff8fd0ff,
+      CODE = Skin.WARN, GREEN = Skin.GOOD, RED = Skin.BAD, LINE = Skin.MORTAL.metalDark(), DARK = Skin.MORTAL.well();
 
   /** What an element needs to draw one frame. Filled by the screen. */
-  /** A quiet card on the page: a soft tint and a thin accent line at its left edge, no frame. */
+  /** A card on the page, raised from the pane; no frame of its own. */
   static void card(Ctx c, boolean hot, int x, int y, int w, int h) {
-    c.g.fill(x, y, x + w, y + h, hot ? 0x34ffe5b4 : 0x22000000);
-    c.g.fill(x, y, x + 1, y + h, hot ? 0xaae3ad66 : 0x55694657);
+    UiKit.card(c.g, Skin.of(c.pact), x, y, w, h, false, hot);
   }
 
   static final class Ctx {
@@ -148,12 +147,12 @@ final class GuideBlocks {
   }
 
   static void slot(Ctx c, ItemStack s, int x, int y) {
-    c.g.fill(x - 1, y - 1, x + 17, y + 17, 0x40000000);
+    UiKit.slot(c.g, Skin.of(c.pact), x - 1, y - 1);
     if (!s.isEmpty()) {
       c.g.fakeItem(s, x, y);
       if (s.getCount() > 1) c.g.itemDecorations(c.font, s, x, y);
       if (over(c, x, y, 16, 16)) {
-        c.g.fill(x, y, x + 16, y + 16, 0x40ffe5b4);
+        c.g.fill(x, y, x + 16, y + 16, Skin.alpha(PALE, 0x40));
         c.tip = s;
       }
     }
@@ -230,10 +229,7 @@ final class GuideBlocks {
     void draw(Ctx c, int x, int y, int w) {
       var comp = Component.literal(text).withStyle(Style.EMPTY.withBold(major).withColor(major ? GOLD : PALE));
       c.g.text(c.font, comp, x, y + (major ? 8 : 3), 0xffffffff, false);
-      if (major) {
-        c.g.fill(x, y + 19, x + w, y + 20, LINE);
-        c.g.fill(x, y + 19, x + Math.min(w, c.font.width(comp) + 6), y + 20, GOLD);
-      }
+      if (major) UiKit.rule(c.g, Skin.of(c.pact), x, y + 19, w);
     }
 
     @Override
@@ -369,7 +365,7 @@ final class GuideBlocks {
       int yy = y + 1, ri = 0;
       if (table) {
         int hh = rowH.get(0);
-        c.g.fill(x, yy, x + w, yy + hh, 0xff2a1d2c);
+        c.g.fill(x, yy, x + w, yy + hh, Skin.alpha(Skin.of(c.pact).metal(), 0x30));
         int cx = x;
         for (int col = 0; col < colW.length; col++) {
           var l = head.get(col);
@@ -383,7 +379,7 @@ final class GuideBlocks {
       for (var row : cells) {
         int rh = rowH.get(ri++);
         if (yy + rh >= c.top && yy <= c.bottom) {
-          if (n % 2 == 0) c.g.fill(x, yy, x + w, yy + rh, 0x18ffe5b4);
+          if (n % 2 == 0) c.g.fill(x, yy, x + w, yy + rh, Skin.alpha(PALE, 0x0c));
           int cx = x;
           for (int col = 0; col < colW.length; col++) {
             var l = row.get(col);
@@ -394,7 +390,7 @@ final class GuideBlocks {
         yy += rh;
         n++;
       }
-      c.g.fill(x, y + h - 1, x + w, y + h, LINE);
+      UiKit.rule(c.g, Skin.of(c.pact), x, y + h - 1, w);
     }
 
     @Override
@@ -445,11 +441,11 @@ final class GuideBlocks {
     void draw(Ctx c, int x, int y, int w) {
       int ox = x + (w - dw) / 2, oy = y + 4;
       if (!src.isEmpty() && UiKit.has(src)) {
-        c.g.fill(ox - 1, oy - 1, ox + dw + 1, oy + dh + 1, 0x40000000);
+        UiKit.well(c.g, Skin.of(c.pact), ox - 2, oy - 2, dw + 4, dh + 4);
         c.g.blit(RenderPipelines.GUI_TEXTURED, UiKit.tex(src), ox, oy, 0f, 0f, dw, dh, iw, ih, iw, ih);
       } else {
         card(c, false, ox, oy, dw, dh);
-        c.g.fill(ox + 8, oy + 8, ox + dw - 8, oy + dh - 8, 0x30ffe5b4);
+        UiKit.well(c.g, Skin.of(c.pact), ox + 8, oy + 8, dw - 16, dh - 16);
         c.g.centeredText(c.font, Component.literal(TC.s("Illustration pending")), ox + dw / 2, oy + dh / 2 - 4, MUTED);
       }
       for (int i = 0; i < cap.size(); i++) c.g.centeredText(c.font, cap.get(i), x + w / 2, oy + dh + 5 + i * 10, MUTED);
@@ -465,7 +461,7 @@ final class GuideBlocks {
     Callout(Font font, int w, String kind, String text) {
       color = switch (kind) {
         case "warn" -> RED;
-        case "lore" -> 0xffc88cfb;
+        case "lore" -> Skin.ARCANE;
         default -> GREEN;
       };
       label = TC.s(switch (kind) {
@@ -601,12 +597,11 @@ final class GuideBlocks {
         var l = lines.get(i);
         int rh = Math.max(16, l.size() * 10 + 6);
         if (next) {
-          c.g.fill(x, yy, x + w, yy + rh, 0x30e3ad66);
-          c.g.fill(x, yy, x + 2, yy + rh, GOLD);
+          UiKit.row(c.g, Skin.of(c.pact), x, yy, w, rh, true, false);
         }
         int bx = x + 6, by = yy + (rh - 10) / 2;
-        c.g.fill(bx, by, bx + 10, by + 10, done ? 0xff1f4a30 : 0xff120c16);
-        c.g.outline(bx, by, 10, 10, done ? GREEN : next ? GOLD : LINE);
+        UiKit.well(c.g, Skin.of(c.pact), bx, by, 10, 10);
+        if (next) c.g.fill(bx + 4, by + 4, bx + 6, by + 6, GOLD);
         if (done) {
           c.g.fill(bx + 2, by + 5, bx + 4, by + 8, GREEN);
           c.g.fill(bx + 4, by + 6, bx + 8, by + 3, GREEN);

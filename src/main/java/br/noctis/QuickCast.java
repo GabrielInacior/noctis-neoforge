@@ -113,8 +113,8 @@ final class QuickCast {
     var f = form;
     if (f == null || f.art() < 0 || f.art() >= Arts.ALL.size()) return;
     boolean endless = f.left() == Forms.FOREVER;
-    g.fill(x, y, x + 56, y + 18, 0xd0100a18);
-    g.fill(x, y, x + 56, y + 1, tint);
+    UiKit.hud(g, x, y, 56, 18, 0, 0xd0);
+    g.fill(x + 1, y, x + 55, y + 1, tint);
     g.pose().pushMatrix();
     g.pose().translate(x + 2, y + 2);
     g.pose().scale(.875f, .875f);
@@ -154,31 +154,25 @@ final class QuickCast {
           case 2 -> 0xff78d8ff;
           default -> 0xffffca55;
         };
-    // The plate is pixel art, one frame per bloodline (tools/hud.py). Before an Oath only the
-    // text and bar part of the frame is shown.
+    var kit = Skin.of(a.path());
     if (side == AtlasOptions.Plate.OFF) {
       formCounter(g, mc, x, y - (hintUntil > mc.player.tickCount ? 34 : 20), tint);
       return;
     }
-    String frame = "plate_" + (a.line() < 0 ? Bloodline.LINES[(a.path() - 1) * 4].id() : Bloodline.LINES[a.line()].id());
-    if (a.line() < 0) UiKit.blit(g, frame, x + 21, y, 21, 0, 35, 22, 56, 22);
-    else UiKit.blit(g, frame, x, y, 0, 0, 56, 22, 56, 22);
-    int bar = Math.clamp((a.energy() * 30 + a.cap() - 1) / a.cap(), 0, 30);
-    if (bar > 0) {
-      g.fill(x + 22, y + 15, x + 22 + bar, y + 18, energy);
-      g.fill(x + 22, y + 15, x + 22 + bar, y + 16, lift(energy, .45f));
-      g.fill(x + 22, y + 17, x + 22 + bar, y + 18, lift(energy, -.35f));
-      if (bar < 30) g.fill(x + 22 + bar, y + 15, x + 23 + bar, y + 18, lift(energy, .7f));
-    }
-    for (int tick = 1; tick < 5; tick++) g.fill(x + 22 + tick * 6, y + 15, x + 23 + tick * 6, y + 18, 0x6606020a);
+    // the plate is the kit's HUD box; before an Oath only the number and its bar are there
+    int left0 = a.line() < 0 ? x + 20 : x;
+    UiKit.hud(g, left0, y, x + 56 - left0, 22, 0, 0xd0);
+    g.fill(left0 + 1, y, x + 55, y + 1, tint);
+    if (a.line() >= 0) UiKit.slot(g, kit, x + 2, y + 2);
+    UiKit.bar(g, kit, x + 22, y + 14, 32, 5, a.energy() / (float) Math.max(1, a.cap()), energy);
     g.centeredText(
         mc.font,
         net.minecraft.network.chat.Component.literal("" + a.energy()),
-        x + 37,
+        x + 38,
         y + 4,
-        0xffffefda);
+        kit.bright());
     if (a.exposure() > 0)
-      g.fill(x + 22, y + 19, x + 22 + (a.exposure() * 30 + 99) / 100, y + 20, 0xffff8037);
+      g.fill(x + 23, y + 20, x + 23 + (a.exposure() * 30 + 99) / 100, y + 21, Skin.WARN);
     formCounter(g, mc, x, y - (hintUntil > mc.player.tickCount ? 34 : 20), tint);
     if (a.line() < 0) return;
     var art = ArtScreen.art(selected);
@@ -224,9 +218,8 @@ final class QuickCast {
         spells
             ? TC.s("%s  ·  %s Items", label, SCROLL.getTranslatedKeyMessage().getString())
             : TC.s("Item scrolling");
-    hint = mc.font.plainSubstrByWidth(hint, 134);
     int alpha = Math.min(255, ticks * 32);
-    g.fill(x, y - 14, x + mc.font.width(hint) + 8, y - 2, ((alpha * 2 / 3) << 24) | 0x100d17);
+    UiKit.hud(g, x, y - 14, mc.font.width(hint) + 8, 12, 0, alpha * 2 / 3);
     g.text(mc.font, hint, x + 4, y - 12, (alpha << 24) | 0xffefd9);
   }
 }

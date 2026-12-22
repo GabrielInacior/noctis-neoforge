@@ -1,6 +1,10 @@
 {
  "id": "chapter_oath",
  "nodes": {
+  "counted": {
+   "end": true,
+   "line": "noctis.dlg.chapter_oath.counted"
+  },
   "creed": {
    "end": true,
    "line": "noctis.dlg.chapter_oath.creed"
@@ -10,8 +14,22 @@
    "line": "noctis.dlg.chapter_oath.mercy"
   },
   "none": {
-   "end": true,
-   "line": "noctis.dlg.chapter_oath.none"
+   "line": "noctis.dlg.chapter_oath.none",
+   "options": [
+    {
+     "go": "end",
+     "text": "noctis.dlg.chapter_oath.none.o1"
+    },
+    {
+     "go": "counted",
+     "if": [
+      "conscience<=-1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.chapter_oath.none.o2",
+     "why": "noctis.dlg.chapter_oath.none.o2.why"
+    }
+   ]
   },
   "results": {
    "end": true,
@@ -58,9 +76,15 @@
    ]
   }
  },
- "speaker": "giver",
+ "speaker": "helena",
  "tags": [
-  "oath",
-  "hunter"
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "char:helena",
+  "faction:dawn",
+  "where:town",
+  "needs:pact:hunter",
+  "needs:level>=12"
  ]
 }

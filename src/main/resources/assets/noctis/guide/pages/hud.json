@@ -21,7 +21,7 @@
    "src": "guide/quick_wheel",
    "w": 480,
    "h": 300,
-   "cap": "The quick wheel (`X`) shows the five equipped arts around the centre."
+   "cap": "The quick wheel (`key:radial`) shows the five equipped arts around the centre."
   },
   {
    "t": "p",

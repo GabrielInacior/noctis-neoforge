@@ -1,5 +1,6 @@
 # Changelog
 
+<<<<<<< HEAD
 ## Structures on real ground (22/12/2026, branch wt/ground)
 
 Status: implemented, measured with a headless worldgen probe and looked at in preview screenshots; **not tested in survival play**. Details: [docs/GENERATION.md](docs/GENERATION.md) "Real-terrain pass". Only newly generated chunks change.
@@ -9,6 +10,141 @@ Status: implemented, measured with a headless worldgen probe and looked at in pr
 - Nether and End structures got piers and crags instead of hanging over lava or the void; the Bone Basilica stands higher.
 - Lanterns at head height were raised or recessed.
 - New tools: `ground_probe.py`, `repair_jigsaws.py`, `fix_lamps.py`; preview scene `ground`. Map models rebaked.
+=======
+## Fewer keys, one gate for menus (22/12/2026, branch wt/ui3)
+
+Status: implemented, gate covered by the GameTest, captured in the preview client; **not used by a person in play**.
+
+- **Six default keys** (K pact hub, M world hub, R cast, Z wheel, V form, G scroll). The rest are unbound but bindable. Existing `options.txt` files keep their old bindings until reset in Controls.
+- **Removed** the Web's S, B, N and the map's Q, G, W, L, P, T, R, F, H shortcuts (each has a button; F1 still lists the keys). Shift+H is gone; the hints bar is a map option.
+- **Pact Menu** tabs are its own pages only; Web, Arts and Path are in the bar. **Map, Journal and Factions** share a tab strip.
+- **Gating** (`Menus.allowed`): locked screens are not drawn, cycled to, hotkeyed or offered in the inventory, which gains an Accessories button.
+- **The Guide belongs to its book** (owner decision): no key, tab, cycle step or button opens it, and it has no menu bar. A lost Noctis Atlas is crafted from a book and black dye (recipe unlocks on picking up black dye).
+- Messages, JEI and guide text print the bound key instead of a letter.
+
+## Interface, second pass: nothing cut, the HUD in the kit, portraits (22/12/2026, branch wt/ui3)
+
+Status: implemented and captured in the preview client; **not used by a person in play**.
+
+- **No cut text.** Ellipses removed: text wraps, cards grow, panes scroll or go to one column (Path, glyphs, feats, Journal, Guide, Clans, map lists); where a single line must fit it is scaled, never cut. Runeforge, Sanguine Anvil and Accessories windows are 232 px wide. Quest titles on the map fill their `{place}` marker (`AtlasNet.Info` now carries the slots; same jar on both sides).
+- **HUD.** Compass, map frame, hotbar art plate (old `plate_*.png` and `tools/hud.py` removed), Nemesis plate and tracker use the kit. The mod's standing boons (no particles, ambient or renewed within 30 s) no longer draw effect squares on the HUD or inventory. Above 20 health the hearts stay one row (client option `compactHealth`, on by default). Titles wider than the screen are scaled to fit.
+- **Blood Web and Art Library.** Node frames, seals and links redrawn by `tools/ui_kit.py`; empty art slots use the kit; the build summary is a window with its own scroll.
+- **Portraits.** A speaker with no body shows a hand-composed bust (`tools/ui_portraits.py`, table in `Portraits.java`, hooded stranger as fallback); the empty diamond is gone. The confirmation box before a defining answer never leaves the screen.
+- **Also.** Composed empty states on Clans; higher contrast for muted and faint text; Pact Menu header rearranged; narrow Blood Web bar; pause-menu button no longer clipped in pt_br; map zoom buttons clear of the position line; "An ambusher" article.
+## Bodies that match the words: Nemeses and named voices (22/12/2026, branch wt/looks)
+
+Design: [docs/NEMESIS.md](docs/NEMESIS.md) section 13. Status: implemented, GameTest green, captured in the preview client; **no person has played or fought them**.
+
+- **Nemesis bodies are composed from the record**: thirty weapon models, grips and blows by weapon family and style, faces, hair, garments by rank, scars where the text puts them, trophies, trait items. The dossier portrait shows the same body.
+- **Named voices**: Wenna Sallow and the thirty-one named residents each have their own body.
+- **Behaviour**: pole, flail, great and thrusting weapons reach further in melee; hunters drawn with a crossbow are pillagers.
+- No save format or network registrar change. The flat scar, sash and trophy quads were removed.
+
+![Named voices](docs/gallery/looks-voices-1.png)
+
+![Weapons of the Orders](docs/gallery/looks-orders.png)
+## The Hall of Oaths rebuilt as one cathedral (22/12/2026, branch wt/hall)
+
+Design and the thirteen domains: [docs/HALL.md](docs/HALL.md). Status: implemented, GameTest green, captured in the preview client; **no person has walked it**.
+
+- **One Hall.** A processional nave, a rotunda under the broken Corona and three wings replace the three per-pact halls (and the wolves' star). Every bloodline, Bjorn included, has a domain with its own ground, architecture, weather, furniture, residents, sounds, welcome and oath answer. Lore is in lectern books.
+- **Generator.** `tools/hall_build.py` (with `hall_lib`, `hall_core`, `hall_vamp`, `hall_wolf`, `hall_hunt`) writes `data/noctis/structure/hall` and `data/noctis/hall/plan.json`; it fails on an unreachable altar, floating blocks, unsupported fluid, unknown block, sound or particle.
+- **Placing.** `HallBuilder` places the templates over server ticks from server start. Residents and manifestations (`HallLife`, `HallDweller`) exist only while a player is near and are not saved.
+- **Changed for players.** You arrive in the nave; the way to your altars is named on arrival; in the Hall only altars, the return stone, lecterns and doors answer a right click. The Vault door is the seal at the centre.
+- **Light.** The `noctis:hall` dimension has neutral moonlight and green foliage now (this also changes the look of the Vault and the Seat arenas, which share it).
+- **Removed.** `OathVault.java`, `StarHall.java` and the old builder in `Hall.java`. No save migration (the mod is unreleased).
+## Commerce: silver, counters and a living price (22/12/2026, branch wt/trade)
+
+Design, numbers and the exploit argument: [docs/TRADE.md](docs/TRADE.md). Status: implemented and GameTest; screen captured in the preview client (`docs/gallery/trade-*.png`); **no person has played it**.
+
+- **Money:** Silver Penny, Crown (100) and Regal (100 crowns) with a wallet; coins picked up are paid in. No resident, contract, chest, duel, bribe or story scene pays or asks emeralds any more.
+- **Counters:** the vanilla trading screen of the residents is replaced by the mod's own: buy, sell, buy back, orders, repair (smith), back room and fence (merchant at night), with a basket, price reasons, a week's price chart, comparison with what is worn and sealed goods that say how to open them.
+- **Catalogues:** 9 factions x 5 roles from data (`tools/trade_data.py`), with limited stock, restock, demand, saturation, and prices that follow war, tolls, shortages, attacks on towns, standing and past choices.
+- **Vanilla villagers** are vanilla again: the mod's added villager trades are gone (including the enchanted books and the dungeon map).
+- **Network:** registrar `21`.
+
+## Attacks on towns: rare, caused, announced, with consequences (22/12/2026, branch wt/raids)
+
+Design and numbers: [docs/FACTION_AI.md](docs/FACTION_AI.md) section 15. Status: implemented, GameTest and a headless year on three seeds, and observed in the preview client (`docs/gallery/raids-*.png`, flat world with stand-in houses, sacked outcome); **not yet played by a person**.
+
+- **Fixed:** walking into a town at night started a raid every time. The war posts of `Clans.tick` spawned rival raiders on arrival, with no war and no cause. They now only man the posts.
+- **Attacks** come only from wars, with an ultimatum about a day and a half before the muster, outriders, a grace period, a cap, and saved per-town and per-player pauses.
+- **Choices:** `/noctis siege` (defend, attack, warn, pay, sabotage), also as clickable text.
+- **Consequences:** five outcomes; ownership and banners, garrison, production, prices and stock, dead and prisoners to free, standing, war score, truces, Nemesis fates, chronicle and rumours, a battle report and pay.
+- **Safety:** raiders (town and hearth raids) break and burn nothing unless `raidGriefing` is set; then `mobGriefing` and NeoForge events still apply.
+- **Config:** `townRaids`, `raidFrequency`, `townRaidMaxActive`, `townRaidGraceDays`, `townRaidCooldownDays`, `townRaidWarningDays`, `raidGriefing`.
+- **Network:** unchanged (`'20'`). Guide page "Attacks on Towns" (en and pt_br); `tools/i18n_raids_pt.py`.
+
+## One design system for the whole interface (22/12/2026, branch wt/ui3)
+
+Rules and components: [docs/UI.md](docs/UI.md). Status: implemented and captured in the preview client; **not yet used by a person in play**.
+
+- **Why.** One ornate 32x32 frame drew every window, tab, button and list cell: corners collided on small widgets, edge ticks repeated as noise and borders nested inside borders.
+- **Now.** Separate hand-authored pieces (`tools/ui_kit.py`) in four materials (neutral, vampire, werewolf, hunter): only the window is ornate; buttons, tabs, cards, wells, rows, chips, keycaps, tooltips and HUD plates are quiet. One palette class (`Skin.java`), one component class (`UiKit.java`), one blit per component.
+- **Converted.** Pact Menu and quick wheel, Blood Web chrome, Art Library, Guide, Path, Clans, Journal, dialogue and Hall of Oaths, map and compass options, accessories, Runeforge and Sanguine Anvil, inventory tabs, quest tracker, Power and threat readouts, Nemesis plate, form counter and scroll hint. The Codex keeps its parchment; the hotbar plate keeps its bloodline art; item tooltips and the pause menu button stay vanilla.
+- **Layout fixes found on the way.** The Path tabs did not receive clicks; accessory set names and the Runeforge rune name were cut; half-size slot labels were unreadable (now tooltips or full size); the Blood Web build summary ran off small windows; long Path lines were cut.
+- **Removed.** `textures/gui/panel_*.png` and `hud_*.png` and the extra diamond frame around whole screens. No save format or network change.
+## Story third round: the first night, the guide, the two realms (22/12/2026, branch wt/story3)
+
+Design: [docs/LORE.md](docs/LORE.md) section 15. Status: implemented, GameTest green, first hour observed in the preview client; **no person has played it**.
+
+- **The first night** (`Prologue`): a bell, a storm only that player sees, Wenna Sallow the lamp-warden, a two-wave first hunt and the choice of the pact (chalice, fang, medal, or none). Sworn players are never interrupted; `/noctis prologue skip|start`.
+- **The guide** (`Guidance`): one next step with its place for every story step, sent through the existing Atlas state (entry, followed id, compass and map marker), the HUD tracker when nothing is pinned and the Journal chapters; a chat line when the step changes and a chime on arriving. No screen code and no new payload (registrar stays '20').
+- **Limiar and Gehena**: the Drowned Names (7 steps) and the Donor's Paper (6 steps), with deliveries, a deduction, two staged fights (`Trials`, effect `trial:`) that come back after a defeat, and consequences in the Chronicle.
+- **Consequences** (`Echoes`, `tools/echo_data.py`): 255 choices that nothing read now have a remark a resident can greet you with and move that faction's prices by up to 15 percent.
+- **Text**: node lines shortened, 123 gated options added, Portuguese made gender neutral; `dialogue_check` warnings 796 -> 22. Legacy scenes: 4 wired, 11 removed, none unreachable. `story_check` now fails on any unreachable scene, on any set-but-unread flag and on a step without a place.
+- **Also fixed:** the four `check_books` errors (two long Portuguese pages in the Werewolf Den, the "Por O Sineiro" byline). Captures of the first night: `docs/gallery/story3-*.png`.
+## Verbs, the Guard spoke, Capstone Trials, tempering and grafts (22/12/2026, branch wt/verbs)
+
+Status: implemented, unit-tested and simulated; **not played by a person**. Details: [docs/PROGRESSION.md](docs/PROGRESSION.md) "Verbs...".
+
+- The 18 doctrines of tiers II and III each give a new verb (execution, counter, summon, dodge, stance, on-art, combo), with telegraphs; their numbers are halved.
+- Guard spoke: Warded Plate and Grit (`Bulwark`).
+- Capstone Trials at 90, 95 and 100 and three Ultimate Arts (`Trials`, `Ultimate`); `/noctis trial`, `/noctis ultimate`, sneak plus swap hands.
+- Temper Cores (three new items with new icons) upgrade plain gear on the anvil (`Temper`).
+- Nemesis grafts (`Graft`, `/noctis graft`).
+- Glyph numbers rebalanced and tested on live creatures; `tools/verb_sim.py` joins `might_sim.py --check`.
+- No new payload; the registrar stays `'20'`. No screen, UiKit or GUI texture was edited.
+
+## Audit fixes: spawning, death, bosses, discovery, keys and licence (22/12/2026, branch wt/fixes1)
+
+Status: implemented, GameTest (`FixesTest` inside `pactos`) and lints; **not played by a person**.
+
+- **Overworld spawns obey the light rules.** Noctis monsters used the any-light rule everywhere, so all 68 non-Limiar kinds could spawn in a torch-lit room (reproduced by the test). Natural spawns in the Overworld now follow the vanilla monster rules. Gehena, the Limiar, spawners, eggs and commands are unchanged.
+- **Gentle start.** `SpawnGate`: in a young world near spawn with nobody levelled, common kinds keep 35% of their attempts and the strong and elite ones stay away; the full roster returns after 12 days, 2000 blocks from spawn or near Blood Level 18. Config `gentleStart`, `gentleStartDays`, `overworldSpawnScale` ([BALANCE](docs/BALANCE.md)).
+- **Forms end at death.** Every form and timed art effect was copied to the respawned player.
+- **Recipe book.** 1650 recipes now unlock, through 694 advancements keyed on one ingredient each (`tools/recipe_unlocks.py`, checked by `check.py`).
+- **Bosses** ([BALANCE](docs/BALANCE.md) "Arena rules"): arena leash, full reset when abandoned, no damage from players far outside, a challenger out of reach is dragged in; a lair is spent only when a player kills its boss; a boss over the void comes home before it dies; Cinder Heart and Void Eye go to the inventory.
+- **Advancements `vharn`, `nyx`, `blood_50`** existed only in code. Added, in English and Portuguese; `check.py` now fails on an awarded id with no file.
+- **Default keys:** Art Library `L` -> `,` (L is Advancements), Quick Arts `X` -> `Z` (X loads a creative hotbar). Existing `options.txt` keeps the old choice.
+- **Elixir of Oblivion** now ends the character: besides what it already cleared, Blood Level and Blood XP (the Guide promised this, the code did not do it), Renown, doctrines, glyphs, feats, Paragon, Torment, art mastery and any active form. What the world remembers about the person stays.
+- **Licence:** new `LICENSE` (modpacks, add-ons and videos allowed; the rest reserved), `mods.toml` field, copy inside the JAR, [docs/ADDONS.md](docs/ADDONS.md), and the README now says that the realm ores reuse vanilla vein pixels and that 107 item icons began as AI images.
+## Audit fixes: spawning, death, bosses, discovery, keys and licence (22/12/2026, branch wt/fixes1)
+
+Status: implemented, GameTest (`FixesTest` inside `pactos`) and lints; **not played by a person**.
+
+- **Overworld spawns obey the light rules.** Noctis monsters used the any-light rule everywhere, so all 68 non-Limiar kinds could spawn in a torch-lit room (reproduced by the test). Natural spawns in the Overworld now follow the vanilla monster rules. Gehena, the Limiar, spawners, eggs and commands are unchanged.
+- **Gentle start.** `SpawnGate`: in a young world near spawn with nobody levelled, common kinds keep 35% of their attempts and the strong and elite ones stay away; the full roster returns after 12 days, 2000 blocks from spawn or near Blood Level 18. Config `gentleStart`, `gentleStartDays`, `overworldSpawnScale` ([BALANCE](docs/BALANCE.md)).
+- **Forms end at death.** Every form and timed art effect was copied to the respawned player.
+- **Recipe book.** 1650 recipes now unlock, through 694 advancements keyed on one ingredient each (`tools/recipe_unlocks.py`, checked by `check.py`).
+- **Bosses** ([BALANCE](docs/BALANCE.md) "Arena rules"): arena leash, full reset when abandoned, no damage from players far outside, a challenger out of reach is dragged in; a lair is spent only when a player kills its boss; a boss over the void comes home before it dies; Cinder Heart and Void Eye go to the inventory.
+- **Advancements `vharn`, `nyx`, `blood_50`** existed only in code. Added, in English and Portuguese; `check.py` now fails on an awarded id with no file.
+- **Default keys:** Art Library `L` -> `,` (L is Advancements), Quick Arts `X` -> `Z` (X loads a creative hotbar). Existing `options.txt` keeps the old choice.
+- **Elixir of Oblivion** now ends the character: besides what it already cleared, Blood Level and Blood XP (the Guide promised this, the code did not do it), Renown, doctrines, glyphs, feats, Paragon, Torment, art mastery and any active form. What the world remembers about the person stays.
+- **Licence:** new `LICENSE` (modpacks, add-ons and videos allowed; the rest reserved), `mods.toml` field, copy inside the JAR, [docs/ADDONS.md](docs/ADDONS.md), and the README now says that the realm ores reuse vanilla vein pixels and that 107 item icons began as AI images.
+
+## Attacks on towns: rare, caused, announced, with consequences (22/12/2026, branch wt/raids)
+
+Design and numbers: [docs/FACTION_AI.md](docs/FACTION_AI.md) section 15. Status: implemented, GameTest and a headless year on three seeds, and observed in the preview client (`docs/gallery/raids-*.png`, flat world with stand-in houses, sacked outcome); **not yet played by a person**.
+
+- **Fixed:** walking into a town at night started a raid every time. The war posts of `Clans.tick` spawned rival raiders on arrival, with no war and no cause. They now only man the posts.
+- **Attacks** come only from wars, with an ultimatum about a day and a half before the muster, outriders, a grace period, a cap, and saved per-town and per-player pauses.
+- **Choices:** `/noctis siege` (defend, attack, warn, pay, sabotage), also as clickable text.
+- **Consequences:** five outcomes; ownership and banners, garrison, production, prices and stock, dead and prisoners to free, standing, war score, truces, Nemesis fates, chronicle and rumours, a battle report and pay.
+- **Safety:** raiders (town and hearth raids) break and burn nothing unless `raidGriefing` is set; then `mobGriefing` and NeoForge events still apply.
+- **Config:** `townRaids`, `raidFrequency`, `townRaidMaxActive`, `townRaidGraceDays`, `townRaidCooldownDays`, `townRaidWarningDays`, `raidGriefing`.
+- **Network:** unchanged (`'20'`). Guide page "Attacks on Towns" (en and pt_br); `tools/i18n_raids_pt.py`.
+>>>>>>> main
 
 ## Final optimization round (22/12/2026, branch wt/opt3)
 

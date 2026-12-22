@@ -11,6 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import story_data as D  # noqa: E402
+import echo_data as E  # noqa: E402
 
 ROOT = HERE.parent
 OUT = ROOT / 'src/main/resources/data/noctis/story/story.json'
@@ -38,7 +39,7 @@ def compile_story():
         steps = []
         for s in t['steps']:
             keys[f'{base}.{s["id"]}'] = s['text']
-            steps.append({'id': s['id'], 'text': f'{base}.{s["id"]}', 'done': s['done']})
+            steps.append({'id': s['id'], 'text': f'{base}.{s["id"]}', 'done': s['done'], 'where': D.WHERE[t['id']][s['id']]})
         threads.append({'id': t['id'], 'act': t['act'], 'pact': t['pact'], 'start': t['start'], 'title': base + '.title', 'blurb': base + '.blurb', 'steps': steps})
     sections = []
     for sid, tr in D.SECTIONS:
@@ -50,9 +51,14 @@ def compile_story():
         k = f'{PREFIX}chron.{cid}'
         keys[k] = (en, pt)
         chron.append({'section': sec, 'id': cid, 'when': when, 'key': k})
+    echoes = []
+    for flag, (owner, valence, en, pt) in sorted(E.ECHOES.items()):
+        k = f'{PREFIX}echo.{flag}'
+        keys[k] = (en, pt)
+        echoes.append({'flag': flag, 'owner': owner, 'valence': valence, 'key': k})
     for uid, tr in D.UI.items():
         keys[f'{PREFIX}ui.{uid}'] = tr
-    return {'names': names, 'threads': threads, 'sections': sections, 'chronicle': chron}, keys
+    return {'echoes': echoes, 'names': names, 'threads': threads, 'sections': sections, 'chronicle': chron}, keys
 
 
 def main():

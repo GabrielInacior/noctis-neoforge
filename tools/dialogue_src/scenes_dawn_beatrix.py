@@ -101,7 +101,7 @@ SCENES.append(S('beatrix_3', 'beatrix', {
         O(t('You should not ask this of me.', 'Você não deveria me pedir isso.'), 'ask'),
     ]),
     'ask': N(t('I know. I have asked God, the Rule and a bottle of plum brandy, and you are fourth on the list. It is not a flattering list.',
-               'Eu sei. Perguntei a Deus, à Regra e a uma garrafa de aguardente de ameixa, e você é o quarto da lista. Não é uma lista lisonjeira.'), [
+               'Eu sei. Perguntei a Deus, à Regra e a uma garrafa de aguardente de ameixa, e você está em quarto lugar na lista. Não é uma lista lisonjeira.'), [
         O(t('Then take me to him.', 'Então me leve até ele.'), 'cell'),
     ]),
     'cell': N(t('Nathaniel has her jaw and none of her colour. He says: she will keep me until she is an old woman feeding pig to a young man, and then I will be alone with her body. End it while she can still bury me.',

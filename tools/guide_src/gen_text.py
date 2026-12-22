@@ -75,13 +75,13 @@ UI_OTHER = {'noctis.guide.%s.title' % _id: _tr for _id, _tr in _t.TITLES.items()
 
 # Checklist milestones: label and the hint shown when it is the next step.
 MILESTONES = {
-    'atlas': (('Open the Noctis Atlas', 'Abrir o Atlas de Noctis'), ('You start with one. Right-click it or press H.', 'Você começa com um. Clique com o botão direito ou aperte H.')),
+    'atlas': (('Open the Noctis Atlas', 'Abrir o Atlas de Noctis'), ('You start with one. Right-click it to read the Guide.', 'Você começa com um. Clique com o botão direito para ler o Guia.')),
     'pact': (('Bind a pact', 'Firmar um pacto'), ('Craft a Crimson Chalice, a Moon Fang or a Dawn Medallion and use it.', 'Fabrique um Cálice Carmesim, uma Presa Lunar ou uma Medalha da Aurora e use-o.')),
     'oath': (('Swear a bloodline oath', 'Fazer o juramento de uma linhagem'), ('Walk the Hall of Oaths and use an altar, or craft and use an Oath.', 'Percorra o Salão dos Juramentos e use um altar, ou fabrique e use um Juramento.')),
     'seal': (('Take a Seal (Blood Level 2)', 'Obter um Selo (Nível de Sangue 2)'), ('Use the Atlas on the pattern at the Threshold chapel or stone circle.', 'Use o Atlas no padrão da capela ou do círculo de pedras do Limiar.')),
     'rite': (('Perform a rite at a Pact Altar', 'Realizar um rito em um Altar do Pacto'), ('Drop the offerings, light the candles and use the Atlas on the altar.', 'Jogue as oferendas, acenda as velas e use o Atlas no altar.')),
-    'form': (('Transform for the first time', 'Transformar-se pela primeira vez'), ('Press V with 30 energy.', 'Aperte V com 30 de energia.')),
-    'signature': (('Use your bloodline signature art', 'Usar a arte assinatura da sua linhagem'), ('Equip it in the Art Library (L) and cast it from the wheel.', 'Equipe-a na Biblioteca de Artes (L) e lance-a pela roda.')),
+    'form': (('Transform for the first time', 'Transformar-se pela primeira vez'), ('Use the Transform key with 30 energy.', 'Use a tecla de transformar com 30 de energia.')),
+    'signature': (('Use your bloodline signature art', 'Usar a arte assinatura da sua linhagem'), ('Equip it in the Art Library (K, Arts tab) and cast it from the wheel.', 'Equipe-a na Biblioteca de Artes (K, aba Artes) e lance-a pela roda.')),
     'trial': (('Win a Trial (Blood Level 6)', 'Vencer uma Provação (Nível de Sangue 6)'), ('Trial rites call the Gorged One, Fenrath or Kael.', 'Os ritos de Provação chamam o Empanturrado, Fenrath ou Kael.')),
     'stage2': (('Reach Stage II (Blood Level 8)', 'Alcançar o Estágio II (Nível de Sangue 8)'), ('Needs Blood Level 8 and one Trial victory.', 'Exige Nível de Sangue 8 e uma vitória em Provação.')),
     'elder': (('Defeat an Elder (Blood Level 18)', 'Derrotar um Ancião (Nível de Sangue 18)'), ('Challenge rites call Maren, Hrodulf or Aldric.', 'Os ritos de Desafio chamam Maren, Hrodulf ou Aldric.')),
@@ -101,7 +101,7 @@ MILESTONES = {
     'thrall': (('Bind a Thrall', 'Prender um Servo'), ('Vampires: the Rite of Binding on a villager.', 'Vampiros: o Rito da Ligação em um aldeão.')),
     'anvil': (('Upgrade gear at the smithing table', 'Melhorar equipamento na mesa de forja'), ('Use an upgrade template, a piece and its material.', 'Use um molde de melhoria, uma peça e o material dela.')),
     'amulet': (('Wear an amulet', 'Usar um amuleto'), ('Equip a charm in a curio slot.', 'Equipe um amuleto em um espaço de curiosidade.')),
-    'keystone': (('Learn a keystone in the Blood Web', 'Aprender uma pedra-chave na Teia de Sangue'), ('Reach the outer ring of a spoke in the Web (J).', 'Chegue ao anel externo de um raio da Teia (J).')),
+    'keystone': (('Learn a keystone in the Blood Web', 'Aprender uma pedra-chave na Teia de Sangue'), ('Reach the outer ring of a spoke in the Web.', 'Chegue ao anel externo de um raio da Teia.')),
 }
 
 SHOT_HOW = {

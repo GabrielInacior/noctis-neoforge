@@ -201,7 +201,7 @@ final class Dialogue {
   /** Makes a resident a character, whatever the cast says (the operator command and the tests). */
   static void cast(Denizen d, String slug) {
     d.getPersistentData().putString("noctisChar", slug);
-    d.setCustomName(T.col(Denizens.FACTIONS[d.faction()].color(), characterName(slug)));
+    d.setCustomName(T.col(Denizens.FACTIONS[d.faction()].color(), characterName(slug)).withStyle(s -> s.withInsertion(CastLook.INSERT + slug)));
     if (d.level() instanceof ServerLevel l) {
       var data = QuestData.of(l.getServer());
       data.cast.put(slug, d.getUUID());
@@ -410,6 +410,10 @@ final class Dialogue {
     else if (night && moon(p) == MoonPhase.FULL_MOON && s.rng.nextInt(2) == 0) topic = "moon_full";
     else if (night && s.rng.nextInt(3) == 0) topic = "night";
     else topic = "greet";
+    if ((topic.equals("greet") || topic.equals("night")) && s.rng.nextInt(3) == 0) {
+      var remembered = Echoes.remark(p, d.faction(), s.rng);
+      if (remembered != null) return remembered;
+    }
     return line(s, tone(d, topic), "Yes?");
   }
 
@@ -695,6 +699,7 @@ final class Dialogue {
 
   private static Component stack(String spec) {
     int star = spec.lastIndexOf('*');
+    if (itemId(spec).equals(Quests.MONEY)) return Coins.words(count(spec));
     var name = new ItemStack(Quests.itemOf(star < 0 ? spec : spec.substring(0, star))).getHoverName();
     int n = star < 0 ? 1 : count(spec);
     return n == 1 ? name : T.tr("%s ×%s", name, n);
@@ -765,7 +770,10 @@ final class Dialogue {
       else if (!pay) continue;
       else if (e.startsWith("esteem:")) esteem(p, d, e);
       else if (e.startsWith("take:")) Quests.take(p, itemId(e.substring(5)), count(e.substring(5)));
-      else if (e.startsWith("give:")) {
+      else if (e.equals("give:" + Quests.MONEY + "*" + count(e))) {
+        Coins.add(p, count(e));
+        notes.add(T.tr("You receive %s", Coins.words(count(e))));
+      } else if (e.startsWith("give:")) {
         var item = Quests.itemOf(itemId(e.substring(5)));
         var st = new ItemStack(item, count(e.substring(5)));
         if (!st.isEmpty()) {

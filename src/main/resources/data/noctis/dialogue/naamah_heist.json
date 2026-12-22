@@ -2,8 +2,22 @@
  "id": "naamah_heist",
  "nodes": {
   "blot": {
-   "end": true,
-   "line": "noctis.dlg.naamah_heist.blot"
+   "line": "noctis.dlg.naamah_heist.blot",
+   "options": [
+    {
+     "go": "end",
+     "text": "noctis.dlg.naamah_heist.blot.o1"
+    },
+    {
+     "go": "warded",
+     "if": [
+      "art:sigil_ward"
+     ],
+     "show": true,
+     "text": "noctis.dlg.naamah_heist.blot.o2",
+     "why": "noctis.dlg.naamah_heist.blot.o2.why"
+    }
+   ]
   },
   "noise": {
    "end": true,
@@ -48,6 +62,10 @@
   "wait": {
    "end": true,
    "line": "noctis.dlg.naamah_heist.wait"
+  },
+  "warded": {
+   "end": true,
+   "line": "noctis.dlg.naamah_heist.warded"
   }
  },
  "speaker": "naamah",

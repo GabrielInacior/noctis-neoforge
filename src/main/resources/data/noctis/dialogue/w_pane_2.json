@@ -57,6 +57,15 @@
     {
      "go": "see",
      "text": "noctis.dlg.w_pane_2.start.o1"
+    },
+    {
+     "go": "see",
+     "if": [
+      "level>=20"
+     ],
+     "show": true,
+     "text": "noctis.dlg.w_pane_2.start.o2",
+     "why": "noctis.dlg.w_pane_2.start.o2.why"
     }
    ],
    "speaker": "narrator"

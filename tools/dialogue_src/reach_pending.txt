@@ -1,16 +1,1 @@
-# Scenes no code path opens yet (tools/dialogue_check.py --reach). Shrink this list as each is wired; never grow it.
-amends
-audience_prince
-chapter_oath
-defence_warning
-funeral
-hunt_offer
-hunt_report
-masquerade_witness
-mercy_at_the_stake
-pack_moot
-relic_offer
-rivalry_offer
-succession
-supply_offer
-topic_nemesis
+# Scenes no code path opens yet (tools/dialogue_check.py --reach). Empty: keep it that way.

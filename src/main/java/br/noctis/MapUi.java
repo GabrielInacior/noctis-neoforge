@@ -18,8 +18,12 @@ final class MapUi {
   static final int G_EYE = 0, G_EYE_OFF = 1, G_TRASH = 2, G_PENCIL = 3, G_PLUS = 4, G_LOCATE = 5, G_FILTER = 6, G_SCROLL = 7, G_SEARCH = 8, G_BOOK = 9, G_LAYERS = 10, G_CLOSE = 11, G_CUBE = 12, G_FLAT = 13,
       G_ROSE = 14, G_CHECK = 15, G_UP = 16, G_DOWN = 17, G_LEFT = 18, G_RIGHT = 19, G_PIN = 20, G_FLAG = 21, G_COG = 22;
 
-  // the colours of the chrome: parchment ink on a dark violet, with the gold of the pact for what is lit
-  static final int INK = 0xffe9d9b8, MUTED = 0xffa8998a, DIM = 0xff6f6258, GOLD = 0xffe3ad66, RED = 0xffff8d8d, GREEN = 0xff9cdeb2, PANEL = 0xe0140f18, PANEL_HI = 0xf01e1624, EDGE = 0xff4a3442;
+  // the ink of the chrome is the neutral palette; its surfaces are the reader's material (docs/UI.md)
+  static final int INK = Skin.MORTAL.bright(), MUTED = Skin.MORTAL.muted(), DIM = Skin.MORTAL.faint(), GOLD = Skin.MORTAL.accent(), RED = Skin.BAD, GREEN = Skin.GOOD, EDGE = Skin.MORTAL.metalDark();
+
+  static Skin skin() {
+    return Skin.of(NoctisClient.current == null ? 0 : NoctisClient.current.path());
+  }
 
   static void glyph(GuiGraphicsExtractor g, int idx, int x, int y, int tint) {
     g.blit(RenderPipelines.GUI_TEXTURED, UI, x, y, idx * CELL, 0, CELL, CELL, SHEET, CELL, tint);
@@ -50,51 +54,26 @@ final class MapUi {
     g.blit(RenderPipelines.GUI_TEXTURED, ART, x, y, idx * ART_CELL, 0, ART_CELL, ART_CELL, ART_CELL * Atlas.A_COUNT, ART_CELL);
   }
 
-  /** The dark glass behind a block of the chrome: a fill with a thin lit edge, so it reads over bright snow and dark caves alike. */
+  /** The surface behind a block of the chrome, so it reads over bright snow and dark caves alike; {@code lit} is the raised card of a selection. */
   static void glass(GuiGraphicsExtractor g, int x, int y, int w, int h, boolean lit) {
-    g.fill(x, y, x + w, y + h, lit ? PANEL_HI : PANEL);
-    int e = lit ? GOLD : EDGE;
-    g.fill(x, y, x + w, y + 1, e);
-    g.fill(x, y + h - 1, x + w, y + h, e);
-    g.fill(x, y, x + 1, y + h, e);
-    g.fill(x + w - 1, y, x + w, y + h, e);
-    g.fill(x + 1, y + 1, x + w - 1, y + 2, 0x30ffffff);
+    if (lit) UiKit.card(g, skin(), x, y, w, h, false, true);
+    else UiKit.pane(g, skin(), x, y, w, h);
   }
 
-  /** A square or wide button: dark glass, lit when hovered or on. Returns nothing; the caller registers the hit. */
+  /** A square or wide button. Returns nothing; the caller registers the hit. */
   static void button(GuiGraphicsExtractor g, int x, int y, int w, int h, boolean over, boolean on) {
-    g.fill(x, y, x + w, y + h, on ? 0xf03a2a1c : over ? 0xf02a2034 : PANEL);
-    int e = on ? GOLD : over ? 0xffb89878 : EDGE;
-    g.fill(x, y, x + w, y + 1, e);
-    g.fill(x, y + h - 1, x + w, y + h, e);
-    g.fill(x, y, x + 1, y + h, e);
-    g.fill(x + w - 1, y, x + w, y + h, e);
-    if (over || on) g.fill(x + 1, y + 1, x + w - 1, y + 2, 0x30ffffff);
+    UiKit.part(g, skin(), on ? over ? UiKit.Part.BUTTON_PRIMARY_HOVER : UiKit.Part.BUTTON_PRIMARY : over ? UiKit.Part.BUTTON_HOVER : UiKit.Part.BUTTON, x, y, w, h);
   }
 
   /** A switch: a small box with a tick when on. */
   static void box(GuiGraphicsExtractor g, int x, int y, boolean on, boolean over) {
-    g.fill(x, y, x + 9, y + 9, over ? 0xff3a2e48 : 0xff231a2c);
-    int e = on ? GOLD : over ? 0xffb89878 : 0xff5a4658;
-    g.fill(x, y, x + 9, y + 1, e);
-    g.fill(x, y + 8, x + 9, y + 9, e);
-    g.fill(x, y, x + 1, y + 9, e);
-    g.fill(x + 8, y, x + 9, y + 9, e);
-    if (on) glyph(g, G_CHECK, x - 1, y - 1, GOLD);
+    UiKit.check(g, skin(), x, y, on);
+    if (over) g.fill(x, y + 10, x + 9, y + 11, skin().metalLight());
   }
 
   /** A thin scroll bar along the right edge of a list. */
   static void scrollbar(GuiGraphicsExtractor g, int x, int y, int h, int scroll, int max, int view) {
-    if (max <= 0) return;
-    g.fill(x, y, x + 2, y + h, 0x60000000);
-    int bar = Math.max(10, h * view / (view + max));
-    int by = y + (h - bar) * scroll / max;
-    g.fill(x, by, x + 2, by + bar, 0xffa88c6c);
-  }
-
-  /** A line of text cut to a width with an ellipsis, so a long name or a long translation never runs into its neighbour. */
-  static String fit(Font font, String s, int w) {
-    return UiKit.fit(font, s, w);
+    UiKit.scrollbar(g, skin(), x, y, h, scroll, max, view);
   }
 
   /** A distance for a label: "93 m", "1.2 km". */

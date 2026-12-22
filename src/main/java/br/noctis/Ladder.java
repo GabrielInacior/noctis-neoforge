@@ -291,13 +291,6 @@ final class Ladder {
     return esteem <= -25 ? 10 : 0;
   }
 
-  static int priceDiff(int baseCount, int pct) {
-    if (pct == 0) return 0;
-    int diff = (int) Math.round(baseCount * pct / 100.0);
-    if (pct > 0) return Math.max(1, diff);
-    return baseCount >= 4 ? Math.min(-1, diff) : 0;
-  }
-
   enum Meet {
     OK,
     REFUSED,
@@ -372,15 +365,6 @@ final class Ladder {
       }
     }
     return Meet.OK;
-  }
-
-  /** Applies the faction's prices to the offers a resident is about to show this player. */
-  static void reprice(ServerPlayer p, Denizens.Denizen d) {
-    var b = WorldBrain.get(p.level());
-    int f = d.faction();
-    int pct = pricePct(b.esteem(p.getUUID(), f), b.rung(p.getUUID(), f));
-    pct += Economy.priceShift(Realm.book(p.level().getServer()), f);
-    for (var offer : d.getOffers()) offer.setSpecialPriceDiff(priceDiff(offer.getBaseCostA().getCount(), pct));
   }
 
   /** A word from the ledger, in the manner of the pact: the houses tell of intrigue, the packs of ground won and lost, the Order of crimes and sightings. */

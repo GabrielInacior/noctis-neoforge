@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:umbral_quartz_ore"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:smelting/umbral_quartz_from_blasting_umbral_quartz_ore",
+      "noctis:smelting/umbral_quartz_from_smelting_umbral_quartz_ore"
+    ]
+  }
+}

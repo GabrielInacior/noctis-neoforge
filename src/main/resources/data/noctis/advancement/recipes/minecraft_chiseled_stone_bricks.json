@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:chiseled_stone_bricks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:salon/frost_wolf_statue",
+      "noctis:salon/pale_angel_statue",
+      "noctis:salon/penitent_monk_statue",
+      "noctis:salon/vesper_weeping_statue"
+    ]
+  }
+}

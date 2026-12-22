@@ -27,6 +27,18 @@
      ],
      "go": "flowers",
      "text": "noctis.dlg.dorcas_heist.start.o2"
+    },
+    {
+     "do": [
+      "conscience:+1"
+     ],
+     "go": "flowers",
+     "if": [
+      "art:steady_aim"
+     ],
+     "show": true,
+     "text": "noctis.dlg.dorcas_heist.start.o3",
+     "why": "noctis.dlg.dorcas_heist.start.o3.why"
     }
    ]
   }

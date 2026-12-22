@@ -41,6 +41,20 @@
      ],
      "go": "boy",
      "text": "noctis.dlg.des_2.start.o3"
+    },
+    {
+     "do": [
+      "take:minecraft:bread*1",
+      "flag:des_delivered",
+      "esteem:penitent:+8"
+     ],
+     "go": "work",
+     "if": [
+      "item:minecraft:bread*1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.des_2.start.o4",
+     "why": "noctis.dlg.des_2.start.o4.why"
     }
    ],
    "speaker": "sabine"

@@ -52,7 +52,7 @@ final class PathShowcase {
     });
   }
 
-  private static void character(ServerPlayer p, int level) {
+  static void character(ServerPlayer p, int level) {
     p.setGameMode(GameType.CREATIVE);
     put(p, "path", 1);
     put(p, "line", Bloodline.linesOf(1)[0] + 1);

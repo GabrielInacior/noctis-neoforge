@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:silver_shot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:armory/flintlock_pistol",
+      "noctis:armory/hunters_crossbow",
+      "noctis:bandolier_belt",
+      "noctis:rune_powder"
+    ]
+  }
+}

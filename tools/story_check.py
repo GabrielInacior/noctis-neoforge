@@ -23,6 +23,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / 'dialogue_src'))
 import dialogue_check as DC  # noqa: E402
 import story_data as D  # noqa: E402
+import echo_data as E  # noqa: E402
 
 JAVA = ROOT / 'src/main/java/br/noctis'
 LANG = ROOT / 'src/main/resources/assets/noctis/lang'
@@ -30,7 +31,7 @@ SRC = HERE / 'dialogue_src'
 errors, notes = [], []
 MAX_PAGES, MAX_CHAPTERS, JOURNAL_CAP = 90, 16, 48
 
-ENGINE = re.compile(r'^(seen_[a-z0-9_]+|boss_[a-z_]+_slain|compact_[a-z]+_(bond[1-3]|done)|story_[a-z0-9_]+|vault_(reign|release|mend)|due:[a-z0-9_]+|promised:[a-z_]+|compact_[a-z]+_done)$')
+ENGINE = re.compile(r'^(seen_[a-z0-9_]+|boss_[a-z_]+_slain|compact_[a-z]+_(bond[1-3]|done)|story_[a-z0-9_]+|vault_(reign|release|mend)|due:[a-z0-9_]+|promised:[a-z_]+|compact_[a-z]+_done|won_[a-z_]+)$')
 ENDINGS = {'w_end_tyrant': ('vault_reign', 'story_epithet_tyrant'), 'w_end_hidden': ('vault_reign', 'story_epithet_hidden'), 'w_end_concord': ('vault_reign', 'story_epithet_concord'),
            'w_end_release': ('vault_release',), 'w_end_mend': ('vault_mend',)}
 
@@ -151,6 +152,31 @@ def main():
             err(f'flag {f!r} is documented in a story file but no scene sets it')
         elif f not in reads and not f.startswith('story_'):
             err(f'flag {f!r} is set by a story scene but nothing reads it (a choice without a consequence)')
+
+    # ------------------------------------------------------------------ no choice without a consequence, anywhere
+    for f in sorted(sets):
+        if f not in reads and f not in E.ECHOES and not engine(f) and not f.startswith('seen_'):
+            err(f'flag {f!r} is set ({", ".join(sorted(sets[f])[:3])}) but never read: read it, give it an echo (tools/echo_data.py) or drop it')
+    for f, (owner, valence, en, pt) in E.ECHOES.items():
+        if f not in sets:
+            err(f'echo for {f!r}: no scene sets that flag')
+        if owner not in known_f and owner not in ('house', 'pack', 'order'):
+            err(f'echo for {f!r}: unknown owner {owner!r}')
+        if valence not in (-1, 0, 1) or not en or not pt or len(en) > 120 or len(pt) > 130:
+            err(f'echo for {f!r}: bad valence or text')
+    # ------------------------------------------------------------------ no scene that nothing can open (and no "pending" excuses)
+    lost = DC.unreachable(scripts)
+    if lost:
+        err(f'{len(lost)} scenes that no code path opens: {", ".join(lost[:8])}')
+    for t in D.THREADS:
+        for st in t['steps']:
+            w = D.WHERE.get(t['id'], {}).get(st['id'])
+            if not w:
+                err(f'thread {t["id"]}.{st["id"]}: no place in story_data.WHERE (the guide cannot point at it)')
+                continue
+            w = w.split('@')[0]
+            if w.startswith('site:') and w[5:] not in known_sites or w.startswith('faction:') and w[8:] not in known_f or not re.match(r'^(hall|any|realm:(limiar|gehena)|site:[a-z_]+|faction:[a-z]+)$', w):
+                err(f'thread {t["id"]}.{st["id"]}: bad place {w!r}')
 
     # ------------------------------------------------------------------ the fixpoint: which scenes can ever open
     possible = set()

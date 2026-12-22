@@ -229,7 +229,7 @@ SCENES.append(S('double_2', 'double', {
         o("Read it later, alone.", "Ler depois, a sós.", 'end', ['give:noctis:mirror_lotus*1']),
     ]),
     'no': n("Sensible. You have become sensible; it is the most horrible thing that has happened to us. Same time next death, then.",
-            "Sensato. Você ficou sensato; é a coisa mais horrível que já nos aconteceu. Mesma hora na próxima morte, então."),
+            "Sensato. Você criou juízo; é a coisa mais horrível que já nos aconteceu. Mesma hora na próxima morte, então."),
 }, tags=['char:double', 'arc:2', 'needs:flag:seen_double_1', 'needs:!flag:double_broken'] + L))
 
 SCENES.append(S('double_3a', 'double', {
@@ -370,7 +370,7 @@ SCENES.append(S('mothkeeper_3', 'mothkeeper', {
         o("Not yet. One more biscuit first.", "Ainda não. Primeiro mais um biscoito.", 'stay'),
     ]),
     'out': n("The flame comes down to a blue seed and she tells you where she keeps the spare wicks, and that the alderman is not to be given airs, and that you are too thin. Then every moth in the ruin lifts at once, and the chair is empty.",
-             "A chama desce até virar uma semente azul, e ela diz onde guarda os pavios de reserva, que não é para dar trela ao vereador e que você está magro demais. Então todas as mariposas da ruína levantam voo de uma vez, e a cadeira está vazia.", sp='narrator'),
+             "A chama desce até virar uma semente azul, e ela diz onde guarda os pavios de reserva, que não é para dar trela ao vereador e que você precisa comer mais. Então todas as mariposas da ruína levantam voo de uma vez, e a cadeira está vazia.", sp='narrator'),
     'stay': n("Do you know, I hoped somebody would ask. She is already looking for her spectacles. A decade or two, then, and you will come by and tell me the gossip, and leave out nothing on account of it being sordid.",
               "Sabe, eu torcia para alguém pedir. Ela já está procurando os óculos. Uma ou duas décadas, então, e você passa aqui para me contar as fofocas, sem omitir nada por ser sórdido.", [
         o("Every word of it.", "Palavra por palavra.", 'end', ['flag:mothkeeper_stays', 'ripple:12d:young_remember', 'give:minecraft:candle*6'], 'major'),

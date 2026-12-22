@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:spirit_pearl"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:initiate_moonhowl_blade",
+      "noctis:initiate_moonhowl_boots",
+      "noctis:initiate_moonhowl_chestplate",
+      "noctis:initiate_moonhowl_helmet",
+      "noctis:initiate_moonhowl_leggings",
+      "noctis:moonhowl_lantern"
+    ]
+  }
+}

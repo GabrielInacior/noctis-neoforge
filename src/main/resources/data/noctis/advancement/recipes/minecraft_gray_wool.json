@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:gray_wool"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:fur_block",
+      "noctis:salon/ashen_carpet",
+      "noctis:salon/ashen_rug_center",
+      "noctis:salon/ashen_rug_corner",
+      "noctis:salon/ashen_rug_edge"
+    ]
+  }
+}

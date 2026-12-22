@@ -63,38 +63,39 @@ R| 5 | Elder ¦ Ancião | Elder ¦ Ancião | Grandmaster ¦ Grão-Mestre | High 
 - A resident who is frightened, resting or angry will not trade. ¦ Um morador assustado, descansando ou zangado não negocia.
 - Nobles are rank 4 by default; the others are rank 1 to 3. ¦ Nobres são posto 4 por padrão; os demais são posto 1 a 3.
 
-@page npc_trading | cat=factions | icon=emerald | see=standing,npc_roles
+@page npc_trading | cat=factions | icon=silver_crown | see=silver_money,selling_goods,standing,npc_roles
 title: Trading ¦ Troca
-summary: What each role sells at each standing tier, in emeralds. ¦ O que cada ofício vende em cada nível de reputação, em esmeraldas.
-Every wares tier opens at a standing: tier 1 at 0, tier 2 at 25, tier 3 at 50, tier 4 at 75. A ware also waits for the Blood Level of its gear, and rungs of the [[grudge_ladder|grudge ladder]] raise prices by 25 or 40 percent. ¦ Cada nível de mercadorias abre numa reputação: nível 1 em 0, nível 2 em 25, nível 3 em 50, nível 4 em 75. Uma mercadoria também espera o Nível de Sangue do seu equipamento, e os degraus da [[grudge_ladder|escada de rancor]] elevam os preços em 25 ou 40 por cento.
-# Merchant ¦ Mercador
-T| Tier ¦ Nível | Sells ¦ Vende | For ¦ Por
-R| 1 | 2 Blood Vials ¦ 2 Frascos de Sangue | 1 emerald ¦ 1 esmeralda
-R| 1 | 1 emerald ¦ 1 esmeralda | 4 of your pact mineral ¦ 4 do mineral do seu pacto
-R| 1 | 3 seeds of your tradition (nightshade, wolfsbane or garlic) ¦ 3 sementes da sua tradição (beladona, acônito ou alho) | 2 emeralds ¦ 2 esmeraldas
-R| 2 | 2 Ichor ¦ 2 Ícor | 3 emeralds ¦ 3 esmeraldas
-R| 2 | 2 house gems ¦ 2 gemas da casa | 6 emeralds ¦ 6 esmeraldas
-R| 3 | Gehenite Ingot (from Blood Level 55) ¦ Lingote de Gehenita (a partir do Nível de Sangue 55) | 12 emeralds ¦ 12 esmeraldas
-R| 4 | Primordial Core (from Blood Level 70) ¦ Núcleo Primordial (a partir do Nível de Sangue 70) | 24 emeralds and an Eclipse Shard ¦ 24 esmeraldas e um Fragmento do Eclipse
-# Smith ¦ Ferreiro
-T| Tier ¦ Nível | Sells ¦ Vende | For ¦ Por
-R| 1 | Initiate blade ¦ Lâmina Iniciada | 4 emeralds and 2 pact mineral ¦ 4 esmeraldas e 2 do mineral do pacto
-R| 1 | Blank Runes (hunters: 16 Silver Shot) ¦ Runas em Branco (caçadores: 16 Balas de Prata) | 3 emeralds ¦ 3 esmeraldas
-R| 2 | Standard chestplate ¦ Peitoral padrão | 10 emeralds and 4 pact mineral ¦ 10 esmeraldas e 4 do mineral do pacto
-R| 2 | Sanguine Scythe, Bone Recurve or Pepperbox Revolver ¦ Gadanha Sanguínea, Arco Recurvo de Osso ou Revólver Pepperbox | 8 emeralds ¦ 8 esmeraldas
-R| 3 | Gehenite Reaper, Warbow or Ember Pistol ¦ Ceifador, Arco de Guerra ou Pistola de Brasa de Gehenita | 20 emeralds and 2 Gehenite Ingots ¦ 20 esmeraldas e 2 Lingotes de Gehenita
-R| 4 | Scythe of the Last Night, Starfall Bow or Eclipse Handcannon ¦ Gadanha da Última Noite, Arco da Estrela Cadente ou Canhão de Mão do Eclipse | 32 emeralds and a Primordial Core ¦ 32 esmeraldas e um Núcleo Primordial
-# Alchemist ¦ Alquimista
-Seeds of moonpetal and mandrake at tier 1, then four products of the tradition from tier 1 to 4 for 4, 7, 10 and 13 emeralds: vintages for vampires, draughts and salves for werewolves and oils and bombs for hunters. ¦ Sementes de pétala-da-lua e mandrágora no nível 1, depois quatro produtos da tradição do nível 1 ao 4 por 4, 7, 10 e 13 esmeraldas: vintages para vampiros, poções e unguentos para lobisomens e óleos e bombas para caçadores.
-# Scholar ¦ Erudito
-- Tier 1: a Codex of your pact for an emerald and a book, and Blank Runes. ¦ Nível 1: um Codex do seu pacto por uma esmeralda e um livro, e Runas em Branco.
-- Tier 2: the Oaths of the bloodlines of the pact (6 emeralds each) and the first runes. ¦ Nível 2: os Juramentos das linhagens do pacto (6 esmeraldas cada) e as primeiras runas.
-- Tier 4: the clan rune for 20 emeralds and 4 Ichor. ¦ Nível 4: a runa do clã por 20 esmeraldas e 4 Ícor.
-# Noble ¦ Nobre
-- Tier 2: the trophy of the clan (Vesper Heart, Fang Crown or Dawn Sigil) for 16 emeralds. ¦ Nível 2: o troféu do clã (Coração de Vesper, Coroa de Presas ou Sigilo da Aurora) por 16 esmeraldas.
-- Tier 3: an Elder Heart for 24 emeralds, from Blood Level 28. ¦ Nível 3: um Coração de Ancião por 24 esmeraldas, a partir do Nível de Sangue 28.
-- Tier 4: an Eternal blade for 40 emeralds and 2 Eclipse Shards. ¦ Nível 4: uma lâmina Eterna por 40 esmeraldas e 2 Fragmentos do Eclipse.
-!tip The scholar who sells the Codex is the cheapest way to get a guide book for a pact you did not choose. ¦ O erudito que vende o Codex é a forma mais barata de obter um livro-guia de um pacto que você não escolheu.
+summary: Every resident keeps a counter: what each role sells, for silver, and what opens it. ¦ Todo morador tem um balcão: o que cada ofício vende, por prata, e o que o libera.
+Use a resident to open their counter. Four tabs: **Buy**, **Sell**, **Orders** and, at a smith, **Repair**. Click a ware to put it in the basket (Shift takes all you can pay, Ctrl five, right click takes one out); nothing changes hands until you confirm. ¦ Use um morador para abrir o balcão dele. Quatro abas: **Comprar**, **Vender**, **Pedidos** e, no ferreiro, **Reparar**. Clique numa mercadoria para pô-la na cesta (Shift pega tudo que você pode pagar, Ctrl cinco, o botão direito tira uma); nada troca de mãos antes de você confirmar.
+T| Role ¦ Ofício | Sells ¦ Vende | Buys ¦ Compra
+R| Merchant ¦ Mercador | Supplies, food, blood, the minerals and gems of the house ¦ Suprimentos, comida, sangue, os minérios e gemas da casa | Goods, spoils, food, gems ¦ Mercadorias, espólios, comida, gemas
+R| Smith ¦ Ferreiro | Blades and armour of the house line, ammunition, metals ¦ Lâminas e armaduras da linhagem da casa, munição, metais | Metals, gear, ammunition ¦ Metais, equipamento, munição
+R| Alchemist ¦ Alquimista | Seeds and the brews of the tradition ¦ Sementes e as poções da tradição | Herbs, brews, monster drops ¦ Ervas, poções, restos de monstros
+R| Scholar ¦ Erudito | Codex, Oaths, runes, lessons ¦ Codex, Juramentos, runas, lições | Runes, charms, curios ¦ Runas, amuletos, curiosidades
+R| Noble ¦ Nobre | Trophies, relics, Eternal blades ¦ Troféus, relíquias, lâminas Eternas | Relics and gems ¦ Relíquias e gemas
+A ware can be **sealed**: by the pact it is made for, by your Blood Level, by your standing with the faction (25 for each tier above the first) or by the rank of the resident. The padlock says which when you point at it. ¦ Uma mercadoria pode estar **selada**: pelo pacto a que se destina, pelo seu Nível de Sangue, pela sua reputação com a facção (25 para cada nível acima do primeiro) ou pelo posto do morador. O cadeado diz qual ao apontar para ele.
+Each house sells the gear and Oaths of its **patron bloodline** and of the lines with no house of their own, so no two counters are alike. ¦ Cada casa vende o equipamento e os Juramentos da sua **linhagem patrona** e das linhagens sem casa própria, então nenhum balcão é igual a outro.
+Shelves hold a limited number and restock with the days. The fewer are left, the dearer they are. War, tolls, shortages, an attack on the town and your own standing move the price; the card of a ware lists every reason and draws the last days. ¦ As prateleiras têm quantidade limitada e se repõem com os dias. Quanto menos sobra, mais caro. Guerra, pedágios, escassez, um ataque à cidade e a sua reputação mexem no preço; a ficha da mercadoria lista cada motivo e desenha os últimos dias.
+
+@page silver_money | cat=factions | icon=silver_crown | see=npc_trading,selling_goods
+title: Silver Money ¦ Dinheiro de prata
+summary: Pennies, Crowns and Regals, and the wallet that carries them without filling the bags. ¦ Vinténs, Coroas e Régios, e a carteira que os guarda sem encher a mochila.
+The factions deal in silver, not in emeralds. A **Silver Crown** is 100 **Pennies** and a **Silver Regal** is 100 Crowns. ¦ As facções negociam em prata, não em esmeraldas. Uma **Coroa de Prata** vale 100 **Vinténs** e um **Régio de Prata** vale 100 Coroas.
+- Coins you pick up go straight into your **wallet**; opening a counter pays in any you still carry. ¦ Moedas que você apanha vão direto para a **carteira**; abrir um balcão deposita as que ainda estiverem com você.
+- Coins from chests: use them to pay them in; sneak and use to pay in every coin you carry. ¦ Moedas de baús: use para depositar; agachado, use para depositar todas.
+- `/noctis money` tells you the balance. The wallet survives death. ¦ `/noctis money` mostra o saldo. A carteira sobrevive à morte.
+Silver comes from contracts, orders, the bounty board, chests, duels and from selling. It goes on wares, lessons, mending, wagers and tribute. ¦ A prata vem de contratos, pedidos, do quadro de recompensas, de baús, de duelos e das vendas. Ela vai em mercadorias, lições, consertos, apostas e tributos.
+
+@page selling_goods | cat=factions | icon=silver_penny | see=npc_trading,silver_money
+title: Selling, Orders and the Back Room ¦ Vender, pedidos e a sala dos fundos
+summary: What a counter pays, why the price falls, and where else to take your goods. ¦ Quanto um balcão paga, por que o preço cai e onde mais levar suas coisas.
+A resident buys only what fits their trade, pays at most about two thirds of the item's worth and more for what the house wants. Each sale of the same thing fetches less than the last; the market forgets half of it every day. Worn gear is worth less. ¦ Um morador só compra o que combina com o ofício, paga no máximo cerca de dois terços do valor do item e mais pelo que a casa quer. Cada venda da mesma coisa rende menos que a anterior; o mercado esquece metade a cada dia. Equipamento gasto vale menos.
+- **Buy back:** anything you sold can be had back for the same money, for a day. ¦ **Recompra:** o que você vendeu pode voltar pelo mesmo dinheiro, por um dia.
+- **Orders:** two a day at each counter, a fixed pay for a fixed amount, better than selling and without flooding the market. ¦ **Pedidos:** dois por dia em cada balcão, pagamento fixo por uma quantidade fixa, melhor que vender e sem saturar o mercado.
+- **Back room:** at night, a merchant sells a few smuggled things from Blood Level 14, dear; the house may hear of it and think less of you. ¦ **Sala dos fundos:** à noite, o mercador vende umas poucas coisas contrabandeadas a partir do Nível de Sangue 14, caras; a casa pode ficar sabendo e pensar menos de você.
+- **Fence:** also at night, takes anything at all, and pays little. ¦ **Receptador:** também à noite, aceita qualquer coisa, e paga pouco.
+- **Repair:** a smith mends what you wear and carry for a price under what a new one costs. ¦ **Conserto:** o ferreiro conserta o que você veste e carrega por menos que um novo.
+!tip The villagers of Minecraft keep their own emerald trades. Noctis adds none to them, and its own people take no emeralds as money. ¦ Os aldeões do Minecraft mantêm as próprias trocas em esmeralda. O Noctis não acrescenta nenhuma, e o povo do Noctis não aceita esmeraldas como dinheiro.
 
 @page npc_contracts | cat=factions | icon=paper | see=standing,npc_roles
 title: Contracts ¦ Contratos
@@ -105,14 +106,14 @@ R| Slay ¦ Abater | 6 to 11 creatures, plus 2 per rank, of a kind of the realm y
 R| Guards ¦ Guardas | 3 guards, plus 1 per rank, of a rival clan ¦ 3 guardas, mais 1 por posto, de um clã rival
 R| Bring ¦ Trazer | 4 to 9 items, plus 1 per rank, such as blood vials, ichor, garlic, wolfsbane, fangs or pelts; in the Limiar the goods of the Limiar (spirit pearls, spirit quartz, mirror silver, silverbloom) ¦ 4 a 9 itens, mais 1 por posto, como frascos de sangue, ícor, alho, acônito, presas ou peles; no Limiar, os bens do Limiar (pérolas-espírito, quartzo-espírito, prata-espelho, flor-de-prata)
 R| Boss ¦ Chefe | Rank 4 and up: one of the three Trial bosses ¦ Posto 4 em diante: um dos três chefes de Provação
-The payment is standing (8 plus 3 for each rank), emeralds, Blood XP (at most a third of the level being climbed) and sometimes a Blank Rune, a Gehenite or an Eclipse Shard. ¦ O pagamento é reputação (8 mais 3 por posto), esmeraldas, XP de Sangue (no máximo um terço do nível que está sendo subido) e às vezes uma Runa em Branco, uma Gehenita ou um Fragmento do Eclipse.
+The payment is standing (8 plus 3 for each rank), silver, Blood XP (at most a third of the level being climbed) and sometimes a Blank Rune, a Gehenite or an Eclipse Shard. ¦ O pagamento é reputação (8 mais 3 por posto), prata, XP de Sangue (no máximo um terço do nível que está sendo subido) e às vezes uma Runa em Branco, uma Gehenita ou um Fragmento do Eclipse.
 - Missions belong to a realm: a hunt names an enemy who lives where you stand, and in the Limiar a relic is left at a real wolf place (a Moon Shrine, Wolf Den, Pack Camp or hold) that the world already knows about. ¦ As missões pertencem a um reino: uma caçada nomeia um inimigo que vive onde você está e, no Limiar, uma relíquia fica num lugar real dos lobos (Santuário da Lua, Toca de Lobo, Acampamento da Matilha ou fortaleza) que o mundo já conhece.
 - Guard contracts make enemies: killing guards costs standing with their clan. ¦ Contratos de guardas criam inimigos: matar guardas custa reputação com o clã deles.
 - Nobles refuse contracts once the grudge reaches rung 1. Sneak while talking to skip the refusal and open the stall. ¦ Nobres recusam contratos quando o rancor chega ao degrau 1. Agache ao falar para pular a recusa e abrir a barraca.
 check: contract
 # The Bounty Board ¦ O Quadro de Recompensas
 recipe: bounty_board
-A separate system for hunters: use the board to be given a kind of monster to slay (8 zombies, 8 skeletons, 6 spiders, 4 creepers, 3 endermen, 2 witches, 4 phantoms or 6 drowned). Return it to the board when it is done to be paid 3 Blood XP, 40 Focus, 2 emeralds and an Ichor. Every third bounty adds a Blank Rune. ¦ Um sistema à parte para caçadores: use o quadro para receber um tipo de monstro a abater (8 zumbis, 8 esqueletos, 6 aranhas, 4 creepers, 3 endermans, 2 bruxas, 4 phantoms ou 6 afogados). Volte ao quadro quando terminar para receber 3 de XP de Sangue, 40 de Foco, 2 esmeraldas e um Ícor. A cada terceira recompensa, uma Runa em Branco.
+A separate system for hunters: use the board to be given a kind of monster to slay (8 zombies, 8 skeletons, 6 spiders, 4 creepers, 3 endermen, 2 witches, 4 phantoms or 6 drowned). Return it to the board when it is done to be paid 3 Blood XP, 40 Focus, 40 Silver Pennies and an Ichor. Every third bounty adds a Blank Rune. ¦ Um sistema à parte para caçadores: use o quadro para receber um tipo de monstro a abater (8 zumbis, 8 esqueletos, 6 aranhas, 4 creepers, 3 endermans, 2 bruxas, 4 phantoms ou 6 afogados). Volte ao quadro quando terminar para receber 3 de XP de Sangue, 40 de Foco, 40 Vinténs de Prata e um Ícor. A cada terceira recompensa, uma Runa em Branco.
 check: bounty
 
 @page npc_schedules | cat=factions | icon=clock | see=npc_roles,guards_alarms
@@ -210,7 +211,7 @@ T| Term ¦ Termo | Cost ¦ Custo | Effect ¦ Efeito
 R| Tribute ¦ Tributo | 4 plus a quarter of the grudge in the pact's goods (blood vials, cooked beef or iron ingots); a quarter more for each purchase in a day ¦ 4 mais um quarto do rancor em bens do pacto (frascos de sangue, carne cozida ou barras de ferro); um quarto a mais por compra no dia | Grudge -20, esteem +5 ¦ Rancor -20, estima +5
 R| Atonement ¦ Expiação | Depends on your worst deed ¦ Depende do seu pior ato | Clears that cause, grudge -12 to -30, esteem +8 ¦ Apaga essa causa, rancor -12 a -30, estima +8
 R| Truce ¦ Trégua | One and a half times the tribute, plus one gem of the faction ¦ Uma vez e meia o tributo, mais uma gema da facção | Three days of peace, grudge -15 ¦ Três dias de paz, rancor -15
-R| Champion duel ¦ Duelo de campeões | A wager of 8 emeralds ¦ Uma aposta de 8 esmeraldas | Win: grudge -45, wager doubled ¦ Vitória: rancor -45, aposta em dobro
+R| Champion duel ¦ Duelo de campeões | A wager of 1 Crown 60 Pennies ¦ Uma aposta de 1 Coroa e 60 Vinténs | Win: grudge -45, wager doubled ¦ Vitória: rancor -45, aposta em dobro
 # Atonement ¦ Expiação
 The faction picks the worst cause in your record. Theft and burned stores ask for **restitution**: bring the goods and speak to the emissary again. Killings ask for **blood**: a named champion of a rival faction waits glowing about eighty blocks away, and killing them settles the debt. Feeding in public or showing the beast asks for a **cleansing**: kill a number of monsters near the settlement. You have two days. ¦ A facção escolhe a pior causa do seu registro. Roubo e depósitos queimados pedem **restituição**: traga os bens e fale com o emissário de novo. Mortes pedem **sangue**: um campeão nomeado de uma facção rival espera brilhando a uns oitenta blocos, e matá-lo salda a dívida. Alimentar-se em público ou mostrar a fera pede uma **purificação**: mate uma quantidade de monstros perto do assentamento. Você tem dois dias.
 # The truce ¦ A trégua
@@ -287,17 +288,17 @@ title: The Living World ¦ O mundo vivo
 summary: Food, blood and steel move between settlements, factions bargain and fight, and the world tells its own stories while you are away. ¦ Comida, sangue e aço circulam entre os assentamentos, as facções negociam e lutam, e o mundo conta as próprias histórias enquanto você está longe.
 Under the people and the guards there is a realm that runs by the day, with no player needed. Every settlement makes what it is built for and eats what its people need; the surplus goes to the faction's treasury; what a town lacks is carried to it. When a faction runs short it raises its tolls, then its prices, and in the end it goes to war for what it needs. ¦ Sob o povo e os guardas existe um reino que anda dia após dia, sem precisar de jogador. Cada assentamento produz aquilo para que foi feito e consome o que seu povo precisa; o excedente vai para o tesouro da facção; o que falta a uma vila é levado até ela. Quando uma facção fica sem algo, ela sobe os pedágios, depois os preços, e por fim vai à guerra pelo que precisa.
 # Reading it ¦ Lendo o mundo
-- The **World** tab of the Clans screen (default key `I`) shows the ground around you, who holds it, where it is fought over, the caravans and war hosts on the road, treaties, wars, sieges and the chronicle of the realm. ¦ A aba **Mundo** da tela de Clãs (tecla padrão `I`) mostra o chão ao seu redor, quem o domina, onde é disputado, as caravanas e hostes na estrada, tratados, guerras, cercos e a crônica do reino.
+- The **World** tab of the Clans screen (Factions tab of the map, `key:map`) shows the ground around you, who holds it, where it is fought over, the caravans and war hosts on the road, treaties, wars, sieges and the chronicle of the realm. ¦ A aba **Mundo** da tela de Clãs (aba Facções do mapa, `key:map`) mostra o chão ao seu redor, quem o domina, onde é disputado, as caravanas e hostes na estrada, tratados, guerras, cercos e a crônica do reino.
 - Walking into land held by a faction tells you whose it is, and whether they watch you, hunt you, or are at war. ¦ Entrar em terras de uma facção diz de quem elas são, e se te vigiam, te caçam ou estão em guerra.
 - Merchants ask more when their faction lacks food or blood, or is at war; and less when it has plenty. ¦ Mercadores cobram mais quando a facção está sem comida ou sangue, ou em guerra; e menos quando tem de sobra.
 - People tell what they have heard: the further a tale has come, the less sure they sound, and a lie sounds as sure as news from first hand. ¦ As pessoas contam o que ouviram: quanto mais longe a história veio, menos certeza demonstram, e uma mentira soa tão segura quanto uma notícia de primeira mão.
 # What changes because of you ¦ O que muda por sua causa
 - A crime in a town makes its people restless and angers its faction; friends of the victim hear of it. ¦ Um crime numa vila deixa o povo inquieto e irrita a facção; os amigos da vítima ficam sabendo.
 - Cut a caravan and the town it fed grows short of food a few days later. Escort one and its faction pays you, and thinks better of you. ¦ Corte uma caravana e a vila que ela abastecia fica sem comida alguns dias depois. Escolte uma e a facção te paga, e pensa melhor de você.
-- Break a siege and the town keeps its walls; leave it and the town may burn, change hands, or be abandoned, and its guard posts change with it. ¦ Quebre um cerco e a vila mantém suas muralhas; deixe-o e a vila pode queimar, mudar de dono ou ser abandonada, e seus postos de guarda mudam junto.
+- Defend a town under [[town_attacks|attack]] and it keeps its walls; leave it and it may burn, change hands, or be abandoned, and its guard posts change with it. ¦ Defenda uma vila sob [[town_attacks|ataque]] e ela mantém suas muralhas; abandone-a e ela pode queimar, mudar de dono ou ser abandonada, e seus postos de guarda mudam junto.
 !tip Operators can read all of it with `/noctis world economy`, `relations`, `treaties`, `wars`, `parties`, `director`, `chronicle`, `whispers`, `cost`, and run `simulate <days>` on a copy of the world. ¦ Operadores podem ler tudo com `/noctis world economy`, `relations`, `treaties`, `wars`, `parties`, `director`, `chronicle`, `whispers`, `cost`, e rodar `simulate <dias>` numa cópia do mundo.
 
-@page caravans_supply | cat=factions | icon=emerald | see=living_world,wars_treaties,standing
+@page caravans_supply | cat=factions | icon=silver_crown | see=living_world,wars_treaties,standing
 title: Supply and Caravans ¦ Suprimentos e caravanas
 summary: What each settlement makes and eats, how caravans carry it, and what happens when the road is cut. ¦ O que cada assentamento produz e consome, como as caravanas levam isso, e o que acontece quando a estrada é cortada.
 Every settlement is a market, a farm, a fortress, a shrine, a forge, a camp or an outpost, and each kind makes different goods: food, blood, steel, silver and relics. The courts make and drink blood; the packs hunt; the Order forges steel and silver. Part of what a town eats it raises itself, whatever it is for. ¦ Todo assentamento é um mercado, uma fazenda, uma fortaleza, um santuário, uma forja, um acampamento ou um posto, e cada tipo produz bens diferentes: comida, sangue, aço, prata e relíquias. As cortes fazem e bebem sangue; as matilhas caçam; a Ordem forja aço e prata. Parte do que uma vila come ela mesma produz, seja qual for sua função.
@@ -323,7 +324,7 @@ R| Claim land / drive them out / make them kneel ¦ Tomar terras / expulsá-los 
 R| Purge the unclean ¦ Purgar os impuros | The town is abandoned and the Order takes its relics ¦ A vila é abandonada e a Ordem toma suas relíquias
 R| Revenge ¦ Vingança | The same as a claim, and the old grudge is paid ¦ O mesmo que uma tomada, e o velho rancor é pago
 # A siege ¦ Um cerco
-It is staged: the host **musters** for a day, **marches** along the road (it can be ambushed, or its supplies cut), **besieges** the town while the town starves and the defenders thin, and in the end **storms** it, or gives up. Allies of the town may send a **relief column**. A faction that is down to its last two towns is never besieged: it kneels instead. ¦ É encenado: a hoste **se reúne** por um dia, **marcha** pela estrada (pode ser emboscada, ou ter os suprimentos cortados), **sitia** a vila enquanto ela passa fome e os defensores diminuem, e por fim **toma-a de assalto**, ou desiste. Aliados da vila podem enviar uma **coluna de socorro**. Uma facção reduzida às suas duas últimas vilas nunca é sitiada: ela se ajoelha.
+It is staged and announced (see [[town_attacks|attacks on towns]]): first an **ultimatum**, then the host **musters** for a day, **marches** along the road (it can be ambushed, or its supplies cut), **besieges** the town while the town starves and the defenders thin, and in the end **storms** it, or gives up. Allies of the town may send a **relief column**. A faction that is down to its last two towns is never besieged: it kneels instead. ¦ É encenado e anunciado (veja [[town_attacks|ataques a cidades]]): primeiro um **ultimato**, depois a hoste **se reúne** por um dia, **marcha** pela estrada (pode ser emboscada, ou ter os suprimentos cortados), **sitia** a vila enquanto ela passa fome e os defensores diminuem, e por fim **toma-a de assalto**, ou desiste. Aliados da vila podem enviar uma **coluna de socorro**. Uma facção reduzida às suas duas últimas vilas nunca é sitiada: ela se ajoelha.
 # Treaties ¦ Tratados
 - A **truce** stops a war for a few days; **accords** open trade and passage; an **alliance** brings a friend into your wars. ¦ Uma **trégua** interrompe uma guerra por alguns dias; **acordos** abrem comércio e passagem; uma **aliança** traz um amigo para as suas guerras.
 - The loser of a war pays **tribute**: so much of what it has most, for ten days. ¦ Quem perde uma guerra paga **tributo**: tanto do que tem mais, por dez dias.
@@ -331,6 +332,28 @@ It is staged: the host **musters** for a day, **marches** along the road (it can
 - A treaty ends on its day, or when it is broken; border **incidents** wear a truce out, and the one that gave the last offence is the breaker. ¦ Um tratado acaba no seu dia, ou quando é rompido; **incidentes** de fronteira desgastam uma trégua, e quem deu a última ofensa é o rompedor.
 # Stories ¦ Histórias
 The world also starts stories from its own state: plague where people starve, a festival where there is bread, a coup where a court is afraid and angry, a blood feast where the courts are fat, a hunt moot where the packs are hungry, a muster where the Order sees the unclean at its border. They are announced first (an omen shown to those near) and written to the realm's chronicle after. ¦ O mundo também começa histórias a partir do próprio estado: peste onde há fome, festival onde há pão, golpe onde uma corte tem medo e raiva, banquete de sangue onde as cortes estão fartas, assembleia de caça onde as matilhas passam fome, convocação onde a Ordem vê os impuros na fronteira. Elas são anunciadas antes (um presságio mostrado a quem está perto) e escritas na crônica do reino depois.
+
+@page town_attacks | cat=factions | icon=silver_brand | see=wars_treaties,living_world,raids_overview
+title: Attacks on Towns ¦ Ataques a cidades
+summary: An attack on a town is rare, has a cause, is announced days ahead and leaves marks behind. ¦ Um ataque a uma cidade é raro, tem um motivo, é anunciado dias antes e deixa marcas.
+No town is attacked because you walked into it. A host marches only for a war: a broken treaty, land, hunger, an old grudge, a crusade, a Nemesis sworn against someone, or a player the attacker hates. Nothing happens in the first twelve days of a world, at most two attacks run at once, and a town that has been through one is left alone for months. ¦ Nenhuma cidade é atacada porque você entrou nela. Uma hoste só marcha por uma guerra: um tratado rompido, terras, fome, um rancor antigo, uma cruzada, um Nêmesis que jurou vingança, ou um jogador que o atacante odeia. Nada acontece nos primeiros doze dias de um mundo, no máximo dois ataques correm ao mesmo tempo, e uma cidade que passou por um é deixada em paz por meses.
+# The warning ¦ O aviso
+A messenger cries the ultimatum about a day and a half before the host even musters. Outriders look the town over, its bell rings and the host is shown on the **World** tab. Type `/noctis siege` to hear it again. The message carries the choices: ¦ Um mensageiro anuncia o ultimato cerca de um dia e meio antes de a hoste sequer se reunir. Batedores observam a cidade, o sino toca e a hoste aparece na aba **Mundo**. Digite `/noctis siege` para ouvir de novo. A mensagem traz as escolhas:
+- **Stand with the town** or **join the attackers**. ¦ **Defender a cidade** ou **juntar-se aos atacantes**.
+- **Warn them**, in the town: its guard grows and stands ready. ¦ **Avisar a cidade**, estando nela: a guarda cresce e fica a postos.
+- **Buy them off** with silver, in the town or at the host's home. They may refuse. ¦ **Subornar** com prata, na cidade ou na base da hoste. Eles podem recusar.
+- **Sabotage** the host's stores, at its home or beside its column. You may be seen. ¦ **Sabotar** os suprimentos, na base ou junto à coluna. Você pode ser visto.
+- Kill the outriders, cut the column on the road, or do nothing at all. ¦ Matar os batedores, cortar a coluna na estrada, ou não fazer nada.
+# The end of it ¦ O desfecho
+If you are there, the last day is fought in waves in front of you; if not, strength decides. Either way it ends the same: ¦ Se você estiver lá, o último dia é travado em ondas diante de você; se não, a força decide. De um jeito ou de outro, termina assim:
+T| Outcome ¦ Desfecho | What is left ¦ O que fica
+R| Attackers crushed ¦ Atacantes esmagados | The war turns against them, often into a truce ¦ A guerra vira contra eles, muitas vezes em trégua
+R| Town held ¦ Cidade resistiu | A few guards fewer ¦ Alguns guardas a menos
+R| Held at a price ¦ Resistiu a um preço alto | Dead, damage, dearer goods ¦ Mortos, estragos, mercadorias mais caras
+R| Town sacked ¦ Cidade saqueada | It burns, is abandoned or changes hands; people die and some are carried off ¦ Ela queima, é abandonada ou muda de dono; pessoas morrem e algumas são levadas
+R| Withdrawn ¦ Recuo | Nothing is lost ¦ Nada se perde
+Those who took part get a battle report and a share of silver. A sacked town sells less and dearer until it recovers. Its prisoners wait at the raiders' home: use them to set them free. ¦ Quem participou recebe um relatório de batalha e uma parte da prata. Uma cidade saqueada vende menos e mais caro até se recuperar. Os prisioneiros esperam na base dos atacantes: interaja com eles para libertá-los.
+!tip Raiders never break or burn what you built unless the server turns it on. Operators set how often attacks come, or turn them off (`townRaids`, `raidFrequency` and the other `townRaid` options). ¦ Os invasores nunca quebram nem queimam o que você construiu, a menos que o servidor permita. Operadores definem a frequência dos ataques, ou os desligam (`townRaids`, `raidFrequency` e as outras opções `townRaid`).
 
 @page faction_vesper | cat=factions | icon=bloodstone | see=struct_vesper,faction_thorns
 title: House Vesper ¦ Casa Vesper
@@ -444,7 +467,7 @@ Its folk have their own titles (Trader, Axewright, Mead-brewer, Skald, Jarl) and
 @page nemesis_overview | cat=factions | icon=nemesis_signet | see=nemesis_beaten,nemesis_depth,raids_overview,grudge_ladder
 title: Nemeses and the Clans ¦ Nêmesis e os Clãs
 summary: Named enemies with a rank, traits and a memory of you, and the screen that shows them. ¦ Inimigos com nome, posto, traços e memória de você, e a tela que os mostra.
-Every faction keeps an **Order**: six ranks of named people, from a crowd at the bottom to one head at the top. They earn experience, rise, feud, duel each other and die whether you are there or not. Press `I` to open the **Clans** screen (the key can be changed in Controls). ¦ Toda facção mantém uma **Ordem**: seis postos de gente com nome, de uma multidão embaixo a um único chefe no topo. Eles ganham experiência, sobem, brigam, duelam entre si e morrem, com você por perto ou não. Aperte `I` para abrir a tela de **Clãs** (a tecla pode ser trocada em Controles).
+Every faction keeps an **Order**: six ranks of named people, from a crowd at the bottom to one head at the top. They earn experience, rise, feud, duel each other and die whether you are there or not. Open the map (`key:map`) and the Factions tab to see the **Clans** screen (the key can be changed in Controls). ¦ Toda facção mantém uma **Ordem**: seis postos de gente com nome, de uma multidão embaixo a um único chefe no topo. Eles ganham experiência, sobem, brigam, duelam entre si e morrem, com você por perto ou não. Abra o mapa (`key:map`) e a aba Facções para ver a tela de **Clãs**.
 !lore Story: a clan's chart of Nemeses is the road to its Elder's Seat. See [[lore_cracking|the Cracking]]. ¦ História: o quadro de Nêmesis de um clã é a estrada até a Sede do seu Ancião. Veja [[lore_cracking|a Rachadura]].
 # How you meet one ¦ Como se encontra um
 - One comes looking for you. From Blood Level 5, with a pact, out in the world, a minor Nemesis of a rival pact will find you within a few minutes of play. After the first, at most one a day. ¦ Um deles vem atrás de você. A partir do Nível de Sangue 5, com um pacto, andando pelo mundo, um Nêmesis menor de um pacto rival encontra você em alguns minutos de jogo. Depois do primeiro, no máximo um por dia.
@@ -479,7 +502,7 @@ A signet, a set of claws or a badge with the dead one's name on it. An emissary 
 @page nemesis_depth | cat=factions | icon=nemesis_signet | see=nemesis_overview,nemesis_beaten
 title: Temper, bonds and grudges ¦ Temperamento, laços e rancores
 summary: Seven ways a Nemesis fights, who is tied to whom, and what a death or a mercy sets going. ¦ Sete jeitos de um Nêmesis lutar, quem está ligado a quem, e o que uma morte ou uma misericórdia põe em movimento.
-A Nemesis is not only a list of traits. It has a **temper** that changes how it fights, **bonds** with other Nemeses and with whole clans, and a **life** that its file tells in order. All of it is in its file in the Clans screen (key `I`), and you learn it by meeting, fighting and sparing, the same way you learn traits. ¦ Um Nêmesis não é só uma lista de traços. Tem um **temperamento** que muda o jeito de lutar, **laços** com outros Nêmesis e com clãs inteiros, e uma **vida** que a ficha conta em ordem. Tudo isso está na ficha, na tela de Clãs (tecla `I`), e você descobre encontrando, lutando e poupando, como acontece com os traços.
+A Nemesis is not only a list of traits. It has a **temper** that changes how it fights, **bonds** with other Nemeses and with whole clans, and a **life** that its file tells in order. All of it is in its file in the Clans screen (Factions tab of the map), and you learn it by meeting, fighting and sparing, the same way you learn traits. ¦ Um Nêmesis não é só uma lista de traços. Tem um **temperamento** que muda o jeito de lutar, **laços** com outros Nêmesis e com clãs inteiros, e uma **vida** que a ficha conta em ordem. Tudo isso está na ficha, na tela de Clãs (aba Facções do mapa), e você descobre encontrando, lutando e poupando, como acontece com os traços.
 # The seven tempers ¦ Os sete temperamentos
 T| Temper ¦ Temperamento | How it fights ¦ Como luta | How to meet it ¦ Como enfrentar
 R| Coward ¦ Covarde | Runs when it is losing, heals, and comes back with friends ¦ Foge quando está perdendo, se cura e volta com amigos | Finish it fast, or be ready for the company ¦ Acabe rápido, ou prepare-se para a companhia

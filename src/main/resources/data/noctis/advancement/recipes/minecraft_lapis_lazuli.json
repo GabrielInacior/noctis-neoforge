@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:lapis_lazuli"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:bjorn_bricks",
+      "noctis:bjorn_shingle",
+      "noctis:gear/lapis_boots",
+      "noctis:gear/lapis_chestplate",
+      "noctis:gear/lapis_helmet",
+      "noctis:gear/lapis_leggings",
+      "noctis:salon/frost_rune_stone"
+    ]
+  }
+}

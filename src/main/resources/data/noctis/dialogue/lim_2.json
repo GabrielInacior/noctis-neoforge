@@ -1,0 +1,73 @@
+{
+ "id": "lim_2",
+ "nodes": {
+  "bold": {
+   "end": true,
+   "line": "noctis.dlg.lim_2.bold"
+  },
+  "long": {
+   "line": "noctis.dlg.lim_2.long",
+   "options": [
+    {
+     "do": [
+      "trial:lim_vigil"
+     ],
+     "go": "stand",
+     "text": "noctis.dlg.lim_2.long.o1"
+    }
+   ]
+  },
+  "stand": {
+   "end": true,
+   "line": "noctis.dlg.lim_2.stand"
+  },
+  "start": {
+   "line": "noctis.dlg.lim_2.start",
+   "options": [
+    {
+     "do": [
+      "trial:lim_vigil"
+     ],
+     "go": "stand",
+     "text": "noctis.dlg.lim_2.start.o1"
+    },
+    {
+     "go": "long",
+     "text": "noctis.dlg.lim_2.start.o2"
+    },
+    {
+     "do": [
+      "trial:lim_vigil",
+      "conscience:+1"
+     ],
+     "go": "bold",
+     "text": "noctis.dlg.lim_2.start.o3"
+    },
+    {
+     "do": [
+      "trial:lim_vigil"
+     ],
+     "go": "stand",
+     "if": [
+      "level>=30"
+     ],
+     "show": true,
+     "text": "noctis.dlg.lim_2.start.o4",
+     "why": "noctis.dlg.lim_2.start.o4.why"
+    }
+   ]
+  }
+ },
+ "speaker": "ferryman",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "where:realm:limiar",
+  "thread:last_crossing",
+  "char:ferryman",
+  "arc:3",
+  "needs:flag:lim_glass",
+  "needs:!flag:won_lim_vigil"
+ ]
+}

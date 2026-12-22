@@ -88,7 +88,7 @@ final class Verdict {
     if (line == null || !Hall.inHall(p) || !p.isAlive() || !(p.level() instanceof ServerLevel l)) return;
     var spec = Seat.ofLine(line);
     int pact = Noctis.get(p, "path");
-    var at = new BlockPos(Hall.originX(pact), Hall.FLOOR + 1, 0);
+    var at = Hall.CENTRE.above();
     var boss = Dread.spawn(l, at, spec.kind(), p);
     if (boss == null) return;
     var tag = boss.getPersistentData();

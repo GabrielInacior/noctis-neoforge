@@ -4,7 +4,7 @@ ledger, threats offered as thanks, the Seneschal's long arm, and the name of Cou
 TONES = {
     'vesper': {
         'greet': [
-            ("You are expected, {player}, in the sense that a storm is expected. Do come in; the carpets have been warned.", "Você é esperado, {player}, no sentido em que se espera uma tempestade. Entre; os tapetes foram avisados."),
+            ("You are expected, {player}, in the sense that a storm is expected. Do come in; the carpets have been warned.", "Estão à sua espera, {player}, como quem espera uma tempestade. Entre; os tapetes foram avisados."),
             ("An invitation was not sent, which I trust you understood as a compliment to your initiative.", "Nenhum convite foi enviado, o que espero que você tenha entendido como elogio à sua iniciativa."),
             ("House Vesper receives you. It will, naturally, be recorded.", "A Casa Vesper o recebe. Será, naturalmente, registrado."),
             ("How very kind of you to call before the lamps were trimmed. We shall all be grateful for the haste.", "Que bondade a sua vir antes de aparados os lampiões. Todos seremos gratos pela pressa."),
@@ -38,7 +38,7 @@ TONES = {
         'hostile': [
             ("You are no longer received, {player}. This is not a punishment; it is merely an arrangement of furniture.", "Você já não é recebido, {player}. Não é punição; é apenas um arranjo de mobília."),
             ("The house regrets that it has no chair for you. It regrets nothing else.", "A casa lamenta não ter cadeira para você. Não lamenta mais nada."),
-            ("It was suggested that I be rude. I find it more efficient to be accurate: you are not welcome here.", "Sugeriram que eu fosse rude. Acho mais eficiente ser exato: você não é bem-vindo aqui."),
+            ("It was suggested that I be rude. I find it more efficient to be accurate: you are not welcome here.", "Sugeriram que eu fosse rude. Acho mais eficiente ser exato: a sua presença não é desejada aqui."),
             ("Do not trouble the bell. It has been told not to ring for you.", "Não incomode a campainha. Foi instruída a não tocar para você."),
             ("Your name has been removed from the lists, along with a number of other things I would rather not name aloud.", "Seu nome foi retirado das listas, junto com várias outras coisas que prefiro não nomear em voz alta."),
             ("I would call a footman, but footmen are for the courteous. For you, we have the other kind of staff.", "Eu chamaria um lacaio, mas lacaios são para os corteses. Para você, temos o outro tipo de criados."),

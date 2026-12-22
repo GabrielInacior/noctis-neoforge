@@ -48,6 +48,15 @@
     {
      "go": "left",
      "text": "noctis.dlg.oath_arcanum_return.plea.o3"
+    },
+    {
+     "go": "vouch",
+     "if": [
+      "level>=16"
+     ],
+     "show": true,
+     "text": "noctis.dlg.oath_arcanum_return.plea.o4",
+     "why": "noctis.dlg.oath_arcanum_return.plea.o4.why"
     }
    ]
   },
@@ -81,6 +90,10 @@
   "sworn": {
    "end": true,
    "line": "noctis.dlg.oath_arcanum_return.sworn"
+  },
+  "vouch": {
+   "end": true,
+   "line": "noctis.dlg.oath_arcanum_return.vouch"
   }
  },
  "speaker": "quell",

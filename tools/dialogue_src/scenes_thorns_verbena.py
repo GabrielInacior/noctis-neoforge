@@ -190,7 +190,7 @@ SCENES.append(S('verbena_4c', 'verbena', {
         O(t("Then enjoy it.", "Então aproveite."), 'enjoy', do=['esteem:thorns:+8', 'give:noctis:royal_garnet*1']),
         O(t("Some of them are infecting themselves to look like you.", "Algumas estão se infectando para ficar parecidas com você."), 'sick'),
         O(t("[Ruthless] Sell them the rot by the ounce. They will pay.", "[Implacável] Venda a podridão por onça. Elas pagam."), 'sell', if_=['conscience>=2'], show=True,
-          why=t("[Ruthless] you have not the stomach for this trade yet", "[Implacável] você ainda não tem estômago para esse comércio"), do=['give:minecraft:emerald*24', 'conscience:+1', 'esteem:thorns:+3'], weight='major'),
+          why=t("[Ruthless] you have not the stomach for this trade yet", "[Implacável] você ainda não tem estômago para esse comércio"), do=['give:noctis:silver*500', 'conscience:+1', 'esteem:thorns:+3'], weight='major'),
     ]),
     'enjoy': N(t("I intend to be unbearable about it until the frost. Take the garnet from the left earring; I shall not have the ear by Sunday.",
                  "Pretendo ser insuportável até a geada. Leve a granada do brinco esquerdo; até domingo não terei mais a orelha."), end=True),

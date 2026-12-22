@@ -66,6 +66,15 @@
      ],
      "go": "refused",
      "text": "noctis.dlg.oath_strigoi_first.decide.o3"
+    },
+    {
+     "go": "wants",
+     "if": [
+      "level>=10"
+     ],
+     "show": true,
+     "text": "noctis.dlg.oath_strigoi_first.decide.o4",
+     "why": "noctis.dlg.oath_strigoi_first.decide.o4.why"
     }
    ]
   },

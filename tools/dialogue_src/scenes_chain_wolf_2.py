@@ -191,7 +191,7 @@ SCENES.append(S('chw_7b', 'ulfgar', {
     'feed': N(t("It takes fourteen months before he says thank you. In the fifteenth, a column of the Order comes up the valley and finds him standing in the road in front of the east den, shouting at them to go home.",
                 "Passam catorze meses até ele dizer obrigado. No décimo quinto, uma coluna da Ordem sobe o vale e o encontra de pé na estrada, diante da toca do leste, gritando para que voltem para casa."), end=True, speaker='narrator'),
     'keep': N(t("He will split wood for her until one of them dies, and she will insult him daily. I have known worse marriages.",
-                "Vai rachar lenha para ela até um dos dois morrer, e ela vai xingá-lo todos os dias. Conheci casamentos piores."), end=True),
+                "Vai rachar lenha para ela até um dos dois morrer, e ela vai xingar você todos os dias. Conheci casamentos piores."), end=True),
     'broke': N(t("The first time the fourth rule is broken, it is broken by the wolf who howled it. After that, you notice, it is much easier for everybody.",
                  "A primeira vez que a quarta regra é quebrada, quem quebra é o lobo que a uivou. Depois disso, você repara, fica muito mais fácil para todo mundo."), end=True, speaker='narrator'),
 }, tags=['kind:chain', 'faction:frostfang', 'char:ulfgar', 'arc:7b', 'needs:pact:werewolf', 'needs:flag:seen_chw_7', 'needs:flag:wolf_ending_mercy', 'needs:!flag:chw_after_done']))

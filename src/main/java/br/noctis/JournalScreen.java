@@ -21,7 +21,8 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
  * to the HUD or abandoned, the latter only after a confirmation.
  */
 final class JournalScreen extends Screen {
-  private static final int TEXT = 0xffe8dccf, MUTED = 0xffac91a2, GOLD = 0xffe3ad66, GREEN = 0xff9cdeb2, RED = 0xffff8d8d;
+  private int TEXT, MUTED, GOLD;
+  private static final int GREEN = Skin.GOOD, RED = Skin.BAD;
   private static final String[] TABS = {T.n("Active"), T.n("Ready"), T.n("Finished"), T.n("Choices"), T.n("Compact")};
 
   private record Para(FormattedCharSequence text, int color, int indent, int gap, int bar, int of) {}
@@ -124,10 +125,17 @@ final class JournalScreen extends Screen {
   }
 
   /** One row of the list: a quest, or the header of a kind. */
-  private record Row(Entry entry, String header) {
-    int height() {
-      return entry == null ? 13 : 26;
-    }
+  private record Row(Entry entry, String header) {}
+
+  /** A row holds its whole title and giver: long ones (and pt_br) take more lines. */
+  private int height(Row r) {
+    if (r.entry() == null) return 3 + 10 * UiKit.split(font, r.header(), listW - 4).size();
+    var e = r.entry();
+    return 6 + 10 * (titleRows(e).size() + UiKit.split(font, TextFill.fill(e.giver(), e.slots()), listW - 12).size());
+  }
+
+  private List<net.minecraft.util.FormattedCharSequence> titleRows(Entry e) {
+    return UiKit.split(font, TextFill.fill(e.title(), e.slots()), listW - (AtlasClient.followed(e.id()) ? 22 : 12));
   }
 
   private List<Row> rows() {
@@ -137,7 +145,7 @@ final class JournalScreen extends Screen {
 
   private int rowsHeight() {
     int total = 0;
-    for (var r : rows()) total += r.height();
+    for (var r : rows()) total += height(r);
     return total;
   }
 
@@ -150,6 +158,10 @@ final class JournalScreen extends Screen {
   @Override
   protected void init() {
     pact = NoctisClient.current == null ? 1 : Math.max(1, NoctisClient.current.path());
+    var skin = Skin.of(pact);
+    TEXT = skin.text();
+    MUTED = skin.muted();
+    GOLD = skin.accent();
     layout();
     if (!opened) {
       opened = true;
@@ -157,16 +169,18 @@ final class JournalScreen extends Screen {
     }
   }
 
+  private int hoverWorld = -1;
+
   private void layout() {
     w = Math.min(width - 12, 470);
-    h = Math.min(height - 12, 290);
+    h = Math.min(height - 34, 290);
     x0 = (width - w) / 2;
-    y0 = (height - h) / 2;
+    y0 = (height - h) / 2 + 10;
     bodyY = y0 + 48;
-    bodyH = h - 48 - 12;
+    bodyH = h - 48 - 14;
     listW = text() ? 0 : Math.clamp(w * 35 / 100, 104, 160);
-    rx = x0 + 12 + (listW > 0 ? listW + 10 : 0);
-    rw = x0 + w - 14 - rx;
+    rx = x0 + 16 + (listW > 0 ? listW + 12 : 0);
+    rw = x0 + w - 18 - rx;
     var list = shown();
     listMax = Math.max(0, rowsHeight() - bodyH);
     listScroll = Math.min(listScroll, listMax);
@@ -206,7 +220,7 @@ final class JournalScreen extends Screen {
 
   private void quest(Entry e) {
     var slots = e.slots();
-    add(TextFill.fill(e.title(), slots), GOLD, 0, 0);
+    add(TextFill.fill(e.title(), slots), Skin.of(pact).bright(), 0, 0);
     String from = TC.s("Given by %s", TextFill.fill(e.giver(), slots));
     String faction = TextFill.fill(e.faction(), slots);
     add(faction.isBlank() ? from : from + "  ·  " + faction, MUTED, 0, 2);
@@ -271,26 +285,33 @@ final class JournalScreen extends Screen {
 
   @Override
   public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float a) {
-    g.fill(0, 0, width, height, 0x90080510);
+    UiKit.shade(g, width, height);
   }
 
   private int tabW() {
-    return (w - 24 - 3 * (TABS.length - 1)) / TABS.length;
+    return (w - 24 - 2 * (TABS.length - 1)) / TABS.length;
+  }
+
+  private int tabY() {
+    return y0 + 25;
   }
 
   @Override
   public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
-    UiKit.panel(g, pact, 0, x0, y0, w, h);
-    g.centeredText(font, Component.literal(TC.s("Journal")), x0 + w / 2, y0 + 10, GOLD);
+    var skin = Skin.of(pact);
+    UiKit.window(g, skin, x0, y0, w, h);
+    hoverWorld = UiKit.worldNav(g, font, pact, 1, mx, my, (width - UiKit.worldWidth(font)) / 2, y0 - 19);
+    g.text(font, TC.s("Journal"), x0 + 14, y0 + 12, skin.bright(), false);
+    int top = tabY() + UiKit.TAB_H - 2;
+    UiKit.pane(g, skin, x0 + 8, top, w - 16, y0 + h - 8 - top);
     int tw = tabW();
     for (int i = 0; i < TABS.length; i++) {
-      int tx = x0 + 12 + i * (tw + 3);
-      boolean over = !asking && over(mx, my, tx, y0 + 24, tw, 18);
-      UiKit.panel(g, pact, i == tab ? 1 : over ? 0 : 2, tx, y0 + 24, tw, 18);
+      int tx = x0 + 12 + i * (tw + 2);
+      boolean over = !asking && over(mx, my, tx, tabY(), tw, UiKit.TAB_H - 2);
       String label = TC.s(TABS[i]);
       int n = count(i);
-      if (n > 0 && font.width(label + " " + n) <= tw - 8) label += " " + n;
-      g.centeredText(font, Component.literal(UiKit.fit(font, label, tw - 8)), tx + tw / 2, y0 + 29, i == tab || over ? 0xffffe5b4 : MUTED);
+      if (n > 0 && font.width(label + " " + n) <= tw - 6) label += " " + n;
+      UiKit.tab(g, font, skin, label, tx, tabY(), tw, i == tab, over);
     }
     if (!text()) list(g, mx, my);
     var e = text() ? null : current();
@@ -298,7 +319,7 @@ final class JournalScreen extends Screen {
       String empty = tab == 0 ? TC.s("No quests yet. Speak to the people of a faction and ask them for work.") : tab == 1 ? TC.s("Nothing is waiting to be turned in.") : TC.s("Nothing finished yet.");
       int y = bodyY + 20;
       for (var line : font.split(Component.literal(empty), rw - 8)) {
-        g.text(font, line, rx + (rw - font.width(line)) / 2, y, MUTED, false);
+        g.text(font, line, rx + (rw - font.width(line)) / 2, y, skin.muted(), false);
         y += 10;
       }
     }
@@ -310,66 +331,78 @@ final class JournalScreen extends Screen {
       if (p.text != null) g.text(font, p.text, rx + p.indent, y, p.color, false);
       else {
         int bw = Math.min(120, rw - 20);
-        g.fill(rx + 14, y + 2, rx + 14 + bw, y + 6, 0xff120c16);
-        g.fill(rx + 14, y + 2, rx + 14 + bw * p.bar / Math.max(1, p.of), y + 6, GOLD);
+        UiKit.bar(g, skin, rx + 14, y + 2, bw, 3, p.bar / (double) Math.max(1, p.of), skin.accent());
       }
       y += 10;
     }
     g.disableScissor();
-    UiKit.scrollbar(g, rx + rw + 3, bodyY, vh, textScroll, textMax, vh);
+    UiKit.scrollbar(g, skin, rx + rw + 3, bodyY, vh, textScroll, textMax, vh);
     if (e != null && live(e)) {
       int bw = Math.min(112, (rw - 6) / 2), by = bodyY + bodyH - 20;
-      button(g, AtlasClient.followed(e.id()) ? TC.s("Stop following") : TC.s("Follow"), rx + rw - bw * 2 - 6, by, bw, !asking && over(mx, my, rx + rw - bw * 2 - 6, by, bw, 20));
-      button(g, TC.s("Abandon"), rx + rw - bw, by, bw, !asking && over(mx, my, rx + rw - bw, by, bw, 20));
+      UiKit.button(g, font, skin, AtlasClient.followed(e.id()) ? TC.s("Stop following") : TC.s("Follow"), rx + rw - bw * 2 - 6, by, bw, 20, asking ? -1 : mx, asking ? -1 : my, true);
+      UiKit.button(g, font, skin, TC.s("Abandon"), rx + rw - bw, by, bw, 20, asking ? -1 : mx, asking ? -1 : my, true);
     }
     if (asking && e != null) ask(g, mx, my, e);
   }
 
   private void list(GuiGraphicsExtractor g, int mx, int my) {
-    int lx = x0 + 12;
+    var skin = Skin.of(pact);
+    int lx = x0 + 14;
+    UiKit.well(g, skin, lx - 2, bodyY - 3, listW + 4, bodyH + 6);
     g.enableScissor(lx, bodyY, lx + listW, bodyY + bodyH);
     int y = bodyY - listScroll;
     for (var r : rows()) {
       if (r.entry() == null) {
-        g.text(font, UiKit.fit(font, r.header(), listW - 4), lx + 3, y + 3, GOLD, false);
-        g.fill(lx + 3, y + 11, lx + listW - 3, y + 12, 0x40e3ad66);
-        y += r.height();
+        int hy = y + 3;
+        for (var row : UiKit.split(font, r.header(), listW - 4)) {
+          g.text(font, row, lx + 4, hy, skin.accent(), false);
+          hy += 10;
+        }
+        y += height(r);
         continue;
       }
       var e = r.entry();
-      boolean sel = e.id().equals(selected), over = !asking && over(mx, my, lx, Math.max(y, bodyY), listW, 24) && my < bodyY + bodyH;
-      UiKit.panel(g, pact, sel ? 1 : over ? 0 : 2, lx, y, listW, 24);
-      boolean followed = AtlasClient.followed(e.id());
-      g.text(font, UiKit.fit(font, TextFill.fill(e.title(), e.slots()), listW - (followed ? 22 : 14)), lx + 7, y + 4, sel ? 0xffffe5b4 : TEXT, false);
-      if (followed) g.text(font, "◆", lx + listW - 13, y + 4, GOLD, false);
-      g.text(font, UiKit.fit(font, TextFill.fill(e.giver(), e.slots()), listW - 14), lx + 7, y + 14, MUTED, false);
-      y += r.height();
+      int rh = height(r) - 2;
+      boolean sel = e.id().equals(selected), over = !asking && over(mx, my, lx, Math.max(y, bodyY), listW, rh) && my < bodyY + bodyH;
+      UiKit.row(g, skin, lx, y, listW, rh, sel, over);
+      if (AtlasClient.followed(e.id())) g.text(font, "◆", lx + listW - 11, y + 4, skin.accent(), false);
+      int ty = y + 4;
+      for (var row : titleRows(e)) {
+        g.text(font, row, lx + 7, ty, sel ? skin.bright() : skin.text(), false);
+        ty += 10;
+      }
+      for (var row : UiKit.split(font, TextFill.fill(e.giver(), e.slots()), listW - 12)) {
+        g.text(font, row, lx + 7, ty, skin.muted(), false);
+        ty += 10;
+      }
+      y += height(r);
     }
     g.disableScissor();
-    UiKit.scrollbar(g, lx + listW + 3, bodyY, bodyH, listScroll, listMax, bodyH);
+    UiKit.scrollbar(g, skin, lx + listW + 4, bodyY, bodyH, listScroll, listMax, bodyH);
   }
 
   private void ask(GuiGraphicsExtractor g, int mx, int my, Entry e) {
-    g.fill(x0, y0, x0 + w, y0 + h, 0xb0050308);
+    var skin = Skin.of(pact);
+    g.fill(x0, y0, x0 + w, y0 + h, 0xa0050308);
     int bw = Math.min(w - 16, 280);
     var title = font.split(Component.literal(TC.s("Abandon \"%s\"?", TextFill.fill(e.title(), e.slots()))), bw - 28);
     var body = font.split(Component.literal(TC.s("Its progress is lost, and whoever gave it will remember that you walked away.")), bw - 28);
     int bh = 14 + title.size() * 10 + 8 + body.size() * 10 + 40;
     int bx = x0 + (w - bw) / 2, by = y0 + (h - bh) / 2;
-    UiKit.panel(g, pact, 1, bx, by, bw, bh);
-    int y = by + 12;
+    UiKit.window(g, skin, bx, by, bw, bh);
+    int y = by + 14;
     for (var line : title) {
-      g.text(font, line, bx + 14, y, RED, false);
+      g.text(font, line, bx + 14, y, skin.bright(), false);
       y += 10;
     }
-    y += 8;
+    y += 6;
     for (var line : body) {
-      g.text(font, line, bx + 14, y, TEXT, false);
+      g.text(font, line, bx + 14, y, skin.muted(), false);
       y += 10;
     }
     int btn = (bw - 36) / 2, yy = by + bh - 28;
-    button(g, TC.s("Keep it"), bx + 12, yy, btn, over(mx, my, bx + 12, yy, btn, 20));
-    button(g, TC.s("Abandon"), bx + 24 + btn, yy, btn, over(mx, my, bx + 24 + btn, yy, btn, 20));
+    UiKit.button(g, font, skin, TC.s("Keep it"), bx + 12, yy, btn, 20, mx, my, true);
+    UiKit.primary(g, font, skin, TC.s("Abandon"), bx + 24 + btn, yy, btn, 20, mx, my);
   }
 
   private int[] askButtons(Entry e) {
@@ -378,11 +411,6 @@ final class JournalScreen extends Screen {
     int bh = 14 + lines * 10 + 8 + 40;
     int bx = x0 + (w - bw) / 2, by = y0 + (h - bh) / 2;
     return new int[] {bx, by + bh - 28, (bw - 36) / 2};
-  }
-
-  private void button(GuiGraphicsExtractor g, String label, int x, int y, int bw, boolean hot) {
-    UiKit.panel(g, pact, hot ? 1 : 2, x, y, bw, 20);
-    g.centeredText(font, Component.literal(UiKit.fit(font, label, bw - 10)), x + bw / 2, y + 6, hot ? 0xffffe5b4 : MUTED);
   }
 
   private static boolean over(double mx, double my, int x, int y, int bw, int bh) {
@@ -410,6 +438,10 @@ final class JournalScreen extends Screen {
   @Override
   public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
     if (event.button() != 0) return true;
+    if (!asking && hoverWorld >= 0 && hoverWorld != 1) {
+      UiKit.goWorld(hoverWorld);
+      return true;
+    }
     double mx = event.x(), my = event.y();
     var e = text() ? null : current();
     if (asking && e != null) {
@@ -423,14 +455,14 @@ final class JournalScreen extends Screen {
     }
     int tw = tabW();
     for (int i = 0; i < TABS.length; i++)
-      if (over(mx, my, x0 + 12 + i * (tw + 3), y0 + 24, tw, 18)) {
+      if (over(mx, my, x0 + 12 + i * (tw + 2), tabY(), tw, UiKit.TAB_H - 2)) {
         select(i);
         return true;
       }
-    if (!text() && over(mx, my, x0 + 12, bodyY, listW, bodyH)) {
+    if (!text() && over(mx, my, x0 + 14, bodyY, listW, bodyH)) {
       int at = (int) (my - bodyY + listScroll), top = 0;
       for (var r : rows()) {
-        if (at >= top && at < top + r.height()) {
+        if (at >= top && at < top + height(r)) {
           if (r.entry() != null && !r.entry().id().equals(selected)) {
             selected = r.entry().id();
             textScroll = 0;
@@ -439,7 +471,7 @@ final class JournalScreen extends Screen {
           }
           break;
         }
-        top += r.height();
+        top += height(r);
       }
       return true;
     }
@@ -462,6 +494,10 @@ final class JournalScreen extends Screen {
   @Override
   public boolean keyPressed(KeyEvent e) {
     int k = e.key();
+    if (!asking && AtlasMod.MAP.matches(e)) {
+      onClose();
+      return true;
+    }
     if (asking) {
       if (k == 256) asking = false;
       return true;

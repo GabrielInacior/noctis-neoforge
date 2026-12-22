@@ -1,0 +1,63 @@
+{
+ "id": "crd_6",
+ "nodes": {
+  "home": {
+   "end": true,
+   "line": "noctis.dlg.crd_6.home"
+  },
+  "mine": {
+   "end": true,
+   "line": "noctis.dlg.crd_6.mine"
+  },
+  "owe": {
+   "end": true,
+   "line": "noctis.dlg.crd_6.owe"
+  },
+  "start": {
+   "line": "noctis.dlg.crd_6.start",
+   "options": [
+    {
+     "do": [
+      "flag:crd_said"
+     ],
+     "go": "home",
+     "text": "noctis.dlg.crd_6.start.o1"
+    },
+    {
+     "do": [
+      "flag:crd_said",
+      "give:noctis:spirit_pearl*2"
+     ],
+     "go": "owe",
+     "text": "noctis.dlg.crd_6.start.o2"
+    },
+    {
+     "do": [
+      "flag:crd_said"
+     ],
+     "go": "mine",
+     "if": [
+      "flag:crd_stood"
+     ],
+     "show": true,
+     "text": "noctis.dlg.crd_6.start.o3",
+     "why": "noctis.dlg.crd_6.start.o3.why"
+    }
+   ]
+  }
+ },
+ "speaker": "tansy",
+ "tags": [
+  "kind:story",
+  "trigger:story",
+  "wired:story",
+  "where:realm:gehena",
+  "thread:cradle",
+  "faction:thorns",
+  "char:tansy",
+  "arc:6",
+  "needs:flag:crd_end",
+  "needs:!flag:crd_said",
+  "needs:level>=55"
+ ]
+}

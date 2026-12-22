@@ -97,7 +97,7 @@
     {
      "do": [
       "flag:bellamy_leverage",
-      "give:minecraft:emerald*6",
+      "give:noctis:silver*100",
       "conscience:+1"
      ],
      "go": "agree",

@@ -1,5 +1,5 @@
 {
-  "ambient_light": 0.35,
+  "ambient_light": 0.45,
   "default_clock": "minecraft:overworld",
   "has_ceiling": false,
   "has_ender_dragon_fight": false,
@@ -20,7 +20,7 @@
       "can_set_spawn": "never"
     },
     "minecraft:gameplay/respawn_anchor_works": false,
-    "minecraft:visual/ambient_light_color": "#4a3d6e",
+    "minecraft:visual/ambient_light_color": "#5c586c",
     "minecraft:visual/cloud_color": "#00000000",
     "minecraft:visual/cloud_height": 171.0,
     "minecraft:visual/fog_color": "#140d26",
@@ -30,7 +30,7 @@
     "minecraft:visual/star_angle": 42.0,
     "minecraft:visual/star_brightness": 1.0,
     "minecraft:visual/sunrise_sunset_color": "#8842042e",
-    "minecraft:visual/sky_light_color": "#ee9caa",
-    "minecraft:visual/sky_light_factor": 0.62
+    "minecraft:visual/sky_light_color": "#aebce8",
+    "minecraft:visual/sky_light_factor": 0.75
   }
 }

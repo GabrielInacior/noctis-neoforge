@@ -159,9 +159,9 @@ final class AtlasOptionsScreen extends Screen {
   @Override
   public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
     layout();
-    MapUi.glass(g, px, py, pw, ph, false);
-    g.text(font, MapUi.fit(font, TC.s("Compass and map options"), pw - 16), px + 8, py + 6, GOLD, false);
-    g.fill(px + 6, py + 17, px + pw - 6, py + 18, MapUi.EDGE);
+    UiKit.window(g, MapUi.skin(), px, py, pw, ph);
+    UiKit.shrunk(g, font, TC.s("Compass and map options"), px + 9, py + 8, pw - 18, GOLD);
+    UiKit.rule(g, MapUi.skin(), px + 9, py + 18, pw - 18);
     g.enableScissor(px + 1, listTop - 2, px + pw - 1, listBottom);
     int cx = px + pw - 10 - CW;
     for (int i = 0; i < rows.size(); i++) {
@@ -176,12 +176,12 @@ final class AtlasOptionsScreen extends Screen {
       }
       boolean over = r.kind() != 0 && r.kind() != 4 && mx >= px + 4 && mx < px + pw - 8 && my >= y && my < y + RH && my >= listTop && my < listBottom;
       if (r.kind() == 0) {
-        g.text(font, MapUi.fit(font, TC.s(r.label()), pw - 24), px + 8, y + 3, GOLD, false);
-        g.fill(px + 8, y + RH - 2, px + pw - 8, y + RH - 1, 0x40e3ad66);
+        UiKit.shrunk(g, font, TC.s(r.label()), px + 8, y + 3, pw - 24, GOLD);
+        UiKit.rule(g, MapUi.skin(), px + 8, y + RH - 2, pw - 16);
         continue;
       }
-      if (over) g.fill(px + 4, y, px + pw - 8, y + RH, 0x30ffffff);
-      g.text(font, MapUi.fit(font, TC.s(r.label()), cx - px - 14), px + 10, y + 3, over ? INK : 0xffd8cdbd, false);
+      if (over) UiKit.row(g, MapUi.skin(), px + 4, y, pw - 12, RH, false, true);
+      UiKit.shrunk(g, font, TC.s(r.label()), px + 10, y + 3, cx - px - 14, over ? INK : MapUi.skin().text());
       int v = r.get() == null ? 0 : r.get().getAsInt();
       switch (r.kind()) {
         case 1 -> MapUi.box(g, cx + CW - 9, y + 2, v == 1, over);
@@ -189,16 +189,16 @@ final class AtlasOptionsScreen extends Screen {
           int tw = 46, tx = cx + CW - tw;
           String text = v + r.unit();
           g.text(font, text, tx - 4 - font.width(text), y + 3, MUTED, false);
-          g.fill(tx, y + 6, tx + tw, y + 8, 0xff3a2e48);
+          UiKit.bar(g, MapUi.skin(), tx, y + 6, tw, 2, (v - r.min()) / (double) Math.max(1, r.max() - r.min()), MapUi.skin().metal());
           int hx = tx + (v - r.min()) * (tw - 4) / Math.max(1, r.max() - r.min());
-          g.fill(hx, y + 2, hx + 4, y + 12, over || dragRow == i ? GOLD : 0xffb89878);
+          UiKit.part(g, MapUi.skin(), over || dragRow == i ? UiKit.Part.BUTTON_HOVER : UiKit.Part.BUTTON, hx - 1, y + 2, 6, 11);
         }
         case 3 -> {
           MapUi.button(g, cx, y + 1, CW, RH - 2, over, false);
           String name = TC.s(r.names()[Math.clamp(v, 0, r.names().length - 1)]);
-          g.centeredText(font, MapUi.fit(font, name, CW - 8), cx + CW / 2, y + 3, over ? INK : MUTED);
+          UiKit.caption(g, font, name, cx, y, CW, 14, over ? INK : MUTED);
         }
-        default -> g.text(font, MapUi.fit(font, r.names()[0], CW), cx + CW - Math.min(CW, font.width(r.names()[0])), y + 3, MUTED, false);
+        default -> UiKit.shrunk(g, font, r.names()[0], cx + CW - Math.min(CW, font.width(r.names()[0])), y + 3, CW, MUTED);
       }
     }
     g.disableScissor();
@@ -206,9 +206,9 @@ final class AtlasOptionsScreen extends Screen {
     int by = py + ph - 20, bw = (pw - 24) / 2;
     boolean o1 = mx >= px + 8 && mx < px + 8 + bw && my >= by && my < by + 16, o2 = mx >= px + 16 + bw && mx < px + 16 + 2 * bw && my >= by && my < by + 16;
     MapUi.button(g, px + 8, by, bw, 16, o1, false);
-    g.centeredText(font, MapUi.fit(font, TC.s("Restore the defaults"), bw - 6), px + 8 + bw / 2, by + 4, o1 ? INK : MUTED);
+    UiKit.caption(g, font, TC.s("Restore the defaults"), px + 8, by, bw, 16, o1 ? INK : MUTED);
     MapUi.button(g, px + 16 + bw, by, bw, 16, o2, false);
-    g.centeredText(font, MapUi.fit(font, TC.s("Done"), bw - 6), px + 16 + bw + bw / 2, by + 4, o2 ? INK : MUTED);
+    UiKit.caption(g, font, TC.s("Done"), px + 16 + bw, by, bw, 16, o2 ? INK : MUTED);
   }
 
   // ------------------------------------------------------------------ previews

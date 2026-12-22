@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:raw_beast_meat"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:smelting/beast_jerky_from_campfire_cooking_raw_beast_meat",
+      "noctis:smelting/beast_jerky_from_smelting_raw_beast_meat",
+      "noctis:smelting/beast_jerky_from_smoking_raw_beast_meat"
+    ]
+  }
+}

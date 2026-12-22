@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:vesper_bricks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:vesper_brazier",
+      "noctis:vesper_brick_slab",
+      "noctis:vesper_brick_stairs",
+      "noctis:vesper_crest",
+      "noctis:vesper_inlay",
+      "noctis:vesper_pinnacle"
+    ]
+  }
+}

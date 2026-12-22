@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:vermilion_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:gear/vermilion_axe",
+      "noctis:gear/vermilion_boots",
+      "noctis:gear/vermilion_chestplate",
+      "noctis:gear/vermilion_helmet",
+      "noctis:gear/vermilion_hoe",
+      "noctis:gear/vermilion_leggings",
+      "noctis:gear/vermilion_nugget_from_vermilion_ingot",
+      "noctis:gear/vermilion_pickaxe",
+      "noctis:gear/vermilion_shovel",
+      "noctis:gear/vermilion_tiles",
+      "noctis:vermilion_block"
+    ]
+  }
+}

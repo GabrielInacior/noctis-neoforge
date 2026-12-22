@@ -77,7 +77,7 @@ final class Journals {
 
   static Tracker tracker(ServerPlayer p) {
     var b = Quests.peek(p);
-    if (b == null || b.pinned.isEmpty()) return Tracker.none();
+    if (b == null || b.pinned.isEmpty()) return Guidance.tracker(p);
     var q = b.find(NemesisData.uuid(b.pinned));
     if (q == null || !q.state.live()) return Tracker.none();
     long now = Quests.clock(Quests.server(p));

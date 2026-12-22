@@ -1,6 +1,11 @@
 {
  "id": "ferryman_5",
  "nodes": {
+  "silent": {
+   "end": true,
+   "line": "noctis.dlg.ferryman_5.silent",
+   "speaker": "ferryman"
+  },
   "start": {
    "line": "noctis.dlg.ferryman_5.start",
    "options": [
@@ -12,6 +17,24 @@
      "go": "word",
      "text": "noctis.dlg.ferryman_5.start.o1",
      "weight": "major"
+    },
+    {
+     "go": "silent",
+     "text": "noctis.dlg.ferryman_5.start.o2"
+    },
+    {
+     "do": [
+      "flag:ferryman_released",
+      "conscience:-2"
+     ],
+     "go": "word",
+     "if": [
+      "conscience<=-4"
+     ],
+     "show": true,
+     "text": "noctis.dlg.ferryman_5.start.o3",
+     "weight": "major",
+     "why": "noctis.dlg.ferryman_5.start.o3.why"
     }
    ],
    "speaker": "ferryman"

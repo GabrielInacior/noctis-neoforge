@@ -258,7 +258,7 @@ final class QuestTemplates {
             "amends", 1, 5, P_BOUND, ALL_BLOCS, 4, 10, 10, .9, .5,
             (c, t) ->
                 List.of(
-                    o(Kind.DELIVER_ITEM).key(item(c, "minecraft:emerald")).npc(c.npc()).goal(c.count() > 0 ? c.count() : 2 + 2 * t).stage(0),
+                    o(Kind.DELIVER_ITEM).key(item(c, "noctis:silver_ingot")).npc(c.npc()).goal(c.count() > 0 ? c.count() : 2 + 2 * t).stage(0),
                     o(Kind.TALK_TO).key("amends_apology").npc(c.npc()).stage(1)),
             (q, c) -> new Quest.Plan().esteem(q.faction, 2).grudge(q.faction, -(4 + 2 * q.tier)),
             q -> T.k("noctis.quest.amends.title", "Make amends to %s", text(q.param("npcName")))));

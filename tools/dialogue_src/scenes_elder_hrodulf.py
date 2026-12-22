@@ -46,7 +46,7 @@ SCENES.append(S('hrodulf_audience', 'hrodulf', {
     'name': N(t("Eyvind. It goes in the snow, not in the ear; the snow keeps it. Say it with your back to the wind and nobody on the hill will turn round. Sit. That stone is the only one warm.",
                 "Eyvind. Vai na neve, não no ouvido; a neve guarda. Diga com as costas para o vento e ninguém no morro vai se virar. Sente. Aquela pedra é a única quente."), [
         O(t("What do you want, at the end of all these stones?", "O que o senhor quer, no fim de todas essas pedras?"), 'want'),
-        O(t("Thank you, Alpha.", "Obrigado, Alfa."), 'end'),
+        O(t("Thank you, Alpha.", "Agradeço, Alfa."), 'end'),
     ]),
     'kin': N(t("You smell of my snow, so I will speak to you as to a grandchild, meaning rudely. A Frostfang owes the pack three things: its share of the kill, its share of the cold, and its share of the blame. Young ones are always very eager for the first.",
                "Você cheira à minha neve, então vou falar com você como com um neto, quer dizer, sem modos. Um Frostfang deve três coisas à matilha: a parte dele da caça, a parte dele do frio e a parte dele da culpa. Os novos sempre têm muita pressa pela primeira."), [

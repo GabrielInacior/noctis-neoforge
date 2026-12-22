@@ -1,5 +1,23 @@
 # Build and art tools
 
+## UI kit (22/12/2026, branch wt/ui3)
+
+- `python tools/ui_kit.py` writes `textures/gui/ui/{mortal,vampire,werewolf,hunter}.png` (window, button, card, well, pane, tab, chip, keycap, check, lock, close, slot) and the tooltip sprites. Grids are in the script, colours are read from `Skin.java`. `--sheet` rewrites `docs/gallery/ui3-stylesheet.png`, `--mock FILE` draws a mock of the Path screen, `--check` (wired into `tools/check.py`) fails on stale sheets. See [UI.md](UI.md).
+- `tools/ui_kit.py` also writes the Blood Web node sheets (`web/frames_*`, `seal_*`, `talent_*`; line hues are read from `Bloodline.java`) and `gui/portraits.png` (grids and recipes in `tools/ui_portraits.py`, names and order in `Portraits.java`). `tools/hud.py` was removed with the plates it drew.
+
+- Preview scene: `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=ui3` walks every screen and HUD state (`Ui3Showcase.java`, never in the JAR). `run/ui3.txt` lists the passes, one a line: `tag width height guiScale language [groups]`. Shots are `run/screenshots/showcase_ui_<tag>_<name>.png`.
+- `tools/ui.py` no longer writes the old panel and HUD frame sheets.
+
+## UI kit (22/12/2026, branch wt/ui3)
+
+- `python tools/ui_kit.py` writes `textures/gui/ui/{mortal,vampire,werewolf,hunter}.png` (window, button, card, well, pane, tab, chip, keycap, check, lock, close, slot) and the tooltip sprites. Grids are in the script, colours are read from `Skin.java`. `--sheet` rewrites `docs/gallery/ui3-stylesheet.png`, `--mock FILE` draws a mock of the Path screen, `--check` (wired into `tools/check.py`) fails on stale sheets. See [UI.md](UI.md).
+- Preview scene: `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=ui3` walks every screen and HUD state (`Ui3Showcase.java`, never in the JAR). `run/ui3.txt` lists the passes, one a line: `tag width height guiScale language [groups]`. Shots are `run/screenshots/showcase_ui_<tag>_<name>.png`.
+- `tools/ui.py` no longer writes the old panel and HUD frame sheets.
+
+## Recipe book unlocks (22/12/2026)
+
+`python tools/recipe_unlocks.py` writes `data/noctis/advancement/recipes/*.json` from the recipe folder. Run it after any generator that adds or changes a recipe; `tools/check.py` fails when the files are out of date or when code awards an advancement that has no file.
+
 ## Real-worldgen probe and grounding tools (22/12/2026, branch wt/ground)
 
 The lints read templates; these read the world. Design and numbers: [GENERATION.md](GENERATION.md) "Real-terrain pass".
@@ -18,6 +36,7 @@ The lints read templates; these read the world. Design and numbers: [GENERATION.
 - `python tools/prog_pt.py` writes the pt_br lines of the Path screen and its messages (the English text is the key, as in `atlas_pt.py`) and the Controls entry in all nine languages; run `tools/i18n.py` first.
 - `python tools/prog_sim.py` prints the calibration tables (every doctrine option against no doctrine per build, the 27 sets, the Paragon and resonance ceilings, Torment I to X); `--check` exits 1 on a problem, and `might_sim.py --check` runs it too.
 - `python tools/rpg_sim.py --depth` prints the 30 hour audit (hour by hour, dead zones, shared nodes, dominated builds, the three pacts, gear tiers); `--layer` includes the layer, `--depth-report` rewrites the generated block of docs/PROGRESSION.md.
+- Attacks on towns: `runGameTestServer -PnoctisRaidOnly` (only `AssaultTest`, with the year-long frequency report); captures with `runClient -PnoctisPreview -PnoctisShowcase=raids` (`RaidShowcase.java`, never in the JAR); Portuguese: `python tools/i18n_raids_pt.py`.
 - Preview scene: `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=path` (the Path screen, a level 100 and a level 55 character, GUI scales 1 to 3). Shots in `run/screenshots/showcase_path_*.png`.
 
 ## Story tools (22/12/2026, branch wt/story2)
@@ -1283,3 +1302,22 @@ Design in [GEAR.md](GEAR.md) section 3.1. `python tools/tex_armor_gear.py` write
 - `python tools/tex_gear3.py` writes the waterskin states, the Farglass and template icons, seven trophy sheets, `textures/misc/moon_lens.png` and the trim patterns (64x32, eight greys of the vanilla palette). `python tools/tex_gear2.py` also writes the two cape textures (`textures/entity/cape/`), the shoulder-only worn layers and the redrawn whetstone, rope and hidewright icons.
 - Order after a change to `GearCraft.java`: `i18n.py`, `i18n_gear3_pt.py`, `gear3.py`, `guide_build.py`; check with `gear_check.py` (round three), `guide_check.py`, `i18n_check.py`. Look: `-PnoctisPreview -PnoctisShowcase=plaingear3` (capes on stands and on a walking player, trophies on a floor and on a wall, trimmed stands).
 
+
+## Story third round
+
+`tools/echo_data.py` (remarks and regard of past choices) is compiled by `story_build.py`. After editing Java strings of `Guidance`, `Prologue` or `Trials`: `python tools/i18n.py`, then `python tools/i18n_story3_pt.py`. Capture of the first night: `-PnoctisPreview -PnoctisShowcase=prologue` (`PrologueShowcase.java`, never in the JAR).
+
+## Composed bodies (22/12/2026, branch wt/looks)
+
+- `python tools/nemesis_parts.py` writes `assets/noctis/nemesis/parts.json` and `textures/entity/nemesis_parts.png` (and `_glow`). Never edit those by hand. Weapons, faces, hair, garments, marks, trait items and the props of the named voices are all there; the voices themselves are the table in `CastLook.java`.
+- `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=looks > build/client.log`, then `python tools/nemesis_gallery.py build/client.log` writes `docs/gallery/looks-*.png` with each description beside its body.
+## Hall of Oaths
+
+`python tools/hall_build.py [--render]` writes the whole Hall ([HALL](HALL.md)): templates, `plan.json` and, with `--render`, top views in `run/hall`. Run `python tools/prop_lint.py hall/` and `python tools/support_lint.py hall/` after it. Capture with `gradlew runClient -PnoctisPreview -PnoctisShowcase=hall [-PnoctisIds=core,cut,vesper,...]`.
+## Commerce
+
+- `python tools/trade_data.py` writes `data/noctis/trade/trade.json` (values and catalogues; `--check` is in `check.py`).
+- `python tools/coin_loot.py` turns emerald entries of chest loot into silver: **run it after any loot generator** (`check.py` fails if one is left).
+- `python tools/coin_art.py` draws the three coins (`--sheet` for review).
+- After editing shop texts: `python tools/i18n.py`, then `python tools/i18n_trade_pt.py`.
+- Captures: `./gradlew runClient -PnoctisPreview -PnoctisShowcase=trade`.

@@ -275,3 +275,46 @@ Made with `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=nemesis2` (s
 - **Seen and fixed after the first captures:** the focus picked a person who was not on the visible clan (the scene now picks the busiest person of the page); in the world, none of the persona marks (scars, sash, trophies) had ever been drawn on the three Nemesis rigs: `NemesisClient.faces` looked for a bone called `chest` and the rigs `dawnwarden`, `nightwing` and `direwolf` call the torso `body`, and it used the first box of the bone, which the plates and belts of the model stand in front of. It now falls back to `body` and pushes the face out to the outermost box. This is the first time the sash, scars and trophies of a Nemesis can be seen on its body (observed in `bodies`), and the new brand and plates share the same code.
 - **Seen and still weak:** the marks are crude flat quads (plates read as grey slabs, the brand is a small tally); the cloak is hidden behind the Order's own cape on `dawnwarden` (it can only show on a rig without a cape; not seen in any capture); the Clans portrait does not show the new marks (it was not looked at after the fix); the dark rows of the graph's lowest rank are cut by the window (it scrolls); busy rows of the graph overlap their edges.
 - **Not captured:** a coward's flight, a bounty hunter, a vengeance scene, a grammar recall in a dialogue (covered by the headless test, not seen in a screen).
+
+## Grafts (22/12/2026)
+
+`Graft.java`. Killing a Nemesis offers each of its traits in chat for 5 minutes (`/noctis graft take <n>`). All 36 (bloc x trait) have a perk and a flaw, listed in `Graft.TABLE`. One graft at a time; `/noctis graft remove` removes it. Stored in the progression compound (`graft`, `graftF`), so it survives death and relog. Living Nemeses of the donor's faction deal x1.2 to the bearer. The taunt and donor's rival discount that were considered are **not implemented**. Implemented and unit-tested (offer, take, effects multiplier, drop); the kill-to-offer path with a real Nemesis body and the clan smell have **not been observed**.
+
+## 13. Bodies that match the words (22/12/2026, branch wt/looks)
+
+Before this section one rig per faction wore every Nemesis: the text named thirty weapons, six styles, scars, trophies, traits and a sex, and the body showed a rank scale, a sash and a few flat quads. Now the body is composed from parts after the record.
+
+### 13.1 How it travels and is built
+
+No new payload; the registrar is unchanged. The look sits in the name's insertion as before (`noctis.nemesis:faction:rank:scars:seed:traits:look`). `look` gained bits 19-22 weapon, 23-25 style, 26-28 temperament, 29 heirloom, 30 child's drawing; `seed` gained bits 16-27 trait mask, 28 female, 29-31 epithet. The dossier sends the same numbers, so the portrait in the Clans screen is the same body (the screen was not edited).
+
+- `NemesisLook` (common): decodes the numbers, `compose` picks the pieces (deterministic), grips and reach.
+- `NemesisModel` (client): bakes one mesh per distinct look (LRU of 192), animates grip, style and limp. Nothing is rebuilt per frame.
+- `tools/nemesis_parts.py`: the only source of `assets/noctis/nemesis/parts.json` and `textures/entity/nemesis_parts{,_glow}.png`.
+
+### 13.2 Claim and what is seen
+
+| The game says | On the body |
+|---|---|
+| Weapon (10 per bloc) | its own 3D model; grip and blow by family (one hand, thrust, pair, two hands, pole, flail, crossbow, claws); a longer reach for pole, flail, great and thrusting weapons |
+| Style | kit and stance: duellist, brawler, ambusher, bulwark, skirmisher, butcher |
+| Scars | at the site named (face, eye, brow, neck, chest, arm, hand, leg with a limp) |
+| Trophies (count), sash, brand, taken cloak | that many things on the belt, the sash colour, a burnt tally, the other cloak |
+| Rank | garments by rank, hats and crowns, capes, height |
+| Faction and bloc | colours and emblem; pale skin and red eyes, muzzle, ears and tail, or a person of the Order |
+| Man or woman (first name) | build, hair, locks in front of the shoulders, no beard |
+| Traits (masked, torch, keys, bell, wire, book, purse, prayer, letters, foam, iron fur, moon, fangs) | the object itself |
+| Temperament | vial, war paint, coil, rack or prayer strip; coward and duellist wear nothing |
+| Epithet, heirloom, child's drawing | scarred, usurper, unbroken, warlord and avenger marks; a ribbon; a paper on the chest |
+
+### 13.3 Not on the body
+
+Thrall collars of servants, origin, loves and fears, and behaviour tells are told in words only. Coward and duellist have no object.
+
+### 13.4 Pictures
+
+`docs/gallery/looks-houses.png`, `looks-packs.png`, `looks-orders.png` (ten weapons of each bloc beside the description the game gave), `looks-marks.png` (every mark at once, front and back), `looks-blows.png` (mid-blow).
+
+### 13.5 The named voices
+
+Wenna Sallow and the thirty-one residents who take a name have bodies of their own from the same parts (`CastLook`, a table by slug, written after the CAST descriptions of `tools/dialogue_src`). The slug travels in the name's insertion (`noctis.cast:<slug>`). Wenna is still a wandering trader to the server; only her body is drawn over it. Pictures: `looks-voices-1.png`, `looks-voices-2.png`. Ordinary townsfolk keep their faction and role rigs. Story voices without an entity have no body; the Elders and the Ferryman keep their own rigs.

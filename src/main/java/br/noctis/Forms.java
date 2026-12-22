@@ -62,7 +62,7 @@ final class Forms {
         return;
       }
       if (!Arts.unlocked(p, a)) {
-        say(p, T.tr("§7Learn %s in the Blood Web (J) first.", a.title()));
+        say(p, T.tr("§7Learn %s in the Blood Web first (Pact Menu, %s).", a.title(), net.minecraft.network.chat.Component.keybind("key.noctis.book")));
         return;
       }
       data(p).putInt("formslot", art);
@@ -142,7 +142,7 @@ final class Forms {
     }
     int idx = slot(p);
     if (idx < 0) {
-      say(p, T.tr("§7No form bound. Learn one in the Blood Web (J), then bind it in the Art Library (L)."));
+      say(p, T.tr("§7No form bound. Learn one in the Blood Web, then bind it in the Art Library (Pact Menu, %s).", net.minecraft.network.chat.Component.keybind("key.noctis.book")));
       return;
     }
     var art = Arts.ALL.get(idx);
@@ -200,13 +200,22 @@ final class Forms {
     return true;
   }
 
+  /** Every key a form or a timed art effect keeps on the player. */
+  private static final String[] KEYS = {"formend", "formart", "formtotal", "end", "ancient", "primal", "wolfform", "spellscale", "spellform", "sp_ambushall", "sp_lifesteal", "sp_artpower", "sp_frostaura", "sp_healaura", "sp_deadeye", "sp_venomblade", "sp_thorns", "sp_packbuff", "sp_decoy", "sp_nightsight", "sp_knockres"};
+
+  /** Nothing of a form survives death or the loss of the pact. */
+  static void strip(net.minecraft.nbt.CompoundTag d) {
+    for (String k : KEYS) d.remove(k);
+    d.remove("batform");
+    d.remove("spellflight");
+  }
+
   /** Leave the form now. */
   static void end(ServerPlayer p) {
     var d = data(p);
     long now = now(p);
     if (d.contains("formart")) PactFx.form(p, d.getStringOr("formart", ""), false);
-    for (String k : new String[] {"formend", "formart", "formtotal", "end", "ancient", "primal", "wolfform", "spellscale", "spellform", "sp_ambushall", "sp_lifesteal", "sp_artpower", "sp_frostaura", "sp_healaura", "sp_deadeye", "sp_venomblade", "sp_thorns", "sp_packbuff", "sp_decoy", "sp_nightsight", "sp_knockres"})
-      d.remove(k);
+    for (String k : KEYS) d.remove(k);
     if (d.contains("batform")) d.putLong("batform", now);
     if (d.contains("spellflight")) d.putLong("spellflight", now);
     Ledger.form(p);

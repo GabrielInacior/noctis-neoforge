@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:rosestone_bricks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:rosestone_brick_slab",
+      "noctis:rosestone_brick_stairs",
+      "noctis:salon/thorn_blood_fountain",
+      "noctis:survival/rosestone_brick_wall"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:white_wool"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:gear/bandage",
+      "noctis:salon/dawn_bunk_bed",
+      "noctis:salon/dawn_carpet",
+      "noctis:salon/dawn_market_stall",
+      "noctis:salon/dawn_rug_center",
+      "noctis:salon/dawn_rug_corner",
+      "noctis:salon/dawn_rug_edge"
+    ]
+  }
+}

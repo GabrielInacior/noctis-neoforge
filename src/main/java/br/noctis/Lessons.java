@@ -5,7 +5,6 @@ import static br.noctis.Noctis.*;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
 import net.minecraft.network.chat.Component;
@@ -20,8 +19,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.CustomModelData;
-import net.minecraft.world.item.trading.ItemCost;
-import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.Level;
 
 /**
@@ -41,9 +38,8 @@ final class Lessons {
   static final String[] PACT_KEY = {"", "vampire", "wolf", "hunter"};
   /** Standing with the art's own bloodline needed to be taught, by rank 1..5. */
   static final int[] STANDING = {10, 25, 40, 60, 80};
-  /** What a lesson costs, by rank 1..5. From rank 3 the price is in blocks: a payment slot holds 64. */
-  static final String[] COIN = {"minecraft:emerald", "minecraft:emerald", "minecraft:emerald_block", "minecraft:emerald_block", "minecraft:emerald_block"};
-  static final int[] PRICE = {12, 32, 8, 13, 20};
+  /** What a lesson costs in silver pennies, by rank 1..5, before the counter's standing price (docs/TRADE.md). */
+  static final int[] PRICE = {240, 640, 1440, 2340, 3600};
   static final int[] ICHOR = {0, 2, 4, 8, 12};
   /** What foreign blood costs on every cast, over the art's own numbers. */
   static final float ENERGY = 1.5f, COOLDOWN = 1.35f;
@@ -148,41 +144,31 @@ final class Lessons {
     return i < 0 ? null : Arts.ALL.get(i);
   }
 
-  static boolean isScroll(MerchantOffer o) {
-    return art(o.getResult()) != null;
-  }
-
   /** The highest rank a scholar teaches: one above their own, like the rest of a resident's wares. */
   static int reach(Denizens.Denizen teacher) {
     return teacher.rank() + 1;
   }
 
+  /** A lesson a scholar will sell: the art, its price in pennies and the Ichor that goes with it. */
+  record Lesson(Arts.Art art, int price, int ichor) {}
+
   /** The lessons a scholar offers this student: arts of the scholar's own clan that nothing stands in the way of. */
-  static List<MerchantOffer> offers(Denizens.Denizen teacher, ServerPlayer p) {
-    var out = new ArrayList<MerchantOffer>();
+  static List<Lesson> offers(Denizens.Denizen teacher, ServerPlayer p) {
+    var out = new ArrayList<Lesson>();
     if (teacher.role() != 3) return out;
     for (var a : Arts.ALL) {
       if (!teachable(a) || !teaches(teacher.faction(), a.line()) || refusal(p, a, reach(teacher)) != null) continue;
       int rank = rank(a);
-      var coin = new ItemCost(Denizens.it(COIN[rank - 1]), PRICE[rank - 1]);
-      Optional<ItemCost> ichor = ICHOR[rank - 1] == 0 ? Optional.empty() : Optional.of(new ItemCost(Denizens.it("ichor"), ICHOR[rank - 1]));
-      out.add(new MerchantOffer(coin, ichor, scroll(a), 1, 8 * rank, 0f));
+      out.add(new Lesson(a, PRICE[rank - 1], ICHOR[rank - 1]));
     }
-    out.sort(java.util.Comparator.comparingInt(o -> art(o.getResult()).level()));
+    out.sort(java.util.Comparator.comparingInt(o -> o.art().level()));
     return out;
   }
 
-  /**
-   * Puts this customer's lessons at the top of a scholar's wares, replacing whatever the last customer
-   * was shown, and returns what the scholar has to say about them (nothing for any other resident).
-   */
+  /** What the scholar has to say to this student about lessons as the counter opens (nothing for any other resident). */
   static List<Component> prepare(Denizens.Denizen teacher, ServerPlayer p) {
-    var shelf = teacher.getOffers();
-    shelf.removeIf(Lessons::isScroll);
     if (teacher.role() != 3) return List.of();
-    var mine = offers(teacher, p);
-    shelf.addAll(0, mine);
-    return explain(teacher, p, mine.size());
+    return explain(teacher, p, offers(teacher, p).size());
   }
 
   /** What the scholar says: how many lessons are open, and what stands before the nearest closed one. */
@@ -248,7 +234,7 @@ final class Lessons {
       learn(p, a);
       if (!p.isCreative()) stack.shrink(1);
       level.playSound(null, p.blockPosition(), Sounds.get("ui.art_equip"), SoundSource.PLAYERS, 1, .8f);
-      say(p, T.tr("§d✦ %s §7learned • Equip it in the Art Library (L)", a.title()));
+      say(p, T.tr("§d✦ %s §7learned • Equip it in the Art Library (K, Arts tab)", a.title()));
       return InteractionResult.SUCCESS;
     }
 

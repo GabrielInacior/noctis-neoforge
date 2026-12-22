@@ -8,7 +8,7 @@ TONES = {
             ("A new moon: nobody can see anybody. I am told that is when the honest folk misbehave.", "Lua nova: ninguém vê ninguém. Dizem que é quando a gente honesta se comporta mal."),
             ("The dark of the moon is the one night the lamplighters are bribed to be late.", "A lua escura é a única noite em que os acendedores de lampiões são subornados para se atrasar."),
             ("Without the moon, even the hunters must trust their lanterns. I find it restful to watch them squint.", "Sem a lua, até os caçadores dependem de lanternas. Acho repousante vê-los apertar os olhos."),
-            ("Ah, the black of the month. Go out and be forgotten, if you like. I shall not tell.", "Ah, o negrume do mês. Saia e seja esquecido, se quiser. Não contarei."),
+            ("Ah, the black of the month. Go out and be forgotten, if you like. I shall not tell.", "Ah, o negrume do mês. Saia e caia no esquecimento, se quiser. Não contarei."),
         ],
         'weather': [
             ("Rain. It washes the streets, and a great deal that is better left on them.", "Chuva. Lava as ruas, e muita coisa que seria melhor deixar nelas."),
@@ -115,7 +115,7 @@ TONES = {
             ("{fact} A single indiscretion, a single witness, and the Dawn Order is at the door with a ledger and a very long list.", "{fact} Uma única indiscrição, uma única testemunha, e a Ordem da Aurora está à porta com um livro e uma lista muito longa."),
         ],
         'pity': [
-            ("You look as though the night has used you roughly, {player}. Sit. I shall not charge for the chair.", "Você parece ter sido tratado com aspereza pela noite, {player}. Sente-se. Não cobrarei pela cadeira."),
+            ("You look as though the night has used you roughly, {player}. Sit. I shall not charge for the chair.", "Parece que a noite tratou você com aspereza, {player}. Sente-se. Não cobrarei pela cadeira."),
             ("Grief is such an unbecoming colour. Come in out of it for a while.", "O luto é uma cor tão pouco favorável. Entre, saia dele por um instante."),
             ("I am sorry for what was done to you. I am rarely sorry, so you may take it as a collector's item.", "Lamento o que fizeram com você. Raramente lamento, então pode guardá-lo como peça de colecionador."),
             ("Whoever it was, they are not worth your face looking like that. Eat something, and let others do the remembering.", "Quem quer que tenha sido, não vale que o seu rosto fique assim. Coma algo e deixe que outros façam a lembrança."),

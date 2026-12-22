@@ -7,8 +7,7 @@ Every sheet layout is a contract with the Java side (UiKit, WebScreen, ArtScreen
   textures/gui/web/frames_<p>.png   102x80   node frames 20 / 26 / 34 px, columns locked, open, taken
   textures/gui/web/bg_<p>.png       512x512  ritual ground behind the web
   textures/gui/arts.png             256xN    one icon per art in Arts.ALL order, 16 per row
-  textures/gui/panel_<p>.png        32x96    three 9-slice panels: normal, highlighted, dim
-  textures/gui/hud_<p>.png          128x48   124x40 HUD frame, 100x6 bar fill at v=40
+  (the panel and HUD frames moved to tools/ui_kit.py, docs/UI.md; the panel functions below only feed the old review mocks)
 
 Icons are authored as 16x16 character grids. Upper-case letters are materials shaded
 automatically (light from the top left, a soft diagonal volume, tinted outlines); other
@@ -4834,15 +4833,12 @@ def main():
     (GUI / 'web').mkdir(parents=True, exist_ok=True)
     out['web/icons'] = icons_sheet()
     for p in (1, 2, 3):
-        out[f'web/frames_{p}'] = frames_sheet(p)
         out[f'web/bg_{p}'] = BACKGROUNDS[p]().convert('RGBA')
-        out[f'panel_{p}'] = panel_sheet(p)
-        out[f'hud_{p}'] = hud_sheet(p)
     arts = parse_arts()
     out['arts'] = arts_sheet(arts)
     sizes = {'web/icons': (256, 48), 'arts': (256, (len(arts) + 15) // 16 * 16)}
     for p in (1, 2, 3):
-        sizes.update({f'web/frames_{p}': (102, 80), f'web/bg_{p}': (512, 512), f'panel_{p}': (32, 96), f'hud_{p}': (128, 48)})
+        sizes.update({f'web/bg_{p}': (512, 512)})
     for name, im in out.items():
         assert im.size == sizes[name], (name, im.size)
         im.save(GUI / (name + '.png'))
@@ -4850,7 +4846,6 @@ def main():
     gallery = ROOT / 'docs/gallery'
     gallery_icons(font, gallery / 'ui-icons-0.3.png')
     gallery_web(font, gallery / 'ui-web-0.3.png')
-    gallery_panels(font, gallery / 'ui-panels-0.3.png')
     if '--review' in sys.argv:
         review_sheets(font, Path(sys.argv[sys.argv.index('--review') + 1]))
     print(f'{len(out)} UI sheets, {len(arts)} art icons, galleries in docs/gallery')

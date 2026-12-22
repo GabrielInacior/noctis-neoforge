@@ -28,6 +28,19 @@
      ],
      "go": "bread",
      "text": "noctis.dlg.rada_heist.start.o2"
+    },
+    {
+     "do": [
+      "esteem:pale:+2",
+      "conscience:+1"
+     ],
+     "go": "bread",
+     "if": [
+      "art:rot_cloud"
+     ],
+     "show": true,
+     "text": "noctis.dlg.rada_heist.start.o3",
+     "why": "noctis.dlg.rada_heist.start.o3.why"
     }
    ]
   }

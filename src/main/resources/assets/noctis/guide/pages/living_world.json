@@ -11,7 +11,7 @@
   {
    "t": "ul",
    "items": [
-    "The **World** tab of the Clans screen (default key `I`) shows the ground around you, who holds it, where it is fought over, the caravans and war hosts on the road, treaties, wars, sieges and the chronicle of the realm.",
+    "The **World** tab of the Clans screen (Factions tab of the map, `key:map`) shows the ground around you, who holds it, where it is fought over, the caravans and war hosts on the road, treaties, wars, sieges and the chronicle of the realm.",
     "Walking into land held by a faction tells you whose it is, and whether they watch you, hunt you, or are at war.",
     "Merchants ask more when their faction lacks food or blood, or is at war; and less when it has plenty.",
     "People tell what they have heard: the further a tale has come, the less sure they sound, and a lie sounds as sure as news from first hand."
@@ -26,7 +26,7 @@
    "items": [
     "A crime in a town makes its people restless and angers its faction; friends of the victim hear of it.",
     "Cut a caravan and the town it fed grows short of food a few days later. Escort one and its faction pays you, and thinks better of you.",
-    "Break a siege and the town keeps its walls; leave it and the town may burn, change hands, or be abandoned, and its guard posts change with it."
+    "Defend a town under [[town_attacks|attack]] and it keeps its walls; leave it and it may burn, change hands, or be abandoned, and its guard posts change with it."
    ]
   },
   {

@@ -43,7 +43,7 @@ SCENES.append(S('bjarnulf_audience', 'bjarnulf', {
         O(t("What do they do up there, over your head?", "O que eles fazem lá em cima, sobre a sua cabeça?"), 'hall'),
     ]),
     'paws': N(t("Paws. Yes. It is honest of you, and honest men taste of iron. Sing for me, little iron man, or run, or do both, I should love to see both.",
-                "Patas. É. Você é sincero, e homem sincero tem gosto de ferro. Cante para mim, homenzinho de ferro, ou corra, ou faça os dois, eu adoraria ver os dois."), [
+                "Patas. É. Você fala a verdade, e quem fala a verdade tem gosto de ferro. Cante para mim, coisinha de ferro, ou corra, ou faça os dois, eu adoraria ver os dois."), [
         O(t("Forgive me, Jarl. Come back and speak.", "Perdoe, Jarl. Volte e fale."), 'hands'),
         O(t("[Honeyed Mead] Drink first, lord.", "[Hidromel de Mel] Beba primeiro, senhor."), 'mead', if_=['art:honeyed_mead'], show=True,
           why=t("[Honeyed Mead] you need the art", "[Hidromel de Mel] você precisa da arte")),
@@ -84,7 +84,7 @@ SCENES.append(S('bjarnulf_audience', 'bjarnulf', {
         O(t("To the bear: a better cage.", "Ao urso: uma jaula melhor."), 'wrong', do=['esteem:bjorn:-8']),
     ]),
     'gift': N(t("Somebody stands. Yes. Four hundred do, every night, and not one of them has ever known why; you have just told the only man who did. The glass is in the dish under my bench. Take it up to the Hall, and let the one thing be true that was done at my board.",
-                "Alguém se levanta. Sim. Quatrocentos o fazem toda noite, e nenhum jamais soube por quê; você acaba de dizer ao único homem que sabia. O vidro está no prato debaixo do meu banco. Leve ao Salão, e que ao menos uma coisa feita à minha mesa seja verdade."), [
+                "Alguém se levanta. Sim. Quatrocentos o fazem toda noite, e nenhum jamais soube por quê; você acaba de contar justamente a quem sabia. O vidro está no prato debaixo do meu banco. Leve ao Salão, e que ao menos uma coisa feita à minha mesa seja verdade."), [
         O(t("Take the Tessera.", "Pegar a Tessera."), 'end', do=['heir']),
     ]),
     'wrong': N(t("No. Think about the horn, and who stands for it. Come back when you have remembered.",
@@ -108,7 +108,7 @@ SCENES.append(S('bjarnulf_audience', 'bjarnulf', {
     'horn': N(t("An empty one. Yes, that is the right horn; the full one is for the dead, and they have had enough. Sit, then. I will not say your name, I will say what you are: the one who drank with the king when it was not a feast.",
                 "Um vazio. Isso, esse é o corno certo; o cheio é dos mortos, e eles já tiveram o bastante. Sente, então. Não direi o seu nome, direi o que você é: aquele que bebeu com o rei quando não era festa."), [
         O(t("And the worst of it?", "E o pior?"), 'bear'),
-        O(t("Thank you, Jarl.", "Obrigado, Jarl."), 'end'),
+        O(t("Thank you, Jarl.", "Agradeço, Jarl."), 'end'),
     ]),
     'son': N(t("Ragnvald. Does he still slap the table when he lies? He had that from me, I used to do it so hard the lies could not be heard.",
                "Ragnvald. Ele ainda bate na mesa quando mente? Puxou a mim, eu batia tão forte que não se ouvia a mentira."), [
@@ -152,7 +152,7 @@ SCENES.append(S('bjarnulf_pre', 'bjarnulf', {
                 "Então não sobrou em mim nada que valha a pena proteger. Que alívio. Levante a guarda, criança, isto vai ser magnífico."), end=True),
     'wall': N(t("Ha! Somebody taught you properly. Who holds the man on your left, little wall?",
                 "Ha! Alguém o ensinou direito. E quem segura o homem à sua esquerda, murinho?"), [
-        O(t("Nobody. I came alone.", "Ninguém. Vim sozinho."), 'around'),
+        O(t("Nobody. I came alone.", "Ninguém. Vim sem companhia."), 'around'),
         O(t("You do, lord. One last time.", "O senhor. Uma última vez."), 'axe', do=['flag:bjarnulf_asked_axe', 'conscience:-1']),
     ]),
     'around': N(t("Then it is not a wall, it is a door, and I shall go around it.",

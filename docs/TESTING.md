@@ -11,6 +11,104 @@
 - [ ] End: the observatories have no bridge; decide whether that is wanted.
 - [ ] A world that already had these chunks keeps the old placement; new chunks only.
 
+## Keys and menu flow (22/12/2026, branch wt/ui3)
+
+- **Automated:** `PactTest.menus` (the gate for every screen, pact and bloodline).
+- **Observed, preview client** (`flow` step of the `ui3` showcase): book in hand, hub, map, journal, factions, inventory, mortal and vampire, pt_br at 854x480. `docs/gallery/ui5-flow.png`.
+- **Not observed (needs a person):**
+- [ ] With a fresh `options.txt`: only K, M, R, Z, V, G are bound under Noctis, none marked as a conflict.
+- [ ] Bind Web, Arts and Path as a mortal: the keys open the Pact Menu, not the screen.
+- [ ] Click Map, Journal and Factions from each of the three at GUI scales 1 to 4.
+- [ ] Esc from the compass options returns to the map.
+
+## UI second pass (22/12/2026, branch wt/ui3)
+
+- **Observed, preview client** (`-PnoctisShowcase=ui3`): vampire, werewolf, hunter and neutral characters in en_us at 1280x800; pt_br at 854x480 scale 2; en_us at GUI scale 1; story portraits, the confirmation box and a long title. Captures in `docs/gallery/ui4-*.png`.
+- **Automated:** `python tools/ui_kit.py --check`, `i18n_check.py pt_br`, `ptbr_lint.py`.
+- **Not observed (needs a person):**
+- [ ] With the story branch merged: talk to Wenna Sallow and Hallam Wick; their busts appear, never an empty frame.
+- [ ] Take more than 10 hearts of damage with a deep build: one row, number at its left, absorption as gold "+N", poison and wither change the hearts. Turn `compactHealth` off: vanilla rows come back.
+- [ ] Night vision and the Web boons run without squares on screen; a potion you drink still shows its square.
+- [ ] Runeforge and Anvil: shift-click and hover every slot at the new width.
+- [ ] Click through the Path screen at GUI scale 3 and 4: glyph list and detail scroll separately.
+## Nemesis and named voice bodies (22/12/2026, branch wt/looks)
+
+- **Implemented and passing, GameTest** (`NemesisLookTest`, inside `pactos`): every composed part exists and is painted, all thirty weapons have a model, 20000 random looks wear what they claim, the look survives the name, a glaive reaches further, every named voice has a distinct body.
+- **Observed, preview client** (`-PnoctisShowcase=looks`): thirty weapon cases, all marks front and back, mid-blows, the thirty-two voices, the dossier portrait.
+- **Inferred, not observed:** frame cost with many Nemeses at once (meshes are cached; not measured), animation while walking and fighting at speed.
+- [ ] Fight one of each grip: the blow reads and the longer reach feels fair.
+- [ ] Meet Wenna on a first night: the name plate shows and she walks and talks as before.
+- [ ] Invisibility, glowing outline and F3+B hitboxes on a Nemesis and on Wenna.
+- [ ] A crowded raid with several Nemeses: frame time.
+## Hall of Oaths cathedral (22/12/2026, branch wt/hall)
+
+Implemented and checked by machine: generator walk and floating checks, `support_lint`/`prop_lint` on `hall/`, `HallTest` (altars walkable from the door on the placed world, rigs, sounds, particles, lecterns, return stone). Observed: preview captures (`docs/gallery/hall2-*.png`). Not tested by a person:
+
+- [ ] Bind each pact: you arrive in the nave looking at the Corona, the subtitle points to your wing, and you can find your altar without help.
+- [ ] Walk every one of the thirteen domains: no place to get stuck (Bloodmaw pit stair, Gunwarden ladders, Lilin bridges, Brood causeway).
+- [ ] Each domain's welcome line, sound and effect on first approach; the oath effect when swearing (it may be cut short by the return home).
+- [ ] Residents move and look at you, vanish when you leave, and do not pile up after several visits or a relog.
+- [ ] Lectern books open and read well in English and Portuguese.
+- [ ] Sounds are not too loud or too frequent after five minutes in one domain.
+- [ ] Two players of different pacts in the Hall at once: each sees their own Corona sockets.
+- [ ] First entry right after a server start on a slow machine (the Hall may still be placing).
+- [ ] The Vault door at the centre seal, and the Vault's way back.
+- [ ] Frame rate in the rotunda looking down a wing.
+## Commerce (22/12/2026, branch wt/trade)
+
+- **Implemented and passing, GameTest** (`TradeTest`, inside `pactos`): catalogue integrity; no recipe, station or villager trade followed by any sale, order, fence or gather contract yields silver; wallet; a purse that falls short buys nothing; price paid equals price shown; stock falls; made-up requests move nothing; saturation; buy back at the same price; a deal from across the map is refused. `LessonsTest`, `NpcBrainTest`, `RaidTest`, `DialogueTest`, `PactTest` and `PolishTest` moved from emeralds and merchant offers to the counter.
+- **Observed, preview client** (`-PnoctisPreview -PnoctisShowcase=trade`): `docs/gallery/trade-*.png`, flat world.
+- **Inferred, not seen:** prices over many in-game days of a living realm; two players at one counter.
+- **To test (needs a person):**
+- [ ] Buy, sell, buy back, deliver an order and repair with mouse and with keys (1 to 4, Tab, arrows, Enter, Space) at GUI scale 1 to 4.
+- [ ] Is money too scarce or too plentiful in the first hours? Orders, contracts and chests against the price of a first weapon.
+- [ ] A merchant at night: back room and fence; a town after an attack: bare shelves and surcharge.
+- [ ] Two players buy the last of a ware; walk away with the screen open.
+- [ ] Gamepad-less accessibility: every action reachable from the keyboard.
+
+## UI design system (22/12/2026, branch wt/ui3)
+
+- **Observed, preview client** (`-PnoctisShowcase=ui3`): every screen in en_us at 1280x800 scale 3, and passes in pt_br at 854x480 scale 2 and 1280x960 scale 4. Before and after pairs in `docs/gallery/ui3-*.png`.
+- **Automated:** `python tools/ui_kit.py --check` (inside `tools/check.py`).
+- **Not observed (needs a person):**
+- [ ] Click every button, tab and row of the Pact Menu, Arts, Path, Clans, Journal, map and options at GUI scale 1, 2, 3 and 4: the hit box is where it is drawn.
+- [ ] Runeforge and Sanguine Anvil with a real item: set, extract, swap, merge; hover the empty slots for their names.
+- [ ] Sheet tab of Path: the five tabs answer the mouse; the Feats and Glyphs cards show their full text on hover.
+- [ ] A werewolf and a hunter character: the material changes everywhere, text stays readable.
+- [ ] Frame time on the Clans and Journal screens is as before (PanelBake).
+## Story third round (22/12/2026, branch wt/story3)
+
+- **Implemented and passing, GameTest** (`StoryTest`, inside `pactos`): the prologue walk (bell, warden, hunt, both talks, the chalice, the guide afterwards; none for a sworn player), the guide (next step, Atlas entry, follow toggle, HUD line, a place for every step), the Drowned Names and the Donor's Paper from first to last step with both fights, the echoes.
+- **Observed, preview client** (`-PnoctisPreview -PnoctisShowcase=prologue`): `docs/gallery/story3-*.png` (flat world, night).
+- **Inferred, not seen:** the structure search for a place not yet found (GameTest runs without structures); the storm on a real server with two players; the fights in the Limiar and Gehena themselves.
+- **To test (needs a person):**
+- [ ] New survival world, English: wait for night. Bell, darkness, title; Wenna appears in front of you; her words open; take the sword; two waves; she explains; choose the chalice; use it; the Hall opens. Is the pace right? Is the storm gone afterwards?
+- [ ] Same, but die in the hunt: it starts again after respawn; walk 60 blocks away: Wenna comes to you. Log out mid-scene and back: no orphan husks or second Wenna.
+- [ ] Choose "none yet": she leaves, the guide asks for a relic.
+- [ ] Portuguese: the same, and read the lines for gender.
+- [ ] After the oath, open the Journal, the map (M) and look at the compass: the guide says where; unfollow it with the follow key; follow it again.
+- [ ] A step at a place you have not found: does the search hitch the server, and is the place right?
+- [ ] Limiar (Blood Level 20, after the lamp's flame there): stand quietly; the Ferryman asks for glass; carry 4 amethyst shards; hold the ford (3 waves); die once and check it returns.
+- [ ] Gehena (55): the ledger question, the collectors, the golden apple, the Steward.
+- [ ] Talk to Dawn residents after saving the ferry or hiding deserters: some greetings mention it; prices move.
+
+## Audit fixes (22/12/2026, branch wt/fixes1)
+
+- **Implemented and passing, GameTest:** `FixesTest` (inside `pactos`): a torch-lit room spawns no Noctis monster and a dark one does; no form key survives a death clone; `vharn`, `nyx`, `blood_50` load; every Noctis recipe has an unlock; a lair survives the waking of its boss and an abandoned boss heals in full; the Elixir clears Blood Level, the progression layer, mastery and forms.
+- **Reproduced before the fix:** the same test against the previous code (the light, death, advancement, recipe, lair and Elixir parts).
+- **Not observed (needs a person):**
+- [ ] New world, mortal, first three nights: a few zombies, archers and bats of Noctis, no Grave Champion, Grave Herald or Feral Brute near spawn; a torch-lit house and a village stay clear; nothing spawns under trees by day.
+- [ ] After day 12, or far from spawn: the full roster appears.
+- [ ] Die in an innate form, in Bat Form and in an art form: the respawned body is normal and cannot fly.
+- [ ] Pick up an ingot, a garlic and a silver item: the matching recipes appear in the green book, not all of them at once.
+- [ ] Wake a lair boss, run 60 blocks away: it stays; come back after 20 seconds: full health. Stand on a pillar: a warning, then it drags you down. Shoot from outside the arena: no damage.
+- [ ] `/kill` a lair boss: the lair wakes it again about two minutes later. Kill it yourself: it does not.
+- [ ] Kill Nyx over the void: the Void Eye is in your inventory.
+- [ ] A night hunter still follows you.
+- [ ] Controls screen: no red conflict on the Art Library (`,`) or Quick Arts (`Z`).
+- [ ] Drink the Elixir at a high level: Blood Level 1, the Path screen empty, no leftover bonus hearts or speed.
+- [ ] Put the JAR in a launcher: the mod list shows the new licence text.
+
 ## Final optimization round (22/12/2026, branch wt/opt3)
 
 - **Implemented and passing, GameTest:** `PerfBudget` (inside `pactos`): a full Nemesis book is written in under 100 ms (median of seven) and saves under 400 KB; the lite Nemesis card equals the full card on name, rank, epithet, knowledge, `mine`, `hidden`, trait count and rank, and costs less; the delivered story list is a list built once. `WorldBrainTest` and `NpcBrainTest` budgets use the quietest of three runs. Expect `All 4 required tests passed :)`.
@@ -1987,3 +2085,33 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] In a client, find a Limiar and a Gehena area by flying: the terrain, strata bands in the Glass Cliffs and the cavern floors look the same as before (the rewrite is proved equal block by block in `surface_balance.py`, not seen).
 - [ ] With two players near each other, one a vampire: the other sees the form at once on joining and after a dimension change; the HUD bars still move when energy changes; the Nemesis plate still appears, updates when the fight changes it, and clears when you walk away.
 - [ ] With the harness off, check the game log has no `[Perf]` lines.
+
+## Verbs, Guard spoke, Trials, tempering, grafts (22/12/2026, branch wt/verbs)
+
+Automated (VerbsTest inside the required test): every verb's trigger and effect on live zombies; all nine glyphs; Guard spoke formulas; temper stages, sockets, attributes and recipes; graft offer/take/drop; the three trials' wards and victory; the three Ultimate Arts.
+
+For a person, in game (none observed yet):
+
+- [ ] Swear a tier II and a tier III doctrine on each pact; the card shows the verb line, chat explains it.
+- [ ] Sprint and tap sneak: Night Step, Apex Pounce, Trip Charge fire and feel reliable; no accidental triggers when stopping.
+- [ ] Stances: Moonwell and Vigil start when still, stop on a step.
+- [ ] Telegraphs (overlay line, sound, particles) are readable and not noisy in a long fight.
+- [ ] Order: alternate sword and crossbow; the smite arrives.
+- [ ] Refuse Death against a boss blow; the 90 s rest is respected.
+- [ ] Guard build against a caster boss: Grit message and sound at five stacks.
+- [ ] Each Capstone Trial at 90, 95, 100: ring, slam warning, pact mechanic, death and leaving fail it, the champion's health feels right.
+- [ ] Sneak and swap hands fires the Ultimate Art and does not swap items.
+- [ ] Temper a sword and a chestplate on an anvil; enchantments kept; sockets accept runes.
+- [ ] Kill a Nemesis; click a graft line; clan members hit harder.
+- [ ] Two players on a dedicated server: verbs, trials and grafts never cross players.
+## Attacks on towns (22/12/2026, branch wt/raids)
+
+Automated: `AssaultTest` (arrival repro, gates, choices, four outcomes, recovery, prisoners, live fight, block safety, a year on three seeds). By a person:
+
+- [ ] New world: visit towns by day and night for several days; nobody is attacked.
+- [ ] Past day 12, wait near a town (or speed time) for an ultimatum: the cause, the days left and the five buttons read well; `/noctis siege` repeats them.
+- [ ] Click each choice in its right and wrong place; sabotage and pay say what happened.
+- [ ] Stay in the town through the assault on each side: waves, guards, no hunting by your own side, the report and the silver.
+- [ ] Ignore one: the report arrives later, the town is changed (banner, burnt or occupied, prices), prisoners can be freed at the raiders' home, and the town recovers over days.
+- [ ] Leave in the middle of a fight, and quit and reload during one: no stray attackers remain.
+- [ ] With a claim mod or `mobGriefing false` and `raidGriefing true`: nothing protected is broken.

@@ -10,7 +10,7 @@
    "options": [
     {
      "do": [
-      "take:minecraft:emerald*24",
+      "take:noctis:silver*500",
       "flag:ottoline_exiled",
       "conscience:-1"
      ],
@@ -54,7 +54,7 @@
     {
      "go": "exile",
      "if": [
-      "item:minecraft:emerald*24"
+      "item:noctis:silver*500"
      ],
      "show": true,
      "text": "noctis.dlg.ottoline_4b.start.o3",

@@ -113,8 +113,13 @@ final class Clans {
         d.putLong("nextWar", time + 2400);
         return;
       }
+      // a post garrisons its settlement and does nothing else: attacks come only from the realm's sieges (Assaults), never
+      // from a player walking in. Guards of a former owner leave when the town changes hands.
       var nearby =
           l.getEntitiesOfClass(Raider.class, a.getBoundingBox().inflate(48), r -> faction(r) > 0);
+      for (var old : nearby)
+        if (faction(old) != garrison && old.getPersistentData().getIntOr("noctisPostGuard", 0) == 1) old.discard();
+      nearby.removeIf(net.minecraft.world.entity.Entity::isRemoved);
       if (nearby.size() > 7) return;
       for (int i = 0; i < 3; i++) {
         int role = i;
@@ -122,22 +127,13 @@ final class Clans {
             .noneMatch(
                 m -> faction(m) == garrison && m.getPersistentData().getIntOr("role", 0) == role)) {
           var guard = spawn(l, a.blockPosition().offset((i - 1) * 2, 0, 1), garrison, i);
-          if (guard != null) NpcBrain.guard(guard, a.blockPosition(), garrison);
+          if (guard != null) {
+            guard.getPersistentData().putInt("noctisPostGuard", 1);
+            NpcBrain.guard(guard, a.blockPosition(), garrison);
+          }
         }
       }
-      // by night the enemies of the settlement's faction (the war and the border decide who) come to its post
-      int enemy = Config.brain() ? Territory.rival(l, a.blockPosition()) : -1;
-      if (!l.isBrightOutside() && (enemy >= 0 || !Config.brain())) {
-        int rival = enemy >= 0 ? Denizens.FACTIONS[enemy].clan() : l.dimension() == Gehena.KEY ? 3 : (garrison + l.getRandom().nextInt(2)) % 3 + 1;
-        for (int i = 0; i < 3; i++) {
-          var raider = spawn(l, a.blockPosition().offset((i - 1) * 2, 0, -3), rival, i);
-          if (raider != null && enemy >= 0) raider.getPersistentData().putInt("noctisFaction", enemy);
-        }
-        for (var p : l.players())
-          if (p.distanceToSqr(a) < 1600)
-            say(p, T.tr("%s §7raids %s§7!", enemy >= 0 ? Denizens.FACTIONS[enemy].title() : house(rival), house(garrison)));
-        d.putLong("nextWar", time + 12000);
-      } else d.putLong("nextWar", time + 1200);
+      d.putLong("nextWar", time + 2400);
       return;
     }
     Raider m = (Raider) ent;

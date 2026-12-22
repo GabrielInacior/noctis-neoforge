@@ -67,14 +67,14 @@
     },
     {
      "do": [
-      "take:minecraft:emerald*30",
+      "take:noctis:silver*600",
       "flag:chv_breach_bought",
       "conscience:-1",
       "ripple:6d:witness_talks"
      ],
      "go": "buy",
      "if": [
-      "item:minecraft:emerald*30"
+      "item:noctis:silver*600"
      ],
      "show": true,
      "text": "noctis.dlg.chv_3.room.o2",

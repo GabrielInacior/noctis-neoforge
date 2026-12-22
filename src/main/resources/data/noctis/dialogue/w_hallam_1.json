@@ -25,8 +25,19 @@
      "go": "ask",
      "text": "noctis.dlg.w_hallam_1.see.o1",
      "weight": "major"
+    },
+    {
+     "do": [
+      "flag:w_hallam_asked"
+     ],
+     "go": "shrug",
+     "text": "noctis.dlg.w_hallam_1.see.o2"
     }
    ]
+  },
+  "shrug": {
+   "end": true,
+   "line": "noctis.dlg.w_hallam_1.shrug"
   },
   "start": {
    "line": "noctis.dlg.w_hallam_1.start",
@@ -49,6 +60,18 @@
      ],
      "go": "quiet",
      "text": "noctis.dlg.w_hallam_1.start.o3"
+    },
+    {
+     "do": [
+      "flag:w_hallam_met"
+     ],
+     "go": "see",
+     "if": [
+      "conscience<=-1"
+     ],
+     "show": true,
+     "text": "noctis.dlg.w_hallam_1.start.o4",
+     "why": "noctis.dlg.w_hallam_1.start.o4.why"
     }
    ]
   },

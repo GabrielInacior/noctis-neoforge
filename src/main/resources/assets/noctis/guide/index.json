@@ -713,6 +713,46 @@
       "web_overview",
       "power_level"
      ]
+    },
+    {
+     "id": "verbs",
+     "icon": "pilgrim_key",
+     "title": "Verbs: what a doctrine lets you do",
+     "summary": "The second and third doctrines of every pact give a new thing to do, not only numbers.",
+     "see": [
+      "path_screen",
+      "capstone_trials",
+      "grafts"
+     ]
+    },
+    {
+     "id": "guard_spoke",
+     "icon": "pilgrim_key",
+     "title": "The Guard spoke: Warded Plate and Grit",
+     "summary": "What the Guard spoke does that armour points cannot.",
+     "see": [
+      "web_overview",
+      "verbs"
+     ]
+    },
+    {
+     "id": "capstone_trials",
+     "icon": "pilgrim_key",
+     "title": "Capstone Trials and Ultimate Arts",
+     "summary": "At Blood Level 90, 95 and 100 a champion of your pact waits; the first victory grants an Ultimate Art.",
+     "see": [
+      "verbs",
+      "blood_level"
+     ]
+    },
+    {
+     "id": "grafts",
+     "icon": "pilgrim_key",
+     "title": "Grafts: the blood of a Nemesis",
+     "summary": "Fell a Nemesis and take one of its traits into yourself, strength and weakness both.",
+     "see": [
+      "verbs"
+     ]
     }
    ]
   },
@@ -1224,6 +1264,16 @@
       "gear_templates",
       "gear_mob_armor"
      ]
+    },
+    {
+     "id": "tempering",
+     "icon": "ascendant_temper_core",
+     "title": "Tempering plain gear",
+     "summary": "Temper Cores carry the plain gear toward the bloodline tiers, on the anvil.",
+     "see": [
+      "gear_ladder",
+      "runes_sockets"
+     ]
     }
    ]
   },
@@ -1568,12 +1618,34 @@
     },
     {
      "id": "npc_trading",
-     "icon": "emerald",
+     "icon": "silver_crown",
      "title": "Trading",
-     "summary": "What each role sells at each standing tier, in emeralds.",
+     "summary": "Every resident keeps a counter: what each role sells, for silver, and what opens it.",
      "see": [
+      "silver_money",
+      "selling_goods",
       "standing",
       "npc_roles"
+     ]
+    },
+    {
+     "id": "silver_money",
+     "icon": "silver_crown",
+     "title": "Silver Money",
+     "summary": "Pennies, Crowns and Regals, and the wallet that carries them without filling the bags.",
+     "see": [
+      "npc_trading",
+      "selling_goods"
+     ]
+    },
+    {
+     "id": "selling_goods",
+     "icon": "silver_penny",
+     "title": "Selling, Orders and the Back Room",
+     "summary": "What a counter pays, why the price falls, and where else to take your goods.",
+     "see": [
+      "npc_trading",
+      "silver_money"
      ]
     },
     {
@@ -1713,7 +1785,7 @@
     },
     {
      "id": "caravans_supply",
-     "icon": "emerald",
+     "icon": "silver_crown",
      "title": "Supply and Caravans",
      "summary": "What each settlement makes and eats, how caravans carry it, and what happens when the road is cut.",
      "see": [
@@ -1731,6 +1803,17 @@
       "living_world",
       "faction_relations",
       "making_peace"
+     ]
+    },
+    {
+     "id": "town_attacks",
+     "icon": "silver_brand",
+     "title": "Attacks on Towns",
+     "summary": "An attack on a town is rare, has a cause, is announced days ahead and leaves marks behind.",
+     "see": [
+      "wars_treaties",
+      "living_world",
+      "raids_overview"
      ]
     },
     {
@@ -2696,7 +2779,7 @@
  "milestones": {
   "atlas": {
    "label": "Open the Noctis Atlas",
-   "hint": "You start with one. Right-click it or press H."
+   "hint": "You start with one. Right-click it to read the Guide."
   },
   "pact": {
    "label": "Bind a pact",
@@ -2716,11 +2799,11 @@
   },
   "form": {
    "label": "Transform for the first time",
-   "hint": "Press V with 30 energy."
+   "hint": "Use the Transform key with 30 energy."
   },
   "signature": {
    "label": "Use your bloodline signature art",
-   "hint": "Equip it in the Art Library (L) and cast it from the wheel."
+   "hint": "Equip it in the Art Library (K, Arts tab) and cast it from the wheel."
   },
   "trial": {
    "label": "Win a Trial (Blood Level 6)",
@@ -2800,7 +2883,7 @@
   },
   "keystone": {
    "label": "Learn a keystone in the Blood Web",
-   "hint": "Reach the outer ring of a spoke in the Web (J)."
+   "hint": "Reach the outer ring of a spoke in the Web."
   }
  }
 }

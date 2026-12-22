@@ -29,7 +29,7 @@ final class RigGlow<S extends RigState> extends RenderLayer<S, PactModel> {
       return Minecraft.getInstance().getResourceManager().getResource(id).isPresent() ? id : null;
     });
     if (tex == null || state.isInvisible) return;
-    var model = PactModel.CACHE.computeIfAbsent(state.rig, PactModel::load);
+    var model = state.own != null ? state.own : PactModel.CACHE.computeIfAbsent(state.rig, PactModel::load);
     collector.submitModel(model, state, pose, RenderTypes.eyes(tex), 0xF000F0, OverlayTexture.NO_OVERLAY, state.outlineColor, null);
   }
 }

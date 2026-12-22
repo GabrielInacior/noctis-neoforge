@@ -19,6 +19,24 @@ final class AtlasClient {
   private AtlasClient() {}
 
   static volatile AtlasNet.State state = AtlasNet.State.none();
+
+  /** Quest titles carry {slot} markers that only the client can fill, after translating (the same as the tracker does). */
+  private static AtlasNet.State filled(AtlasNet.State st) {
+    var titles = new java.util.HashMap<String, net.minecraft.network.chat.Component>();
+    var quests = st.quests().stream().map(q -> {
+      var title = q.title().getString();
+      if (title.indexOf('{') < 0) return q;
+      var done = net.minecraft.network.chat.Component.literal(TextFill.fill(q.title(), q.slots()));
+      titles.put(q.id(), done);
+      return new AtlasNet.Info(q.id(), q.group(), done, q.sub(), q.ready(), q.slots());
+    }).toList();
+    if (titles.isEmpty()) return st;
+    var points = st.points().stream().map(p -> {
+      var done = titles.get(p.id());
+      return done == null ? p : new Waypoints.Point(p.type(), p.icon(), p.dim(), p.x(), p.y(), p.z(), p.color(), p.radius(), p.age(), p.owner(), p.group(), p.id(), done, p.sub());
+    }).toList();
+    return new AtlasNet.State(st.follows(), quests, st.tracked(), points);
+  }
   /** The discovered places: packed keys (see {@link Atlas#pack}) and the faction that holds each plus one. Replaced whole, never edited in place by the reader. */
   static volatile long[] siteKeys = new long[0];
   static volatile byte[] siteOwner = new byte[0];
@@ -39,7 +57,7 @@ final class AtlasClient {
   @SubscribeEvent
   static void handlers(RegisterClientPayloadHandlersEvent e) {
     e.register(AtlasNet.State.TYPE, (msg, ctx) -> {
-      state = msg;
+      state = filled(msg);
       version++;
     });
     e.register(AtlasNet.Sites.TYPE, (msg, ctx) -> sites(msg));

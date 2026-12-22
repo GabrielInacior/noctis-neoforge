@@ -44,7 +44,10 @@ final class Story {
   static final int MAX_PAGES = 90, PER_PAGE = 2;
   static final String NOW = "noctisStoryAt";
 
-  record Step(String id, String text, List<String> done) {}
+  /** {@code where} is "hall", "realm:x", "site:x", "faction:x" or "any", with "@n" for a Blood Level the step needs. */
+  record Step(String id, String text, List<String> done, String where) {}
+
+  record Echo(String flag, String owner, int valence, String key) {}
 
   record Thread(String id, int act, String pact, List<String> start, String title, String blurb, List<Step> steps) {}
 
@@ -55,6 +58,12 @@ final class Story {
   private static List<String[]> sections;
   private static List<Entry> chronicle;
   private static List<Script> delivered;
+  private static List<Echo> echoes;
+
+  static List<Echo> echoes() {
+    load();
+    return echoes;
+  }
 
   static synchronized void load() {
     if (threads != null) return;
@@ -62,6 +71,7 @@ final class Story {
     var t = new ArrayList<Thread>();
     var s = new ArrayList<String[]>();
     var c = new ArrayList<Entry>();
+    var ec = new ArrayList<Echo>();
     try (Reader r = new InputStreamReader(Story.class.getResourceAsStream("/data/noctis/story/story.json"), StandardCharsets.UTF_8)) {
       var j = JsonParser.parseReader(r).getAsJsonObject();
       for (var e : j.getAsJsonObject("names").entrySet()) n.put(e.getKey(), e.getValue().getAsString());
@@ -70,9 +80,13 @@ final class Story {
         var steps = new ArrayList<Step>();
         for (var se : o.getAsJsonArray("steps")) {
           var so = se.getAsJsonObject();
-          steps.add(new Step(so.get("id").getAsString(), so.get("text").getAsString(), strings(so.getAsJsonArray("done"))));
+          steps.add(new Step(so.get("id").getAsString(), so.get("text").getAsString(), strings(so.getAsJsonArray("done")), so.get("where").getAsString()));
         }
         t.add(new Thread(o.get("id").getAsString(), o.get("act").getAsInt(), o.get("pact").getAsString(), strings(o.getAsJsonArray("start")), o.get("title").getAsString(), o.get("blurb").getAsString(), List.copyOf(steps)));
+      }
+      for (var ee : j.getAsJsonArray("echoes")) {
+        var o = ee.getAsJsonObject();
+        ec.add(new Echo(o.get("flag").getAsString(), o.get("owner").getAsString(), o.get("valence").getAsInt(), o.get("key").getAsString()));
       }
       for (var se : j.getAsJsonArray("sections")) s.add(new String[] {se.getAsJsonObject().get("id").getAsString(), se.getAsJsonObject().get("key").getAsString()});
       for (var ce : j.getAsJsonArray("chronicle")) {
@@ -86,6 +100,7 @@ final class Story {
     names = n;
     sections = s;
     chronicle = c;
+    echoes = List.copyOf(ec);
     threads = t;
   }
 
@@ -262,6 +277,7 @@ final class Story {
         boolean ok = all(p, s.done());
         lines.add(Component.literal(ok ? "✔ " : "> ").append(Component.translatable(s.text())));
         if (!ok) {
+          lines.add(Guidance.placeLine(p, s.where()).copy().withStyle(ChatFormatting.GRAY));
           done = false;
           break;
         }

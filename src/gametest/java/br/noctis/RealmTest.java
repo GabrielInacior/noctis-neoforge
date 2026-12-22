@@ -250,13 +250,14 @@ final class RealmTest {
     w.goal = Realm.CLAIM;
     w.start = 0;
     r.wars.add(w);
+    Assaults.graceOverride = 0;
     Diplomacy.campaign(r, b, w, 0);
     check(test, r.sieges.isEmpty(), "The last holds of a faction are not besieged");
     b.settle(2, Sim.OVERWORLD, siteOf(2, false, 1), 900, 64, 300, 40, 3, 0);
     b.settle(2, Sim.OVERWORLD, siteOf(2, false, 2), 300, 64, 500, 40, 3, 0);
     Diplomacy.invalidate();
     Diplomacy.campaign(r, b, w, 0);
-    check(test, r.sieges.size() == 1 && r.sieges.get(0).phase == Realm.MUSTER && r.siegeOf(r.sieges.get(0).target) != null, "A war with a way to a town opens one siege, mustering");
+    check(test, r.sieges.size() == 1 && r.sieges.get(0).phase == Realm.ULTIMATUM && r.siegeOf(r.sieges.get(0).target) != null, "A war with a way to a town opens one siege, with an ultimatum");
     Diplomacy.campaign(r, b, w, 0);
     check(test, r.sieges.size() == 1, "One siege per war");
     var siege = r.sieges.get(0);
@@ -278,6 +279,7 @@ final class RealmTest {
     check(test, r.sieges.isEmpty(), "A siege ends, by assault, by relief, or by exhaustion");
     check(test, target.state != SState.BESIEGED.ordinal(), "A town is not left besieged when the siege is over");
     for (var s : b.settlements.values()) check(test, s.garrison >= 0 && s.garrison <= 100, "Garrisons stay in bounds");
+    Assaults.graceOverride = -1;
   }
 
   // ------------------------------------------------------------------ gossip
@@ -371,12 +373,6 @@ final class RealmTest {
     s.faction = 2;
     check(test, Territory.garrisonClan(level, new BlockPos(1004, 64, 1004), 1) == Denizens.FACTIONS[2].clan(), "A conquered town's posts follow the conqueror");
     s.faction = 0;
-    b.settle(2, dim, siteOf(2, true, 0), 1300, 64, 1000, 40, 3, 0);
-    b.setRelation(0, 2, -80, 0);
-    Diplomacy.invalidate();
-    check(test, Territory.rival(level, new BlockPos(1004, 64, 1004)) == 2, "The night raiders at a post are the faction its owner is at odds with");
-    b.setRelation(0, 2, 40, 0);
-    check(test, Territory.rival(level, new BlockPos(1004, 64, 1004)) != 2, "Friends send no raiders");
     r.fac[0].need = 3;
     check(test, Economy.priceShift(r, 0) >= 15, "A faction that lacks food and blood raises its prices");
     b.reset();

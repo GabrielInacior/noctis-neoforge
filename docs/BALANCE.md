@@ -16,6 +16,22 @@ Blood XP needed per level is `40 + 20L + 1.4 L²` (progression pass, 16/12/2026;
 | 90 | 418,175 | **Seraph**: Rite of Ascension: the Hollow Seraph (hp 4200) |
 | 100 | 562,610 | **Maximum** |
 
+## Overworld spawns and boss arenas (22/12/2026, branch wt/fixes1)
+
+Natural spawns of Noctis monsters in the Overworld follow the vanilla light rules. `SpawnGate` then keeps a share of the attempts. Readiness is the best of: world days / `gentleStartDays` (12), (distance from world spawn - 500) / 1500, and the fair Blood Level of nearby bound players / 18.
+
+| Kind by health | Share kept |
+|---|---|
+| below 30 | 35% at readiness 0, rising to 100% |
+| 30 to 47 | equal to readiness |
+| 48 and up | 0 up to readiness 0.25, then rising to 100% |
+
+`overworldSpawnScale` (0 to 1) multiplies the share; `gentleStart=false` removes the curve. These numbers have not been played.
+
+### Arena rules (`BossGuard`)
+
+A boss woken by a lair, altar, Seat or command stays within 40 blocks of where it woke. With nobody alive to fight for 15 seconds it returns there at full health, first phase. Blows from a player more than 48 blocks from the arena do nothing. A boss on foot that cannot reach any challenger for 5 seconds drags the nearest one to it. Night hunters roam and only reset. A lair keeps its marker until a player kills its boss; if the boss vanishes otherwise, the lair may wake it again after 2 minutes.
+
 ## Ores of the realms: drop tables (20/12/2026, branch wt/ores)
 
 Vanilla ore tables, the same shape, one step richer; the full block table (hardness, tier, light, XP, glow) is in [ORES.md](ORES.md). Rolls below are measured from the real loot tables by `OreTest` (160 rolls each with a diamond pickaxe, Fortune 0 and Fortune III; the first drop is the one Fortune multiplies). Extras never drop under Silk Touch.
@@ -491,3 +507,14 @@ Part of `python tools/might_sim.py --check` (through `tools/prog_sim.py`); the b
 | No option beaten for every build by a sibling of its tier | none | none |
 
 Tuning lesson: regeneration is the strongest lever in the model (a build with none gains x3 to x4 on its margin from 0.6 to 1.0 a second), so doctrines give 0.1 to 0.15 a second at most.
+
+## Bands added on 22/12/2026 (wt/verbs)
+
+| Check | Band | Simulator |
+|---|---|---|
+| One verb, boss margin | x0.99 to x1.40 | `verb_sim.py` |
+| Tier II plus tier III verb | x1.00 to x1.60 | `verb_sim.py` |
+| One glyph / two glyphs, boss output | at most x1.20 / x1.35 | `verb_sim.py` |
+| Guard spoke | -20 levels margin unchanged; no build strictly beats the Bruiser at 30 and 60 | `might_sim.py` |
+
+Boss margins after the Guard spoke, stage boss, vampire / werewolf / hunter Bruiser: level 10 x1.43 / x1.78 / x1.35; 30 x1.70 / x1.96 / x1.65; 60 x1.62 / x1.77 / x1.60; 100 x1.85 / x1.94 / x1.90 (all five builds inside x0.8 to x3.2). The doctrine stats (now halved on verb tiers) times verb pair can stack to about x2.1 on margin in the best case; that product is not itself banded.

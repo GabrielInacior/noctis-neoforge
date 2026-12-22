@@ -313,12 +313,9 @@ public final class PactTest {
     test.assertTrue(Denizens.FACTIONS[hold].clan() == 2, "Bjornheim is a werewolf faction");
     test.assertTrue(Denizens.roleTitle(Denizens.FACTIONS[hold], 4).equals("Jarl") && Denizens.rankTitle(Denizens.FACTIONS[hold], 5).equals("High Jarl"), "Bjornheim titles");
     for (int role = 0; role < Denizens.ROLES.length; role++) {
-      var trades = Denizens.trades(hold, role);
-      test.assertTrue(!trades.isEmpty(), "Bjornheim trades " + role);
-      for (var t : trades) {
-        test.assertTrue(Denizens.it(t.sell()) != net.minecraft.world.item.Items.AIR, "Trade ware " + t.sell());
-        test.assertTrue(Denizens.it(t.buy()) != net.minecraft.world.item.Items.AIR, "Trade price " + t.buy());
-      }
+      var shop = TradeData.shop("bjorn/" + Denizens.ROLES[role]);
+      test.assertTrue(shop != null && !shop.wares().isEmpty(), "Bjornheim trades " + role);
+      for (var w : shop.wares()) test.assertTrue(Market.item(w.item()) != net.minecraft.world.item.Items.AIR, "Trade ware " + w.item());
     }
     test.assertTrue(Eggs.ALL.stream().anyMatch(e -> e.id().equals("bjorn_folk_spawn_egg")) && Eggs.ALL.stream().anyMatch(e -> e.id().equals("jarl_bjarnulf_spawn_egg")), "Bjornheim eggs");
     for (String role : Denizens.ROLES)
@@ -351,11 +348,23 @@ public final class PactTest {
     test.assertTrue(Noctis.formScale(2, Bloodline.BJORN, 3) > Noctis.formScale(2, Bloodline.BLOODMAW, 3), "The great bear is bigger than any wolf");
   }
 
+  /** The menu gate (docs/UI.md, menu flow): a mortal or a player with no bloodline reaches no locked screen by any way in. */
+  private static void menus() {
+    for (int screen = 0; screen < 4; screen++)
+      for (int path = 0; path < 4; path++)
+        for (int line = -1; line < 2; line++) {
+          boolean want = screen == Menus.PACT || path > 0 && line >= 0;
+          if (Menus.allowed(screen, path, line) != want) throw new IllegalStateException("menu gate: screen " + screen + " path " + path + " line " + line);
+        }
+    if (Menus.allowed(Menus.WEB, 0, -1) || Menus.allowed(Menus.PATH, 1, -1) || !Menus.allowed(Menus.PACT, 0, -1)) throw new IllegalStateException("menu gate");
+  }
+
   static void run(GameTestHelper test) {
     if (System.getProperty("noctis.perf") != null) { // the cost harness runs alone (PerfTest)
       test.succeed();
       return;
     }
+    menus();
     if (System.getProperty("noctis.simonly") != null) {
       BrainSimTest.run(test);
       test.succeed();
@@ -368,6 +377,11 @@ public final class PactTest {
     }
     if (System.getProperty("noctis.spellonly") != null) {
       SpellTest.run(test);
+      test.succeed();
+      return;
+    }
+    if (System.getProperty("noctis.raidonly") != null) {
+      AssaultTest.run(test);
       test.succeed();
       return;
     }
@@ -531,10 +545,13 @@ public final class PactTest {
     NpcBrainTest.run(test, p);
     RaidTest.run(test, p);
     RealmTest.run(test, p);
+    AssaultTest.run(test);
+    TradeTest.run(test, p);
     PerfBudget.run(test, p);
     NemesisTest.run(test, p);
     NemesisBodyTest.run(test, p);
     NemesisLifeTest.run(test, p);
+    NemesisLookTest.run(test, p);
     NemesisDepthTest.run(test, p);
     QuestTest.run(test, p);
     DialogueTest.run(test, p);
@@ -551,8 +568,10 @@ public final class PactTest {
     BookLootTest.run(test);
     OreTest.run(test);
     GearTest.run(test);
+    VerbsTest.run(test, p);
     NetworkTest.run(test);
     AtlasTest.run(test, p);
+    FixesTest.run(test);
     var blade = Foundry.item("eternal_vesper_blade").getDefaultInstance();
     test.assertTrue(Runes.sockets(blade) == 3, "Eternal sockets");
     test.assertTrue(Runes.sockets(Foundry.item("vesper_helmet").getDefaultInstance()) == 1, "Adept sockets");
@@ -580,23 +599,7 @@ public final class PactTest {
         test.assertTrue(Hall.enter(p) && p.level().dimension() == Hall.KEY, "Enter the hall");
         test.assertTrue(!Hall.enter(p), "No second entry from inside the hall");
         var hallLevel = p.level().getServer().getLevel(Hall.KEY);
-        var site=new Hall.Site(hallLevel,Hall.originX(i));
-        if (i == 2) {
-          // The werewolf hall is a five-pointed star: one nave per bloodline, the altar in each apse.
-          var star = new StarHall(hallLevel, Hall.originX(i));
-          for (int k = 0; k < Bloodline.linesOf(i).length; k++) {
-            int[] at = star.at(k, StarHall.END - 5, 0);
-            var altar = new BlockPos(Hall.originX(i) + at[0], Hall.FLOOR + 3, at[1]);
-            test.assertTrue(hallLevel.getBlockState(altar).is(Decor.base(Bloodline.LINES[Bloodline.linesOf(i)[k]].id() + "_oath_altar")), "Star altar " + k);
-          }
-        } else for (int k=0;k<4;k++) {
-            var altar=site.at(k,23,0,3);
-            test.assertTrue(hallLevel.getBlockState(altar).is(Decor.base(Bloodline.LINES[(i-1)*4+k].id()+"_oath_altar")),"Altar intact "+k);
-            test.assertTrue(hallLevel.getBlockState(site.at(k,21,0,3)).isAir(),"Altar access");
-            test.assertTrue(hallLevel.getBlockState(site.at(k,10,7,5)).getBlock() instanceof Lancet,"Hall glass");
-            test.assertTrue(!hallLevel.getBlockState(site.at(k,13,0,i==1?29:i==2?24:20)).isAir(),"Nave roof");
-          }
-        test.assertTrue(hallLevel.getBlockState(new BlockPos(Hall.originX(i)+5,Hall.FLOOR+1,5)).is(Decor.base("hall_return_stone")),"Exit intact");
+        if (i == 1) HallTest.check(test, hallLevel);
         int foreign = i == 1 ? 4 : 0;
         test.assertTrue(!Hall.choose(p, foreign) && !Hall.choose(p, (i - 1) * 4 + 1) && Bloodline.line(p) < 0 && p.level().dimension() == Hall.KEY, "No oath without a conversation with the Elder");
         test.assertTrue(ElderTest.swear(p, (i - 1) * 4 + 1), "Sworn at the Elder's altar");
@@ -988,9 +991,7 @@ public final class PactTest {
         for (int role = 0; role < Denizens.ROLES.length; role++) {
           var d = Denizens.spawn(realm, spot.offset(-3, 0, 0), f, role, 4);
           test.assertTrue(d != null && d.faction() == f && d.role() == role, "Denizen " + f + "/" + role);
-          d.offeredTier = 4;
-          d.updateTrades(realm);
-          test.assertTrue(role == 4 || !d.getOffers().isEmpty(), "Denizen trades " + f + "/" + role);
+          test.assertTrue(!Market.book(realm.getServer()).view(p, d, net.minecraft.network.chat.Component.empty()).tabs().getFirst().rows().isEmpty(), "Denizen trades " + f + "/" + role);
           d.discard();
         }
       int dawn = 2;

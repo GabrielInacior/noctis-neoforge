@@ -25,12 +25,12 @@
     },
     {
      "do": [
-      "take:minecraft:emerald*5",
+      "take:noctis:silver*100",
       "conscience:-1"
      ],
      "go": "barrel",
      "if": [
-      "item:minecraft:emerald*5"
+      "item:noctis:silver*100"
      ],
      "show": true,
      "text": "noctis.dlg.witness_market_2b.start.o2",

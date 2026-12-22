@@ -1,0 +1,38 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:spirit_iron_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:gear/spirit_iron_axe",
+      "noctis:gear/spirit_iron_block",
+      "noctis:gear/spirit_iron_boots",
+      "noctis:gear/spirit_iron_chestplate",
+      "noctis:gear/spirit_iron_helmet",
+      "noctis:gear/spirit_iron_hoe",
+      "noctis:gear/spirit_iron_lattice",
+      "noctis:gear/spirit_iron_leggings",
+      "noctis:gear/spirit_iron_nugget_from_spirit_iron_ingot",
+      "noctis:gear/spirit_iron_pickaxe",
+      "noctis:gear/spirit_iron_shovel",
+      "noctis:gear/spirit_iron_whetstone",
+      "noctis:smelting/iron_ingot_from_blasting_spirit_iron_ingot",
+      "noctis:smelting/iron_ingot_from_smelting_spirit_iron_ingot"
+    ]
+  }
+}

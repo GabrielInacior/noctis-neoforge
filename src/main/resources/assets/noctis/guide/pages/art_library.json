@@ -2,14 +2,14 @@
  "blocks": [
   {
    "t": "p",
-   "text": "Press `L`. The library lists the arts you have learned."
+   "text": "Open the Pact Menu (`key:book`) and choose the Arts tab. The library lists the arts you have learned."
   },
   {
    "t": "ul",
    "items": [
     "Click an art to read it, then click a wheel slot or press `1` to `5` to equip it. The same art cannot sit in two slots.",
     "Right-click a slot to restore its innate art.",
-    "Forms go in the sixth, the form slot, which the form key (`V`) casts.",
+    "Forms go in the sixth, the form slot, which the form key (`key:form`) casts.",
     "Every bloodline art offers three modifiers; pick one in the library and change it freely. The modifiers are Potency, Expanse, Echo, Swift, Frugal, Leech, Linger, Hemorrhage, Frostbite, Searing, Venom and Shatter.",
     "The library shows the mastery level of each art and what that level gives."
    ]
@@ -17,7 +17,7 @@
   {
    "t": "callout",
    "kind": "tip",
-   "text": "Arts you have not learned show a red \"Blood Web\" tag. Take their node in the Web (`J`) to learn them."
+   "text": "Arts you have not learned show a red \"Blood Web\" tag. Take their node in the Web to learn them."
   }
  ]
 }

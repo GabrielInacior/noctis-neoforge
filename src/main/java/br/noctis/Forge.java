@@ -103,11 +103,11 @@ final class Forge {
       super(RUNE_MENU.get(), id);
       this.access = access;
       player = inv.player;
-      addSlot(new FSlot(box, 0, 12, 22, s -> Runes.sockets(s) > 0));
-      for (int i = 1; i <= 3; i++) addSlot(new FSlot(box, i, 52 + (i - 1) * 22, 22, s -> Runes.rune(s) >= 0));
-      addSlot(new FSlot(box, 4, 146, 22, s -> s.is(Foundry.item("ichor")) || s.is(Foundry.item("eclipse_shard"))));
-      for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, 146 + r * 18));
-      for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 8 + c * 18, 204));
+      addSlot(new FSlot(box, 0, 40, 22, s -> Runes.sockets(s) > 0));
+      for (int i = 1; i <= 3; i++) addSlot(new FSlot(box, i, 80 + (i - 1) * 22, 22, s -> Runes.rune(s) >= 0));
+      addSlot(new FSlot(box, 4, 174, 22, s -> s.is(Foundry.item("ichor")) || s.is(Foundry.item("eclipse_shard"))));
+      for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 36 + c * 18, 146 + r * 18));
+      for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 36 + c * 18, 204));
     }
 
     ItemStack gear() {
@@ -294,11 +294,11 @@ final class Forge {
       this.access = access;
       player = inv.player;
       addDataSlot(page);
-      addSlot(new FSlot(box, 0, 12, 22, s -> s.isEnchantable() || !s.getEnchantments().isEmpty() || Runes.sockets(s) > 0 || s.getMaxDamage() > 0));
-      addSlot(new FSlot(box, 1, 36, 22, s -> s.is(Foundry.item("blood_vial"))));
-      addSlot(new FSlot(box, 2, 60, 22, s -> s.is(Foundry.item("ichor"))));
-      for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, 146 + r * 18));
-      for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 8 + c * 18, 204));
+      addSlot(new FSlot(box, 0, 40, 22, s -> s.isEnchantable() || !s.getEnchantments().isEmpty() || Runes.sockets(s) > 0 || s.getMaxDamage() > 0));
+      addSlot(new FSlot(box, 1, 64, 22, s -> s.is(Foundry.item("blood_vial"))));
+      addSlot(new FSlot(box, 2, 88, 22, s -> s.is(Foundry.item("ichor"))));
+      for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 36 + c * 18, 146 + r * 18));
+      for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 36 + c * 18, 204));
     }
 
     List<Offer> offers() {

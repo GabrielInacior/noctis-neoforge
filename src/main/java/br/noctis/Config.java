@@ -52,6 +52,34 @@ final class Config {
       B.comment("Blood Level a player needs before a faction will really march on them (earlier they only hang war banners).")
           .defineInRange("raidMinLevel", 18, 1, 100);
 
+  static final ModConfigSpec.BooleanValue TOWN_RAIDS =
+      B.comment(
+              "Wars may send armies against towns (docs/FACTION_AI.md section 15): an ultimatum, a muster, a march and an",
+              "assault with lasting consequences. Set false and no settlement is ever attacked.")
+          .define("townRaids", true);
+
+  static final ModConfigSpec.DoubleValue RAID_FREQUENCY =
+      B.comment("How often raids happen, on towns and on homes: 0 turns them off, 0.5 halves them, 2.0 doubles them.")
+          .defineInRange("raidFrequency", 1.0, 0.0, 3.0);
+
+  static final ModConfigSpec.IntValue TOWN_RAID_MAX =
+      B.comment("Most attacks on towns under way in the whole world at once.").defineInRange("townRaidMaxActive", 2, 1, 6);
+
+  static final ModConfigSpec.IntValue TOWN_RAID_GRACE =
+      B.comment("In-game days at the start of a world in which no town is attacked.").defineInRange("townRaidGraceDays", 12, 0, 200);
+
+  static final ModConfigSpec.IntValue TOWN_RAID_COOLDOWN =
+      B.comment("In-game days a town is left alone after an attack on it ends.").defineInRange("townRaidCooldownDays", 90, 1, 400);
+
+  static final ModConfigSpec.DoubleValue TOWN_RAID_WARNING =
+      B.comment("In-game days between the ultimatum and the muster of the host.").defineInRange("townRaidWarningDays", 1.5, 0.25, 7.0);
+
+  static final ModConfigSpec.BooleanValue RAID_GRIEFING =
+      B.comment(
+              "Let raiders of a home raid break and burn blocks (still subject to mobGriefing and to claim mods). Off by default:",
+              "a raid never damages a player's build.")
+          .define("raidGriefing", false);
+
   static final ModConfigSpec.BooleanValue NEMESIS =
       B.comment(
               "The Nemesis system (docs/NEMESIS.md): named individuals of the nine factions who rise through a rank chart,",
@@ -99,6 +127,10 @@ final class Config {
       B.comment("A small Power Level readout under the hearts and the level-up flash. Client side.")
           .define("mightHud", true);
 
+  static final ModConfigSpec.BooleanValue COMPACT_HEALTH =
+      B.comment("Above twenty health, draw one row of hearts with the number beside it instead of stacking rows. Client side.")
+          .define("compactHealth", true);
+
   static final ModConfigSpec.BooleanValue MIGHT_THREAT =
       B.comment("A word under the crosshair telling how a creature compares with you (weaker, even, stronger, far stronger). The server skips the scan of the creature in sight when its copy of this switch is off.")
           .define("mightThreat", true);
@@ -118,7 +150,46 @@ final class Config {
               "When true, a spell hurts a player only if both players are flagged duellists (Spellcraft.duel) and vanilla PvP allows it.")
           .define("spellPvp", false);
 
+  static final ModConfigSpec.DoubleValue OVERWORLD_SPAWNS =
+      B.comment(
+              "Share of the Overworld spawn attempts the Noctis monsters keep, from 0 (none) to 1 (the designed rate).",
+              "They follow the vanilla light rules there in any case (docs/BALANCE.md).")
+          .defineInRange("overworldSpawnScale", 1.0, 0.0, 1.0);
+
+  static final ModConfigSpec.BooleanValue GENTLE_START =
+      B.comment(
+              "Hold the stronger Noctis monsters back in a young world near its spawn point. The full roster returns with whichever",
+              "comes first: gentleStartDays of world time, 2000 blocks from spawn, or a nearby player at Blood Level 18.")
+          .define("gentleStart", true);
+
+  static final ModConfigSpec.DoubleValue GENTLE_DAYS =
+      B.comment("In-game days until the gentle start is over everywhere.").defineInRange("gentleStartDays", 12.0, 0.0, 200.0);
+
   static final ModConfigSpec SPEC = B.build();
+
+  static double overworldSpawnScale() {
+    try {
+      return OVERWORLD_SPAWNS.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 1.0;
+    }
+  }
+
+  static boolean gentleStart() {
+    try {
+      return GENTLE_START.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
+  static double gentleStartDays() {
+    try {
+      return GENTLE_DAYS.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 12.0;
+    }
+  }
 
   /** Test seam for the GameTest: a non-null value replaces the config. */
   static volatile Boolean spellPvpTest;
@@ -180,9 +251,65 @@ final class Config {
     }
   }
 
+  static boolean townRaids() {
+    try {
+      return TOWN_RAIDS.get() && WORLD_BRAIN.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
+  static double raidFrequency() {
+    try {
+      return RAID_FREQUENCY.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 1.0;
+    }
+  }
+
+  static int townRaidMaxActive() {
+    try {
+      return TOWN_RAID_MAX.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 2;
+    }
+  }
+
+  static int townRaidGraceDays() {
+    try {
+      return TOWN_RAID_GRACE.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 12;
+    }
+  }
+
+  static int townRaidCooldownDays() {
+    try {
+      return TOWN_RAID_COOLDOWN.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 90;
+    }
+  }
+
+  static double townRaidWarningDays() {
+    try {
+      return TOWN_RAID_WARNING.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return 1.5;
+    }
+  }
+
+  static boolean raidGriefing() {
+    try {
+      return RAID_GRIEFING.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return false;
+    }
+  }
+
   static boolean raids() {
     try {
-      return RAIDS.get() && WORLD_BRAIN.get();
+      return RAIDS.get() && RAID_FREQUENCY.get() > 0 && WORLD_BRAIN.get();
     } catch (IllegalStateException | NullPointerException e) {
       return true;
     }
@@ -271,6 +398,14 @@ final class Config {
   static boolean mightHud() {
     try {
       return MIGHT_HUD.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
+  static boolean compactHealth() {
+    try {
+      return COMPACT_HEALTH.get();
     } catch (IllegalStateException | NullPointerException e) {
       return true;
     }

@@ -24,21 +24,21 @@ RUMOURS = {'bellamy_cellar': ('Crowe the blood merchant writes a name on every b
                               'O Crowe, o mercador de sangue, escreve um nome em cada garrafa, e os nomes são os mesmos das covas novas.')}
 
 SCENES.append(S('bellamy_1', 'bellamy', {
-    'start': N(t("Ah, a discerning throat. We have a Widow Amsel, October, faintly peppery, six emeralds; a young Mister Fenby, four; and for a patron of your bearing, a Canon Oakes at twelve, which is robbery and I shall deny saying it.",
-                 "Ah, uma garganta de bom gosto. Temos uma Viúva Amsel, de outubro, levemente apimentada, seis esmeraldas; um jovem senhor Fenby, quatro; e, para um cliente do seu porte, um Cônego Oakes por doze, que é um roubo e vou negar que disse isso."), [
+    'start': N(t("Ah, a discerning throat. We have a Widow Amsel, October, faintly peppery, a crown and twenty; a young Mister Fenby, eighty pennies; and for a patron of your bearing, a Canon Oakes at two crowns, which is robbery and I shall deny saying it.",
+                 "Ah, uma garganta de bom gosto. Temos uma Viúva Amsel, de outubro, levemente apimentada, uma coroa e vinte; um jovem senhor Fenby, oitenta vinténs; e, para um cliente do seu porte, um Cônego Oakes por duas coroas, que é um roubo e vou negar que disse isso."), [
         O(t("Let me see what you have.", "Mostre o que tem."), 'wares'),
         O(t("Why do the bottles have names?", "Por que as garrafas têm nomes?"), 'labels', do=['flag:bellamy_asked_labels']),
         O(t("[Strigoi] Laudanum. Every one of these was drawn from the sick.", "[Strigoi] Láudano. Todas estas foram tiradas de doentes."), 'nose', if_=['line:strigoi'], show=True,
           why=t("[Strigoi Brood] only a carrion nose would catch it", "[Ninhada Strigoi] só um faro de carniça perceberia")),
         O(t("I do not buy from men who smile like that.", "Não compro de homens que sorriem assim."), 'door', do=['esteem:vesper:-1']),
     ]),
-    'wares': N(t("A patron of action. Every bottle sourced locally, decanted at body heat, sealed in red for the gentle and black for the stubborn. The black is a half emerald more; stubbornness costs.",
-                 "Um cliente de ação. Cada garrafa obtida na região, decantada à temperatura do corpo, lacrada de vermelho para os mansos e de preto para os teimosos. A preta custa meia esmeralda a mais; teimosia é cara."), [
+    'wares': N(t("A patron of action. Every bottle sourced locally, decanted at body heat, sealed in red for the gentle and black for the stubborn. The black is ten pennies more; stubbornness costs.",
+                 "Um cliente de ação. Cada garrafa obtida na região, decantada à temperatura do corpo, lacrada de vermelho para os mansos e de preto para os teimosos. A preta custa dez vinténs a mais; teimosia é cara."), [
         O(t("I will browse.", "Vou olhar."), 'end', do=['trade']),
         O(t("Sourced from where, exactly?", "Obtida onde, exatamente?"), 'labels', do=['flag:bellamy_asked_labels']),
     ]),
     'labels': N(t("Provenance, my dear patron. A wine without a village is vinegar, and a vintage without a name is merely an accident someone had.",
-                  "Procedência, meu caro cliente. Vinho sem aldeia é vinagre, e safra sem nome é só um acidente que alguém sofreu."), [
+                  "Procedência, minha cara clientela. Vinho sem aldeia é vinagre, e safra sem nome é só um acidente que alguém sofreu."), [
         O(t("And Widow Amsel approves of being drunk?", "E a viúva Amsel aprova ser bebida?"), 'amsel'),
         O(t("Then pour me the cheapest accident.", "Então me sirva o acidente mais barato."), 'end', do=['give:noctis:blood_vial*1', 'conscience:+1']),
     ]),
@@ -56,8 +56,8 @@ SCENES.append(S('bellamy_1', 'bellamy', {
 }, tags=['char:bellamy', 'faction:vesper', 'arc:1', 'kind:arc', 'trigger:talk']))
 
 SCENES.append(S('bellamy_2', 'bellamy', {
-    'start': N(t("Dear patron, a catastrophe of logistics. Forty bottles of new stock are sitting in a cart on the Cathedral road, and the carter has been eaten by something with poor manners. I will pay eighteen emeralds for those bottles to sleep in my cellar tonight.",
-                 "Caro cliente, uma catástrofe logística. Quarenta garrafas de estoque novo estão numa carroça na estrada da Catedral, e o carroceiro foi comido por alguma coisa sem modos. Pago dezoito esmeraldas para que essas garrafas durmam na minha adega hoje."), [
+    'start': N(t("Dear patron, a catastrophe of logistics. Forty bottles of new stock are sitting in a cart on the Cathedral road, and the carter has been eaten by something with poor manners. I will pay three crowns for those bottles to sleep in my cellar tonight.",
+                 "Caro cliente, uma catástrofe logística. Quarenta garrafas de estoque novo estão numa carroça na estrada da Catedral, e o carroceiro foi comido por alguma coisa sem modos. Pago três coroas para que essas garrafas durmam na minha adega hoje."), [
         O(t("I will bring them in.", "Eu trago."), 'agree'),
         O(t("Open one crate first.", "Abra uma caixa antes."), 'crate'),
         O(t("I hear your house buys moonsteel from Frostfang. Double it.", "Ouvi dizer que a sua casa compra aço-lunar de Frostfang. Dobre."), 'ulf', if_=['flag:ulf_sells_to_vesper'], show=True,
@@ -75,9 +75,9 @@ SCENES.append(S('bellamy_2', 'bellamy', {
         O(t("I will carry them, and I will ask that mother.", "Eu levo, e vou perguntar a essa mãe."), 'agree', do=['conscience:-1']),
         O(t("Then I will not be part of the arithmetic.", "Então não vou fazer parte da conta."), 'refuse', do=['conscience:-1']),
     ]),
-    'ulf': N(t("Moonsteel? From wolves? My dear patron, I have never heard of moonsteel, wolves, or double. Thirty-six emeralds, and I should like you to forget the alphabet.",
-               "Aço-lunar? De lobos? Meu caro cliente, nunca ouvi falar de aço-lunar, de lobos, nem de dobro. Trinta e seis esmeraldas, e eu agradeceria se você esquecesse o alfabeto."), [
-        O(t("Already forgetting. Point me at the cart.", "Já estou esquecendo. Mostre a carroça."), 'agree', do=['flag:bellamy_leverage', 'give:minecraft:emerald*6', 'conscience:+1'], weight='major'),
+    'ulf': N(t("Moonsteel? From wolves? My dear patron, I have never heard of moonsteel, wolves, or double. Seven crowns, and I should like you to forget the alphabet.",
+               "Aço-lunar? De lobos? Meu caro cliente, nunca ouvi falar de aço-lunar, de lobos, nem de dobro. Sete coroas, e eu agradeceria se você esquecesse o alfabeto."), [
+        O(t("Already forgetting. Point me at the cart.", "Já estou esquecendo. Mostre a carroça."), 'agree', do=['flag:bellamy_leverage', 'give:noctis:silver*100', 'conscience:+1'], weight='major'),
     ]),
     'agree': N(t("Splendid. Keep them upright and out of the light, as they bruise. And if the thing with poor manners is still on the road, do encourage it to reconsider.",
                  "Esplêndido. Mantenha-as em pé e longe da luz, que elas se magoam. E se a coisa sem modos ainda estiver na estrada, convença-a a repensar."), [
@@ -121,19 +121,19 @@ SCENES.append(S('bellamy_3', 'bellamy', {
 SCENES.append(S('bellamy_4a', 'bellamy', {
     'start': N(t("The shop is boarded, and Bellamy sits on the step in a coat with no watch chain. Behind you a boy of seven has been waiting an hour to ask why the bread stopped coming, now that his father is dying for free.",
                  "A loja está pregada com tábuas, e o Bellamy está sentado no degrau, de casaco sem corrente de relógio. Atrás de você, um menino de sete anos espera há uma hora para perguntar por que o pão parou de vir, agora que o pai dele está morrendo de graça."), [
-        O(t("The bread will come. From me.", "O pão vai vir. De mim."), 'bread', if_=['item:minecraft:emerald*16'], show=True,
-          why=t("[16 emeralds] a winter of bread is not cheap", "[16 esmeraldas] um inverno de pão não sai barato")),
+        O(t("The bread will come. From me.", "O pão vai vir. De mim."), 'bread', if_=['item:noctis:silver*300'], show=True,
+          why=t("[3 crowns] a winter of bread is not cheap", "[3 coroas] um inverno de pão não sai barato")),
         O(t("Because the price was a child.", "Porque o preço era uma criança."), 'truth'),
         O(t("Bellamy. Answer the boy.", "Bellamy. Responda ao menino."), 'answer', do=['conscience:+1']),
     ]),
-    'bread': N(t("Bellamy watches the emeralds go into the baker's hand and for once does not price anything aloud. Then he says, quietly, the Gales take rye, and the Coyle woman will not eat crust.",
-                 "Bellamy vê as esmeraldas irem para a mão do padeiro e, pela primeira vez, não diz o preço de nada em voz alta. Depois fala, baixinho: os Gale comem centeio, e a Coyle não come a casca."), [
-        O(t("Then you will deliver it.", "Então você entrega."), 'end', do=['take:minecraft:emerald*16', 'flag:bellamy_bread_paid', 'conscience:-2', 'esteem:vesper:+3'], weight='major'),
+    'bread': N(t("Bellamy watches the silver go into the baker's hand and for once does not price anything aloud. Then he says, quietly, the Gales take rye, and the Coyle woman will not eat crust.",
+                 "Bellamy vê a prata ir para a mão do padeiro e, pela primeira vez, não diz o preço de nada em voz alta. Depois fala, baixinho: os Gale comem centeio, e a Coyle não come a casca."), [
+        O(t("Then you will deliver it.", "Então você entrega."), 'end', do=['take:noctis:silver*300', 'flag:bellamy_bread_paid', 'conscience:-2', 'esteem:vesper:+3'], weight='major'),
     ]),
     'truth': N(t("The boy considers this with terrible patience. Would my father have been a good price, he asks, and nobody on the street has an answer for him.",
                  "O menino considera isso com uma paciência terrível. O meu pai teria dado um bom preço, pergunta, e ninguém na rua tem resposta para ele."), end=True),
-    'answer': N(t("It stopped, young man, because someone decided your father should keep all of himself. He takes off his coat and puts it around the boy, and says it is worth three emeralds, so do not let anyone give you less.",
-                  "Parou, meu rapaz, porque alguém decidiu que o seu pai devia ficar inteiro. Ele tira o casaco, põe no menino e diz: vale três esmeraldas, então não deixe ninguém lhe dar menos."), end=True),
+    'answer': N(t("It stopped, young man, because someone decided your father should keep all of himself. He takes off his coat and puts it around the boy, and says it is worth sixty pennies, so do not let anyone give you less.",
+                  "Parou, meu bem, porque alguém decidiu que o seu pai devia ficar inteiro. Ele tira o casaco, põe no menino e diz: vale sessenta vinténs, então não deixe ninguém lhe dar menos."), end=True),
 }, tags=['char:bellamy', 'faction:vesper', 'arc:4a', 'kind:arc', 'trigger:talk', 'needs:flag:seen_bellamy_3', 'needs:flag:bellamy_cellar_closed']))
 
 SCENES.append(S('bellamy_4b', 'bellamy', {

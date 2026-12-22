@@ -151,12 +151,7 @@ final class ArtScreen extends Screen {
       g.text(font, text, x, y, color, false);
       return;
     }
-    float scale = Math.max(.6f, width / (float) tw);
-    g.pose().pushMatrix();
-    g.pose().translate(x, y + (1 - scale) * 4);
-    g.pose().scale(scale, scale);
-    g.text(font, font.plainSubstrByWidth(text, (int) (width / scale)), 0, 0, color, false);
-    g.pose().popMatrix();
+    UiKit.shrunk(g, font, text, x, y, width, color);
   }
 
   int split() {
@@ -164,6 +159,7 @@ final class ArtScreen extends Screen {
   }
 
   public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
+    var skin = Skin.of(pact);
     hover = hoverSlot = hoverMod = hoverList = -1;
     int level = level();
     hoverNav = UiKit.nav(g, font, pact, 2, mx, my, 6, 5);
@@ -171,7 +167,7 @@ final class ArtScreen extends Screen {
     int room = width - 8 - (6 + UiKit.navWidth(font) + 6);
     String lv = TC.s("Blood Level %s", level);
     if (font.width(lv) > room) lv = TC.s("Lv %s", level);
-    if (font.width(lv) <= room) g.text(font, lv, width - 8 - font.width(lv), 9, 0xffe3ad66, false);
+    if (font.width(lv) <= room) g.text(font, lv, width - 8 - font.width(lv), 9, skin.accent(), false);
 
     int split = split(), top = 26, bottom = height - 50;
     // Left: pact arts, then the bloodline's arts, as two sections of large icons in one scroll.
@@ -182,116 +178,110 @@ final class ArtScreen extends Screen {
     var pactArts = Arts.of(pact).stream().filter(a -> a.line() < 0).toList();
     var ownArts = line() < 0 ? List.<Arts.Art>of() : Arts.of(pact, line()).stream().filter(a -> a.line() >= 0).toList();
     var taken = line() < 0 ? List.<Arts.Art>of() : foreignArts();
-    int gx = 10, gw = split - 20, cell = 38, cols = Math.max(1, gw / cell);
+    int gx = 11, gw = split - 22, cell = 38, cols = Math.max(1, gw / cell);
     int rowsA = (pactArts.size() + cols - 1) / cols, rowsB = Math.max(1, (ownArts.size() + cols - 1) / cols);
     int rowsF = (taken.size() + cols - 1) / cols, above = taken.isEmpty() ? 0 : 13 + rowsF * cell + 8;
     int content = above + 14 + rowsA * cell + 8 + 14 + rowsB * cell;
     maxScroll = Math.max(0, content - (bottom - top - 8));
     scroll = Math.clamp(scroll, 0, maxScroll);
-    UiKit.panel(g, pact, 2, 4, top, split - 8, bottom - top + 3);
+    UiKit.well(g, skin, 4, top, split - 8, bottom - top + 3);
     g.enableScissor(6, top + 3, split - 6, bottom);
     int y0 = top + 6 - scroll;
     // Foreign arts come first: there are few of them, and each one was paid for.
     if (!taken.isEmpty()) {
-      g.text(font, TC.s("Foreign arts"), gx, y0, 0xffe3ad66, false);
+      g.text(font, TC.s("Foreign arts"), gx, y0, skin.accent(), false);
       grid(g, taken, gx, y0 + 13, cols, cell, mx, my, top + 3, bottom, level);
       y0 += above;
     }
-    g.text(font, TC.s("Pact arts"), gx, y0, 0xffac91a2, false);
+    g.text(font, TC.s("Pact arts"), gx, y0, skin.muted(), false);
     grid(g, pactArts, gx, y0 + 13, cols, cell, mx, my, top + 3, bottom, level);
     int y1 = y0 + 13 + rowsA * cell + 8;
     if (line() >= 0) {
       g.text(font, TC.s("%s arts", Bloodline.LINES[line()].label()), gx, y1, 0xff000000 | Bloodline.LINES[line()].hue(), false);
       grid(g, ownArts, gx, y1 + 13, cols, cell, mx, my, top + 3, bottom, level);
-    } else g.text(font, TC.s("Swear an Oath to learn your bloodline's arts."), gx, y1, 0xff7a6a7a, false);
+    } else g.text(font, TC.s("Swear an Oath to learn your bloodline's arts."), gx, y1, skin.muted(), false);
     g.disableScissor();
-    if (maxScroll > 0) {
-      int track = bottom - top - 8, thumb = Math.max(9, track * track / (track + maxScroll)), y = top + 4 + (track - thumb) * scroll / maxScroll;
-      g.fill(split - 9, y, split - 7, y + thumb, 0xffe3ad66);
-    }
+    UiKit.scrollbar(g, skin, split - 9, top + 4, bottom - top - 5, scroll, maxScroll, bottom - top - 8);
 
     // Right: details of the hovered or selected art.
     int px = split, pw = width - 6 - split, py = top;
-    UiKit.panel(g, pact, 0, px, py, pw, bottom - py + 3);
+    UiKit.pane(g, skin, px, py, pw, bottom - py + 3);
     int show = hover >= 0 ? hover : focus;
     if (show < 0) {
       int yy = py + 14;
       for (var s : UiKit.split(font, TC.s("Choose an art to read it. Then click a slot below, or press 1 to 5, to equip it."), pw - 20)) {
-        g.text(font, s, px + 10, yy, 0xffac91a2, false);
+        g.text(font, s, px + 10, yy, skin.muted(), false);
         yy += 10;
       }
     } else {
       var a = Arts.ALL.get(show);
       boolean open = known(show);
+      UiKit.well(g, skin, px + 8, py + 8, 36, 36);
       g.pose().pushMatrix();
-      g.pose().translate(px + 9, py + 9);
+      g.pose().translate(px + 10, py + 10);
       g.pose().scale(2, 2);
       UiKit.art(g, show, 0, 0, kindColor(a.kind()));
       g.pose().popMatrix();
-      fit(g, a.label(), px + 46, py + 10, pw - 54, 0xffffe5b4);
-      fit(g, kindName(a.kind()) + " • " + TC.s(a.archetype()), px + 46, py + 22, pw - 54, kindColor(a.kind()));
-      int cy = py + 46, cx = px + 9;
+      fit(g, a.label(), px + 49, py + 14, pw - 57, skin.bright());
+      fit(g, kindName(a.kind()) + " • " + TC.s(a.archetype()), px + 49, py + 26, pw - 57, kindColor(a.kind()));
+      int cy = py + 50, cx = px + 9;
       if (foreign(a)) {
         var from = Bloodline.LINES[a.line()];
-        g.fill(px + 9, cy - 3, px + pw - 9, cy + 9, 0xff241a2a);
-        g.fill(px + 9, cy - 3, px + 11, cy + 9, 0xff000000 | from.hue());
-        fit(g, TC.s("Foreign art • %s", from.label()), px + 15, cy - 1, pw - 28, 0xffe3ad66);
-        cy += 14;
+        g.fill(px + 9, cy - 1, px + 11, cy + 9, 0xff000000 | from.hue());
+        fit(g, TC.s("Foreign art • %s", from.label()), px + 15, cy, pw - 28, skin.accent());
+        cy += 13;
       }
       String state = !open ? TC.s("Blood Web") : foreign(a) ? null : TC.s("Learned"); // the foreign bar already says it is learned
       for (String chip : new String[] {TC.s("%s energy", cost(a)), cooldown(a) + "s", state}) {
         if (chip == null) continue;
-        int w = font.width(chip) + 8;
+        int w = font.width(chip) + 9;
         if (cx + w > px + pw - 6) {
           if (cx == px + 9) break;
           cx = px + 9;
           cy += 15;
         }
-        g.fill(cx, cy, cx + w, cy + 12, 0xff241a2a);
-        g.text(font, chip, cx + 4, cy + 2, chip.equals(TC.s("Blood Web")) ? 0xffe0354f : 0xffd3c1bf, false);
-        cx += w + 3;
+        cx += UiKit.chip(g, font, skin, chip, cx, cy, chip.equals(TC.s("Blood Web")) ? Skin.BAD : skin.text()) + 3;
       }
-      int yy = cy + 18;
+      int yy = cy + 19;
       for (var s : UiKit.split(font, a.text(), pw - 18)) {
         if (yy > bottom - 10) break;
-        g.text(font, s, px + 9, yy, 0xffd3c1bf, false);
+        g.text(font, s, px + 9, yy, skin.text(), false);
         yy += 10;
       }
       var spell = a.line() < 0 ? null : Spellcraft.of(a.id());
       if (spell != null && yy < bottom - 30) {
         yy += 4;
-        g.text(font, TC.s("Modifier"), px + 9, yy, 0xffac91a2, false);
-        yy += 12;
-        for (int m = 0; m < spell.mods().length && yy + 18 <= bottom; m++) {
+        g.text(font, TC.s("Modifier"), px + 9, yy, skin.accent(), false);
+        UiKit.rule(g, skin, px + 9, yy + 10, pw - 18);
+        yy += 13;
+        for (int m = 0; m < spell.mods().length && yy + 15 <= bottom; m++) {
           var mod = spell.mods()[m];
-          boolean chosen = mod(show) == m, over = show == focus && mx >= px + 6 && mx < px + pw - 6 && my >= yy && my < yy + 18;
+          boolean chosen = mod(show) == m, over = show == focus && mx >= px + 6 && mx < px + pw - 6 && my >= yy && my < yy + 15;
           if (over) {
             hoverMod = m;
-            g.setTooltipForNextFrame(font, Component.literal(mod.text()), mx, my);
+            UiKit.tooltip(g, font, skin, mod.text(), mx, my);
           }
-          UiKit.panel(g, pact, chosen || over ? 1 : 2, px + 6, yy, pw - 12, 18);
-          g.fill(px + 11, yy + 6, px + 17, yy + 12, chosen ? 0xffe3ad66 : 0xff3a2a40);
-          fit(g, mod.label(), px + 22, yy + 5, pw - 32, chosen ? 0xffffe5b4 : 0xffd3c1bf);
-          yy += 20;
+          UiKit.row(g, skin, px + 6, yy, pw - 12, 15, chosen, over);
+          UiKit.check(g, skin, px + 11, yy + 3, chosen);
+          fit(g, mod.label(), px + 24, yy + 4, pw - 34, chosen ? skin.bright() : skin.text());
+          yy += 16;
         }
       }
       if (open && yy < bottom - 34) {
         int xp = masteryXp(show), lvl = Mastery.levelOfXp(xp);
         yy = Math.max(yy + 6, bottom - 56);
-        g.text(font, TC.s("Mastery") + "  " + TC.s(Mastery.NAMES[lvl]), px + 9, yy, 0xffe3ad66, false);
-        int bw = pw - 20, filled = lvl >= Mastery.MAX ? bw : bw * Mastery.into(xp) / Math.max(1, Mastery.span(xp));
-        g.fill(px + 9, yy + 11, px + 9 + bw, yy + 15, 0xff100a18);
-        g.fill(px + 9, yy + 11, px + 9 + filled, yy + 15, kindColor(a.kind()));
-        for (int k = 1; k < Mastery.MAX; k++) g.fill(px + 9 + bw * k / Mastery.MAX, yy + 11, px + 10 + bw * k / Mastery.MAX, yy + 15, 0xff000000);
+        g.text(font, TC.s("Mastery") + "  " + TC.s(Mastery.NAMES[lvl]), px + 9, yy, skin.accent(), false);
+        int bw = pw - 18;
+        UiKit.bar(g, skin, px + 9, yy + 11, bw, 4, lvl >= Mastery.MAX ? 1 : Mastery.into(xp) / (double) Math.max(1, Mastery.span(xp)), kindColor(a.kind()));
         String perk = a.kind() == Arts.Kind.FORM
             ? TC.s("Lasts +%s%%, never ends at the top", (int) (50 * lvl))
             : TC.s("+%s%% damage  -%s%% cost  -%s%% cooldown", 7 * lvl, 5 * lvl, 6 * lvl);
-        fit(g, perk, px + 9, yy + 18, pw - 18, 0xffac91a2);
+        fit(g, perk, px + 9, yy + 19, pw - 18, skin.muted());
       }
       if (yy > bottom - 8) {} // a long description and three modifiers fill the panel: no room for the hint
       else {
-        String hint = show != focus ? TC.s("Click to select") : !open ? TC.s("Learn it in the Blood Web (J)") : a.kind() == Arts.Kind.FORM ? TC.s("Press 1 - 5 or click the form slot") : TC.s("Press 1 - 5 to equip");
-        int ink = show == focus && !open ? 0xffe0354f : 0xff8a7a8a;
+        String hint = show != focus ? TC.s("Click to select") : !open ? TC.s("Learn it in the Blood Web") : a.kind() == Arts.Kind.FORM ? TC.s("Press %s - %s or click the form slot", NoctisClient.PICK[0].getTranslatedKeyMessage().getString(), NoctisClient.PICK[4].getTranslatedKeyMessage().getString()) : TC.s("Press %s - %s to equip", NoctisClient.PICK[0].getTranslatedKeyMessage().getString(), NoctisClient.PICK[4].getTranslatedKeyMessage().getString());
+        int ink = show == focus && !open ? Skin.BAD : skin.muted();
         // translations are longer than the English: wrap upwards from the foot of the panel while there is room, shrink otherwise
         var rows = UiKit.split(font, hint, pw - 18);
         int hy = bottom - 9 - (rows.size() - 1) * 9;
@@ -309,63 +299,53 @@ final class ArtScreen extends Screen {
       boolean over = mx >= x && mx < x + 40 && my >= sy && my < sy + 40;
       if (over) hoverSlot = i;
       var a = i == 5 ? formArt() : art(i);
-      UiKit.panel(g, pact, over ? 1 : 0, x, sy, 40, 40);
-      if (i == 5) g.fill(x - 7, sy + 4, x - 5, sy + 36, 0xff5c3a68);
+      UiKit.card(g, skin, x, sy, 40, 40, false, over);
+      if (i == 5) UiKit.rule(g, skin, x - 9, sy + 20, 6);
       g.pose().pushMatrix();
       g.pose().translate(x + 4, sy + 4);
       g.pose().scale(2, 2);
-      UiKit.art(g, a == null ? -1 : Arts.ALL.indexOf(a), 0, 0, 0xff4a3442);
+      if (a != null) UiKit.art(g, Arts.ALL.indexOf(a), 0, 0, skin.cardTop());
       g.pose().popMatrix();
-      g.fill(x + 29, sy + 28, x + 37, sy + 37, 0xff100a18);
-      g.text(font, i == 5 ? "V" : "" + (i + 1), x + 31, sy + 29, i == 5 ? 0xffa76bff : 0xffe3ad66, false);
+      UiKit.keycap(g, font, skin, i == 5 ? "V" : "" + (i + 1), x + 28, sy + 28);
       if (over) {
         String name = i == 5 ? (a == null ? TC.s("Form slot") : TC.s("Form slot") + ": " + a.label()) : a == null ? TC.s(Powers.NAMES[pact][i]) : a.label();
-        g.setTooltipForNextFrame(font, Component.literal(TC.s("%s  •  click to equip the selected art  •  right-click to restore", name)), mx, my);
+        UiKit.tooltip(g, font, skin, TC.s("%s  •  click to equip the selected art  •  right-click to restore", name), mx, my);
       }
     }
-    if (hover >= 0 && hover != focus) g.setTooltipForNextFrame(font, Component.literal(Arts.ALL.get(hover).label()), mx, my);
+    if (hover >= 0 && hover != focus) UiKit.tooltip(g, font, skin, Arts.ALL.get(hover).label(), mx, my);
   }
 
   void grid(GuiGraphicsExtractor g, List<Arts.Art> arts, int gx, int gy, int cols, int cell, int mx, int my, int clipTop, int clipBottom, int level) {
+    var skin = Skin.of(pact);
     for (int i = 0; i < arts.size(); i++) {
       var a = arts.get(i);
       int idx = Arts.index(a.id()), x = gx + (i % cols) * cell, y = gy + (i / cols) * cell;
       boolean open = known(idx), over = mx >= x && mx < x + 36 && my >= y && my < y + 36 && my >= clipTop && my < clipBottom;
       if (over) hover = idx;
-      int frame = focus == idx ? 0xffffe5b4 : over ? 0xffc0907a : open ? kindColor(a.kind()) : 0xff2a1e30;
-      g.fill(x, y, x + 36, y + 36, frame);
-      g.fill(x + 1, y + 1, x + 35, y + 35, 0xff150e1c);
+      if (focus == idx || over) UiKit.card(g, skin, x, y, 36, 36, focus == idx, over);
+      else if (open) UiKit.card(g, skin, x, y, 36, 36, false, false);
+      else UiKit.well(g, skin, x, y, 36, 36);
       g.pose().pushMatrix();
       g.pose().translate(x + 2, y + 2);
       g.pose().scale(2, 2);
       UiKit.art(g, idx, 0, 0, kindColor(a.kind()));
       g.pose().popMatrix();
       if (!open) {
-        g.fill(x + 1, y + 1, x + 35, y + 35, 0xb8100a18);
+        g.fill(x + 2, y + 2, x + 34, y + 34, Skin.alpha(skin.well(), 0xc0));
         // Locked arts are learned in the Blood Web: a padlock, never a level number.
-        g.fill(x + 14, y + 17, x + 22, y + 25, 0xff6a5468);
-        g.fill(x + 15, y + 11, x + 17, y + 17, 0xff6a5468);
-        g.fill(x + 19, y + 11, x + 21, y + 17, 0xff6a5468);
-        g.fill(x + 15, y + 10, x + 21, y + 12, 0xff6a5468);
-        g.fill(x + 17, y + 20, x + 19, y + 23, 0xff150e1c);
+        UiKit.lock(g, skin, x + 14, y + 13);
       } else {
         int lv = Mastery.levelOfXp(masteryXp(idx));
-        for (int k = 0; k < Mastery.MAX; k++) g.fill(x + 3 + k * 5, y + 31, x + 6 + k * 5, y + 33, k < lv ? 0xffe3ad66 : 0xff3a2a40);
+        if (lv > 0) UiKit.pips(g, skin, x + 2, y + 29, lv, Mastery.MAX, kindColor(a.kind()));
       }
       if (foreign(a)) {
         // A folded corner in the colour of the house it came from.
         int hue = 0xff000000 | Bloodline.LINES[a.line()].hue();
-        for (int k = 0; k < 9; k++) {
-          g.fill(x + 1, y + 1 + k, x + 10 - k, y + 2 + k, hue);
-          g.fill(x + 9 - k, y + 1 + k, x + 10 - k, y + 2 + k, 0xffffe5b4);
-        }
+        for (int k = 0; k < 7; k++) g.fill(x + 1, y + 1 + k, x + 8 - k, y + 2 + k, hue);
       }
       int slot = slotOf(idx);
-      if (slot >= 0) {
-        g.fill(x + 26, y + 25, x + 35, y + 35, 0xff100a18);
-        g.text(font, "" + (slot + 1), x + 28, y + 26, 0xffe3ad66, false);
-      }
-      if (a.line() >= 0 && mod(idx) >= 0) g.fill(x + 30, y + 3, x + 33, y + 6, 0xffe3ad66);
+      if (slot >= 0) UiKit.keycap(g, font, skin, "" + (slot + 1), x + 25, y + 24);
+      if (a.line() >= 0 && mod(idx) >= 0) g.fill(x + 30, y + 3, x + 33, y + 6, skin.accent());
     }
   }
 

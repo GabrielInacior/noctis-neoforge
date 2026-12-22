@@ -13,6 +13,10 @@
    "end": true,
    "line": "noctis.dlg.oath_gunwarden_own.bye"
   },
+  "craft": {
+   "end": true,
+   "line": "noctis.dlg.oath_gunwarden_own.craft"
+  },
   "secret": {
    "line": "noctis.dlg.oath_gunwarden_own.secret",
    "options": [
@@ -40,6 +44,15 @@
     {
      "go": "bye",
      "text": "noctis.dlg.oath_gunwarden_own.start.o3"
+    },
+    {
+     "go": "craft",
+     "if": [
+      "art:steady_aim"
+     ],
+     "show": true,
+     "text": "noctis.dlg.oath_gunwarden_own.start.o4",
+     "why": "noctis.dlg.oath_gunwarden_own.start.o4.why"
     }
    ]
   },

@@ -1224,7 +1224,7 @@ final class Raids extends SavedData {
           case 'e' -> Blocks.YELLOW_BANNER;
           default -> Blocks.GRAY_BANNER;
         };
-    l.setBlock(spot, block.defaultBlockState(), 3);
+    if (!Assaults.place(l, spot, block.defaultBlockState())) return;
     r.banner = spot.asLong();
     r.bannerSet = true;
   }
@@ -1618,7 +1618,7 @@ final class Raids extends SavedData {
         f.silver += 5 + r.loot * 3;
         b.shiftGrudge(r.player, r.name, r.faction, rancorAfterLoss(bloc), now);
         if (level != null && !abstractEnd) {
-          r.loot = loot(level, r);
+          r.loot = net.neoforged.neoforge.event.EventHooks.canEntityGrief(level, null) ? loot(level, r) : 0;
           r.captives = captive(b, level, r, now);
           if (NemesisQuirks.leads(level.getServer(), r, 2, 8)) for (int extra = 0; extra < 2; extra++) r.captives += captive(b, level, r, now);
         } else if (abstractEnd) {
@@ -1648,7 +1648,7 @@ final class Raids extends SavedData {
     for (var c : new Champion[] {r.commander, r.champion}) if (c != null && (o == Outcome.REPELLED || o == Outcome.BREACHED || o == Outcome.STALEMATE || o == Outcome.TURNED_BACK)) remember(c, o == Outcome.BREACHED);
     r.phase = Phase.DONE;
     resolved++;
-    double scale = Config.raidCooldown() * switch (o) {
+    double scale = Config.raidCooldown() / Math.max(0.25, Config.raidFrequency()) * switch (o) {
       case RECALLED, ABORTED -> .25;
       case STALEMATE -> .75;
       default -> 1.0;

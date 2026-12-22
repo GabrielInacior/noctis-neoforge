@@ -31,16 +31,19 @@ final class DenizenRenderer extends MobRenderer<Denizens.Denizen, DenizenRendere
     if (PactModel.class.getResource("/assets/noctis/rigs/" + rig + ".json") == null)
       rig = PactModel.IDS[f.clan()] + "_guard" + Math.min(2, d.role() % 3);
     state.rig = rig;
+    // a named voice of the story has a body of its own (CastLook)
+    state.own = NemesisModel.cast(CastLook.slug(d.getCustomName()));
+    if (state.own != null) state.rig = NemesisModel.ATLAS;
   }
 
   @Override
   public void submit(State state, com.mojang.blaze3d.vertex.PoseStack pose, net.minecraft.client.renderer.SubmitNodeCollector collector, net.minecraft.client.renderer.state.level.CameraRenderState camera) {
-    this.model = PactModel.CACHE.computeIfAbsent(state.rig, PactModel::load);
+    this.model = state.own != null ? state.own : PactModel.CACHE.computeIfAbsent(state.rig, PactModel::load);
     super.submit(state, pose, collector, camera);
   }
 
   @Override
   public Identifier getTextureLocation(State state) {
-    return PactModel.CACHE.computeIfAbsent(state.rig, PactModel::load).skin;
+    return state.own != null ? state.own.skin : PactModel.CACHE.computeIfAbsent(state.rig, PactModel::load).skin;
   }
 }

@@ -228,6 +228,10 @@ assert _r.returncode==0,_r.stdout+_r.stderr
 _r=subprocess.run([sys.executable,str(root/'tools/gear_check.py')],capture_output=True,text=True,encoding='utf8')
 print(_r.stdout.strip().splitlines()[-1] if _r.stdout.strip() else '')
 assert _r.returncode==0,_r.stdout+_r.stderr
+# The UI component sheets are the output of tools/ui_kit.py (docs/UI.md); needs Pillow, like the script itself.
+_r=subprocess.run([sys.executable,str(root/'tools/ui_kit.py'),'--check'],capture_output=True,text=True,encoding='utf8')
+print((_r.stdout.strip().splitlines() or [''])[-1])
+assert _r.returncode==0,_r.stdout+_r.stderr
 # Surface structures never use a vanilla beard: a rigid jigsaw under a beard leaves slabs of dirt in the air over valleys (docs/GENERATION.md).
 import subprocess
 _r=subprocess.run([sys.executable,str(root/'tools/grounding.py'),'--check'],capture_output=True,text=True)
@@ -247,3 +251,19 @@ assert _r.returncode==0,_r.stdout+_r.stderr
 _r=subprocess.run([sys.executable,str(root/'tools/story_check.py')],capture_output=True,text=True,encoding='utf8')
 print((_r.stdout.strip().splitlines() or [''])[0 if _r.returncode==0 else -1])
 assert _r.returncode==0,_r.stdout+_r.stderr
+# Every advancement the code awards by name exists (Deeds.award ignores a missing id in silence).
+_ids=set()
+for _f in (root/'src/main/java/br/noctis').glob('*.java'):
+ for _line in _f.read_text(encoding='utf8').splitlines():
+  if 'Deeds.award(' in _line:_ids.update(re.findall(r'"([a-z_0-9]+)"',_line.split('Deeds.award(',1)[1]))
+_missing=sorted(i for i in _ids if not i.endswith('_') and not (d/'advancement'/(i+'.json')).is_file())
+assert not _missing,'advancements awarded but not defined: %s'%_missing
+# The recipe book: every recipe has an unlock advancement, and they are current (tools/recipe_unlocks.py).
+_r=subprocess.run([sys.executable,str(root/'tools/recipe_unlocks.py'),'--check'],capture_output=True,text=True,encoding='utf8')
+print((_r.stdout.strip().splitlines() or [''])[-1])
+assert _r.returncode==0,_r.stdout+_r.stderr
+# The mod's money (docs/TRADE.md): the shop catalogues match tools/trade_data.py and no chest still pays in emeralds (tools/coin_loot.py).
+for _t in ('trade_data.py','coin_loot.py'):
+ _r=subprocess.run([sys.executable,str(root/'tools'/_t),'--check'],capture_output=True,text=True,encoding='utf8')
+ print((_r.stdout.strip().splitlines() or [''])[-1])
+ assert _r.returncode==0,_r.stdout+_r.stderr
