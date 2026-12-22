@@ -52,12 +52,12 @@ SCENES.append(S('ulf_1', 'ulf', {
 }, tags=A + ['arc:1', 'trigger:talk']))
 
 SCENES.append(S('ulf_2', 'ulf', {
-    'start': N(t('A sledge. Twelve barrels of salt fish to the old landing on the fjord, before light, and a man there with a lantern will take them. Six emeralds, and you never developed a curiosity about fish.',
-                 'Um trenó. Doze barris de peixe salgado até o velho embarcadouro do fiorde, antes de clarear, e lá um homem com uma lanterna fica com eles. Seis esmeraldas, e você nunca desenvolveu curiosidade por peixe.'), [
+    'start': N(t('A sledge. Twelve barrels of salt fish to the old landing on the fjord, before light, and a man there with a lantern will take them. One crown, and you never developed a curiosity about fish.',
+                 'Um trenó. Doze barris de peixe salgado até o velho embarcadouro do fiorde, antes de clarear, e lá um homem com uma lanterna fica com eles. Uma coroa, e você nunca desenvolveu curiosidade por peixe.'), [
         O(t('Done. I find fish deeply dull.', 'Feito. Acho peixe profundamente tedioso.'), 'road', do=['quest.start:escort'], weight='major'),
         lock(t('[Hunter] Fish does not need a lantern man before dawn.', '[Caçador] Peixe não precisa de um homem com lanterna antes do amanhecer.'), 'barrel', 'pact:hunter',
              t('[Hunter] you were not trained to smell a smuggling run', '[Caçador] ninguém treinou você para farejar contrabando')),
-        O(t('Make it twelve emeralds and I will be even less curious.', 'Faça doze esmeraldas e eu fico ainda menos curioso.'), 'haggle'),
+        O(t('Make it two crowns and I will be even less curious.', 'Faça duas coroas e eu fico ainda menos curioso.'), 'haggle'),
         O(t('I do not carry what I cannot name.', 'Não carrego o que não sei nomear.'), 'no', do=['esteem:-2']),
     ]),
     'haggle': N(t('Seven. Eight if you stop looking at the barrels while we speak, because you are looking at them now.',
@@ -106,9 +106,9 @@ SCENES.append(S('ulf_3', 'ulf', {
     'choice': N(t('Brenna will ask you what you know, she asks everybody who has drunk with me. So decide now what you are going to know.',
                   'Brenna vai perguntar o que você sabe, ela pergunta a todo mundo que bebeu comigo. Então decida agora o que você vai saber.'), [
         O(t('I know nothing but fish.', 'Não sei nada além de peixe.'), 'kept', do=['flag:ulf_kept', 'conscience:-1', 'esteem:+6'], weight='major'),
-        lock(t('Stop selling. I will buy the winter grain myself.', 'Pare de vender. Eu compro o grão do inverno.'), 'bought', 'item:minecraft:emerald*16',
-             t('[16 emeralds] a winter costs more than you carry', '[16 esmeraldas] um inverno custa mais do que você carrega'), do=['take:minecraft:emerald*16', 'flag:ulf_bought_out', 'conscience:-2', 'esteem:+10'], weight='major'),
-        O(t('I want a tenth.', 'Quero um décimo.'), 'cut', do=['flag:ulf_cut', 'give:minecraft:emerald*6', 'conscience:+2', 'esteem:-6'], weight='major'),
+        lock(t('Stop selling. I will buy the winter grain myself.', 'Pare de vender. Eu compro o grão do inverno.'), 'bought', 'item:noctis:silver*300',
+             t('[3 crowns] a winter costs more than you carry', '[3 coroas] um inverno custa mais do que você carrega'), do=['take:noctis:silver*300', 'flag:ulf_bought_out', 'conscience:-2', 'esteem:+10'], weight='major'),
+        O(t('I want a tenth.', 'Quero um décimo.'), 'cut', do=['flag:ulf_cut', 'give:noctis:silver*100', 'conscience:+2', 'esteem:-6'], weight='major'),
         O(t('She will hear it from me tonight.', 'Ela vai ouvir de mim esta noite.'), 'told', weight='defining',
           do=['flag:ulf_exposed', 'conscience:+1', 'rumour:frost_tally_vesper', 'esteem:+2'],
           confirm=t('Exposing Ulf ends the trade that feeds the cubs, and winter is coming. This cannot be undone.', 'Entregar Ulf acaba com o comércio que alimenta os filhotes, e o inverno está chegando. Isso não pode ser desfeito.')),

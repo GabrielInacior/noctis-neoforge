@@ -51,7 +51,7 @@
     },
     {
      "do": [
-      "give:minecraft:emerald*24",
+      "give:noctis:silver*500",
       "conscience:+1",
       "esteem:thorns:+3"
      ],

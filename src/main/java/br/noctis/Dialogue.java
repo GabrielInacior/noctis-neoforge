@@ -699,6 +699,7 @@ final class Dialogue {
 
   private static Component stack(String spec) {
     int star = spec.lastIndexOf('*');
+    if (itemId(spec).equals(Quests.MONEY)) return Coins.words(count(spec));
     var name = new ItemStack(Quests.itemOf(star < 0 ? spec : spec.substring(0, star))).getHoverName();
     int n = star < 0 ? 1 : count(spec);
     return n == 1 ? name : T.tr("%s ×%s", name, n);
@@ -769,7 +770,10 @@ final class Dialogue {
       else if (!pay) continue;
       else if (e.startsWith("esteem:")) esteem(p, d, e);
       else if (e.startsWith("take:")) Quests.take(p, itemId(e.substring(5)), count(e.substring(5)));
-      else if (e.startsWith("give:")) {
+      else if (e.equals("give:" + Quests.MONEY + "*" + count(e))) {
+        Coins.add(p, count(e));
+        notes.add(T.tr("You receive %s", Coins.words(count(e))));
+      } else if (e.startsWith("give:")) {
         var item = Quests.itemOf(itemId(e.substring(5)));
         var st = new ItemStack(item, count(e.substring(5)));
         if (!st.isEmpty()) {

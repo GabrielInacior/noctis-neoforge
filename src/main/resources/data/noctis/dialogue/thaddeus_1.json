@@ -40,13 +40,13 @@
     },
     {
      "do": [
-      "take:minecraft:emerald*16",
+      "take:noctis:silver*300",
       "give:noctis:veil_silver*5",
       "esteem:pale:+2"
      ],
      "go": "coin",
      "if": [
-      "item:minecraft:emerald*16"
+      "item:noctis:silver*300"
      ],
      "show": true,
      "text": "noctis.dlg.thaddeus_1.glass.o2",

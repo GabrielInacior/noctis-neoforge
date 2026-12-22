@@ -175,7 +175,7 @@ SCENES.append(S('crd_5', 'steward', {
     'start': n("You broke two of my collectors and fed my debtor, and I admire thoroughness. A paper is a paper. Tell me how this one ends.",
                "Você quebrou dois dos meus cobradores e alimentou minha devedora, e admiro o capricho. Papel é papel. Diga como este termina.", [
         o("In the fire.", "No fogo.", 'burn', 'flag:crd_end', 'flag:crd_burned', 'esteem:thorns:-15', 'esteem:pale:+8', 'realm:thorns:pale:-6', w='major'),
-        o("I will buy it from you.", "Eu compro de você.", 'buy', 'take:minecraft:emerald*16', 'flag:crd_end', 'flag:crd_bought', 'esteem:thorns:+6', w='major'),
+        o("I will buy it from you.", "Eu compro de você.", 'buy', 'take:noctis:silver*300', 'flag:crd_end', 'flag:crd_bought', 'esteem:thorns:+6', w='major'),
         o("Put my name where hers is.", "Ponha o meu nome no lugar do dela.", 'sign', 'flag:crd_end', 'flag:crd_stood', 'conscience:-3', 'esteem:thorns:+10', w='defining',
           confirm=("The Cradle keeps what is signed.", "O Berço guarda o que é assinado.")),
     ]),

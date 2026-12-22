@@ -1,0 +1,23 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "A resident buys only what fits their trade, pays at most about two thirds of the item's worth and more for what the house wants. Each sale of the same thing fetches less than the last; the market forgets half of it every day. Worn gear is worth less."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Buy back:** anything you sold can be had back for the same money, for a day.",
+    "**Orders:** two a day at each counter, a fixed pay for a fixed amount, better than selling and without flooding the market.",
+    "**Back room:** at night, a merchant sells a few smuggled things from Blood Level 14, dear; the house may hear of it and think less of you.",
+    "**Fence:** also at night, takes anything at all, and pays little.",
+    "**Repair:** a smith mends what you wear and carry for a price under what a new one costs."
+   ]
+  },
+  {
+   "t": "callout",
+   "kind": "tip",
+   "text": "The villagers of Minecraft keep their own emerald trades. Noctis adds none to them, and its own people take no emeralds as money."
+  }
+ ]
+}

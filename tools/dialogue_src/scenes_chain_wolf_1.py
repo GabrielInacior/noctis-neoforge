@@ -99,9 +99,9 @@ SCENES.append(S('chw_2', 'sigrun', {
                  "Fui eu. Quer dizer, não foi ninguém, quer dizer, era uma ovelha muito velha e ela olhou para mim primeiro, e além disso correu, o que acho que todo mundo concorda que é provocação."), [
         O(t("Then it was me, if anyone asks.", "Então fui eu, se alguém perguntar."), 'mine', do=['flag:chw_blamed_self', 'conscience:-1']),
         O(t("Then we go to the farmer and you tell him yourself.", "Então vamos ao fazendeiro e quem conta a ele é você."), 'face', do=['flag:chw_fenrik_faced']),
-        O(t("Twelve emeralds on his gatepost, and no story at all.", "Doze esmeraldas no mourão dele, e história nenhuma."), 'pay',
-          if_=['item:minecraft:emerald*12'], show=True, why=t("[12 emeralds] you cannot cover a sheep", "[12 esmeraldas] você não paga uma ovelha"),
-          do=['take:minecraft:emerald*12', 'flag:chw_farmer_paid']),
+        O(t("Two crowns on his gatepost, and no story at all.", "Duas coroas no mourão dele, e história nenhuma."), 'pay',
+          if_=['item:noctis:silver*200'], show=True, why=t("[2 crowns] you cannot cover a sheep", "[2 coroas] você não paga uma ovelha"),
+          do=['take:noctis:silver*200', 'flag:chw_farmer_paid']),
     ], speaker='fenrik'),
     'mine': N(t("Why would you do that? Nobody does that, I was going to blame a badger.",
                 "Por que você faria isso? Ninguém faz isso, eu ia pôr a culpa num texugo."), [
@@ -115,8 +115,8 @@ SCENES.append(S('chw_2', 'sigrun', {
     ], speaker='narrator'),
     'face_end': N(t("He has decided you are terrible and wants to be exactly like you. My condolences, there is no cure for that.",
                     "Ele decidiu que você é horrível e quer ser igualzinho a você. Meus pêsames, isso não tem cura."), end=True),
-    'pay': N(t("Tidy, and it worked. This morning he came to ask me, very interested, how many emeralds for a goat, how many for a cow and whether there is a figure for a bishop.",
-               "Arrumado, e funcionou. Hoje de manhã ele veio me perguntar, interessadíssimo, quantas esmeraldas por uma cabra, quantas por uma vaca e se existe tabela para bispo."), end=True),
+    'pay': N(t("Tidy, and it worked. This morning he came to ask me, very interested, how much silver for a goat, how many for a cow and whether there is a figure for a bishop.",
+               "Arrumado, e funcionou. Hoje de manhã ele veio me perguntar, interessadíssimo, quanta prata por uma cabra, quantas por uma vaca e se existe tabela para bispo."), end=True),
 }, tags=['kind:chain', 'faction:frostfang', 'char:sigrun', 'arc:2', 'needs:pact:werewolf', 'needs:flag:seen_chw_1']))
 
 # ------------------------------------------------------------------ 3. the moot

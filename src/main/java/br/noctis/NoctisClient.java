@@ -179,6 +179,7 @@ public class NoctisClient {
     e.register(Guide.Sync.TYPE, (msg, ctx) -> Guide.progress = msg);
     e.register(ProgressNet.State.TYPE, (msg, ctx) -> ProgressNet.state = msg);
     DialogueClient.register(e);
+    e.register(TradeNet.View.TYPE, (msg, ctx) -> ShopScreen.receive(msg));
     NemesisClient.register(e);
     MightClient.register(e);
   }

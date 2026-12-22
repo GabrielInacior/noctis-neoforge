@@ -60,11 +60,11 @@ A bloodline does not keep every secret. The scholars of a house sell **Art Scrol
 # What a lesson asks for ¦ O que uma lição pede
 The rank of an art comes from the Blood Level at which its own bloodline learns it. You also need a Blood Level ten above that level. ¦ O grau de uma arte vem do Nível de Sangue em que a própria linhagem a aprende. Você também precisa de um Nível de Sangue dez acima desse.
 T| Rank ¦ Grau | Its own level ¦ Nível de origem | Standing ¦ Prestígio | Price ¦ Preço
-R| 1 | 1 to 6 ¦ 1 a 6 | 10 | 12 emeralds ¦ 12 esmeraldas
-R| 2 | 7 to 14 ¦ 7 a 14 | 25 | 32 emeralds, 2 ichor ¦ 32 esmeraldas, 2 icores
-R| 3 | 15 to 26 ¦ 15 a 26 | 40 | 8 emerald blocks, 4 ichor ¦ 8 blocos de esmeralda, 4 icores
-R| 4 | 27 to 40 ¦ 27 a 40 | 60 | 13 emerald blocks, 8 ichor ¦ 13 blocos de esmeralda, 8 icores
-R| 5 | 41 and above ¦ 41 ou mais | 80 | 20 emerald blocks, 12 ichor ¦ 20 blocos de esmeralda, 12 icores
+R| 1 | 1 to 6 ¦ 1 a 6 | 10 | 2 Crowns 40 ¦ 2 Coroas e 40
+R| 2 | 7 to 14 ¦ 7 a 14 | 25 | 6 Crowns 40, 2 ichor ¦ 6 Coroas e 40, 2 icores
+R| 3 | 15 to 26 ¦ 15 a 26 | 40 | 14 Crowns 40, 4 ichor ¦ 14 Coroas e 40, 4 icores
+R| 4 | 27 to 40 ¦ 27 a 40 | 60 | 23 Crowns 40, 8 ichor ¦ 23 Coroas e 40, 8 icores
+R| 5 | 41 and above ¦ 41 ou mais | 80 | 36 Crowns, 12 ichor ¦ 36 Coroas, 12 icores
 # Rules ¦ Regras
 - A foreign art costs half again as much energy and its cooldown is a third longer. ¦ Uma arte de fora custa metade a mais de energia e a recarga dela é um terço maior.
 - Forms belong to their clan's blood and are never taught. ¦ Formas pertencem ao sangue do clã e nunca são ensinadas.

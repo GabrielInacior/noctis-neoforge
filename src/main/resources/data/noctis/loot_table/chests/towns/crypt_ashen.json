@@ -25,15 +25,15 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:emerald",
+          "name": "noctis:silver_crown",
           "weight": 7,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
-                "min": 5,
-                "max": 14
+                "min": 1.0,
+                "max": 3.0
               }
             }
           ]

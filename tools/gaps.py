@@ -704,80 +704,6 @@ def loot():
     # monster drops: Gravebound is code, but the blank rune and cures also drop from the Noctis fiends' chests.
 
 
-# ================================================================ villager trades
-def trade(prof, level, name, wants, gives, uses=12, xp=5, extra=None, modifiers=None, discount=.05, desc=None):
-    body = dict(wants=wants, gives=gives, max_uses=uses, xp=xp, reputation_discount=discount)
-    if extra:
-        body['additional_wants'] = extra
-    if modifiers:
-        body['given_item_modifiers'] = modifiers
-    sub = f'{prof}/{level}' if level else prof
-    put(D / 'villager_trade' / sub / (name + '.json'), body)
-    return f'noctis:{sub}/{name}'
-
-
-def stack(id, count=1):
-    s = dict(id=id if ':' in id else NO(id))
-    if count != 1:
-        s['count'] = count
-    return s
-
-
-def add_to_tag(tag, ids):
-    merge_tag(V / 'tags/villager_trade' / (tag + '.json'), ids)
-
-
-def trades():
-    reg = {}
-    def r(prof, level, tid):
-        reg.setdefault(f'{prof}/level_{level}', []).append(tid)
-    # farmer: sells the garden of the night, buys what grows in it
-    r('farmer', 2, trade('farmer', 2, 'garlic_emerald', stack('garlic', 20), stack('minecraft:emerald'), uses=16, xp=2))
-    r('farmer', 3, trade('farmer', 3, 'emerald_wolfsbane_seeds', stack('minecraft:emerald', 2), stack('wolfsbane_seeds', 3), uses=12, xp=5))
-    r('farmer', 4, trade('farmer', 4, 'nightshade_emerald', stack('nightshade', 12), stack('minecraft:emerald'), uses=16, xp=10))
-    r('farmer', 5, trade('farmer', 5, 'emerald_mandrake_seeds', stack('minecraft:emerald', 5), stack('mandrake_seeds', 2), uses=8, xp=15))
-    # cleric: cures and blank runes; a cleric will not sell an oath
-    r('cleric', 2, trade('cleric', 2, 'emerald_rosewater', stack('minecraft:emerald', 3), stack('rosewater_vial'), uses=8, xp=5))
-    r('cleric', 2, trade('cleric', 2, 'emerald_blank_rune', stack('minecraft:emerald', 4), stack('blank_rune', 2), uses=10, xp=5))
-    r('cleric', 3, trade('cleric', 3, 'emerald_antivenom', stack('minecraft:emerald', 5), stack('antivenom_vial'), uses=8, xp=10))
-    r('cleric', 3, trade('cleric', 3, 'emerald_rune_aegis', stack('minecraft:emerald', 8), stack('rune_aegis'), uses=6, xp=10))
-    r('cleric', 4, trade('cleric', 4, 'emerald_feverfew', stack('minecraft:emerald', 6), stack('feverfew_tincture'), uses=8, xp=15))
-    r('cleric', 4, trade('cleric', 4, 'emerald_rune_vitae', stack('minecraft:emerald', 12), stack('rune_vitae'), uses=4, xp=15))
-    r('cleric', 5, trade('cleric', 5, 'emerald_garlic_charm', stack('minecraft:emerald', 14), stack('garlic_charm'), uses=3, xp=30))
-    # weaponsmith: silver, and one blade for the hunters
-    r('weaponsmith', 2, trade('weaponsmith', 2, 'emerald_silver_shot', stack('minecraft:emerald', 6), stack('silver_shot', 8), uses=12, xp=5))
-    r('weaponsmith', 3, trade('weaponsmith', 3, 'silver_ingot_emerald', stack('silver_ingot', 4), stack('minecraft:emerald'), uses=16, xp=10))
-    r('weaponsmith', 5, trade('weaponsmith', 5, 'emerald_enchanted_silver_brand', stack('minecraft:emerald', 24), stack('silver_brand'), uses=2, xp=30, modifiers=[
-        dict(function='minecraft:set_enchantments', enchantments={'noctis:silver_bane': 2})]))
-    # armorer: the armour of the night takes Veil and Garlic Ward from a book at the librarian; the armorer sells a Beast Hide shirt
-    r('leatherworker', 4, trade('leatherworker', 4, 'emerald_beast_hide_jerkin', stack('minecraft:emerald', 14), stack('minecraft:leather_chestplate'), uses=3, xp=15, modifiers=[
-        dict(function='minecraft:set_enchantments', enchantments={'noctis:beast_hide': 2})]))
-    # librarian: books of the night, at the two levels where a librarian already sells rare books
-    book = dict(function='minecraft:enchant_randomly', options='#noctis:tradeable', only_compatible=False, include_additional_cost_component=True)
-    filt = dict(function='minecraft:filtered', item_filter=dict(items='minecraft:enchanted_book', predicates={'minecraft:stored_enchantments': [{}]}), on_fail=dict(function='minecraft:discard'))
-    for lvl in (3, 5):
-        r('librarian', lvl, trade('librarian', lvl, 'emerald_and_book_noctis_book', stack('minecraft:emerald', 10 if lvl == 3 else 20), stack('minecraft:enchanted_book'), uses=3, xp=10 * (lvl // 2),
-                                  extra=stack('minecraft:book'), modifiers=[book, filt], discount=.2))
-    # cartographer: a map to a dungeon of the overworld
-    maps = [dict(function='minecraft:exploration_map', decoration='minecraft:target_x', destination='noctis:on_dungeon_maps', search_radius=100, skip_existing_chunks=True),
-            dict(function='minecraft:set_name', name=dict(translate='filled_map.noctis_dungeon'), target='item_name'),
-            dict(function='minecraft:filtered', item_filter=dict(items='minecraft:filled_map', predicates={'minecraft:map_id': {}}), on_fail=dict(function='minecraft:discard'))]
-    r('cartographer', 3, trade('cartographer', 3, 'emerald_and_compass_dungeon_map', stack('minecraft:emerald', 13), stack('minecraft:map'), uses=8, xp=10, extra=stack('minecraft:compass'), modifiers=maps, discount=.2))
-    put(D / 'tags/worldgen/structure/on_dungeon_maps.json', dict(replace=False, values=[NO(i) for i in DUNGEONS[1]]))
-    lang('filled_map.noctis_dungeon', 'Night Dungeon Map', 'Mapa de Masmorra Noturna')
-    for key, ids in reg.items():
-        add_to_tag(key, ids)
-    # the wandering trader
-    w = {}
-    w['common'] = [trade('wandering_trader', 0, 'emerald_moonpetal_seeds', stack('minecraft:emerald', 4), stack('moonpetal_seeds', 2), uses=6, xp=1),
-                   trade('wandering_trader', 0, 'emerald_blank_rune', stack('minecraft:emerald', 5), stack('blank_rune'), uses=6, xp=1)]
-    w['uncommon'] = [trade('wandering_trader', 0, 'emerald_alchemist_satchel', stack('minecraft:emerald', 16), stack('alchemist_satchel'), uses=1, xp=1),
-                     trade('wandering_trader', 0, 'emerald_rune_stag', stack('minecraft:emerald', 10), stack('rune_stag'), uses=2, xp=1),
-                     trade('wandering_trader', 0, 'emerald_rune_feather', stack('minecraft:emerald', 10), stack('rune_feather'), uses=2, xp=1)]
-    for k, ids in w.items():
-        add_to_tag('wandering_trader/' + k, ids)
-
-
 # ================================================================ advancements
 def adv(id, parent, icon, title, desc, pt_title, pt_desc, frame='task', criteria=None, hidden=False):
     crit = criteria or dict(done=dict(trigger='minecraft:impossible'))
@@ -865,7 +791,6 @@ def main():
     enchantments()
     tags()
     loot()
-    trades()
     advancements()
     write_lang()
     print('gaps ok:', len(ACC), 'accessories,', len(RUNES) - 15, 'new runes,', len(SCHOOL), 'enchantments')

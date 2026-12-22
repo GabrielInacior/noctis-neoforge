@@ -37,7 +37,7 @@
     },
     {
      "do": [
-      "give:minecraft:emerald*24",
+      "give:noctis:silver*500",
       "rumour:player_feared",
       "conscience:+2"
      ],

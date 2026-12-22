@@ -151,7 +151,7 @@ SCENES.append(S('gideon_4b', 'gideon', {
     'start': n("They come to the chair less, and when they do they speak about their knees, their crops, a cousin's temper. Nobody has confessed to anything worse than gluttony since the spring. Go on, tell me what you have done to my trade.",
                "Vêm menos à cadeira e, quando vêm, falam do joelho, da colheita, do gênio de um primo. Desde a primavera ninguém confessa nada pior do que gula. Vamos, prossiga, me conte o que você fez com o meu ofício.", [
         o("[You sold it] I was paid fairly.", "[Você vendeu] Me pagaram bem.", 'sold', if_=['flag:gideon_sold'], do=['conscience:+1', 'quest.start:funeral', 'rumour:player_cruel'], weight='major', why=("[The book] the Inquisition never had it from you", "[O livro] a Inquisição não o recebeu de você")),
-        o("[You hold it] Some of them have begun doing me favours.", "[Você guarda] Alguns começaram a me fazer favores.", 'favours', if_=['flag:gideon_player_holds'], do=['give:minecraft:emerald*24', 'rumour:player_feared', 'conscience:+2'], weight='major'),
+        o("[You hold it] Some of them have begun doing me favours.", "[Você guarda] Alguns começaram a me fazer favores.", 'favours', if_=['flag:gideon_player_holds'], do=['give:noctis:silver*500', 'rumour:player_feared', 'conscience:+2'], weight='major'),
         o("It can still be put right. Help me find them.", "Ainda dá para consertar. Me ajude a achá-los.", 'right', do=['quest.start:amends', 'conscience:-1'], weight='major'),
         o("Good day, Brother.", "Bom dia, irmão.", 'day'),
     ]),
@@ -170,7 +170,7 @@ T2 = ['char:gideon', 'faction:penitent', 'kind:arc', 'needs:level>=55']
 SCENES.append(S('gideon_confession', 'gideon', {
     'start': n("The chair again. I will not ask whether you have sinned, it wastes an evening, I will ask only whose mouth you think about. Go on.",
                "A cadeira de novo. Não vou perguntar se você pecou, isso desperdiça a noite; vou perguntar só em que boca você pensa. Prossiga.", [
-        o("A witness. I made sure they would not speak.", "Uma testemunha. Fiz com que não falasse.", 'murder', if_=['flag:murdered_witness'], do=['take:minecraft:emerald*6', 'conscience:-1', 'quest.start:funeral'], weight='major'),
+        o("A witness. I made sure they would not speak.", "Uma testemunha. Fiz com que não falasse.", 'murder', if_=['flag:murdered_witness'], do=['take:noctis:silver*100', 'conscience:-1', 'quest.start:funeral'], weight='major'),
         o("A witness. I lied to them and they thanked me.", "Uma testemunha. Menti para ela e ela me agradeceu.", 'lie', if_=['flag:lied_witness'], do=['conscience:-1', 'esteem:penitent:+3']),
         o("A witness. I told them everything.", "Uma testemunha. Contei tudo.", 'truth', if_=['flag:told_truth'], do=['esteem:penitent:+5']),
         o("Another mouth.", "Outra boca.", 'more'),
@@ -187,8 +187,8 @@ SCENES.append(S('gideon_confession', 'gideon', {
         o("The one who gave me bread, under a roof where I broke the peace.", "A de quem me deu pão, num teto onde quebrei a paz.", 'guest', if_=['flag:broke_guest'], do=['take:minecraft:bread*3', 'conscience:-1'], why=("[Guest-right] you have broken no host's peace", "[Lei do hóspede] você não quebrou a paz de anfitrião nenhum")),
         o("None that I will say aloud.", "Nenhuma que eu diga em voz alta.", 'none'),
     ]),
-    'murder': n("Then six emeralds to whoever buys their bread now, left on the step, without a note. You will want to leave a note; the penance is that you do not get to.",
-                "Então seis esmeraldas para quem compra o pão daquela casa agora, deixadas na soleira, sem bilhete. Você vai querer deixar um bilhete; a penitência é não poder."),
+    'murder': n("Then a crown to whoever buys their bread now, left on the step, without a note. You will want to leave a note; the penance is that you do not get to.",
+                "Então uma coroa para quem compra o pão daquela casa agora, deixada na soleira, sem bilhete. Você vai querer deixar um bilhete; a penitência é não poder."),
     'lie': n("And the thanks is the part that will not go down. For a month, each time somebody thanks you, ask them what for, and listen to the whole answer.",
              "E o agradecimento é a parte que não desce. Por um mês, toda vez que alguém lhe agradecer, pergunte por quê, e escute a resposta até o fim."),
     'truth': n("Why, then, have you brought it here? Ah. Because it did them no good; I am sorry, there is no absolution for having been right.",

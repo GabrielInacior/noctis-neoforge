@@ -1,5 +1,15 @@
 # Changelog
 
+## Commerce: silver, counters and a living price (22/12/2026, branch wt/trade)
+
+Design, numbers and the exploit argument: [docs/TRADE.md](docs/TRADE.md). Status: implemented and GameTest; screen captured in the preview client (`docs/gallery/trade-*.png`); **no person has played it**.
+
+- **Money:** Silver Penny, Crown (100) and Regal (100 crowns) with a wallet; coins picked up are paid in. No resident, contract, chest, duel, bribe or story scene pays or asks emeralds any more.
+- **Counters:** the vanilla trading screen of the residents is replaced by the mod's own: buy, sell, buy back, orders, repair (smith), back room and fence (merchant at night), with a basket, price reasons, a week's price chart, comparison with what is worn and sealed goods that say how to open them.
+- **Catalogues:** 9 factions x 5 roles from data (`tools/trade_data.py`), with limited stock, restock, demand, saturation, and prices that follow war, tolls, shortages, attacks on towns, standing and past choices.
+- **Vanilla villagers** are vanilla again: the mod's added villager trades are gone (including the enchanted books and the dungeon map).
+- **Network:** registrar `21`.
+
 ## Attacks on towns: rare, caused, announced, with consequences (22/12/2026, branch wt/raids)
 
 Design and numbers: [docs/FACTION_AI.md](docs/FACTION_AI.md) section 15. Status: implemented, GameTest and a headless year on three seeds, and observed in the preview client (`docs/gallery/raids-*.png`, flat world with stand-in houses, sacked outcome); **not yet played by a person**.

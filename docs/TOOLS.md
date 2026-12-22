@@ -1282,3 +1282,11 @@ Design in [GEAR.md](GEAR.md) section 3.1. `python tools/tex_armor_gear.py` write
 ## Story third round
 
 `tools/echo_data.py` (remarks and regard of past choices) is compiled by `story_build.py`. After editing Java strings of `Guidance`, `Prologue` or `Trials`: `python tools/i18n.py`, then `python tools/i18n_story3_pt.py`. Capture of the first night: `-PnoctisPreview -PnoctisShowcase=prologue` (`PrologueShowcase.java`, never in the JAR).
+
+## Commerce
+
+- `python tools/trade_data.py` writes `data/noctis/trade/trade.json` (values and catalogues; `--check` is in `check.py`).
+- `python tools/coin_loot.py` turns emerald entries of chest loot into silver: **run it after any loot generator** (`check.py` fails if one is left).
+- `python tools/coin_art.py` draws the three coins (`--sheet` for review).
+- After editing shop texts: `python tools/i18n.py`, then `python tools/i18n_trade_pt.py`.
+- Captures: `./gradlew runClient -PnoctisPreview -PnoctisShowcase=trade`.

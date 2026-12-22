@@ -30,7 +30,7 @@
     },
     {
      "do": [
-      "take:minecraft:emerald*16",
+      "take:noctis:silver*300",
       "flag:crd_end",
       "flag:crd_bought",
       "esteem:thorns:+6"

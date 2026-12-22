@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Obtainability graph of Noctis (no game needed, deterministic).
 
-Reads the shipped data (recipes, loot tables, loot modifiers, villager trades, worldgen, structure
+Reads the shipped data (recipes, loot tables, loot modifiers, shop catalogues, worldgen, structure
 templates) and the Java sources (drop tables, rites, station recipes, boss drops, trades) and runs a
 fixpoint from an empty survival start. For every item it keeps the cheapest derivation as
 (stage, gates): the stage is where in the road the item first becomes reachable, the gates are the
@@ -705,76 +705,29 @@ def ware_level(item):
     return max(WEAR['ware'].get(key, 1), wear_level(key))
 
 
-# ---- Java facts: trades, contracts, estate
+# ---- shops (data/noctis/trade/trade.json), contracts, estate
 def trade_sources():
-    fact('Denizens.java', 'case 0 -> { // merchant')
-    fact('Denizens.java', '"primordial_core", 1, c == 1 ? "last_night"')
-    sets = ['vesper', 'strigoi', 'lilin', 'draugr', 'frost', 'moonhowl', 'bloodmaw', 'thornhide', 'dawn', 'gunwarden', 'arcanum', 'nightblade']
-    minerals = {1: 'bloodstone', 2: 'moonsteel', 3: 'sunstone'}
-    gems = {1: 'royal_garnet', 2: 'veil_silver', 3: 'cinder_opal'}
-    # tiers: 1 standing 0, 2 standing 25, 3 standing 50, 4 standing 75; standing comes from contracts and Rites of Accord.
-    # TRADE_STAGE reflects the level gate the trades carry after the progression fix (TRADE_LEVEL in Denizens.java).
-    def tr(tier, buy, sells, c, label):
-        lvl = max([ware_level(x) for x in sells] + [0])
-        stg = max(2, stage_of_level(lvl))
-        gates = ['Faction trade tier %d (standing %d)' % (tier, (0, 0, 25, 50, 75)[tier])]
-        if lvl:
-            gates.append('Blood Level %d' % lvl)
-        add('trade', ['noctis:' + s if ':' not in s else s for s in sells], [[nid(b)] for b in buy], stg, gates, label)
-
-    for c in (1, 2, 3):
-        mineral, gem = minerals[c], gems[c]
-        # the faction gem of Denizens.FACTIONS: gem differs per faction (garnet for vesper, ...)
-        tr(1, ['minecraft:emerald'], ['blood_vial'], c, 'merchant')
-        tr(1, [mineral], ['minecraft:emerald'], c, 'merchant')
-        tr(1, ['minecraft:emerald'], ['nightshade_seeds' if c == 1 else 'wolfsbane_seeds' if c == 2 else 'garlic'], c, 'merchant')
-        tr(2, ['minecraft:emerald'], ['ichor'], c, 'merchant')
-        tr(2, ['minecraft:emerald'], [gem], c, 'merchant (faction gem)')
-        tr(3, ['minecraft:emerald'], ['gehenite_ingot'], c, 'merchant')
-        tr(4, ['minecraft:emerald', 'noctis:eclipse_shard'], ['primordial_core'], c, 'merchant')
-        base = (c - 1) * 4
-        for s in range(base, base + 4):
-            nm = sets[s]
-            tr(1, ['minecraft:emerald', mineral], ['initiate_%s_blade' % nm], c, 'smith')
-            tr(2, ['minecraft:emerald', mineral], ['%s_chestplate' % nm], c, 'smith')
-        tr(1, ['minecraft:emerald'], ['silver_shot' if c == 3 else 'blank_rune'], c, 'smith')
-        tr(2, ['minecraft:emerald'], ['sanguine_scythe' if c == 1 else 'bone_recurve' if c == 2 else 'pepperbox_revolver'], c, 'smith')
-        tr(3, ['minecraft:emerald', 'noctis:gehenite_ingot'], ['gehenite_reaper' if c == 1 else 'gehenite_warbow' if c == 2 else 'ember_pistol'], c, 'smith')
-        tr(4, ['minecraft:emerald', 'noctis:primordial_core'], ['last_night' if c == 1 else 'starfall_bow' if c == 2 else 'eclipse_handcannon'], c, 'smith')
-        # alchemist
-        mine = (['vintage_noble', 'vintage_eclipse', 'vintage_mist', 'sigil_mist'] if c == 1 else
-                ['beast_draught', 'moon_draught', 'barkskin_salve', 'rootstone'] if c == 2 else
-                ['mender_decoction', 'vampire_oil', 'beast_oil', 'silver_dust_bomb'])
-        tr(1, ['minecraft:emerald'], ['moonpetal_seeds'], c, 'alchemist')
-        tr(1, ['minecraft:emerald'], ['mandrake_seeds'], c, 'alchemist')
-        for i, it in enumerate(mine):
-            tr(1 + i, ['minecraft:emerald'], [it], c, 'alchemist')
-        # scholar
-        tr(1, ['minecraft:emerald', 'minecraft:book'], ['codex_' + ('vesper' if c == 1 else 'frost' if c == 2 else 'dawn')], c, 'scholar')
-        tr(1, ['minecraft:emerald'], ['blank_rune'], c, 'scholar')
-        lines = {1: ['vesper', 'strigoi', 'lilin', 'draugr'], 2: ['frost', 'moonhowl', 'bloodmaw', 'thornhide', 'bjorn'], 3: ['dawn', 'gunwarden', 'arcanum', 'nightblade']}[c]
-        for ln in lines:
-            tr(2, ['minecraft:emerald'], ['oath_' + ln], c, 'scholar')
-        for i, rn in enumerate(['vitae', 'fang', 'aegis', 'gale', 'leech', 'ember', 'rime', 'thorn', 'umbra', 'haste', 'ward', 'fortune']):
-            if i % 3 == 0:
-                tr(2 + i // 4, ['minecraft:emerald', 'noctis:blank_rune'], ['rune_' + rn], c, 'scholar')
-        tr(4, ['minecraft:emerald', 'noctis:ichor'], ['rune_' + ('sanguis', 'lupus', 'sol')[c - 1]], c, 'scholar')
-        # noble
-        tr(2, ['minecraft:emerald'], [('vesper_heart', 'fang_crown', 'dawn_sigil')[c - 1]], c, 'noble')
-        tr(3, ['minecraft:emerald'], ['elder_heart'], c, 'noble')
-        for s in range(base, base + 4):
-            tr(4, ['minecraft:emerald', 'noctis:eclipse_shard'], ['eternal_%s_blade' % sets[s]], c, 'noble')
-    # Bjornheim extras
-    for c in (2,):
-        tr(1, ['minecraft:honeycomb'], ['minecraft:emerald'], c, 'bjorn merchant')
-        tr(1, ['minecraft:emerald'], ['minecraft:honey_bottle'], c, 'bjorn merchant')
-        tr(2, ['minecraft:emerald'], ['beast_pelt'], c, 'bjorn merchant')
-        tr(2, ['minecraft:emerald', 'moonsteel'], ['bjorn_chestplate'], c, 'bjorn smith')
-        tr(3, ['minecraft:emerald', 'noctis:gehenite_ingot'], ['exalted_bjorn_blade'], c, 'bjorn smith')
-        tr(4, ['minecraft:emerald', 'noctis:eclipse_shard'], ['eternal_bjorn_blade'], c, 'bjorn smith')
-        tr(2, ['minecraft:emerald', 'noctis:blank_rune'], ['rune_aegis', 'rune_ward'], c, 'bjorn scholar')
+    fact('Market.java', 'boolean willing')
+    coins = ['noctis:silver_penny', 'noctis:silver_crown', 'noctis:silver_regal']
+    shops = load(DATA + '/trade/trade.json')['shops']
+    for key, shop in sorted(shops.items()):
+        for w in shop['wares']:
+            item = w['item'] if ':' in w['item'] else 'noctis:' + w['item']
+            lvl = max(ware_level(item), w.get('level', 1))
+            tier = w.get('tier', 1)
+            gates = ['Faction trade tier %d (standing %d)' % (tier, (0, 0, 25, 50, 75)[tier])]
+            if lvl > 1:
+                gates.append('Blood Level %d' % lvl)
+            buy = ['noctis:silver_penny']
+            if w.get('cost'):
+                c = w['cost']
+                buy.append(c if ':' in c else 'noctis:' + c)
+            add('trade', [item], [[x] for x in buy], max(2, stage_of_level(lvl if lvl > 1 else 0)), gates, 'shop ' + key)
+    # money: contracts, the bounty board and selling to any counter
+    for coin in coins:
+        add('contract', [coin], [], 2, ['Faction contract'], 'contract reward')
     # contract rewards (Denizens.contract): rank >= 3 may add gehenite ingot, rank 4 an eclipse shard
-    add('contract', ['minecraft:emerald', 'noctis:blank_rune'], [], 2, ['Faction contract'], 'contract reward')
+    add('contract', ['noctis:blank_rune'], [], 2, ['Faction contract'], 'contract reward')
     add('contract', ['noctis:gehenite_ingot'], [], 3, ['Faction contract (rank 3 noble)'], 'contract reward')
     add('contract', ['noctis:eclipse_shard'], [], 4, ['Faction contract (rank 4 noble)'], 'contract reward')
     # Estate
@@ -782,7 +735,7 @@ def trade_sources():
     add('station', ['noctis:blood_vial'], [['minecraft:glass_bottle'], ['noctis:blood_basin']], 1, [], 'Blood Basin fills from deaths nearby')
     add('station', ['noctis:ichor'], [['noctis:blood_vial'], ['noctis:blood_press'], ['minecraft:redstone']], 1, [], 'Blood Press (redstone) / Blood Basin pulse')
     add('farm', ['noctis:bloodrose_petal', 'noctis:bloodrose_seeds'], [['noctis:bloodrose_seeds']], 2, [], 'bloodrose crop')
-    add('quest', ['noctis:ichor', 'minecraft:emerald', 'noctis:blank_rune'], [['noctis:bounty_board']], 2, ['Hunter bounty board'], 'hunter bounty (Estate)')
+    add('quest', ['noctis:ichor', 'noctis:silver_penny', 'noctis:blank_rune'], [['noctis:bounty_board']], 2, ['Hunter bounty board'], 'hunter bounty (Estate)')
     add('farm', ['noctis:garlic', 'noctis:wolfsbane', 'noctis:nightshade', 'noctis:mandrake', 'noctis:moonpetal'],
         [['noctis:garlic', 'noctis:wolfsbane_seeds', 'noctis:nightshade_seeds', 'noctis:mandrake_seeds', 'noctis:moonpetal_seeds']], 1, [], 'alchemy crops (any seed grows its crop)')
     # plant each seed individually (each crop returns its own seed)
@@ -792,13 +745,6 @@ def trade_sources():
     add('fluid', ['noctis:blood_bucket'], [['minecraft:bucket']], 5, ['Gehena blood lakes'], 'bucket on a blood lake')
     add('fluid', ['noctis:hellfire_bucket'], [['minecraft:bucket']], 5, ['Gehena hellfire'], 'bucket on hellfire')
     # Gehena kings: Dynasty items and the Eternal Crown come from recipes. Hall furniture is placed by the hall builder.
-    # villager trades (data/noctis/villager_trade/**)
-    for f in glob.glob(DATA + '/villager_trade/**/*.json', recursive=True):
-        d = load(f)
-        give = d['gives']['id']
-        wants = [d['wants']['id']] + ([d['additional_wants']['id']] if 'additional_wants' in d else [])
-        rel = os.path.relpath(f, DATA + '/villager_trade').replace('\\', '/')
-        add('villager', [give], [[w] for w in wants], 1, [], 'villager trade ' + rel)
 
 
 def strip_sources():

@@ -32,8 +32,8 @@ SCENES.append(S('thaddeus_1', 'thaddeus', {
     'glass': N(t("He breathes on a pane and writes with one finger: ONE YEAR, NOT OF YOUR LIFE BUT OF YOUR MEMORY, A DULL ONE WILL DO. The letters are gone before you have finished reading.",
                  "Ele bafeja um vidro e escreve com o dedo: UM ANO, NÃO DA SUA VIDA MAS DA SUA MEMÓRIA, SERVE UM SEM GRAÇA. As letras somem antes de você terminar de ler."), [
         O(t("Take the year I was nine.", "Leve o ano em que eu tinha nove."), 'paid', do=['flag:thaddeus_owed_year', 'give:noctis:veil_silver*5', 'conscience:+1'], weight='major'),
-        O(t("I will pay in emeralds, like a fool.", "Vou pagar em esmeraldas, como um tolo."), 'coin', if_=['item:minecraft:emerald*16'], show=True,
-          why=t("[Emeralds] you need sixteen", "[Esmeraldas] são precisas dezesseis"), do=['take:minecraft:emerald*16', 'give:noctis:veil_silver*5', 'esteem:pale:+2']),
+        O(t("I will pay in silver, like a fool.", "Vou pagar em prata, como um tolo."), 'coin', if_=['item:noctis:silver*300'], show=True,
+          why=t("[Silver] you need three crowns", "[Prata] são precisas três coroas"), do=['take:noctis:silver*300', 'give:noctis:veil_silver*5', 'esteem:pale:+2']),
         O(t("I am keeping all my years.", "Vou ficar com todos os meus anos."), 'kept'),
     ], speaker='narrator'),
     'arcanum': N(t("You read it off the air. How rude, and how cheap for you; I cannot charge a man for what he already knows. Take one piece, and never do that in front of a customer.",

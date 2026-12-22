@@ -51,13 +51,13 @@
     },
     {
      "do": [
-      "take:minecraft:emerald*10",
+      "take:noctis:silver*200",
       "flag:masq_witness_silenced",
       "flag:witness_market_silenced"
      ],
      "go": "bought",
      "if": [
-      "item:minecraft:emerald*10"
+      "item:noctis:silver*200"
      ],
      "show": true,
      "text": "noctis.dlg.witness_market_1.start.o2",
