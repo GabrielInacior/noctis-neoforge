@@ -22,97 +22,40 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "The Powder Store Count",
+         "title": "The Shelf Keeper's Book",
          "author": "",
          "generation": 1,
          "pages": [
           {
-           "translate": "noctis.misc.gallows_fort.vol.powder.1"
+           "translate": "noctis.misc.gallows_fort.vol.shelf.1"
           },
           {
-           "translate": "noctis.misc.gallows_fort.vol.powder.2"
+           "translate": "noctis.misc.gallows_fort.vol.shelf.2"
           },
           {
-           "translate": "noctis.misc.gallows_fort.vol.powder.3"
+           "translate": "noctis.misc.gallows_fort.vol.shelf.3"
           },
           {
-           "translate": "noctis.misc.gallows_fort.vol.powder.4"
+           "translate": "noctis.misc.gallows_fort.vol.shelf.4"
           },
           {
-           "translate": "noctis.misc.gallows_fort.vol.powder.5"
+           "translate": "noctis.misc.gallows_fort.vol.shelf.5"
           },
           {
-           "translate": "noctis.misc.gallows_fort.vol.powder.6"
+           "translate": "noctis.misc.gallows_fort.vol.shelf.6"
           },
           {
-           "translate": "noctis.misc.gallows_fort.vol.powder.7"
-          },
-          {
-           "translate": "noctis.misc.gallows_fort.vol.powder.8"
+           "translate": "noctis.misc.gallows_fort.vol.shelf.7"
           }
          ]
         },
         "minecraft:custom_name": {
-         "translate": "noctis.misc.gallows_fort.vol.powder.title",
+         "translate": "noctis.misc.gallows_fort.vol.shelf.title",
          "italic": false
         },
         "minecraft:lore": [
          {
-          "translate": "noctis.misc.gallows_fort.vol.powder.by",
-          "italic": false,
-          "color": "gray"
-         }
-        ]
-       }
-      }
-     ]
-    },
-    {
-     "type": "minecraft:item",
-     "name": "minecraft:written_book",
-     "weight": 1,
-     "functions": [
-      {
-       "function": "minecraft:set_components",
-       "components": {
-        "minecraft:written_book_content": {
-         "title": "The Order Asks Twice",
-         "author": "",
-         "generation": 1,
-         "pages": [
-          {
-           "translate": "noctis.misc.gallows_fort.vol.twice.1"
-          },
-          {
-           "translate": "noctis.misc.gallows_fort.vol.twice.2"
-          },
-          {
-           "translate": "noctis.misc.gallows_fort.vol.twice.3"
-          },
-          {
-           "translate": "noctis.misc.gallows_fort.vol.twice.4"
-          },
-          {
-           "translate": "noctis.misc.gallows_fort.vol.twice.5"
-          },
-          {
-           "translate": "noctis.misc.gallows_fort.vol.twice.6"
-          },
-          {
-           "translate": "noctis.misc.gallows_fort.vol.twice.7"
-          },
-          {
-           "translate": "noctis.misc.gallows_fort.vol.twice.8"
-          }
-         ]
-        },
-        "minecraft:custom_name": {
-         "translate": "noctis.misc.gallows_fort.vol.twice.title",
-         "italic": false
-        },
-        "minecraft:lore": [
-         {
-          "translate": "noctis.misc.gallows_fort.vol.twice.by",
+          "translate": "noctis.misc.gallows_fort.vol.shelf.by",
           "italic": false,
           "color": "gray"
          }
@@ -181,40 +124,97 @@
        "function": "minecraft:set_components",
        "components": {
         "minecraft:written_book_content": {
-         "title": "The Bunk Book",
+         "title": "Tally of the Holding Cells",
          "author": "",
          "generation": 1,
          "pages": [
           {
-           "translate": "noctis.misc.gallows_fort.vol.barracks.1"
+           "translate": "noctis.misc.gallows_fort.vol.cells.1"
           },
           {
-           "translate": "noctis.misc.gallows_fort.vol.barracks.2"
+           "translate": "noctis.misc.gallows_fort.vol.cells.2"
           },
           {
-           "translate": "noctis.misc.gallows_fort.vol.barracks.3"
+           "translate": "noctis.misc.gallows_fort.vol.cells.3"
           },
           {
-           "translate": "noctis.misc.gallows_fort.vol.barracks.4"
+           "translate": "noctis.misc.gallows_fort.vol.cells.4"
           },
           {
-           "translate": "noctis.misc.gallows_fort.vol.barracks.5"
+           "translate": "noctis.misc.gallows_fort.vol.cells.5"
           },
           {
-           "translate": "noctis.misc.gallows_fort.vol.barracks.6"
+           "translate": "noctis.misc.gallows_fort.vol.cells.6"
           },
           {
-           "translate": "noctis.misc.gallows_fort.vol.barracks.7"
+           "translate": "noctis.misc.gallows_fort.vol.cells.7"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.cells.8"
           }
          ]
         },
         "minecraft:custom_name": {
-         "translate": "noctis.misc.gallows_fort.vol.barracks.title",
+         "translate": "noctis.misc.gallows_fort.vol.cells.title",
          "italic": false
         },
         "minecraft:lore": [
          {
-          "translate": "noctis.misc.gallows_fort.vol.barracks.by",
+          "translate": "noctis.misc.gallows_fort.vol.cells.by",
+          "italic": false,
+          "color": "gray"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:written_book",
+     "weight": 1,
+     "functions": [
+      {
+       "function": "minecraft:set_components",
+       "components": {
+        "minecraft:written_book_content": {
+         "title": "The Order Asks Twice",
+         "author": "",
+         "generation": 1,
+         "pages": [
+          {
+           "translate": "noctis.misc.gallows_fort.vol.twice.1"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.twice.2"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.twice.3"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.twice.4"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.twice.5"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.twice.6"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.twice.7"
+          },
+          {
+           "translate": "noctis.misc.gallows_fort.vol.twice.8"
+          }
+         ]
+        },
+        "minecraft:custom_name": {
+         "translate": "noctis.misc.gallows_fort.vol.twice.title",
+         "italic": false
+        },
+        "minecraft:lore": [
+         {
+          "translate": "noctis.misc.gallows_fort.vol.twice.by",
           "italic": false,
           "color": "gray"
          }

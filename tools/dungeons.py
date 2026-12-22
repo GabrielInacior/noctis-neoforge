@@ -1338,8 +1338,29 @@ def mausoleum(t, x1, z1, x2, z2, y, th, wall='polished_deepslate', trim='deepsla
     return top
 
 
-def exit_hut(t, cx, cz, y, th, r=3):
-    """A small ruined chapel over the top of an exit shaft."""
+def shaft_landing(t, cx, cz, y, th, r=3, door='south'):
+    """The way off the top of a spiral shaft (phase 12). `spiral_shaft` fills the inner block of the shaft up to its top row `y` and leaves a one-wide ring of air round it for the
+    stair, so the last step ends beside a trench: the ring cells that carry no stair are left open and the floor of the room round the shaft stops at the ring's wall. Here the
+    ring cells with no stair in the four rows `y - 3 .. y` get a floor block at `y`, and the wall of the shaft on the side `door` is cut (three wide, three high) so a person walks
+    from the floor of the room on to the ring, across it and on to the top of the core, and up or down the stair."""
+    dx, dz = DIRS[door]
+    for x in range(cx - r, cx + r + 1):
+        for z in range(cz - r, cz + r + 1):
+            if max(abs(x - cx), abs(z - cz)) != r:
+                continue
+            if any('stairs' in (t.at(x, yy, z) or '') for yy in range(y - 3, y + 1)):
+                continue
+            t.put(x, y, z, th['trim'])
+    wx, wz = cx + dx * (r + 1), cz + dz * (r + 1)
+    for o in (-1, 0, 1):
+        X, Z = wx + (-dz) * o, wz + dx * o
+        t.put(X, y, Z, th['trim'])
+        for yy in range(y + 1, y + 4):
+            t.put(X, yy, Z, 'air')
+
+
+def exit_hut(t, cx, cz, y, th, r=3, landing=False):
+    """A small ruined chapel over the top of an exit shaft. `landing` (phase 12) opens the way from the door to the top of the stair (see `shaft_landing`)."""
     x1, z1, x2, z2 = cx - r - 2, cz - r - 2, cx + r + 2, cz + r + 2
     for x in range(x1, x2 + 1):
         for z in range(z1, z2 + 1):
@@ -1357,6 +1378,8 @@ def exit_hut(t, cx, cz, y, th, r=3):
         for yy in range(y + 1, y + 8):
             t.put(x, yy, z, th['pillar'])
     t.put(cx, y + 1, z2 + 1, th['fire'])
+    if landing:
+        shaft_landing(t, cx, cz, y, th, r, 'south')
 
 
 # ================================================================ OVERWORLD
@@ -2049,11 +2072,12 @@ def scatter_floor(t, box, y, items, n_):
 
 
 # ================================================================ more overworld
-def grade_road(t, pts, h0, h1, mix_, wall='polished_blackstone_brick_wall', stair='polished_blackstone_brick', head=4):
+def grade_road(t, pts, h0, h1, mix_, wall='polished_blackstone_brick_wall', stair='polished_blackstone_brick', head=4, half=1):
     """A road a person can climb on foot: three blocks wide along the polyline `pts` (from the gate at the top, down to the ground), its surface falling from layer `h0` to
     layer `h1` by one block at a time, never faster. Where the crag is higher the road is cut through it, where it is lower the road stands on a causeway of rock with a low wall
     on the open side, and every rise is a stair laid on the lower tread (half a block, then half a block more) so nobody has to jump. (The first road of the crimson castle was
-    painted on the crag, whose flank falls two blocks per block, so the gate could not be reached from the ground.)"""
+    painted on the crag, whose flank falls two blocks per block, so the gate could not be reached from the ground.) `half` is the half width of the brush: 1 is three blocks wide,
+    2 five (the gallows fort gate)."""
     samples = []
     for (ax, az), (bx, bz) in zip(pts, pts[1:]):
         L = max(abs(bx - ax), abs(bz - az))
@@ -2065,8 +2089,8 @@ def grade_road(t, pts, h0, h1, mix_, wall='polished_blackstone_brick_wall', stai
     n_ = len(samples)
     cell = {}
     for s, (sx, sz) in enumerate(samples):
-        for dx in (-1, 0, 1):
-            for dz in (-1, 0, 1):
+        for dx in range(-half, half + 1):
+            for dz in range(-half, half + 1):
                 k = (sx + dx, sz + dz)
                 d2 = dx * dx + dz * dz
                 if k not in cell or d2 < cell[k][0]:
@@ -2324,6 +2348,14 @@ def gallows_fort():
                 t.put(x, y, z, 'dirt' if y < G else t.r.choice(['grass_block', 'coarse_dirt', 'gravel', 'grass_block']))
             for y in range(G + 1, G + 12):
                 t.b.setdefault((x, y, z), 'air')
+    # phase 12: the level plateau is a square and the hill a circle, so the corners and the south edge of the plateau hung over empty air (a slab of dirt with the hill falling away
+    # under it, seen from the road): every column under the plateau is filled down to the ground layer, dirt under the top, stone below
+    for x in range(18, 95):
+        for z in range(18, 95):
+            y = G - 3
+            while y >= 6 and (x, y, z) not in t.b:
+                t.b[(x, y, z)] = 'dirt' if y >= G - 6 else 'stone'
+                y -= 1
     wm = [('cobblestone', 4), ('stone_bricks', 3), ('mossy_cobblestone', 2), ('andesite', 1)]
     S.curtain(t, 20, 20, 92, 92, G + 1, 11, 'stone_bricks', 'cobblestone_wall', 5.0, 20, 'cobblestone', 'spruce_planks', 9, 'lightning_rod',
               ('s',), 3, 'stone_bricks', wm)
@@ -2346,6 +2378,7 @@ def gallows_fort():
     furnish(t, a + b + c, th)
     # execution yard: open-sky arena with the scaffold for a dais
     boss_arena(t, 66, G, 66, 13, 10, th, 3, 'south', shape='square', sky=True)
+    gate(t, 66, 66, G, 13, 'south', th, 5, 5)      # phase 12: the yard wall had no opening (the arena returns its exit cell but never cut it), so the boss pit, its pyres and the barrel were walled off
     for gx in range(56, 78, 6):
         for gz in (52,):
             t.fill(gx, G + 1, gz, gx, G + 6, gz, 'dark_oak_log')
@@ -2362,6 +2395,9 @@ def gallows_fort():
             t.fill(x, G - 2 - i * 2, z, x, G + 4 - i * 2, z, 'dark_oak_log') if False else None
     t.views = [('yard', (40, 40, 92, 92), G + 9, 0), ('fort', (14, 14, 98, 100), G + 30, 0)]
     shell(t, mix(('stone', 1),), 0, 0)
+    # the gate: the hill stops flat at z 94 and falls to y17 at z 95, four blocks under the gate floor, and the road up the hill (above) was never built, so nobody could walk
+    # in (0 of 75 containers on foot). A graded causeway five wide, last and with its own random stream: it climbs from the ground at the foot of the hill to the gate floor.
+    grade_road(t, [(56, 90), (56, 111)], G, 6, ['cobblestone', 'gravel', 'stone_bricks', 'cobblestone'], wall='cobblestone_wall', stair='stone_brick', half=2)
     return t
 
 
@@ -2393,6 +2429,33 @@ def spectator_box(t, x, y, z, cx, cz, th):
     for a in (-1, 1):
         t.put(x + px * a, y, z + pz * a, 'noctis:vesper_throne|facing=' + {'west': 'west', 'east': 'east', 'north': 'north', 'south': 'south'}[face]) if False else t.put(x + px * a, y, z + pz * a, 'dark_oak_stairs|facing=%s,half=bottom' % {'west': 'west', 'east': 'east', 'north': 'north', 'south': 'south'}[{(1, 0): 'east', (-1, 0): 'west', (0, 1): 'south', (0, -1): 'north'}[(ox, oz)]])
     t.loot(x + ox * 1, y, z + oz * 1, 1, face)
+
+
+def box_stair(t, x, y, z, cx, cz, G):
+    """Phase 12: the way up to a spectator box. The boxes stand 6 to 8 blocks above the sand behind a four-high podium wall and a parapet, and the seating between is a
+    wall of stepped stone with no aisle, so none of the cache chests in them could be reached. A three-wide flight of sandstone stairs now climbs from the sand through the
+    podium and the seating to the middle of the box, with the parapet opened there (the same axis as the box, see `spectator_box`)."""
+    dx, dz = x - cx, z - cz
+    if abs(dx) / 58 >= abs(dz) / 50:
+        ox, oz = (1 if dx > 0 else -1), 0
+    else:
+        ox, oz = 0, (1 if dz > 0 else -1)
+    px, pz = -oz, ox
+    face = {(1, 0): 'east', (-1, 0): 'west', (0, 1): 'south', (0, -1): 'north'}[(ox, oz)]
+    for a in (-1, 0, 1):                                   # the parapet opens
+        X, Z = x + px * a - ox * 2, z + pz * a - oz * 2
+        t.put(X, y, Z, 'air')
+        t.put(X, y - 1, Z, 'cut_sandstone')
+    for s in range(1, y - G + 1):
+        fy = y - 1 - s
+        for a in (-1, 0, 1):
+            X, Z = x + px * a - ox * (2 + s), z + pz * a - oz * (2 + s)
+            for yy in range(G + 1, fy):
+                if t.at(X, yy, Z) in (None, 'air', 'iron_bars'):
+                    t.put(X, yy, Z, 'smooth_sandstone')
+            t.put(X, fy, Z, stairs('sandstone', face) if fy > G else 'smooth_sandstone')
+            for yy in range(fy + 1, fy + 6):
+                t.put(X, yy, Z, 'air')
 
 
 def bone_colosseum():
@@ -2481,6 +2544,7 @@ def bone_colosseum():
                     t.spawn(x, yy, z, count=2)
                 elif i % 3 == 1:
                     spectator_box(t, x, yy, z, cx, cz, th)
+                    box_stair(t, x, yy, z, cx, cz, G)
                 else:
                     t.put(x, yy, z, th['fire'])
                 break
@@ -2568,6 +2632,8 @@ def silver_mine():
     for i, y in enumerate(levels):
         for xx in (SX - 2, SX - 1, SX, SX + 1, SX + 2):
             for zz in (SZ - 2, SZ - 1, SZ, SZ + 1, SZ + 2):
+                if (xx, zz) == (SX - 2, SZ):
+                    continue            # phase 12: the ladder runs through every landing (the planks used to cut it, so nobody could climb below the first level)
                 t.put(xx, y, zz, 'spruce_planks')
         for d in ('north', 'south', 'east', 'west'):
             dx, dz = DIRS[d]
@@ -2624,6 +2690,22 @@ def silver_mine():
         if floor_ok(t, x, levels[2] + 1, z) and full_cube(t.at(x, levels[2] + 1, z - 1) or 'air'):
             t.arrow_trap(x, levels[2] + 1, z, 'north')
     t.put(SX, 12, SZ, 'water')
+    # phase 12: the drifts began one block outside the lining of the shaft and the lining was never opened, so none of the 22 chests and barrels of the three levels could be reached:
+    # a timbered doorway (three wide, three high) through the lining at every level and every compass point (no random draw: the rest of the mine stays as it was)
+    for y in levels:
+        for d in ('north', 'south', 'east', 'west'):
+            dx, dz = DIRS[d]
+            for o in (-1, 0, 1):
+                X, Z = SX + dx * 3 + (-dz) * o, SZ + dz * 3 + dx * o
+                for yy in range(y + 1, y + 4):
+                    t.put(X, yy, Z, 'air')
+                t.put(X, y, Z, 'spruce_planks')
+            for o in (-2, 2):
+                X, Z = SX + dx * 3 + (-dz) * o, SZ + dz * 3 + dx * o
+                for yy in range(y + 1, y + 4):
+                    t.put(X, yy, Z, 'stripped_spruce_log|axis=y')
+            for o in range(-2, 3):
+                t.put(SX + dx * 3 + (-dz) * o, y + 4, SZ + dz * 3 + dx * o, 'stripped_spruce_log|axis=' + ('x' if dz else 'z'))
     shell(t, mix(('stone', 4), ('andesite', 1), ('tuff', 1), ('deepslate', 1)), G, 2)
     t.views = [('heart', (60, 60, 124, 124), levels[2] + 4, 0), ('headframe', (36, 36, 92, 92), 99, 0), ('level1', (10, 10, 118, 118), levels[0] + 4, 0)]
     return t
@@ -3011,7 +3093,7 @@ def basalt_prison():
                 t.put(x, y + 2, z, 'soul_lantern')
             elif t.at(x, y + 1, z) in ('air', None) and t.at(x, y, z) not in ('air', None, 'lava') and 'iron_bars' not in (t.at(x, y, z) or ''):
                 t.put(x, y + 1, z, 'soul_lantern')
-    for k in range(7):
+    def flight(k):
         y = G + k * STO
         d = chords[k % 4]
         dx, dz = DIRS[d]
@@ -3025,13 +3107,40 @@ def basalt_prison():
                 t.put(X, y + 1 + i, Z, stairs('polished_blackstone_brick', f))
                 for h in range(1, 4):
                     t.put(X, y + 1 + i + h, Z, 'air')
+
+    for k in range(7):
+        flight(k)
     # the cell wedges by purpose (tools/dungeon_ring.py), after the stair chords have cut their holes: doors in the bars, a theme per storey
     for k in range(7):
         _DR.ring_cells(t, cx, cz, G + k * STO, k, lambda a, _d, k=k: in_sector(a, chords[k % 4]), th, 1 + (k > 3))
+    # phase 12: the top of every flight came out in the cells of the next storey, behind the bars and the walls between the cells (the flight only passed the floor, the cells and
+    # their doors were laid after it), and the last flight ended under the floor of the Warden's yard, so nobody could climb past the third storey. Each landing now has an aisle three
+    # wide through the walls and the bars to the walkway, and the yard floor is opened over the last flight again after the crown is laid.
+    for k in range(6):
+        d = chords[k % 4]
+        dx, dz = DIRS[d]
+        px, pz = -dz, dx
+        ty = G + (k + 1) * STO
+        tx, tz = cx + dx * 16 + px * 5, cz + dz * 16 + pz * 5
+        for m in range(0, 7):
+            for o in (-1, 0, 1):
+                X, Z = tx - dx * m + px * o, tz - dz * m + pz * o
+                for yy in range(ty + 1, ty + 5):
+                    t.put(X, yy, Z, 'air')
+                if t.at(X, ty, Z) in (None, 'air', 'lava'):
+                    t.put(X, ty, Z, 'polished_blackstone_bricks')
     t.disk(cx, top, cz, R_, 'polished_blackstone_bricks')
+    flight(6)
     boss_arena(t, cx, top, cz, 15, 10, th, 3, 'south', shape='round', sky=True)
+    for o in (-1, 0, 1):                                    # the yard to the arena: the parapet opens where the last flight comes up
+        for kk in range(14, 19):
+            for yy in range(top + 1, top + 6):
+                t.put(cx + o, yy, cz - kk, 'air')
+            t.put(cx + o, top, cz - kk, 'polished_blackstone_bricks')
     d = chords[6 % 4]
     entrance(t, cx, G + 1, cz + R_, 'south', th, 3, 5)
+    for back in (1, 2):         # phase 12: the wall of the tower is three blocks thick and the door only went through the outer one, so the whole prison was sealed from the yard
+        open_wall(t, cx, G + 1, cz + R_ - back, 'x', 3, 5)
     for k in range(8):
         a = k / 8 * math.tau
         x, z = cx + round(math.cos(a) * R_), cz + round(math.sin(a) * R_)
@@ -3108,6 +3217,9 @@ def void_cathedral():
     door_to(t, R['cells'], 24, 46, th)
     finish(t, R, th)
     deco_vault(t, R['vault'], th, 3, 4)
+    # phase 12: the east arm of the transept (two chests) is closed all round: the boss arena wall stands at its west end, the other three sides are the plain wall of the arm. The
+    # west arm has the stair to the undercroft in its south wall; the east arm gets a portal at the same place on the other side
+    entrance(t, 88, G + 1, 72, 'south', th, 3, 6)
     for x, z in ((44, 30), (68, 90), (22, 60), (90, 62)):
         t.spawn(x, G + 1, z)
     for x, z in ((42, 90), (70, 30), (18, 56), (94, 66)):
@@ -3149,6 +3261,7 @@ def astral_observatory():
     t.dome(56, G + 1, 56, 15, 'purpur_block', 15, glass=lambda dx, y, dz: 'magenta_stained_glass' if (abs(dx) + abs(dz) + y) % 5 else None)
     t.cyl(56, G + 1, 56, G + 3, 15, 'end_stone_bricks', 1.2)
     entrance(t, 56, G + 1, 71, 'south', th, 3, 5)
+    entrance(t, 56, G + 1, 70, 'south', th, 3, 5)          # phase 12: the dome wall is two blocks thick here, the first door only cut the outer one
     for x in range(42, 71):
         for z in range(42, 71):
             if math.hypot(x - 56, z - 56) < 14:
@@ -3510,8 +3623,12 @@ def ivory_colossus():
         t.put(x, P + 22, cz + 13, C('gilded_nightstone'))
     ellipsoid(t, cx, P + 27, cz + 12, 3.5, 2.5, 3, IV)
     t.put(cx, P + 30, cz + 13, C('pale_crystal_block'))
+    # phase 12: the three-wide blade filled the whole alley between the feet (x cx - 1 .. cx + 1) and the toes touch it at cx +- 2, so the door in the seat front could not be
+    # reached: a notch in each toe leaves a way round the blade, one block wide on each side
+    for o in (-2, 2):
+        t.air(cx + o, P + 1, cz + 13, cx + o, P + 4, cz + 13)
     # inner stair: a door in the seat front, a spiral up into the reliquary
-    t.air(cx - 1, P + 1, cz - 2, cx + 1, P + 4, cz + 8)
+    t.air(cx - 1, P + 1, cz - 4, cx + 1, P + 4, cz + 8)          # phase 12: it stopped at cz - 2, one block of seat wall short of the stair room (cz - 4)
     for z in range(cz - 2, cz + 9):
         for x in (cx - 1, cx, cx + 1):
             t.put(x, P, z, C('polished_nightstone'))
@@ -3524,8 +3641,14 @@ def ivory_colossus():
     cells = t.rect_cells(cx - 2, cz - 9, cx + 2, cz - 5)
     i0 = cells.index((cx, cz - 5)) if (cx, cz - 5) in cells else 0
     t.spiral(cells[i0:] + cells[:i0], P + 1, P + 26, C('ivorite_brick'), support=C('ivorite_bricks'), clear=3)
+    ordered = cells[i0:] + cells[:i0]
+    # phase 12: the floor of the reliquary was laid over every air cell at P + 26, including the headroom of the last three steps of the stair (they clear three blocks above
+    # each step), so nobody could climb the last three blocks to the chests: the cells of those steps stay open
+    keep = {ordered[(yy - (P + 1)) % len(ordered)] for yy in (P + 23, P + 24, P + 25)}
     for x in range(cx - 7, cx + 8):
         for z in range(cz - 12, cz - 1):
+            if (x, z) in keep:
+                continue
             if t.at(x, P + 26, z) == 'air' and math.hypot((x - cx) / 8, (z - cz + 7) / 5) < 1:
                 t.put(x, P + 26, z, C('polished_nightstone'))
     for x, z in ((cx - 5, cz - 8), (cx + 5, cz - 8), (cx, cz - 11)):
@@ -3566,6 +3689,7 @@ def ivory_colossus():
     for o in (-1, 0, 1):
         for yy in range(TY + 1, TY + 4):
             t.put(80 + o, yy, 37, 'air')
+    shaft_landing(t, 80, 33, TY, th, 3, 'south')          # phase 12: the last step of the stair ended beside a trench, the ring row of the shaft had no floor
     tunnel(t, [(80, 38), (80, 40)], TY, th)
     door_to(t, R['e_tombs'], 80, 40, th)
     tunnel(t, [(80, 29), (80, 22), (56, 22), (56, 41)], SY, th)
@@ -3627,9 +3751,11 @@ def glacial_catacombs():
             if any(t.at(x + dx, y - 1, z + dz) == 'air' for dx, dz in DIRS.values()):
                 t.put(x, y, z, C('rimeslate_brick_wall'))
     # descents
-    stair_tunnel(t, 24, 50, 'north', L1, L2, 20, th)
-    door_to(t, R['w'], 24, 50, th)
-    door_to(t, R['nw2'], 24, 30, th)
+    # phase 12: the descent started in the same place as the corridor from the north hall to the west hall and its headroom cut the corridor's floor for four cells (one chest was
+    # on the far side of the hole); the flight now runs a few blocks further west
+    stair_tunnel(t, 16, 50, 'north', L1, L2, 20, th)
+    door_to(t, R['w'], 16, 50, th)
+    door_to(t, R['nw2'], 16, 30, th)
     stair_tunnel(t, 88, 104, 'west', L2, L3, 18, th)
     door_to(t, R['se2'], 88, 104, th)
     door_to(t, R['s3'], 70, 104, th)
@@ -3657,7 +3783,7 @@ def glacial_catacombs():
     door_to(t, R['s'], 65, 116, th)
     for x in (60, 70):
         t.put(x, G + 1, 138, th['fire'])
-    exit_hut(t, 128, cz, G, th)
+    exit_hut(t, 128, cz, G, th, landing=True)
     finish(t, R, th)
     deco_vault(t, R['vault'], th, 3, 5)
     # ice dressing: icicles under every ceiling, snow drifts on floors, frozen pools

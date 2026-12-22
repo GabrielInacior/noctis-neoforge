@@ -136,6 +136,13 @@ class Walker:
         self.cracked = np.array([base(n).startswith('cracked_') and base(n).endswith('bricks') for n, _ in pal] + [False])[g]
         self.water = np.array([base(n) == 'water' for n, _ in pal] + [False])[g]
         self.floorok = standable_floor(pal)[g]
+        # phase 12: water one block deep is waded (the ankle-deep flood of a crypt): a water cell with a solid floor under it and no water in the cell over it is free to the feet. Deeper
+        # water (a body under water) stays a swim, which only the second pass of --secrets does
+        above_free = np.roll(~self.water, -1, axis=1)
+        above_free[:, -1, :] = True
+        below_solid = np.roll(self.floorok, 1, axis=1)
+        below_solid[:, 0, :] = False
+        self.kind = np.where(self.water & above_free & below_solid, 0, self.kind).astype(np.int8)
         # the flat ground all round the footprint (template y < ground is rock); under the template it is whatever the template has
         outside = np.ones((self.sx, self.sz), dtype=bool)
         outside[pad:pad + sx, pad:pad + sz] = False
@@ -149,6 +156,7 @@ class Walker:
             self.kind[:, :ground, :] = np.where(hole, 1, self.kind[:, :ground, :])
             self.floorok[:, :ground, :] = np.where(hole, True, self.floorok[:, :ground, :])
         self.ground = ground
+        self.sky_seed = False
         self.names = [base(n) for n, _ in pal] + ['air']
         self.props = [p for _, p in pal] + [{}]
         self.footprint = (pad, pad + sx, pad, pad + sz)
@@ -201,27 +209,42 @@ class Walker:
         """Cells a person can stand on, from the ground round the footprint. `secret=True` is the second pass of the designed hidden caches: the cracked brick seals of a false wall
         are broken with a pick, water is swum and a well of up to five blocks is dropped into (the diver's pit of the castle cistern). Nothing else changes."""
         saved, saved_floor = self.kind, self.floorok
-        if secret:
-            self.kind = np.where(self.cracked, 0, self.kind).astype(np.int8)
+        if secret == 'dive':                                   # phase 12: only the water (a flooded passage is swum), the false walls stay shut
+            self.floorok = self.floorok | self.water
+        elif secret:
+            # a false wall carries one cracked block at feet height (the head cell stays wall): a person breaks it and crawls through the one-block hole (the swimming pose
+            # fits a one-high gap), so the cell above counts as passable too
+            crawl = self.cracked | np.roll(self.cracked, 1, axis=1)
+            self.kind = np.where(crawl, 0, self.kind).astype(np.int8)
             self.floorok = self.floorok | self.water              # a swimmer floats: water holds a body up (the diver's pit of the castle cistern lies under the water)
         try:
-            return self._flood(limit, 5 if secret else 3)
+            return self._flood(limit, 5 if secret == 'dive' or secret is True else 3)
         finally:
             self.kind, self.floorok = saved, saved_floor
 
-    def _flood(self, limit, maxdrop):
+    def _flood(self, limit, maxdrop, seeds=None):
         sx, sy, sz = self.sx, self.sy, self.sz
         seen = np.zeros((sx, sy, sz), dtype=bool)
         self.parent = {}                                  # cell -> the cell it was first reached from (for path_to)
         q = deque()
         x0, x1, z0, z1 = self.footprint
-        for x in range(sx):
-            for z in range(sz):
-                if x0 <= x < x1 and z0 <= z < z1:
-                    continue
-                if self.stand(x, self.ground, z):
-                    seen[x, self.ground, z] = True
-                    q.append((x, self.ground, z))
+        if seeds is not None:                             # phase 12: a flood from given standing cells (the component a lost container lives in, tools/strict_gap.py)
+            for c in seeds:
+                seen[c] = True
+                q.append(c)
+        else:
+            for x in range(sx):
+                for z in range(sz):
+                    if x0 <= x < x1 and z0 <= z < z1:
+                        if not self.sky_seed:
+                            continue
+                        # phase 12, the End: the islands float over void and the pad round the box is not a way in, so a person arrives on the island at ground level: every standing
+                        # cell there that has open sky over it (not a room: a room has a roof)
+                        if not self.stand(x, self.ground, z) or self.kind[x, self.ground + 2:, z].max() == 1:
+                            continue
+                    if self.stand(x, self.ground, z):
+                        seen[x, self.ground, z] = True
+                        q.append((x, self.ground, z))
         n = 0
         while q:
             x, y, z = q.popleft()
@@ -274,7 +297,7 @@ class Walker:
         out = []
         x0, x1, z0, z1 = self.footprint
         for x in range(x0, x1):
-            for y in range(self.ground, self.sy):
+            for y in range(1, self.sy):                       # phase 12: a cellar below the ground layer holds containers too
                 for z in range(z0, z1):
                     i = self.g[x, y, z]
                     n = self.names[i]
@@ -301,14 +324,39 @@ class Walker:
         return bool(self.inb(x, y + 1, z) and seen[x, y + 1, z])
 
 
+def dt_ground(sid):
+    """Phase 12: the ground layer a dungeon-engine generator gives its template (`DT(id, sx, sy, sz, G, ...)`; a name is looked up as `G = n` in the same function): the
+    surface of an underground or Nether or End building, which has no `ground.layer` in its JSON. Feet stand one above it. None when the id is not a generator."""
+    src = (ROOT / 'tools/dungeons.py').read_text(encoding='utf-8')
+    m = re.search(r"def %s\(\):.*?DT\('%s',[^\n]*?,\s*([A-Za-z_0-9]+),\s*\d+,\s*th\)" % (sid, sid), src, re.S)
+    if not m:
+        return None
+    v = m.group(1)
+    if v.isdigit():
+        return int(v) + 1
+    body = src[src.index('def %s():' % sid):]
+    g = re.search(r'\n    %s = (\d+)' % v, body)
+    return int(g.group(1)) + 1 if g else None
+
+
+def dim_of(sid):
+    """The dimension a dungeon-engine generator registers its building in (`reg(fn, 'end', ...)`), None for a single template."""
+    m = re.search(r"\nreg\(%s, '(\w+)'" % sid, (ROOT / 'tools/dungeons.py').read_text(encoding='utf-8'))
+    return m.group(1) if m else None
+
+
 def ground_layer(sid):
-    """The `layer` of the structure's worldgen JSON: how many template layers lie under the ground (the feet of someone on the ground outside stand at that y)."""
+    """The `layer` of the structure's worldgen JSON: how many template layers lie under the ground (the feet of someone on the ground outside stand at that y). A building
+    without one (underground, Nether, End: the JSON is a plain jigsaw) takes the ground its generator gave the template (`dt_ground`)."""
     import json
     f = ROOT / 'src/main/resources/data/noctis/worldgen/structure' / (sid + '.json')
     try:
-        return int(json.loads(f.read_text(encoding='utf-8')).get('ground', {}).get('layer', 1)) or 1
+        d = json.loads(f.read_text(encoding='utf-8'))
+        if 'layer' in d.get('ground', {}):
+            return int(d['ground']['layer']) or 1
     except (OSError, ValueError):
-        return 1
+        pass
+    return dt_ground(sid) or 1
 
 
 def load_stitched(sid, swap=None):
@@ -332,8 +380,8 @@ def load_stitched(sid, swap=None):
             if name == 'minecraft:jigsaw' and nbt is not None:
                 base_, _, pr = str(nbt['final_state']).partition('[')
                 name, props = base_, dict(kv.split('=') for kv in pr.rstrip(']').split(',') if '=' in kv)
-            if base(name) in AIR:
-                continue
+            if base(name) == 'structure_void':
+                continue                      # phase 12: an explicit air cell is a block of the template (it carves the ground it lies in); only the void leaves the world's own terrain
             key = (name, tuple(sorted(props.items())))
             if key not in index:
                 index[key] = len(pal)
@@ -368,7 +416,7 @@ def run(sid, ground, pad, verbose, fill=False, secrets=False, swap=None):
     p = S / (sid + '.nbt')
     if is_building(sid):
         grid, pal = load_stitched(sid, swap)
-        fill = True                               # a building keeps no ground in the corners of its box: the world's own terrain is there
+        fill = dim_of(sid) != 'end'               # a building keeps no ground in the corners of its box: the world's own terrain is there (phase 12: not in the End, where the islands float over void)
     elif not p.is_file():
         print(sid, 'no single template')
         return None
@@ -377,14 +425,18 @@ def run(sid, ground, pad, verbose, fill=False, secrets=False, swap=None):
     if ground is None:
         ground = ground_layer(sid)
     w = Walker(grid, pal, ground=ground, pad=pad, fill=fill)
+    w.sky_seed = is_building(sid) and dim_of(sid) == 'end'
     seen = w.flood()
     seen2 = w.flood(secret=True) if secrets else None
+    seen3 = w.flood(secret='dive') if secrets else None
     n, foot, pick, lost, shut = reach_report(w, seen, seen2)
+    dive = [c for c in pick if w.reached(seen3, c[0] + w.pad, c[1], c[2] + w.pad)] if secrets else []
     inside = int(seen[w.footprint[0]:w.footprint[1], :, w.footprint[2]:w.footprint[3]].sum())
-    print('%-24s containers %3d  on foot %3d  by pick or dive %2d  lost %2d  lid_blocked %2d  standing_inside %6d' % (sid + (' (stitched)' if is_building(sid) else ''), n, len(foot), len(pick), len(lost), len(shut), inside))
+    print('%-24s containers %3d  on foot %3d  by pick or dive %2d  lost %2d  lid_blocked %2d  standing_inside %6d%s' % (sid + (' (stitched)' if is_building(sid) else ''), n, len(foot), len(pick), len(lost), len(shut), inside,
+                                                                                                                  ('  (swimming only %d, false walls %d)' % (len(dive), len(pick) - len(dive))) if secrets else ''))
     if verbose or lost or shut or pick:
         for t in pick:
-            print('   by pick or dive', t)
+            print('   by %s' % ('swimming only' if t in dive else 'pick (a false wall)'), t)
         for t in lost:
             print('   unreached', t)
         for t in shut:

@@ -1099,3 +1099,19 @@ Resumed from two unbuilt WIP commits (783c1a32, 9776fb10). The 84 structure_set 
 - Other dungeon-engine buildings read 0 on foot in the stitched model (gallows_fort 0 of 75, blood_citadel, cinder_forge, bone_basilica and others) and probably share the `building()` stair defect or have a buried entrance; not investigated.
 - The castle road is functional but narrow and rubble-flanked.
 - Hanging lamps of the other structures are still at head height until they are regenerated.
+
+## Twenty-fifth batch: structures phase 12, nine more dungeon-engine buildings reachable on foot (22/12/2026)
+
+**Implemented.** The two walkers (`tools/strict_walk.py` stitched, `CastleWalk` natural) were run over all 21 dungeon ids. Real defects, all in the generators and all fixed at the root: gallows_fort (cliff of four blocks at the gate and no road, closed yard wall, plateau hanging over the hill), ivory_colossus (door corridor one block short, planted sword sealing the alley, reliquary floor over the stair headroom, trench at the east spiral), bjornheim_mead_hall (wing floors laid over both spiral stair tops), silver_mine (shaft lining never opened), basalt_prison (three-thick wall cut one deep, iron cell doors with no plate, flight tops landing in cells, last flight capped by the crown disk), void_cathedral (east transept without a door), astral_observatory (two-thick dome wall cut one deep), bone_colosseum (spectator boxes with no stair), glacial_catacombs (descent headroom cutting a corridor floor, trench at the exit hut). Numbers, per-structure before and after, and the walker rules are in the CHANGELOG entry of the same date and in docs/TOOLS.md.
+
+**Observed.** Every container of the 21 dungeons is reached on foot in the stitched model except the designed secrets (false-wall caches and swim pits: crimson 3, witchfinder 1, bone_basilica 3, end_ossuary 1, astral 1, drowned_abbey 1, sunken_catacombs 2). In the natural Java probe (seed 26012026) ivory_colossus, silver_mine, bjornheim_mead_hall and bone_colosseum read complete or nearly so, drowned_abbey 12 of 13. Photographs: `docs/gallery/struct-p11-*.png`.
+
+**Furnishing.** No chest, barrel or book was added or moved except by the generators' own rerun; the loot of the doorways, aisles, plates and stairs is nothing: they are circulation. The pressure plates beside the basalt cell doors are polished blackstone and sit at the foot of each door, where a warder would stand.
+
+**Not solved**
+
+- At seed 26012026 the world places only 11 of the 18 gallows_fort tiles (also 14 of 17 blood_citadel and 17 of 19 bone_basilica), the road tile among them, so the Java probe still reads 0 of 14 chests; raising `max_distance_from_center.horizontal` did not change it. The cause is not found.
+- The Java probe is not valid for Nether, End and buried starts (blood_citadel, cinder_forge, glacial_catacombs, end_ossuary, void_cathedral, astral_observatory); only the Python model speaks for them.
+- Python and Java disagree for bone_colosseum (Python 4 lost before, Java complete before and after).
+- The chain refresh rewrote about 270 blocks and the two book-loot files of gallows_fort without a generator change.
+- Hanging lamps of the structures that were not regenerated are still at head height. Nothing was played: every claim above is from walkers and screenshots of flat placements.

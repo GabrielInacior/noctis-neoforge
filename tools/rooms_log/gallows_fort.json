@@ -128,9 +128,9 @@
    "z2": 26,
    "y1": 22,
    "y2": 26,
-   "pieces": 11,
-   "asked": 16,
-   "undone": 5
+   "pieces": 16,
+   "asked": 17,
+   "undone": 1
   },
   {
    "kind": "tower",
@@ -140,9 +140,9 @@
    "z2": 26,
    "y1": 27,
    "y2": 32,
-   "pieces": 13,
+   "pieces": 14,
    "asked": 18,
-   "undone": 5
+   "undone": 4
   },
   {
    "kind": "tower",
@@ -152,9 +152,9 @@
    "z2": 26,
    "y1": 33,
    "y2": 38,
-   "pieces": 14,
+   "pieces": 15,
    "asked": 17,
-   "undone": 3
+   "undone": 2
   },
   {
    "kind": "tower",
@@ -176,9 +176,9 @@
    "z2": 26,
    "y1": 22,
    "y2": 26,
-   "pieces": 13,
-   "asked": 14,
-   "undone": 1
+   "pieces": 15,
+   "asked": 15,
+   "undone": 0
   },
   {
    "kind": "tower",
@@ -188,9 +188,9 @@
    "z2": 26,
    "y1": 27,
    "y2": 32,
-   "pieces": 13,
+   "pieces": 14,
    "asked": 14,
-   "undone": 1
+   "undone": 0
   },
   {
    "kind": "tower",
@@ -200,9 +200,9 @@
    "z2": 26,
    "y1": 33,
    "y2": 38,
-   "pieces": 10,
+   "pieces": 12,
    "asked": 12,
-   "undone": 2
+   "undone": 0
   },
   {
    "kind": "tower",
@@ -224,9 +224,9 @@
    "z2": 98,
    "y1": 22,
    "y2": 26,
-   "pieces": 13,
-   "asked": 16,
-   "undone": 3
+   "pieces": 16,
+   "asked": 17,
+   "undone": 1
   },
   {
    "kind": "tower",
@@ -236,9 +236,9 @@
    "z2": 98,
    "y1": 27,
    "y2": 32,
-   "pieces": 13,
+   "pieces": 16,
    "asked": 17,
-   "undone": 4
+   "undone": 1
   },
   {
    "kind": "tower",
@@ -248,9 +248,9 @@
    "z2": 98,
    "y1": 33,
    "y2": 38,
-   "pieces": 10,
+   "pieces": 11,
    "asked": 12,
-   "undone": 2
+   "undone": 1
   },
   {
    "kind": "tower",
@@ -272,9 +272,9 @@
    "z2": 98,
    "y1": 22,
    "y2": 26,
-   "pieces": 12,
+   "pieces": 13,
    "asked": 14,
-   "undone": 2
+   "undone": 1
   },
   {
    "kind": "tower",
@@ -284,9 +284,9 @@
    "z2": 98,
    "y1": 27,
    "y2": 32,
-   "pieces": 11,
+   "pieces": 12,
    "asked": 15,
-   "undone": 4
+   "undone": 3
   },
   {
    "kind": "tower",
@@ -296,9 +296,9 @@
    "z2": 98,
    "y1": 33,
    "y2": 38,
-   "pieces": 8,
+   "pieces": 10,
    "asked": 11,
-   "undone": 3
+   "undone": 1
   },
   {
    "kind": "tower",
@@ -356,8 +356,8 @@
    "z2": 88,
    "y1": 22,
    "y2": 30,
-   "pieces": 12,
-   "asked": 16,
+   "pieces": 14,
+   "asked": 18,
    "undone": 4
   },
   {
