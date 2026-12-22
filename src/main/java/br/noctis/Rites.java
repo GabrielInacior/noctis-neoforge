@@ -59,7 +59,7 @@ final class Rites {
           new Rite("elder_3", T.n("Challenge of the Dawn"), 6, T.n("Blood Level 18. Calls Grandmaster Aldric."), "noctis:sunstone", "noctis:sunstone", "noctis:bloodrose_petal", "noctis:ichor"),
           new Rite("cinders", T.n("Rite of Cinders"), 4, T.n("In the Nether. Calls Vharn, the Cinder Tyrant."), "minecraft:blaze_rod", "minecraft:blaze_rod", "minecraft:magma_cream", "noctis:ichor"),
           new Rite("void", T.n("Rite of the Void"), 4, T.n("In the End. Calls Nyx, Shepherd of the Void."), "minecraft:ender_eye", "minecraft:chorus_fruit", "minecraft:chorus_fruit", "noctis:ichor"),
-          new Rite("ascension", T.n("Rite of Ascension"), 8, T.n("Gehena, Blood Level 90. Wakes the Hollow Seraph."), "noctis:eclipse_shard", "noctis:eclipse_shard", "noctis:gehenite_ingot", "noctis:ichor"));
+          new Rite("ascension", T.n("Rite of Ascension"), 8, T.n("Gehena, Blood Level 90. Wakes the Hollow Seraph. Needs a Spirit Pearl of the Limiar."), "noctis:eclipse_shard", "noctis:eclipse_shard", "noctis:gehenite_ingot", "noctis:spirit_pearl", "noctis:ichor"));
 
   static void init() {
     NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, Rites::use);
@@ -114,7 +114,9 @@ final class Rites {
       if (need.equals(offered)) rite = r;
     }
     if (rite == null) {
-      say(p, T.tr("§7The altar does not recognise this offering."));
+      var old = new ArrayList<>(List.of("noctis:eclipse_shard", "noctis:eclipse_shard", "noctis:gehenite_ingot", "noctis:ichor"));
+      Collections.sort(old);
+      say(p, old.equals(offered) ? T.tr("§7The Seraph also asks for a Spirit Pearl from the Limiar.") : T.tr("§7The altar does not recognise this offering."));
       return;
     }
     int lit = candles(level, pos);

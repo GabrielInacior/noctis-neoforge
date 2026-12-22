@@ -1,5 +1,16 @@
 # Testing • Noctis 0.3 (alpha)
 
+## The Road of Realms (22/12/2026, branch wt/realms2)
+
+- **Automated:** `RoadTest` (GameTest) and `tools/road_check.py` (in `check.py`).
+- **Observed in a client:** nothing.
+- **Not observed (needs a person):**
+- [ ] First crossing of each realm with each pact: title and subtitle readable at 854x480, pt_br too.
+- [ ] Journal: the road chapter first, legible with all eight steps; the Atlas entry beside the story.
+- [ ] Vharn's heart with no Sovereign fallen: message, heart kept; after a Sovereign, the key attunes.
+- [ ] Craft Profane Obsidian with Mirror Silver and open a gate.
+- [ ] Tithe: is 10 to 12 kills a day a fair return trip in each realm.
+
 ## Keys and menu flow (22/12/2026, branch wt/ui3)
 
 - **Automated:** `PactTest.menus` (the gate for every screen, pact and bloodline).

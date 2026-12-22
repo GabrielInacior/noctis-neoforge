@@ -167,6 +167,7 @@ public class Noctis {
     QuestFamilies.init();
     SceneTalk.init();
     Guidance.init();
+    Road.init();
     Prologue.init();
     Trials.init();
     NemesisBody.init();

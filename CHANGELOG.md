@@ -1,5 +1,15 @@
 # Changelog
 
+## The Road of Realms (22/12/2026, branch wt/realms2)
+
+Status: implemented and covered by the GameTest and `tools/road_check.py`; **not played by a person**. Audit and design: [PROGRESSION_REALMS](docs/PROGRESSION_REALMS.md).
+
+- **One chain:** Trial, Nether, Limiar (Sovereign), Vharn, Nyx, Gehena, a King, the Seraph. Shown in the Journal (first chapter), the Atlas, the `Next:` line and a new guide page.
+- **New gates:** the Pilgrim Key takes Vharn's heart only after a Sovereign of the Limiar has fallen; Profane Obsidian now needs Mirror Silver (in place of one Blood Vial); the Rite of Ascension also takes a Spirit Pearl.
+- **First crossing** of Nether, Limiar, End and Gehena: title, a line per pact, silver and Blood XP, once.
+- **Daily tithe** in each of those realms for killing 10 to 12 monsters.
+- **Fixed:** the Vesper Castle hoard no longer drops a Primordial Core; the progression audit no longer counts deltas cinnabar as Overworld.
+
 ## Fewer keys, one gate for menus (22/12/2026, branch wt/ui3)
 
 Status: implemented, gate covered by the GameTest, captured in the preview client; **not used by a person in play**.

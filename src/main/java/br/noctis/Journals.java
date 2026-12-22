@@ -172,7 +172,10 @@ final class Journals {
 
   /** The chapters of the Compact tab: the threads of the story (the road in front of the player), then the Elders of the player's pact. */
   private static java.util.List<DialogueNet.Chapter> chapters(ServerPlayer p) {
-    var out = new ArrayList<DialogueNet.Chapter>(Story.chapters(p));
+    var out = new ArrayList<DialogueNet.Chapter>();
+    var road = Road.chapter(p);
+    if (road != null) out.add(road);
+    out.addAll(Story.chapters(p));
     out.addAll(Compact.chapters(p));
     return out;
   }
