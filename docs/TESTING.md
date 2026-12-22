@@ -1,5 +1,16 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Structures on real ground (22/12/2026, branch wt/ground)
+
+- [x] Probe, seed 26012026, all structures, before and after; seed 777 after.
+- [x] Preview screenshots of the structures from low angles (seed 26012026); Limiar sites hidden by canopy.
+- [x] Build, GameTest (4 of 4), jar check, check.py, check_dungeons.py, prop_lint, support_lint.
+- [ ] check_books.py reports 4 errors (black_cathedral bylines, werewolf_den pages) in text this branch did not edit.
+- [ ] Walk into ten structures of different biomes in survival: doors reachable, no floating parts, rooms free of terrain and water.
+- [ ] Nether: enter the citadels and the basilica from outside; report chests that need digging.
+- [ ] End: the observatories have no bridge; decide whether that is wanted.
+- [ ] A world that already had these chunks keeps the old placement; new chunks only.
+
 ## Final optimization round (22/12/2026, branch wt/opt3)
 
 - **Implemented and passing, GameTest:** `PerfBudget` (inside `pactos`): a full Nemesis book is written in under 100 ms (median of seven) and saves under 400 KB; the lite Nemesis card equals the full card on name, rank, epithet, knowledge, `mine`, `hidden`, trait count and rank, and costs less; the delivered story list is a list built once. `WorldBrainTest` and `NpcBrainTest` budgets use the quietest of three runs. Expect `All 4 required tests passed :)`.
