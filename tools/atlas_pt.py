@@ -138,6 +138,7 @@ PT.update({'You have no quests to follow.':'Você não tem missões para seguir.
  'Make a waypoint where you fall':'Marcar o lugar da queda','Pact power plate':'Placa de poder do pacto','Left':'Esquerda','Right':'Direita','Follow or unfollow quest':'Seguir ou deixar a missão','Waypoint':'Ponto de referência',
  'A cathedral':'Uma catedral','A mine':'Uma mina'})
 PT.update({'Structure models':'Modelos das estruturas','Hide the icon on a close model':'Ocultar ícone perto do modelo'})
+PT.update({'Real blocks in 3D':'Blocos reais em 3D','3D detail':'Detalhe 3D'})
 PT.update({k:v for k,v in PT_OLD.items() if k not in PT})
 # lines that are the same word in both languages but must exist in the file
 RAW={'noctis.t.nether.b5ed296386':'Nether','noctis.ui.atlas.compass.n':'N','noctis.ui.atlas.compass.s':'S','noctis.ui.atlas.compass.e':'L','noctis.ui.atlas.compass.w':'O'}

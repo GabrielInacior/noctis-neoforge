@@ -113,6 +113,10 @@ Disk and memory are unchanged by this: the cache is the 2-block samples, the blo
 
 Not done: fast travel (out of scope on purpose), a texture on the blocks (the colour is per vertex), water that animates, rivers and roads as lines, sharing waypoints with other players, ore or structure icons discovered by mining, map notes.
 
+**Real blocks (22/12/2026, implemented, observed).** With **Real blocks in 3D** on (the default) the 3D map draws the world as it is, from
+column summaries of the chunks the client has seen, in place of the relief described above; the structure models of section 13 then appear
+only where there is no summary yet. Design, numbers and limits: [MAP3D](MAP3D.md).
+
 ## 5. Nemesis integration (implemented)
 
 `AtlasNemesis` reads the Nemesis record read-only: a met Nemesis is a marker where it was last seen, with an uncertainty ring that grows with the age of the sighting (`uncertainty(age)`) and an alpha that falls with it. The Track button of the dossier and the map's menu (click a Nemesis marker: Track on the compass, Stop tracking) send `TRACK` and `UNTRACK`; the server accepts only a Nemesis the player has met and never writes to the Nemesis data (a test checks that the record is untouched). Only the tracked one is on the compass.

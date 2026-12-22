@@ -53,6 +53,18 @@ final class MapRenderer extends PictureInPictureRenderer<MapRenderer.View> {
           .withCull(false)
           .build();
 
+  /** The real-block tiles of the 3D map (docs/MAP3D.md): quads with the shared index buffer, a shader that draws the grain of each block. */
+  static final RenderPipeline VOXEL =
+      RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
+          .withLocation(Identifier.fromNamespaceAndPath("noctis", "pipeline/atlas_map3d"))
+          .withVertexShader(Identifier.fromNamespaceAndPath("noctis", "core/map3d"))
+          .withFragmentShader(Identifier.fromNamespaceAndPath("noctis", "core/map3d"))
+          .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
+          .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS)
+          .withDepthStencilState(DepthStencilState.DEFAULT)
+          .withCull(false)
+          .build();
+
   /** How long a tile takes to rise out of the ground when it first comes to the map, in milliseconds. */
   static final long RISE_MS = 420;
 
@@ -70,6 +82,8 @@ final class MapRenderer extends PictureInPictureRenderer<MapRenderer.View> {
     final AtlasConfig.Quality quality;
     /** The models of the structures and how the frame picked them (set by the screen; null or empty draws none). */
     MiniPlace.Layer layer = MiniPlace.Layer.EMPTY;
+    /** The real-block tiles, or null for the column relief. */
+    VoxelTiles voxels;
     final MiniPlace.Stats minis = new MiniPlace.Stats();
     /** Counters of the last render of the picture. */
     int drawn, culled, considered, triangles;
@@ -124,6 +138,12 @@ final class MapRenderer extends PictureInPictureRenderer<MapRenderer.View> {
     var eye = cam.eye();
     float px = (float) net.minecraft.client.Minecraft.getInstance().getWindow().getGuiScale();
     int cap = scene.quality == AtlasConfig.Quality.HIGH ? 220 : 150;
+    if (scene.voxels != null) {
+      renderVoxels(state, scene, cam, px);
+      scene.renders++;
+      scene.drawNanos += System.nanoTime() - t0;
+      return;
+    }
     int radius = Math.clamp((int) Math.ceil(cam.dist * (cam.flat ? 1.4 : 3.2) / MapMesh.TILE_BLOCKS), 2, 20);
     int ctx = Math.floorDiv((int) Math.floor(cam.x), MapMesh.TILE_BLOCKS), ctz = Math.floorDiv((int) Math.floor(cam.z), MapMesh.TILE_BLOCKS);
     var visible = scratch;
@@ -220,6 +240,95 @@ final class MapRenderer extends PictureInPictureRenderer<MapRenderer.View> {
     scene.drawNanos += System.nanoTime() - t0;
   }
 
+  /** The real world: the tiles of the quadtree that are in view, each drawn without the side faces the eye cannot see. */
+  private void renderVoxels(View state, Scene scene, MapCamera cam, float guiScale) {
+    var voxels = scene.voxels;
+    var eye = cam.eye();
+    var mc = net.minecraft.client.Minecraft.getInstance();
+    double pixels = cam.height * guiScale / (2 * Math.tan(Math.toRadians(cam.fov / 2)));
+    double fine = (scene.quality == AtlasConfig.Quality.HIGH ? 1.3 : 2.2) * 100 / AtlasConfig.get(AtlasConfig.MAP_DETAIL, 100);
+    double radius = Math.min(cam.dist * 3.2, scene.quality == AtlasConfig.Quality.HIGH ? 3600 : 2400);
+    voxels.select(frustum, eye.x, eye.y, eye.z, cam.x, cam.z, radius, pixels, fine);
+    var color = RenderSystem.outputColorTextureOverride;
+    var depth = RenderSystem.outputDepthTextureOverride;
+    if (color == null || depth == null) return;
+    RenderSystem.setProjectionMatrix(projectionBuffer.getBuffer(cam.projection()), ProjectionType.PERSPECTIVE);
+    cam.modelView(modelView);
+    int n = voxels.visible.size(), most = 0;
+    if (voxelSlices.length < n) voxelSlices = new com.mojang.blaze3d.buffers.GpuBufferSlice[n * 2];
+    for (int i = 0; i < n; i++) {
+      var t = voxels.visible.get(i);
+      float side = VoxelMesh.tileBlocks(t.level);
+      placeModel.set(modelView).translate(t.tx * side, 0, t.tz * side);
+      voxelSlices[i] = RenderSystem.getDynamicUniforms().writeTransform(placeModel, white, zero, identity);
+      most = Math.max(most, t.first[VoxelMesh.FACES]);
+    }
+    int modelCount = prepareModels(scene, System.nanoTime());
+    var quads = RenderSystem.getSequentialBuffer(VertexFormat.Mode.QUADS);
+    var indices = most == 0 ? null : quads.getBuffer(most * 6);
+    int tris = 0, draws = 0;
+    try (var pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "noctis atlas map 3d", color, OptionalInt.empty(), depth, OptionalDouble.empty())) {
+      if (indices != null) {
+        pass.setPipeline(VOXEL);
+        RenderSystem.bindDefaultUniforms(pass);
+        pass.setIndexBuffer(indices, quads.type());
+        for (int i = 0; i < n; i++) {
+          var t = voxels.visible.get(i);
+          float side = VoxelMesh.tileBlocks(t.level), x0 = t.tx * side, z0 = t.tz * side;
+          pass.setUniform("DynamicTransforms", voxelSlices[i]);
+          pass.setVertexBuffer(0, t.vb);
+          int from = 0, to = 0;
+          for (int f = 0; f < VoxelMesh.FACES; f++) {
+            boolean seen = switch (f) {
+              case VoxelMesh.WEST -> eye.x < x0 + side;
+              case VoxelMesh.EAST -> eye.x > x0;
+              case VoxelMesh.NORTH -> eye.z < z0 + side;
+              case VoxelMesh.SOUTH -> eye.z > z0;
+              default -> true;
+            };
+            // neighbouring ranges that are both drawn become one call
+            if (seen && to == t.first[f]) to = t.first[f + 1];
+            else if (seen) {
+              if (to > from) {
+                pass.drawIndexed(from * 4, 0, (to - from) * 6, 1);
+                draws++;
+                tris += (to - from) * 2;
+              }
+              from = t.first[f];
+              to = t.first[f + 1];
+            }
+          }
+          if (to > from) {
+            pass.drawIndexed(from * 4, 0, (to - from) * 6, 1);
+            draws++;
+            tris += (to - from) * 2;
+          }
+        }
+      }
+      if (modelCount > 0) {
+        pass.setPipeline(PIPELINE);
+        RenderSystem.bindDefaultUniforms(pass);
+        for (int i = 0; i < modelCount; i++) {
+          var e = modelEntry[i];
+          pass.setUniform("DynamicTransforms", modelSlice[i]);
+          pass.setVertexBuffer(0, e.vb);
+          pass.setIndexBuffer(e.ib, VertexFormat.IndexType.INT);
+          pass.drawIndexed(0, 0, e.indexCount, 1);
+          tris += e.indexCount / 3;
+          scene.minis.triangles += e.indexCount / 3;
+          scene.minis.draws++;
+          modelEntry[i] = null;
+        }
+      }
+    }
+    scene.animating = voxels.busy || scene.minis.pending > 0;
+    scene.drawn = n;
+    scene.triangles = tris;
+    scene.draws += draws;
+  }
+
+  private com.mojang.blaze3d.buffers.GpuBufferSlice[] voxelSlices = new com.mojang.blaze3d.buffers.GpuBufferSlice[64];
+
   /** The models of this render: the mesh and the transform of each, written before the pass opens (a uniform cannot be written inside one). */
   private final MapMinis.Entry[] modelEntry = new MapMinis.Entry[96];
   private final com.mojang.blaze3d.buffers.GpuBufferSlice[] modelSlice = new com.mojang.blaze3d.buffers.GpuBufferSlice[96];
@@ -236,7 +345,7 @@ final class MapRenderer extends PictureInPictureRenderer<MapRenderer.View> {
     var cache = scene.tiles.minis;
     cache.frame++;
     cache.buildsLeft = MapMinis.Cache.BUILDS_PER_RENDER;
-    float ex = MapMesh.EXAGGERATION;
+    float ex = scene.camera.ex;
     int m = 0;
     for (int k = 0; k < layer.pickN && m < modelEntry.length; k++) {
       var p = layer.items[layer.pick[k]];
