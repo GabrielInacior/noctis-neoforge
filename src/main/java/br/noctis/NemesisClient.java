@@ -159,6 +159,19 @@ final class NemesisClient {
     return look != null && look.length >= 6 && (look[2] > 0 || look[5] != 0);
   }
 
+  /** The marks of the depth round in the look: the brand (a kill), the cloak (a taken trophy) and the plating of the counters it learned (0 to 3). */
+  static boolean branded(int[] look) {
+    return look != null && look.length >= 6 && (look[5] >> 15 & 1) != 0;
+  }
+
+  static boolean cloaked(int[] look) {
+    return look != null && look.length >= 6 && (look[5] >> 16 & 1) != 0;
+  }
+
+  static int plated(int[] look) {
+    return look == null || look.length < 6 ? 0 : look[5] >> 17 & 3;
+  }
+
   /** The layer that draws the marks of a fiend that is a Nemesis: its scars where it was hurt, its sash and its trophies. */
   static final class Scars extends RenderLayer<FiendRenderer.State, PactModel> {
     Scars(RenderLayerParent<FiendRenderer.State, PactModel> parent) {
@@ -188,15 +201,52 @@ final class NemesisClient {
     int sash = look.length >= 6 ? look[5] >> 8 & 15 : 0, trophies = look.length >= 6 ? look[5] >> 12 & 7 : 0;
     // an old record has a count and no sites: its scars go to the face, the brow and the chest
     if (mask == 0 && look[2] > 0) mask = look[2] >= 3 ? 0b10101 : look[2] == 2 ? 0b101 : 1;
-    boolean dressed = look.length >= 6 && look[5] != 0;
-    if (mask == 0 && !dressed) return;
-    var faces = faces(model);
+    boolean dressed = look.length >= 6 && (look[5] & 0x7fff) != 0;
+    boolean brand = branded(look), cloak = cloaked(look);
+    int plate = plated(look);
+    if (mask == 0 && !dressed && !brand && !cloak && plate == 0) return;
+    // three layers stand off the bone by a hair more each, so what is drawn later is on top and nothing fights for the same plane
+    var under = faces(model, 0);
+    var faces = faces(model, 1);
+    var over = faces(model, 2);
+    var back = under[3];
     var head = faces[0];
     var chest = faces[1];
     var leg = faces[2];
+    var chestUnder = under[1];
+    var chestOver = over[1];
     boolean flip = (look[3] & 1) == 1;
     int fm = mask, fs = sash, ft = trophies;
     collector.submitCustomGeometry(pose, RenderTypes.debugQuads(), (at, out) -> {
+      if (cloak && back != null) {
+        // a cloak taken from a trophy: the back of the chest down to the knees, and a lighter hem
+        quad(at, out, back, new float[][] {{-.04f, -.02f}, {1.04f, -.02f}, {1.12f, 1.5f}, {-.12f, 1.5f}}, 0xff2a1a22);
+        quad(at, out, back, new float[][] {{-.12f, 1.40f}, {1.12f, 1.40f}, {1.12f, 1.5f}, {-.12f, 1.5f}}, 0xff7a3a42);
+      }
+      if (chestUnder != null && plate > 0) {
+        // plating of a counter it learned: a pauldron, then a breastplate frame, then a second pauldron and rivets
+        int steel = 0xff5f666f, edge = 0xff30343a, light = 0xff9ca3ac;
+        quad(at, out, chestUnder, new float[][] {{-.10f, -.10f}, {.38f, -.10f}, {.38f, .22f}, {-.10f, .22f}}, steel);
+        quad(at, out, chestUnder, new float[][] {{-.10f, .19f}, {.38f, .19f}, {.38f, .25f}, {-.10f, .25f}}, edge);
+        quad(at, out, chestUnder, new float[][] {{-.10f, -.10f}, {.38f, -.10f}, {.38f, -.05f}, {-.10f, -.05f}}, light);
+        if (plate >= 2) {
+          for (var r : new float[][] {{.18f, .28f, .82f, .34f}, {.24f, .70f, .76f, .76f}, {.18f, .28f, .24f, .76f}, {.76f, .28f, .82f, .76f}}) {
+            quad(at, out, chestUnder, new float[][] {{r[0], r[1]}, {r[2], r[1]}, {r[2], r[3]}, {r[0], r[3]}}, steel);
+          }
+          quad(at, out, chestUnder, new float[][] {{.18f, .28f}, {.82f, .28f}, {.82f, .31f}, {.18f, .31f}}, light);
+        }
+        if (plate >= 3) {
+          quad(at, out, chestUnder, new float[][] {{.62f, -.10f}, {1.10f, -.10f}, {1.10f, .22f}, {.62f, .22f}}, steel);
+          quad(at, out, chestUnder, new float[][] {{.62f, .19f}, {1.10f, .19f}, {1.10f, .25f}, {.62f, .25f}}, edge);
+          quad(at, out, chestUnder, new float[][] {{.62f, -.10f}, {1.10f, -.10f}, {1.10f, -.05f}, {.62f, -.05f}}, light);
+          for (int i = 0; i < 3; i++) quad(at, out, chestUnder, new float[][] {{.34f + i * .16f, .62f}, {.39f + i * .16f, .62f}, {.39f + i * .16f, .67f}, {.34f + i * .16f, .67f}}, light);
+        }
+      }
+      if (chestOver != null && brand) {
+        // the brand: four ember strokes and a slash, a tally of the ones it has killed
+        for (int i = 0; i < 4; i++) quad(at, out, chestOver, new float[][] {{.16f + i * .09f, .50f}, {.19f + i * .09f, .50f}, {.19f + i * .09f, .72f}, {.16f + i * .09f, .72f}}, 0xffe8962f);
+        quad(at, out, chestOver, new float[][] {{.12f, .66f}, {.14f, .62f}, {.46f, .52f}, {.44f, .56f}}, 0xffe8962f);
+      }
       if (chest != null && dressed) {
         quad(at, out, chest, new float[][] {{.0f, .06f}, {.28f, .0f}, {1f, .78f}, {.94f, 1f}}, SASH[Math.floorMod(fs, SASH.length)]);
         for (int i = 0; i < ft; i++) {
@@ -224,19 +274,52 @@ final class NemesisClient {
   }
 
   /** The fronts of the first cube of the head, chest and right leg bones, each as three corners (top left, top right, bottom left); null where the rig has no such bone. */
-  private static Vector3f[][] faces(PactModel model) {
-    var found = new Vector3f[3][];
+  private static Vector3f[][] faces(PactModel model, int layer) {
+    var found = new Vector3f[6][];
+    float push = .006f + layer * .006f;
+    // the torso is the first box of its bone, but the bone also holds plates and belts that stand in front of and behind it: the face is
+    // pushed out to the outermost of them, so that what is drawn is not buried in the model
+    var torso = new Object[2][];
+    float[][] box = new float[2][];
     model.root().visit(new PoseStack(), (p, path, index, cube) -> {
+      int t = path.endsWith("/chest") ? 0 : path.endsWith("/body") ? 1 : -1;
+      if (t >= 0) {
+        if (index == 0) {
+          torso[t] = new Object[] {new org.joml.Matrix4f(p.pose())};
+          box[t] = new float[] {cube.minX, cube.maxX, cube.minY, cube.maxY, cube.minZ, cube.maxZ};
+        } else if (box[t] != null) {
+          box[t][4] = Math.min(box[t][4], cube.minZ);
+          box[t][5] = Math.max(box[t][5], cube.maxZ);
+        }
+        return;
+      }
       if (index != 0) return;
-      int slot = path.endsWith("/head") ? 0 : path.endsWith("/chest") ? 1 : path.endsWith("/legR") ? 2 : -1;
+      int slot = path.endsWith("/head") ? 0 : path.endsWith("/legR") ? 2 : -1;
       if (slot < 0 || found[slot] != null) return;
-      float z = cube.minZ / 16f - .006f;
+      float z = cube.minZ / 16f - push;
       found[slot] = new Vector3f[] {
         p.pose().transformPosition(new Vector3f(cube.minX / 16f, cube.minY / 16f, z)),
         p.pose().transformPosition(new Vector3f(cube.maxX / 16f, cube.minY / 16f, z)),
         p.pose().transformPosition(new Vector3f(cube.minX / 16f, cube.maxY / 16f, z))
       };
     });
+    int t = torso[0] != null ? 0 : torso[1] != null ? 1 : -1;
+    if (t >= 0) {
+      var m = (org.joml.Matrix4f) torso[t][0];
+      var x = box[t];
+      float zf = x[4] / 16f - push, zb = x[5] / 16f + push + .01f;
+      found[1] = new Vector3f[] {
+        m.transformPosition(new Vector3f(x[0] / 16f, x[2] / 16f, zf), new Vector3f()),
+        m.transformPosition(new Vector3f(x[1] / 16f, x[2] / 16f, zf), new Vector3f()),
+        m.transformPosition(new Vector3f(x[0] / 16f, x[3] / 16f, zf), new Vector3f())
+      };
+      // the back, seen from behind: its top left is the +x side
+      found[3] = new Vector3f[] {
+        m.transformPosition(new Vector3f(x[1] / 16f, x[2] / 16f, zb), new Vector3f()),
+        m.transformPosition(new Vector3f(x[0] / 16f, x[2] / 16f, zb), new Vector3f()),
+        m.transformPosition(new Vector3f(x[1] / 16f, x[3] / 16f, zb), new Vector3f())
+      };
+    }
     return found;
   }
 

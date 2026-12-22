@@ -127,6 +127,7 @@ final class NemesisLife {
     vengeance(d, list, now, rng);
     retirements(d, list, now, rng);
     defections(d, list, now, rng);
+    NemesisBonds.day(d, f, now, rng);
   }
 
   /** A captain takes a young one under its wing; the young one trains faster for it. */
@@ -169,6 +170,7 @@ final class NemesisLife {
         l.until = now + (3 + rng.nextInt(4)) * Nemesis.DAY;
         l.fear = Math.min(100, l.fear + 15);
         d.log(now, Chron.DUEL_WON, f(w), w.name, l.name, w.rank);
+        if (rng.nextInt(2) == 0) NemesisBonds.tie(d, l.id, w.id, NemesisBonds.Rel.DEBT, NemesisBonds.DEBT_W, now);
       }
       d.pend |= 1 << w.faction;
     }
@@ -244,6 +246,7 @@ final class NemesisLife {
       if (pa > pt) {
         Nemesis.gain(a, VENGEANCE_XP);
         d.log(now, Chron.VENGEANCE, a.faction, a.name, t.name, a.rank);
+        Nemesis.note(a, NemesisData.Beat.AVENGED, now, null, t.name, 0);
         Nemesis.kill(d, t, now, 3, a.name);
       } else {
         a.state = State.WOUNDED;
@@ -267,6 +270,7 @@ final class NemesisLife {
     n.left = now;
     n.usurper = false;
     n.entity = null;
+    Nemesis.note(n, NemesisData.Beat.RETIRED, now, null, "", n.rank);
     Nemesis.unlink(d, n);
     d.log(now, Chron.RETIRED, n.faction, n.name, "", n.rank);
     legacy(d, n, now, 0, "", null);
@@ -326,6 +330,8 @@ final class NemesisLife {
    */
   static void legacy(NemesisData d, Rec n, long now, int how, String by, UUID killer) {
     n.left = now;
+    // the people who loved it, and the ones it stood beside, swear to find a player who killed it (before the ties of teaching are cut below)
+    if (how == 1 && killer != null) NemesisFate.sworn(d, n, killer, by, now);
     var heirs = new ArrayList<Rec>();
     for (var o : d.fac[n.faction]) if (o != n && o.state.seated() && o.state != State.CAPTIVE && (n.id.equals(o.mentor) || n.id.equals(o.kin) && o.id.equals(n.kin))) heirs.add(o);
     Rec heir = null;
@@ -347,7 +353,7 @@ final class NemesisLife {
         Nemesis.remember(o, Mem.YOU_KILLED_KIN, killer, now, 0);
         o.bounty = Math.min(500, o.bounty + 25 + 15 * n.rank);
         sworn = true;
-      } else if ((how == 3 || how == 5) && !by.isEmpty()) {
+      } else if ((how == 3 || how == 5 || how == 6) && !by.isEmpty()) {
         for (var k : d.fac[n.faction]) if (k.name.equals(by) && k != o && k.state != State.DEAD) o.vow = k.id;
         sworn |= o.vow != null;
       }

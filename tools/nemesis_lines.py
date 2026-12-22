@@ -38,6 +38,8 @@ NEED = {
     'challenge': 5, 'ambush': 5, 'hostage': 5, 'trap': 5, 'exec': 5, 'interrogate': 5, 'blackmail': 5, 'chase': 4,
     'rematch.KILLED_YOU': 3, 'rematch.YOU_FLED': 3, 'rematch.SPARED': 3,
     'deal': 5, 'duel.accept': 3, 'duel.decline': 3, 'paid': 3, 'freed': 3,
+    # the depth round (tools/nemesis_lines_depth.py)
+    'again.TOOK_FROM_YOU': 4, 'again.TOOK_FROM_YOU+w': 2, 'honour': 4, 'return': 4, 'bounty': 5, 'vengeance': 5, 'traitor': 4, 'ghost': 4,
 }
 FLAVOR_NEED = 8
 
@@ -74,6 +76,7 @@ def main():
     for bloc in BLOCS:
         lines = dict(load('nemesis_lines_' + bloc))
         lines.update(load('nemesis_lines_scenes').get(bloc, {}))
+        lines.update(load('nemesis_lines_depth').get(bloc, {}))
         index[bloc] = {}
         for cat, need in NEED.items():
             have = len(lines.get(cat, []))

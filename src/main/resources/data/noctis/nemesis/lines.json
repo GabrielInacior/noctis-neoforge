@@ -180,6 +180,16 @@
    "noctis.nem.house.again_stole_from.3",
    "noctis.nem.house.again_stole_from.4"
   ],
+  "again.TOOK_FROM_YOU": [
+   "noctis.nem.house.again_took_from_you.1",
+   "noctis.nem.house.again_took_from_you.2",
+   "noctis.nem.house.again_took_from_you.3",
+   "noctis.nem.house.again_took_from_you.4"
+  ],
+  "again.TOOK_FROM_YOU+w": [
+   "noctis.nem.house.again_took_from_you_w.1",
+   "noctis.nem.house.again_took_from_you_w.2"
+  ],
   "again.USED_FIRE": [
    "noctis.nem.house.again_used_fire.1",
    "noctis.nem.house.again_used_fire.2",
@@ -325,6 +335,13 @@
    "noctis.nem.house.blackmail.4",
    "noctis.nem.house.blackmail.5"
   ],
+  "bounty": [
+   "noctis.nem.house.bounty.1",
+   "noctis.nem.house.bounty.2",
+   "noctis.nem.house.bounty.3",
+   "noctis.nem.house.bounty.4",
+   "noctis.nem.house.bounty.5"
+  ],
   "bribe.no": [
    "noctis.nem.house.bribe_no.1",
    "noctis.nem.house.bribe_no.2",
@@ -419,6 +436,12 @@
    "noctis.nem.house.freed.2",
    "noctis.nem.house.freed.3"
   ],
+  "ghost": [
+   "noctis.nem.house.ghost.1",
+   "noctis.nem.house.ghost.2",
+   "noctis.nem.house.ghost.3",
+   "noctis.nem.house.ghost.4"
+  ],
   "gloat": [
    "noctis.nem.house.gloat.1",
    "noctis.nem.house.gloat.2",
@@ -428,6 +451,12 @@
    "noctis.nem.house.gloat.6",
    "noctis.nem.house.gloat.7",
    "noctis.nem.house.gloat.8"
+  ],
+  "honour": [
+   "noctis.nem.house.honour.1",
+   "noctis.nem.house.honour.2",
+   "noctis.nem.house.honour.3",
+   "noctis.nem.house.honour.4"
   ],
   "hostage": [
    "noctis.nem.house.hostage.1",
@@ -490,10 +519,22 @@
    "noctis.nem.house.respect.4",
    "noctis.nem.house.respect.5"
   ],
+  "return": [
+   "noctis.nem.house.return.1",
+   "noctis.nem.house.return.2",
+   "noctis.nem.house.return.3",
+   "noctis.nem.house.return.4"
+  ],
   "surrender": [
    "noctis.nem.house.surrender.1",
    "noctis.nem.house.surrender.2",
    "noctis.nem.house.surrender.3"
+  ],
+  "traitor": [
+   "noctis.nem.house.traitor.1",
+   "noctis.nem.house.traitor.2",
+   "noctis.nem.house.traitor.3",
+   "noctis.nem.house.traitor.4"
   ],
   "trap": [
    "noctis.nem.house.trap.1",
@@ -501,6 +542,13 @@
    "noctis.nem.house.trap.3",
    "noctis.nem.house.trap.4",
    "noctis.nem.house.trap.5"
+  ],
+  "vengeance": [
+   "noctis.nem.house.vengeance.1",
+   "noctis.nem.house.vengeance.2",
+   "noctis.nem.house.vengeance.3",
+   "noctis.nem.house.vengeance.4",
+   "noctis.nem.house.vengeance.5"
   ]
  },
  "order": {
@@ -582,6 +630,16 @@
    "noctis.nem.order.again_stole_from.2",
    "noctis.nem.order.again_stole_from.3",
    "noctis.nem.order.again_stole_from.4"
+  ],
+  "again.TOOK_FROM_YOU": [
+   "noctis.nem.order.again_took_from_you.1",
+   "noctis.nem.order.again_took_from_you.2",
+   "noctis.nem.order.again_took_from_you.3",
+   "noctis.nem.order.again_took_from_you.4"
+  ],
+  "again.TOOK_FROM_YOU+w": [
+   "noctis.nem.order.again_took_from_you_w.1",
+   "noctis.nem.order.again_took_from_you_w.2"
   ],
   "again.USED_FIRE": [
    "noctis.nem.order.again_used_fire.1",
@@ -728,6 +786,13 @@
    "noctis.nem.order.blackmail.4",
    "noctis.nem.order.blackmail.5"
   ],
+  "bounty": [
+   "noctis.nem.order.bounty.1",
+   "noctis.nem.order.bounty.2",
+   "noctis.nem.order.bounty.3",
+   "noctis.nem.order.bounty.4",
+   "noctis.nem.order.bounty.5"
+  ],
   "bribe.no": [
    "noctis.nem.order.bribe_no.1",
    "noctis.nem.order.bribe_no.2",
@@ -822,6 +887,12 @@
    "noctis.nem.order.freed.2",
    "noctis.nem.order.freed.3"
   ],
+  "ghost": [
+   "noctis.nem.order.ghost.1",
+   "noctis.nem.order.ghost.2",
+   "noctis.nem.order.ghost.3",
+   "noctis.nem.order.ghost.4"
+  ],
   "gloat": [
    "noctis.nem.order.gloat.1",
    "noctis.nem.order.gloat.2",
@@ -831,6 +902,12 @@
    "noctis.nem.order.gloat.6",
    "noctis.nem.order.gloat.7",
    "noctis.nem.order.gloat.8"
+  ],
+  "honour": [
+   "noctis.nem.order.honour.1",
+   "noctis.nem.order.honour.2",
+   "noctis.nem.order.honour.3",
+   "noctis.nem.order.honour.4"
   ],
   "hostage": [
    "noctis.nem.order.hostage.1",
@@ -893,10 +970,22 @@
    "noctis.nem.order.respect.4",
    "noctis.nem.order.respect.5"
   ],
+  "return": [
+   "noctis.nem.order.return.1",
+   "noctis.nem.order.return.2",
+   "noctis.nem.order.return.3",
+   "noctis.nem.order.return.4"
+  ],
   "surrender": [
    "noctis.nem.order.surrender.1",
    "noctis.nem.order.surrender.2",
    "noctis.nem.order.surrender.3"
+  ],
+  "traitor": [
+   "noctis.nem.order.traitor.1",
+   "noctis.nem.order.traitor.2",
+   "noctis.nem.order.traitor.3",
+   "noctis.nem.order.traitor.4"
   ],
   "trap": [
    "noctis.nem.order.trap.1",
@@ -904,6 +993,13 @@
    "noctis.nem.order.trap.3",
    "noctis.nem.order.trap.4",
    "noctis.nem.order.trap.5"
+  ],
+  "vengeance": [
+   "noctis.nem.order.vengeance.1",
+   "noctis.nem.order.vengeance.2",
+   "noctis.nem.order.vengeance.3",
+   "noctis.nem.order.vengeance.4",
+   "noctis.nem.order.vengeance.5"
   ]
  },
  "pack": {
@@ -985,6 +1081,16 @@
    "noctis.nem.pack.again_stole_from.2",
    "noctis.nem.pack.again_stole_from.3",
    "noctis.nem.pack.again_stole_from.4"
+  ],
+  "again.TOOK_FROM_YOU": [
+   "noctis.nem.pack.again_took_from_you.1",
+   "noctis.nem.pack.again_took_from_you.2",
+   "noctis.nem.pack.again_took_from_you.3",
+   "noctis.nem.pack.again_took_from_you.4"
+  ],
+  "again.TOOK_FROM_YOU+w": [
+   "noctis.nem.pack.again_took_from_you_w.1",
+   "noctis.nem.pack.again_took_from_you_w.2"
   ],
   "again.USED_FIRE": [
    "noctis.nem.pack.again_used_fire.1",
@@ -1131,6 +1237,13 @@
    "noctis.nem.pack.blackmail.4",
    "noctis.nem.pack.blackmail.5"
   ],
+  "bounty": [
+   "noctis.nem.pack.bounty.1",
+   "noctis.nem.pack.bounty.2",
+   "noctis.nem.pack.bounty.3",
+   "noctis.nem.pack.bounty.4",
+   "noctis.nem.pack.bounty.5"
+  ],
   "bribe.no": [
    "noctis.nem.pack.bribe_no.1",
    "noctis.nem.pack.bribe_no.2",
@@ -1225,6 +1338,12 @@
    "noctis.nem.pack.freed.2",
    "noctis.nem.pack.freed.3"
   ],
+  "ghost": [
+   "noctis.nem.pack.ghost.1",
+   "noctis.nem.pack.ghost.2",
+   "noctis.nem.pack.ghost.3",
+   "noctis.nem.pack.ghost.4"
+  ],
   "gloat": [
    "noctis.nem.pack.gloat.1",
    "noctis.nem.pack.gloat.2",
@@ -1234,6 +1353,12 @@
    "noctis.nem.pack.gloat.6",
    "noctis.nem.pack.gloat.7",
    "noctis.nem.pack.gloat.8"
+  ],
+  "honour": [
+   "noctis.nem.pack.honour.1",
+   "noctis.nem.pack.honour.2",
+   "noctis.nem.pack.honour.3",
+   "noctis.nem.pack.honour.4"
   ],
   "hostage": [
    "noctis.nem.pack.hostage.1",
@@ -1296,10 +1421,22 @@
    "noctis.nem.pack.respect.4",
    "noctis.nem.pack.respect.5"
   ],
+  "return": [
+   "noctis.nem.pack.return.1",
+   "noctis.nem.pack.return.2",
+   "noctis.nem.pack.return.3",
+   "noctis.nem.pack.return.4"
+  ],
   "surrender": [
    "noctis.nem.pack.surrender.1",
    "noctis.nem.pack.surrender.2",
    "noctis.nem.pack.surrender.3"
+  ],
+  "traitor": [
+   "noctis.nem.pack.traitor.1",
+   "noctis.nem.pack.traitor.2",
+   "noctis.nem.pack.traitor.3",
+   "noctis.nem.pack.traitor.4"
   ],
   "trap": [
    "noctis.nem.pack.trap.1",
@@ -1307,6 +1444,13 @@
    "noctis.nem.pack.trap.3",
    "noctis.nem.pack.trap.4",
    "noctis.nem.pack.trap.5"
+  ],
+  "vengeance": [
+   "noctis.nem.pack.vengeance.1",
+   "noctis.nem.pack.vengeance.2",
+   "noctis.nem.pack.vengeance.3",
+   "noctis.nem.pack.vengeance.4",
+   "noctis.nem.pack.vengeance.5"
   ]
  }
 }

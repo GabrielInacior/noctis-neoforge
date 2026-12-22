@@ -119,8 +119,9 @@ final class NemesisNet {
    * what the player knows: a face is style and weapon, a fight adds the origin and the ties, a file adds the turning point, the want, the
    * secret and the weakness behind a fear.
    */
-  record Dossier(List<Component> persona, List<Component> history, List<Component> ties, List<Component> timeline, int bounty, Component find, int post, boolean wanted) {
-    static final Dossier NONE = new Dossier(List.of(), List.of(), List.of(), List.of(), 0, Component.empty(), -1, false);
+  record Dossier(List<Component> persona, List<Component> history, List<Component> ties, List<Component> timeline, int bounty, Component find, int post, boolean wanted,
+      List<Component> habits, List<Component> life, List<Component> quotes, List<Component> bonds) {
+    static final Dossier NONE = new Dossier(List.of(), List.of(), List.of(), List.of(), 0, Component.empty(), -1, false, List.of(), List.of(), List.of(), List.of());
 
     void write(RegistryFriendlyByteBuf b) {
       texts(b, persona);
@@ -131,10 +132,14 @@ final class NemesisNet {
       text(b, find);
       b.writeVarInt(post + 1);
       b.writeBoolean(wanted);
+      texts(b, habits);
+      texts(b, life);
+      texts(b, quotes);
+      texts(b, bonds);
     }
 
     static Dossier read(RegistryFriendlyByteBuf b) {
-      return new Dossier(texts(b), texts(b), texts(b), texts(b), b.readVarInt(), text(b), b.readVarInt() - 1, b.readBoolean());
+      return new Dossier(texts(b), texts(b), texts(b), texts(b), b.readVarInt(), text(b), b.readVarInt() - 1, b.readBoolean(), texts(b), texts(b), texts(b), texts(b));
     }
   }
 
@@ -166,6 +171,15 @@ final class NemesisNet {
     }
   }
 
+  /**
+   * One edge of the relations graph as this player may read it (docs/NEMESIS.md, "Depth round"): {@code a} and {@code b} are the ids of two
+   * Nemeses, or a faction node ({@link NemesisData#factionNode}), {@code kind} the ordinal of a {@link NemesisBonds.Rel} and {@code w} its weight.
+   */
+  record Link(String a, String b, int kind, int w) {}
+
+  /** A person who is at the far end of a {@link Link} but not on this page: its name, its clan and its rank. */
+  record Outer(String id, Component name, int faction, int rank) {}
+
   /** A settlement of the faction. */
   record Place(Component name, int x, int z, int tier, Component state) {}
 
@@ -173,7 +187,8 @@ final class NemesisNet {
   record Tie(int faction, int value, Component state) {}
 
   /** One page of the Clans screen: everything about one faction, for one player. */
-  record Pages(boolean open, int faction, int pact, int esteem, int grudge, int rung, Component elder, List<Card> cards, List<Component> chronicle, List<Place> places, List<Tie> ties) implements CustomPacketPayload {
+  record Pages(boolean open, int faction, int pact, int esteem, int grudge, int rung, Component elder, List<Card> cards, List<Component> chronicle, List<Place> places, List<Tie> ties,
+      List<Link> links, List<Outer> outer) implements CustomPacketPayload {
     static final Type<Pages> TYPE = id("nemesis_pages");
     static final StreamCodec<RegistryFriendlyByteBuf, Pages> CODEC = StreamCodec.of(Pages::write, Pages::read);
 
@@ -202,6 +217,20 @@ final class NemesisNet {
         b.writeInt(t.value);
         text(b, t.state);
       }
+      b.writeVarInt(p.links.size());
+      for (var k : p.links) {
+        b.writeUtf(k.a);
+        b.writeUtf(k.b);
+        b.writeVarInt(k.kind);
+        b.writeVarInt(k.w);
+      }
+      b.writeVarInt(p.outer.size());
+      for (var o : p.outer) {
+        b.writeUtf(o.id);
+        text(b, o.name);
+        b.writeVarInt(o.faction);
+        b.writeVarInt(o.rank);
+      }
     }
 
     private static Pages read(RegistryFriendlyByteBuf b) {
@@ -218,7 +247,13 @@ final class NemesisNet {
       int tn = Math.min(32, b.readVarInt());
       var ties = new ArrayList<Tie>();
       for (int i = 0; i < tn; i++) ties.add(new Tie(b.readVarInt(), b.readInt(), text(b)));
-      return new Pages(open, faction, pact, esteem, grudge, rung, elder, cards, chronicle, places, ties);
+      int ln = Math.min(LINKS, b.readVarInt());
+      var links = new ArrayList<Link>();
+      for (int i = 0; i < ln; i++) links.add(new Link(b.readUtf(), b.readUtf(), b.readVarInt(), b.readVarInt()));
+      int on = Math.min(OUTER, b.readVarInt());
+      var outer = new ArrayList<Outer>();
+      for (int i = 0; i < on; i++) outer.add(new Outer(b.readUtf(), text(b), b.readVarInt(), b.readVarInt()));
+      return new Pages(open, faction, pact, esteem, grudge, rung, elder, cards, chronicle, places, ties, links, outer);
     }
 
     public Type<Pages> type() {
@@ -367,7 +402,60 @@ final class NemesisNet {
     }
     var ties = new ArrayList<Tie>();
     for (int o = 0; o < NemesisData.F; o++) if (o != f) ties.add(new Tie(o, brain.relation(f, o), T.tr(brain.stateOf(f, o).label)));
-    return new Pages(open, f, Noctis.get(p, "path"), brain.esteem(p.getUUID(), f), brain.grudge(p.getUUID(), f), brain.rung(p.getUUID(), f), Compact.elderLine(d, f), cards, chronicle, places, ties);
+    var links = new ArrayList<Link>();
+    var outer = new ArrayList<Outer>();
+    bonds(d, p.getUUID(), list, cards, links, outer);
+    return new Pages(open, f, Noctis.get(p, "path"), brain.esteem(p.getUUID(), f), brain.grudge(p.getUUID(), f), brain.rung(p.getUUID(), f), Compact.elderLine(d, f), cards, chronicle, places, ties, links, outer);
+  }
+
+  /** The most edges and outer people a page carries. */
+  static final int LINKS = 90, OUTER = 24;
+
+  /**
+   * The relations of the people on a page, cut to what the player knows: an edge is shown when the player knows one end at level 2 (a
+   * lover, a debt and a plot at level 3). A person off the page is shown as an outer node only when the player has met it.
+   */
+  static void bonds(NemesisData d, UUID player, List<Rec> list, List<Card> cards, List<Link> links, List<Outer> outer) {
+    var onPage = new java.util.HashSet<String>();
+    for (var c : cards) onPage.add(c.id());
+    var recs = new ArrayList<Rec>();
+    for (var n : list) if (onPage.contains(n.id.toString())) recs.add(n);
+    var edges = new ArrayList<>(NemesisBonds.edges(d, recs));
+    edges.sort(Comparator.comparingInt((NemesisBonds.Edge e) -> -e.w()).thenComparing(e -> e.kind().ordinal()));
+    var seen = new java.util.HashSet<String>();
+    for (var e : edges) {
+      if (links.size() >= LINKS) break;
+      var a = d.get(e.a());
+      var b = d.get(e.b());
+      int ka = a == null ? 0 : knows(a, player), kb = b == null ? 0 : knows(b, player);
+      int need = e.kind() == NemesisBonds.Rel.LOVER || e.kind() == NemesisBonds.Rel.DEBT || e.kind() == NemesisBonds.Rel.PLOT ? 3 : 2;
+      if (Math.max(ka, kb) < need) continue;
+      // an end that is a person must be one the player has met, a faction node is always known
+      if (a != null && ka < 1 || b != null && kb < 1) continue;
+      if (a == null && NemesisData.factionOf(e.a()) < 0 || b == null && NemesisData.factionOf(e.b()) < 0) continue;
+      for (var o : new Rec[] {a, b}) {
+        if (o != null && !onPage.contains(o.id.toString()) && seen.add(o.id.toString()) && outer.size() < OUTER) outer.add(new Outer(o.id.toString(), Component.literal(o.name), o.faction, o.rank));
+      }
+      links.add(new Link(e.a().toString(), e.b().toString(), e.kind().ordinal(), e.w()));
+    }
+    // an edge to a person that did not fit as an outer node is dropped
+    var known = new java.util.HashSet<String>(onPage);
+    for (var o : outer) known.add(o.id());
+    links.removeIf(k -> {
+      for (var end : new String[] {k.a(), k.b()}) {
+        var id = NemesisData.uuid(end);
+        if (id != null && NemesisData.factionOf(id) < 0 && !known.contains(end)) return true;
+      }
+      return false;
+    });
+  }
+
+  /** What a player knows of a Nemesis, with the rule the cards use: the head of a clan is no secret, a recruit or a prisoner is known well. */
+  private static int knows(Rec n, UUID player) {
+    int k = n.knowledge(player);
+    if (n.rank == Nemesis.MAX_RANK && n.state.seated()) k = Math.max(k, 1);
+    if (player.equals(n.turned) || player.equals(n.captor)) k = Math.max(k, 2);
+    return k;
   }
 
   /** One Nemesis as one player knows it. The head of a clan is no secret. */
@@ -405,11 +493,15 @@ final class NemesisNet {
     boolean shown = k >= 1;
     return new Card(n.id.toString(), n.rank, n.state.ordinal(), k, name, Nemesis.rankName(bloc, n.rank), epithet, traits, k >= 2 ? 0 : all.length, memories,
         k >= 1 ? n.kills : 0, shown ? n.scars : 0, shown ? n.seed & 0xffff : 0, k >= 2 ? n.traits : 0, shown ? NemesisPersona.look(n) : 0, rival, where, here, x, z, captive, mine, mine && NemesisVerbs.summonReady(n, now), n.heir && n.state != NemesisData.State.DEAD,
-        mine ? mole(d, n, player, now) : MoleFile.NONE, dossier(d, n, player, k, mine));
+        mine ? mole(d, n, player, now) : MoleFile.NONE, dossier(d, n, player, k, mine, now));
   }
 
   /** The dossier of a Nemesis for one player (see {@link Dossier}). Bounded: eight lines of timeline, the rest a handful. */
   static Dossier dossier(NemesisData d, Rec n, UUID player, int k, boolean mine) {
+    return dossier(d, n, player, k, mine, d.chronicle.isEmpty() ? 0 : d.chronicle.peekLast().time);
+  }
+
+  static Dossier dossier(NemesisData d, Rec n, UUID player, int k, boolean mine, long now) {
     if (k < 1) return Dossier.NONE;
     var persona = new ArrayList<Component>();
     persona.add(NemesisPersona.style(n));
@@ -459,7 +551,41 @@ final class NemesisNet {
     }
     int post = mine ? NemesisLife.post(n).ordinal() : -1;
     boolean wanted = n.state.seated() && !mine && (n.bounty > 0 || NemesisBody.remembers(n, player, Mem.KILLED_YOU, Mem.YOU_KILLED_KIN, Mem.KILLED_FRIEND, Mem.HUMILIATED, Mem.BETRAYED, Mem.STOLE_FROM, Mem.DECLINED));
-    return new Dossier(persona, history, ties, timeline, n.bounty, find, post, wanted);
+    var habits = new ArrayList<Component>();
+    if (k >= 2) {
+      var type = NemesisArc.of(n);
+      habits.add(T.tr("Temper: %s. %s", T.tr(type.label), T.tr(type.habit)));
+      if (k >= 3) habits.add(T.tr("How to meet it: %s", T.tr(type.counter)));
+      habits.addAll(NemesisArc.learned(n));
+      if (NemesisArc.hunts(n, NemesisArc.hated(n)) && k >= 3) habits.add(T.tr("It hunts one pact above the rest."));
+    }
+    var life = new ArrayList<Component>();
+    if (k >= 2) {
+      for (var it = n.hist.descendingIterator(); it.hasNext() && life.size() < NemesisData.HIST;) {
+        var b = it.next();
+        // what was done to the player, or by them, is for whoever it happened to; the rest is for those who know it well
+        boolean yours = player.equals(b.who);
+        if (b.who != null && !yours && k < 3) continue;
+        life.add(Component.empty().append(T.tr("Day %s", b.day)).append("  ").append(NemesisBonds.beat(n, b)));
+      }
+    }
+    var quotes = new ArrayList<Component>();
+    if (k >= 1) {
+      long today = now / Nemesis.DAY;
+      for (var it = n.quotes.descendingIterator(); it.hasNext();) {
+        var q = it.next();
+        if (player.equals(q.who)) quotes.add(Component.empty().append(T.tr("Day %s", q.day)).append("  ").append(T.tr("\"%s\"", NemesisLines.quoted(n, q, T.tr("you"), Math.max(today, q.day)))));
+      }
+    }
+    var bonds = new ArrayList<Component>();
+    if (k >= 2) {
+      for (var e : NemesisBonds.edges(d, List.of(n))) {
+        if (e.kind() == NemesisBonds.Rel.HOME) continue;
+        if ((e.kind() == NemesisBonds.Rel.LOVER || e.kind() == NemesisBonds.Rel.DEBT || e.kind() == NemesisBonds.Rel.PLOT) && k < 3) continue;
+        if (bonds.size() < 10 && (e.kind() == NemesisBonds.Rel.ALLY || e.kind() == NemesisBonds.Rel.HATE || e.kind() == NemesisBonds.Rel.DEBT || e.kind() == NemesisBonds.Rel.BETRAYED)) bonds.add(NemesisBonds.describe(d, e, n));
+      }
+    }
+    return new Dossier(persona, history, ties, timeline, n.bounty, find, post, wanted, habits, life, quotes, bonds);
   }
 
   /** The Mole's file for its player: the numbers, the climb, what can be done today. */

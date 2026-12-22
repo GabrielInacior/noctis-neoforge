@@ -145,10 +145,16 @@ final class NemesisQuirks {
   /** Why this one has come for this player, from the newest thing between them. */
   static MutableComponent why(Rec n, UUID player, int owner, int rung) {
     if (player.equals(n.defect)) return T.tr("They have left their clan, and yours is the only door they have left.");
+    if (NemesisFate.traitor(n, player)) return T.tr("They are here because you spared them, and they have decided that it was a mistake.");
+    if (n.avenges != null && n.avenges.equals(player)) {
+      var lost = NemesisFate.lost(n);
+      return lost.isEmpty() ? T.tr("They are here because they swore to find you.") : T.tr("They are here because you killed %s, and they swore to find you.", lost);
+    }
     var last = NemesisBody.newest(n, player);
     if (last != null) {
       long day = last.time / Nemesis.DAY;
       return switch (last.kind) {
+        case TOOK_FROM_YOU -> T.tr("They are here because they took something of yours on day %s, and want to see what else you carry.", day);
         case KILLED_YOU -> T.tr("They are here because they killed you on day %s, and want to do it again.", day);
         case YOU_FLED -> T.tr("They are here because you ran from them on day %s.", day);
         case SPARED -> T.tr("They are here because you let them live on day %s.", day);

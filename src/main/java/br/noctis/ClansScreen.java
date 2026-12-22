@@ -1,5 +1,6 @@
 package br.noctis;
 
+import br.noctis.NemesisBonds.Rel;
 import br.noctis.NemesisData.State;
 import br.noctis.NemesisNet.Ask;
 import br.noctis.NemesisNet.Card;
@@ -30,8 +31,8 @@ import org.lwjgl.glfw.GLFW;
  */
 final class ClansScreen extends Screen {
   private static final int GREEN = 0xff9cdeb2, GOLD = 0xffe3ad66, TEXT = 0xffe8dbe2, MUTED = 0xff9d8894, FAINT = 0xff6e5a66, RED = 0xffc0283c, LINE = 0xff4a3442;
-  static final String[] TABS = {T.n("Order"), T.n("File"), T.n("Land"), T.n("Feuds"), T.n("Chronicle"), T.n("World")};
-  static final int WORLD = 5;
+  static final String[] TABS = {T.n("Order"), T.n("File"), T.n("Land"), T.n("Feuds"), T.n("Chronicle"), T.n("World"), T.n("Bonds")};
+  static final int WORLD = 5, BONDS = 6;
 
   private Pages pages;
   int tab;
@@ -163,6 +164,7 @@ final class ClansScreen extends Screen {
       case 2 -> land(g);
       case 3 -> feuds(g);
       case WORLD -> world(g, mx, my);
+      case BONDS -> bonds(g, mx, my);
       default -> chronicle(g);
     }
     g.disableScissor();
@@ -288,7 +290,12 @@ final class ClansScreen extends Screen {
         int sx = x + i * (size + 3);
         if (i < here.size()) {
           var card = here.get(i);
-          seat(g, card, sx, y, size, c, mx, my);
+          seat(g, card, sx, y, size, c, mx, my, () -> {
+            DialogueClient.sound("journal.page", .5f, 1);
+            selected = card.id();
+            tab = 1;
+            scroll = 0;
+          });
           placed.put(card.id(), new int[] {sx, y});
         } else if (r > 1) {
           outline(g, sx, y, size, size, LINE);
@@ -316,7 +323,7 @@ final class ClansScreen extends Screen {
     }
   }
 
-  private void seat(GuiGraphicsExtractor g, Card card, int x, int y, int size, int c, int mx, int my) {
+  private void seat(GuiGraphicsExtractor g, Card card, int x, int y, int size, int c, int mx, int my, Runnable click) {
     boolean over = inside(mx, my, x, y, size, size);
     var state = State.of(card.state());
     g.fill(x, y, x + size, y + size, over ? GOLD : card.id().equals(selected) ? GOLD : c);
@@ -355,12 +362,7 @@ final class ClansScreen extends Screen {
       if (card.heir()) lines.add(Component.literal(TC.s("Named heir of an Elder")).withColor(GOLD & 0xffffff));
       tip = lines;
     }
-    hits.add(new Hit(x, y, size, size, () -> {
-      DialogueClient.sound("journal.page", .5f, 1);
-      selected = card.id();
-      tab = 1;
-      scroll = 0;
-    }));
+    hits.add(new Hit(x, y, size, size, click));
   }
 
   private LivingEntity body(Card card) {
@@ -501,13 +503,18 @@ final class ClansScreen extends Screen {
       y = head(g, TC.s("Who they are"), tx, y + 5, tw);
       for (var ln : dos.persona()) y = paragraph(g, ln.getString(), tx, y + 2, tw, TEXT);
     }
+    if (!dos.habits().isEmpty()) {
+      y = head(g, TC.s("How they fight"), tx, y + 5, tw);
+      for (var ln : dos.habits()) y = paragraph(g, ln.getString(), tx, y + 2, tw, TEXT);
+    }
     if (!dos.history().isEmpty()) {
       y = head(g, TC.s("Where they came from"), tx, y + 5, tw);
       for (var ln : dos.history()) y = paragraph(g, ln.getString(), tx, y + 2, tw, TEXT);
     }
-    if (!dos.ties().isEmpty()) {
+    if (!dos.ties().isEmpty() || !dos.bonds().isEmpty()) {
       y = head(g, TC.s("Ties"), tx, y + 5, tw);
       for (var ln : dos.ties()) y = paragraph(g, ln.getString(), tx, y + 2, tw, TEXT);
+      for (var ln : dos.bonds()) y = paragraph(g, ln.getString(), tx, y + 2, tw, TEXT);
     }
     y = head(g, TC.s("Traits"), tx, y + 5, tw);
     for (var t : card.traits()) {
@@ -520,6 +527,14 @@ final class ClansScreen extends Screen {
     y = head(g, TC.s("Between you"), tx, y + 5, tw);
     if (card.memories().isEmpty()) y = paragraph(g, TC.s("Nothing has happened between you yet."), tx, y + 2, tw, FAINT);
     for (var m : card.memories()) y = paragraph(g, m.getString(), tx, y + 2, tw, TEXT);
+    if (!dos.quotes().isEmpty()) {
+      y = head(g, TC.s("What they told you"), tx, y + 5, tw);
+      for (var ln : dos.quotes()) y = paragraph(g, ln.getString(), tx, y + 2, tw, MUTED);
+    }
+    if (!dos.life().isEmpty()) {
+      y = head(g, TC.s("Their life so far"), tx, y + 5, tw);
+      for (var ln : dos.life()) y = paragraph(g, ln.getString(), tx, y + 2, tw, TEXT);
+    }
     if (!dos.timeline().isEmpty()) {
       y = head(g, TC.s("What the chronicle says"), tx, y + 5, tw);
       for (var ln : dos.timeline()) y = paragraph(g, ln.getString(), tx, y + 2, tw, MUTED);
@@ -724,6 +739,245 @@ final class ClansScreen extends Screen {
       y += 10;
     }
     return y;
+  }
+
+  // ------------------------------------------------------------------ the web of bonds
+
+  /** What each kind of bond is drawn in, indexed by {@link Rel#ordinal}. */
+  private static final int[] REL_COLOR = {0xffc9a25a, 0xff7fb8e0, 0xfff08ab8, 0xffe0703c, 0xffb36ad9, 0xffc0283c, 0xff6e5a66, 0xff6fc27a, 0xffd04040, 0xff5cc8c0, 0xffeeeeee};
+  /** The filters: a group of kinds each, its name and the colour of its swatch. */
+  private static final String[] GROUP_NAME = {T.n("Blood and love"), T.n("Alliances"), T.n("Hatred and feuds"), T.n("Treachery"), T.n("Debts")};
+  private static final int[] GROUP_BITS = {1 << Rel.KIN.ordinal() | 1 << Rel.MENTOR.ordinal() | 1 << Rel.LOVER.ordinal(), 1 << Rel.ALLY.ordinal(),
+    1 << Rel.HATE.ordinal() | 1 << Rel.RIVAL.ordinal() | 1 << Rel.VOW.ordinal(), 1 << Rel.PLOT.ordinal() | 1 << Rel.BETRAYED.ordinal(), 1 << Rel.DEBT.ordinal()};
+  private static final int[] GROUP_COLOR = {REL_COLOR[Rel.KIN.ordinal()], REL_COLOR[Rel.ALLY.ordinal()], REL_COLOR[Rel.HATE.ordinal()], REL_COLOR[Rel.BETRAYED.ordinal()], REL_COLOR[Rel.DEBT.ordinal()]};
+  /** The groups switched off (a bit each) and the person the player has pointed at. */
+  int bondOff;
+  String bondFocus = "";
+
+  private static int group(int kind) {
+    for (int i = 0; i < GROUP_BITS.length; i++) if ((GROUP_BITS[i] >> kind & 1) != 0) return i;
+    return -1;
+  }
+
+  /** For the capture scene: the person on this page that has the most ties drawn. */
+  String busiest() {
+    var count = new HashMap<String, Integer>();
+    for (var k : pages.links()) {
+      count.merge(k.a(), 1, Integer::sum);
+      count.merge(k.b(), 1, Integer::sum);
+    }
+    String best = "";
+    int most = -1;
+    for (var c : pages.cards()) {
+      int n = count.getOrDefault(c.id(), 0);
+      if (n > most) {
+        most = n;
+        best = c.id();
+      }
+    }
+    return best;
+  }
+
+  /** For the capture scene: switch groups off (a bit each) and point at somebody. */
+  void focus(String id, int off) {
+    bondFocus = id;
+    bondOff = off;
+  }
+
+  private String nameOf(String id, Map<String, Card> cards, Map<String, NemesisNet.Outer> outer) {
+    var c = cards.get(id);
+    if (c != null) return c.name().getString();
+    var o = outer.get(id);
+    if (o != null) return o.name().getString();
+    var u = NemesisData.uuid(id);
+    int f = u == null ? -1 : NemesisData.factionOf(u);
+    return f >= 0 ? Denizens.FACTIONS[f].title().getString() : "?";
+  }
+
+  private void bonds(GuiGraphicsExtractor g, int mx, int my) {
+    int y = cy + 4 - scroll, top = y;
+    // the filters
+    int bx = cx;
+    for (int i = 0; i < GROUP_NAME.length; i++) {
+      String label = UiKit.fit(font, TC.s(GROUP_NAME[i]), cw - 30);
+      int bw = font.width(label) + 24;
+      if (bx > cx && bx + bw > cx + cw) {
+        bx = cx;
+        y += 20;
+      }
+      boolean on = (bondOff >> i & 1) == 0, over = inside(mx, my, bx, y, bw, 18) && my >= cy && my < cy + ch;
+      UiKit.panel(g, pact, on ? 1 : over ? 0 : 2, bx, y, bw, 18);
+      g.fill(bx + 6, y + 6, bx + 14, y + 12, on ? GROUP_COLOR[i] : FAINT);
+      g.text(font, label, bx + 18, y + 5, on ? 0xffffe5b4 : MUTED, false);
+      int id = i;
+      if (y >= cy - 9 && y < cy + ch - 9) hits.add(new Hit(bx, y, bw, 18, () -> bondOff ^= 1 << id));
+      bx += bw + 3;
+    }
+    y += 24;
+    var cards = new HashMap<String, Card>();
+    for (var c : pages.cards()) cards.put(c.id(), c);
+    var outer = new HashMap<String, NemesisNet.Outer>();
+    for (var o : pages.outer()) outer.put(o.id(), o);
+    var vis = new ArrayList<NemesisNet.Link>();
+    for (var k : pages.links()) {
+      int grp = group(k.kind());
+      if (grp >= 0 && (bondOff >> grp & 1) == 0) vis.add(k);
+    }
+    if (vis.isEmpty()) {
+      y = paragraph(g, pages.links().isEmpty() ? TC.s("You know of no bonds between them yet. They are learned by knowing people well: meet them, fight them, take them alive.") : TC.s("Every kind of bond is switched off."), cx, y, cw, FAINT);
+      scrollMax = Math.max(0, y - top - ch + 12);
+      return;
+    }
+    // who is on the graph, row by row: ranks from the top of the clan down, then the people of other clans, then the clans themselves
+    int rows = Nemesis.MAX_RANK + 2;
+    var byRow = new ArrayList<java.util.LinkedHashSet<String>>();
+    for (int i = 0; i < rows; i++) byRow.add(new java.util.LinkedHashSet<>());
+    for (var k : vis)
+      for (var id : new String[] {k.a(), k.b()}) {
+        var card = cards.get(id);
+        var u = NemesisData.uuid(id);
+        if (card != null) byRow.get(Nemesis.MAX_RANK - Math.clamp(card.rank(), 1, Nemesis.MAX_RANK)).add(id);
+        else if (outer.containsKey(id)) byRow.get(Nemesis.MAX_RANK).add(id);
+        else if (u != null && NemesisData.factionOf(u) >= 0) byRow.get(Nemesis.MAX_RANK + 1).add(id);
+      }
+    int most = 1;
+    for (var r : byRow) most = Math.max(most, r.size());
+    int labelW = cw >= 330 ? 74 : 0;
+    int avail = cw - labelW - 4;
+    int size = Math.clamp(avail / most - 4, 12, 20), gap = 17;
+    var at = new HashMap<String, int[]>();
+    int slot = 0;
+    int[] slotRow = new int[rows];
+    int gy = y;
+    String over = "";
+    for (int r = 0; r < rows; r++) {
+      var ids = byRow.get(r);
+      if (ids.isEmpty()) continue;
+      int ry = gy + slot * (size + gap);
+      slotRow[slot] = r;
+      int n = ids.size();
+      int per = Math.min(n, avail / (size + 4));
+      int rowW = Math.max(0, per * (size + 4) - 4);
+      int i = 0;
+      // a row that is wider than the page shows the people with the strongest bonds, the others stay in the words below
+      for (var id : ids) {
+        if (i >= per) break;
+        int x = cx + labelW + (avail - rowW) / 2 + i * (size + 4);
+        at.put(id, new int[] {x, ry, slot});
+        if (inside(mx, my, x, ry, size, size)) over = id;
+        i++;
+      }
+      slot++;
+    }
+    int bottom = gy + slot * (size + gap);
+    String focus = over.isEmpty() ? bondFocus : over;
+    // the edges first, so the faces are on top of them
+    int[] lanes = new int[slot + 1];
+    var used = new HashMap<String, Integer>();
+    for (var k : vis) {
+      var pa = at.get(k.a());
+      var pb = at.get(k.b());
+      if (pa == null || pb == null) continue;
+      boolean lit = focus.isEmpty() || focus.equals(k.a()) || focus.equals(k.b());
+      int col = REL_COLOR[Math.clamp(k.kind(), 0, REL_COLOR.length - 1)];
+      int paint = lit ? col : col & 0xffffff | 0x38000000, th = k.w() >= 70 && lit ? 2 : 1;
+      var upper = pa[2] <= pb[2] ? pa : pb;
+      var lower = upper == pa ? pb : pa;
+      var uid = upper == pa ? k.a() : k.b();
+      var lid = upper == pa ? k.b() : k.a();
+      int offU = (used.merge(uid, 1, Integer::sum) % 3 - 1) * Math.max(2, size / 4), offL = (used.merge(lid, 1, Integer::sum) % 3 - 1) * Math.max(2, size / 4);
+      int xu = upper[0] + size / 2 + offU, xl = lower[0] + size / 2 + offL;
+      int gapTop = gy + upper[2] * (size + gap) + size;
+      int laneY = gapTop + 3 + lanes[upper[2]]++ % 5 * 2;
+      int yTo = gy + lower[2] * (size + gap) + (lower[2] == upper[2] ? size : 0);
+      g.fill(Math.min(xu, xl), laneY, Math.max(xu, xl) + th, laneY + th, paint);
+      g.fill(xu, gapTop, xu + th, laneY + th, paint);
+      g.fill(xl, Math.min(laneY, yTo), xl + th, Math.max(laneY, yTo) + th, paint);
+    }
+    // the faces
+    for (var e : at.entrySet()) {
+      var id = e.getKey();
+      int x = e.getValue()[0], ry = gy + e.getValue()[2] * (size + gap);
+      var card = cards.get(id);
+      boolean dim = !focus.isEmpty() && !focus.equals(id) && vis.stream().noneMatch(k -> focus.equals(k.a()) && id.equals(k.b()) || focus.equals(k.b()) && id.equals(k.a()));
+      if (card != null) {
+        seat(g, card, x, ry, size, color(pages.faction()), mx, my, () -> {
+          DialogueClient.sound("journal.page", .5f, 1);
+          bondFocus = id.equals(bondFocus) ? "" : id;
+          selected = id;
+        });
+        if (dim) g.fill(x, ry, x + size, ry + size, 0x90060309);
+        continue;
+      }
+      var o = outer.get(id);
+      var u = NemesisData.uuid(id);
+      int f = o != null ? o.faction() : u == null ? -1 : NemesisData.factionOf(u);
+      boolean hot = id.equals(focus);
+      g.fill(x, ry, x + size, ry + size, hot ? GOLD : f >= 0 ? color(f) : MUTED);
+      g.fill(x + 1, ry + 1, x + size - 1, ry + size - 1, o != null ? 0xff1d1423 : dim30(color(f)));
+      String glyph = o != null ? String.valueOf(o.rank()) : initial(Denizens.FACTIONS[Math.max(0, f)].title().getString());
+      g.centeredText(font, Component.literal(glyph), x + size / 2, ry + (size - 8) / 2, dim ? FAINT : TEXT);
+      if (inside(mx, my, x, ry, size, size)) {
+        tip = new ArrayList<>();
+        tip.add(Component.literal(nameOf(id, cards, outer)).withColor(f >= 0 ? color(f) & 0xffffff : TEXT & 0xffffff));
+        tip.add(Component.literal(o != null ? TC.s("Of another clan: %s", Denizens.FACTIONS[f].title().getString()) : TC.s("A whole clan")).withColor(MUTED & 0xffffff));
+      }
+      hits.add(new Hit(x, ry, size, size, () -> bondFocus = id.equals(bondFocus) ? "" : id));
+    }
+    if (labelW > 0) {
+      int bloc = WorldBrain.bloc(pages.faction());
+      for (int s = 0; s < slot; s++) {
+        int r = slotRow[s];
+        var text = r < Nemesis.MAX_RANK ? Nemesis.rankName(bloc, Nemesis.MAX_RANK - r).getString() : r == Nemesis.MAX_RANK ? TC.s("Elsewhere") : TC.s("Clans");
+        g.text(font, UiKit.fit(font, text, labelW - 4), cx, gy + s * (size + gap) + (size - 8) / 2, MUTED, false);
+      }
+    }
+    y = bottom + 4;
+    // the legend: what each colour is, for the kinds that are on the graph
+    var seen = new java.util.TreeSet<Integer>();
+    for (var k : vis) seen.add(k.kind());
+    int lx = cx;
+    for (int kind : seen) {
+      String label = UiKit.fit(font, TC.s(Rel.of(kind).label), cw - 14);
+      int lw = font.width(label) + 16;
+      if (lx > cx && lx + lw > cx + cw) {
+        lx = cx;
+        y += 11;
+      }
+      g.fill(lx, y + 3, lx + 8, y + 5, REL_COLOR[Math.clamp(kind, 0, REL_COLOR.length - 1)]);
+      g.text(font, label, lx + 11, y, MUTED, false);
+      lx += lw + 6;
+    }
+    y += 16;
+    // the words
+    if (bondFocus.isEmpty()) y = head(g, TC.s("The bonds you know of"), cx, y, cw);
+    else {
+      y = head(g, TC.s("Bonds of %s", nameOf(bondFocus, cards, outer)), cx, y, cw);
+      var card = cards.get(bondFocus);
+      if (card != null) {
+        button(g, mx, my, TC.s("Open the file"), cx, y, () -> {
+          selected = card.id();
+          tab = 1;
+          scroll = 0;
+        });
+        y += 21;
+      }
+    }
+    int shown = 0;
+    for (var k : vis) {
+      if (!bondFocus.isEmpty() && !bondFocus.equals(k.a()) && !bondFocus.equals(k.b())) continue;
+      if (shown++ >= 40) break;
+      int col = REL_COLOR[Math.clamp(k.kind(), 0, REL_COLOR.length - 1)];
+      g.fill(cx, y + 3, cx + 5, y + 6, col);
+      y = paragraph(g, TC.s(Rel.of(k.kind()).sentence, nameOf(k.a(), cards, outer), nameOf(k.b(), cards, outer)), cx + 9, y, cw - 16, TEXT) + 2;
+    }
+    if (shown == 0) y = paragraph(g, TC.s("Nothing you know of ties them to anyone."), cx, y, cw, FAINT);
+    scrollMax = Math.max(0, y - top - ch + 12);
+  }
+
+  private static int dim30(int argb) {
+    int r = (argb >> 16 & 255) * 30 / 100, g = (argb >> 8 & 255) * 30 / 100, b = (argb & 255) * 30 / 100;
+    return 0xff000000 | r << 16 | g << 8 | b;
   }
 
   // ------------------------------------------------------------------ helpers

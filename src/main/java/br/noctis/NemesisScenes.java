@@ -44,9 +44,12 @@ final class NemesisScenes {
     var kind = lv.kind;
     var l = (ServerLevel) p.level();
     if (kind == Kind.PARLEY) return false;
-    if (kind == Kind.AMBUSH || kind == Kind.TRAP) {
-      var line = NemesisLines.say(n, kind == Kind.AMBUSH ? "ambush" : "trap", NemesisLines.Ctx.of(n, p.getPlainTextName()), p.getUUID(), new Random(l.getRandom().nextLong()));
-      if (line != null) Noctis.say(p, T.tr("%s: %s", NemesisBody.title(n), line));
+    if (kind == Kind.AMBUSH || kind == Kind.TRAP || kind == Kind.BOUNTY || kind == Kind.VENGEANCE) {
+      boolean turncoat = NemesisFate.traitor(n, p.getUUID());
+      String cat = turncoat ? "traitor" : kind == Kind.AMBUSH ? (lv.back ? "return" : "ambush") : kind == Kind.TRAP ? "trap" : kind == Kind.BOUNTY ? "bounty" : "vengeance";
+      var line = line(n, cat, p, kind == Kind.VENGEANCE ? NemesisFate.lost(n) : null);
+      if (turncoat) NemesisFate.turned(n);
+      if (!line.getString().isEmpty()) Noctis.say(p, T.tr("%s: %s", NemesisBody.title(n), line));
       Nemesis.know(n, p.getUUID(), 1);
       lv.parleyed = true;
       lv.graceUntil = 0;
@@ -81,7 +84,14 @@ final class NemesisScenes {
     var ctx = NemesisLines.Ctx.of(n, p.getPlainTextName()).friend(friend == null ? "" : friend);
     var last = NemesisBody.newest(n, p.getUUID());
     if (last != null) ctx = ctx.withMemory(last, Nemesis.clock(d, l.getGameTime()));
-    var out = NemesisLines.say(n, cat, ctx, p.getUUID(), new Random(l.getRandom().nextLong()));
+    var dice = new Random(l.getRandom().nextLong());
+    var out = NemesisLines.say(n, cat, ctx, p.getUUID(), dice);
+    if (out != null) NemesisLines.quote(n, p.getUUID(), cat, ctx, Nemesis.clock(d, l.getGameTime()));
+    // an ambush, a rematch or a hunt says what it is about, in the Nemesis' own words from what it remembers
+    if (out != null && last != null && (cat.equals("ambush") || cat.equals("return") || cat.equals("bounty") || cat.equals("vengeance") || cat.equals("traitor") || cat.startsWith("rematch")) && dice.nextInt(100) < 35) {
+      var more = NemesisRecall.clause(d, n, p.getUUID(), p.getPlainTextName(), Nemesis.clock(d, l.getGameTime()), new NemesisRecall.Here(Nemesis.dim(l), p.blockPosition().asLong()), dice);
+      if (more != null) out = Component.empty().append(out).append(" ").append(more);
+    }
     return out == null ? Component.empty() : out;
   }
 
