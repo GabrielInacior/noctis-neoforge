@@ -188,7 +188,7 @@ final class Runes {
   }
 
   static int sockets(ItemStack stack) {
-    return stack.isEmpty() ? 0 : SOCKETS.getOrDefault(key(stack), 0);
+    return stack.isEmpty() ? 0 : SOCKETS.getOrDefault(key(stack), 0) + Temper.sockets(stack);
   }
 
   static List<Integer> runes(ItemStack stack) {

@@ -24,7 +24,8 @@ final class ProgData {
 
   static final int STATS = Web.Stat.values().length;
 
-  record Doctrine(String id, double[] stats) {}
+  /** {@code verb} is null for tier I; otherwise the trigger and numbers of the doctrine's verb (tools/verb_data.py, {@link Verbs}). */
+  record Doctrine(String id, double[] stats, JsonObject verb) {}
 
   record Glyph(String id, boolean attack, JsonObject num) {
     double n(String key) {
@@ -85,7 +86,7 @@ final class ProgData {
           var obj = row.get(o).getAsJsonObject();
           double[] v = new double[STATS];
           for (var se : obj.getAsJsonObject("stats").entrySet()) v[Web.Stat.valueOf(se.getKey()).ordinal()] = se.getValue().getAsDouble();
-          DOCTRINE[pact][t][o] = new Doctrine(obj.get("id").getAsString(), v);
+          DOCTRINE[pact][t][o] = new Doctrine(obj.get("id").getAsString(), v, obj.has("verb") ? obj.getAsJsonObject("verb") : null);
         }
       }
     }

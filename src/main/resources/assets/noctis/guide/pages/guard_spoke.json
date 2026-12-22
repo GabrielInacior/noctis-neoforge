@@ -1,0 +1,12 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "Vanilla armour stops at 30 and does nothing against magic. While your **Guard** spoke is deeper than your Arcana spoke, or complete, it gives two things that grow with its nodes. **Warded Plate**: your worn armour turns part of blows that pierce armour. **Grit**: each blow you take adds a stack for six seconds, and every stack adds damage, up to five."
+  },
+  {
+   "t": "p",
+   "text": "Neither holds against a foe more than ten Blood Levels above you."
+  }
+ ]
+}

@@ -1,5 +1,17 @@
 # Changelog
 
+## Verbs, the Guard spoke, Capstone Trials, tempering and grafts (22/12/2026, branch wt/verbs)
+
+Status: implemented, unit-tested and simulated; **not played by a person**. Details: [docs/PROGRESSION.md](docs/PROGRESSION.md) "Verbs...".
+
+- The 18 doctrines of tiers II and III each give a new verb (execution, counter, summon, dodge, stance, on-art, combo), with telegraphs; their numbers are halved.
+- Guard spoke: Warded Plate and Grit (`Bulwark`).
+- Capstone Trials at 90, 95 and 100 and three Ultimate Arts (`Trials`, `Ultimate`); `/noctis trial`, `/noctis ultimate`, sneak plus swap hands.
+- Temper Cores (three new items with new icons) upgrade plain gear on the anvil (`Temper`).
+- Nemesis grafts (`Graft`, `/noctis graft`).
+- Glyph numbers rebalanced and tested on live creatures; `tools/verb_sim.py` joins `might_sim.py --check`.
+- No new payload; the registrar stays `'20'`. No screen, UiKit or GUI texture was edited.
+
 ## Final optimization round (22/12/2026, branch wt/opt3)
 
 Numbers, method and the changes that were tried and thrown away: [docs/PERFORMANCE.md](docs/PERFORMANCE.md) "Final round". Status: implemented, measured on one machine, GameTest green; **not observed on a long real server**.

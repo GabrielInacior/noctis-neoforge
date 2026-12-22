@@ -1,0 +1,12 @@
+{
+ "blocks": [
+  {
+   "t": "p",
+   "text": "When you kill a Nemesis, chat offers each of its traits for five minutes. Click one, or type /noctis graft take and its number. A graft is whole: its strength and its flaw. You carry one at a time; a new one replaces it and /noctis graft remove tears it out."
+  },
+  {
+   "t": "p",
+   "text": "The dead one's clan smells it on you: its living Nemeses strike you 20% harder."
+  }
+ ]
+}
