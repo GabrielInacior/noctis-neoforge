@@ -30,7 +30,7 @@ Each faction has a **patron bloodline**, and your standing with the faction is y
 - 10 more if you swore that bloodline's oath. ¦ mais 10 se você fez o juramento daquela linhagem.
 Standing is limited to -100 and 100. You start with +40 with your own clan and -20 with its rivals. ¦ A reputação é limitada a -100 e 100. Você começa com +40 com seu próprio clã e -20 com os rivais.
 T| Standing ¦ Reputação | What happens ¦ O que acontece
-R| Below 0 ¦ Abaixo de 0 | The faction turns away from you: no trade ¦ A facção se afasta de você: nenhuma troca
+R| Below 0 ¦ Abaixo de 0 | Only the specialist of the house sells to you, 25% dearer and without rank goods; at -50 or lower nobody does ¦ Só o especialista da casa vende para você, 25% mais caro e sem artigos de patente; em -50 ou menos, ninguém vende
 R| 0 and up ¦ 0 em diante | Tier 1 wares ¦ Mercadorias do nível 1
 R| 25 and up ¦ 25 em diante | Tier 2 wares; allied Hexweavers (clan casters) can heal and restore energy ¦ Mercadorias do nível 2; Tecelões de Maldições aliados podem curar e restaurar energia
 R| 50 and up ¦ 50 em diante | Tier 3 wares ¦ Mercadorias do nível 3

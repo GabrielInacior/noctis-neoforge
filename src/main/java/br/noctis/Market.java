@@ -115,11 +115,29 @@ final class Market extends SavedData {
     return d;
   }
 
+  /** The resident of each house who keeps its specialty, as an index of {@link Denizens#ROLES}, in the order of the factions. */
+  static final int[] SPECIALIST = {3, 0, 1, 2, 4, 1, 0, 0, 0};
+  /** Standing at or below which a house is openly hostile and not even its specialist sells. */
+  static final int HOSTILE = -50;
+  /** What a customer below standing pays on top at a specialist's counter. */
+  static final int OUTSIDER_MARKUP = 25;
+
+  /** Below standing with this house: served by its specialist alone, at a markup, with no rank goods. */
+  static boolean outsider(ServerPlayer p, int faction) {
+    return Denizens.tier(p, faction) < 0;
+  }
+
+  /** As far as standing goes, does this resident sell to this player? */
+  static boolean serves(ServerPlayer p, Denizens.Denizen d) {
+    if (!outsider(p, d.faction())) return true;
+    return d.role() == SPECIALIST[d.faction()] && OathStanding.standing(p, OathStanding.PATRONS[d.faction()]) > HOSTILE;
+  }
+
   /** Does this resident still deal with this player? The same walls as a conversation, without saying anything. */
   static boolean willing(ServerPlayer p, Denizens.Denizen d) {
     var l = (ServerLevel) p.level();
     var b = WorldBrain.get(l);
-    if (Denizens.tier(p, d.faction()) < 0) return false;
+    if (!serves(p, d)) return false;
     if (Peace.effectiveRung(l, p, d.faction(), b.rung(p.getUUID(), d.faction()), l.getGameTime()) >= 3) return false;
     return !(NpcBrain.inForm(p) && NpcBrain.formReaction(d.bloc(), get(p, "path")) == 2);
   }
@@ -356,6 +374,7 @@ final class Market extends SavedData {
 
   private static void buyMods(Ctx c, String id, Value v, List<Mod> mods) {
     mods.add(new Mod(T.tr("Your standing"), standingPct(c)));
+    if (outsider(c.p, c.faction)) mods.add(new Mod(T.tr("Outsider's price"), OUTSIDER_MARKUP));
     mods.add(new Mod(T.tr("War, tolls and shortages"), worldPct(c)));
     int s = scarcity(c, good(id, v));
     mods.add(new Mod(s > 0 ? T.tr("Scarce here") : T.tr("Plentiful here"), s));
@@ -564,7 +583,8 @@ final class Market extends SavedData {
     if (far != OPEN) return far;
     int level = Math.max(w.level(), Denizens.wareLevel(w.item().substring(w.item().indexOf(':') + 1), new ItemStack(item(w.item()))));
     if (Web.level(p) < level && !p.isCreative()) return T.tr("Needs Blood Level %s", level);
-    if (w.tier() > Denizens.tier(p, c.faction)) return T.tr("Needs standing %s with %s", 25 * (w.tier() - 1), Denizens.FACTIONS[c.faction].title());
+    // an outsider the specialist serves may have the open goods, and nothing that takes standing
+    if (w.tier() > Math.max(1, Denizens.tier(p, c.faction))) return T.tr("Needs standing %s with %s", 25 * (w.tier() - 1), Denizens.FACTIONS[c.faction].title());
     if (w.tier() > c.d.rank() + 1) return T.tr("Ask a more senior member of the house");
     return OPEN;
   }
@@ -740,7 +760,8 @@ final class Market extends SavedData {
     boolean bare = raided(c) >= 20;
 
     var buy = new ArrayList<TradeNet.Row>();
-    if (d.role() == 3) {
+    boolean stranger = outsider(p, c.faction);
+    if (d.role() == 3 && !stranger) {
       for (var lesson : Lessons.offers(d, p)) buy.add(lessonRow(c, lesson));
     }
     var own = new java.util.HashSet<String>();
@@ -771,16 +792,17 @@ final class Market extends SavedData {
     tabs.add(new TradeNet.Tab("back", T.tr("Buy back"), false, T.tr("You have sold nothing lately."), back));
 
     var orders = new ArrayList<TradeNet.Row>();
-    for (var o : orders(server, c, shop)) {
+    // a stranger buys and sells, and is trusted with nothing else
+    for (var o : stranger ? List.<Order>of() : orders(server, c, shop)) {
       var stack = new ItemStack(item(o.item), Math.min(o.count, item(o.item).getDefaultMaxStackSize()));
       int have = countItem(p, item(o.item));
       Component lock = orderDone(c, o) ? T.tr("Delivered. A new order tomorrow") : have < o.count ? T.tr("You carry %s of %s", have, o.count) : OPEN;
       orders.add(new TradeNet.Row(Integer.toString(o.index), stack, name(stack), group(stack), o.count, have, 1, 0, lock, T.tr("Deliver %s", o.count),
           List.of(T.tr("Better than the counter price, once a day, and it does not flood the market")), List.of(o.pay), List.of()));
     }
-    tabs.add(new TradeNet.Tab("order", T.tr("Orders"), true, T.tr("No orders today."), orders));
+    if (!stranger) tabs.add(new TradeNet.Tab("order", T.tr("Orders"), true, T.tr("No orders today."), orders));
 
-    if (d.role() == 1) {
+    if (d.role() == 1 && !stranger) {
       var mend = new ArrayList<TradeNet.Row>();
       var inv = p.getInventory();
       for (int i = 0; i < inv.getContainerSize(); i++) {
@@ -792,7 +814,7 @@ final class Market extends SavedData {
       tabs.add(new TradeNet.Tab("repair", T.tr("Repair"), false, T.tr("Nothing needs mending."), mend));
     }
 
-    if (blackOpen(c)) {
+    if (blackOpen(c) && !stranger) {
       var black = new ArrayList<TradeNet.Row>();
       var pool = TradeData.shop("black").wares();
       var price = blackPrice(c);
@@ -822,6 +844,7 @@ final class Market extends SavedData {
     int tier = Denizens.tier(c.p, c.faction);
     if (raided(c) > 0) return T.tr("We are still counting our dead. Buy what is left.");
     if (standingPct(c) > 0) return T.tr("Coin first. I have not forgotten what you did.");
+    if (tier < 0) return T.tr("Silver is silver. You will pay what strangers pay.");
     if (tier >= 4) return T.tr("For you, the good shelf. Always.");
     if (Realm.book(server).warsOf(c.faction) > 0) return T.tr("There is a war on. Everything costs more than it did.");
     if (tier >= 2) return T.tr("Welcome back. The house remembers its friends.");

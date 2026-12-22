@@ -431,6 +431,28 @@ for f in FACTIONS:
         curios = sorted(it for it, v in V.items() if v[2] in ('charms', 'runes'))
         shelve(f, role, [w(it, 1, 2, 1, 2, 2 if V[it][0] > 300 else 1, **({'cost': 'blank_rune', 'cn': 1} if it.startswith('rune_') and it != 'blank_rune' else {}), spec=True) for it in curios])
 
+# ---------------------------------------------------------------- the thinner counters
+# Every noble keeps a case of gems and a few charms of its own; Frostfang's hunters carry what the hunt brings in and needs.
+CASE_GEMS = ['royal_garnet', 'veil_silver', 'cinder_opal', 'hemolite', 'minecraft:emerald', 'minecraft:lapis_lazuli', 'minecraft:amethyst_shard',
+             'minecraft:diamond']
+price('gems', 'minecraft:lapis_lazuli', 16)
+price('gems', 'minecraft:amethyst_shard', 14)
+CHARMS = sorted(it for it, v in V.items() if v[2] == 'charms' and not C.GATE.fullmatch(it))
+for n, f in enumerate(FACTIONS):
+    gems = [CASE_GEMS[(n + i) % len(CASE_GEMS)] for i in range(4)]
+    shelve(f, 'noble', [w(it, 1, 4, 2, 2) for it in gems])
+    case = sorted(CHARMS, key=lambda it: C.slot(f + it, 997))[:6]
+    shelve(f, 'noble', [w(it, 1, 1, 1, 3, 2 if V[it][0] > 300 else 1) for it in case])
+HUNT = {'minecraft:rabbit_hide': 6, 'minecraft:rabbit_foot': 30, 'minecraft:beef': 8, 'minecraft:porkchop': 8, 'minecraft:mutton': 8,
+        'minecraft:chicken': 6, 'minecraft:rabbit': 8, 'minecraft:egg': 4, 'minecraft:ink_sac': 6, 'minecraft:lead': 40, 'minecraft:saddle': 200,
+        'minecraft:leather_helmet': 40, 'minecraft:leather_chestplate': 60, 'minecraft:leather_leggings': 52, 'minecraft:leather_boots': 34,
+        'minecraft:spectral_arrow': 8}
+for it, buy in HUNT.items():
+    price('hides', it, buy)
+shelve('frostfang', 'merchant', [w(it, 4 if V[it][0] <= 8 else 1, 8, 4, spec=True) for it in HUNT])
+shelve('frostfang', 'merchant', [w(it, 1, 4, 2, 1, spec=True) for it in ('grave_dust', 'cursed_bone', 'ectoplasm', 'ember_core', 'rope',
+                                                                      'grappling_hook', 'travelling_cloak', 'hidewrights_kit', 'wolfsbane_flask')])
+
 # what no counter has must be listed as not sold, with its reason
 LISTED = {x['item'] for s in SHOPS.values() for x in s['wares']}
 MISSING = [it for it in C.BLOCK_ITEMS if it not in LISTED and not C.unsold(it)]
