@@ -405,11 +405,19 @@ final class CastleWalk {
     return shape.max(net.minecraft.core.Direction.Axis.Y) >= 0.4 || st.is(net.minecraft.tags.BlockTags.SLABS) || st.is(net.minecraft.tags.BlockTags.STAIRS);
   }
 
+  /** Phase 12: water one block deep is walked through (the ankle-deep flood of the drowned abbey crypt, the wet drifts of the mines): a still water block with nothing to bump into in the
+   *  feet cell and no fluid in the cell over it. Deeper water stays a swim, which the walker does not do. */
+  static boolean wadeable(ServerLevel level, BlockPos pos) {
+    if (!level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER)) return false;
+    if (!level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()) return false;
+    return level.getFluidState(pos.above()).isEmpty();
+  }
+
   /** -1 when the cell is blocked for the feet, else the height of what lies in it (0 = free): a low block is stepped over. */
   static double lowHeight(ServerLevel level, BlockPos pos) {
     if (pass(level, pos)) return 0;
     var st = level.getBlockState(pos);
-    if (!level.getFluidState(pos).isEmpty()) return -1;
+    if (!level.getFluidState(pos).isEmpty()) return wadeable(level, pos) ? 0 : -1;
     var shape = st.getCollisionShape(level, pos);
     double h = shape.isEmpty() ? 0 : shape.max(net.minecraft.core.Direction.Axis.Y);
     return h <= 0.5 && !st.is(net.minecraft.tags.BlockTags.FENCES) && !st.is(net.minecraft.tags.BlockTags.WALLS) ? h : -1;

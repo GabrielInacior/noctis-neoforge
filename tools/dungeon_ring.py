@@ -65,6 +65,16 @@ def ring_cells(t, cx, cz, y, k, in_sector, th, tier):
         bx, bz = P(19, 0)
         head = outward
         foot_dx, foot_dz = DIRS[inward]
+        if not broken:
+            # phase 12: a closed iron door has no hand to open it. Every locked cell now has a stone pressure plate on the floor in front of the door (in the walkway) and one
+            # behind it (in the cell), so a person walks in and out (an iron door opens for a plate beside it, as in the vanilla jail).
+            for sgn in (1, -1):
+                px, pz = dx + foot_dx * sgn, dz + foot_dz * sgn
+                for yy in (y + 1, y + 2, y + 3):         # the bars of the ring that stand against the door on either side leave the way in and out
+                    if (t.at(px, yy, pz) or '').startswith('iron_bars') or (sgn == 1 and R.SK.full_cube(t.at(px, yy, pz) or 'air')):
+                        t.put(px, yy, pz, 'air')
+                if _floor(t, px, y, pz) and R.isair(t.at(px, y + 1, pz)):
+                    t.put(px, y + 1, pz, 'polished_blackstone_pressure_plate')
 
         def bed(tt, rr=19):
             hx, hz = P(rr, tt)

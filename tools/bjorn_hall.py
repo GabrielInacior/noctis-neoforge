@@ -69,6 +69,7 @@ def build(D):
     cxs = []
     for side, x1, x2, zout, kind in WINGS:
         cxs.append(wing_shell(ctx, side, x1, x2, zout))
+    shaft_tops(ctx)
     for side, x1, x2, zout, kind in WINGS:
         wing_roof(ctx, side, x1, x2, zout)
     hall_shell(ctx)
@@ -881,6 +882,19 @@ def stair_wells(c):
     # south: well at (82, 72), door to the north, tunnel to the south gate (82, 61)
     D.exit_shaft(t, 82, 72, Y0, G, th, 'north')
     D.tunnel(t, [(82, 68), (82, AZ + AR + 1)], Y0, th, 5, 6, 4)
+
+
+def shaft_tops(c):
+    """Phase 12: the floor of the two stair wings (`wing_shell`, built after the wells) was laid over the top of the spiral stairs, so the last steps ended under planks and none of
+    the 47 chests and barrels of the pit, the cellar and the vault could be reached from the hall (the wells led nowhere). The two shafts are cut again through the finished wing
+    floor and given a landing and a doorway towards the hall (`shaft_landing`). The random state is saved and restored, so no other block of the steading moves."""
+    t, D, th = c['t'], c['D'], c['th']
+    state = t.r.getstate()
+    D.exit_shaft(t, 82, 20, Y0, G, th, 'south')
+    D.shaft_landing(t, 82, 20, G, th, 3, 'south')
+    D.exit_shaft(t, 82, 72, Y0, G, th, 'north')
+    D.shaft_landing(t, 82, 72, G, th, 3, 'north')
+    t.r.setstate(state)
 
 
 def vault(c):
