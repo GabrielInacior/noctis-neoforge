@@ -468,8 +468,8 @@ final class GuideScreen extends Screen {
         if (cur || hot) UiKit.row(g, Skin.of(pact), x0 - 2, y, w + 4, rh, cur, hot);
         switch (r.kind()) {
           case 0 -> {
-            g.text(font, r.label().toUpperCase(Locale.ROOT), x0, y + 3, MUTED, false);
-            UiKit.rule(g, Skin.of(pact), x0, y + 12, w);
+            words(g, r.label(), x0, y + 3, labelRoom(r), MUTED);
+            UiKit.rule(g, Skin.of(pact), x0, y + rh - 4, w);
           }
           case 1 -> {
             var cat = idx.categories.stream().filter(c -> c.id().equals(r.id())).findFirst().orElse(null);
@@ -482,7 +482,7 @@ final class GuideScreen extends Screen {
               g.fakeItem(stack(cat.icon()), 0, 0);
               g.pose().popMatrix();
             }
-            g.text(font, UiKit.fit(font, r.label(), w - 26), x0 + 23, y + 3, hot || on ? PALE : GOLD, false);
+            words(g, r.label(), x0 + 23, y + 3, labelRoom(r), hot || on ? PALE : GOLD);
           }
           default -> {
             boolean locked = h != null && !unlocked(h);
@@ -495,8 +495,8 @@ final class GuideScreen extends Screen {
               g.pose().popMatrix();
             }
             int col = cur ? PALE : locked ? Skin.MORTAL.faint() : hot ? PALE : TEXT;
-            g.text(font, UiKit.fit(font, r.label(), w - (ix - x0) - 16), ix + 14, y + 3, col, false);
-            if (r.kind() == 3) g.text(font, UiKit.fit(font, r.sub(), w - (ix - x0) - 16), ix + 14, y + 13, MUTED, false);
+            int after = words(g, r.label(), ix + 14, y + 3, labelRoom(r), col);
+            if (r.kind() == 3) words(g, r.sub(), ix + 14, after, labelRoom(r), MUTED);
             if (locked) UiKit.lock(g, Skin.of(pact), x0 + w - 9, y + 1);
             if (state.marked(r.id()) && r.kind() != 1) g.fill(x0 + w - 4, y + 2, x0 + w - 1, y + 5, GOLD);
           }
@@ -512,8 +512,24 @@ final class GuideScreen extends Screen {
     UiKit.scrollbar(g, Skin.of(pact), left + treeW - 6, y0, y1 - y0, treeScroll, max, y1 - y0);
   }
 
+  /** Room for the words of a row; a long chapter or page title takes a second line, it is never cut. */
+  private int labelRoom(Row r) {
+    int w = treeW - 16;
+    return r.kind() == 0 ? w : r.kind() == 1 ? w - 26 : w - (r.icon() == 1 ? 12 : 0) - 24;
+  }
+
   int rowH(Row r) {
-    return r.kind() == 3 ? 24 : r.kind() == 0 ? 16 : 13;
+    int n = UiKit.split(font, r.label(), labelRoom(r)).size();
+    if (r.kind() == 3) return 4 + 10 * (n + UiKit.split(font, r.sub(), labelRoom(r)).size());
+    return r.kind() == 0 ? 6 + 10 * n : 3 + 10 * n;
+  }
+
+  private int words(GuiGraphicsExtractor g, String s, int x, int y, int room, int color) {
+    for (var row : UiKit.split(font, s, room)) {
+      g.text(font, row, x, y, color, false);
+      y += 10;
+    }
+    return y;
   }
 
   void drawContent(GuiGraphicsExtractor g, int mx, int my) {
@@ -526,7 +542,9 @@ final class GuideScreen extends Screen {
     if (h != null) {
       var cat = Guide.index().categories.stream().filter(c -> c.id().equals(h.category())).findFirst().orElse(null);
       String crumb = (cat == null ? "" : Guide.title(cat) + "  >  ") + Guide.title(h);
-      g.text(font, UiKit.fit(font, crumb, cw - 90), cx + 36, by + 2, MUTED, false);
+      // the page title is the large heading below, so a crumb that does not fit keeps only the chapter
+      if (font.width(crumb) > cw - 90) crumb = cat == null ? "" : Guide.title(cat);
+      g.text(font, crumb, cx + 36, by + 2, MUTED, false);
       boolean mark = state.marked(h.id());
       hoverStar = link(g, mark ? "*" : "+", right - 20, by + 2, 12, true, true, mx, my);
       if (hoverStar) g.setTooltipForNextFrame(font, Component.literal(mark ? TC.s("Remove bookmark") : TC.s("Bookmark this page")), mx, my);
@@ -556,8 +574,12 @@ final class GuideScreen extends Screen {
     String prev = at > 0 ? Guide.title(list.get(at - 1)) : "", next = at + 1 < list.size() ? Guide.title(list.get(at + 1)) : "";
     int half = (cw - 24) / 2 - 24;
     UiKit.rule(g, Skin.of(pact), cx + 4, fy - 4, right - 8 - cx);
-    hoverPrev = !prev.isEmpty() && link(g, "< " + UiKit.fit(font, prev, half - 24), cx + 4, fy + 2, half, false, true, mx, my);
-    hoverNext = !next.isEmpty() && link(g, UiKit.fit(font, next, half - 24) + " >", right - 4 - half, fy + 2, half, true, true, mx, my);
+    // a neighbour whose title does not fit reads "Previous"/"Next" and names itself on hover
+    String back1 = "< " + (font.width(prev) <= half - 24 ? prev : TC.s("Previous")), on1 = (font.width(next) <= half - 24 ? next : TC.s("Next")) + " >";
+    hoverPrev = !prev.isEmpty() && link(g, back1, cx + 4, fy + 2, half, false, true, mx, my);
+    hoverNext = !next.isEmpty() && link(g, on1, right - 4 - half, fy + 2, half, true, true, mx, my);
+    if (hoverPrev) g.setTooltipForNextFrame(font, Component.literal(prev), mx, my);
+    if (hoverNext) g.setTooltipForNextFrame(font, Component.literal(next), mx, my);
     g.centeredText(font, Component.literal((at + 1) + " / " + list.size()), cx + cw / 2, fy + 2, MUTED);
   }
 

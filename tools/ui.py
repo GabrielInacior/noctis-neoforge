@@ -4833,13 +4833,12 @@ def main():
     (GUI / 'web').mkdir(parents=True, exist_ok=True)
     out['web/icons'] = icons_sheet()
     for p in (1, 2, 3):
-        out[f'web/frames_{p}'] = frames_sheet(p)
         out[f'web/bg_{p}'] = BACKGROUNDS[p]().convert('RGBA')
     arts = parse_arts()
     out['arts'] = arts_sheet(arts)
     sizes = {'web/icons': (256, 48), 'arts': (256, (len(arts) + 15) // 16 * 16)}
     for p in (1, 2, 3):
-        sizes.update({f'web/frames_{p}': (102, 80), f'web/bg_{p}': (512, 512)})
+        sizes.update({f'web/bg_{p}': (512, 512)})
     for name, im in out.items():
         assert im.size == sizes[name], (name, im.size)
         im.save(GUI / (name + '.png'))

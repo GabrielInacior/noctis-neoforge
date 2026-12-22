@@ -87,7 +87,7 @@ public final class AtlasMod {
     if (!(e.getScreen() instanceof net.minecraft.client.gui.screens.PauseScreen screen)) return;
     var mc = Minecraft.getInstance();
     if (mc.level == null) return;
-    int w = Math.min(150, Math.max(90, mc.font.width(TC.s("Compass and map options")) + 16));
+    int w = Math.min(screen.width - 12, Math.max(90, mc.font.width(TC.s("Compass and map options")) + 16));
     e.addListener(net.minecraft.client.gui.components.Button.builder(Component.literal(TC.s("Compass and map options")), b -> mc.setScreen(new AtlasOptionsScreen(screen))).bounds(screen.width - w - 6, 6, w, 20).build());
   }
 

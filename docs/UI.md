@@ -53,9 +53,20 @@ The Codex is a printed book and keeps its parchment and dark ink.
 
 1. Never more than one ornamental border around any piece of content. Separate with value and spacing before drawing a line.
 2. A button is for an action, a tab for a view, a row for picking from a list, a card for an object. Do not use one as another.
-3. A long translation shrinks to 75 percent and is then cut (`caption`, `fit`); check pt_br.
+3. Text is never cut and never ends in an ellipsis. Wrap it, grow the card, scroll the pane or go to one column; a single-line label that must fit is scaled (`shrunk`, `caption`). Check pt_br at 854x480.
 4. The click target is the rectangle that was drawn.
 5. One blit per component: use the calls above, which go through `PanelBake` (see [PERFORMANCE.md](PERFORMANCE.md)).
+
+## HUD and vanilla pieces (`QuietHud`)
+
+- Every HUD box is a `hud` plate or the same colours; no frames of its own.
+- Effects without particles that are ambient or last at most 30 seconds (the mod's standing boons) draw no HUD or inventory square.
+- Above 20 health the hearts stay one row (`compactHealth`).
+- A title or subtitle wider than the screen is scaled to fit.
+
+## Portraits
+
+A dialogue with no entity to show draws a bust from `Portraits.draw`. A new story speaker needs a row in `Portraits.java` and a recipe in `tools/ui_portraits.py`; without them the hooded stranger is shown.
 
 ## Changing the art
 
@@ -65,6 +76,10 @@ Edit the grids in `tools/ui_kit.py`, run `python tools/ui_kit.py --sheet`, look 
 ## Before and after (ui3 pass)
 
 [Pact Menu](gallery/ui3-pactmenu.png), [Web and Arts](gallery/ui3-web-arts.png), [Guide, Codex, Hall](gallery/ui3-guide-codex-hall.png), [Path](gallery/ui3-path.png), [Clans](gallery/ui3-clans.png), [Journal and dialogue](gallery/ui3-journal-dialogue.png), [Map](gallery/ui3-map.png), [Forge screens](gallery/ui3-forge.png), [HUD and inventory](gallery/ui3-hud.png).
+
+## Second pass captures (ui4)
+
+[HUD, inventory and map](gallery/ui4-hud.png), [Path](gallery/ui4-path.png), [Web and Arts](gallery/ui4-web-arts.png), [Story portraits, confirmation and title](gallery/ui4-story.png), [Materials](gallery/ui4-materials.png), [Forge screens](gallery/ui4-forge.png), [Clans and Journal in pt_br](gallery/ui4-clans-ptbr.png).
 
 ## Capturing every screen
 

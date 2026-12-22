@@ -1,5 +1,15 @@
 # Changelog
 
+## Interface, second pass: nothing cut, the HUD in the kit, portraits (22/12/2026, branch wt/ui3)
+
+Status: implemented and captured in the preview client; **not used by a person in play**.
+
+- **No cut text.** Ellipses removed: text wraps, cards grow, panes scroll or go to one column (Path, glyphs, feats, Journal, Guide, Clans, map lists); where a single line must fit it is scaled, never cut. Runeforge, Sanguine Anvil and Accessories windows are 232 px wide. Quest titles on the map fill their `{place}` marker (`AtlasNet.Info` now carries the slots; same jar on both sides).
+- **HUD.** Compass, map frame, hotbar art plate (old `plate_*.png` and `tools/hud.py` removed), Nemesis plate and tracker use the kit. The mod's standing boons (no particles, ambient or renewed within 30 s) no longer draw effect squares on the HUD or inventory. Above 20 health the hearts stay one row (client option `compactHealth`, on by default). Titles wider than the screen are scaled to fit.
+- **Blood Web and Art Library.** Node frames, seals and links redrawn by `tools/ui_kit.py`; empty art slots use the kit; the build summary is a window with its own scroll.
+- **Portraits.** A speaker with no body shows a hand-composed bust (`tools/ui_portraits.py`, table in `Portraits.java`, hooded stranger as fallback); the empty diamond is gone. The confirmation box before a defining answer never leaves the screen.
+- **Also.** Composed empty states on Clans; higher contrast for muted and faint text; Pact Menu header rearranged; narrow Blood Web bar; pause-menu button no longer clipped in pt_br; map zoom buttons clear of the position line; "An ambusher" article.
+
 ## One design system for the whole interface (22/12/2026, branch wt/ui3)
 
 Rules and components: [docs/UI.md](docs/UI.md). Status: implemented and captured in the preview client; **not yet used by a person in play**.

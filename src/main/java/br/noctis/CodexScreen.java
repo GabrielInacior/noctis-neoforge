@@ -95,7 +95,7 @@ final class CodexScreen extends Screen {
       g.pose().scale(.75f, .75f);
       g.fakeItem(stack(icon), 0, 0);
       g.pose().popMatrix();
-      g.text(font, font.plainSubstrByWidth(name, 100), 34, yy + 3, open ? RED : INK, false);
+      UiKit.shrunk(g, font, name, 34, yy + 3, 100, open ? RED : INK);
     }
     if (rows() > VISIBLE)
       g.text(

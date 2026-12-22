@@ -125,10 +125,17 @@ final class JournalScreen extends Screen {
   }
 
   /** One row of the list: a quest, or the header of a kind. */
-  private record Row(Entry entry, String header) {
-    int height() {
-      return entry == null ? 13 : 26;
-    }
+  private record Row(Entry entry, String header) {}
+
+  /** A row holds its whole title and giver: long ones (and pt_br) take more lines. */
+  private int height(Row r) {
+    if (r.entry() == null) return 3 + 10 * UiKit.split(font, r.header(), listW - 4).size();
+    var e = r.entry();
+    return 6 + 10 * (titleRows(e).size() + UiKit.split(font, TextFill.fill(e.giver(), e.slots()), listW - 12).size());
+  }
+
+  private List<net.minecraft.util.FormattedCharSequence> titleRows(Entry e) {
+    return UiKit.split(font, TextFill.fill(e.title(), e.slots()), listW - (AtlasClient.followed(e.id()) ? 22 : 12));
   }
 
   private List<Row> rows() {
@@ -138,7 +145,7 @@ final class JournalScreen extends Screen {
 
   private int rowsHeight() {
     int total = 0;
-    for (var r : rows()) total += r.height();
+    for (var r : rows()) total += height(r);
     return total;
   }
 
@@ -343,18 +350,29 @@ final class JournalScreen extends Screen {
     int y = bodyY - listScroll;
     for (var r : rows()) {
       if (r.entry() == null) {
-        g.text(font, UiKit.fit(font, r.header(), listW - 4), lx + 4, y + 3, skin.accent(), false);
-        y += r.height();
+        int hy = y + 3;
+        for (var row : UiKit.split(font, r.header(), listW - 4)) {
+          g.text(font, row, lx + 4, hy, skin.accent(), false);
+          hy += 10;
+        }
+        y += height(r);
         continue;
       }
       var e = r.entry();
-      boolean sel = e.id().equals(selected), over = !asking && over(mx, my, lx, Math.max(y, bodyY), listW, 24) && my < bodyY + bodyH;
-      UiKit.row(g, skin, lx, y, listW, 24, sel, over);
-      boolean followed = AtlasClient.followed(e.id());
-      g.text(font, UiKit.fit(font, TextFill.fill(e.title(), e.slots()), listW - (followed ? 22 : 12)), lx + 7, y + 4, sel ? skin.bright() : skin.text(), false);
-      if (followed) g.text(font, "◆", lx + listW - 11, y + 4, skin.accent(), false);
-      g.text(font, UiKit.fit(font, TextFill.fill(e.giver(), e.slots()), listW - 12), lx + 7, y + 14, skin.muted(), false);
-      y += r.height();
+      int rh = height(r) - 2;
+      boolean sel = e.id().equals(selected), over = !asking && over(mx, my, lx, Math.max(y, bodyY), listW, rh) && my < bodyY + bodyH;
+      UiKit.row(g, skin, lx, y, listW, rh, sel, over);
+      if (AtlasClient.followed(e.id())) g.text(font, "◆", lx + listW - 11, y + 4, skin.accent(), false);
+      int ty = y + 4;
+      for (var row : titleRows(e)) {
+        g.text(font, row, lx + 7, ty, sel ? skin.bright() : skin.text(), false);
+        ty += 10;
+      }
+      for (var row : UiKit.split(font, TextFill.fill(e.giver(), e.slots()), listW - 12)) {
+        g.text(font, row, lx + 7, ty, skin.muted(), false);
+        ty += 10;
+      }
+      y += height(r);
     }
     g.disableScissor();
     UiKit.scrollbar(g, skin, lx + listW + 4, bodyY, bodyH, listScroll, listMax, bodyH);
@@ -437,7 +455,7 @@ final class JournalScreen extends Screen {
     if (!text() && over(mx, my, x0 + 14, bodyY, listW, bodyH)) {
       int at = (int) (my - bodyY + listScroll), top = 0;
       for (var r : rows()) {
-        if (at >= top && at < top + r.height()) {
+        if (at >= top && at < top + height(r)) {
           if (r.entry() != null && !r.entry().id().equals(selected)) {
             selected = r.entry().id();
             textScroll = 0;
@@ -446,7 +464,7 @@ final class JournalScreen extends Screen {
           }
           break;
         }
-        top += r.height();
+        top += height(r);
       }
       return true;
     }

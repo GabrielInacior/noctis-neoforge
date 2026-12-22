@@ -35,7 +35,7 @@ final class DialogueNet {
     return ComponentSerialization.TRUSTED_STREAM_CODEC.decode(b);
   }
 
-  private static void slots(RegistryFriendlyByteBuf b, Map<String, Component> m) {
+  static void slots(RegistryFriendlyByteBuf b, Map<String, Component> m) {
     b.writeVarInt(m.size());
     for (var e : m.entrySet()) {
       b.writeUtf(e.getKey());
@@ -43,7 +43,7 @@ final class DialogueNet {
     }
   }
 
-  private static Map<String, Component> slots(RegistryFriendlyByteBuf b) {
+  static Map<String, Component> slots(RegistryFriendlyByteBuf b) {
     int n = Math.min(64, b.readVarInt());
     var m = new LinkedHashMap<String, Component>();
     for (int i = 0; i < n; i++) m.put(b.readUtf(), text(b));

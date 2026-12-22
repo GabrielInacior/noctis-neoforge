@@ -14,6 +14,8 @@ from pathlib import Path
 
 from PIL import Image
 
+import ui_portraits
+
 ROOT = Path(__file__).resolve().parent.parent
 GUI = ROOT / 'src/main/resources/assets/noctis/textures/gui'
 SKIN_JAVA = ROOT / 'src/main/java/br/noctis/Skin.java'
@@ -772,11 +774,96 @@ def tooltip_sprites(s):
     return back, frame
 
 
+# ------------------------------------------------------------------ Blood Web nodes: one quiet ring per state, the same geometry for all
+
+def line_hues():
+    src = (ROOT / 'src/main/java/br/noctis/Bloodline.java').read_text(encoding='utf-8')
+    found = re.findall(r'new Line\("(\w+)",\s*"[^"]*",\s*"[^"]*",\s*0x([0-9a-fA-F]{6})', src)
+    assert len(found) == 13, found
+    return [(k, (int(h[0:2], 16), int(h[2:4], 16), int(h[4:], 16), 255)) for k, h in found]
+
+
+def node(size, state, s, round_=False, accent=None, crown=False):
+    """state 0 locked, 1 open, 2 taken. Outline, a lit rim two pixels wide, an inner line, a flat well."""
+    im = Image.new('RGBA', (size, size))
+    r = size / 2 - (2 if crown else .5)
+    c = (size - 1) / 2
+    cut = size // 4
+
+    def depth(x, y):
+        if round_:
+            return int(r - ((x - c) ** 2 + (y - c) ** 2) ** .5 + .5) if (x - c) ** 2 + (y - c) ** 2 <= r * r else -1
+        ex, ey = min(x, size - 1 - x), min(y, size - 1 - y)
+        d = min(ex, ey, ex + ey - cut)
+        return d
+    rim_hi, rim_lo = {0: (s['cardTop'], s['card']), 1: (s['metal'], s['metalDark']), 2: (s['metalLight'], s['metal'])}[state]
+    floor = s['well']
+    if state == 2:
+        floor = mix(s['well'], accent or s['jewelDark'], .35)
+    inner = {0: s['well'], 1: accent or s['outline'], 2: accent or s['jewel']}[state]
+    wide = 2 if size >= 26 else 1
+    for y in range(size):
+        for x in range(size):
+            d = depth(x, y)
+            if d < 0:
+                continue
+            if d == 0:
+                col = s['outline']
+            elif d <= wide:
+                col = rim_hi if (x - c) + (y - c) < 0 else rim_lo
+            elif d == wide + 1:
+                col = inner
+            else:
+                col = floor
+            im.putpixel((x, y), col)
+    if crown:   # the keystone wears four small studs
+        m = size // 2 - 1
+        for px, py in ((m, 0), (m, size - 3), (0, m), (size - 3, m)):
+            for y in range(3):
+                for x in range(3):
+                    edge = (x in (0, 2)) and (y in (0, 2))
+                    if not edge:
+                        im.putpixel((px + x, py + y), s['outline'])
+            im.putpixel((px + 1, py + 1), rim_hi)
+    return im
+
+
+def seals(s, size, accent=None):
+    out = Image.new('RGBA', (size * 3, size))
+    for state in range(3):
+        out.paste(node(size, state, s, accent=accent), (state * size, 0))
+    return out
+
+
+def web_outputs(all_):
+    out = {}
+    pacts = [all_['vampire'], all_['werewolf'], all_['hunter']]
+    for p, s in enumerate(pacts, 1):
+        frames = Image.new('RGBA', (102, 80))
+        for state in range(3):
+            frames.paste(node(20, state, s, round_=True), (state * 20, 0))
+            frames.paste(node(26, state, s, round_=True), (state * 26, 20))
+            frames.paste(node(34, state, s, round_=True, crown=True), (state * 34, 46))
+        out[f'web/frames_{p}'] = frames
+        out[f'web/seal_{p}'] = seals(s, 34)
+        out[f'web/talent_{p}'] = seals(s, 20)
+    hues = line_hues()
+    for size, name in ((34, 'seal_lines'), (20, 'talent_lines')):
+        sheet_ = Image.new('RGBA', (size * 3, size * len(hues)))
+        for i, (key, hue) in enumerate(hues):
+            pact = 1 if key == 'bjorn' else i // 4
+            sheet_.paste(seals(pacts[pact], size, hue), (0, i * size))
+        out[f'web/{name}'] = sheet_
+    return out
+
+
 def outputs():
     all_ = skins()
     out = {f'ui/{n}': sheet(n, s) for n, s in all_.items()}
     for n, s in all_.items():
         out[f'sprites/tooltip/{n}_background'], out[f'sprites/tooltip/{n}_frame'] = tooltip_sprites(s)
+    out.update(web_outputs(all_))
+    out['portraits'] = ui_portraits.sheet()
     return out
 
 

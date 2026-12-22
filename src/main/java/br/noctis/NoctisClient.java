@@ -120,6 +120,10 @@ public class NoctisClient {
     bus.addListener(FarglassClient::hud);
     NeoForge.EVENT_BUS.addListener(this::tick);
     NeoForge.EVENT_BUS.addListener(Vitals::food);
+    NeoForge.EVENT_BUS.addListener(QuietHud::health);
+    NeoForge.EVENT_BUS.addListener(QuietHud::fitTitle);
+    NeoForge.EVENT_BUS.addListener(QuietHud::fitTitleDone);
+    bus.addListener(QuietHud::effects);
     NeoForge.EVENT_BUS.addListener(PactModel::render);
   }
 

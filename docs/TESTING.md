@@ -1,4 +1,15 @@
-# Testing • Noctis 0.3 (alpha)
+# Testing • Noctis 0.3 (alph## UI second pass (22/12/2026, branch wt/ui3)
+
+- **Observed, preview client** (`-PnoctisShowcase=ui3`): vampire, werewolf, hunter and neutral characters in en_us at 1280x800; pt_br at 854x480 scale 2; en_us at GUI scale 1; story portraits, the confirmation box and a long title. Captures in `docs/gallery/ui4-*.png`.
+- **Automated:** `python tools/ui_kit.py --check`, `i18n_check.py pt_br`, `ptbr_lint.py`.
+- **Not observed (needs a person):**
+- [ ] With the story branch merged: talk to Wenna Sallow and Hallam Wick; their busts appear, never an empty frame.
+- [ ] Take more than 10 hearts of damage with a deep build: one row, number at its left, absorption as gold "+N", poison and wither change the hearts. Turn `compactHealth` off: vanilla rows come back.
+- [ ] Night vision and the Web boons run without squares on screen; a potion you drink still shows its square.
+- [ ] Runeforge and Anvil: shift-click and hover every slot at the new width.
+- [ ] Click through the Path screen at GUI scale 3 and 4: glyph list and detail scroll separately.
+
+a)
 
 ## UI design system (22/12/2026, branch wt/ui3)
 

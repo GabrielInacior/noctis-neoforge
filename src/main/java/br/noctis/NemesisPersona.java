@@ -145,7 +145,10 @@ final class NemesisPersona {
 
   static MutableComponent style(Rec n) {
     var p = of(n);
-    return T.tr("A %s. %s", T.tr(STYLES[n.bloc()][p.style]), T.tr(STYLE_TEXT[p.style]));
+    var style = T.tr(STYLES[n.bloc()][p.style]);
+    var trait = T.tr(STYLE_TEXT[p.style]);
+    // the only style that opens with a vowel
+    return STYLES[n.bloc()][p.style].equals("ambusher") ? T.tr("An %s. %s", style, trait) : T.tr("A %s. %s", style, trait);
   }
 
   /** The lines of its history: where it came from, what turned it, what it wants, whose it is. {@code place} is where it was born. */

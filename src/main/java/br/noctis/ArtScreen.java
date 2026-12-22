@@ -151,12 +151,7 @@ final class ArtScreen extends Screen {
       g.text(font, text, x, y, color, false);
       return;
     }
-    float scale = Math.max(.6f, width / (float) tw);
-    g.pose().pushMatrix();
-    g.pose().translate(x, y + (1 - scale) * 4);
-    g.pose().scale(scale, scale);
-    g.text(font, font.plainSubstrByWidth(text, (int) (width / scale)), 0, 0, color, false);
-    g.pose().popMatrix();
+    UiKit.shrunk(g, font, text, x, y, width, color);
   }
 
   int split() {

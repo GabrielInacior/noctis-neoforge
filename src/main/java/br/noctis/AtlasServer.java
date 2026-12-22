@@ -152,7 +152,7 @@ final class AtlasServer {
       for (var q : b.quests)
         if (q.state.live() && quests.size() < AtlasNet.State.QUESTS) {
           var o = DialogueQuests.current(q);
-          quests.add(new AtlasNet.Info(q.id.toString(), Waypoints.group(q, pact).ordinal(), DialogueQuests.text(q, "title"), q.state == Quest.State.READY ? T.tr("Return to %s", DialogueQuests.giver(q)) : o == null ? Component.empty() : DialogueQuests.describe(q, o), q.state == Quest.State.READY));
+          quests.add(new AtlasNet.Info(q.id.toString(), Waypoints.group(q, pact).ordinal(), DialogueQuests.text(q, "title"), q.state == Quest.State.READY ? T.tr("Return to %s", DialogueQuests.giver(q)) : o == null ? Component.empty() : DialogueQuests.describe(q, o), q.state == Quest.State.READY, DialogueQuests.slots(p, q)));
         }
     return new AtlasNet.State(follows, quests, e.tracked, Waypoints.of(p, false));
   }

@@ -333,28 +333,25 @@ final class Grimoire extends Screen {
 
   void book(GuiGraphicsExtractor g, int x, int y) {
     UiKit.window(g, skin, 0, 0, 316, 226);
+    // the header is two quiet lines on the left (who you are) and two matching buttons on the right
+    int tx = 14;
     if (l.line() >= 0) {
       tex(g, seal(), 12, 8, 20, 20);
-      String house = Bloodline.LINES[l.line()].label();
-      float k = Math.min(1f, 70f / font.width(house));
-      g.pose().pushMatrix();
-      g.pose().translate(36, 14 + (1 - k) * 4);
-      g.pose().scale(k, k);
-      label(g, house, 0, 0, PALE);
-      g.pose().popMatrix();
+      tx = 37;
     }
-    center(
-        g,
-        pactName(f()) + (f() == 0 ? "" : " " + new String[] {"", "I", "II", "III"}[stage()]),
-        149,
-        14,
-        hue());
-    // right of the pact's name and left of the keyboard glyph; a long translation uses the short form
+    String pact = pactName(f()) + (f() == 0 ? "" : " " + new String[] {"", "I", "II", "III"}[stage()]);
     String level = TC.s("Blood Level %s", WebScreen.web == null ? 1 : WebScreen.web.level());
-    if (font.width(level) > 76) level = TC.s("Lv %s", WebScreen.web == null ? 1 : WebScreen.web.level());
-    g.text(font, level, KEYS_X - 5 - font.width(level), 14, TEXT, false);
-    UiKit.cross(g, skin, 297, 13);
-    if (within(x, y, 289, 6, 20, 19)) g.fill(297, 22, 304, 23, GOLD);
+    if (l.line() >= 0) {
+      UiKit.shrunk(g, font, Bloodline.LINES[l.line()].label(), tx, 9, KEYS_X - 8 - tx, PALE);
+      label(g, pact, tx, 20, hue());
+      label(g, level, tx + font.width(pact) + 10, 20, MUTED);
+    } else {
+      label(g, pact, tx, 9, hue());
+      label(g, level, tx, 20, MUTED);
+    }
+    boolean overClose = within(x, y, CLOSE_X, KEYS_Y, 18, 14);
+    UiKit.part(g, skin, overClose ? UiKit.Part.BUTTON_HOVER : UiKit.Part.BUTTON, CLOSE_X, KEYS_Y, 18, 14);
+    UiKit.cross(g, skin, CLOSE_X + 6, KEYS_Y + 3);
     UiKit.pane(g, skin, 9, 30 + UiKit.TAB_H - 2, 298, 146);
     tabWidths();
     for (int i = 0; i < 5; i++) {
@@ -635,7 +632,7 @@ final class Grimoire extends Screen {
 
   int hoverNav = -1;
 
-  static final int KEYS_X = 266, KEYS_Y = 7;
+  static final int KEYS_X = 270, CLOSE_X = 291, KEYS_Y = 8;
   int screenX, screenY, screenBookX, screenBookY;
 
   /** A small keyboard glyph beside the close mark: opens Minecraft's key binds, where Noctis has its own section. */
@@ -698,7 +695,7 @@ final class Grimoire extends Screen {
       else onClose();
       return true;
     }
-    if (within(x, y, 289, 6, 20, 19)) {
+    if (within(x, y, CLOSE_X, KEYS_Y, 18, 14)) {
       onClose();
       return true;
     }

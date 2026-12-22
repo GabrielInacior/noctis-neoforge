@@ -99,6 +99,10 @@ final class Config {
       B.comment("A small Power Level readout under the hearts and the level-up flash. Client side.")
           .define("mightHud", true);
 
+  static final ModConfigSpec.BooleanValue COMPACT_HEALTH =
+      B.comment("Above twenty health, draw one row of hearts with the number beside it instead of stacking rows. Client side.")
+          .define("compactHealth", true);
+
   static final ModConfigSpec.BooleanValue MIGHT_THREAT =
       B.comment("A word under the crosshair telling how a creature compares with you (weaker, even, stronger, far stronger). The server skips the scan of the creature in sight when its copy of this switch is off.")
           .define("mightThreat", true);
@@ -271,6 +275,14 @@ final class Config {
   static boolean mightHud() {
     try {
       return MIGHT_HUD.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
+  static boolean compactHealth() {
+    try {
+      return COMPACT_HEALTH.get();
     } catch (IllegalStateException | NullPointerException e) {
       return true;
     }

@@ -86,27 +86,7 @@ final class NemesisClient {
     return n == 0 ? 0 : 6 + 19 * Math.min(n, 4);
   }
 
-  private static void strip(GuiGraphicsExtractor g, Minecraft mc, LivingEntity body) {
-    var font = mc.font;
-    int sw = mc.getWindow().getGuiScaledWidth();
-    int w = Math.min(210, sw - 24), x = (sw - w) / 2, y = 6 + bossBars(mc);
-    String name = plate.name().getString();
-    g.centeredText(font, Component.literal(UiKit.fit(font, name, w)), sw / 2, y, Skin.MORTAL.bright());
-    y += 11;
-    String epithet = plate.epithet().getString();
-    if (!epithet.isBlank()) {
-      g.centeredText(font, Component.literal(UiKit.fit(font, epithet, w)), sw / 2, y, Skin.MORTAL.muted());
-      y += 10;
-    }
-    var skin = Skin.of(NoctisClient.current == null ? 0 : NoctisClient.current.path());
-    float hp = Math.clamp(body.getHealth() / body.getMaxHealth(), 0, 1);
-    UiKit.bar(g, skin, x, y, w, 4, hp, plate.color());
-    int notch = x + (int) (w * NemesisVerbs.FALLS_AT);
-    g.fill(notch, y - 1, notch + 1, y + 5, skin.accent());
-    y += 8;
-    // rank pips
-    UiKit.pips(g, skin, x + w / 2 - (Nemesis.MAX_RANK * 7 - 2) / 2, y - 1, plate.rank(), Nemesis.MAX_RANK, plate.color());
-    y += 8;
+  private static String traitLine() {
     String line;
     if (plate.downed()) line = TC.s("On their knees. Use them to decide.");
     else if (plate.mine()) line = TC.s("Fights for you");
@@ -122,7 +102,37 @@ final class NemesisClient {
       }
       line = parts.toString();
     }
-    for (var row : font.split(Component.literal(line), w)) {
+    return line;
+  }
+
+  private static void strip(GuiGraphicsExtractor g, Minecraft mc, LivingEntity body) {
+    var font = mc.font;
+    int sw = mc.getWindow().getGuiScaledWidth();
+    int w = Math.min(210, sw - 24), x = (sw - w) / 2, y = 6 + bossBars(mc);
+    String epithet = plate.epithet().getString(), name = plate.name().getString(), line = traitLine();
+    var rows = font.split(Component.literal(line), w);
+    var names = font.split(Component.literal(name), w);
+    var epithets = epithet.isBlank() ? java.util.List.<net.minecraft.util.FormattedCharSequence>of() : font.split(Component.literal(epithet), w);
+    // one quiet plate behind the whole block, so it reads over snow and sky
+    UiKit.hud(g, x - 5, y - 4, w + 10, 18 + names.size() * 11 + epithets.size() * 10 + rows.size() * 10 + 4, 0, 0xb0);
+    for (var row : names) {
+      g.text(font, row, (sw - font.width(row)) / 2, y, Skin.MORTAL.bright(), true);
+      y += 11;
+    }
+    for (var row : epithets) {
+      g.text(font, row, (sw - font.width(row)) / 2, y, Skin.MORTAL.muted(), true);
+      y += 10;
+    }
+    var skin = Skin.of(NoctisClient.current == null ? 0 : NoctisClient.current.path());
+    float hp = Math.clamp(body.getHealth() / body.getMaxHealth(), 0, 1);
+    UiKit.bar(g, skin, x, y, w, 4, hp, plate.color());
+    int notch = x + (int) (w * NemesisVerbs.FALLS_AT);
+    g.fill(notch, y - 1, notch + 1, y + 5, skin.accent());
+    y += 8;
+    // rank pips
+    UiKit.pips(g, skin, x + w / 2 - (Nemesis.MAX_RANK * 7 - 2) / 2, y - 1, plate.rank(), Nemesis.MAX_RANK, plate.color());
+    y += 8;
+    for (var row : rows) {
       g.text(font, row, (sw - font.width(row)) / 2, y, plate.downed() ? Skin.MORTAL.accent() : Skin.MORTAL.text(), true);
       y += 10;
     }

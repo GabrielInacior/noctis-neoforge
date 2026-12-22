@@ -123,11 +123,14 @@ final class UiKit {
    * frame. {@code alpha} is the plate's opacity (0-255).
    */
   static void hud(GuiGraphicsExtractor g, int x, int y, int w, int h, int accent, int alpha) {
-    int c = Skin.alpha(Skin.of(NoctisClient.current == null ? 0 : NoctisClient.current.path()).outline(), alpha);
-    g.fill(x + 1, y, x + w - 1, y + h, c);
-    g.fill(x, y + 1, x + 1, y + h - 1, c);
-    g.fill(x + w - 1, y + 1, x + w, y + h - 1, c);
-    if (accent != 0) g.fill(x + 1, y + 1, x + 3, y + h - 1, accent);
+    var s = Skin.of(NoctisClient.current == null ? 0 : NoctisClient.current.path());
+    int c = Skin.alpha(s.outline(), alpha), rim = Skin.alpha(s.metalDark(), alpha);
+    g.fill(x + 1, y + 1, x + w - 1, y + h - 1, c);
+    g.fill(x + 1, y, x + w - 1, y + 1, rim);
+    g.fill(x + 1, y + h - 1, x + w - 1, y + h, rim);
+    g.fill(x, y + 1, x + 1, y + h - 1, rim);
+    g.fill(x + w - 1, y + 1, x + w, y + h - 1, rim);
+    if (accent != 0) g.fill(x + 1, y + 2, x + 2, y + h - 2, accent);
   }
 
   /** A recessed content area. */
@@ -167,12 +170,19 @@ final class UiKit {
       g.text(font, label, x + (w - tw + 1) / 2, y + (h - 8) / 2, color, false);
       return;
     }
-    float k = Math.max(.75f, room / (float) tw);
-    String shown = fit(font, label, (int) (room / k));
+    float k = room / (float) tw;
+    // a tall enough widget takes two lines before the words get small
+    if (k < .75f && h >= 18) {
+      var rows = split(font, label, room);
+      if (rows.size() == 2) {
+        for (int i = 0; i < 2; i++) g.text(font, rows.get(i), x + (w - font.width(rows.get(i))) / 2, y + (h - 18) / 2 + i * 9, color, false);
+        return;
+      }
+    }
     g.pose().pushMatrix();
     g.pose().translate(x + w / 2f, y + h / 2f);
     g.pose().scale(k, k);
-    g.text(font, shown, -font.width(shown) / 2, -4, color, false);
+    g.text(font, label, -tw / 2, -4, color, false);
     g.pose().popMatrix();
   }
 
@@ -278,7 +288,7 @@ final class UiKit {
 
   /** A section heading: the accent colour and a short rule under it. Returns the y of the first line below. */
   static int heading(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, Skin s, String text, int x, int y, int w) {
-    g.text(font, fit(font, text, w), x, y, s.accent(), false);
+    shrunk(g, font, text, x, y, w, s.accent());
     rule(g, s, x, y + 10, w);
     return y + 14;
   }
@@ -387,12 +397,16 @@ final class UiKit {
     g.fill(x, ky, x + 2, ky + knob - 1, s.metal());
   }
 
-  /** Cuts text to a pixel width and marks the cut with an ellipsis, so a long title never just stops mid-word. */
-  static String fit(net.minecraft.client.gui.Font font, String s, int w) {
-    if (font.width(s) <= w) return s;
-    int e = font.width("...");
-    return font.plainSubstrByWidth(s, Math.max(0, w - e)) + "...";
+  /** One line set smaller when it is wider than its room. Nothing is cut. */
+  static void shrunk(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, String s, int x, int y, int room, int color) {
+    float k = Math.min(1f, room / (float) Math.max(1, font.width(s)));
+    g.pose().pushMatrix();
+    g.pose().translate(x, y + (1 - k) * 4);
+    g.pose().scale(k, k);
+    g.text(font, s, 0, 0, color, false);
+    g.pose().popMatrix();
   }
+
 
   /** The well behind a text box. The box itself is a vanilla EditBox drawn without its own border. */
   static void searchBox(GuiGraphicsExtractor g, Skin s, int x, int y, int w, int h, boolean focused) {
@@ -401,7 +415,7 @@ final class UiKit {
 
   /**
    * A simple table of single-line cells: a header row in gold, zebra rows, columns of the given widths.
-   * Returns the height used. Longer text is cut to fit its column.
+   * Returns the height used. Longer text is set smaller to fit its column.
    */
   static int table(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, Skin s, int x, int y, int[] widths, String[] head, java.util.List<String[]> rows) {
     int total = 0;
@@ -411,7 +425,7 @@ final class UiKit {
       g.fill(x, yy, x + total, yy + 12, Skin.alpha(s.metal(), 0x30));
       int cx = x;
       for (int c = 0; c < widths.length; c++) {
-        g.text(font, fit(font, head[c], widths[c] - 6), cx + 3, yy + 2, s.accent(), false);
+        shrunk(g, font, head[c], cx + 3, yy + 2, widths[c] - 6, s.accent());
         cx += widths[c];
       }
       yy += 12;
@@ -421,7 +435,7 @@ final class UiKit {
       if (n++ % 2 == 0) g.fill(x, yy, x + total, yy + 12, Skin.alpha(s.bright(), 0x0c));
       int cx = x;
       for (int c = 0; c < widths.length; c++) {
-        g.text(font, fit(font, row[c], widths[c] - 6), cx + 3, yy + 2, s.text(), false);
+        shrunk(g, font, row[c], cx + 3, yy + 2, widths[c] - 6, s.text());
         cx += widths[c];
       }
       yy += 12;

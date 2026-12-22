@@ -62,14 +62,9 @@ final class PolishClient {
     UiKit.button(g, font, skin(), label, x, y, w, h, hover ? x : -999, hover ? y : -999, on);
   }
 
-  /** A line that shrinks, down to three quarters, before it is cut. */
+  /** A line that shrinks to its room; it is never cut. */
   static void squeeze(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, String text, int x, int y, int room, int color) {
-    float k = Math.clamp(room / (float) Math.max(1, font.width(text)), .75f, 1f);
-    g.pose().pushMatrix();
-    g.pose().translate(x, y + (1 - k) * 4);
-    g.pose().scale(k, k);
-    g.text(font, UiKit.fit(font, text, (int) (room / k)), 0, 0, color, false);
-    g.pose().popMatrix();
+    UiKit.shrunk(g, font, text, x, y, room, color);
   }
 
   static void centred(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, String text, int cx, int y, int color) {
@@ -89,7 +84,7 @@ final class PolishClient {
     int hover = -1;
 
     RuneScreen(Forge.RuneMenu menu, Inventory inv, Component title) {
-      super(menu, inv, title, 176, 228);
+      super(menu, inv, title, 232, 228);
       inventoryLabelY = 10000;
       titleLabelY = 10000;
     }
@@ -98,11 +93,11 @@ final class PolishClient {
 
     static {
       // button id -> {x, y, w, h}
-      BUTTONS[Forge.BTN_SOCKET] = new int[] {10, 108, 76, 14};
-      BUTTONS[Forge.BTN_MERGE] = new int[] {90, 108, 76, 14};
+      BUTTONS[Forge.BTN_SOCKET] = new int[] {10, 108, 104, 14};
+      BUTTONS[Forge.BTN_MERGE] = new int[] {118, 108, 104, 14};
       for (int i = 0; i < 3; i++) {
-        BUTTONS[Forge.BTN_EXTRACT + i] = new int[] {102, 50 + i * 18, 32, 14};
-        BUTTONS[Forge.BTN_REPLACE + i] = new int[] {136, 50 + i * 18, 32, 14};
+        BUTTONS[Forge.BTN_EXTRACT + i] = new int[] {140, 50 + i * 18, 40, 14};
+        BUTTONS[Forge.BTN_REPLACE + i] = new int[] {182, 50 + i * 18, 40, 14};
       }
     }
 
@@ -112,25 +107,25 @@ final class PolishClient {
       int x = leftPos, y = topPos;
       var skin = skin();
       UiKit.window(g, skin, x, y, imageWidth, imageHeight);
-      g.text(font, title, x + 10, y + 9, skin.bright(), false);
-      centred(g, font, T.s("Gear"), x + 20, y + 40, skin.muted());
-      centred(g, font, T.s("Runes"), x + 82, y + 40, skin.muted());
-      centred(g, font, T.s("Catalyst"), x + 146, y + 40, skin.muted());
+      g.text(font, Component.translatable("block.noctis.runeforge"), x + 10, y + 9, skin.bright(), false);
+      centred(g, font, T.s("Gear"), x + 48, y + 40, skin.muted());
+      centred(g, font, T.s("Runes"), x + 110, y + 40, skin.muted());
+      centred(g, font, T.s("Catalyst"), x + 174, y + 40, skin.muted());
       for (Slot s : menu.slots) slotFrame(g, x + s.x, y + s.y);
       int max = Runes.sockets(menu.gear());
       var list = Runes.runes(menu.gear());
       hover = -1;
       for (int i = 0; i < 3; i++) {
         int ry = y + 50 + i * 18;
-        UiKit.well(g, skin, x + 8, ry - 1, 160, 17);
+        UiKit.well(g, skin, x + 8, ry - 1, 216, 17);
         if (i >= max) {
           g.text(font, Component.literal(T.s("No socket")), x + 14, ry + 3, skin.faint(), false);
           continue;
         }
         UiKit.pips(g, skin, x + 14, ry + 5, i < list.size() ? 1 : 0, 1, i < list.size() ? Runes.tint(list.get(i)) : skin.faint());
         String name = i < list.size() ? Runes.fullName(list.get(i)).getString() : T.s("Empty socket");
-        squeeze(g, font, name, x + 24, ry + 4, i < list.size() ? 76 : 138, i < list.size() ? skin.bright() : skin.muted());
-        if (i < list.size() && in(mx, my, x + 10, ry, 90, 15)) UiKit.tooltip(g, font, skin, name, mx, my);
+        squeeze(g, font, name, x + 24, ry + 4, i < list.size() ? 110 : 194, i < list.size() ? skin.bright() : skin.muted());
+        if (i < list.size() && in(mx, my, x + 10, ry, 128, 15)) UiKit.tooltip(g, font, skin, name, mx, my);
         if (i < list.size()) {
           buttonAt(g, mx, my, Forge.BTN_EXTRACT + i, T.s("Out"));
           buttonAt(g, mx, my, Forge.BTN_REPLACE + i, T.s("Swap"));
@@ -138,19 +133,19 @@ final class PolishClient {
       }
       buttonAt(g, mx, my, Forge.BTN_SOCKET, T.s("Set rune"));
       buttonAt(g, mx, my, Forge.BTN_MERGE, T.s("Merge three"));
-      UiKit.well(g, skin, x + 8, y + 124, 160, 21);
+      UiKit.well(g, skin, x + 8, y + 124, 216, 21);
       var plan = hover >= 0 ? menu.plan(hover) : null;
       if (plan != null) {
         boolean priced = plan.ok() && !plan.cost().getString().isEmpty();
         int line = y + 126;
-        for (var seq : font.split(plan.text(), 152)) {
+        for (var seq : font.split(plan.text(), 208)) {
           if (line > y + (priced ? 126 : 135)) break;
           g.text(font, seq, x + 12, line, plan.ok() ? skin.text() : skin.muted(), false);
           line += 9;
         }
         if (priced) g.text(font, plan.cost(), x + 12, y + 135, Skin.WARN, false);
       } else {
-        squeeze(g, font, T.s("Hover a button to preview it."), x + 12, y + 131, 152, skin.muted());
+        squeeze(g, font, T.s("Hover a button to preview it."), x + 12, y + 131, 208, skin.muted());
       }
     }
 
@@ -176,7 +171,7 @@ final class PolishClient {
     int hover = -1;
 
     AnvilScreen(Forge.AnvilMenu menu, Inventory inv, Component title) {
-      super(menu, inv, title, 176, 228);
+      super(menu, inv, title, 232, 228);
       inventoryLabelY = 10000;
       titleLabelY = 10000;
     }
@@ -189,36 +184,36 @@ final class PolishClient {
       int x = leftPos, y = topPos;
       var skin = skin();
       UiKit.window(g, skin, x, y, imageWidth, imageHeight);
-      g.text(font, title, x + 10, y + 9, skin.bright(), false);
+      g.text(font, Component.translatable("block.noctis.sanguine_anvil"), x + 10, y + 9, skin.bright(), false);
       for (Slot s : menu.slots) slotFrame(g, x + s.x, y + s.y);
       var offers = menu.offers();
       int pages = Math.max(1, (offers.size() + Forge.AnvilMenu.PER_PAGE - 1) / Forge.AnvilMenu.PER_PAGE);
       int page = Math.min(menu.page.get(), pages - 1);
-      button(g, font, x + 112, y + 22, 18, 16, "<", in(mx, my, x + 112, y + 22, 18, 16), pages > 1);
-      button(g, font, x + 148, y + 22, 18, 16, ">", in(mx, my, x + 148, y + 22, 18, 16), pages > 1);
-      centred(g, font, (page + 1) + "/" + pages, x + 139, y + 26, skin.muted());
+      button(g, font, x + 168, y + 22, 18, 16, "<", in(mx, my, x + 168, y + 22, 18, 16), pages > 1);
+      button(g, font, x + 204, y + 22, 18, 16, ">", in(mx, my, x + 204, y + 22, 18, 16), pages > 1);
+      centred(g, font, (page + 1) + "/" + pages, x + 195, y + 26, skin.muted());
       hover = -1;
       if (menu.box.getItem(0).isEmpty()) {
-        squeeze(g, font, T.s("Set an item on the anvil."), x + 12, y + 56, 152, skin.muted());
+        squeeze(g, font, T.s("Set an item on the anvil."), x + 12, y + 56, 208, skin.muted());
       } else if (offers.isEmpty()) {
-        squeeze(g, font, T.s("Nothing more can be written on this item."), x + 12, y + 56, 152, skin.muted());
+        squeeze(g, font, T.s("Nothing more can be written on this item."), x + 12, y + 56, 208, skin.muted());
       }
       for (int i = 0; i < Forge.AnvilMenu.PER_PAGE; i++) {
         int index = page * Forge.AnvilMenu.PER_PAGE + i;
         if (index >= offers.size()) break;
         var o = offers.get(index);
         int ry = y + 46 + i * ROW;
-        boolean over = in(mx, my, x + 8, ry, 160, ROW - 2);
+        boolean over = in(mx, my, x + 8, ry, 216, ROW - 2);
         var why = menu.refusal(o);
         if (over) hover = i;
         int school = Enchants.SCHOOL.getOrDefault(o.holder().unwrapKey().map(k -> k.identifier().getPath()).orElse(""), 0);
-        UiKit.well(g, skin, x + 8, ry - 1, 160, ROW);
-        if (over) UiKit.row(g, skin, x + 9, ry, 158, ROW - 2, false, true);
+        UiKit.well(g, skin, x + 8, ry - 1, 216, ROW);
+        if (over) UiKit.row(g, skin, x + 9, ry, 214, ROW - 2, false, true);
         g.fill(x + 10, ry + 1, x + 12, ry + ROW - 3, school == 0 ? skin.muted() : Enchants.SCHOOL_COLOR[school] | 0xff000000);
         var name = Component.empty().append(o.holder().value().description()).append(" " + roman(o.level()));
-        squeeze(g, font, name.getString(), x + 15, ry + 3, 90, why == null ? skin.bright() : skin.faint());
-        g.text(font, Component.literal(o.vials() + "v " + o.ichor() + "i"), x + 108, ry + 3, why == null ? Skin.WARN : skin.faint(), false);
-        g.text(font, Component.literal("L" + o.bloodLevel()), x + 144, ry + 3, why == null ? Skin.GOOD : Skin.BAD, false);
+        squeeze(g, font, name.getString(), x + 15, ry + 3, 144, why == null ? skin.bright() : skin.faint());
+        g.text(font, Component.literal(o.vials() + "v " + o.ichor() + "i"), x + 164, ry + 3, why == null ? Skin.WARN : skin.faint(), false);
+        g.text(font, Component.literal("L" + o.bloodLevel()), x + 200, ry + 3, why == null ? Skin.GOOD : Skin.BAD, false);
       }
     }
 
@@ -232,7 +227,7 @@ final class PolishClient {
       // the three slots name themselves when empty: there is no room for words under them
       String[] slots = {T.s("Item"), T.s("Vials"), T.s("Ichor")};
       for (int i = 0; i < 3; i++)
-        if (menu.box.getItem(i).isEmpty() && in(mx, my, leftPos + 12 + i * 24, topPos + 22, 16, 16)) UiKit.tooltip(g, font, skin(), slots[i], mx, my);
+        if (menu.box.getItem(i).isEmpty() && in(mx, my, leftPos + 40 + i * 24, topPos + 22, 16, 16)) UiKit.tooltip(g, font, skin(), slots[i], mx, my);
       var offers = menu.offers();
       int pages = Math.max(1, (offers.size() + Forge.AnvilMenu.PER_PAGE - 1) / Forge.AnvilMenu.PER_PAGE);
       int index = Math.min(menu.page.get(), pages - 1) * Forge.AnvilMenu.PER_PAGE + hover;
@@ -252,11 +247,11 @@ final class PolishClient {
     public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
       if (event.button() == 0 && minecraft != null && minecraft.gameMode != null) {
         int x = leftPos, y = topPos;
-        if (in(event.x(), event.y(), x + 112, y + 22, 18, 16)) {
+        if (in(event.x(), event.y(), x + 168, y + 22, 18, 16)) {
           minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 6);
           return true;
         }
-        if (in(event.x(), event.y(), x + 148, y + 22, 18, 16)) {
+        if (in(event.x(), event.y(), x + 204, y + 22, 18, 16)) {
           minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 7);
           return true;
         }
@@ -272,7 +267,7 @@ final class PolishClient {
   // ------------------------------------------------------------------ Accessories
   static class AccScreen extends AbstractContainerScreen<Accessories.AccMenu> {
     AccScreen(Accessories.AccMenu menu, Inventory inv, Component title) {
-      super(menu, inv, title, 176, 200);
+      super(menu, inv, title, 232, 200);
       inventoryLabelY = 10000;
       titleLabelY = 10000;
     }
@@ -296,20 +291,20 @@ final class PolishClient {
         var fam = Accessories.SETS.get(k);
         int n = Accessories.setCount(fam, worn), ty = y + 31 + k * 17;
         int color = n >= 4 ? Skin.GOOD : n >= 2 ? Skin.WARN : skin.muted();
-        UiKit.row(g, skin, x + 88, ty - 1, 80, 16, false, in(mx, my, x + 88, ty - 1, 80, 16));
-        squeeze(g, font, T.s(fam.name()), x + 90, ty, 76, color);
+        UiKit.row(g, skin, x + 88, ty - 1, 136, 16, false, in(mx, my, x + 88, ty - 1, 136, 16));
+        squeeze(g, font, T.s(fam.name()), x + 90, ty, 132, color);
         UiKit.pips(g, skin, x + 90, ty + 9, n, fam.members().size(), color);
       }
-      g.text(font, Component.literal(worn.size() + "/9"), x + 166 - font.width(worn.size() + "/9"), y + 21, skin.muted(), false);
+      g.text(font, Component.literal(worn.size() + "/9"), x + 222 - font.width(worn.size() + "/9"), y + 21, skin.muted(), false);
       var energy = GearEnergy.accessorySummary(worn);
       if (energy != null) {
         // two lines fit above the inventory; a longer summary (a translation) is set smaller
-        float k = font.split(energy, 156).size() > 2 ? .75f : 1f;
-        var rows = font.split(energy, Math.round(156 / k));
+        float k = font.split(energy, 212).size() > 2 ? .75f : 1f;
+        var rows = font.split(energy, Math.round(212 / k));
         g.pose().pushMatrix();
         g.pose().translate(x + 10, y + 100);
         g.pose().scale(k, k);
-        for (int i = 0; i < rows.size() && i < 2; i++) g.text(font, rows.get(i), 0, i * 9, Skin.ARCANE, false);
+        for (int i = 0; i < rows.size() && i < 3; i++) g.text(font, rows.get(i), 0, i * 9, Skin.ARCANE, false);
         g.pose().popMatrix();
       }
     }
@@ -323,17 +318,17 @@ final class PolishClient {
         if (p != null) worn.add(p.id());
       }
       for (int k = 0; k < Accessories.SETS.size(); k++) {
-        if (!in(mx, my, leftPos + 88, topPos + 30 + k * 17, 80, 16)) continue;
+        if (!in(mx, my, leftPos + 88, topPos + 30 + k * 17, 136, 16)) continue;
         var fam = Accessories.SETS.get(k);
         int n = Accessories.setCount(fam, worn);
         var lines = new ArrayList<Component>();
         lines.add(Component.literal(T.s(fam.name())).withColor(skin().bright() & 0xffffff));
         for (var m : fam.members()) {
           var item = Foundry.item(m).getDefaultInstance();
-          lines.add(Component.literal((worn.contains(m) ? "+ " : "- ") + item.getHoverName().getString()).withColor(worn.contains(m) ? 0x9cdeb2 : 0x7a708a));
+          lines.add(Component.literal((worn.contains(m) ? "+ " : "- ") + item.getHoverName().getString()).withColor(worn.contains(m) ? 0x9cdeb2 : skin().muted() & 0xffffff));
         }
-        lines.add(Component.literal("2: " + T.s(fam.twoText())).withColor(n >= 2 ? 0xd9a441 : 0x7a708a));
-        lines.add(Component.literal("4: " + T.s(fam.fourText())).withColor(n >= 4 ? 0xd9a441 : 0x7a708a));
+        lines.add(Component.literal("2: " + T.s(fam.twoText())).withColor(n >= 2 ? 0xd9a441 : skin().muted() & 0xffffff));
+        lines.add(Component.literal("4: " + T.s(fam.fourText())).withColor(n >= 4 ? 0xd9a441 : skin().muted() & 0xffffff));
         UiKit.tooltip(g, font, skin(), lines, mx, my);
       }
       for (int i = 0; i < 9; i++)
