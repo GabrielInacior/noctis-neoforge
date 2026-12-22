@@ -62,11 +62,7 @@ final class Appearance extends RenderLayer<AvatarRenderState, PlayerModel> {
 
   static void tag(Raider mob, IllagerRenderState s) {
     if (!mob.hasCustomName()) return;
-    var order = NemesisClient.orderRig(NemesisBody.look(mob.getCustomName()));
-    if (order != null) {
-      s.setRenderData(FORM, order);
-      return;
-    }
+    if (NemesisBody.look(mob.getCustomName()) != null) return; // a Nemesis has a body of its own (NemesisModel)
     String name = mob.getCustomName().getString();
     for (int f = 1; f <= 3; f++)
       if (name.equals(Clans.COLORS[f] + Sovereigns.TITLES[f])
@@ -96,31 +92,29 @@ final class Appearance extends RenderLayer<AvatarRenderState, PlayerModel> {
 
   static void npc(RenderLivingEvent.Pre<?, ?, ?> e) {
     if (!(e.getRenderState() instanceof IllagerRenderState s) || s.isInvisible) return;
+    var own = NemesisModel.of(s.getRenderData(NemesisClient.LOOK));
     var id = s.getRenderData(FORM);
-    if (id == null) return;
-    var model = PactModel.CACHE.computeIfAbsent(id, PactModel::load);
+    if (own == null && id == null) return;
+    var model = own != null ? own : PactModel.CACHE.computeIfAbsent(id, PactModel::load);
     var pose = e.getPoseStack();
     pose.pushPose();
     pose.mulPose(Axis.YP.rotationDegrees(180 - s.bodyRot));
     pose.scale(-.92f * s.scale, -.92f * s.scale, .92f * s.scale);
     pose.translate(0, -1.501f, 0);
-    e.getSubmitNodeCollector()
-        .submitModel(
-            model,
-            s,
-            pose,
-            RenderTypes.entityCutout(model.skin),
-            s.lightCoords,
-            LivingEntityRenderer.getOverlayCoords(s, 0),
-            -1,
-            null,
-            s.outlineColor,
-            null);
-    var look = s.getRenderData(NemesisClient.LOOK);
-    if (NemesisClient.adorned(look)) {
-      model.setupAnim(s);
-      NemesisClient.scars(model, pose, e.getSubmitNodeCollector(), look);
-    }
+    if (own != null) own.draw(pose, e.getSubmitNodeCollector(), s);
+    else
+      e.getSubmitNodeCollector()
+          .submitModel(
+              model,
+              s,
+              pose,
+              RenderTypes.entityCutout(model.skin),
+              s.lightCoords,
+              LivingEntityRenderer.getOverlayCoords(s, 0),
+              -1,
+              null,
+              s.outlineColor,
+              null);
     pose.popPose();
     e.setCanceled(true);
   }

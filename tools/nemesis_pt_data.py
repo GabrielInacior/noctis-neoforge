@@ -228,6 +228,7 @@ PT.update({
  "yesterday": "ontem",
  "Retired": "Aposentado",
  "A %s. %s": "Um %s. %s",
+"An %s. %s": "Um %s. %s",
  # recruit orders
  "Comes to your side when a raid strikes your haven, without being asked.": "Vem para o seu lado quando um ataque atinge seu refúgio, sem ser chamado.",
  "Goes after one named enemy and settles it off-screen.": "Persegue um inimigo nomeado e resolve isso fora de cena.",

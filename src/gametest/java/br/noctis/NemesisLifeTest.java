@@ -98,7 +98,7 @@ final class NemesisLifeTest {
     var cut = NemesisPersona.site("crit", dice(4));
     check(cut == NemesisPersona.BROW || cut == NemesisPersona.EYE, "A critical hit scars the brow or the eye");
     // the style changes how a body fights, and does so within bounds
-    for (int f = 0; f < NemesisData.F; f++) check(NemesisPersona.SASHES == NemesisClient.SASH.length, "A colour for every sash");
+    for (int f = 0; f < NemesisData.F; f++) check(NemesisLook.parts().containsKey("sash." + (NemesisPersona.SASHES - 1)), "A colour for every sash");
   }
 
   static void names() {

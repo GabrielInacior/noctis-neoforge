@@ -42,6 +42,10 @@ final class Showcase {
       PerfShowcase.tick(mc, time);
       return;
     }
+    if (mode.equals("looks")) {
+      LookShowcase.tick(mc, time);
+      return;
+    }
     if (mode.equals("nemesis2")) {
       Nemesis2Showcase.tick(mc, time);
       return;
