@@ -70,7 +70,9 @@ final class Sounds {
     "footstep.flesh","footstep.bone","footstep.ash","footstep.glass",
     "gehena.choir","gehena.creak","gehena.whisper","gehena.drip","gehena.ash","gehena.glass","gehena.ice","gehena.bones",
     "ambient.overworld_night",
-    "music.limiar","music.hall","music.combat","music.boss","music.menu","music.hunters"
+    "music.limiar","music.hall","music.combat","music.boss","music.menu","music.hunters",
+    // the organ of the Hall of Oaths (tools/music_organ.py)
+    "music.hall_hush","music.hall_vampire","music.hall_wolf","music.hall_hunter","hall.organ_swell","hall.organ_arrival"
   };
 
   static void init(IEventBus bus) {
@@ -86,6 +88,13 @@ final class Sounds {
     var h = ALL.get(id);
     if (p == null || p.connection == null || h == null) return;
     p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(h, net.minecraft.sounds.SoundSource.PLAYERS, p.getX(), p.getY(), p.getZ(), volume, pitch, p.getRandom().nextLong()));
+  }
+
+  /** A chord of the Hall's organ for one player, on the Music slider. */
+  static void organ(net.minecraft.server.level.ServerPlayer p, String id) {
+    var h = ALL.get(id);
+    if (p == null || p.connection == null || h == null) return;
+    p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(h, net.minecraft.sounds.SoundSource.MUSIC, p.getX(), p.getY(), p.getZ(), 1, 1, p.getRandom().nextLong()));
   }
 
   private static final Map<net.minecraft.server.level.ServerPlayer, Long> PROGRESS = new WeakHashMap<>();

@@ -45,7 +45,7 @@ SHOTS = {
     'structures_overworld': ('structures-overworld-0.3.png', None, 512),
     'structures_gehena': ('structures-gehena-0.3.png', None, 512),
     'structures_nether_end': ('structures-nether-end-0.3.png', None, 512),
-    'hall': ('hall-0.3.png', None, 480),
+    'hall': ('hall2-heart.png', None, 480),
     'forms': ('forms-ingame-0.3.png', None, 400),
     'art_fx_vesper': ('artfx-ingame-vesper.png', (0, 0, 1440, 1100), 400),
     'art_fx_night': ('nightblade-0.3.png', None, 480),

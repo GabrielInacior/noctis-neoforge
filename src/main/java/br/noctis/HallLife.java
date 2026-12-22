@@ -88,7 +88,7 @@ final class HallLife {
 
   private static AABB box(HallPlan.Domain d) {
     var b = d.bounds();
-    return new AABB(b[0] - 1, Hall.FLOOR - 6, b[1] - 1, b[2] + 2, Hall.FLOOR + 40, b[3] + 2);
+    return new AABB(b[0] - 1, Hall.FLOOR - 16, b[1] - 1, b[2] + 2, Hall.FLOOR + 48, b[3] + 2);
   }
 
   /** Makes the domain's manifestation and residents, unless they are there. */

@@ -162,7 +162,10 @@ def strigoi(d):
 
     tops = {(u, v): cave_top(u, v) for u, v in box_cells()}
     for u, v in box_cells():
-        f = pick(('catacomb_slate', 'gravemire', 'rooted_dirt', 'mud', 'gravemire', 'catacomb_slate', 'bone_block[axis=y]'), int(noise(u, v, 3, 4) * 30), int(h(u, v, 8) * 2))
+        ang = math.degrees(math.atan2(v, 27 - u))
+        dist = math.hypot(27 - u, v)
+        track = abs(((ang + 13) % 26) - 13) * math.pi / 180 * dist < 1.0 and dist > 7
+        f = 'rooted_dirt' if track else 'catacomb_slate' if 7 < dist < 8.6 or 16 < dist < 17.4 else 'gravemire'
         r.set(u, v, 0, f)
         t = tops[u, v]
         if t == 0:
@@ -234,34 +237,39 @@ def strigoi(d):
     # the maw: the altar sits between the jaws of something that was never a man
     for u in range(21, 30):
         for v in range(-8, 9):
-            r.set(u, v, 1, 'bone_block[axis=y]' if u == 21 or abs(v) == 8 else 'catacomb_slate')
+            r.set(u, v, 1, 'deepslate_bricks' if u == 21 or abs(v) == 8 else 'catacomb_slate')
             for y in range(2, 14):
                 if r.get(u, v, y):
                     r.set(u, v, y, 'air')
-    for u in range(23, 30):
-        for v in range(-9, 10):
-            for y in range(1, 16):
-                e = ((u - 29) / 6.5) ** 2 + (v / 8.6) ** 2 + ((y - 7.5) / 6.4) ** 2
-                if .72 < e <= 1.0 and not (u < 27 and y < 7) and not (abs(abs(v) - 3) <= 1 and 9 <= y <= 11):
-                    r.set(u, v, y, 'bone_block[axis=y]' if h(u, v, y) < .8 else 'stripped_birch_wood')
-    for s in (-1, 1):                                                     # eye sockets that glow from within
-        for y in range(9, 12):
-            for dv in range(2, 5):
-                r.set(27, s * dv, y, 'black_concrete' if (y, dv) != (10, 3) else 'ochre_froglight')
-        d.emit(23.5 and 24, s * 3, 10, 'soul_fire_flame', 1, (.3, .3, .3), .005, 10)
-    for v in range(-6, 7, 2):                                             # teeth of the lower jaw and of the upper
-        r.set(23, v, 1, 'bone_block[axis=y]') if abs(v) >= 4 else None
-        if abs(v) >= 4:
-            r.set(23, v, 2, 'bone_block[axis=y]')
-            r.set(23, v, 3, 'end_rod[facing=up]')
-        r.set(23, v, 7, 'bone_block[axis=y]')
-        r.set(23, v, 6, 'end_rod[facing=down]')
-    for v in range(-7, 8):
-        r.set(23, v, 8, 'bone_block[axis=V]')
-        r.set(24, v, 8, 'bone_block[axis=V]')
-    for s in (-1, 1):
-        for y in range(1, 9):
-            r.set(24, s * 7, y, 'bone_block[axis=y]')
+    for v in range(-8, 9):                                                # the black throat behind the fangs
+        for y in range(1, 15):
+            e = (v / 8.4) ** 2 + ((y - 4) / 10.0) ** 2
+            if e <= 1.0:
+                r.set(29, v, y, 'black_concrete')
+            elif e <= 1.45:
+                r.set(29, v, y, 'deepslate')
+                r.set(28, v, y, 'catacomb_slate') if y > 6 else None
+    for v in range(-8, 9):                                                # the brow, and the upper fangs hanging from it
+        y = 12 - (v * v) // 14
+        r.set(27, v, y, 'bone_block[axis=V]')
+        r.set(27, v, y + 1, 'catacomb_slate')
+        r.set(28, v, y, 'catacomb_slate')
+        if v % 2 == 0:
+            for k in range(1, {0: 2, 2: 2, 4: 5, 6: 3, 8: 2}[abs(v)]):
+                r.set(27, v, y - k, 'bone_block[axis=y]')
+    for s in (-1, 1):                                                     # two tusks rising from the floor
+        for t in range(0, 17):
+            a = t / 16.0
+            v = s * int(round(9 + 2.5 * math.sin(a * math.pi) - 4 * a * a))
+            y = 1 + int(round(9 * a))
+            r.set(25, v, y, 'bone_block[axis=y]')
+            r.set(25, v + s, y, 'bone_block[axis=y]') if a < .5 else None
+        for dv in (2, 3):                                                 # two eyes far back in the dark
+            r.set(29, s * dv, 7, 'ochre_froglight')
+        d.emit(28, s * 3, 7, 'soul_fire_flame', 1, (.3, .3, .3), .005, 10)
+    for v in (-6, -4, 4, 6):
+        r.set(23, v, 1, 'bone_block[axis=y]')
+        r.set(23, v, 2, 'end_rod[facing=up]')
     d.altar(24, 0, 2)
     d.manifest(27, 0, 2)
     r.set(24, -4, 2, 'skull_candles')
@@ -295,7 +303,7 @@ def lilin(d):
         rr = rad(u, v)
         ang = math.degrees(math.atan2(v, u - CU))
         if rr > R + 1.2:
-            r.set(u, v, 0, 'purpur_block' if (u + v) % 2 else 'obsidian')
+            r.set(u, v, 0, 'polished_blackstone')
             continue
         f = 'polished_blackstone'
         if rr < 1.6:
@@ -304,9 +312,9 @@ def lilin(d):
             f = 'amethyst_block'
         elif 8.6 <= rr < 12.4:
             star = abs(((ang + 36) % 72) - 36) < 5
-            f = 'purpur_block' if star else 'obsidian' if int(rr) % 2 else 'polished_blackstone_bricks'
+            f = 'waxed_cut_copper' if star else 'stripped_dark_oak_wood' if int(rr) % 2 else 'dark_oak_planks'
         elif rr < 7.6:
-            f = 'polished_blackstone_bricks' if int(rr) % 2 else 'obsidian'
+            f = 'polished_blackstone_bricks' if int(rr) % 2 else 'polished_blackstone'
         r.set(u, v, 0, f)
     # round walls: bookshelves in bays between violet windows, two ring galleries, a crooked roof
     for u in range(0, 31):
@@ -320,22 +328,22 @@ def lilin(d):
                     continue
                 m = ang % 30
                 if y in (1, 8, 15, 21):
-                    b = 'purpur_pillar[axis=y]' if m < 6 else 'polished_blackstone_bricks'
+                    b = 'stripped_dark_oak_log[axis=y]' if m < 6 else 'polished_blackstone_bricks'
                 elif m < 6:
-                    b = 'purpur_pillar[axis=y]'
+                    b = 'stripped_dark_oak_log[axis=y]'
                 elif 13 <= m <= 23 and 10 <= y <= 19 and y not in (15,):
                     b = 'lilin_stained_glass'
                 elif y < 8 or y > 8:
-                    b = 'bookshelf' if h(u, v, y, 4) < .72 else 'lilin_bricks'
+                    b = 'bone_block[axis=y]' if 26 <= m or m < 9 else 'bookshelf'
                 r.set(u, v, y, b)
                 if b == 'lilin_stained_glass':
                     ou, ov = CU + (u - CU) * (rr + 1.1) / rr, v * (rr + 1.1) / rr
-                    r.set(round(ou), round(ov), y, 'pearlescent_froglight' if y % 3 == 0 else 'purpur_block')
+                    r.set(round(ou), round(ov), y, 'pearlescent_froglight' if y % 3 == 0 else 'deepslate_tiles')
     for u, v in box_cells():
         rr = rad(u, v)
         for y in (8, 15):
             if R - 3 < rr <= R - .5 and not (u < 4 and abs(v) < 6):
-                r.set(u, v, y, 'dark_oak_planks' if rr > R - 2.2 else 'purpur_slab[type=top]')
+                r.set(u, v, y, 'dark_oak_planks' if rr > R - 2.2 else 'dark_oak_slab[type=top]')
                 if rr <= R - 2.2:
                     r.set(u, v, y + 1, 'iron_bars')
         if rr <= R + .8:                                                  # witch-hat roof, crooked toward the back
@@ -343,7 +351,7 @@ def lilin(d):
             top = 21 + int(lean * .85)
             prev = 21 + int(max(0, R - math.hypot(u - CU - 2 * (1 - rr / R), v) - 1.2) * .85)
             for y in range(min(prev + 1, top), top + 1):
-                r.set(u, v, y, 'crimson_hyphae' if False else 'purpur_block' if y % 4 == 0 else 'mangrove_planks' if False else 'deepslate_tiles')
+                r.set(u, v, y, 'crimson_hyphae' if False else 'waxed_weathered_cut_copper' if y % 4 == 0 else 'mangrove_planks' if False else 'deepslate_tiles')
     for k in range(8):
         a = math.radians(k * 45 + 22)
         u, v = round(CU + 12.6 * math.cos(a)), round(12.6 * math.sin(a))
@@ -356,7 +364,7 @@ def lilin(d):
         rr = rad(u, v)
         if 4.4 < rr < 6.8:
             if abs(v) <= 1:
-                r.set(u, v, 0, 'purpur_block')
+                r.set(u, v, 0, 'waxed_cut_copper')
             else:
                 r.set(u, v, -1, 'obsidian')
                 r.set(u, v, 0, 'blood[level=0]')
@@ -411,7 +419,7 @@ def lilin(d):
     for u in range(22, 29):
         for v in range(-5, 6):
             if rad(u, v) < R - .6:
-                r.set(u, v, 1, 'purpur_stairs[facing=F]' if u == 22 else 'obsidian')
+                r.set(u, v, 1, 'dark_oak_stairs[facing=F]' if u == 22 else 'obsidian')
     d.altar(23, 0, 2)
     d.manifest(26, 0, 2)
     for v in (-3, 3):
@@ -437,8 +445,9 @@ def lilin(d):
 def draugr(d):
     r = d.r
     for u, v in box_cells():
-        crack = abs(v - (6 * math.sin(u / 4.0))) < .7 or abs(v + 9 - 3 * math.sin(u / 2.5)) < .6
-        f = 'ember_magma' if crack and 3 < u < 21 else pick(('deepslate_tiles', 'cracked_deepslate_tiles', 'deepslate_tiles', 'cobbled_deepslate', 'tuff'), u, v)
+        crack = abs(v) == 5 and 3 < u < 20
+        f = ('ember_magma' if crack else 'polished_deepslate' if abs(v) <= 2 else 'chiseled_deepslate' if abs(v) in (3, 4) and u % 4 == 0
+             else 'deepslate_bricks' if u % 7 == 1 else 'deepslate_tiles')
         r.set(u, v, 0, f)
         if crack and 3 < u < 21:
             d.emit(u, v, 1.1, 'smoke', 1, (.3, .3, 0), .01, 60) if h(u, v, 4) < .5 else None
@@ -499,37 +508,36 @@ def draugr(d):
         r.set(26, v, 4, 'soul_campfire[lit=true]')
         r.set(23, v + (2 if v > 0 else -2), 3, 'skull_candles')
     # the sword that was driven into the floor of the world and never drawn
-    for y in range(4, 23):
-        half = 0 if y < 6 else 1 if y < 16 else 0
-        if y == 16 or y == 17:
-            half = 6
+    for v in range(-7, 8):                                                 # the niche that lights the blade from behind
+        for y in range(4, 24):
+            e = (v / 6.6) ** 2 + ((y - 13) / 10.5) ** 2
+            if e <= 1.0:
+                r.set(29, v, y, 'cyan_terracotta' if e > .6 else 'light_blue_terracotta' if e > .22 else 'light_blue_concrete')
+            elif e <= 1.35:
+                r.set(29, v, y, 'verdant_froglight' if (v + y) % 3 == 0 else 'polished_deepslate')
+    for s in (-1, 1):                                                      # war banners of the Host, down the piers
+        for u in (8, 15):
+            for y in range(3, 11):
+                r.set(u, s * 11, y, 'red_wool' if y not in (3, 10) else 'gold_block')
+
+    def blade(v, y, b):
+        r.set(28, v, y, b)
+
+    for y in range(4, 17):                                                 # the blade, point down in the barrow floor
+        half = 0 if y < 6 else 1
         for v in range(-half, half + 1):
-            if y < 16:
-                b = 'quartz_block' if abs(v) == 1 else 'redstone_block' if y % 5 == 0 else 'iron_block'
-            elif y in (16, 17):
-                b = 'gold_block' if abs(v) < 6 else 'polished_blackstone'
-            elif y < 22:
-                b = 'polished_blackstone' if y % 2 else 'netherite_block'
-            else:
-                b = 'gold_block'
-            r.set(29, v, y, b)
-    for y in range(22, 24):
-        for v in (-1, 0, 1):
-            r.set(29, v, y, 'gilded_blackstone')
-    for y in range(3, 6):
-        r.set(29, -1, y, 'air') if y < 5 else None
-    for y in range(5, 15):                                                 # a thin cold halo, well clear of the blade
-        for v in (-5, 5):
-            r.set(30, v, y, 'verdant_froglight' if y % 2 else 'polished_deepslate')
-    for u in (4, 11, 18):
-        for v in (-6, 6):
-            x, z = r.xz(u, v)
-            hang(r.w, x, z, 6, 'soul_lantern[hanging=true]')
-    for u in (7, 14, 21):
-        for s in (-1, 1):
-            for y in range(1, 9):
-                r.set(u, s * 14, y, 'bone_block[axis=y]' if y in (1, 8) else 'calcite')
-            r.set(u, s * 13, 5, 'soul_wall_torch[facing=%s]' % ('L' if s > 0 else 'R'))
+            blade(v, y, 'iron_block' if v == 0 else 'quartz_block')
+    for v in range(-5, 6):                                                 # the crossguard and its curled ends
+        blade(v, 17, 'gold_block')
+    for s in (-1, 1):
+        blade(s * 5, 16, 'gold_block')
+        blade(s * 2, 16, 'gold_block')
+    for y in range(18, 22):
+        blade(0, y, 'brown_terracotta' if y % 2 else 'stripped_dark_oak_wood')
+    for v in (-1, 0, 1):
+        blade(v, 22, 'gold_block')
+    blade(0, 23, 'gold_block')
+    blade(0, 22, 'redstone_block')
     d.lectern(3, 7, 1, 'draugr')
     for u, v in ((8, -4), (8, 4), (15, -4), (15, 4)):
         d.dweller(u, v, 1, 'minion_grave_thrall', 'muster', 1.0, 0, 'R' if v < 0 else 'L')

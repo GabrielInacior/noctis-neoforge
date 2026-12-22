@@ -1299,7 +1299,10 @@ Design in [GEAR.md](GEAR.md) section 3.1. `python tools/tex_armor_gear.py` write
 
 - `python tools/nemesis_parts.py` writes `assets/noctis/nemesis/parts.json` and `textures/entity/nemesis_parts.png` (and `_glow`). Never edit those by hand. Weapons, faces, hair, garments, marks, trait items and the props of the named voices are all there; the voices themselves are the table in `CastLook.java`.
 - `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=looks > build/client.log`, then `python tools/nemesis_gallery.py build/client.log` writes `docs/gallery/looks-*.png` with each description beside its body.
+
 ## Hall of Oaths
+
+`python tools/hall_organ.py` redraws the textures and models of the two organ pipe blocks.
 
 `python tools/hall_build.py [--render]` writes the whole Hall ([HALL](HALL.md)): templates, `plan.json` and, with `--render`, top views in `run/hall`. Run `python tools/prop_lint.py hall/` and `python tools/support_lint.py hall/` after it. Capture with `gradlew runClient -PnoctisPreview -PnoctisShowcase=hall [-PnoctisIds=core,cut,vesper,...]`.
 ## Commerce
@@ -1309,3 +1312,7 @@ Design in [GEAR.md](GEAR.md) section 3.1. `python tools/tex_armor_gear.py` write
 - `python tools/coin_art.py` draws the three coins (`--sheet` for review).
 - After editing shop texts: `python tools/i18n.py`, then `python tools/i18n_trade_pt.py`.
 - Captures: `./gradlew runClient -PnoctisPreview -PnoctisShowcase=trade`.
+
+## The Hall's organ
+
+`python tools/music_organ.py [--only ids] [--review DIR] [--no-docs]` renders the seven organ sounds to `assets/noctis/sounds/organ`, writes their `sounds.json` entries and copies them to `docs/audio` (about 3 minutes; numpy, scipy, soundfile, pyloudnorm, ffmpeg with libvorbis; matplotlib for `--review`, which writes waveform and spectrogram pictures and `metrics.txt`). The percussion and voices of the wolf and hunter themes are in `tools/music_perc.py`. The notes are in `tools/music_score.py`: melody, chords and bass by hand, alto and tenor found by search under the voice-leading rules. `tools/sounds.py` leaves these ids alone. Subtitles: `tools/sound_lang.py`.
