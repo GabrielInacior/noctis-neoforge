@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:moonhowl_ridge_cap"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:moonhowl_ridge_end",
+      "noctis:moonhowl_ridge_half"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:blackstone_cinnabar_ore"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:smelting/cinnabar_from_blasting_blackstone_cinnabar_ore",
+      "noctis:smelting/cinnabar_from_smelting_blackstone_cinnabar_ore"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:frostpine_planks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:frostpine_slab",
+      "noctis:frostpine_stairs",
+      "noctis:salon/ashen_bone_table",
+      "noctis:salon/ashen_bookcase",
+      "noctis:salon/ashen_hanging_sign",
+      "noctis:salon/ashen_library_wall",
+      "noctis:salon/ashen_market_stall",
+      "noctis:salon/ashen_smoke_rack",
+      "noctis:salon/ashen_trophy_wall",
+      "noctis:survival/frostpine_button",
+      "noctis:survival/frostpine_door",
+      "noctis:survival/frostpine_fence",
+      "noctis:survival/frostpine_fence_gate",
+      "noctis:survival/frostpine_pressure_plate",
+      "noctis:survival/frostpine_trapdoor"
+    ]
+  }
+}

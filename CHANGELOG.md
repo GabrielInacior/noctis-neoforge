@@ -1,5 +1,19 @@
 # Changelog
 
+## Audit fixes: spawning, death, bosses, discovery, keys and licence (22/12/2026, branch wt/fixes1)
+
+Status: implemented, GameTest (`FixesTest` inside `pactos`) and lints; **not played by a person**.
+
+- **Overworld spawns obey the light rules.** Noctis monsters used the any-light rule everywhere, so all 68 non-Limiar kinds could spawn in a torch-lit room (reproduced by the test). Natural spawns in the Overworld now follow the vanilla monster rules. Gehena, the Limiar, spawners, eggs and commands are unchanged.
+- **Gentle start.** `SpawnGate`: in a young world near spawn with nobody levelled, common kinds keep 35% of their attempts and the strong and elite ones stay away; the full roster returns after 12 days, 2000 blocks from spawn or near Blood Level 18. Config `gentleStart`, `gentleStartDays`, `overworldSpawnScale` ([BALANCE](docs/BALANCE.md)).
+- **Forms end at death.** Every form and timed art effect was copied to the respawned player.
+- **Recipe book.** 1650 recipes now unlock, through 694 advancements keyed on one ingredient each (`tools/recipe_unlocks.py`, checked by `check.py`).
+- **Bosses** ([BALANCE](docs/BALANCE.md) "Arena rules"): arena leash, full reset when abandoned, no damage from players far outside, a challenger out of reach is dragged in; a lair is spent only when a player kills its boss; a boss over the void comes home before it dies; Cinder Heart and Void Eye go to the inventory.
+- **Advancements `vharn`, `nyx`, `blood_50`** existed only in code. Added, in English and Portuguese; `check.py` now fails on an awarded id with no file.
+- **Default keys:** Art Library `L` -> `,` (L is Advancements), Quick Arts `X` -> `Z` (X loads a creative hotbar). Existing `options.txt` keeps the old choice.
+- **Elixir of Oblivion** now ends the character: besides what it already cleared, Blood Level and Blood XP (the Guide promised this, the code did not do it), Renown, doctrines, glyphs, feats, Paragon, Torment, art mastery and any active form. What the world remembers about the person stays.
+- **Licence:** new `LICENSE` (modpacks, add-ons and videos allowed; the rest reserved), `mods.toml` field, copy inside the JAR, [docs/ADDONS.md](docs/ADDONS.md), and the README now says that the realm ores reuse vanilla vein pixels and that 107 item icons began as AI images.
+
 ## Final optimization round (22/12/2026, branch wt/opt3)
 
 Numbers, method and the changes that were tried and thrown away: [docs/PERFORMANCE.md](docs/PERFORMANCE.md) "Final round". Status: implemented, measured on one machine, GameTest green; **not observed on a long real server**.

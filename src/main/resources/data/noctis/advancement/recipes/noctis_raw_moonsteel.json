@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:raw_moonsteel"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:gear/purified_moonsteel",
+      "noctis:raw_moonsteel_block",
+      "noctis:smelting/moonsteel_from_blasting_raw_moonsteel",
+      "noctis:smelting/moonsteel_from_smelting_raw_moonsteel"
+    ]
+  }
+}

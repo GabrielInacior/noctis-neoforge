@@ -1,0 +1,47 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:blank_rune"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:rune_aegis",
+      "noctis:rune_aurora",
+      "noctis:rune_brand",
+      "noctis:rune_ember",
+      "noctis:rune_fang",
+      "noctis:rune_feather",
+      "noctis:rune_fortune",
+      "noctis:rune_gale",
+      "noctis:rune_gloam",
+      "noctis:rune_haste",
+      "noctis:rune_hoarfrost",
+      "noctis:rune_lupus",
+      "noctis:rune_rime",
+      "noctis:rune_sanguis",
+      "noctis:rune_shade",
+      "noctis:rune_sol",
+      "noctis:rune_stag",
+      "noctis:rune_thorn",
+      "noctis:rune_tide",
+      "noctis:rune_umbra",
+      "noctis:rune_venom",
+      "noctis:rune_vitae",
+      "noctis:rune_ward"
+    ]
+  }
+}

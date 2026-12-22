@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:red_wool"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:salon/vesper_carpet",
+      "noctis:salon/vesper_rug_center",
+      "noctis:salon/vesper_rug_corner",
+      "noctis:salon/vesper_rug_edge"
+    ]
+  }
+}

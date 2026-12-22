@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:light_blue_wool"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:salon/frost_carpet",
+      "noctis:salon/frost_rug_center",
+      "noctis:salon/frost_rug_corner",
+      "noctis:salon/frost_rug_edge"
+    ]
+  }
+}

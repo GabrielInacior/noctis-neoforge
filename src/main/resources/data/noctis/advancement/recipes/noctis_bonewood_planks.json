@@ -1,0 +1,39 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:bonewood_planks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:bonewood_slab",
+      "noctis:bonewood_stairs",
+      "noctis:salon/pale_bookcase",
+      "noctis:salon/pale_hanging_sign",
+      "noctis:salon/pale_ivory_clock",
+      "noctis:salon/pale_library_wall",
+      "noctis:salon/pale_market_stall",
+      "noctis:salon/pale_reading_lectern",
+      "noctis:salon/pale_wall_mirror",
+      "noctis:survival/bonewood_button",
+      "noctis:survival/bonewood_door",
+      "noctis:survival/bonewood_fence",
+      "noctis:survival/bonewood_fence_gate",
+      "noctis:survival/bonewood_pressure_plate",
+      "noctis:survival/bonewood_trapdoor"
+    ]
+  }
+}

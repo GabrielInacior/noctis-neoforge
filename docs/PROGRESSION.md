@@ -1183,3 +1183,7 @@ Builds beaten at once on fight time and margin by another build of the same pact
 Plain gear has no wall: Frostgold 12, Silver 14, Spirit Iron 17, Moonsteel 19, Sunstone 20, Vermilion 22, Gehenite 26 armour points. It sits under the bloodline tier of the same era (the sums are in docs/GEAR.md), so it is a stepping stone and a socket carrier, never a skip: the first plain set above a tier is Gehenite (26, Blood Level 55 at the earliest), under Exalted (28, wall 40).
 
 <!-- DEPTH:END -->
+
+## Oblivion (22/12/2026, branch wt/fixes1)
+
+The Elixir of Oblivion ends a character. It clears the pact, bloodline, Blood Level and Blood XP, the Web, learned arts and their mastery, the wheel, the seal, victories, key attunement, any form, and the whole layer on top of the Web (Renown, doctrines, glyphs, feats and their Web points, titles, Paragon, Torment). What the world remembers about the person stays: clan standing, the Compact's bonds, Nemeses, story and dialogue flags, places. Feats can be earned again, which gives nothing extra because what they paid was cleared too. Elder Hearts already absorbed are kept, as before.

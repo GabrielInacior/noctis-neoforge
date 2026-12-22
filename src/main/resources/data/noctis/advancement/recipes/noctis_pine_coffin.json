@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:pine_coffin"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:coffin/draugr_coffin",
+      "noctis:coffin/lilin_coffin",
+      "noctis:coffin/pine_standing_coffin",
+      "noctis:coffin/strigoi_coffin",
+      "noctis:coffin/vesper_coffin"
+    ]
+  }
+}

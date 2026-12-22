@@ -553,6 +553,7 @@ public final class PactTest {
     GearTest.run(test);
     NetworkTest.run(test);
     AtlasTest.run(test, p);
+    FixesTest.run(test);
     var blade = Foundry.item("eternal_vesper_blade").getDefaultInstance();
     test.assertTrue(Runes.sockets(blade) == 3, "Eternal sockets");
     test.assertTrue(Runes.sockets(Foundry.item("vesper_helmet").getDefaultInstance()) == 1, "Adept sockets");

@@ -16,6 +16,22 @@ Blood XP needed per level is `40 + 20L + 1.4 L²` (progression pass, 16/12/2026;
 | 90 | 418,175 | **Seraph**: Rite of Ascension: the Hollow Seraph (hp 4200) |
 | 100 | 562,610 | **Maximum** |
 
+## Overworld spawns and boss arenas (22/12/2026, branch wt/fixes1)
+
+Natural spawns of Noctis monsters in the Overworld follow the vanilla light rules. `SpawnGate` then keeps a share of the attempts. Readiness is the best of: world days / `gentleStartDays` (12), (distance from world spawn - 500) / 1500, and the fair Blood Level of nearby bound players / 18.
+
+| Kind by health | Share kept |
+|---|---|
+| below 30 | 35% at readiness 0, rising to 100% |
+| 30 to 47 | equal to readiness |
+| 48 and up | 0 up to readiness 0.25, then rising to 100% |
+
+`overworldSpawnScale` (0 to 1) multiplies the share; `gentleStart=false` removes the curve. These numbers have not been played.
+
+### Arena rules (`BossGuard`)
+
+A boss woken by a lair, altar, Seat or command stays within 40 blocks of where it woke. With nobody alive to fight for 15 seconds it returns there at full health, first phase. Blows from a player more than 48 blocks from the arena do nothing. A boss on foot that cannot reach any challenger for 5 seconds drags the nearest one to it. Night hunters roam and only reset. A lair keeps its marker until a player kills its boss; if the boss vanishes otherwise, the lair may wake it again after 2 minutes.
+
 ## Ores of the realms: drop tables (20/12/2026, branch wt/ores)
 
 Vanilla ore tables, the same shape, one step richer; the full block table (hardness, tier, light, XP, glow) is in [ORES.md](ORES.md). Rolls below are measured from the real loot tables by `OreTest` (160 rolls each with a diamond pickaxe, Fortune 0 and Fortune III; the first drop is the one Fortune multiplies). Extras never drop under Silk Touch.

@@ -1,0 +1,37 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:thornwood_planks"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:salon/thorn_bookcase",
+      "noctis:salon/thorn_greenhouse_case",
+      "noctis:salon/thorn_library_wall",
+      "noctis:salon/thorn_market_stall",
+      "noctis:salon/thorn_reading_lectern",
+      "noctis:survival/thornwood_button",
+      "noctis:survival/thornwood_door",
+      "noctis:survival/thornwood_fence",
+      "noctis:survival/thornwood_fence_gate",
+      "noctis:survival/thornwood_pressure_plate",
+      "noctis:survival/thornwood_trapdoor",
+      "noctis:thornwood_slab",
+      "noctis:thornwood_stairs"
+    ]
+  }
+}

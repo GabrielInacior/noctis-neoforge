@@ -571,6 +571,7 @@ final class Seat {
     var boss = Dread.spawn(l, pos, s.kind(), p);
     // a place where the world refuses a new entity does not spend the night
     if (boss == null || boss.isRemoved()) return false;
+    boss.getPersistentData().putInt(BossGuard.ROAM, 1);
     tag.putInt(HUNT, nights - 1);
     tag.putLong(HUNT_NEXT, Noctis.now(p) + 24000);
     Noctis.say(p, nights > 1 ? SeatText.hunt(s, nights - 1) : SeatText.huntLast(s));

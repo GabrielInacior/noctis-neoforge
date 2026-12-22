@@ -299,7 +299,7 @@ final class Grimoire extends Screen {
     g.fill(15, 182, 301, 224, 0xe3110c19);
     if (!any) {
       center(g, l.line() >= 0 ? TC.s("You know no arts yet") : TC.s("No school yet"), 158, 190, hue());
-      center(g, l.line() >= 0 ? TC.s("Take one in the Blood Web (J), then equip it in the Art Library (L)") : TC.s("Swear an Oath to learn arts"), 158, 203, PALE);
+      center(g, l.line() >= 0 ? TC.s("Take one in the Blood Web (J), then equip it in the Art Library (K, Arts tab)") : TC.s("Swear an Oath to learn arts"), 158, 203, PALE);
       center(g, TC.s("K   Pact Menu"), 158, 214, MUTED);
     } else if (hover < 0) {
       center(g, TC.s("QUICK ARTS   /   %s %s", energy(f()), l.energy()), 158, 188, hue());

@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:sharpened_stake"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:gore/hunter_head_pike",
+      "noctis:gore/pyre",
+      "noctis:gore/skull_pike",
+      "noctis:gore/stake_bundle",
+      "noctis:gore/werewolf_head_pike"
+    ]
+  }
+}

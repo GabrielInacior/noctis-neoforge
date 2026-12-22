@@ -149,7 +149,7 @@ final class Codex {
             T.n("Arts and the Web"),
             "grimorio",
             List.of(
-                e(T.n("The Art Library"), "grimorio", T.n("Press L. Your pact teaches twelve shared arts and your bloodline twelve more, opening as your Blood Level rises. Click an art, then one of the five wheel slots. Right-click a slot to restore its innate art.")),
+                e(T.n("The Art Library"), "grimorio", T.n("Open the Arts tab of the Pact Menu (K). Your pact teaches twelve shared arts and your bloodline twelve more, opening as your Blood Level rises. Click an art, then one of the five wheel slots. Right-click a slot to restore its innate art.")),
                 e(T.n("Modifiers"), "blank_rune", T.n("Every bloodline art offers three modifiers: Potency, Expanse, Echo, Swift, Frugal, Leech, Linger, Hemorrhage, Frostbite, Searing, Venom or Shatter. Choose one in the library; change it freely.")),
                 e(T.n("Points and Levels"), "blood_vial", T.n("Every kill earns Blood XP, and your Blood Level rises up to 100. Tougher creatures teach more. Each level gives two points for the Blood Web, and every fifth level gives one more.")),
                 e(T.n("The Blood Web"), "primordial_core", T.n("Press J. Take nodes that touch what you already own. Six spokes: Vitality, Might, Precision, Arcana, Guard and Shadow, each ending in a keystone that changes how you fight.")))),

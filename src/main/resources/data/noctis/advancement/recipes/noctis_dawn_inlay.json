@@ -1,0 +1,49 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:dawn_inlay"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:dawn_armchair",
+      "noctis:dawn_capital",
+      "noctis:dawn_corbel",
+      "noctis:dawn_curtain",
+      "noctis:dawn_desk",
+      "noctis:dawn_hutch",
+      "noctis:dawn_pendant",
+      "noctis:dawn_pew_left",
+      "noctis:dawn_pew_middle",
+      "noctis:dawn_pew_right",
+      "noctis:dawn_pillar",
+      "noctis:dawn_plinth",
+      "noctis:dawn_roof_cross",
+      "noctis:dawn_runner",
+      "noctis:dawn_sconce",
+      "noctis:dawn_screen",
+      "noctis:dawn_settle",
+      "noctis:dawn_tent_pole",
+      "noctis:dawn_tent_ridge",
+      "noctis:dawn_tent_roof",
+      "noctis:dawn_torch",
+      "noctis:dawn_trunk",
+      "noctis:dawn_valance",
+      "noctis:dawn_votives",
+      "noctis:dawn_wares"
+    ]
+  }
+}

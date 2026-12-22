@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "noctis:vampire_fang"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "noctis:blood_moon_pendant",
+      "noctis:fang_pendant",
+      "noctis:gore/vampire_head_pike",
+      "noctis:sanguine_signet"
+    ]
+  }
+}

@@ -247,3 +247,14 @@ assert _r.returncode==0,_r.stdout+_r.stderr
 _r=subprocess.run([sys.executable,str(root/'tools/story_check.py')],capture_output=True,text=True,encoding='utf8')
 print((_r.stdout.strip().splitlines() or [''])[0 if _r.returncode==0 else -1])
 assert _r.returncode==0,_r.stdout+_r.stderr
+# Every advancement the code awards by name exists (Deeds.award ignores a missing id in silence).
+_ids=set()
+for _f in (root/'src/main/java/br/noctis').glob('*.java'):
+ for _line in _f.read_text(encoding='utf8').splitlines():
+  if 'Deeds.award(' in _line:_ids.update(re.findall(r'"([a-z_0-9]+)"',_line.split('Deeds.award(',1)[1]))
+_missing=sorted(i for i in _ids if not i.endswith('_') and not (d/'advancement'/(i+'.json')).is_file())
+assert not _missing,'advancements awarded but not defined: %s'%_missing
+# The recipe book: every recipe has an unlock advancement, and they are current (tools/recipe_unlocks.py).
+_r=subprocess.run([sys.executable,str(root/'tools/recipe_unlocks.py'),'--check'],capture_output=True,text=True,encoding='utf8')
+print((_r.stdout.strip().splitlines() or [''])[-1])
+assert _r.returncode==0,_r.stdout+_r.stderr

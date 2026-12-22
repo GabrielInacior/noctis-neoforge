@@ -221,8 +221,8 @@ SCENES.append(S('calliope_teach', 'calliope', {
         O(t("I have learned one. Now what?", "Aprendi uma. E agora?"), 'equip'),
         O(t("Another subject.", "Outro assunto."), 'start'),
     ]),
-    'equip': N(t("Press L for the Art Library and put it in one of the five wheel slots; forms take the sixth. R casts the selected art, X opens the wheel, V takes your form. Bloodline arts also accept a modifier, which you may change as often as your character permits.",
-                 "Tecle L para a Biblioteca de Artes e ponha a arte num dos cinco espaços da roda; as formas ficam no sexto. R lança a arte selecionada, X abre a roda, V assume a sua forma. As artes de linhagem aceitam ainda um modificador, que você pode trocar com a frequência que o seu caráter permitir."), [
+    'equip': N(t("Open the Arts tab of the Pact Menu (K) and put it in one of the five wheel slots; forms take the sixth. R casts the selected art, Z opens the wheel, V takes your form. Bloodline arts also accept a modifier, which you may change as often as your character permits.",
+                 "Abra a aba Artes do Menu do Pacto (K) e ponha a arte num dos cinco espaços da roda; as formas ficam no sexto. R lança a arte selecionada, Z abre a roda, V assume a sua forma. As artes de linhagem aceitam ainda um modificador, que você pode trocar com a frequência que o seu caráter permitir."), [
         O(t("Another subject.", "Outro assunto."), 'start'),
         O(t("Enough for tonight.", "Basta por hoje."), 'bye'),
     ]),
