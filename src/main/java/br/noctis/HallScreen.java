@@ -89,7 +89,7 @@ final class HallScreen extends Screen {
   }
 
   public void extractBackground(GuiGraphicsExtractor g, int x, int y, float a) {
-    g.fill(0, 0, width, height, 0xb0080510);
+    UiKit.shade(g, width, height);
   }
 
   public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
@@ -100,63 +100,62 @@ final class HallScreen extends Screen {
     g.pose().pushMatrix();
     g.pose().translate(left, top);
     g.pose().scale(scale, scale);
-    UiKit.panel(g, pact(), 0, 0, 0, W, H);
-    g.fill(10, 30, W - 10, 31, hue);
+    var skin = Skin.of(pact());
+    UiKit.window(g, skin, 0, 0, W, H);
+    g.fill(12, 31, W - 12, 32, hue);
     UiKit.blit(g,"oaths/"+l.id()+"_seal",13,6,0,0,22,22,22,22);
-    g.centeredText(font, Component.literal(l.label()), W / 2, 10, hue);
-    g.centeredText(font, Component.literal("\"" + l.s("motto") + "\""), W / 2, 20, 0xffac91a2);
+    g.centeredText(font, Component.literal(l.label()), W / 2, 11, hue);
+    g.centeredText(font, Component.literal("\"" + l.s("motto") + "\""), W / 2, 21, skin.muted());
     // Left: what it plays like.
-    g.text(font, TC.s("Playstyle"), 14, 38, 0xffe3ad66, false);
-    paragraph(g, PLAY[line], 14, 49, 134, 0xffe8dccf, 5);
-    g.text(font, TC.s("Passive"), 14, 100, 0xffe3ad66, false);
-    paragraph(g, l.s("passive"), 14, 111, 136, 0xffd3c1bf, 5);
-    paragraph(g, l.s("bonus"), 14, 163, 136, 0xff9cdeb2, 2);
+    g.text(font, TC.s("Playstyle"), 14, 38, skin.accent(), false);
+    paragraph(g, PLAY[line], 14, 49, 134, skin.text(), 5);
+    g.text(font, TC.s("Passive"), 14, 100, skin.accent(), false);
+    paragraph(g, l.s("passive"), 14, 111, 136, skin.text(), 5);
+    paragraph(g, l.s("bonus"), 14, 163, 136, Skin.GOOD, 2);
     // Right: gear and arts.
     int rx = 160;
-    g.text(font, TC.s("Signature"), rx, 38, 0xffe3ad66, false);
+    g.text(font, TC.s("Signature"), rx, 38, skin.accent(), false);
     var weapon = new ItemStack(Foundry.item(l.weapon()));
     g.item(weapon, rx, 49);
     if (within(x, y, rx, 49, 16, 16)) {
       hover = 0;
-      g.setTooltipForNextFrame(font, Component.literal(l.s("weaponName") + " • " + l.s("art") + ": " + l.s("artInfo")), mx, my);
+      UiKit.tooltip(g, font, skin, l.s("weaponName") + " • " + l.s("art") + ": " + l.s("artInfo"), mx, my);
     }
-    paragraph(g, l.s("weaponName"), rx + 20, 53, 120, 0xffffe5b4, 1);
-    g.text(font, TC.s("Eternal armour"), rx, 72, 0xffe3ad66, false);
+    paragraph(g, l.s("weaponName"), rx + 20, 53, 120, skin.bright(), 1);
+    g.text(font, TC.s("Eternal armour"), rx, 72, skin.accent(), false);
     String[] parts = {"helmet", "chestplate", "leggings", "boots"};
     for (int i = 0; i < 4; i++) {
       var piece = new ItemStack(Foundry.item("eternal_" + l.id() + "_" + parts[i]));
-      g.fill(rx + i * 20 - 1, 82, rx + i * 20 + 17, 100, 0xff3a2c40);
-      g.fill(rx + i * 20, 83, rx + i * 20 + 16, 99, 0xff211828);
+      UiKit.slot(g, skin, rx + i * 20 - 1, 82);
       g.item(piece, rx + i * 20, 83);
       if (within(x, y, rx + i * 20, 83, 16, 16)) {
         hover = 1 + i;
-        g.setTooltipForNextFrame(font, piece.getHoverName(), mx, my);
+        UiKit.tooltip(g, font, skin, java.util.List.of(piece.getHoverName()), mx, my);
       }
     }
-    g.text(font, TC.s("Arts"), rx, 106, 0xffe3ad66, false);
+    g.text(font, TC.s("Arts"), rx, 106, skin.accent(), false);
     var arts = Arts.of(pact(), line).stream().filter(a -> a.line() >= 0).toList();
     for (int i = 0; i < arts.size() && i < 12; i++) {
       int ax = rx + (i % 6) * 22, ay = 117 + (i / 6) * 22;
       var a = arts.get(i);
-      g.fill(ax, ay, ax + 20, ay + 20, ArtScreen.kindColor(a.kind()));
-      g.fill(ax + 1, ay + 1, ax + 19, ay + 19, 0xff150e1c);
+      UiKit.card(g, skin, ax, ay, 20, 20, false, within(x, y, ax, ay, 20, 20));
+      g.fill(ax + 2, ay + 18, ax + 18, ay + 19, ArtScreen.kindColor(a.kind()));
       UiKit.art(g, Arts.index(a.id()), ax + 2, ay + 2, hue);
       if (within(x, y, ax, ay, 20, 20)) {
         hover = 10 + i;
-        g.setTooltipForNextFrame(font, Component.literal(a.label() + " • " + ArtScreen.kindName(a.kind()) + ": " + a.text()), mx, my);
+        UiKit.tooltip(g, font, skin, a.label() + " • " + ArtScreen.kindName(a.kind()) + ": " + a.text(), mx, my);
       }
     }
-    paragraph(g, TC.s("Home: %s", l.s("home")), rx, 164, 134, 0xff8a7a8a, 2);
-    boolean over = within(x, y, 62, 186, 180, 20);
-    UiKit.panel(g, pact(), over ? 1 : 2, 62, 186, 180, 20);
-    g.centeredText(font, Component.literal(UiKit.fit(font, TC.s("Back to the conversation"), 168)), W / 2, 192, over ? 0xffffe5b4 : 0xffac91a2);
+    paragraph(g, TC.s("Home: %s", l.s("home")), rx, 164, 134, skin.muted(), 2);
+    boolean over = within(x, y, 62, 184, 180, 20);
+    UiKit.button(g, font, skin, TC.s("Back to the conversation"), 62, 184, 180, 20, over ? 62 : -999, over ? 184 : -999, true);
     g.pose().popMatrix();
   }
 
   public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
     int x = local(event.x(), left), y = local(event.y(), top);
     if (event.button() != 0) return true;
-    if (within(x, y, 62, 186, 180, 20) || !within(x, y, 0, 0, W, H)) onClose();
+    if (within(x, y, 62, 184, 180, 20) || !within(x, y, 0, 0, W, H)) onClose();
     return true;
   }
 

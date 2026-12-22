@@ -85,25 +85,24 @@ final class DialogueClient {
     boolean bar = t.goal() > 1 && !t.ready();
     int h = 10 + (title.size() + body.size() + footRows.size()) * 10 + (bar ? 6 : 0) + 3;
     int x = sw - w - 4, y = mc.player.getActiveEffects().isEmpty() ? 4 : 56;
-    g.fill(x, y, x + w, y + h, 0xb0100a14);
-    g.fill(x, y, x + 2, y + h, t.ready() ? 0xff9cdeb2 : 0xffe3ad66);
+    var skin = Skin.of(NoctisClient.current == null ? 0 : NoctisClient.current.path());
+    UiKit.hud(g, x, y, w, h, t.ready() ? Skin.GOOD : skin.accent(), 0xb0);
     int yy = y + 6;
     for (var row : title) {
-      g.text(font, row, x + 8, yy, 0xffe3ad66, true);
+      g.text(font, row, x + 8, yy, skin.accent(), true);
       yy += 10;
     }
     yy += 3;
     for (var row : body) {
-      g.text(font, row, x + 8, yy, t.ready() ? 0xff9cdeb2 : 0xffe8dccf, true);
+      g.text(font, row, x + 8, yy, t.ready() ? Skin.GOOD : skin.text(), true);
       yy += 10;
     }
     if (bar) {
-      g.fill(x + 8, yy + 1, x + 8 + inner, yy + 4, 0xff1c1420);
-      g.fill(x + 8, yy + 1, x + 8 + inner * Math.min(t.progress(), t.goal()) / t.goal(), yy + 4, 0xffe3ad66);
+      UiKit.bar(g, skin, x + 8, yy + 1, inner, 3, t.progress() / (double) t.goal(), skin.accent());
       yy += 6;
     }
     for (var row : footRows) {
-      g.text(font, row, x + 8, yy, 0xffac91a2, true);
+      g.text(font, row, x + 8, yy, skin.muted(), true);
       yy += 10;
     }
   }

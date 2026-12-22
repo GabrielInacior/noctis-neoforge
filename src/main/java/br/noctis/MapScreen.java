@@ -907,7 +907,7 @@ final class MapScreen extends Screen {
     for (int i = 0; i < TABS.length; i++) {
       boolean over = mx >= x && mx < x + tw[i] && my >= 6 && my < 24;
       boolean on = TABS[i] == dim;
-      UiKit.panel(g, pact, on ? 1 : over ? 0 : 2, x, 6, tw[i], 18);
+      MapUi.button(g, x, 6, tw[i], 18, over, on);
       String name = MapUi.fit(font, T.tr(Atlas.DIM_SHORT[TABS[i]]).getString(), tw[i] - 4);
       g.centeredText(font, Component.literal(name), x + tw[i] / 2, 11, on || over ? 0xffffe5b4 : MUTED);
       if (TABS[i] == here) g.fill(x + tw[i] - 6, 8, x + tw[i] - 3, 11, 0xff9cdeb2);
@@ -916,7 +916,7 @@ final class MapScreen extends Screen {
       hits.add(new Hit(x, 6, tw[i], 18, () -> switchTo(d), null, TC.s("Show this world (%s)", n)));
       x += tw[i] + gap;
     }
-    UiKit.panel(g, pact, search.isFocused() ? 1 : 2, sx - 4, 6, searchW + 8, 18);
+    UiKit.searchBox(g, MapUi.skin(), sx - 4, 6, searchW + 8, 18, search.isFocused());
     MapUi.art(g, Atlas.A_SEARCH, sx + searchW - 5, 15, 0);
     search.setX(sx + 2);
     search.setY(10);
@@ -1063,10 +1063,9 @@ final class MapScreen extends Screen {
     int full = lines.size() * 11 + 30;
     int h = Math.min(height - 24, full);
     int x = (width - w) / 2, y = (height - h) / 2;
-    MapUi.glass(g, x, y, w, h, false);
-    g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xf0120d16);
-    g.text(font, TC.s("Keys"), x + 10, y + 7, GOLD, false);
-    g.fill(x + 8, y + 18, x + w - 8, y + 19, 0xff4a3442);
+    UiKit.window(g, MapUi.skin(), x, y, w, h);
+    g.text(font, TC.s("Keys"), x + 10, y + 9, GOLD, false);
+    UiKit.rule(g, MapUi.skin(), x + 10, y + 19, w - 20);
     int view = h - 26, max = Math.max(0, full - 30 - view + 4);
     helpScroll = Math.clamp(helpScroll, 0, max);
     g.enableScissor(x + 1, y + 22, x + w - 1, y + h - 4);
@@ -1631,12 +1630,11 @@ final class MapScreen extends Screen {
     int w = 188, h = 172;
     int x = (width - w) / 2, y = Math.max(30, (height - h) / 2 - 10);
     g.fill(0, 0, width, height, 0x80000000);
-    MapUi.glass(g, x, y, w, h, true);
-    g.text(font, editId == 0 ? TC.s("New waypoint") : TC.s("Edit waypoint"), x + 8, y + 6, GOLD, false);
-    g.fill(x + 6, y + 17, x + w - 6, y + 18, 0xff4a3442);
+    UiKit.window(g, MapUi.skin(), x, y, w, h);
+    g.text(font, editId == 0 ? TC.s("New waypoint") : TC.s("Edit waypoint"), x + 9, y + 8, GOLD, false);
+    UiKit.rule(g, MapUi.skin(), x + 9, y + 18, w - 18);
     int nx = x + 10, ny = y + 25;
-    g.fill(nx - 3, ny - 3, x + w - 8, ny + 14, 0xff120c16);
-    g.fill(nx - 3, ny + 13, x + w - 8, ny + 14, nameBox.isFocused() ? GOLD : 0xff694657);
+    UiKit.searchBox(g, MapUi.skin(), nx - 3, ny - 4, w - 17, 17, nameBox.isFocused());
     nameBox.setX(nx);
     nameBox.setY(ny);
     nameBox.setWidth(w - 24);
@@ -1645,7 +1643,7 @@ final class MapScreen extends Screen {
     for (int i = 0; i < Marks.COLORS.length; i++) {
       int cx = x + 8 + (i % 6) * 29, cy = y + 56 + (i / 6) * 14;
       boolean on = i == editColor, over = mx >= cx && mx < cx + 27 && my >= cy && my < cy + 12;
-      g.fill(cx, cy, cx + 27, cy + 12, on ? 0xffe9d9b8 : over ? 0xffb89878 : 0xff3a2e3c);
+      g.fill(cx, cy, cx + 27, cy + 12, on ? INK : over ? MUTED : MapUi.skin().outline());
       g.fill(cx + 1, cy + 1, cx + 26, cy + 11, Marks.COLORS[i]);
       final int k = i;
       modal.add(new Hit(cx, cy, 27, 12, () -> editColor = k, null, ""));
@@ -1654,8 +1652,7 @@ final class MapScreen extends Screen {
     for (int i = 0; i < Marks.ICONS.length; i++) {
       int cx = x + 8 + (i % 6) * 29, cy = y + 98 + (i / 6) * 16;
       boolean on = i == editIcon, over = mx >= cx && mx < cx + 27 && my >= cy && my < cy + 15;
-      g.fill(cx, cy, cx + 27, cy + 15, on ? 0xffe3ad66 : over ? 0xff6a5a6a : 0xff2a2030);
-      g.fill(cx + 1, cy + 1, cx + 26, cy + 14, on ? 0xff3a2a1c : 0xff1a1222);
+      MapUi.button(g, cx, cy, 27, 15, over, on);
       g.blit(RenderPipelines.GUI_TEXTURED, CompassHud.SMALL, cx + 9, cy + 2, Marks.ICONS[i] * CompassHud.CS, 0, CompassHud.CS, CompassHud.CS, CompassHud.SHEET_S, CompassHud.CS, Marks.COLORS[editColor]);
       final int k = i;
       modal.add(new Hit(cx, cy, 27, 15, () -> editIcon = k, null, ""));

@@ -24,7 +24,11 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
  * server as a question and is only sent again from the confirmation box.
  */
 final class DialogueScreen extends Screen {
-  private static final int TEXT = 0xffe8dccf, MUTED = 0xffac91a2, GOLD = 0xffe3ad66, LOCKED = 0xff7d6d78, WHY = 0xffc07a7a, DEFINING = 0xffff8d8d;
+  private static final int WHY = 0xffc07a7a, DEFINING = Skin.BAD;
+
+  private Skin skin() {
+    return Skin.of(pact);
+  }
 
   /** One answer, laid out for the current width. */
   private record Row(List<FormattedCharSequence> text, List<FormattedCharSequence> why, int height) {}
@@ -121,7 +125,7 @@ final class DialogueScreen extends Screen {
         text = text.substring(end + 1).strip();
       }
       var c = Component.empty();
-      if (!tag.isBlank()) c.append(Component.literal("[" + tag + "] ").withColor((o.locked() ? LOCKED : GOLD) & 0xffffff));
+      if (!tag.isBlank()) c.append(Component.literal("[" + tag + "] ").withColor((o.locked() ? skin().faint() : skin().accent()) & 0xffffff));
       c.append(Component.literal(text));
       var lines = font.split(c, cw - 26);
       List<FormattedCharSequence> why = o.locked() ? font.split(Component.literal(TextFill.fill(o.why(), view.slots())), cw - 26) : List.of();
@@ -158,8 +162,8 @@ final class DialogueScreen extends Screen {
   @Override
   public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
     if (waiting && System.currentTimeMillis() - sentAt > 3000) waiting = false;
-    UiKit.panel(g, pact, 0, x0, y0, w, h);
-    int accent = 0xff6e4a58;
+    var skin = skin();
+    UiKit.window(g, skin, x0, y0, w, h);
     if (side > 0) portrait(g);
     // who is speaking
     String who = view.narrator() ? "" : TextFill.fill(view.speaker(), view.slots());
@@ -167,21 +171,21 @@ final class DialogueScreen extends Screen {
     if (view.oath() >= 0) {
       int[] b = previewBox();
       nameW = b[0] - cx - 6;
-      UiKit.button(g, font, pact, UiKit.fit(font, TC.s("Arms and arts"), b[2] - 8), b[0], b[1], b[2], b[3], mx, my, view.confirmIndex() < 0);
+      UiKit.button(g, font, skin, TC.s("Arms and arts"), b[0], b[1], b[2], b[3], mx, my, view.confirmIndex() < 0);
     }
     if (side == 0 && !view.narrator()) {
       String sub = TextFill.fill(view.faction(), view.slots());
       String head = who + (sub.isBlank() ? "" : "  ·  " + sub);
-      g.text(font, UiKit.fit(font, head, nameW), cx, y0 + 10, GOLD, false);
-    } else if (!who.isBlank()) g.text(font, UiKit.fit(font, who, nameW), cx, y0 + 10, GOLD, false);
-    g.fill(cx, y0 + 21, cx + cw, y0 + 22, accent);
+      g.text(font, UiKit.fit(font, head, nameW), cx, y0 + 11, skin.accent(), false);
+    } else if (!who.isBlank()) g.text(font, UiKit.fit(font, who, nameW), cx, y0 + 11, skin.accent(), false);
+    UiKit.rule(g, skin, cx, y0 + 22, cw);
 
     // the line, typed out
     int left = revealed();
     if (skipped == false && textMax > 0) textScroll = Math.min(textMax, Math.max(0, rowOf(left) * 10 - textH + 10));
     g.enableScissor(cx, textY, cx + cw, textY + textH);
     int y = textY - textScroll;
-    int color = view.narrator() ? MUTED : TEXT;
+    int color = view.narrator() ? skin.muted() : skin.text();
     for (var row : lineRows) {
       if (left <= 0) break;
       String part = row.length() <= left ? row : row.substring(0, left);
@@ -191,19 +195,19 @@ final class DialogueScreen extends Screen {
     }
     if (!noteRows.isEmpty() && skipped) {
       y = textY - textScroll + lineRows.size() * 10 + 5;
-      g.fill(cx, y - 1, cx + 2, y + noteRows.size() * 10 - 1, GOLD);
+      g.fill(cx, y - 1, cx + 2, y + noteRows.size() * 10 - 1, skin.accent());
       for (var row : noteRows) {
-        g.text(font, row, cx + 8, y, MUTED, false);
+        g.text(font, row, cx + 8, y, skin.muted(), false);
         y += 10;
       }
     }
     g.disableScissor();
-    UiKit.scrollbar(g, cx + cw + 3, textY, textH, textScroll, textMax, textH);
+    UiKit.scrollbar(g, skin, cx + cw + 2, textY, textH, textScroll, textMax, textH);
 
-    g.fill(cx, optY - 5, cx + cw, optY - 4, accent);
+    UiKit.divider(g, skin, cx, optY - 4, cw);
     answers(g, mx, my);
     String hint = skipped ? TC.s("1-9 or click to answer  ·  Esc to leave") : TC.s("Click or Space to skip");
-    g.text(font, UiKit.fit(font, hint, w - 24), x0 + w - 12 - Math.min(font.width(hint), w - 24), y0 + h - 15, 0xff7a6a7a, false);
+    g.text(font, UiKit.fit(font, hint, w - 24), x0 + w - 12 - Math.min(font.width(hint), w - 24), y0 + h - 15, skin.muted(), false);
     if (view.confirmIndex() >= 0) confirmation(g, mx, my);
   }
 
@@ -231,7 +235,8 @@ final class DialogueScreen extends Screen {
 
   private void portrait(GuiGraphicsExtractor g) {
     int px = x0 + 12, py = y0 + 12, pw = side, ph = Math.min(h - 24 - 58, side * 7 / 4);
-    UiKit.panel(g, pact, 2, px, py, pw, ph);
+    var skin = skin();
+    UiKit.well(g, skin, px, py, pw, ph);
     var mc = Minecraft.getInstance();
     LivingEntity shown = null;
     if (mc.level != null && view.entity() >= 0 && mc.level.getEntity(view.entity()) instanceof LivingEntity live && live.isAlive()) shown = live;
@@ -254,15 +259,15 @@ final class DialogueScreen extends Screen {
       for (int r = 8; r <= 28; r += 10)
         for (int dy = -r; dy <= r; dy++) {
           int dx = r - Math.abs(dy);
-          g.fill(cx0 + dx, cy0 + dy, cx0 + dx + 1, cy0 + dy + 1, 0xff9a7a4a);
-          g.fill(cx0 - dx - 1, cy0 + dy, cx0 - dx, cy0 + dy + 1, 0xff9a7a4a);
+          g.fill(cx0 + dx, cy0 + dy, cx0 + dx + 1, cy0 + dy + 1, skin.metal());
+          g.fill(cx0 - dx - 1, cy0 + dy, cx0 - dx, cy0 + dy + 1, skin.metal());
         }
-      g.fill(cx0 - 1, cy0 - 1, cx0 + 1, cy0 + 1, 0xffe3ad66);
+      g.fill(cx0 - 1, cy0 - 1, cx0 + 1, cy0 + 1, skin.accent());
     }
     int y = py + ph + 6, bottom = y0 + h - 10;
-    y = block(g, TextFill.fill(view.name(), view.slots()), px, y, pw, bottom, GOLD);
-    y = block(g, TextFill.fill(view.title(), view.slots()), px, y + 2, pw, bottom, TEXT);
-    block(g, TextFill.fill(view.faction(), view.slots()), px, y + 2, pw, bottom, MUTED);
+    y = block(g, TextFill.fill(view.name(), view.slots()), px, y, pw, bottom, skin.bright());
+    y = block(g, TextFill.fill(view.title(), view.slots()), px, y + 2, pw, bottom, skin.text());
+    block(g, TextFill.fill(view.faction(), view.slots()), px, y + 2, pw, bottom, skin.muted());
   }
 
   private static Dread.Boss stand;
@@ -325,13 +330,10 @@ final class DialogueScreen extends Screen {
       var row = rows.get(i);
       var o = view.options().get(i);
       boolean hot = i == focus && !o.locked() && skipped;
-      if (hot) {
-        g.fill(cx, y, cx + cw, y + row.height - 1, 0x38e3ad66);
-        g.fill(cx, y, cx + 2, y + row.height - 1, GOLD);
-      }
-      int color = o.locked() ? LOCKED : !skipped ? 0xff8f8188 : o.weight() == 2 ? DEFINING : hot ? 0xffffe5b4 : TEXT;
+      if (hot) UiKit.row(g, skin(), cx, y, cw, row.height - 1, true, true);
+      int color = o.locked() ? skin().faint() : !skipped ? skin().muted() : o.weight() == 2 ? DEFINING : hot ? skin().bright() : skin().text();
       String num = o.weight() == 2 ? "!" : "";
-      g.text(font, (i + 1) + "." + num, cx + 6, y + 2, o.locked() ? LOCKED : GOLD, false);
+      g.text(font, (i + 1) + "." + num, cx + 6, y + 2, o.locked() ? skin().faint() : skin().accent(), false);
       int ty = y + 2;
       for (var line : row.text) {
         g.text(font, line, cx + 22, ty, color, false);
@@ -344,7 +346,7 @@ final class DialogueScreen extends Screen {
       y += row.height;
     }
     g.disableScissor();
-    UiKit.scrollbar(g, cx + cw + 3, optY, optH, optScroll, optMax, optH);
+    UiKit.scrollbar(g, skin(), cx + cw + 2, optY, optH, optScroll, optMax, optH);
   }
 
   private int at(double mx, double my) {
@@ -366,14 +368,14 @@ final class DialogueScreen extends Screen {
     var head = font.split(Component.literal(TC.s("This choice cannot be taken back")), bw - 28);
     var quote = font.split(Component.literal(option), bw - 28);
     var body = font.split(Component.literal(TextFill.fill(view.confirm(), view.slots())), bw - 28);
-    int bh = 14 + head.size() * 10 + 8 + quote.size() * 10 + 8 + body.size() * 10 + 40;
+    int bh = 16 + head.size() * 10 + 8 + quote.size() * 10 + 8 + body.size() * 10 + 40;
     int bx = (width - bw) / 2, by = Math.max(4, (height - bh) / 2);
     confirmBox = new int[] {bx, by, bw, bh};
-    UiKit.panel(g, pact, 1, bx, by, bw, bh);
-    int y = by + 12;
+    UiKit.window(g, skin(), bx, by, bw, bh);
+    int y = by + 14;
     y = paragraph(g, head, bx + 14, y, DEFINING) + 8;
-    y = paragraph(g, quote, bx + 14, y, GOLD) + 8;
-    paragraph(g, body, bx + 14, y, TEXT);
+    y = paragraph(g, quote, bx + 14, y, skin().accent()) + 8;
+    paragraph(g, body, bx + 14, y, skin().text());
     int btn = (bw - 36) / 2, yy = by + bh - 28;
     if (over(mx, my, bx + 12, yy, btn, 20)) confirmFocus = 0;
     if (over(mx, my, bx + 24 + btn, yy, btn, 20)) confirmFocus = 1;
@@ -382,8 +384,9 @@ final class DialogueScreen extends Screen {
   }
 
   private void button(GuiGraphicsExtractor g, String label, int x, int y, int bw, boolean hot) {
-    UiKit.panel(g, pact, hot ? 1 : 2, x, y, bw, 20);
-    g.centeredText(font, Component.literal(UiKit.fit(font, label, bw - 10)), x + bw / 2, y + 6, hot ? 0xffffe5b4 : MUTED);
+    var skin = skin();
+    UiKit.part(g, skin, hot ? UiKit.Part.BUTTON_HOVER : UiKit.Part.BUTTON, x, y, bw, 20);
+    UiKit.caption(g, font, label, x, y, bw, 20, hot ? skin.bright() : skin.text());
   }
 
   private int paragraph(GuiGraphicsExtractor g, List<FormattedCharSequence> lines, int x, int y, int color) {

@@ -12,13 +12,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 final class Grimoire extends Screen {
-  static final int GOLD = 0xffe3ad66,
-      PALE = 0xffffe5b4,
-      TEXT = 0xffd3c1bf,
-      MUTED = 0xffac91a2,
-      LINE = 0xff694657,
-      DARK = 0xff120f1c,
-      GREEN = 0xff9cdeb2;
+  private static final int GREEN = Skin.GOOD;
+  private Skin skin;
+  private int GOLD, PALE, TEXT, MUTED, LINE, DARK;
   static final int[] HUE = {0xffc88cfb, 0xffff6578, 0xff72dafa, 0xffffbe5b};
   static final int[][] PASS = {
     {0, 68, 167},
@@ -83,6 +79,13 @@ final class Grimoire extends Screen {
     l = next;
     ticks = 0;
     confirm = false;
+    skin = Skin.of(l.path());
+    GOLD = skin.accent();
+    PALE = skin.bright();
+    TEXT = skin.text();
+    MUTED = skin.muted();
+    LINE = skin.metalDark();
+    DARK = skin.well();
   }
 
   float scale;
@@ -201,21 +204,9 @@ final class Grimoire extends Screen {
     return x >= a && x < a + w && y >= b && y < b + h;
   }
 
-  void button(
-      GuiGraphicsExtractor g, String text, int x, int y, int w, boolean lit, boolean enabled) {
-    int c = !enabled ? LINE : lit ? GOLD : 0xff935c4c;
-    g.fill(x, y, x + w, y + 16, c);
-    g.fill(x + 1, y + 1, x + w - 1, y + 15, lit && enabled ? 0xff51263a : 0xff271a29);
-    // Translations can be longer than the English: shrink the caption to fit the button.
-    String shown = TC.s(text);
-    float k = Math.min(1f, (w - 4f) / Math.max(1, font.width(shown)));
-    if (k < 1f) {
-      g.pose().pushMatrix();
-      g.pose().translate(x + w / 2f, y + 4 + (1 - k) * 4);
-      g.pose().scale(k, k);
-      g.centeredText(font, shown, 0, 0, !enabled ? MUTED : lit ? PALE : TEXT);
-      g.pose().popMatrix();
-    } else center(g, shown, x + w / 2, y + 4, !enabled ? MUTED : lit ? PALE : TEXT);
+  /** A 16 pixel button of the book; {@code lit} is its hover state, decided by the caller in book coordinates. */
+  void button(GuiGraphicsExtractor g, String text, int x, int y, int w, boolean lit, boolean enabled) {
+    UiKit.button(g, font, skin, TC.s(text), x, y, w, 16, lit ? x : -999, lit ? y : -999, enabled);
   }
 
   void line(GuiGraphicsExtractor g, int x, int y, int a, int b, int color) {
@@ -237,7 +228,7 @@ final class Grimoire extends Screen {
       int w = Math.min(11, 17 - Math.abs(j));
       g.fill(x - w, y + j, x + w + 1, y + j + 1, color);
       if (Math.abs(j) < 10)
-        g.fill(x - w + 2, y + j, x + w - 1, y + j + 1, glow ? 0xff493042 : DARK);
+        g.fill(x - w + 2, y + j, x + w - 1, y + j + 1, glow ? skin.cardTop() : DARK);
     }
     icon(g, x, y, icon);
     g.pose().popMatrix();
@@ -265,6 +256,8 @@ final class Grimoire extends Screen {
     g.pose().translate(left, top);
     g.pose().scale(scale, scale);
     int x = local(mx, left), y = local(my, top);
+    screenBookX = x;
+    screenBookY = y;
     hover = hot(x, y);
     if (wheel) dial(g);
     else {
@@ -291,12 +284,12 @@ final class Grimoire extends Screen {
       var lib = ArtScreen.art(i);
       if (lib != null) UiKit.art(g, Arts.ALL.indexOf(lib), WX[i] - 8, WY[i] - 8, hue());
       if (!open || cd > 0) {
-        g.fill(WX[i] - 10, WY[i] - 9, WX[i] + 11, WY[i] + 10, 0xcf100c18);
+        g.fill(WX[i] - 10, WY[i] - 9, WX[i] + 11, WY[i] + 10, Skin.alpha(skin.outline(), 0xcf));
         center(g, !open ? "X" : cd + "s", WX[i], WY[i] - 4, PALE);
       }
-      center(g, "" + (i + 1), WX[i], WY[i] + 10, GOLD);
+      UiKit.keycap(g, font, skin, "" + (i + 1), WX[i] - UiKit.keyWidth(font, "" + (i + 1)) / 2, WY[i] + 9);
     }
-    g.fill(15, 182, 301, 224, 0xe3110c19);
+    UiKit.pane(g, skin, 13, 181, 290, 45);
     if (!any) {
       center(g, l.line() >= 0 ? TC.s("You know no arts yet") : TC.s("No school yet"), 158, 190, hue());
       center(g, l.line() >= 0 ? TC.s("Take one in the Blood Web (J), then equip it in the Art Library (L)") : TC.s("Swear an Oath to learn arts"), 158, 203, PALE);
@@ -339,14 +332,13 @@ final class Grimoire extends Screen {
   }
 
   void book(GuiGraphicsExtractor g, int x, int y) {
-    tex(g, bookArt(), 0, 0, 316, 226);
+    UiKit.window(g, skin, 0, 0, 316, 226);
     if (l.line() >= 0) {
-      g.fill(11,7,38,27,0xff110d15);
-      tex(g,seal(),14,7,20,20);
+      tex(g, seal(), 12, 8, 20, 20);
       String house = Bloodline.LINES[l.line()].label();
-      float k = Math.min(1f, 72f / font.width(house));
+      float k = Math.min(1f, 70f / font.width(house));
       g.pose().pushMatrix();
-      g.pose().translate(39, 13 + (1 - k) * 4);
+      g.pose().translate(36, 14 + (1 - k) * 4);
       g.pose().scale(k, k);
       label(g, house, 0, 0, PALE);
       g.pose().popMatrix();
@@ -355,46 +347,21 @@ final class Grimoire extends Screen {
         g,
         pactName(f()) + (f() == 0 ? "" : " " + new String[] {"", "I", "II", "III"}[stage()]),
         149,
-        13,
+        14,
         hue());
-    label(g, TC.s("Blood Level %s", WebScreen.web == null ? 1 : WebScreen.web.level()), 188, 13, TEXT);
-    label(g, "x", 298, 13, GOLD);
+    // right of the pact's name and left of the keyboard glyph; a long translation uses the short form
+    String level = TC.s("Blood Level %s", WebScreen.web == null ? 1 : WebScreen.web.level());
+    if (font.width(level) > 76) level = TC.s("Lv %s", WebScreen.web == null ? 1 : WebScreen.web.level());
+    g.text(font, level, KEYS_X - 5 - font.width(level), 14, TEXT, false);
+    UiKit.cross(g, skin, 297, 13);
+    if (within(x, y, 289, 6, 20, 19)) g.fill(297, 22, 304, 23, GOLD);
+    UiKit.pane(g, skin, 9, 30 + UiKit.TAB_H - 2, 298, 146);
+    tabWidths();
     for (int i = 0; i < 5; i++) {
-      boolean link = i == 1 || i == 2;
-      button(
-          g,
-          link ? "" : TC.s(TABS[i]),
-          11 + i * 59,
-          30,
-          58,
-          i == page || within(x, y, 11 + i * 59, 30, 58, 16),
-          f() != 0 || i == 0 || i >= 3);
-      if (link) {
-        // Doors to the Blood Web and the Art Library: an icon and the name, opening the screen.
-        int bx = 11 + i * 59, tw = font.width(TC.s(TABS[i]));
-        if (tw+18>58) {
-          center(g,TABS[i],bx+29,34,f()==0?MUTED:GOLD);
-          continue;
-        }
-        int ix = bx + (58 - tw - 14) / 2;
-        int col = f() == 0 ? MUTED : within(x, y, bx, 30, 58, 16) ? PALE : GOLD;
-        if (i == 1) {
-          // A tiny constellation: three linked nodes around a centre.
-          int cx = ix + 5, cy = 38;
-          line(g, cx - 4, cy + 3, cx, cy, col);
-          line(g, cx, cy, cx + 4, cy + 3, col);
-          line(g, cx, cy, cx, cy - 4, col);
-          for (int[] n : new int[][] {{cx - 5, cy + 3}, {cx + 4, cy + 3}, {cx, cy - 5}, {cx, cy}}) g.fill(n[0] - 1, n[1] - 1, n[0] + 2, n[1] + 2, col);
-        } else {
-          // A small spark for the arts: a four-point star.
-          int cx = ix + 5, cy = 38;
-          g.fill(cx, cy - 5, cx + 1, cy + 6, col);
-          g.fill(cx - 5, cy, cx + 6, cy + 1, col);
-          g.fill(cx - 2, cy - 2, cx + 3, cy + 3, col);
-          g.fill(cx - 1, cy - 1, cx + 2, cy + 2, 0xffffffff);
-        }
-        label(g, TABS[i], ix + 14, 34, col);
-      }
+      // Blood Web and Arts are doors to their own screens, drawn as tabs that are never selected.
+      boolean open = f() != 0 || i == 0 || i >= 3;
+      UiKit.tab(g, font, skin, TC.s(TABS[i]), tabX[i], 30, tabW[i], i == page, open && within(x, y, tabX[i], 30, tabW[i], 14));
+      if (!open) g.fill(tabX[i] + tabW[i] / 2 - 4, 41, tabX[i] + tabW[i] / 2 + 4, 42, skin.faint());
     }
     if(page==3)relations(g,x,y);else if(page==0)sworn(g,x,y);
     else if (page == 4) journey(g);
@@ -402,8 +369,7 @@ final class Grimoire extends Screen {
     if (f() != 0) {
       int cd = Math.max(0, (l.cooldown() - ticks + 19) / 20);
       label(g, energy(f()) + "  " + l.energy(), 14, 196, hue());
-      g.fill(14, 208, 92, 212, LINE);
-      g.fill(14, 208, 14 + Math.min(78, 78 * l.energy() / l.cap()), 212, hue());
+      UiKit.bar(g, skin, 14, 208, 80, 4, l.energy() / (double) Math.max(1, l.cap()), hue());
       button(
           g,
           cd > 0 ? TC.s("Ready in %ss", cd) : formName(f()) + "  " + cost(),
@@ -414,6 +380,20 @@ final class Grimoire extends Screen {
           cd == 0 && l.energy() >= cost());
       button(g, "Quick Arts", 196, 196, 109, within(x, y, 196, 196, 109, 16), true);
     } else center(g, "Craft a relic, then use it to bind your soul.", 158, 201, GOLD);
+  }
+
+  private final int[] tabX = new int[5], tabW = new int[5];
+
+  /** The five tabs share the strip in proportion to their labels, so a long translation keeps its word. */
+  private void tabWidths() {
+    int total = 0;
+    for (var t : TABS) total += font.width(TC.s(t)) + 10;
+    int x = 11;
+    for (int i = 0; i < 5; i++) {
+      tabX[i] = x;
+      tabW[i] = i == 4 ? 305 - x : Math.round(294f * (font.width(TC.s(TABS[i])) + 10) / total);
+      x += tabW[i];
+    }
   }
 
   /** Each sworn bloodline brings its own book art; unsworn players see the pact's. */
@@ -496,17 +476,18 @@ final class Grimoire extends Screen {
             TC.s("Combine the three royal relics with a Nether Star for the Eternal Crown.")
           };
     }
+    UiKit.well(g, skin, 14, 50, 170, 116);
     for (int i = 0; i < 7; i++) {
-      int y = 53 + i * 16;
-      g.fill(16, y, 182, y + 15, i == chapterIndex ? 0xff502939 : 0xd2120e1b);
+      int y = 52 + i * 16;
+      UiKit.row(g, skin, 16, y, 166, 15, i == chapterIndex, within(screenBookX, screenBookY, 16, y, 166, 15));
       label(g, done[i] ? "+" : "0" + (i + 1), 22, y + 5, done[i] ? GREEN : GOLD);
       label(g, names[i], 43, y + 5, i == chapterIndex ? PALE : TEXT);
     }
-    button(g, lands ? T.n("Pact journey") : T.n("Road to Gehena"), 18, 168, 162, true, true);
+    button(g, lands ? T.n("Pact journey") : T.n("Road to Gehena"), 18, 169, 162, within(screenBookX, screenBookY, 15, 168, 168, 17), true);
     center(g, names[chapterIndex], 250, 57, GOLD);
     int y = paragraph(g, story[chapterIndex], 201, 73, 99, TEXT);
     if (chapterIndex == 5)
-      center(g, Integer.bitCount(lands ? royals : wins) + " / 3", 250, 175, hue());
+      center(g, Integer.bitCount(lands ? royals : wins) + " / 3", 250, 174, hue());
   }
 
   /**
@@ -515,8 +496,8 @@ final class Grimoire extends Screen {
    */
   void sworn(GuiGraphicsExtractor g, int mx0, int my0) {
     int f = f(), hue = l.line() >= 0 ? Bloodline.LINES[l.line()].hue() | 0xff000000 : HUE[f];
-    g.fill(18, 55, 180, 187, 0xef140d1d);
-    g.fill(18, 55, 180, 56, hue);
+    UiKit.card(g, skin, 16, 52, 166, 134, false, false);
+    g.fill(18, 54, 180, 55, hue);
     tex(g, seal(), 24, 61, 40, 40);
     label(g, pactName(f) + " " + new String[] {"", "I", "II", "III"}[stage()], 72, 64, HUE[f]);
     label(g, l.line() >= 0 ? Bloodline.LINES[l.line()].label() : T.n("No Oath sworn"), 72, 76, l.line() >= 0 ? hue : MUTED);
@@ -546,26 +527,26 @@ final class Grimoire extends Screen {
 
   void relations(GuiGraphicsExtractor g,int mx,int my){
     int focus=l.line();
-    g.fill(13,51,304,188,0xf20f0b16);
     for(int i=0;i<12;i++){
-      int x=16+144*(i/6),y=53+19*(i%6),r=l.standing(i);
+      int x=16+144*(i/6),y=51+19*(i%6),r=l.standing(i);
       var line=Bloodline.LINES[i];
       boolean hot=within(mx,my,x,y,141,18);
       if(hot)focus=i;
-      int ink=r<0?0xffff857e:r>=25?0xff8de1bd:PALE;
-      g.fill(x,y,x+141,y+18,hot?0xff493342:i==l.line()?0xff382333:0xff201724);
-      tex(g,"oaths/"+line.id()+"_seal",x+1,y+1,16,16);
-      float k=Math.min(1f,87f/font.width(line.label()));
-      g.pose().pushMatrix();g.pose().translate(x+20,y+3);g.pose().scale(k,k);
+      int ink=r<0?Skin.BAD:r>=25?Skin.GOOD:PALE;
+      UiKit.row(g,skin,x,y,141,18,i==l.line(),hot);
+      tex(g,"oaths/"+line.id()+"_seal",x+3,y+1,16,16);
+      float k=Math.min(1f,85f/font.width(line.label()));
+      g.pose().pushMatrix();g.pose().translate(x+22,y+3);g.pose().scale(k,k);
       label(g,line.label(),0,0,i==l.line()?GOLD:TEXT);g.pose().popMatrix();
       center(g,(r>0?"+":"")+r,x+125,y+5,ink);
-      g.fill(x+20,y+14,x+108,y+15,LINE);
-      g.fill(x+64+Math.min(0,r*44/100),y+14,x+65+Math.max(0,r*44/100),y+15,ink);
+      g.fill(x+22,y+14,x+108,y+15,skin.cardTop());
+      g.fill(x+65+Math.min(0,r*43/100),y+14,x+66+Math.max(0,r*43/100),y+15,ink);
     }
-    if(focus<0){center(g,"Hover over an oath to inspect standing",158,173,MUTED);return;}
+    UiKit.divider(g,skin,40,168,236);
+    if(focus<0){center(g,"Hover over an oath to inspect standing",158,175,MUTED);return;}
     int r=l.standing(focus);
     String status=r<=-60?T.n("Vendetta • Elder hunts at night"):r<0?T.n("Hostile • Trade refused"):r>=75?T.n("Exalted • Tier IV"):r>=50?T.n("Honored • Tier III"):r>=25?T.n("Allied • Tier II"):T.n("Neutral • Tier I");
-    center(g,status,158,173,r<0?0xffff9483:GOLD);
+    center(g,status,158,175,r<0?Skin.BAD:GOLD);
   }
 
   void tree(GuiGraphicsExtractor g, int x, int y) {
@@ -594,7 +575,7 @@ final class Grimoire extends Screen {
           lit ? PALE : learned(n) ? GOLD : ready(n) ? hue() : LINE,
           lit);
       if (!learned(n) && !ready(n) && !lit)
-        g.fill(a[1] - 6, a[2] - 6, a[1] + 6, a[2] + 6, 0x850d0817);
+        g.fill(a[1] - 6, a[2] - 6, a[1] + 6, a[2] + 6, Skin.alpha(skin.well(), 0x85));
       if (learned(n)) {
         int px = a[1] + 6, py = a[2] + 6;
         g.fill(px - 1, py - 1, px + 4, py + 4, DARK);
@@ -655,20 +636,19 @@ final class Grimoire extends Screen {
   int hoverNav = -1;
 
   static final int KEYS_X = 266, KEYS_Y = 7;
-  int screenX, screenY;
+  int screenX, screenY, screenBookX, screenBookY;
 
   /** A small keyboard glyph beside the close mark: opens Minecraft's key binds, where Noctis has its own section. */
   void keysButton(GuiGraphicsExtractor g, int mx, int my) {
     boolean over = within(mx, my, KEYS_X, KEYS_Y, 18, 14);
-    int rim = over ? GOLD : 0xff935c4c, face = over ? 0xff51263a : 0xff271a29, cap = over ? PALE : MUTED;
-    g.fill(KEYS_X, KEYS_Y, KEYS_X + 18, KEYS_Y + 14, rim);
-    g.fill(KEYS_X + 1, KEYS_Y + 1, KEYS_X + 17, KEYS_Y + 13, face);
+    UiKit.part(g, skin, over ? UiKit.Part.BUTTON_HOVER : UiKit.Part.BUTTON, KEYS_X, KEYS_Y, 18, 14);
+    int cap = over ? PALE : MUTED;
     for (int row = 0; row < 3; row++)
       for (int col = 0; col < (row == 2 ? 1 : 4); col++) {
         int x = row == 2 ? KEYS_X + 4 : KEYS_X + 3 + col * 3 + (row == 1 ? 1 : 0);
         g.fill(x, KEYS_Y + 3 + row * 3, x + (row == 2 ? 10 : 2), KEYS_Y + 5 + row * 3, cap);
       }
-    if (over) g.setTooltipForNextFrame(font, net.minecraft.network.chat.Component.literal(TC.s("Controls")), screenX, screenY);
+    if (over) UiKit.tooltip(g, font, skin, TC.s("Controls"), screenX, screenY);
   }
 
   /** The shortcut bar shows on the book (not the quick wheel) once a pact is bound. */
@@ -722,8 +702,10 @@ final class Grimoire extends Screen {
       onClose();
       return true;
     }
-    if (within(x, y, 11, 30, 296, 16)) {
-      int next = Math.min(4, (x - 11) / 59);
+    if (within(x, y, 11, 30, 296, 14)) {
+      tabWidths();
+      int next = 0;
+      while (next < 4 && x >= tabX[next + 1]) next++;
       if (next == 1 || next == 2) {
         if (f() != 0) library(next == 1);
       } else {
@@ -741,7 +723,7 @@ final class Grimoire extends Screen {
       if (within(x, y, 15, 168, 168, 17)) {
         lands = !lands;
         chapterIndex = 0;
-      } else if (within(x, y, 15, 53, 168, 112)) chapterIndex = Math.min(6, (y - 53) / 16);
+      } else if (within(x, y, 15, 52, 168, 112)) chapterIndex = Math.min(6, (y - 52) / 16);
     }
     return true;
   }

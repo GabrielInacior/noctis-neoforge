@@ -113,8 +113,8 @@ final class QuickCast {
     var f = form;
     if (f == null || f.art() < 0 || f.art() >= Arts.ALL.size()) return;
     boolean endless = f.left() == Forms.FOREVER;
-    g.fill(x, y, x + 56, y + 18, 0xd0100a18);
-    g.fill(x, y, x + 56, y + 1, tint);
+    UiKit.hud(g, x, y, 56, 18, 0, 0xd0);
+    g.fill(x + 1, y, x + 55, y + 1, tint);
     g.pose().pushMatrix();
     g.pose().translate(x + 2, y + 2);
     g.pose().scale(.875f, .875f);
@@ -226,7 +226,7 @@ final class QuickCast {
             : TC.s("Item scrolling");
     hint = mc.font.plainSubstrByWidth(hint, 134);
     int alpha = Math.min(255, ticks * 32);
-    g.fill(x, y - 14, x + mc.font.width(hint) + 8, y - 2, ((alpha * 2 / 3) << 24) | 0x100d17);
+    UiKit.hud(g, x, y - 14, mc.font.width(hint) + 8, 12, 0, alpha * 2 / 3);
     g.text(mc.font, hint, x + 4, y - 12, (alpha << 24) | 0xffefd9);
   }
 }

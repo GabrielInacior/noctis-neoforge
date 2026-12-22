@@ -294,38 +294,35 @@ final class WebScreen extends Screen {
       }
     g.nextStratum();
     if (my < 26 || my >= height - 16) hover = -1;
-    g.fill(0, 0, width, 26, 0xff100a18);
-    g.fill(0, 25, width, 26, 0xff75503c);
-    g.fill(0, height - 17, width, height - 16, 0xff75503c);
-    for (int u : new int[] {10, width - 11})
-      for (int v : new int[] {25, height - 17}) {
-        diamond(g, u, v, 3, 0xffd89b5e);
-        diamond(g, u, v, 2, 0xff751737);
-      }
+    var skin = Skin.of(pact());
+    g.fill(0, 0, width, 26, skin.body());
+    g.fill(0, 26, width, 27, skin.outline());
+    UiKit.rule(g, skin, 0, 25, width);
     hoverNav = UiKit.nav(g, font, pact(), 1, mx, my, 6, 5);
     // Level and points share the space right of the shortcut tabs; the level sits centred in the gap.
     String pts = points == 1 ? TC.s("%s point", points) : TC.s("%s points", points);
     int ptsX = width - 8 - font.width(pts), navEnd = 6 + UiKit.navWidth(font);
-    g.text(font, pts, ptsX, 9, points > 0 ? 0xff9cdeb2 : 0xffac91a2);
+    g.text(font, pts, ptsX, 9, points > 0 ? Skin.GOOD : skin.muted());
     int gap = ptsX - navEnd - 16, lc = (navEnd + ptsX) / 2;
     String short1 = TC.s("Blood Level %s", level);
     String full = short1 + (level < Web.MAX_LEVEL && w != null ? "   " + w.xp() + " / " + w.need() : "");
     String text = font.width(full) <= gap ? full : font.width(short1) <= gap ? short1 : TC.s("Lv %s", level);
-    g.centeredText(font, Component.literal(text), lc, 5, 0xffffe5b4);
+    g.centeredText(font, Component.literal(text), lc, 5, skin.bright());
     if (w != null && level < Web.MAX_LEVEL) {
       int half = Math.max(20, Math.min(80, gap / 2));
-      g.fill(lc - half, 16, lc + half, 19, 0xff3a2430);
-      g.fill(lc - half, 16, lc - half + 2 * half * w.xp() / Math.max(1, w.need()), 19, 0xffe0354f);
+      UiKit.bar(g, skin, lc - half, 16, 2 * half, 3, w.xp() / (double) Math.max(1, w.need()), Skin.BAD);
     }
-    g.fill(0, height - 16, width, height, 0xee100a18);
+    g.fill(0, height - 17, width, height, skin.body());
+    g.fill(0, height - 18, width, height - 17, skin.outline());
+    UiKit.rule(g, skin, 0, height - 17, width);
     String hint = TC.s("Drag  •  Scroll zoom  •  F fit  •  R centre  •  S filter  •  B build  •  N next up");
     if (font.width(hint) > width - 16) hint = font.plainSubstrByWidth(hint, width - 28) + "…";
     g.centeredText(
         font,
         Component.literal(hint),
         width / 2,
-        height - 12,
-        0xff8a7a8a);
+        height - 11,
+        skin.muted());
     if (line() >= 0) {
       drawMap(g);
       drawButtons(g, mx, my);
@@ -334,11 +331,12 @@ final class WebScreen extends Screen {
     }
     if (line() < 0) {
       // A pact with no bloodline: the web stays dark until an Oath gives the blood a school.
-      g.fill(0, height / 2 - 26, width, height / 2 + 26, 0xd0100a18);
-      g.centeredText(font, Component.literal(TC.s("Your blood has no school yet")), width / 2, height / 2 - 14, 0xffe3ad66);
-      int ny = height / 2 + 2;
+      int nw = Math.min(width - 16, 440);
+      UiKit.window(g, skin, (width - nw) / 2, height / 2 - 30, nw, 62);
+      g.centeredText(font, Component.literal(TC.s("Your blood has no school yet")), width / 2, height / 2 - 16, skin.accent());
+      int ny = height / 2;
       for (var s : font.split(Component.literal(TC.s("Swear the Oath of a bloodline to open the Blood Web, your form, powers and arts.")), Math.min(width - 40, 420))) {
-        g.centeredText(font, s, width / 2, ny, 0xffd3c1bf);
+        g.centeredText(font, s, width / 2, ny, skin.text());
         ny += 10;
       }
       return;
@@ -351,7 +349,7 @@ final class WebScreen extends Screen {
         int need = gate(hover);
         if (need != Integer.MAX_VALUE) lines.add(Component.literal(TC.s("Opens at Blood Level %s", need)).withColor(0xd3c1bf));
         lines.add(Component.literal(TC.s("Take the nodes that lead here first")).withColor(0x8a7a8a));
-        g.setComponentTooltipForNextFrame(font, lines, mx, my);
+        UiKit.tooltip(g, font, Skin.of(pact()), lines, mx, my);
         return;
       }
       if (n.kind() == Web.Kind.TALENT || n.kind() == Web.Kind.ACTIVE || n.kind() == Web.Kind.ART) {
@@ -390,7 +388,7 @@ final class WebScreen extends Screen {
       }
       var why = reason(n.id());
       lines.add(why != null ? why : Component.literal(TC.s("Click to take")).withColor(0xffd27a));
-      g.setComponentTooltipForNextFrame(font, lines, mx, my);
+      UiKit.tooltip(g, font, Skin.of(pact()), lines, mx, my);
     }
   }
 
@@ -683,14 +681,22 @@ final class WebScreen extends Screen {
     int cols = stats.size() > 6 ? 2 : 1, rows = (stats.size() + cols - 1) / cols;
     int w = Math.max(headW, cols * colW + (cols - 1) * 12) + 16;
     int h = (head.size() + rows + 1) * 10 + 12, x = width - w - 8, y = 46;
-    UiKit.panel(g, pact(), 2, x, y, w, h);
+    var skin = Skin.of(pact());
+    // A long build on a small window shrinks, about its top right corner, instead of running off the foot of the screen.
+    float k = Math.min(1f, (height - y - 20) / (float) h);
+    g.pose().pushMatrix();
+    g.pose().translate(x + w, y);
+    g.pose().scale(k, k);
+    g.pose().translate(-(x + w), -y);
+    UiKit.pane(g, skin, x, y, w, h);
     int yy = y + 7;
     for (int i = 0; i < head.size(); i++) {
-      g.text(font, head.get(i), x + 8, yy, i == 0 ? 0xffe3ad66 : 0xffac91a2);
+      g.text(font, head.get(i), x + 8, yy, i == 0 ? skin.accent() : skin.muted());
       yy += 10;
     }
-    for (int i = 0; i < stats.size(); i++) g.text(font, stats.get(i), x + 8 + (i / rows) * (colW + 12), yy + (i % rows) * 10, 0xffd3c1bf);
-    g.text(font, points > 0 ? TC.s("%s points to spend", points) : TC.s("No points to spend"), x + 8, yy + rows * 10 + 2, points > 0 ? 0xff9cdeb2 : 0xff8a7a8a);
+    for (int i = 0; i < stats.size(); i++) g.text(font, stats.get(i), x + 8 + (i / rows) * (colW + 12), yy + (i % rows) * 10, skin.text());
+    g.text(font, points > 0 ? TC.s("%s points to spend", points) : TC.s("No points to spend"), x + 8, yy + rows * 10 + 2, points > 0 ? Skin.GOOD : skin.muted());
+    g.pose().popMatrix();
   }
 
   static String number(double v) {
@@ -710,8 +716,8 @@ final class WebScreen extends Screen {
   /** The whole web at one pixel a node, the part on screen as a frame; click or drag to jump. */
   void drawMap(GuiGraphicsExtractor g) {
     int x0 = mapX(), y0 = mapY();
-    g.fill(x0 - 1, y0 - 1, x0 + MAP + 1, y0 + MAP + 1, 0xff75503c);
-    g.fill(x0, y0, x0 + MAP, y0 + MAP, 0xd0100a18);
+    var skin = Skin.of(pact());
+    UiKit.well(g, skin, x0 - 2, y0 - 2, MAP + 4, MAP + 4);
     double k = (MAP - 4) / (2 * (Web.radius() - 70));
     int cx = x0 + MAP / 2, cy = y0 + MAP / 2;
     int dots = 0;
@@ -727,10 +733,10 @@ final class WebScreen extends Screen {
     int ax = Math.max(x0, cx + (int) Math.round(wx0 * k)), bx = Math.min(x0 + MAP - 1, cx + (int) Math.round(wx1 * k));
     int ay = Math.max(y0, cy + (int) Math.round(wy0 * k)), by = Math.min(y0 + MAP - 1, cy + (int) Math.round(wy1 * k));
     if (bx > ax && by > ay) {
-      g.fill(ax, ay, bx, ay + 1, 0xffd3c1bf);
-      g.fill(ax, by, bx, by + 1, 0xffd3c1bf);
-      g.fill(ax, ay, ax + 1, by, 0xffd3c1bf);
-      g.fill(bx, ay, bx + 1, by + 1, 0xffd3c1bf);
+      g.fill(ax, ay, bx, ay + 1, skin.text());
+      g.fill(ax, by, bx, by + 1, skin.text());
+      g.fill(ax, ay, ax + 1, by, skin.text());
+      g.fill(bx, ay, bx + 1, by + 1, skin.text());
     }
   }
 
@@ -765,22 +771,22 @@ final class WebScreen extends Screen {
   }
 
   int buttonAt(double mx, double my) {
-    if (my < 29 || my >= 41) return -1;
+    if (my < 30 || my >= 44) return -1;
     for (int i = 0; i < 3; i++) if (mx >= buttonX[i] && mx < buttonX[i] + buttonW[i]) return i;
     return -1;
   }
 
   void drawButtons(GuiGraphicsExtractor g, int mx, int my) {
     var text = buttonText();
+    var skin = Skin.of(pact());
     int x = 8;
     int over = buttonAt(mx, my);
     for (int i = 0; i < 3; i++) {
       buttonX[i] = x;
-      buttonW[i] = font.width(text[i]) + 12;
-      g.fill(x, 29, x + buttonW[i], 41, over == i ? 0xff3a2430 : 0xe0100a18);
-      g.fill(x, 29, x + buttonW[i], 30, 0xff75503c);
-      g.fill(x, 40, x + buttonW[i], 41, 0xff75503c);
-      g.text(font, text[i], x + 6, 31, i == 0 && filter >= 0 || i == 1 && summary ? 0xffffe5b4 : 0xffd3c1bf);
+      buttonW[i] = font.width(text[i]) + 14;
+      boolean on = i == 0 && filter >= 0 || i == 1 && summary;
+      UiKit.part(g, skin, on ? over == i ? UiKit.Part.BUTTON_PRIMARY_HOVER : UiKit.Part.BUTTON_PRIMARY : over == i ? UiKit.Part.BUTTON_HOVER : UiKit.Part.BUTTON, x, 30, buttonW[i], 14);
+      g.text(font, text[i], x + 7, 33, on || over == i ? skin.bright() : skin.text(), false);
       x += buttonW[i] + 4;
     }
   }
@@ -827,7 +833,7 @@ final class WebScreen extends Screen {
     }
     var why = reason(n.id());
     lines.add(why != null ? why : Component.literal(TC.s("Click to take")).withColor(0xffd27a));
-    g.setComponentTooltipForNextFrame(font, lines, mx, my);
+    UiKit.tooltip(g, font, Skin.of(pact()), lines, mx, my);
   }
 
   static String toText(net.minecraft.util.FormattedCharSequence seq) {

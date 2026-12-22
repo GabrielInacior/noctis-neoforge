@@ -1,5 +1,11 @@
 # Build and art tools
 
+## UI kit (22/12/2026, branch wt/ui3)
+
+- `python tools/ui_kit.py` writes `textures/gui/ui/{mortal,vampire,werewolf,hunter}.png` (window, button, card, well, pane, tab, chip, keycap, check, lock, close, slot) and the tooltip sprites. Grids are in the script, colours are read from `Skin.java`. `--sheet` rewrites `docs/gallery/ui3-stylesheet.png`, `--mock FILE` draws a mock of the Path screen, `--check` (wired into `tools/check.py`) fails on stale sheets. See [UI.md](UI.md).
+- Preview scene: `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=ui3` walks every screen and HUD state (`Ui3Showcase.java`, never in the JAR). `run/ui3.txt` lists the passes, one a line: `tag width height guiScale language [groups]`. Shots are `run/screenshots/showcase_ui_<tag>_<name>.png`.
+- `tools/ui.py` no longer writes the old panel and HUD frame sheets.
+
 ## Progression layer (22/12/2026, branch wt/rpg2)
 
 - `python tools/prog_data.py` writes `src/main/resources/data/noctis/progression/{doctrines,glyphs,feats,meta}.json` and the 158 `noctis.prog.*` lines of en_us and pt_br from one table (`--check` validates counts and the Web point cap). Edit the numbers there, never in the JSON.
