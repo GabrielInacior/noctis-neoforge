@@ -199,7 +199,11 @@ final class ClansScreen extends Screen {
       g.centeredText(font, Component.literal(initial), x + 2 + size / 2, y + (size - 8) / 2, c);
       if (wide) {
         UiKit.shrunk(g, font, name, x + size + 7, y + (size - 8) / 2, rail - size - 16, on ? skin.bright() : over ? TEXT : MUTED);
-      } else if (over) tip = List.of(Component.literal(name));
+      }
+      if (over) {
+        var trade = Component.literal(TC.s("Known for %s", TC.s(Market.KNOWN_FOR[f])));
+        tip = wide ? List.of(trade) : List.of(Component.literal(name), trade);
+      }
       int id = f;
       hits.add(new Hit(x - 2, y - 2, rail - 2, step, () -> {
         DialogueClient.sound("journal.page", .5f, 1);

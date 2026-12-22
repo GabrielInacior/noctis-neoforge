@@ -20,9 +20,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
  * The generator of the playable slice (docs/DIALOGUE.md, phase D4): it turns what the world knows about a resident's faction into a
@@ -48,11 +46,11 @@ final class DialogueQuests {
   static String cullMob(net.minecraft.world.level.Level level, Random rng) {
     var realm = Denizens.realm(level);
     if (realm.equals("overworld")) return CULL[rng.nextInt(CULL.length)][0];
-    var kinds = realm.equals("gehena") ? Fiends.gehenaQuestKinds() : Fiends.limiarQuestKinds();
-    return "noctis:" + kinds[rng.nextInt(kinds.length)].id();
+    var kinds = Hunt.quarry(level.getServer(), realm);
+    return "noctis:" + kinds.get(rng.nextInt(kinds.size())).id();
   }
 
-  private static final String[][] SUPPLY = {
+  static final String[][] SUPPLY = {
     {"minecraft:bread", "minecraft:iron_ingot", "minecraft:coal", "minecraft:candle"},
     {"minecraft:cooked_beef", "minecraft:leather", "minecraft:bone", "minecraft:coal"},
     {"minecraft:bread", "minecraft:iron_ingot", "minecraft:arrow", "minecraft:paper"},
@@ -60,14 +58,14 @@ final class DialogueQuests {
   private static final String[] LIMIAR_RELICS = {"noctis:spirit_pearl", "noctis:mirror_silver", "noctis:beast_pelt"};
   private static final java.util.Set<String> WOLF_SITES = java.util.Set.of("moon_shrine", "wolf_den", "pack_camp", "moonhowl_circle", "thornhide_grove", "ashen_warren");
 
-  /** A wolf place of the Limiar, 60 to 320 blocks from the giver and not their own hold, chosen the same way for the same giver on the same day. */
+  /** A wolf place of the Limiar, 130 to 360 blocks from the giver and not their own hold, chosen the same way for the same giver on the same day. */
   static WorldBrain.Settlement wolfSite(WorldBrain brain, Denizen d, Random rng) {
     int dim = brain.dim(d.level().dimension().identifier());
     var fit = new java.util.ArrayList<WorldBrain.Settlement>();
     for (var o : brain.settlements.values()) {
       if (o.dim != dim || !WOLF_SITES.contains(o.site)) continue;
       double dx = o.x - d.getX(), dz = o.z - d.getZ(), dist = dx * dx + dz * dz;
-      if (dist >= 60 * 60 && dist <= 320 * 320) fit.add(o);
+      if (dist >= 130 * 130 && dist <= 360 * 360) fit.add(o);
     }
     fit.sort(java.util.Comparator.comparing((WorldBrain.Settlement o) -> o.id.toString()));
     return fit.isEmpty() ? null : fit.get(rng.nextInt(fit.size()));
@@ -183,7 +181,9 @@ final class DialogueQuests {
     var s = Quests.server(p);
     var brain = WorldBrain.get(s);
     int f = d.faction();
-    var rng = new Random(d.getUUID().getMostSignificantBits() ^ family.hashCode() ^ (Quests.clock(s) / Quest.DAY));
+    // salted with the player, so two players given the same work are sent to different ground
+    var rng = new Random(d.getUUID().getMostSignificantBits() ^ p.getUUID().getLeastSignificantBits() ^ family.hashCode() ^ (Quests.clock(s) / Quest.DAY));
+    var l = (ServerLevel) d.level();
     var dim = d.level().dimension().identifier().toString();
     var ctx = Context.NONE.faction(f);
     var home = brain.nearest(d.level().dimension().identifier(), d.getBlockX(), d.getBlockZ(), 256);
@@ -192,7 +192,15 @@ final class DialogueQuests {
     var extra = new LinkedHashMap<String, String>();
     switch (family) {
       case "cull" -> {
-        ctx = ctx.mob(cullMob(d.level(), rng)).count(6 + 4 * cap);
+        var mob = cullMob(d.level(), rng);
+        // a creeper keeps no nest; everything else may have one the giver knows of
+        boolean nest = Hunt.nestOverride != null ? Hunt.nestOverride : (d.role() == 1 || d.role() == 4) && !mob.equals("minecraft:creeper") && rng.nextBoolean();
+        ctx = ctx.mob(mob).count(nest ? 5 + cap : 6 + 4 * cap);
+        if (nest) {
+          var at = Hunt.ground(l, rng, d.blockPosition(), 170, 260);
+          ctx = ctx.place(dim, at.getX(), 0, at.getZ(), Hunt.AREA);
+          extra.put("nest", "1");
+        }
       }
       case "supply" -> {
         var goods = SUPPLY[d.bloc()];
@@ -205,7 +213,7 @@ final class DialogueQuests {
       case "relic" -> {
         var realm = Denizens.realm(d.level());
         var pool = realm.equals("limiar") ? LIMIAR_RELICS : RELICS;
-        var at = away(rng, d.blockPosition(), 90, 140);
+        var at = Hunt.ground(l, rng, d.blockPosition(), 160, 240);
         int radius = 10;
         // in the Limiar the relic lies at a real place of the wolves: a shrine, den or camp the brain knows of
         var site = realm.equals("limiar") ? wolfSite(brain, d, rng) : null;
@@ -219,14 +227,14 @@ final class DialogueQuests {
       case "funeral" -> {
         var dead = mourned(s, f);
         if (dead == null) return null;
-        var at = away(rng, d.blockPosition(), 70, 110);
+        var at = Hunt.ground(l, rng, d.blockPosition(), 130, 190);
         ctx = ctx.place(dim, at.getX(), 0, at.getZ(), 7);
         extra.put("deadName", dead.name);
       }
       default -> {
         var n = target(p, d);
         if (n == null) return null;
-        var at = away(rng, d.blockPosition(), 100, 160);
+        var at = Hunt.ground(l, rng, d.blockPosition(), 180, 280);
         ctx = ctx.nemesis(n.id, n.name).tier(0, (int) Nemesis.power(n)).place(dim, at.getX(), 0, at.getZ(), 40);
         extra.put("targetFaction", Integer.toString(n.faction));
         extra.put("targetRank", Integer.toString(n.rank));
@@ -240,11 +248,6 @@ final class DialogueQuests {
     var q = Quests.tryOffer(s, p, family, d.getUUID(), params, Quests.clock(s)).quest();
     if (q != null && family.equals("funeral")) q.days = 5;
     return q;
-  }
-
-  private static BlockPos away(Random rng, BlockPos from, int min, int max) {
-    double a = rng.nextDouble() * Math.PI * 2, r = min + rng.nextDouble() * (max - min);
-    return from.offset((int) Math.round(Math.cos(a) * r), 0, (int) Math.round(Math.sin(a) * r));
   }
 
   // ------------------------------------------------------------------ words
@@ -343,11 +346,11 @@ final class DialogueQuests {
     return BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.parse(Quests.norm(mob))).getDescription();
   }
 
-  /** "4 silver ingots and 120 Blood XP". */
+  /** "4 crowns and 120 Blood XP". */
   static Component reward(Quest q) {
     var plan = q.plan;
-    if (plan.silver > 0 && plan.xp > 0) return T.tr("%s silver and %s Blood XP", plan.silver, plan.xp);
-    if (plan.silver > 0) return T.tr("%s silver", plan.silver);
+    if (plan.silver > 0 && plan.xp > 0) return T.tr("%s and %s Blood XP", Coins.words(plan.silver), plan.xp);
+    if (plan.silver > 0) return Coins.words(plan.silver);
     if (plan.xp > 0) return T.tr("%s Blood XP", plan.xp);
     return T.tr("the thanks of those who asked");
   }
@@ -375,28 +378,27 @@ final class DialogueQuests {
   }
 
   static MutableComponent summary(ServerPlayer p, Quest q) {
-    var out = Component.empty();
-    boolean first = true;
+    var out = Component.empty().append(Hunt.typeLine(q));
     for (var o : q.objectives) {
-      if (!first) out.append("\n");
-      first = false;
-      out.append(Component.literal(o.done() ? "✔ " : "• ")).append(describe(q, o));
+      out.append("\n").append(Component.literal(o.done() ? "✔ " : "• ")).append(describe(q, o));
       if (o.goal > 1) out.append(Component.literal(" (" + o.progress + "/" + o.goal + ")"));
+      var hint = q.listens(o) || q.state == State.OFFERED ? Hunt.hint(p, q, o) : null;
+      if (hint != null) out.append("\n  ").append(hint);
     }
     return out;
   }
 
   // ------------------------------------------------------------------ what a quest puts into the world
 
-  /** Once a second for a player with a book: the body of a hunted Nemesis and a lost relic appear when the player comes near. */
+  /** Once a second for a player with a book: what a targeted quest holds appears when the player travels to it (never at acceptance; see Hunt). */
   static void tickPlayer(MinecraftServer s, ServerPlayer p, QuestData.Book b, long now) {
     QuestFamilies.tick(s, p, b, now);
+    Hunt.tick(s, p, b, now);
     for (var q : b.quests) {
       if (q.state != State.ACTIVE || q.param("radius").isEmpty()) continue;
       var o = current(q);
       if (o == null) continue;
       if (o.kind == Kind.KILL_NEMESIS) hunt(s, p, q, o, now);
-      else if (o.kind == Kind.FETCH_ITEM && q.template.equals("relic") && q.param("placed").isEmpty()) relic(p, q, o);
     }
   }
 
@@ -406,48 +408,34 @@ final class DialogueQuests {
     return dx * dx + dz * dz <= (double) r * r;
   }
 
-  private static BlockPos ground(ServerLevel l, int x, int z) {
-    if (!l.hasChunkAt(new BlockPos(x, 0, z))) return null;
-    return new BlockPos(x, l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
-  }
-
   private static void hunt(MinecraftServer s, ServerPlayer p, Quest q, Objective o, long now) {
     int x = num(q.param("x")), z = num(q.param("z"));
-    if (!near(p, q.param("dim"), x, z, 48)) return;
+    if (!near(p, q.param("dim"), x, z, Hunt.WAKE + 32)) return;
     var data = Nemesis.data(s);
     var rec = data.get(NemesisData.uuid(o.key));
     if (rec == null || rec.state != NemesisData.State.ALIVE) return;
     var l = (ServerLevel) p.level();
     if (rec.entity != null && l.getEntity(rec.entity) instanceof LivingEntity body && body.isAlive()) return;
+    Hunt.sign(p, x, z);
+    if (!near(p, q.param("dim"), x, z, Hunt.WAKE) || l.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
     long again = 0;
     try {
       if (!q.param("bodyAt").isEmpty()) again = Long.parseLong(q.param("bodyAt"));
     } catch (NumberFormatException ignored) {
     }
     if (now < again) return;
-    var at = ground(l, x, z);
-    if (at == null) return;
+    var rng = new Random(q.id.getLeastSignificantBits() ^ now);
+    var at = Hunt.camp(l, x, z, rng);
+    if (at == null) {
+      Hunt.moved(p, q, o, x, z, rng);
+      return;
+    }
     var m = NemesisBody.spawn(l, rec, at);
     if (m == null) return;
     NemesisBody.live(m).player = p.getUUID();
-    m.setTarget(p);
     q.param("bodyAt", Long.toString(now + 2400));
     Quests.dirty(s);
-    Noctis.say(p, T.tr("§c%s is here.", Nemesis.plain(rec)));
-  }
-
-  private static void relic(ServerPlayer p, Quest q, Objective o) {
-    if (!near(p, o.dim, o.x(), o.z(), 40)) return;
-    var l = (ServerLevel) p.level();
-    var at = ground(l, o.x(), o.z());
-    if (at == null) return;
-    var e = new ItemEntity(l, at.getX() + .5, at.getY() + .5, at.getZ() + .5, new ItemStack(Quests.itemOf(Quests.norm(o.key))), 0, .1, 0);
-    e.setUnlimitedLifetime();
-    e.setGlowingTag(true);
-    l.addFreshEntity(e);
-    q.param("placed", "1");
-    Quests.dirty(Quests.server(p));
-    p.sendOverlayMessage(T.tr("Something lies here that does not belong."));
+    Noctis.say(p, T.tr("§cYou have found the camp of %s.", Nemesis.plain(rec)));
   }
 
   /** The quests of a player that this resident gave and that are still being worked on. */

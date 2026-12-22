@@ -119,13 +119,13 @@ check: gehena
 recipe: pilgrim_key
 Use the key in the Overworld at Blood Level 2. Its first line of text sends you to the Nether. ¦ Use a chave na Superfície no Nível de Sangue 2. A primeira linha de texto manda você ao Nether.
 # 2. The Nether ¦ 2. O Nether
-Call [[vharn|Vharn]] with the Rite of Cinders (Blood Level 40) and slay him. Hold his Cinder Heart in your offhand and use the key in the Nether. The heart is consumed. ¦ Chame [[vharn|Vharn]] com o Rito das Cinzas (Nível de Sangue 40) e o derrote. Segure o Coração de Cinzas dele na mão secundária e use a chave no Nether. O coração é consumido.
+First fell one [[sovereigns|Sovereign]] in the Limiar: the key will not take the heart without it. Then call [[vharn|Vharn]] with the Rite of Cinders (Blood Level 40) and slay him. Hold his Cinder Heart in your offhand and use the key in the Nether. The heart is consumed. ¦ Antes, derrote um [[sovereigns|Soberano]] no Limiar: sem isso a chave não aceita o coração. Depois chame [[vharn|Vharn]] com o Rito das Cinzas (Nível de Sangue 40) e o derrote. Segure o Coração de Cinzas dele na mão secundária e use a chave no Nether. O coração é consumido.
 # 3. The End ¦ 3. O End
 Call [[nyx|Nyx]] with the Rite of the Void (Blood Level 50), slay her, hold the Void Eye in your offhand and use the key in the End. The key is whole. ¦ Chame [[nyx|Nyx]] com o Rito do Vazio (Nível de Sangue 50), derrote-a, segure o Olho do Vazio na mão secundária e use a chave no End. A chave está completa.
 # 4. The frame ¦ 4. A moldura
 At Blood Level 55, in the Overworld, build an upright frame of Profane Obsidian at least 2 blocks wide and 3 tall, enclosing empty space. Use the key on any block of the frame. ¦ No Nível de Sangue 55, na Superfície, construa uma moldura vertical de Obsidiana Profana com pelo menos 2 blocos de largura e 3 de altura, cercando espaço vazio. Use a chave em qualquer bloco da moldura.
 recipe: profane_obsidian
-Profane Obsidian needs a catalyst: Hemolite or Ichor. ¦ A Obsidiana Profana precisa de um catalisador: Hemolita ou Ícor.
+Profane Obsidian is made of Obsidian, a Blood Vial, **Mirror Silver** from the Limiar and a catalyst: Hemolite or Ichor. ¦ A Obsidiana Profana é feita de Obsidiana, um Frasco de Sangue, **Prata Espelhada** do Limiar e um catalisador: Hemolita ou Ícor.
 For six seconds blood rises through the frame, thunder rolls, and the gate opens. Walk in. ¦ Por seis segundos o sangue sobe pela moldura, trovões rolam e o portal se abre. Entre.
 # The way back ¦ O caminho de volta
 Gehena builds you a small gate on arrival, guarded by two Blood Braziers. Use the same gate, or the key, to return. You land with water breathing for 30 seconds and slow falling for 10. ¦ Gehena constrói para você um pequeno portal na chegada, guardado por dois Braseiros de Sangue. Use o mesmo portal, ou a chave, para voltar. Você chega com respiração aquática por 30 segundos e queda lenta por 10.

@@ -51,6 +51,7 @@ final class AtlasTest {
       settings();
       AtlasCompassTest.run();
       AtlasMapTest.run(test);
+      VoxelMapTest.run(test);
       AtlasPlacesTest.run();
       AtlasOptionsTest.run();
       int before = checks;

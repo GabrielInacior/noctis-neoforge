@@ -104,6 +104,7 @@ public final class AtlasMod {
   static void pipelines(net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent e) {
     e.registerPipeline(MapRenderer.PIPELINE);
     e.registerPipeline(MapRenderer.WATER);
+    e.registerPipeline(MapRenderer.VOXEL);
   }
 
   static void out(ClientPlayerNetworkEvent.LoggingOut e) {

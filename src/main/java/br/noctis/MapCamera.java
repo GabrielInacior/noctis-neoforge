@@ -19,6 +19,8 @@ final class MapCamera {
   int width = 854, height = 480;
   /** The flat mode: top-down, orthographic, {@code dist} sets the scale. */
   boolean flat;
+  /** How much heights are stretched: the column relief exaggerates them, real blocks keep their shape. */
+  float ex = MapMesh.EXAGGERATION;
 
   static final float MIN_DIST = 40f, MAX_DIST = 2600f, MIN_PITCH = 18f, MAX_PITCH = 90f;
 
@@ -50,7 +52,6 @@ final class MapCamera {
     if (!dirty) return;
     dirty = false;
     clamp();
-    float ex = MapMesh.EXAGGERATION;
     float yr = (float) Math.toRadians(yaw), pr = (float) Math.toRadians(flat ? 90f : pitch);
     centre.set((float) x, (float) (ground * ex), (float) z);
     // the heading is clockwise from north: 0 looks north (-z), 90 east. The eye stands behind the target and above it.
@@ -123,7 +124,6 @@ final class MapCamera {
     float len = rayD.length();
     if (len < 1e-6f) return false;
     rayD.div(len);
-    float ex = MapMesh.EXAGGERATION;
     // the ray is in the stretched space: heights there are ground * ex
     float t = 0, stepLen = Math.max(1.5f, dist * 0.012f), far = far();
     float prevT = 0;

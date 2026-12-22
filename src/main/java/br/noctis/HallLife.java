@@ -38,7 +38,7 @@ final class HallLife {
   private HallLife() {}
 
   /** How far outside a domain its life is still kept up (one can look in from the wing). */
-  private static final double NEAR = 26, FAR = 44;
+  private static final double NEAR = 18, FAR = 30;
   private static final int APPROACH_AGAIN = 1600;
 
   private record Delayed(long at, HallPlan.Emitter e) {}
@@ -88,7 +88,7 @@ final class HallLife {
 
   private static AABB box(HallPlan.Domain d) {
     var b = d.bounds();
-    return new AABB(b[0] - 1, Hall.FLOOR - 6, b[1] - 1, b[2] + 2, Hall.FLOOR + 40, b[3] + 2);
+    return new AABB(b[0] - 1, Hall.FLOOR - 16, b[1] - 1, b[2] + 2, Hall.FLOOR + 48, b[3] + 2);
   }
 
   /** Makes the domain's manifestation and residents, unless they are there. */
@@ -173,7 +173,8 @@ final class HallLife {
 
   private static void approach(ServerLevel l, HallPlan.Domain d, ServerPlayer p, long now) {
     var altar = Vec3.atCenterOf(d.altar());
-    if (p.distanceToSqr(altar) > 9 * 9) return;
+    // the upper altars stand right over the lower ones: the welcome only answers on the same floor
+    if (p.distanceToSqr(altar) > 6 * 6 || Math.abs(p.getY() - altar.y) > 3) return;
     String key = p.getUUID() + "/" + d.line();
     Long last = APPROACHED.get(key);
     APPROACHED.put(key, now);

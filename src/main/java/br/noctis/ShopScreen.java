@@ -1,5 +1,7 @@
 package br.noctis;
 
+import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.RenderPipelines;
 import br.noctis.TradeNet.Act;
 import br.noctis.TradeNet.Line;
 import br.noctis.TradeNet.Row;
@@ -38,10 +40,11 @@ final class ShopScreen extends Screen {
   private static final int CELL_W = 36, CELL_H = 32, CARD_W = 172;
   private static final int GOLD = 0xffe8bc52, SILVER = 0xffd4dcec;
   /** Which value groups each category button keeps; the first keeps everything. */
-  private static final String[] CATEGORY = {"", "|gear|ammo|", "|supplies|brews|food|herbs|seeds|", "|metals|gems|spoils|hides|misc|",
-      "|runes|charms|relics|deco|lesson|"};
-  private static final String[] CATEGORY_NAME = {T.n("Everything"), T.n("Arms and armor"), T.n("Provisions"), T.n("Materials"), T.n("Arcana and curios")};
-  private static final String[] CATEGORY_ICON = {null, "noctis:initiate_dawn_blade", "noctis:bandage", "noctis:moonsteel", "noctis:rune_fortune"};
+  private static final String[] CATEGORY = {"", "|gear|ammo|", "|build|", "|deco|", "|seeds|herbs|", "|metals|ores|gems|", "|food|supplies|hides|",
+      "|brews|", "|runes|charms|relics|misc|spoils|lesson|"};
+  private static final String[] CATEGORY_NAME = {T.n("Everything"), T.n("Arms and armor"), T.n("Building blocks"), T.n("Furniture"),
+      T.n("Seeds and gardens"), T.n("Ores and metals"), T.n("Provisions"), T.n("Brews"), T.n("Arcana and curios")};
+  private static final String[] CATEGORY_ICON = {"all", "arms", "build", "furniture", "seeds", "mines", "provisions", "brews", "curios"};
 
   View view;
   private String mode = "buy", buySource = "buy", sellSource = "sell";
@@ -141,6 +144,13 @@ final class ShopScreen extends Screen {
       if (r != null) sum += price(r, e.getValue());
     }
     return sum;
+  }
+
+  /** Types into the search box (the preview client, which cannot type). */
+  boolean search(String text) {
+    if (search == null) return false;
+    search.setValue(text);
+    return true;
   }
 
   private List<Row> shown() {
@@ -474,16 +484,17 @@ final class ShopScreen extends Screen {
 
   private void filters(GuiGraphicsExtractor g, Skin s, int mx, int my) {
     int y = y0 + 72;
+    // nine buttons must leave room for the source switch at the narrowest window
+    int pitch = gridW >= 230 ? 18 : 16;
     for (int i = 0; i < CATEGORY.length; i++) {
-      int x = gridX + i * 18;
-      boolean on = category == i, over = UiKit.inside(mx, my, x, y, 17, 16);
-      if (on || over) g.fill(x, y, x + 17, y + 16, Skin.alpha(s.metalLight(), on ? 0x2a : 0x14));
-      if (on) g.fill(x, y + 15, x + 17, y + 16, s.accent());
-      if (CATEGORY_ICON[i] == null) {
-        for (int dx = 4; dx <= 9; dx += 5) for (int dy = 3; dy <= 8; dy += 5) g.fill(x + dx, y + dy, x + dx + 4, y + dy + 4, on || over ? s.bright() : s.muted());
-      } else icon(g, new ItemStack(Market.item(CATEGORY_ICON[i])), x + 2, y + 1, 13);
+      int x = gridX + i * pitch;
+      boolean on = category == i, over = UiKit.inside(mx, my, x, y, pitch - 1, 16);
+      if (on || over) g.fill(x, y, x + pitch - 1, y + 16, Skin.alpha(s.metalLight(), on ? 0x2a : 0x14));
+      if (on) g.fill(x, y + 15, x + pitch - 1, y + 16, s.accent());
+      var icon = Identifier.fromNamespaceAndPath("noctis", "textures/gui/trade/" + CATEGORY_ICON[i] + ".png");
+      g.blit(RenderPipelines.GUI_TEXTURED, icon, x + (pitch - 13) / 2, y + 1, 0, 0, 12, 12, 12, 12, on || over ? 0xffffffff : 0xffa8a0a4);
       int c = i;
-      hit(x, y, 17, 16, () -> {
+      hit(x, y, pitch - 1, 16, () -> {
         category = c;
         scroll = 0;
         selected = -1;
@@ -492,8 +503,9 @@ final class ShopScreen extends Screen {
     }
     var list = sources();
     if (list.size() < 2) return;
-    int left = gridX + CATEGORY.length * 18 + 3, right = gridX + gridW;
+    int left = gridX + CATEGORY.length * pitch + 3, right = gridX + gridW;
     String label = sourceName(source()) + " >";
+    if (font.width(label) + 10 > right - left) label = ">>";
     int bw = Math.min(right - left, font.width(label) + 10);
     UiKit.button(g, font, s, label, right - bw, y + 1, bw, 14, mx, my, true);
     hit(right - bw, y + 1, bw, 14, this::nextSource);

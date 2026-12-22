@@ -1,6 +1,5 @@
 # Testing • Noctis 0.3 (alpha)
 
-
 ## Structure access and placement, second round (22/12/2026)
 
 - [x] Probe on seed 26012026: chests reachable on foot in the Nether, End and dungeon sites listed in GENERATION.md "Second round" (astral_observatory 10/13).
@@ -19,6 +18,64 @@
 - [ ] Nether: enter the citadels and the basilica from outside; report chests that need digging.
 - [ ] End: the observatories have no bridge; decide whether that is wanted.
 - [ ] A world that already had these chunks keeps the old placement; new chunks only.
+
+## 3D map of real blocks (22/12/2026, branch wt/minimap3d)
+
+**Automated** (`VoxelMapTest`, inside the Atlas test): tower, bridge, hidden cave, cave mouth, room with a door, snow paint, floating
+island; a flat tile meshes to one quad; a one block wall survives three levels; the store round trip; a real chunk captured, edited and
+captured again.
+
+**Observed** (preview client, `-PnoctisShowcase=map3d` and `map3drealms`, with `-PnoctisNormal -PnoctisNatural`): village, castle, mountain,
+player build and a live addition, top and far views, Nether, Gehena, Limiar, End; numbers in [MAP3D](MAP3D.md) section 6.
+
+**To test:** a dedicated server with two players; a long session (memory, disk cap, eviction); GUI scales and pt_br of the two new options;
+resource pack reload with the map open; changing dimension with the map open; waypoints and quest rings over tall builds; the Nether seen
+from two very different heights; a weak graphics card.
+## The people of the towns (22/12/2026, branch wt/people)
+
+- **Automated:** `PopulaceTest` (inside the required `pactos` test): spots read from built blocks (none in a sealed box or on a roof), townsfolk by size, keepers for the five trades, guards, everyone on a free floor, no block changed, nothing saved, the dead and vacancies across a save, fallen town empties and refills slowly, same people on waking, barks by state, four towns inside the tick budget.
+- **Observed, preview client** (`./gradlew runClient -PnoctisPreview -PnoctisShowcase=people -PnoctisNatural -PnoctisNormal`, world seed 26012026): Vesper town, Dawn bastion, Frostfang lodge, Bjornheim steading and a hunter village by day and night, `docs/gallery/people-day.png` and `people-night.png`. People at stalls, streets, yards and walls with varied bodies and tools; none seen inside a block (the run counted 0 suffocating). Weak points seen: large towns still read as thinly peopled from above, several camera angles are blocked by walls or roofs, the Frostfang day overview was taken while the server was still generating terrain, and at the hunter village some stand on the narrow bank outside the wall.
+- **Not observed (needs a person):**
+- [ ] Walk into a town of each faction in an old world: people appear, nobody inside walls, in the air or on roofs.
+- [ ] Stay for a full day: vampire towns stir at dusk, hunter towns empty at night, wolves gather at dusk.
+- [ ] Trade with a keeper, leave, come back: same name, shop and stock.
+- [ ] Kill townsfolk and a guard, let a siege hit: fewer people, then slowly back.
+- [ ] Listen for the barks (right click and in passing) in both languages; are they too frequent?
+- [ ] A dedicated server with two players in two towns: tick time.
+- [ ] Known failing now and then, from the commerce code already in main: `TradeTest` "profit" (a different item each time; it failed in 3 of the runs made here and passed in the last ones).
+
+## Targeted quests and open searches (22/12/2026, branch wt/hunts)
+
+- **Implemented and passing, GameTest** (`HuntTest`, inside `pactos`): every quest template is driven to completion; an open cull summons and marks nothing and counts any kill; a nest raises nothing at acceptance, waits for night, rises once on arrival, keeps progress, gathers again and is cleared on abandon; every creature a cull may name spawns in some biome; a lost relic returns.
+- **Not observed:** nothing was seen in a client. Sites in real terrain (cliffs, forests, Gehena, the Limiar) were not inspected.
+- [ ] Take a nest: walk to the mark, see the smoke, check nothing pops into view; repeat looking straight at the camp from a hill.
+- [ ] A nest in the Overworld by day says they stir after dark; wait and see them.
+- [ ] Hunt and relic in Gehena and the Limiar: the site is reachable and something rises there.
+- [ ] Quit and reload with a pack alive; die near it; finish from far away.
+- [ ] Two players with nests at once.
+- [ ] The offer text and journal lines fit their panels in en_us and pt_br at scale 3.
+- [ ] Lantern vigil and the collectors on the road start at a sensible moment.
+## The Road of Realms (22/12/2026, branch wt/realms2)
+
+- **Automated:** `RoadTest` (GameTest) and `tools/road_check.py` (in `check.py`).
+- **Observed in a client:** nothing.
+- **Not observed (needs a person):**
+- [ ] First crossing of each realm with each pact: title and subtitle readable at 854x480, pt_br too.
+- [ ] Journal: the road chapter first, legible with all eight steps; the Atlas entry beside the story.
+- [ ] Vharn's heart with no Sovereign fallen: message, heart kept; after a Sovereign, the key attunes.
+- [ ] Craft Profane Obsidian with Mirror Silver and open a gate.
+- [ ] Tithe: is 10 to 12 kills a day a fair return trip in each realm.
+## Title screen (22/12/2026, branch wt/title)
+
+- **Observed, preview client** (`-PnoctisShowcase=title`): 854x480 (GUI 2), 1280x720 (GUI 1, 3), 1920x1080 (GUI 2, 3, 4), 2560x1080 (GUI 4), mouse at two corners, a forced lightning strike, the Options screen (blurred scene), the toggle off.
+- **Measured:** about 0.2 to 0.3 ms of CPU a frame to build the scene (development client, one machine). GPU time was not measured. Frames stay at the 60 the game caps menus to.
+- **Not observed (needs a person):**
+- [ ] Watch the title for a minute: motion, flicker and lightning feel calm, nothing shimmers.
+- [ ] Cold start: the fade from the Mojang loading screen looks right.
+- [ ] Options, Singleplayer, Multiplayer, Mods and back; change language and resource packs on the way.
+- [ ] `titleScene = false` gives the plain Minecraft title.
+- [ ] Ultrawide beyond 21:9 and 4:3 windows (only the maths covers them).
+- [ ] With other mods that add title buttons or their own title screen.
 
 ## Keys and menu flow (22/12/2026, branch wt/ui3)
 
@@ -40,6 +97,17 @@
 - [ ] Night vision and the Web boons run without squares on screen; a potion you drink still shows its square.
 - [ ] Runeforge and Anvil: shift-click and hover every slot at the new width.
 - [ ] Click through the Path screen at GUI scale 3 and 4: glyph list and detail scroll separately.
+## The Hall's organ (22/12/2026, branch wt/music)
+
+- **Checked by machine:** no parallel fifths or octaves and no voice crossing in any piece (`music_score.check`, asserted at every render; the automatic alto and tenor obey it); no clipped samples; loop seams without a step (wrap-around notes and reverb); per-section levels rise to the climax; the tune sits above its accompaniment. `HallTest`: each altar is in its pact's music region, the arenas in none, the seven sound files exist.
+- **Not verified:** how any of it sounds; the cross-fades, ducking and restarts in a running client.
+- [ ] Listen to `docs/audio/music_hall.ogg` through, twice in a row: the seam, the climax, anything harsh or muddy.
+- [ ] Listen to `docs/audio/music_hall_wolf.ogg` and `music_hall_hunter.ogg`: do the drums sound like skins and people, do the howls and the low voices convince or should they go, is the great drum too boomy on small speakers?
+- [ ] In game: arrive (chord, then the music fades in), walk into each wing and back, speak with an Elder, swear an oath.
+- [ ] Music slider at 0, then up again while standing in the Hall; F3+T; pause menu.
+- [ ] Domain sounds still audible under the music; Vault and Seat arenas have no organ.
+- [ ] Dedicated server with a client: the arrival chord and the swell are heard by their player only.
+
 ## Nemesis and named voice bodies (22/12/2026, branch wt/looks)
 
 - **Implemented and passing, GameTest** (`NemesisLookTest`, inside `pactos`): every composed part exists and is painted, all thirty weapons have a model, 20000 random looks wear what they claim, the look survives the name, a glaive reaches further, every named voice has a distinct body.
@@ -49,28 +117,39 @@
 - [ ] Meet Wenna on a first night: the name plate shows and she walks and talks as before.
 - [ ] Invisibility, glowing outline and F3+B hitboxes on a Nemesis and on Wenna.
 - [ ] A crowded raid with several Nemeses: frame time.
-## Hall of Oaths cathedral (22/12/2026, branch wt/hall)
+## Hall of Oaths, compact (branch wt/hall)
 
-Implemented and checked by machine: generator walk and floating checks, `support_lint`/`prop_lint` on `hall/`, `HallTest` (altars walkable from the door on the placed world, rigs, sounds, particles, lecterns, return stone). Observed: preview captures (`docs/gallery/hall2-*.png`). Not tested by a person:
+Checked by the generator and `HallTest`: every altar, lectern and the return stone reachable on foot, rigs, particles, sounds, the organ. Seen in preview captures: the views in docs/HALL.md. **Not done by a person:**
 
-- [ ] Bind each pact: you arrive in the nave looking at the Corona, the subtitle points to your wing, and you can find your altar without help.
-- [ ] Walk every one of the thirteen domains: no place to get stuck (Bloodmaw pit stair, Gunwarden ladders, Lilin bridges, Brood causeway).
-- [ ] Each domain's welcome line, sound and effect on first approach; the oath effect when swearing (it may be cut short by the return home).
-- [ ] Residents move and look at you, vanish when you leave, and do not pile up after several visits or a relog.
-- [ ] Lectern books open and read well in English and Portuguese.
-- [ ] Sounds are not too loud or too frequent after five minutes in one domain.
-- [ ] Two players of different pacts in the Hall at once: each sees their own Corona sockets.
-- [ ] First entry right after a server start on a slow machine (the Hall may still be placing).
-- [ ] The Vault door at the centre seal, and the Vault's way back.
-- [ ] Frame rate in the rotunda looking down a wing.
+- [ ] Arrive: the rotunda and the doors are in front of you; turn round, the organ is under the rose.
+- [ ] Climb the three flights and walk the balcony; go down the red stair to Bloodmaw and back.
+- [ ] Enter each of the thirteen doors; check the welcome line answers only for the altar on your floor.
+- [ ] Swear at one upper and one lower altar; residents appear and leave; lectern books open.
+- [ ] Fall from the balcony: no way to get stuck.
+- [ ] Vault door and return stone still work.
+
 ## Commerce (22/12/2026, branch wt/trade)
 
+- **GameTest** (`TradeTest.departments`, `loops`, `acquire`): each house is first in its own trade; every rotating line comes round; the exploit search still finds nothing with blocks, ores and seeds on sale; coins paid in by bags, off hand, chest (shift-click, cursor, swap, drag), full bags and ground, never twice; hoppers and creative players are not credited.
+- [ ] Walk a town of each faction and check the specialist's counter; scroll and search a long shelf.
+- **GameTest** (`TradeTest.gates`): no shelf, the back room included, carries a boss, key or Gehenite item or an Eternal blade; no recipe from bought goods reaches one; Limiar and Nether goods open only after the visit (the visit is recorded through `Market.visit`, not by travelling).
+- **GameTest** (`TradeTest.outsiders`): for all nine houses a customer below standing is served by the specialist alone, with no orders, repair or back room, at least 8 open goods and no rank goods; at open enmity not at all.
+- [ ] As a rival, walk up to a specialist (and a noble specialist by sneaking) and buy; check the dialogue note and the price reason.
+- [ ] Cross to the Limiar and the Nether in play and check the locks open; the lock text on screen.
+- [ ] The inventory wallet with JEI, the recipe book and potion effects open, at GUI scales 1 to 4.
+- [ ] Is a mined ore worth the walk? Recipe ceilings now hold 251 sale values down.
+
 - **Implemented and passing, GameTest** (`TradeTest`, inside `pactos`): catalogue integrity; no recipe, station or villager trade followed by any sale, order, fence or gather contract yields silver; wallet; a purse that falls short buys nothing; price paid equals price shown; stock falls; made-up requests move nothing; saturation; buy back at the same price; a deal from across the map is refused. `LessonsTest`, `NpcBrainTest`, `RaidTest`, `DialogueTest`, `PactTest` and `PolishTest` moved from emeralds and merchant offers to the counter.
+- **Implemented and passing, GameTest** (`TradeTest.money`): farm guard; who carries a purse (spawner and beast carry none); only a player's kill drops it; treasury and vanilla chests hold coins and blocks do not; a Strongbox empties once; a one-time reward is paid once. Quest, dialogue and assault tests now check the wallet.
+- **Simulated** (`tools/income_sim.py`): income per hour against prices, on assumed activity.
+- **GameTest** (`TradeTest.deeds`, `RaidTest`): story thread, chapter, trial, capstone, Sovereign rule (full once, nothing inside three days, then 20% and 10% with no hoard), Elder, Nemesis and a raid turned away. The Sovereign rule and the chapter are called directly, not through a killed body or a clicked conversation.
 - **Observed, preview client** (`-PnoctisPreview -PnoctisShowcase=trade`): `docs/gallery/trade-*.png`, flat world.
 - **Inferred, not seen:** prices over many in-game days of a living realm; two players at one counter.
 - **To test (needs a person):**
 - [ ] Buy, sell, buy back, deliver an order and repair with mouse and with keys (1 to 4, Tab, arrows, Enter, Space) at GUI scale 1 to 4.
 - [ ] Is money too scarce or too plentiful in the first hours? Orders, contracts and chests against the price of a first weapon.
+- [ ] Money per hour as really played, early and late; a mob grinder built from natural spawns (the guard only shrinks it).
+- [ ] Finish a thread, a capstone and a Sovereign, and see the sum arrive.
 - [ ] A merchant at night: back room and fence; a town after an attack: bare shelves and surcharge.
 - [ ] Two players buy the last of a ware; walk away with the screen open.
 - [ ] Gamepad-less accessibility: every action reachable from the keyboard.
@@ -117,6 +196,16 @@ Implemented and checked by machine: generator walk and floating checks, `support
 - [ ] Controls screen: no red conflict on the Art Library (`,`) or Quick Arts (`Z`).
 - [ ] Drink the Elixir at a high level: Blood Level 1, the Path screen empty, no leftover bonus hearts or speed.
 - [ ] Put the JAR in a launcher: the mod list shows the new licence text.
+## Structures on real ground (22/12/2026, branch wt/ground)
+
+- [x] Probe, seed 26012026, all structures, before and after; seed 777 after.
+- [x] Preview screenshots of the structures from low angles (seed 26012026); Limiar sites hidden by canopy.
+- [x] Build, GameTest (4 of 4), jar check, check.py, check_dungeons.py, prop_lint, support_lint.
+- [ ] check_books.py reports 4 errors (black_cathedral bylines, werewolf_den pages) in text this branch did not edit.
+- [ ] Walk into ten structures of different biomes in survival: doors reachable, no floating parts, rooms free of terrain and water.
+- [ ] Nether: enter the citadels and the basilica from outside; report chests that need digging.
+- [ ] End: the observatories have no bridge; decide whether that is wanted.
+- [ ] A world that already had these chunks keeps the old placement; new chunks only.
 
 ## Final optimization round (22/12/2026, branch wt/opt3)
 
@@ -968,7 +1057,6 @@ Family 3b (belts, three potions, umbral_quartz, rootstone): `tools/tex8_trinkets
 
 Implemented: the generators listed in CHANGELOG (`tex7_*`), roles re-paired in `tools/compare_roles.py`, the eye ledger in `compare.py`. Measured: icons 503 of 817 and blocks 491 of 892 PASS with the honest yardsticks; bows and crossbows all FAIL by metric (`iso- coh+ step+ light-`), the 11 ingot, nugget and raw icons PASS or miss by a hair, the 8 guns 7 of 8 PASS. Observed in the real client: ingots, bows, guns, books and templates in the inventory and hotbar; the hunter's crossbow held in first person (the 3D model is unchanged and reads as a crossbow) but its icon looks like a pick at 1:1. Not verified: dropped items, third person, the books and guns held, crypt_stone placed in a world (it is only on models such as the sarcophagus and broken column, there is no block of that name; the second run placed them next to vanilla stone bricks and deepslate bricks, but the screenshot was overwritten), sockets overlay alignment on the new bows and guns by eye in game, everything in the "Not done" list.
 
-
 ## Texture round six, part two: flesh and bone, log ends, templates, bloodstone (19/12/2026, branch wt/textures)
 
 Implemented: `tools/tex6_flesh.py`, `tex6_logs.py` (both loaded by `finish_blocks.py`), `tex6_templates.py`, `tex6_gems.py`. Measured: blocks 490 to 498 of 892 PASS, icons 508 to 510 of 817. Observed in the real client (flat world, noon): log tops next to vanilla, bone and sinew blocks next to vanilla bone and netherrack, the four template cards and the bloodstone in the hotbar beside the vanilla netherite template, emerald and diamond. Not verified: `gore_flesh`, `gore_bone` and `gore_bone_charred` are not placeable blocks (only used inside models), so they were not seen in the world; the log tops on a placed log with the bark side next to them (the scene shows tops only); the templates in a smithing table or the creative tab; the icons in a Gehena or Limiar light.
@@ -1218,8 +1306,6 @@ Implemented and checked by tools: `python tools/guide_check.py` (216 pages, 0 er
 - Multiplayer: client and server must run the same JAR; open the Guide on a dedicated server and check that the checklist and the gates follow your server-side progress.
 
 Remaining risks: the layout was written without a capture; text wrapping of the long tables at GUI scale 4, the entity camera of large creatures, and the scrollbar hit test are the likeliest first bugs.
-
-
 
 ### The Limiar, round 3 hand checks (16/12/2026)
 
@@ -1629,7 +1715,6 @@ Run `.\gradlew.bat build` and then `.\gradlew.bat runGameTestServer` with a JDK 
 - [ ] Template sources: a pact template in an Overworld clan chest, ascendant in a bastion treasure chest, exalted in a Gehena chest; boss drops (trial 2 pact, elder 1 ascendant, Vharn 2 ascendant, Nyx 1 exalted, Seraph 2 eternal, Sovereigns 1 ascendant, Gehena kings 2 exalted). Template duplication recipes.
 - [ ] Old saves: existing gear, bloodstone/moonsteel/sunstone ore blocks and items keep their ids; Limiar ores still generate.
 
-
 ## Giant dungeons, to check in game
 
 - [ ] The world loads with the five new structure sets; `/locate structure noctis:<id>` finds each of the 20 ids in its dimension (Overworld land biomes, Nether, End highlands and midlands, Gehena biomes listed in `has_structure/<id>`).
@@ -1664,7 +1749,6 @@ Run `.\gradlew.bat build` and then `.\gradlew.bat runGameTestServer` with a JDK 
 - To check in game: the quick-cast plate at GUI scale 2 and 3 for every pact (sigils 20-24 and a few equipped arts), the Web screen sigils, a creative-tab pass of the Creatures tab, the Codex and ingots in a slot beside iron and gold.
 - Known weak: Rending Howl and Pounce are still the least readable sigils; many dark arts glyphs (bats, shadow forms) stay dim on purpose. Armour icons: 105 of 144 pieces are more than 6 px heavier than the vanilla maximum (chestplates +30 px, boots +24 px) and tiers differ only by a few trim pixels (`docs/gallery/armor-recheck-0.3.png`); not redrawn in this pass.
 - Oath scrolls, medals and certificates, hearts, eyes and the rune tablets were compared and left as they were.
-
 
 ## Item icon pass (16/12/2026), to check in game
 
@@ -1703,7 +1787,6 @@ Implemented and judged in contact sheets next to vanilla (`docs/gallery/icons-de
 - [ ] Walk each settlement (`/place structure noctis:<id>` in a natural world): furniture faces the room, nothing blocks a door, stairs or the street, lamps line the roads, the carpets and library walls match the city. Run it twice: the second pass must change nothing (`python tools/city_dressing.py` prints "already dressed").
 - Inferred from renders only: the pieces fit 49 x 49 modules in all four rotations (facings were rotated by the structure placer).
 
-
 ## Twin Kukris, armour icons and furniture (Claude, 15/12)
 
 - [ ] Twin Kukris in the main hand, off hand empty: a dagger appears in the left hand in first person and third person, and swings a beat after the first.
@@ -1730,8 +1813,6 @@ Implemented and judged in contact sheets next to vanilla (`docs/gallery/icons-de
 - [ ] Libraries, chapels, forges, armouries, prisons, kitchens and lodges hold only what their function needs (see the table in docs/COORDENACAO.md) and no piece floats or stands in a wall.
 - [ ] Pieces in rooms with low ceilings (crypts, caravan) do not clip the ceiling.
 - [ ] Not covered: the 20 dungeons and the nine settlements' extra rooms were not redressed here.
-
-
 
 ## Town interiors, furnish engine (pending in game)
 
@@ -1896,7 +1977,6 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] Spawn eggs in the creative tab beside vanilla's: same family; the five Limiar creatures' eggs (mirror double, ferryman, mist weaver, lantern moth, silver stag) still have the older look.
 - [ ] `python tools/icons_pass7.py`, `python tools/eggs_art.py` and `python tools/finish_blocks.py` are idempotent (second run changes no file).
 
-
 ## Fog, form stats, beds and furniture (17/12/2026)
 
 - Implemented, GameTest-verified: form stats (`FormStatsTest`, 73 checks), `RaidTest` stable (514 checks).
@@ -2023,7 +2103,6 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] The glow of the rime, void, vein and ember blocks at night, with and without a shader pack; the vein cluster pulse.
 - [ ] Judge vein_crystal (coral?) and vein_crystal_block (meat?) on a built wall; redraw if they stay weak.
 - [ ] Re-run `python tools/compare.py` for the metric (not done in this branch).
-
 
 ## Structures phase 7, part A: books instead of signs (20/12/2026)
 

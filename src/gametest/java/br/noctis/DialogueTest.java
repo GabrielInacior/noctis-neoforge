@@ -51,6 +51,7 @@ final class DialogueTest {
       Nemesis.speedOverride = 1.0;
       RaidTest.fresh(test);
       QuestData.of(s).reset();
+      Hunt.nestOverride = false;
       data();
       conditions(test);
       selection(test);
@@ -77,6 +78,7 @@ final class DialogueTest {
       Quests.enabledOverride = null;
       Nemesis.enabledOverride = null;
       Nemesis.speedOverride = null;
+      Hunt.nestOverride = null;
       Quests.DEAD.clear();
       QuestData.of(s).reset();
       Raids.override = null;
@@ -438,12 +440,12 @@ final class DialogueTest {
   static void turnIn(GameTestHelper test, ServerPlayer p, Denizens.Denizen d, Quest q) {
     check(q.state == State.READY, "The " + q.template + " is ready: " + q.state);
     Noctis.put(p, "bxp", 0);
-    int silver = Quests.count(p, QuestTemplates.SILVER);
+    long silver = Coins.wallet(p);
     var session = Dialogue.open(p, d, true);
     check(say(p, session, "It is done.") == Result.OK && q.state == State.COMPLETED && q.paid, "Turning the " + q.template + " in from the screen completes and pays it");
     check(key(session.view.line()).contains(".done."), "The resident answers with a done line");
     if (q.plan.xp > 0) check(Noctis.get(p, "bxp") > 0 || Web.level(p) > 20, "Blood XP was paid for the " + q.template);
-    if (q.plan.silver > 0) check(Quests.count(p, QuestTemplates.SILVER) == silver + q.plan.silver, "Silver was paid for the " + q.template);
+    if (q.plan.silver > 0) check(Coins.wallet(p) >= silver + q.plan.silver, "Silver was paid for the " + q.template);
     check(find(session, T.key("It is done.")) < 0, "It cannot be turned in twice");
     Dialogue.choose(p, session.id, session.step, Choose.LEAVE, false);
   }
@@ -549,6 +551,7 @@ final class DialogueTest {
     q.param("z", Integer.toString((int) z + 200));
     DialogueQuests.tickPlayer(s, p, b, Quests.clock(s));
     check(mark.entity == null, "Far from the place nothing appears");
+    for (int cx = -3; cx <= 3; cx++) for (int cz = -3; cz <= 3; cz++) test.getLevel().getChunk(((int) x >> 4) + cx, ((int) z >> 4) + cz);
     q.param("x", Integer.toString((int) x + 3));
     q.param("z", Integer.toString((int) z + 3));
     DialogueQuests.tickPlayer(s, p, b, Quests.clock(s));

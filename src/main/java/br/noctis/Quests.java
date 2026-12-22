@@ -61,8 +61,7 @@ final class Quests {
    */
   static final double[] SHARE = {0, .052, .060, .068, .032, .028};
   static final double DAILY_CAP = .20, REPEAT = .5, PARTIAL = .5;
-  /** Silver ingots by tier (a guess, to be measured in game) and the factor a danger line gives to the XP. */
-  static final int[] SILVER = {0, 2, 4, 6, 9, 12};
+  /** The factor a danger line gives to the pay. The money of each tier is {@link Rewards#QUEST}. */
   static final double[] DANGER_PAY = {.9, 1.0, 1.15, 1.3};
   /** Abandoning costs this much esteem and keeps the template away for this long. */
   static final int ABANDON_ESTEEM = 2;
@@ -241,7 +240,7 @@ final class Quests {
     var plan = tpl.extras.apply(q, ctx);
     var d = danger(q.power, player);
     plan.xp = (int) Math.round(Web.need(level) * SHARE[q.tier] * tpl.xp * DANGER_PAY[d.ordinal()]);
-    plan.silver = (int) Math.round(SILVER[q.tier] * tpl.silver);
+    plan.silver = (int) Math.round(Rewards.QUEST[q.tier] * tpl.silver * DANGER_PAY[d.ordinal()]);
     return plan;
   }
 
@@ -278,6 +277,7 @@ final class Quests {
 
   /** Done with a quest that reached a finished state: the cooldown of its template, the cap of fifty finished, a save. */
   private static void closed(Book b, Quest q, long now) {
+    Hunt.dismiss(q);
     var tpl = QuestTemplates.get(q.template);
     if (q.state == State.COMPLETED && tpl != null) b.cool.put(q.template, now + tpl.cooldown * DAY);
     if (q.state == State.ABANDONED) b.cool.put(q.template, now + ABANDON_COOL);
@@ -451,10 +451,7 @@ final class Quests {
     }
     int given = 0;
     int silver = (int) Math.round(plan.silver * f);
-    if (silver > 0) {
-      give(p, new ItemStack(itemOf(QuestTemplates.SILVER), silver));
-      given++;
-    }
+    Rewards.pay(p, silver, title(q));
     if (!q.partial) {
       for (var spec : plan.items) {
         int star = spec.lastIndexOf('*');
@@ -649,7 +646,7 @@ final class Quests {
   /** A player killed something: KILL_MOB objectives count it (in the place the objective names, if any). */
   static void onKill(ServerPlayer p, LivingEntity dead) {
     if (!enabled()) return;
-    each(p, Kind.KILL_MOB, (q, o) -> mobMatches(o.key, dead) && inPlace(o, (ServerLevel) dead.level(), dead.getX(), dead.getY(), dead.getZ()) ? 1 : 0);
+    each(p, Kind.KILL_MOB, (q, o) -> mobMatches(o.key, dead) && (Hunt.member(dead, q) || inPlace(o, (ServerLevel) dead.level(), dead.getX(), dead.getY(), dead.getZ())) ? 1 : 0);
   }
 
   /** A player fed on a victim (Feeding). */

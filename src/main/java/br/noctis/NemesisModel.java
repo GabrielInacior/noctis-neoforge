@@ -52,6 +52,20 @@ final class NemesisModel extends PactModel {
     return body == null ? null : CAST.computeIfAbsent(slug, k -> build(body));
   }
 
+  /** The faces of the towns ({@link TownLook}): built once each and kept, the longest unused thrown out first. */
+  private static final Map<Long, NemesisModel> TOWN = new LinkedHashMap<>(64, .75f, true) {
+    @Override
+    protected boolean removeEldestEntry(Map.Entry<Long, NemesisModel> e) {
+      return size() > 384;
+    }
+  };
+
+  static NemesisModel town(long key, java.util.function.Supplier<NemesisLook.Body> body) {
+    var model = TOWN.get(key);
+    if (model == null) TOWN.put(key, model = build(body.get()));
+    return model;
+  }
+
   private final NemesisLook.Body body;
   private final boolean limp;
 

@@ -6,8 +6,12 @@ Writes src/main/resources/data/noctis/trade/trade.json, which Market reads. Run 
 Money is counted in silver pennies (1 crown = 100, 1 regal = 10000).
 """
 import json
+import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import trade_catalog as C  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'src/main/resources/data/noctis/trade/trade.json'
@@ -61,9 +65,10 @@ val('metals', 5, 3, *m('copper_ingot', 'coal', 'charcoal'))
 val('metals', 24, 14, *m('gold_ingot'))
 val('metals', 16, 11, 'silver_ingot')
 val('metals', 2, 1.2, 'silver_nugget')
-val('metals', 11, 8, 'raw_silver')
+# raw metal costs more than its ingot: a purifier doubles it, and a cheap raw lump would price every ingot down
+val('metals', 36, 8, 'raw_silver')
 val('metals', 24, 16, 'moonsteel')
-val('metals', 18, 12, 'raw_moonsteel')
+val('metals', 54, 12, 'raw_moonsteel')
 val('metals', 240, 110, 'gehenite_ingot')
 val('metals', 8, 4, 'silver_dust')
 # gems
@@ -147,9 +152,10 @@ for faction_book in ('garlic_braid',):
 SHOPS = {}
 
 
-def w(item, n=1, stock=4, restock=None, every=1, tier=1, level=1, cost=None, cn=0, pact=0):
+def w(item, n=1, stock=4, restock=None, every=1, tier=1, level=1, cost=None, cn=0, pact=0, rot=0, spec=False):
     return dict(item=item, n=n, stock=stock, restock=stock if restock is None else restock, every=every, tier=tier, level=level,
-                **({'cost': cost, 'costCount': cn} if cost else {}), **({'pact': pact} if pact else {}))
+                **({'cost': cost, 'costCount': cn} if cost else {}), **({'pact': pact} if pact else {}),
+                **({'rot': rot} if rot else {}), **({'spec': True} if spec else {}))
 
 
 def shop(key, wares, wants, favour=(), taboo=()):
@@ -304,6 +310,155 @@ for f in FACTIONS:
              w('eternal_' + line + '_blade', 1, 1, 1, 14, 4, 70, 'eclipse_shard', 2, LINES[line][0])]
     shop(f + '/noble', noble, ('gems', 'spoils', 'relics', 'charms'), favour, taboo)
 
+# ---------------------------------------------------------------- departments: blocks, furniture, gardens, mines, arms
+ROLE_INDEX = {}
+
+
+def price(group, item, buy):
+    if item not in V:
+        val(group, buy, round(buy * .25, 2), item)
+
+
+for it in C.BLOCK_ITEMS:
+    c = C.classify(it)
+    if c:
+        price({'plants': 'seeds', 'furniture': 'deco'}.get(c[0], c[0]), it, c[1])
+for it, buy in C.V_BUILD.items():
+    price('build', 'minecraft:' + it, buy)
+for it, buy in C.V_PLANTS.items():
+    price('seeds', 'minecraft:' + it, buy)
+for it, buy in C.V_ORES.items():
+    price('ores', 'minecraft:' + it, buy)
+for it in sorted(C.ITEMS):
+    if it.endswith('_sapling'):
+        price('seeds', it, 14)
+    elif it.endswith('_seeds'):
+        price('seeds', it, 8)
+    elif it.startswith('raw_') or it.endswith('_ingot'):
+        price('metals', it, 24)
+
+# the plain arms of docs/GEAR.md, read from the tables that make them
+GEAR_JAVA = (ROOT / 'src/main/java/br/noctis/Gear.java').read_text(encoding='utf8')
+MAT_PRICE = {'frostgold': 60, 'silver': 80, 'spirit_iron': 140, 'vermilion': 320, 'bloodstone': 260, 'moonsteel': 240,
+             'sunstone': 250, 'gehenite': 900, 'emerald': 200, 'lapis': 90}
+MAT_TIER = {'gehenite': (3, 55), 'vermilion': (3, 28), 'bloodstone': (2, 14), 'moonsteel': (2, 14), 'sunstone': (2, 14)}
+for it, buy in (('bow', 40), ('crossbow', 60), ('shield', 50)):
+    price('gear', 'minecraft:' + it, buy)
+GENERIC = []  # (item, tier, level)
+for kind, parts in (('Mat', ('sword', 'pickaxe', 'axe', 'shovel', 'hoe')), ('Armor', ('helmet', 'chestplate', 'leggings', 'boots'))):
+    for mat in re.findall(r'new %s\("([a-z_]+)"' % kind, GEAR_JAVA):
+        for part in parts:
+            it = mat + '_' + part
+            if it in C.ITEMS:
+                price('gear', it, round(MAT_PRICE.get(mat, 220) * C.GEAR_PRICE[part]))
+                GENERIC.append((it, *MAT_TIER.get(mat, (1, 1))))
+
+
+def shelve(faction, role, wares):
+    """Adds wares to a resident's counter; one already there is only marked as the house's own trade."""
+    have = {x['item']: x for x in SHOPS[faction + '/' + role]['wares']}
+    for x in wares:
+        old = have.get(x['item'])
+        if old is None:
+            SHOPS[faction + '/' + role]['wares'].append(x)
+            have[x['item']] = x
+        elif x.get('spec'):
+            old['spec'] = True
+
+
+def block_wares(faction, group):
+    return [it for it in C.BLOCK_ITEMS if (C.classify(it) or ('',))[0] == group]
+
+
+def tiers_of(item):
+    if 'gehenite' in item:
+        return 3, 55
+    if re.search(r'diamond|netherite|vermilion|veil_silver|royal_garnet|cinder_opal', item):
+        return 2, 18
+    return 1, 1
+
+
+for f in FACTIONS:
+    dept, role = C.SPECIALTY[f]
+    # what every house carries of its own: a few blocks and pieces in its style, and the plainest of everything
+    for group, at, n, stock, most in (('build', 'merchant', 16, 4, 8), ('furniture', 'scholar', 1, 2, 6), ('plants', 'merchant', 3, 4, 4)):
+        own = [it for it in block_wares(f, group) if C.style_of(it) == f]
+        own.sort(key=lambda it: (C.slot(it, 97), it))
+        shelve(f, at, [w(it, n, stock, max(1, stock // 2), 1) for it in own[:most]])
+    shelve(f, 'merchant', [w('minecraft:' + it, 16, 6, 3) for it in C.V_BUILD_BASIC])
+    shelve(f, 'merchant', [w('minecraft:' + it, 4, 8, 4) for it in C.V_PLANTS_BASIC])
+    shelve(f, 'smith', [w('minecraft:coal', 8, 6, 3), w('minecraft:iron_ingot', 3, 6, 3), w('minecraft:copper_ingot', 4, 6, 3)])
+
+    if dept == 'build':
+        shelve(f, role, [w(it, 16, 10, 5, 1, rot=0 if C.style_of(it) == f else C.slot(it), spec=True) for it in block_wares(f, 'build')])
+        shelve(f, role, [w('minecraft:' + it, 16, 12, 8, spec=True) for it in C.V_BUILD])
+        SHOPS[f + '/' + role]['wants'].append('build')
+    elif dept == 'furniture':
+        shelve(f, role, [w(it, 1, 4, 2, 1, rot=0 if C.style_of(it) == f else C.slot(it), spec=True) for it in block_wares(f, 'furniture')])
+    elif dept == 'seeds':
+        shelve(f, role, [w(it, 3, 12, 6, 1, rot=0 if C.style_of(it) in (f, None) else C.slot(it), spec=True) for it in block_wares(f, 'plants')])
+        shelve(f, role, [w('minecraft:' + it, 4, 12, 8, spec=True) for it in C.V_PLANTS])
+        shelve(f, role, [w(it, 3, 10, 5, spec=True) for it in ('wolfsbane_seeds', 'nightshade_seeds', 'moonpetal_seeds', 'bloodrose_seeds',
+                                                               'mandrake_seeds')])
+    elif dept == 'mines':
+        ores = block_wares(f, 'ores') + ['minecraft:' + x for x in C.V_ORES] + ['silver_ingot', 'raw_silver', 'moonsteel', 'raw_moonsteel',
+                'silver_dust', 'gehenite_ingot', 'bloodstone', 'sunstone', 'hemolite', 'spirit_quartz', 'spirit_pearl', 'royal_garnet',
+                'veil_silver', 'cinder_opal', 'mirror_silver', 'minecraft:coal', 'minecraft:charcoal', 'minecraft:copper_ingot',
+                'minecraft:iron_ingot', 'minecraft:gold_ingot', 'minecraft:diamond', 'minecraft:emerald']
+        shelve(f, role, [w(it, 4 if V[it][0] <= 16 else 1, 8, 4, 1, *tiers_of(it), spec=True) for it in ores if it in V])
+    elif dept == 'arms':
+        shelve(f, role, [w(it, 1, 2, 1, 2, tier, level, spec=True) for it, tier, level in GENERIC])
+        shelve(f, role, [w(it, 16, 12, 6, spec=True) for it in ('minecraft:arrow', 'silver_arrow', 'silver_bolt', 'silver_shot')])
+        shelve(f, role, [w(it, 1, 3, 1, 2, spec=True) for it in ('minecraft:bow', 'minecraft:crossbow', 'minecraft:shield')])
+    elif dept == 'hunt':
+        hides = [it for it in ('minecraft:leather', 'minecraft:string', 'minecraft:bone', 'minecraft:feather', 'beast_pelt', 'rime_heart',
+                               'werewolf_hide', 'bat_membrane', 'wraith_shroud', 'ossified_plate', 'fiend_chitin', 'vampire_fang') if it in V or it in C.ITEMS]
+        for it in hides:
+            price('hides', it, 12)
+        shelve(f, role, [w(it, 4 if V[it][0] <= 8 else 1, 12, 6, spec=True) for it in hides])
+        shelve(f, role, [w(it, 1, 3, 1, 2, spec=True) for it in ('minecraft:bow', 'bone_recurve', 'frost_pelt_rack', 'hunting_spoils', 'fur_rug',
+                                                                 'fur_block') if it in V or it.startswith('minecraft:')])
+        shelve(f, role, [w(it, 8, 8, 4, spec=True) for it in ('minecraft:arrow', 'moonsteel_arrow', 'beast_jerky')])
+        # what is made of the hunt: the coats and plates of the night's creatures
+        shelve(f, role, [w(it, 1, 2, 1, 2, 2, spec=True) for it, _, _ in GENERIC if it.split('_')[0] in ('wolfhide', 'batskin', 'shroud', 'boneplate', 'chitin')])
+    elif dept == 'provisions':
+        food = sorted(it for it, v in V.items() if v[2] in ('food', 'supplies'))
+        shelve(f, role, [w(it, 4 if V[it][0] <= 12 else 1, 10, 5, spec=True) for it in food])
+    elif dept == 'apothecary':
+        brewed = sorted(it for it, v in V.items() if v[2] in ('brews', 'herbs'))
+        shelve(f, role, [w(it, 4 if V[it][0] <= 8 else 1, 6, 3, 1, spec=True) for it in brewed])
+    elif dept == 'relics':
+        curios = sorted(it for it, v in V.items() if v[2] in ('charms', 'runes'))
+        shelve(f, role, [w(it, 1, 2, 1, 2, 2 if V[it][0] > 300 else 1, **({'cost': 'blank_rune', 'cn': 1} if it.startswith('rune_') and it != 'blank_rune' else {}), spec=True) for it in curios])
+
+# ---------------------------------------------------------------- the thinner counters
+# Every noble keeps a case of gems and a few charms of its own; Frostfang's hunters carry what the hunt brings in and needs.
+CASE_GEMS = ['royal_garnet', 'veil_silver', 'cinder_opal', 'hemolite', 'minecraft:emerald', 'minecraft:lapis_lazuli', 'minecraft:amethyst_shard',
+             'minecraft:diamond']
+price('gems', 'minecraft:lapis_lazuli', 16)
+price('gems', 'minecraft:amethyst_shard', 14)
+CHARMS = sorted(it for it, v in V.items() if v[2] == 'charms' and not C.GATE.fullmatch(it))
+for n, f in enumerate(FACTIONS):
+    gems = [CASE_GEMS[(n + i) % len(CASE_GEMS)] for i in range(4)]
+    shelve(f, 'noble', [w(it, 1, 4, 2, 2) for it in gems])
+    case = sorted(CHARMS, key=lambda it: C.slot(f + it, 997))[:6]
+    shelve(f, 'noble', [w(it, 1, 1, 1, 3, 2 if V[it][0] > 300 else 1) for it in case])
+HUNT = {'minecraft:rabbit_hide': 6, 'minecraft:rabbit_foot': 30, 'minecraft:beef': 8, 'minecraft:porkchop': 8, 'minecraft:mutton': 8,
+        'minecraft:chicken': 6, 'minecraft:rabbit': 8, 'minecraft:egg': 4, 'minecraft:ink_sac': 6, 'minecraft:lead': 40, 'minecraft:saddle': 200,
+        'minecraft:leather_helmet': 40, 'minecraft:leather_chestplate': 60, 'minecraft:leather_leggings': 52, 'minecraft:leather_boots': 34,
+        'minecraft:spectral_arrow': 8}
+for it, buy in HUNT.items():
+    price('hides', it, buy)
+shelve('frostfang', 'merchant', [w(it, 4 if V[it][0] <= 8 else 1, 8, 4, spec=True) for it in HUNT])
+shelve('frostfang', 'merchant', [w(it, 1, 4, 2, 1, spec=True) for it in ('grave_dust', 'cursed_bone', 'ectoplasm', 'ember_core', 'rope',
+                                                                      'grappling_hook', 'travelling_cloak', 'hidewrights_kit', 'wolfsbane_flask')])
+
+# what no counter has must be listed as not sold, with its reason
+LISTED = {x['item'] for s in SHOPS.values() for x in s['wares']}
+MISSING = [it for it in C.BLOCK_ITEMS if it not in LISTED and not C.unsold(it)]
+ORPHAN_SEEDS = [it for it in C.ITEMS if (it.endswith('_seeds') or it.endswith('_sapling') or it.endswith('_ore')) and it not in LISTED and not C.unsold(it)]
+assert not MISSING and not ORPHAN_SEEDS, ('neither sold nor listed as unsold', MISSING[:20], ORPHAN_SEEDS)
+
 ALL_GROUPS = sorted({g for _, _, g in V.values()})
 shop('fence', [], ALL_GROUPS)
 # the black market: the pool it draws four wares a night from
@@ -314,6 +469,12 @@ BLACK = [w('blood_vial', 4, 4), w('ichor', 4, 3), w('moonsteel', 4, 3), w('silve
 for line, (pact, weapon) in LINES.items():
     BLACK.append(w(weapon, 1, 1, level=14, pact=pact))
 shop('black', BLACK, ())
+
+# What only a boss or a realm gives is on no counter. Work in Gehenite may be forged for coins and the metal the customer
+# brought back; an Eternal blade is the Primordial Core's own work and is not sold at all.
+for s in SHOPS.values():
+    s['wares'] = [x for x in s['wares'] if not C.GATE.fullmatch(x['item'])
+                  or (x['item'].startswith('gehenite_') and C.GATE.fullmatch(x.get('cost', '')))]
 
 
 def build():

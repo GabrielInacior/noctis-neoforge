@@ -97,7 +97,7 @@ final class Veil {
 
   /** Called after a vampire bite lands. Returns bonus Blood. */
   static int fed(ServerPlayer p, LivingEntity victim) {
-    if (!(victim instanceof Villager) && !(victim instanceof Denizens.Denizen)) return 0;
+    if (!(victim instanceof Villager) && !(victim instanceof Denizens.Denizen) && !(victim instanceof TownFolk)) return 0;
     if (owns(p, victim)) {
       p.level().sendParticles(ParticleTypes.HEART, victim.getX(), victim.getEyeY() + .4, victim.getZ(), 3, .2, .2, .2, 0);
       return 10;

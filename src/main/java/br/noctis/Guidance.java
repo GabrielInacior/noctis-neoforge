@@ -100,6 +100,15 @@ final class Guidance {
   }
 
   static Next compute(ServerPlayer p) {
+    var story = story(p);
+    if (Noctis.get(p, "path") == 0 || Prologue.active(p)) return story;
+    if (story != null && !story.key().endsWith("@")) return story;
+    var road = Road.next(p);
+    if (road == null) return story;
+    return !road.key().endsWith("@") || story == null ? road : story;
+  }
+
+  private static Next story(ServerPlayer p) {
     var st = Prologue.state(p);
     if (Prologue.active(p)) {
       var title = T.tr("The Night the Lamp Broke");
@@ -240,6 +249,12 @@ final class Guidance {
   /** Adds the guide to what the Atlas sends: an entry, a followed id and, when there is a spot, a marker. */
   static AtlasNet.State decorate(ServerPlayer p, AtlasNet.State st) {
     var n = next(p);
+    var road = Road.next(p);
+    if (road != null && !off(p) && !Prologue.active(p) && (n == null || !n.key().startsWith("road."))) {
+      var list = new java.util.ArrayList<>(st.quests());
+      if (list.size() < AtlasNet.State.QUESTS) list.add(new AtlasNet.Info("road", Atlas.Group.MAIN.ordinal(), road.title(), T.tr("%s (%s)", road.step(), road.place()), false));
+      st = new AtlasNet.State(st.follows(), list, st.tracked(), st.points());
+    }
     if (n == null) return st;
     var follows = new java.util.ArrayList<>(st.follows());
     var quests = new java.util.ArrayList<>(st.quests());

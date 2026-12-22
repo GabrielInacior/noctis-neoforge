@@ -107,7 +107,7 @@ final class QuestRipples {
       Nemesis.remember(pick, Mem.FAVOUR, p.getUUID(), now, p.blockPosition().asLong());
       brain.adjustEsteem(p.getUUID(), p.getPlainTextName(), pick.faction, 6, game);
       brain.shiftGrudge(p.getUUID(), p.getPlainTextName(), pick.faction, -6, game);
-      Quests.give(p, new ItemStack(Quests.itemOf(QuestTemplates.SILVER), 2 + pick.rank));
+      Rewards.pay(p, (long) Rewards.FAVOUR * (2 + pick.rank), T.tr("A favour repaid"));
       outcome(b, r, "favour");
       return T.k("noctis.quest.ripple.favour", "§a%s has not forgotten that you spared it. It leaves silver and a favour owed.", Nemesis.plain(pick));
     }

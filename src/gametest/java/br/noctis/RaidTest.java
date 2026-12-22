@@ -407,6 +407,7 @@ final class RaidTest {
     // kill each wave in turn
     int wavesSeen = 1;
     long t = assault + 20;
+    long unpaid = Coins.wallet(p);
     for (int i = 0; i < 40 && r.live(); i++) {
       kill(l, r);
       drive(s, b, t + 1, t + 60);
@@ -419,6 +420,7 @@ final class RaidTest {
       }
     }
     var rep = book.history.peekLast();
+    check(Coins.wallet(p) > unpaid, "Turning a raid away pays silver");
     check(!r.live() && rep != null && Raids.Outcome.of(rep.outcome()) == Raids.Outcome.REPELLED, "Bloc " + bloc + ": killing the raid repels it: " + (rep == null ? "no report" : Raids.Outcome.of(rep.outcome())) + " in wave " + wavesSeen);
     if (rep == null) return;
     check(book.active() == 0 && bodies(l) == 0, "Nothing is left in the field: " + bodies(l));
