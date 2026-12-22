@@ -62,7 +62,7 @@ final class Forms {
         return;
       }
       if (!Arts.unlocked(p, a)) {
-        say(p, T.tr("§7Learn %s in the Blood Web (J) first.", a.title()));
+        say(p, T.tr("§7Learn %s in the Blood Web first (Pact Menu, %s).", a.title(), net.minecraft.network.chat.Component.keybind("key.noctis.book")));
         return;
       }
       data(p).putInt("formslot", art);
@@ -142,7 +142,7 @@ final class Forms {
     }
     int idx = slot(p);
     if (idx < 0) {
-      say(p, T.tr("§7No form bound. Learn one in the Blood Web (J), then bind it in the Art Library (K, Arts tab)."));
+      say(p, T.tr("§7No form bound. Learn one in the Blood Web, then bind it in the Art Library (Pact Menu, %s).", net.minecraft.network.chat.Component.keybind("key.noctis.book")));
       return;
     }
     var art = Arts.ALL.get(idx);

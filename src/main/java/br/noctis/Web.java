@@ -456,7 +456,7 @@ final class Web {
     put(p, "bxp", total);
     put(p, "blevel", level);
     if (up) {
-      say(p, T.tr("§c✦ Blood Level %s §7• A point waits in the Blood Web (J)", level));
+      say(p, T.tr("§c✦ Blood Level %s §7• A point waits in the Blood Web (Pact Menu, %s)", level, net.minecraft.network.chat.Component.keybind("key.noctis.book")));
       p.level().playSound(null, p.blockPosition(), Sounds.get("level.up"), SoundSource.PLAYERS, 1, 1);
       p.level().sendParticles(ParticleTypes.DAMAGE_INDICATOR, p.getX(), p.getY() + 1, p.getZ(), 20, .4, .6, .4, .1);
       if (level >= 50) Deeds.award(p, "blood_50");

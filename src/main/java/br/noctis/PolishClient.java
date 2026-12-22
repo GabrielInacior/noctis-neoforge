@@ -26,7 +26,7 @@ import org.lwjgl.glfw.GLFW;
  */
 @EventBusSubscriber(modid = "noctis", value = Dist.CLIENT)
 final class PolishClient {
-  static final KeyMapping ACCESSORIES = new KeyMapping("key.noctis.accessories", GLFW.GLFW_KEY_Y, NoctisClient.CATEGORY);
+  static final KeyMapping ACCESSORIES = new KeyMapping("key.noctis.accessories", GLFW.GLFW_KEY_UNKNOWN, NoctisClient.CATEGORY);
 
   @SubscribeEvent
   static void keys(RegisterKeyMappingsEvent e) {

@@ -91,6 +91,8 @@ final class ClansScreen extends Screen {
     scroll = 0;
   }
 
+  private int hoverWorld = -1;
+
   @Override
   public boolean isPauseScreen() {
     return false;
@@ -110,9 +112,9 @@ final class ClansScreen extends Screen {
     MUTED = skin.muted();
     FAINT = skin.faint();
     w = Math.min(width - 8, 620);
-    h = Math.min(height - 8, 340);
+    h = Math.min(height - 30, 340);
     x0 = (width - w) / 2;
-    y0 = (height - h) / 2;
+    y0 = (height - h) / 2 + 10;
     wide = w >= 430;
     rail = wide ? Math.min(132, w / 4) : 26;
     cx = x0 + rail + 14;
@@ -156,6 +158,7 @@ final class ClansScreen extends Screen {
     hits.clear();
     tip = null;
     UiKit.window(g, skin, x0, y0, w, h);
+    hoverWorld = UiKit.worldNav(g, font, pact, 2, mx, my, (width - UiKit.worldWidth(font)) / 2, y0 - 19);
     factions(g, mx, my);
     UiKit.pane(g, skin, cx - 6, cy - 7, cw + 12, y0 + h - 8 - (cy - 7));
     int f = pages.faction();
@@ -1068,6 +1071,10 @@ final class ClansScreen extends Screen {
 
   @Override
   public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
+    if (event.button() == 0 && hoverWorld >= 0 && hoverWorld != 2) {
+      UiKit.goWorld(hoverWorld);
+      return true;
+    }
     for (int i = hits.size() - 1; i >= 0; i--) {
       var hit = hits.get(i);
       if (inside(event.x(), event.y(), hit.x, hit.y, hit.w, hit.h)) {
@@ -1086,7 +1093,7 @@ final class ClansScreen extends Screen {
 
   @Override
   public boolean keyPressed(KeyEvent e) {
-    if (NemesisClient.CLANS.matches(e)) {
+    if (NemesisClient.CLANS.matches(e) || AtlasMod.MAP.matches(e)) {
       onClose();
       return true;
     }

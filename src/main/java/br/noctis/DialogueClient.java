@@ -18,7 +18,7 @@ import org.lwjgl.glfw.GLFW;
 final class DialogueClient {
   private DialogueClient() {}
 
-  static final KeyMapping JOURNAL = new KeyMapping("key.noctis.journal", GLFW.GLFW_KEY_N, NoctisClient.CATEGORY);
+  static final KeyMapping JOURNAL = new KeyMapping("key.noctis.journal", GLFW.GLFW_KEY_UNKNOWN, NoctisClient.CATEGORY);
   static Tracker tracker = Tracker.none();
 
   static void register(RegisterClientPayloadHandlersEvent e) {

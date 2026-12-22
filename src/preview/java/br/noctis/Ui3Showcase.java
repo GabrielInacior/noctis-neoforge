@@ -308,6 +308,29 @@ final class Ui3Showcase {
       shot(mc, 20, "story_title");
       after(2, () -> mc.gui.clearTitles());
     }
+    if (want("flow")) {
+      // the book in the hand, the key of the pact hub, its Guide tab, and the three world tabs
+      after(5, () -> GuideScreen.open(0));
+      shot(mc, 25, "flow_guide_item");
+      close(mc);
+      after(5, () -> NoctisClient.command(""));
+      shot(mc, 30, "flow_hub");
+      after(2, () -> GuideScreen.openFromHub());
+      shot(mc, 20, "flow_guide_hub");
+      close(mc);
+      open(mc, 8, MapScreen::new);
+      shot(mc, 50, "flow_map");
+      after(2, () -> UiKit.goWorld(1));
+      shot(mc, 30, "flow_journal");
+      after(2, () -> UiKit.goWorld(2));
+      shot(mc, 30, "flow_factions");
+      close(mc);
+      server(mc, 30, p -> cmd(p, "gamemode survival"));
+      open(mc, 30, () -> new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+      shot(mc, 15, "flow_inventory");
+      close(mc);
+      server(mc, 2, p -> cmd(p, "gamemode creative"));
+    }
     if (want("map")) {
       open(mc, 8, MapScreen::new);
       shot(mc, 70, "map");

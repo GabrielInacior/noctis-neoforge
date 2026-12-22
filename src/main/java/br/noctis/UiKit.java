@@ -314,15 +314,25 @@ final class UiKit {
     return i == 0 ? NoctisClient.BOOK : i == 1 ? NoctisClient.WEB : i == 2 ? NoctisClient.LIBRARY : i == 3 ? NoctisClient.GUIDE : NoctisClient.PATH;
   }
 
+  private static boolean offered(int i) {
+    var l = NoctisClient.current;
+    return Menus.allowed(i, l == null ? 0 : l.path(), l == null ? -1 : l.line());
+  }
+
+  private static String keyName(net.minecraft.client.KeyMapping key) {
+    return key.isUnbound() ? "" : key.getTranslatedKeyMessage().getString();
+  }
+
   /** Width of the shared navigation bar, for layouts that need to leave room for it. */
   static int navWidth(net.minecraft.client.gui.Font font) {
     int w = 0;
-    for (int i = 0; i < NAV.length; i++) w += tabWidth(font, i) + 2;
+    for (int i = 0; i < NAV.length; i++) if (offered(i)) w += tabWidth(font, i) + 2;
     return w - 2;
   }
 
   static int tabWidth(net.minecraft.client.gui.Font font, int i) {
-    return font.width(TC.s(NAV[i])) + keyWidth(font, navKey(i).getTranslatedKeyMessage().getString()) + 13;
+    String key = keyName(navKey(i));
+    return font.width(TC.s(NAV[i])) + (key.isEmpty() ? 10 : keyWidth(font, key) + 13);
   }
 
   /**
@@ -334,14 +344,15 @@ final class UiKit {
     int hot = -1;
     well(g, s, x - 2, y - 2, navWidth(font) + 4, 19);
     for (int i = 0; i < NAV.length; i++) {
+      if (!offered(i)) continue;
       int w = tabWidth(font, i);
       boolean over = inside(mx, my, x, y, w, 15);
       if (over) hot = i;
       if (i == current) card(g, s, x, y, w, 15, true, false);
       else if (over) card(g, s, x, y, w, 15, false, true);
       g.text(font, TC.s(NAV[i]), x + 5, y + 4, i == current || over ? s.bright() : s.muted(), false);
-      String key = navKey(i).getTranslatedKeyMessage().getString();
-      keycap(g, font, s, key, x + w - keyWidth(font, key) - 3, y + 2);
+      String key = keyName(navKey(i));
+      if (!key.isEmpty()) keycap(g, font, s, key, x + w - keyWidth(font, key) - 3, y + 2);
       x += w + 2;
     }
     return hot;
@@ -354,22 +365,60 @@ final class UiKit {
       mc.setScreen(null);
       NoctisClient.command("");
     } else if (target == 1) mc.setScreen(new WebScreen());
-    else if (target == 3) GuideScreen.open(null);
+    else if (target == 3) GuideScreen.openFromHub();
     else if (target == 4) mc.setScreen(new ProgressScreen(pact));
     else mc.setScreen(new ArtScreen(pact));
+  }
+
+  static final String[] WORLD = {T.n("Map"), T.n("Journal"), T.n("Factions")};
+
+  static int worldWidth(net.minecraft.client.gui.Font font) {
+    int w = 0;
+    for (var t : WORLD) w += font.width(TC.s(t)) + 12;
+    return w - 2;
+  }
+
+  /** The tabs of the world side (the map key opens it). Returns the entry under the mouse, or -1. */
+  static int worldNav(GuiGraphicsExtractor g, net.minecraft.client.gui.Font font, int pact, int current, int mx, int my, int x, int y) {
+    var s = Skin.of(pact);
+    int hot = -1;
+    well(g, s, x - 2, y - 2, worldWidth(font) + 4, 19);
+    for (int i = 0; i < WORLD.length; i++) {
+      int w = font.width(TC.s(WORLD[i])) + 10;
+      boolean over = inside(mx, my, x, y, w, 15);
+      if (over) hot = i;
+      if (i == current) card(g, s, x, y, w, 15, true, false);
+      else if (over) card(g, s, x, y, w, 15, false, true);
+      g.text(font, TC.s(WORLD[i]), x + 5, y + 4, i == current || over ? s.bright() : s.muted(), false);
+      x += w + 2;
+    }
+    return hot;
+  }
+
+  static void goWorld(int target) {
+    var mc = Minecraft.getInstance();
+    if (target == 0) mc.setScreen(new MapScreen());
+    else {
+      // the server sends the pages and the client opens them when no screen is in the way
+      mc.setScreen(null);
+      if (target == 1) DialogueClient.open();
+      else NemesisClient.open();
+    }
   }
 
   /** Switches screens when one of the three shortcut keys is pressed; true if handled. */
   static boolean navKey(net.minecraft.client.input.KeyEvent e, int current, int pact) {
     for (int i = 0; i < NAV.length; i++)
-      if (navKey(i).matches(e)) {
+      if (offered(i) && navKey(i).matches(e)) {
         if (i == current) Minecraft.getInstance().setScreen(null);
         else go(i, pact);
         return true;
       }
     if (NoctisClient.CYCLE.matches(e)) {
       // The cycle key moves through the four screens.
-      go((current + 1) % NAV.length, pact);
+      int next = (current + 1) % NAV.length;
+      while (!offered(next)) next = (next + 1) % NAV.length;
+      go(next, pact);
       return true;
     }
     return false;

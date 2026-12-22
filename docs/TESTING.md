@@ -1,4 +1,16 @@
-# Testing • Noctis 0.3 (alph## UI second pass (22/12/2026, branch wt/ui3)
+# Testing • Noctis 0.3 (alpha)
+
+## Keys and menu flow (22/12/2026, branch wt/ui3)
+
+- **Automated:** `PactTest.menus` (the gate for every screen, pact and bloodline).
+- **Observed, preview client** (`flow` step of the `ui3` showcase): book in hand, hub, Guide tab, map, journal, factions, inventory, mortal and vampire, pt_br at 854x480. `docs/gallery/ui5-flow.png`.
+- **Not observed (needs a person):**
+- [ ] With a fresh `options.txt`: only K, M, R, Z, V, G are bound under Noctis, none marked as a conflict.
+- [ ] Bind Web, Arts and Path as a mortal: the keys open the Pact Menu, not the screen.
+- [ ] Click Map, Journal and Factions from each of the three at GUI scales 1 to 4.
+- [ ] Esc from the compass options returns to the map.
+
+## UI second pass (22/12/2026, branch wt/ui3)
 
 - **Observed, preview client** (`-PnoctisShowcase=ui3`): vampire, werewolf, hunter and neutral characters in en_us at 1280x800; pt_br at 854x480 scale 2; en_us at GUI scale 1; story portraits, the confirmation box and a long title. Captures in `docs/gallery/ui4-*.png`.
 - **Automated:** `python tools/ui_kit.py --check`, `i18n_check.py pt_br`, `ptbr_lint.py`.
@@ -8,8 +20,6 @@
 - [ ] Night vision and the Web boons run without squares on screen; a potion you drink still shows its square.
 - [ ] Runeforge and Anvil: shift-click and hover every slot at the new width.
 - [ ] Click through the Path screen at GUI scale 3 and 4: glyph list and detail scroll separately.
-
-a)
 
 ## UI design system (22/12/2026, branch wt/ui3)
 

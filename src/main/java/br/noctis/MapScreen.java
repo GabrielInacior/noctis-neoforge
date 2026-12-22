@@ -930,9 +930,16 @@ final class MapScreen extends Screen {
     boolean cogOver = mx >= 8 && mx < 28 && my >= 5 && my < 25;
     MapUi.button(g, 8, 5, 20, 20, cogOver, false);
     MapUi.glyphIn(g, MapUi.G_COG, 8, 5, 20, 20, cogOver ? INK : MUTED);
-    hits.add(new Hit(8, 5, 20, 20, this::options, null, TC.s("Options of the compass and the map (P)")));
+    hits.add(new Hit(8, 5, 20, 20, this::options, null, TC.s("Options of the compass and the map")));
+    int wx = 34, wy = height - 21;
+    UiKit.worldNav(g, font, NoctisClient.current == null ? 0 : NoctisClient.current.path(), 0, mx, my, wx, wy);
+    for (int i = 0, tx = wx; i < UiKit.WORLD.length; i++) {
+      int bw = font.width(TC.s(UiKit.WORLD[i])) + 10, target = i;
+      if (i > 0) hits.add(new Hit(tx, wy, bw, 15, () -> UiKit.goWorld(target), null, TC.s(UiKit.WORLD[i])));
+      tx += bw + 2;
+    }
     // ---- the rail of buttons on the left
-    String[] tips = {TC.s("Quests (Q)"), TC.s("Filters (G)"), TC.s("Waypoints (W)"), TC.s("Legend (L)")};
+    String[] tips = {TC.s("Quests"), TC.s("Filters"), TC.s("Waypoints"), TC.s("Legend")};
     int[] glyphs = {MapUi.G_SCROLL, MapUi.G_FILTER, MapUi.G_FLAG, MapUi.G_BOOK};
     int[] arts = {Atlas.A_QUESTS, Atlas.A_FILTER, Atlas.A_FLAG, Atlas.A_LEGEND};
     for (int i = 0; i < 4; i++) {
@@ -951,15 +958,15 @@ final class MapScreen extends Screen {
       hits.add(new Hit(8, y, 20, 20, () -> panel(p), null, tips[i]));
     }
     int ty = railY(4) + 6;
-    tool(g, mx, my, 8, ty, MapUi.G_LOCATE, false, TC.s("Centre on you (R)"), this::locate);
-    tool(g, mx, my, 8, ty + 23, flat ? MapUi.G_FLAT : MapUi.G_CUBE, flat, flat ? TC.s("Flat map: switch to the relief (F)") : TC.s("Relief: switch to the flat map (F)"), () -> flat(!flat));
-    tool(g, mx, my, 8, ty + 46, MapUi.G_ROSE, cam.pitch > 85 && !flat, TC.s("Top view (T)"), () -> {
+    tool(g, mx, my, 8, ty, MapUi.G_LOCATE, false, TC.s("Centre on you"), this::locate);
+    tool(g, mx, my, 8, ty + 23, flat ? MapUi.G_FLAT : MapUi.G_CUBE, flat, flat ? TC.s("Flat map: switch to the relief") : TC.s("Relief: switch to the flat map"), () -> flat(!flat));
+    tool(g, mx, my, 8, ty + 46, MapUi.G_ROSE, cam.pitch > 85 && !flat, TC.s("Top view"), () -> {
       if (flat) return;
       cam.pitch = cam.pitch > 80 ? 52 : 90;
       vPitch = 0;
       cam.touch();
     });
-    tool(g, mx, my, 8, ty + 69, MapUi.G_PIN, false, TC.s("Waypoint at your position (B)"), () -> AtlasClient.ask(AtlasNet.MarkAct.here("", 0, 0)));
+    tool(g, mx, my, 8, ty + 69, MapUi.G_PIN, false, TC.s("Waypoint at your position"), () -> AtlasClient.ask(AtlasNet.MarkAct.here("", 0, 0)));
     // ---- the side panel
     if (panelTab >= 0) panel(g, mx, my);
     // ---- the place under the mouse
@@ -1025,16 +1032,18 @@ final class MapScreen extends Screen {
     }
     String world = T.tr(Atlas.DIM_NAME[dim]).getString();
     int w = font.width(s);
-    int left = panelTab >= 0 ? px + pw + 8 : 34;
+    // the world tabs hold the bottom left corner
+    int left = Math.max(panelTab >= 0 ? px + pw + 8 : 34, 42 + UiKit.worldWidth(font));
     g.text(font, s, left, y, MUTED, true);
     g.text(font, world, left + w + (w > 0 ? 10 : 0), y, GOLD, true);
   }
 
   /** The keys, on a dim strip above the readout: the longest of three texts that fits beside the controls; the last, "H: all the keys", always fits (the full list is the help overlay). */
   private void hintLine(GuiGraphicsExtractor g) {
-    int left = panelTab >= 0 ? px + pw + 8 : 34;
+    // the world tabs hold the bottom left corner
+    int left = Math.max(panelTab >= 0 ? px + pw + 8 : 34, 42 + UiKit.worldWidth(font));
     int room = width - 136 - left;
-    String[] all = {TC.s("Drag: turn   Right-drag: move   Wheel: zoom   Click: waypoint   Right-click: menu   B: waypoint here   T: top   F: flat   H: all keys"), TC.s("Drag: turn   Wheel: zoom   Click: waypoint   H: all keys"), TC.s("H: all keys")};
+    String[] all = {TC.s("Drag: turn   Right-drag: move   Wheel: zoom   Click: waypoint   Right-click: menu   F1: all keys"), TC.s("Drag: turn   Wheel: zoom   Click: waypoint   F1: all keys"), TC.s("F1: all keys")};
     String hint = all[all.length - 1];
     for (var h : all)
       if (font.width(h) <= room) {
@@ -1044,19 +1053,18 @@ final class MapScreen extends Screen {
     int w = Math.min(font.width(hint), Math.max(40, room));
     g.fill(left - 3, height - 25, left + w + 3, height - 14, 0x80100a14);
     UiKit.shrunk(g, font, hint, left, height - 23, w, MUTED);
-    hits.add(new Hit(left - 3, height - 25, w + 6, 11, () -> help = true, null, TC.s("Show all the keys (H)")));
+    hits.add(new Hit(left - 3, height - 25, w + 6, 11, () -> help = true, null, TC.s("Show all the keys (F1)")));
   }
 
   /** The list of every shortcut, one line each (wrapped when drawn). */
   private static String[] keyList() {
     return new String[] {
-      TC.s("Drag: turn and tilt the map"), TC.s("Right-drag or arrows: move the map"), TC.s("Wheel, + and -: zoom"), TC.s("Click the map: new waypoint"), TC.s("Right-click: menu"), TC.s("B: waypoint where you stand"),
-      TC.s("T: top view, F: flat map"), TC.s("R: centre on you, A and D: turn"), TC.s("1 to 5: choose the world"), TC.s("/: search, Esc: clear it"), TC.s("Q, G, W, L: the panels, Tab: hide the panel"), TC.s("P: options of the compass and the map"),
-      TC.s("H or F1: all the keys, Shift+H: show or hide the hints bar")
+      TC.s("Drag: turn and tilt the map"), TC.s("Right-drag or arrows: move the map"), TC.s("Wheel, + and -: zoom"), TC.s("Click the map: new waypoint"), TC.s("Right-click: menu"),
+      TC.s("A and D: turn"), TC.s("1 to 5: choose the world"), TC.s("/: search, Esc: clear it"), TC.s("Tab: show or hide the panel"), TC.s("F1: all the keys")
     };
   }
 
-  /** The overlay with every key: a glass panel over the map, closed by H, F1, Esc or a click. Scrolls with the wheel when the window is too small. */
+  /** The overlay with every key: a glass panel over the map, closed by F1, Esc or a click. Scrolls with the wheel when the window is too small. */
   private void helpOverlay(GuiGraphicsExtractor g) {
     g.fill(0, 0, width, height, 0x90000000);
     int w = Math.min(width - 24, 340);
@@ -1349,7 +1357,7 @@ final class MapScreen extends Screen {
     if (inView(y, 10, top, bottom)) g.text(font, TC.s("%s of %s waypoints", list.size(), Marks.CAP), x, y, DIM, false);
     y += 13;
     if (list.isEmpty()) {
-      for (var r : font.split(Component.literal(TC.s("Click the map to place a waypoint, or press B to mark where you stand.")), w)) {
+      for (var r : font.split(Component.literal(TC.s("Click the map to place a waypoint, or use the pin button to mark where you stand.")), w)) {
         if (inView(y, 10, top, bottom)) g.text(font, r, x, y, DIM, false);
         y += 10;
       }
@@ -1437,8 +1445,8 @@ final class MapScreen extends Screen {
     g.text(font, TC.s("Buttons"), x, y, 0xffb89878, false);
     y += 12;
     Object[][] tools = {
-      {MapUi.G_SCROLL, TC.s("Quests (Q)")}, {MapUi.G_FILTER, TC.s("Filters (G)")}, {MapUi.G_FLAG, TC.s("Waypoints (W)")}, {MapUi.G_BOOK, TC.s("Legend (L)")},
-      {MapUi.G_LOCATE, TC.s("Centre on you (R)")}, {MapUi.G_CUBE, TC.s("Relief or flat map (F)")}, {MapUi.G_ROSE, TC.s("Top view (T)")}, {MapUi.G_PIN, TC.s("Waypoint at your position (B)")}
+      {MapUi.G_SCROLL, TC.s("Quests")}, {MapUi.G_FILTER, TC.s("Filters")}, {MapUi.G_FLAG, TC.s("Waypoints")}, {MapUi.G_BOOK, TC.s("Legend")},
+      {MapUi.G_LOCATE, TC.s("Centre on you")}, {MapUi.G_CUBE, TC.s("Relief or flat map")}, {MapUi.G_ROSE, TC.s("Top view")}, {MapUi.G_PIN, TC.s("Waypoint at your position")}
     };
     for (var t : tools) {
       var lines = font.split(Component.literal((String) t[1]), w - 22);
@@ -1855,7 +1863,7 @@ final class MapScreen extends Screen {
       return search.keyPressed(e);
     }
     if (help) {
-      if (k == 256 || k == 72 || k == 290 || AtlasMod.MAP.matches(e)) help = false;
+      if (k == 256 || k == 290 || AtlasMod.MAP.matches(e)) help = false;
       return true;
     }
     if (k == 256 || AtlasMod.MAP.matches(e)) {
@@ -1873,26 +1881,7 @@ final class MapScreen extends Screen {
     }
     float step = cam.dist * 0.04f;
     switch (k) {
-      case 84 -> { // T
-        if (!flat) {
-          cam.pitch = cam.pitch > 80 ? 52 : 90;
-          cam.touch();
-        }
-      }
-      case 70 -> flat(!flat); // F
-      case 82 -> locate(); // R
-      case 72 -> { // H: the help overlay, with Shift the hint line
-        if (e.hasShiftDown()) {
-          hints = !hints;
-          AtlasConfig.hints(hints);
-        } else help = true;
-      }
       case 290 -> help = true; // F1
-      case 80 -> options(); // P
-      case 81 -> panel(P_QUESTS); // Q
-      case 71 -> panel(P_FILTERS); // G
-      case 87 -> panel(P_MARKS); // W
-      case 76 -> panel(P_LEGEND); // L
       case 258 -> panelTab = panelTab >= 0 ? -1 : P_QUESTS; // Tab
       case 47 -> focus(search); // /
       case 265 -> cam.pan(0, step * 6);

@@ -280,7 +280,7 @@ final class ArtScreen extends Screen {
       }
       if (yy > bottom - 8) {} // a long description and three modifiers fill the panel: no room for the hint
       else {
-        String hint = show != focus ? TC.s("Click to select") : !open ? TC.s("Learn it in the Blood Web (J)") : a.kind() == Arts.Kind.FORM ? TC.s("Press 1 - 5 or click the form slot") : TC.s("Press 1 - 5 to equip");
+        String hint = show != focus ? TC.s("Click to select") : !open ? TC.s("Learn it in the Blood Web") : a.kind() == Arts.Kind.FORM ? TC.s("Press %s - %s or click the form slot", NoctisClient.PICK[0].getTranslatedKeyMessage().getString(), NoctisClient.PICK[4].getTranslatedKeyMessage().getString()) : TC.s("Press %s - %s to equip", NoctisClient.PICK[0].getTranslatedKeyMessage().getString(), NoctisClient.PICK[4].getTranslatedKeyMessage().getString());
         int ink = show == focus && !open ? Skin.BAD : skin.muted();
         // translations are longer than the English: wrap upwards from the foot of the panel while there is room, shrink otherwise
         var rows = UiKit.split(font, hint, pw - 18);

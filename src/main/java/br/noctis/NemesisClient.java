@@ -33,7 +33,7 @@ import org.lwjgl.glfw.GLFW;
 final class NemesisClient {
   private NemesisClient() {}
 
-  static final KeyMapping CLANS = new KeyMapping("key.noctis.clans", GLFW.GLFW_KEY_I, NoctisClient.CATEGORY);
+  static final KeyMapping CLANS = new KeyMapping("key.noctis.clans", GLFW.GLFW_KEY_UNKNOWN, NoctisClient.CATEGORY);
 
   static Plate plate = Plate.none();
 

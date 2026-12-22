@@ -1,5 +1,16 @@
 # Changelog
 
+## Fewer keys, one gate for menus (22/12/2026, branch wt/ui3)
+
+Status: implemented, gate covered by the GameTest, captured in the preview client; **not used by a person in play**.
+
+- **Six default keys** (K pact hub, M world hub, R cast, Z wheel, V form, G scroll). The rest are unbound but bindable. Existing `options.txt` files keep their old bindings until reset in Controls.
+- **Removed** the Web's S, B, N and the map's Q, G, W, L, P, T, R, F, H shortcuts (each has a button; F1 still lists the keys). Shift+H is gone; the hints bar is a map option.
+- **Pact Menu** tabs are its own pages only; Web, Arts, Guide and Path are in the bar. **Map, Journal and Factions** share a tab strip.
+- **Gating** (`Menus.allowed`): locked screens are not drawn, cycled to, hotkeyed or offered in the inventory, which gains an Accessories button.
+- **Guide from the book in hand** has no menu bar.
+- Messages, JEI and guide text print the bound key instead of a letter.
+
 ## Interface, second pass: nothing cut, the HUD in the kit, portraits (22/12/2026, branch wt/ui3)
 
 Status: implemented and captured in the preview client; **not used by a person in play**.

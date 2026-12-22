@@ -18,9 +18,9 @@
   {
    "t": "ul",
    "items": [
-    "`R` casts the selected art. `G` turns on scroll mode, where the mouse wheel picks the art.",
-    "`Z` opens the quick wheel; keypad `1` to `5` cast a slot directly. All keys can be rebound.",
-    "`V` uses the form slot. The commands `/noctis cast1` to `/noctis cast5` and `/noctis form` do the same."
+    "`key:wheel` casts the selected art. `key:scroll` turns on scroll mode, where the mouse wheel picks the art.",
+    "`key:radial` opens the quick wheel; a direct key for each slot can be bound in Controls. All keys can be rebound.",
+    "`key:form` uses the form slot. The commands `/noctis cast1` to `/noctis cast5` and `/noctis form` do the same."
    ]
   },
   {

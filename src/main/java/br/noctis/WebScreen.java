@@ -323,7 +323,7 @@ final class WebScreen extends Screen {
     g.fill(0, height - 17, width, height, skin.body());
     g.fill(0, height - 18, width, height - 17, skin.outline());
     UiKit.rule(g, skin, 0, height - 17, width);
-    String hint = TC.s("Drag  •  Scroll zoom  •  F fit  •  R centre  •  S filter  •  B build  •  N next up");
+    String hint = TC.s("Drag  •  Scroll zoom  •  %s fit  •  %s centre", NoctisClient.WEB_FIT.getTranslatedKeyMessage().getString(), NoctisClient.WEB_RECENTER.getTranslatedKeyMessage().getString());
     g.centeredText(
         font,
         Component.literal(hint),
@@ -956,18 +956,6 @@ final class WebScreen extends Screen {
       panX = panY = 0;
       zoom = 1;
       clampPan();
-      return true;
-    }
-    if (e.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_S) {
-      cycleFilter(1);
-      return true;
-    }
-    if (e.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_B) {
-      summary = !summary;
-      return true;
-    }
-    if (e.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_N) {
-      press(2);
       return true;
     }
     if (UiKit.navKey(e, 1, pact())) return true;

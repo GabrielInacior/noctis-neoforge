@@ -169,11 +169,13 @@ final class JournalScreen extends Screen {
     }
   }
 
+  private int hoverWorld = -1;
+
   private void layout() {
     w = Math.min(width - 12, 470);
-    h = Math.min(height - 12, 290);
+    h = Math.min(height - 34, 290);
     x0 = (width - w) / 2;
-    y0 = (height - h) / 2;
+    y0 = (height - h) / 2 + 10;
     bodyY = y0 + 48;
     bodyH = h - 48 - 14;
     listW = text() ? 0 : Math.clamp(w * 35 / 100, 104, 160);
@@ -298,6 +300,7 @@ final class JournalScreen extends Screen {
   public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
     var skin = Skin.of(pact);
     UiKit.window(g, skin, x0, y0, w, h);
+    hoverWorld = UiKit.worldNav(g, font, pact, 1, mx, my, (width - UiKit.worldWidth(font)) / 2, y0 - 19);
     g.text(font, TC.s("Journal"), x0 + 14, y0 + 12, skin.bright(), false);
     int top = tabY() + UiKit.TAB_H - 2;
     UiKit.pane(g, skin, x0 + 8, top, w - 16, y0 + h - 8 - top);
@@ -435,6 +438,10 @@ final class JournalScreen extends Screen {
   @Override
   public boolean mouseClicked(MouseButtonEvent event, boolean twice) {
     if (event.button() != 0) return true;
+    if (!asking && hoverWorld >= 0 && hoverWorld != 1) {
+      UiKit.goWorld(hoverWorld);
+      return true;
+    }
     double mx = event.x(), my = event.y();
     var e = text() ? null : current();
     if (asking && e != null) {
@@ -487,6 +494,10 @@ final class JournalScreen extends Screen {
   @Override
   public boolean keyPressed(KeyEvent e) {
     int k = e.key();
+    if (!asking && AtlasMod.MAP.matches(e)) {
+      onClose();
+      return true;
+    }
     if (asking) {
       if (k == 256) asking = false;
       return true;

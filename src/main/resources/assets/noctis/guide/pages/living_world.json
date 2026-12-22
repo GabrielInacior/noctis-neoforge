@@ -11,7 +11,7 @@
   {
    "t": "ul",
    "items": [
-    "The **World** tab of the Clans screen (default key `I`) shows the ground around you, who holds it, where it is fought over, the caravans and war hosts on the road, treaties, wars, sieges and the chronicle of the realm.",
+    "The **World** tab of the Clans screen (Factions tab of the map, `key:map`) shows the ground around you, who holds it, where it is fought over, the caravans and war hosts on the road, treaties, wars, sieges and the chronicle of the realm.",
     "Walking into land held by a faction tells you whose it is, and whether they watch you, hunt you, or are at war.",
     "Merchants ask more when their faction lacks food or blood, or is at war; and less when it has plenty.",
     "People tell what they have heard: the further a tale has come, the less sure they sound, and a lie sounds as sure as news from first hand."

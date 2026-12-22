@@ -2,7 +2,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "A Nemesis is not only a list of traits. It has a **temper** that changes how it fights, **bonds** with other Nemeses and with whole clans, and a **life** that its file tells in order. All of it is in its file in the Clans screen (key `I`), and you learn it by meeting, fighting and sparing, the same way you learn traits."
+   "text": "A Nemesis is not only a list of traits. It has a **temper** that changes how it fights, **bonds** with other Nemeses and with whole clans, and a **life** that its file tells in order. All of it is in its file in the Clans screen (Factions tab of the map), and you learn it by meeting, fighting and sparing, the same way you learn traits."
   },
   {
    "t": "h",

@@ -30,10 +30,10 @@ public class NoctisClient {
       CAST = new KeyMapping("key.noctis.wheel", GLFW.GLFW_KEY_R, CATEGORY),
       SCROLL = new KeyMapping("key.noctis.scroll", GLFW.GLFW_KEY_G, CATEGORY),
       WHEEL = new KeyMapping("key.noctis.radial", GLFW.GLFW_KEY_Z, CATEGORY),
-      WEB = new KeyMapping("key.noctis.web", GLFW.GLFW_KEY_J, CATEGORY),
-      LIBRARY = new KeyMapping("key.noctis.arts", GLFW.GLFW_KEY_COMMA, CATEGORY),
-      GUIDE = new KeyMapping("key.noctis.guide", GLFW.GLFW_KEY_H, CATEGORY),
-      PATH = new KeyMapping("key.noctis.path", GLFW.GLFW_KEY_U, CATEGORY);
+      WEB = new KeyMapping("key.noctis.web", GLFW.GLFW_KEY_UNKNOWN, CATEGORY),
+      LIBRARY = new KeyMapping("key.noctis.arts", GLFW.GLFW_KEY_UNKNOWN, CATEGORY),
+      GUIDE = new KeyMapping("key.noctis.guide", GLFW.GLFW_KEY_UNKNOWN, CATEGORY),
+      PATH = new KeyMapping("key.noctis.path", GLFW.GLFW_KEY_UNKNOWN, CATEGORY);
   // Keys that only work inside the mod's menus. They sit in the GUI conflict context, so they never
   // clash with movement or hotbar keys, and every one of them can be rebound in Controls.
   static final net.neoforged.neoforge.client.settings.IKeyConflictContext MENU = net.neoforged.neoforge.client.settings.KeyConflictContext.GUI;

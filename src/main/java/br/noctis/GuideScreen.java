@@ -47,6 +47,22 @@ final class GuideScreen extends Screen {
   final List<String> treeTarget = new ArrayList<>();
   final Ctx ctx = new Ctx();
 
+  /** True only when the reader came from the pact menu's tabs; the book in hand carries no way to other menus. */
+  private boolean hub;
+
+  /** The bar shows when a search box of a usable width still fits beside it. */
+  private boolean navFits() {
+    return width >= UiKit.navWidth(font) + 100;
+  }
+
+  static void openFromHub() {
+    open(null);
+    if (Minecraft.getInstance().screen instanceof GuideScreen g) {
+      g.hub = true;
+      g.rebuildWidgets();
+    }
+  }
+
   GuideScreen(int pact, String page) {
     super(T.tr("Noctis Guide"));
     this.pact = pact;
@@ -103,7 +119,7 @@ final class GuideScreen extends Screen {
     textX = cx + 12 + Math.max(0, (cw - 24 - 6 - textW) / 2);
     String old = search == null ? "" : search.getValue();
     int sx = left + 8 + (width >= 560 ? font.width(TC.s("Noctis Guide")) + 22 : 0);
-    int navW = width >= 430 ? UiKit.navWidth(font) + 8 : 0;
+    int navW = hub && navFits() ? UiKit.navWidth(font) + 8 : 0;
     int sw = Math.clamp(right - navW - 10 - sx, 80, 220);
     search = new EditBox(font, sx + 4, top + 9, sw - 8, 10, Component.literal(TC.s("Search the Guide")));
     search.setBordered(false);
@@ -410,7 +426,7 @@ final class GuideScreen extends Screen {
     drawBook(g);
     if (width >= 560) g.text(font, Component.literal(TC.s("Noctis Guide")).withStyle(Style.EMPTY.withBold(true).withColor(GOLD)), left + 10, top + 8, 0xffffffff, false);
     UiKit.searchBox(g, Skin.of(pact), searchX - 1, top + 5, searchW + 2, 16, search.isFocused());
-    if (width >= 430) {
+    if (hub && navFits()) {
       int nx = right - UiKit.navWidth(font) - 6;
       hoverNav = UiKit.nav(g, font, pact, 3, mx, my, nx, top + 4);
     } else hoverNav = -1;
@@ -705,7 +721,7 @@ final class GuideScreen extends Screen {
       setFocused(search);
       return true;
     }
-    if (UiKit.navKey(e, 3, pact)) return true;
+    if (hub && UiKit.navKey(e, 3, pact)) return true;
     int k = e.key();
     int viewH = viewBottom - viewTop;
     if (k == 266) scroll = Math.max(0, scroll - viewH + 20);

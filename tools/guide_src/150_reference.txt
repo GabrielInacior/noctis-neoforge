@@ -54,7 +54,7 @@ K| Eclipsed ¦ Eclipsado | A monster empowered by the Blood Moon. ¦ Um monstro 
 title: Questions and Answers ¦ Perguntas e respostas
 summary: The things players ask most, with the page that explains each. ¦ O que os jogadores mais perguntam, com a página que explica cada coisa.
 # Getting started ¦ Primeiros passos
-K| How do I open this Guide? ¦ Como abro este Guia? | Press `H`, use /noctis guide, or use any Codex or the Noctis Atlas in your hand. ¦ Aperte `H`, use /noctis guide, ou use qualquer Códice ou o Atlas de Noctis na mão.
+K| How do I open this Guide? ¦ Como abro este Guia? | Use any Codex or the Noctis Atlas in your hand, the Guide tab of the Pact Menu, or /noctis guide. ¦ Use qualquer Códice ou o Atlas de Noctis na mão, a aba Guia do Menu do Pacto, ou /noctis guide.
 K| What do I do first? ¦ O que faço primeiro? | Follow the checklist in [[progress_overview|Progress]]; it shows the next step. ¦ Siga a lista em [[progress_overview|Progresso]]; ela mostra o próximo passo.
 K| I have no pact. ¦ Não tenho pacto. | Craft a relic and use it: see [[first_relic|your first relic]]. ¦ Crie uma relíquia e use-a: veja [[first_relic|sua primeira relíquia]].
 # The Web and arts ¦ A Teia e as artes

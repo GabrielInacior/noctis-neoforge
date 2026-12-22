@@ -178,7 +178,7 @@ final class Arts {
         return;
       }
       if (!unlocked(p, a)) {
-        say(p, T.tr("§7Learn %s in the Blood Web (J) first.", a.title()));
+        say(p, T.tr("§7Learn %s in the Blood Web first (Pact Menu, %s).", a.title(), net.minecraft.network.chat.Component.keybind("key.noctis.book")));
         return;
       }
       for (int i = 0; i < 5; i++) if (slot(p, i) == art) data(p).remove("loadout" + i);

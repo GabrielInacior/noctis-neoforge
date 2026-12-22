@@ -4,9 +4,9 @@ summary: Five wheel slots, one form slot and the rules every cast follows. ¦ Ci
 img: art_library | The Art Library (Arts tab) with its five wheel slots. ¦ A Biblioteca de Artes (aba Artes) com seus cinco espaços de roda.
 An art is a power with an energy cost, a cooldown and a Blood Level. Your pact teaches twelve shared arts and your bloodline twelve more, opening as your Blood Level rises. You learn an art by taking its node in the [[web_overview|Blood Web]], then equip it in the [[art_library|Art Library]]. ¦ Uma arte é um poder com custo de energia, recarga e Nível de Sangue. Seu pacto ensina doze artes compartilhadas e sua linhagem outras doze, que se abrem conforme seu Nível de Sangue sobe. Você aprende uma arte ao tomar o nó dela na [[web_overview|Teia de Sangue]] e depois equipá-la na [[art_library|Biblioteca de Artes]].
 # How to cast ¦ Como lançar
-- `R` casts the selected art. `G` turns on scroll mode, where the mouse wheel picks the art. ¦ `R` lança a arte selecionada. `G` liga o modo de rolagem, em que a roda do mouse escolhe a arte.
-- `Z` opens the quick wheel; keypad `1` to `5` cast a slot directly. All keys can be rebound. ¦ `Z` abre a roda rápida; o teclado numérico `1` a `5` lança um espaço diretamente. Todas as teclas podem ser remapeadas.
-- `V` uses the form slot. The commands `/noctis cast1` to `/noctis cast5` and `/noctis form` do the same. ¦ `V` usa o espaço de forma. Os comandos `/noctis cast1` a `/noctis cast5` e `/noctis form` fazem o mesmo.
+- `key:wheel` casts the selected art. `key:scroll` turns on scroll mode, where the mouse wheel picks the art. ¦ `key:wheel` lança a arte selecionada. `key:scroll` liga o modo de rolagem, em que a roda do mouse escolhe a arte.
+- `key:radial` opens the quick wheel; a direct key for each slot can be bound in Controls. All keys can be rebound. ¦ `key:radial` abre a roda rápida; uma tecla direta para cada espaço pode ser definida em Controles. Todas as teclas podem ser remapeadas.
+- `key:form` uses the form slot. The commands `/noctis cast1` to `/noctis cast5` and `/noctis form` do the same. ¦ `key:form` usa o espaço de forma. Os comandos `/noctis cast1` a `/noctis cast5` e `/noctis form` fazem o mesmo.
 # Rules ¦ Regras
 - The server checks the cost and the cooldown; a cast that fails tells you why. ¦ O servidor confere o custo e a recarga; um lançamento que falha diz o motivo.
 - No target is needed: an art or power always casts, and with nothing to hit it still does its work where you point ([[spell_craft|Spells Anywhere]]). ¦ Nenhum alvo é necessário: uma arte ou poder sempre é lançado e, sem nada para atingir, ainda faz seu trabalho onde você mira ([[spell_craft|Feitiços em Qualquer Lugar]]).
@@ -40,13 +40,13 @@ Big spells shake the screen and kick the field of view for players near them. Tu
 @page art_library | cat=arts | icon=grimorio | see=art_casting,forms_overview
 title: The Art Library ¦ A Biblioteca de Artes
 summary: Equip arts to the wheel, bind a form and choose the modifiers of bloodline arts. ¦ Equipe artes na roda, equipe uma forma e escolha os modificadores das artes de linhagem.
-Open the Arts tab of the Pact Menu (`K`), or press `,`. The library lists the arts you have learned. ¦ Abra a aba Artes do Menu do Pacto (`K`) ou aperte `,`. A biblioteca lista as artes que você aprendeu.
+Open the Pact Menu (`key:book`) and choose the Arts tab. The library lists the arts you have learned. ¦ Abra o Menu do Pacto (`key:book`) e escolha a aba Artes. A biblioteca lista as artes que você aprendeu.
 - Click an art to read it, then click a wheel slot or press `1` to `5` to equip it. The same art cannot sit in two slots. ¦ Clique em uma arte para lê-la, depois clique em um espaço da roda ou aperte `1` a `5` para equipá-la. A mesma arte não pode ocupar dois espaços.
 - Right-click a slot to restore its innate art. ¦ Clique com o botão direito em um espaço para restaurar sua arte inata.
-- Forms go in the sixth, the form slot, which the form key (`V`) casts. ¦ Formas vão no sexto espaço, o de forma, que a tecla de forma (`V`) lança.
+- Forms go in the sixth, the form slot, which the form key (`key:form`) casts. ¦ Formas vão no sexto espaço, o de forma, que a tecla de forma (`key:form`) lança.
 - Every bloodline art offers three modifiers; pick one in the library and change it freely. The modifiers are Potency, Expanse, Echo, Swift, Frugal, Leech, Linger, Hemorrhage, Frostbite, Searing, Venom and Shatter. ¦ Toda arte de linhagem oferece três modificadores; escolha um na biblioteca e troque quando quiser. Os modificadores são Potência, Extensão, Eco, Veloz, Frugal, Sanguessuga, Persistência, Hemorragia, Geladura, Abrasador, Veneno e Estilhaçar.
 - The library shows the mastery level of each art and what that level gives. ¦ A biblioteca mostra o nível de maestria de cada arte e o que esse nível concede.
-!tip Arts you have not learned show a red "Blood Web" tag. Take their node in the Web (`J`) to learn them. ¦ Artes que você ainda não aprendeu mostram uma etiqueta vermelha "Teia de Sangue". Tome o nó delas na Teia (`J`) para aprendê-las.
+!tip Arts you have not learned show a red "Blood Web" tag. Take their node in the Web to learn them. ¦ Artes que você ainda não aprendeu mostram uma etiqueta vermelha "Teia de Sangue". Tome o nó delas na Teia para aprendê-las.
 
 @page foreign_arts | cat=arts | icon=art_scroll | see=art_library,art_casting,oaths
 title: Arts of Another Bloodline ¦ Artes de outra linhagem
@@ -56,7 +56,7 @@ A bloodline does not keep every secret. The scholars of a house sell **Art Scrol
 - Swear an [[oaths|oath]] first. Blood with no school cannot hold a foreign art. ¦ Faça primeiro um [[oaths|juramento]]. Sangue sem escola não retém uma arte alheia.
 - Earn standing with the house, then find a scholar of that house and ask to see its wares. Scrolls you may buy are at the top. ¦ Ganhe prestígio com a casa, encontre um erudito dela e peça para ver as mercadorias. Os pergaminhos que você pode comprar ficam no alto.
 - If nothing is for sale yet, the scholar tells you what is missing: standing, Blood Level or a more senior teacher. ¦ Se ainda não houver nada à venda, o erudito diz o que falta: prestígio, Nível de Sangue ou um mestre mais graduado.
-- Right-click the scroll to read it. The art appears under Foreign arts in the [[art_library|Art Library]] (`,`), ready to bind. ¦ Clique com o botão direito no pergaminho para lê-lo. A arte aparece em Artes de fora na [[art_library|Biblioteca de Artes]] (`,`), pronta para equipar.
+- Right-click the scroll to read it. The art appears under Foreign arts in the [[art_library|Art Library]] , ready to bind. ¦ Clique com o botão direito no pergaminho para lê-lo. A arte aparece em Artes de fora na [[art_library|Biblioteca de Artes]] , pronta para equipar.
 # What a lesson asks for ¦ O que uma lição pede
 The rank of an art comes from the Blood Level at which its own bloodline learns it. You also need a Blood Level ten above that level. ¦ O grau de uma arte vem do Nível de Sangue em que a própria linhagem a aprende. Você também precisa de um Nível de Sangue dez acima desse.
 T| Rank ¦ Grau | Its own level ¦ Nível de origem | Standing ¦ Prestígio | Price ¦ Preço
@@ -89,11 +89,11 @@ arts: 3 common
 title: Forms ¦ Formas
 summary: Transform into a bat, a wolf, a warden or the full monster of your bloodline. ¦ Transforme-se em um morcego, um lobo, um guardião ou no monstro completo da sua linhagem.
 img: forms | Forms of the three pacts, grown by stage. ¦ Formas dos três pactos, crescidas por estágio.
-Every pact has an **innate form** that grows with your stage (Nightwing, Direwolf and Warden Plate), and bloodlines teach more: the ancient, primal and supreme forms. Learn a form in the Web, bind it in the Art Library and cast it with `V`. A form takes the form slot, so your five wheel slots stay free. ¦ Cada pacto tem uma **forma inata** que cresce com seu estágio (Asa Noturna, Lobo Atroz e Armadura do Guardião), e as linhagens ensinam outras: as formas ancestral, primordial e suprema. Aprenda uma forma na Teia, equipe-a na Biblioteca de Artes e lance-a com `V`. Uma forma ocupa o espaço de forma, então seus cinco espaços da roda ficam livres.
+Every pact has an **innate form** that grows with your stage (Nightwing, Direwolf and Warden Plate), and bloodlines teach more: the ancient, primal and supreme forms. Learn a form in the Web, bind it in the Art Library and cast it with `key:form`. A form takes the form slot, so your five wheel slots stay free. ¦ Cada pacto tem uma **forma inata** que cresce com seu estágio (Asa Noturna, Lobo Atroz e Armadura do Guardião), e as linhagens ensinam outras: as formas ancestral, primordial e suprema. Aprenda uma forma na Teia, equipe-a na Biblioteca de Artes e lance-a com `key:form`. Uma forma ocupa o espaço de forma, então seus cinco espaços da roda ficam livres.
 - The innate form costs 30 energy, lasts 12 seconds and recovers in 35 seconds. Talents can lower the cost to 20, extend it to 20 seconds or heal you when you transform. ¦ A forma inata custa 30 de energia, dura 12 segundos e recarrega em 35 segundos. Talentos podem reduzir o custo para 20, estender para 20 segundos ou curar você ao se transformar.
 - Stage II adds resistance while transformed; Stage III heals 1 HP every two seconds. ¦ O Estágio II adiciona resistência enquanto transformado; o Estágio III cura 1 de vida a cada dois segundos.
 - The form grows with the stage: a small bat or wolf in Stage I, larger in Stage II and the full monster in Stage III. ¦ A forma cresce com o estágio: um morcego ou lobo pequeno no Estágio I, maior no Estágio II e o monstro completo no Estágio III.
-- Casting again, or pressing `V` while transformed, ends the form. ¦ Lançar de novo, ou apertar `V` transformado, encerra a forma.
+- Casting again, or pressing `key:form` while transformed, ends the form. ¦ Lançar de novo, ou apertar `key:form` transformado, encerra a forma.
 - The HUD shows a counter while a form is on. [[mastery|Mastery]] lengthens it by half a level at a time until it never ends. ¦ O HUD mostra um contador enquanto uma forma está ativa. A [[mastery|maestria]] a prolonga em metade a cada nível até que nunca termine.
 !warn Transform in open spaces. Hunters and many guards strike a shapeshifter on sight, and the Veil counts it as a [[veil_exposure|breach]]. ¦ Transforme-se em espaços abertos. Caçadores e muitos guardas atacam um metamorfo ao avistá-lo, e o Véu conta isso como uma [[veil_exposure|quebra de sigilo]].
 # Forms by use ¦ Formas por uso

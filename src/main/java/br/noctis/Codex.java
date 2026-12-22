@@ -149,10 +149,10 @@ final class Codex {
             T.n("Arts and the Web"),
             "grimorio",
             List.of(
-                e(T.n("The Art Library"), "grimorio", T.n("Open the Arts tab of the Pact Menu (K). Your pact teaches twelve shared arts and your bloodline twelve more, opening as your Blood Level rises. Click an art, then one of the five wheel slots. Right-click a slot to restore its innate art.")),
+                e(T.n("The Art Library"), "grimorio", T.n("Open Arts from the Pact Menu. Your pact teaches twelve shared arts and your bloodline twelve more, opening as your Blood Level rises. Click an art, then one of the five wheel slots. Right-click a slot to restore its innate art.")),
                 e(T.n("Modifiers"), "blank_rune", T.n("Every bloodline art offers three modifiers: Potency, Expanse, Echo, Swift, Frugal, Leech, Linger, Hemorrhage, Frostbite, Searing, Venom or Shatter. Choose one in the library; change it freely.")),
                 e(T.n("Points and Levels"), "blood_vial", T.n("Every kill earns Blood XP, and your Blood Level rises up to 100. Tougher creatures teach more. Each level gives two points for the Blood Web, and every fifth level gives one more.")),
-                e(T.n("The Blood Web"), "primordial_core", T.n("Press J. Take nodes that touch what you already own. Six spokes: Vitality, Might, Precision, Arcana, Guard and Shadow, each ending in a keystone that changes how you fight.")))),
+                e(T.n("The Blood Web"), "primordial_core", T.n("Open the Blood Web from the Pact Menu. Take nodes that touch what you already own. Six spokes: Vitality, Might, Precision, Arcana, Guard and Shadow, each ending in a keystone that changes how you fight.")))),
         new Chapter(
             T.n("Sacred Architecture"),
             "vesper_chalice",
@@ -180,7 +180,7 @@ final class Codex {
                 e(T.n("Runes and Sockets"), "rune_vitae", T.n("Gear has one to three sockets by tier. Set a rune at the Runeforge. Each rune is Cracked (half strength), Plain, Flawless (one and a half) or Radiant (double). Clan runes only fit gear of their bloodline.")),
                 e(T.n("Merging Runes"), "blank_rune", T.n("Three runes of one kind and one quality become one of the next. Cracked to Plain is free. Plain to Flawless and Flawless to Radiant cost an Ichor. Taking a rune back out also costs an Ichor.")),
                 e(T.n("The Sanguine Anvil"), "sanguine_anvil", T.n("Pays Blood Vials and Ichor to write enchantments of blood, wild and hunt onto gear. Level I needs Blood Level 8, II needs 18, III 28, IV 40 and V 50. Your own pact's school is stronger."), "minecraft:anvil", "noctis:bloodstone", "noctis:ichor", "noctis:sanguine_anvil"),
-                e(T.n("Accessories"), "sanguine_signet", T.n("Use one to attune it, or sneak and use (or press Y) to open the Accessories screen. Nine slots: two amulets, two rings, two charms, a belt, a cloak pin and a relic. Four matching pieces of a set add a bonus.")),
+                e(T.n("Accessories"), "sanguine_signet", T.n("Use one to attune it, or sneak and use (or the inventory button) to open the Accessories screen. Nine slots: two amulets, two rings, two charms, a belt, a cloak pin and a relic. Four matching pieces of a set add a bonus.")),
                 e(T.n("Afflictions"), "antivenom_vial", T.n("Silver Poison, Garlic Burn, Blood Fever, Moon Madness and Bleeding strike when you are careless. Antivenom cures Silver Poison and Bleeding, Rosewater cures Garlic Burn, and a Feverfew Tincture cures Blood Fever and Moon Madness.")))),
         new Chapter(
             T.n("The Veil"),
