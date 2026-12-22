@@ -14,15 +14,7 @@ from collections import Counter
 import hall_lib as L
 from hall_lib import World, Room, h, pick, noise
 import hall_core
-import hall_vamp
-import hall_wolf
-import hall_hunt
-
-DOMAINS = {'vesper': hall_vamp.vesper, 'strigoi': hall_vamp.strigoi, 'lilin': hall_vamp.lilin, 'draugr': hall_vamp.draugr,
-           'frost': hall_wolf.frost, 'moonhowl': hall_wolf.moonhowl, 'bloodmaw': hall_wolf.bloodmaw, 'thornhide': hall_wolf.thornhide,
-           'bjorn': hall_wolf.bjorn,
-           'dawn': hall_hunt.dawn, 'gunwarden': hall_hunt.gunwarden, 'arcanum': hall_hunt.arcanum, 'nightblade': hall_hunt.nightblade}
-
+from hall_rooms import DOMAINS
 
 def build():
     w = World()
@@ -32,16 +24,17 @@ def build():
         own = World()
         d = hall_core.Domain(line, hall_core.room(own, line))
         fn(d)
-        shape(own, d)
         up = hall_core.HEIGHT[line]
         for (x, y, z), state in own.b.items():
+            if state == 'minecraft:air' and (x, y + up, z) not in w.b:
+                continue
             w.b[(x, y + up, z)] = state
-        skirt(w, own, up)
-        hall_core.threshold(w, line, hall_core.room(w, line))
         plan['domains'][line] = raised(d.plan(), up)
         for l in d.lecterns:
             l['pos'][1] += up
         plan['lecterns'] += d.lecterns
+    hall_core.den_door(w)
+    hall_core.doors(w)
     hall_core.seal(w)
     for comp in L.floating(w):                       # sprigs of leaves left in the air where a corner was cut
         if all('leaves' in w.b[p] for p in comp):
@@ -52,50 +45,6 @@ def build():
             w.set(x, y - 1, z, 'deepslate')
     L.connect(w)
     return w, plan
-
-
-def shape(own, d):
-    """Cuts the corners off a domain: the side wall's own column is carried across each cut, so the new wall is of the same stuff."""
-    r, depth = d.r, d.depth
-    back, front = hall_core.CUTS[d.line]
-    columns = {}
-    for (x, y, z), state in own.b.items():
-        dx, dz = x - r.ox, z - r.oz
-        u, v = dx * r.f[0] + dz * r.f[1], dx * r.r[0] + dz * r.r[1]
-        columns.setdefault((u, v), []).append((x, y, z, state))
-    keep = {d.r.pos(*d.altar_at)[0::2].__str__()}
-    moves = []
-    for (u, v), cells in columns.items():
-        a = abs(v)
-        over = max(u + a - (depth + 15 - back), (a - u) - (15 - front) if front else -99)
-        if abs(v) > 15 or u > depth + 2:
-            moves.append(((u, v), None))
-        elif over > 0 and str(list(r.xz(u, v))) not in keep:
-            ref = (max(front + 1, min(u, depth - back - 1)), 15 if v > 0 else -15)
-            moves.append(((u, v), ref if over <= 2 else None))
-    source = {k: list(c) for k, c in columns.items()}
-    for (u, v), ref in moves:
-        for x, y, z, _ in source[(u, v)]:
-            del own.b[(x, y, z)]
-        if ref:
-            x, z = r.xz(u, v)
-            floor = [c for c in source[(u, v)] if c[1] <= 0]
-            for _, y, _, state in floor:
-                own.b[(x, y, z)] = state
-            for _, y, _, state in source.get(ref, []):
-                if y > 0:
-                    own.b[(x, y, z)] = state
-
-
-def skirt(w, own, up):
-    """A raised domain stands on a plinth: its rim is carried down to the level of the galleries."""
-    cols = {(x, z) for (x, y, z) in own.b if y <= 0}
-    for x, z in cols:
-        rim = any(n not in cols for n in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)))
-        if up > 0 and (rim or (x % 6 == 0 and z % 6 == 0)):
-            for y in range(0, up):
-                if not w.has(x, y, z):
-                    w.set(x, y, z, 'deepslate_bricks' if y % 3 else 'polished_blackstone_bricks')
 
 
 def raised(p, up):

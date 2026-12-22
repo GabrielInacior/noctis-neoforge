@@ -1,5 +1,13 @@
 # Changelog
 
+## Hall of Oaths, third round: compact and direct (22/12/2026, branch wt/hall)
+
+[docs/HALL.md](docs/HALL.md). Owner feedback: too big and long. Status: implemented, captured in the preview client; **no person has walked it**.
+
+- Galleries and wings removed. One rotunda with thirteen doors: six on the floor, six on a balcony, one den under the arrival.
+- Rooms are fifteen by fifteen with the set piece behind the altar. The longest walk from the centre fell from 149 to 34 blocks; about 43,000 blocks instead of 190,000.
+- The organ moved to the back of the arrival. The wing generators are replaced by `tools/hall_rooms.py`.
+
 ## Fewer keys, one gate for menus (22/12/2026, branch wt/ui3)
 
 Status: implemented, gate covered by the GameTest, captured in the preview client; **not used by a person in play**.
