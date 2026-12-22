@@ -348,11 +348,23 @@ public final class PactTest {
     test.assertTrue(Noctis.formScale(2, Bloodline.BJORN, 3) > Noctis.formScale(2, Bloodline.BLOODMAW, 3), "The great bear is bigger than any wolf");
   }
 
+  /** The menu gate (docs/UI.md, menu flow): a mortal or a player with no bloodline reaches no locked screen by any way in. */
+  private static void menus() {
+    for (int screen = 0; screen < 4; screen++)
+      for (int path = 0; path < 4; path++)
+        for (int line = -1; line < 2; line++) {
+          boolean want = screen == Menus.PACT || path > 0 && line >= 0;
+          if (Menus.allowed(screen, path, line) != want) throw new IllegalStateException("menu gate: screen " + screen + " path " + path + " line " + line);
+        }
+    if (Menus.allowed(Menus.WEB, 0, -1) || Menus.allowed(Menus.PATH, 1, -1) || !Menus.allowed(Menus.PACT, 0, -1)) throw new IllegalStateException("menu gate");
+  }
+
   static void run(GameTestHelper test) {
     if (System.getProperty("noctis.perf") != null) { // the cost harness runs alone (PerfTest)
       test.succeed();
       return;
     }
+    menus();
     if (System.getProperty("noctis.simonly") != null) {
       BrainSimTest.run(test);
       test.succeed();
@@ -513,6 +525,7 @@ public final class PactTest {
     bloodlines(test);
     PolishTest.run(test, p);
     ProgressionTest.run(test, p);
+    RoadTest.run(test, p);
     DepthTest.run(test, p);
     WebAuditDump.run();
     WebTest.run(test);
@@ -543,6 +556,7 @@ public final class PactTest {
     NemesisDepthTest.run(test, p);
     QuestTest.run(test, p);
     DialogueTest.run(test, p);
+    HuntTest.run(test);
     StoryTest.run(test, p);
     BacklogTest.run(test);
     ElderTest.run(test);
@@ -1084,6 +1098,9 @@ public final class PactTest {
     p.setItemInHand(
         InteractionHand.OFF_HAND,
         new net.minecraft.world.item.ItemStack(Foundry.item("cinder_heart")));
+    put(p, "wins", 0);
+    test.assertTrue(!Gehena.route(p) && get(p, "gateStage") == 1, "The key waits for a Sovereign of the Limiar");
+    put(p, "wins", 1);
     test.assertTrue(Gehena.route(p) && get(p, "gateStage") == 2, "Attune Nether");
     p.teleportTo(end, .5, 80, .5, java.util.Set.of(), 0, 0, true);
     p.setItemInHand(

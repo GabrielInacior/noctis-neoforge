@@ -165,8 +165,10 @@ public class Noctis {
     Assaults.init();
     Nemesis.init();
     QuestFamilies.init();
+    Hunt.init();
     SceneTalk.init();
     Guidance.init();
+    Road.init();
     Prologue.init();
     Trials.init();
     NemesisBody.init();
@@ -323,7 +325,7 @@ public class Noctis {
                     int node = -1;
                     for (var t : Web.TALENT_OF.entrySet()) if (t.getValue() == s) node = t.getKey();
                     if (get(p, "path") == 0 || skill(p, s) || !Web.take(p, node))
-                      say(p, T.tr("§cTake it in the Blood Web (J): it needs points, Blood Level and a path."));
+                      say(p, T.tr("§cTake it in the Blood Web (Pact Menu, %s): it needs points, Blood Level and a path.", net.minecraft.network.chat.Component.keybind("key.noctis.book")));
                     menu(p);
                     return 1;
                   }));

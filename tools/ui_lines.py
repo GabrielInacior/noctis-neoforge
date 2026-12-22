@@ -2883,15 +2883,6 @@ def main():
         sheet.save(GUI / f'sigils_{key}.png')
     if review:
         review_sigils(review)
-    seals = {}
-    for p in (1, 2, 3):
-        seals[f'web/seal_{p}'] = (seal_sheet(p, 34), (102, 34))
-        seals[f'web/talent_{p}'] = (seal_sheet(p, 20), (60, 20))
-    seals['web/seal_lines'] = (seal_lines(34), (102, 34 * len(KEYS)))
-    seals['web/talent_lines'] = (seal_lines(20), (60, 20 * len(KEYS)))
-    for name, (im, size) in seals.items():
-        assert im.size == size, (name, im.size)
-        im.save(GUI / (name + '.png'))
     if review:
         review_seals(review)
     gallery(ROOT / 'docs/gallery/ui-lines-0.3.png')

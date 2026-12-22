@@ -609,9 +609,22 @@
      "title": "The Road: Stages and Blood Levels",
      "summary": "Six stages, from the first night to the Hollow Seraph, and the Blood Level that opens each step.",
      "see": [
+      "road_of_realms",
       "blood_level",
       "journey",
       "gear_ladder"
+     ]
+    },
+    {
+     "id": "road_of_realms",
+     "icon": "pilgrim_key",
+     "title": "The Road of Realms",
+     "summary": "The one chain through the Nether, the Limiar, the End and Gehena: what each realm asks, what only it gives and why to go back.",
+     "see": [
+      "progress_overview",
+      "crimson_gate",
+      "sovereigns",
+      "limiar_world"
      ]
     },
     {
@@ -2779,7 +2792,7 @@
  "milestones": {
   "atlas": {
    "label": "Open the Noctis Atlas",
-   "hint": "You start with one. Right-click it or press H."
+   "hint": "You start with one. Right-click it to read the Guide."
   },
   "pact": {
    "label": "Bind a pact",
@@ -2799,7 +2812,7 @@
   },
   "form": {
    "label": "Transform for the first time",
-   "hint": "Press V with 30 energy."
+   "hint": "Use the Transform key with 30 energy."
   },
   "signature": {
    "label": "Use your bloodline signature art",
@@ -2883,7 +2896,7 @@
   },
   "keystone": {
    "label": "Learn a keystone in the Blood Web",
-   "hint": "Reach the outer ring of a spoke in the Web (J)."
+   "hint": "Reach the outer ring of a spoke in the Web."
   }
  }
 }

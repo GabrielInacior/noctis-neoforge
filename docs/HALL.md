@@ -1,89 +1,108 @@
 # The Hall of Oaths
 
-The house of the Compact ([LORE](LORE.md) section 4): where a bound player chooses a bloodline. One cathedral in the `noctis:hall`
-dimension replaces the three small halls of 0.3 (one Greek cross or star per pact). No save compatibility is kept.
+Where a member of a pact chooses a bloodline. One building, shared by everyone, in the `noctis:hall` dimension. It is compact on
+purpose: every oath is a door of one room, and the way to it takes a few seconds.
 
-## Concept
+## Plan
 
-**A cathedral whose chapels are whole countries.** You arrive at the foot of a processional nave and see, straight ahead, the
-broken Corona: a golden ring hung under a thirteen-coloured dome, over the seal that is the door of the Vault. Everything else
-is read from that point: the Blood keeps the western wing, the Moon the northern, the hunters the eastern. Each oath has a domain
-of its own, about 29 x 30 blocks, with its own ground, walls, roof or sky, weather, sound, people and welcome. No domain is another
-one recoloured: the test for a domain is that a player can name the faction from a screenshot with the altar cropped out.
+You arrive on a short terrace three steps above the floor of a rotunda thirty-one blocks across. The Corona, broken, hangs over
+the island of the seal with a drop of blood-glass in its eye, and every door is in front of you. Behind you stands the organ.
 
-```
-                       [ Bjornheim mead hall ]
-                [ Bloodmaw ] |       | [ Thornhide ]
-                [ Frostfang ]| wolf  | [ Moonhowl  ]
-   [Lilin][Vesper]           |       |            [Dawn][Arcanum]
-   ===== vampire wing ====[ ROTUNDA OF THE CORONA ]==== hunter wing =====
-   [Draugr][Strigoi]             |                [Gunwarden][Nightblade]
-                          [ processional nave ]
-                          [   you arrive      ]
-```
-
-| Part | What is there |
+| Level (from the rotunda floor) | Doors |
 |---|---|
-| Nave | pointed vault, two arcades with side aisles, chandeliers of the pacts, the rose window behind the door of arrival, four lecterns with the Compact's account of itself, the return stone |
-| Rotunda | radius 24, thirteen-ray floor, drum with four great arches, the oaths' banners over each wing arch, thirteen thrones of the Elders, the broken Corona (the sockets of the Tesserae hang under it), ribbed dome in the thirteen glasses with a lantern on top |
-| Wings | a gallery per pact (red-carpeted black court, open timber walk, white chapter house) with a doorway to each domain; the vampire and hunter galleries end in a great rose window, the wolf gallery in the doors of Bjornheim |
+| +8, the balcony | Lilin and Draugr (west), Frostfang and Moonhowl (north), Gunwardens and Nightblades (east) |
+| 0, the floor | Vesper and Strigoi (west), Bjornheim and Thornhide (north), Dawn and Arcanum (east) |
+| -7, under the arrival | Bloodmaw, by the red stair in the floor |
+
+- A flight of eight steps rises on each of the three sides, between its two doors, with that pact's colour at its foot.
+- Every door has its oath's colour in the arch, its crest and its banners.
+- West is mostly the vampires, north the werewolves, east the hunters. Bloodmaw is the exception, in the den below.
+- Each domain is a room fifteen by fifteen: the altar ten blocks in, the manifestation behind it and the set piece against the back
+  wall, so the whole identity is seen from the doorway. Upper rooms may be open to the sky.
+
+## Walking distances
+
+Shortest walk in blocks to the altar, measured on the generator's walkable cells (diagonals allowed).
+
+| Oath | From arrival before | From arrival now | From the centre before | From the centre now |
+|---|---|---|---|---|
+| Vesper | 125 | 29 | 96 | 28 |
+| Strigoi | 121 | 43 | 94 | 29 |
+| Lilin | 155 | 46 | 126 | 31 |
+| Draugr | 155 | 47 | 128 | 32 |
+| Frostfang | 140 | 52 | 96 | 33 |
+| Moonhowl | 134 | 54 | 90 | 34 |
+| Bloodmaw | 176 | 38 | 132 | 24 |
+| Thornhide | 171 | 48 | 127 | 30 |
+| Bjornheim | 193 | 48 | 149 | 30 |
+| Dawn | 125 | 43 | 96 | 29 |
+| Gunwardens | 121 | 47 | 94 | 32 |
+| Arcanum | 156 | 29 | 127 | 28 |
+| Nightblades | 154 | 46 | 127 | 31 |
+
+The arrival is 19 blocks from the centre (45 before). The building is about 43,000 blocks (190,000 before), in 22 templates.
 
 ## The domains
 
-| Domain | Ground | Architecture | Water, fire, growth, weather | Lived in | Set piece | Who is there | Answer to approach / oath |
-|---|---|---|---|---|---|---|---|
-| House Vesper | black and white marble | gothic ballroom: coffered gilt ceiling, galleries on pillars, red lancets, great rose | blood fountains, crimson motes, fires | two laid tables, harpsichord, gramophone, clocks, mirrors, coffin, gallery library and piano | rose window over a marble dais between the fountains | a noble at table, a scholar, a portrait-watcher, a bat | candles and fires flare, a bell / a storm of red and petals |
-| Strigoi Brood | grave earth and bone | no straight lines: a cavern with bone ribs and burial niches | black water with a bone causeway, drips, roots, spore light | coffins pushed anywhere, bone fires, ossuary litter | the altar inside the jaws of a giant skull | bats on the wing, two ghouls | wings take off, soul breath / green-blue pyre |
-| Lilin Coven | a ritual circle | a round witch tower: two ring galleries of books, violet windows, crooked pointed roof | a ring of blood with two bridges, witch smoke, drops orbiting an amethyst ring | cauldrons, stills, alchemist shelves, mirrors, herbs overhead | the hanging amethyst ring | a mist weaver, a still-keeper, two moths | glyphs rush inward / violet breath and dust |
-| Draugr Host | cracked tiles split by embers | a squat barrel vault on fat round piers | soul fires, ash | ranks of standing coffins, weapon racks, banners, chains | a ziggurat before a greatsword twenty blocks tall | four thralls and two archers who turn their heads together | the muster turns, iron clanks / horn and soul fire |
-| Frostfang | snow and lake ice | open sky, ice cliffs, an A-frame lodge | icicles, frozen falls, snowfall, spruces | hearth, pallets, stew, pelt and drying racks, hide tents, totem, wolf statues | two fangs of blue ice closing over the altar | the smith, three frost wolves | gust and crackling ice / blizzard |
-| Moonhowl | meadow and moss | no roof: a low wall, standing stones | mirror pool, pale oaks, fireflies, flowers | a fire ring, bedrolls, drums | a moon gate with the whole moon set in it | four spirit wolves pacing the circle, a teller | moonlight and a bell / a pillar of light and howls |
-| Bloodmaw | red sand | mesa walls in strata, a sunken pit ringed with stakes | lava seeps, ash, embers | gallows beams with hooks, drums, hide awnings, butcher tables, trophies | an open jaw of bone fourteen high | two ravager wolves in the pit, a brute, a watcher | roar and drums / the maw burns |
-| Thornhide | moss, roots, mud | living: leaning trunks carry a canopy vault pierced by sky | a brook with a root bridge, glow berries, falling spores | cauldron, herb bench, mandrake bed, log seat, hive | the Heart Tree, hollow and lit, with the altar in its roots | a thorn stag, a briar hound, a herbalist | heartbeat and spores / blossom storm |
-| Bjornheim | boards | a long mead hall: log walls, king posts, a steep timber roof | a long fire trench, smoke | two long boards with benches, barrels, shields, antler lamps | the prow of the first ship behind the dais | three holders and a bear | horn / horn, flames and cheering sparks |
-| Dawn Order | white stone with gold rays | a basilica: quartz colonnade, aisles, clerestory, pointed vault with gold ribs | shafts of first light | pews, fonts, kneelers, training dummies, armour, candle racks, reliquaries | a wall-high sunburst | two at prayer, one at drill, a scholar | bell and light / a pillar of dawn |
-| Gunwardens | packed earth | open sky: palisade, catwalks with ladders, a two-storey watchtower | camp smoke, dust | gunsmith bench, anvil, forge, powder, racks, firing range, wildflowers on the sill | the tower with its cannons and the lantern over the altar | a lookout, the smith, a marksman, a sentry on the wall | a shot down range / both cannons fire |
-| Arcanum | a star chart inlaid in copper | an octagon of books under a painted dome | orbiting light | telescope, globes, map table, scroll racks, desks, chained lectern | the orrery: a sun, two brass rings and five planets | a scholar, two homunculi, a librarian upstairs | the rings quicken / a burst of stars |
-| Nightblades | wet cobbles | a crooked alley: leaning houses with lit windows and steep gables | rain, puddles, smoke | a card table, wine, crates, a cage, a throwing board, lantern lines strung across | the stopped clock tower | a card player, two shades on the roofs, a double, a fence | smoke and a toll / black burst |
+| Oath | What you see from its door |
+|---|---|
+| Vesper | Checkered marble, two laid tables, a chandelier, the rose of the House |
+| Strigoi | A cave, black water and a bone causeway, a black maw with fangs and two eyes |
+| Lilin | Shelved walls, a blood pool, a ring of amethyst and a great red drop |
+| Draugr | Open barrow, ember channels, standing coffins, the Host's sword in a lit niche |
+| Frostfang | Ice cliffs, a low lodge, a frozen pond, the fangs of winter |
+| Moonhowl | Meadow, standing stones, a mirror pool, a crescent taller than the walls |
+| Bloodmaw | A red den, a pit of bones, a jaw of fangs |
+| Thornhide | A leaf roof, a brook, the hollow Heart Tree |
+| Bjornheim | A timber mead hall with a long fire and boards |
+| Dawn | A white chapel with pews and a golden sunburst |
+| Gunwardens | A palisaded yard, a watchtower over the altar, targets and a forge |
+| Arcanum | Bookshelves and a great gold ring standing behind the altar |
+| Nightblades | A rainy alley under a clock tower |
 
-The gallery doors stand out as porches in the colour of their oath, with a floor seal across the walk, so a door is known from
-far off. The dimension has a neutral moonlight (the colours of the old hall were pink) and green grass and leaves.
+Residents, particles, sounds, the welcome at the altar and the oath reaction come from `plan.json` as before. The welcome only
+answers on the same floor, because upper altars stand over lower ones.
 
-Each domain also has a lectern just inside its door with a short book in the faction's voice (the secrets of the Elders are not
-given away).
+## The great organ
+
+At the back of the arrival, on a loft under a rose window: two tall towers, two lesser ones and the flats between. It is seen on
+turning round at the arrival and from the rotunda through the south arch. The pipes are two scenery blocks, `hall_organ_pipe` and
+`hall_organ_mouth` (`tools/hall_organ.py`). It makes no sound of its own. `plan.json` carries its position as `organ`.
+
+![The organ](gallery/hall2-organ.png)
+
+## Music
+
+The Hall has an organ in sound (`tools/music_organ.py`, `HallMusic`): the great piece in the rotunda and the arrival, a theme per
+pact in its rooms, a hushed version during an Elder's conversation, a chord on arrival and a swell at the oath. `Hall.musicAt`
+decides by position (heights from the hall floor):
+
+| Piece | Where |
+|---|---|
+| wolf | north rooms (`-z > 16`), and the den (`y < -1` and `z > 16`) |
+| vampire | west rooms (`x < -16`) |
+| hunter | east rooms (`x > 16`) |
+| the great piece | everywhere else |
+
+The piece already playing holds on two blocks closer in, so a doorway does not flap.
 
 ## How it is built
 
-- `python tools/hall_build.py` is the whole Hall: `tools/hall_core.py` (layout, rotunda, nave, wings, rock), `hall_vamp.py`,
-  `hall_wolf.py`, `hall_hunt.py` (the domains), `hall_lib.py` (rooms with local axes, checks, NBT export). It is deterministic and
-  writes `data/noctis/structure/hall/*.nbt` (one template per 32 x 32 column) and `data/noctis/hall/plan.json`.
-- The generator fails if an altar, a lectern or the return stone cannot be walked to from the door by the strict walk rule, if a
-  fluid has air under it, if any solid group of blocks floats, or if a resident's rig does not exist. `prop_lint.py hall/` and
-  `support_lint.py hall/` cover the support rules.
-- `HallBuilder` places the 114 templates (one per 16 x 16 column, about 213,000 blocks) from server start, as many per tick as
-  fit in 15 ms; a lodestone under the crossing marks the Hall as built. A visitor who arrives earlier has the rest placed at
-  once. Measured in the preview client and the GameTest server: 3 to 4 s of placing in all, worst single tick 150 to 230 ms
-  (once per world; a single template that generates its chunk can exceed the budget).
-- `HallLife` reads the plan: residents (`HallDweller`, the mod's own rigs) and manifestations exist only while a player is near a
-  domain and are never saved; particles and sounds are sent only to players near; the first approach to an altar plays the welcome;
-  `Hall.choose` plays the oath's answer.
-- The furnishings are a stage: in the Hall only altars, the return stone, lecterns and doors answer a right click.
-
-To change a domain, edit its function and run the generator, then look: `gradlew runClient -PnoctisPreview -PnoctisShowcase=hall`
-(`-PnoctisIds=vesper,frost` limits it; `core` and `cut` are the shared views).
+- `python tools/hall_build.py` is the whole Hall: `tools/hall_core.py` (rotunda, doors, stairs, balcony, den stair, roof, arrival,
+  organ, towers, rock) and `tools/hall_rooms.py` (the thirteen rooms). It checks that every altar, lectern and the return stone are
+  reachable on foot and that nothing floats, then writes the templates and `data/noctis/hall/plan.json`.
+- The Java side reads only those files (`HallPlan`, `HallBuilder`, `HallLife`); `HallTest` checks the built hall.
 
 ## Captures
 
-Preview client, 1280 x 800, round three of the review.
+![The rotunda and the arrival](gallery/hall2-core.png)
 
-![The shared halls](gallery/hall2-core.png)
+![Cutaway, both levels](gallery/hall2-cutaway.png)
 
-![Cutaway with the roofs off](gallery/hall2-cutaway.png)
+![Vampire rooms](gallery/hall2-vampire.png)
 
-![Vampire domains](gallery/hall2-vampire.png)
+![Werewolf rooms, one](gallery/hall2-wolf-a.png)
 
-![Frostfang, Moonhowl, Bjornheim](gallery/hall2-wolf-a.png)
+![Werewolf rooms, two](gallery/hall2-wolf-b.png)
 
-![Bloodmaw, Thornhide](gallery/hall2-wolf-b.png)
-
-![Hunter domains](gallery/hall2-hunter.png)
+![Hunter rooms](gallery/hall2-hunter.png)

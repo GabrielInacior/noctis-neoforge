@@ -165,6 +165,7 @@ final class Gehena {
         }
         put(p, "gateStage", 1);
         say(p, T.tr("§6I • In the Nether, slay Vharn and use the key with his Cinder Heart in your offhand."));
+        if (get(p, "wins") == 0) say(p, T.tr("§7The heart alone will not wake it: first fell a Sovereign of the Limiar."));
         return true;
       }
       if (chapter == 1 || chapter == 2) {
@@ -176,6 +177,10 @@ final class Gehena {
               nether
                   ? T.tr("§7Nether • Carry Vharn's Cinder Heart in your offhand. The Rite of Cinders calls him.")
                   : T.tr("§7The End • Carry Nyx's Void Eye in your offhand. The Rite of the Void calls her."));
+          return false;
+        }
+        if (chapter == 1 && get(p, "wins") == 0) {
+          say(p, T.tr("§7The key stays cold over the heart. No Sovereign of the Limiar has fallen to you: cross the Mirror, call one at the dais, and come back."));
           return false;
         }
         consume(p, p.getOffhandItem());

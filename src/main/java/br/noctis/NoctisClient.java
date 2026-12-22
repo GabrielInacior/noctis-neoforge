@@ -30,10 +30,9 @@ public class NoctisClient {
       CAST = new KeyMapping("key.noctis.wheel", GLFW.GLFW_KEY_R, CATEGORY),
       SCROLL = new KeyMapping("key.noctis.scroll", GLFW.GLFW_KEY_G, CATEGORY),
       WHEEL = new KeyMapping("key.noctis.radial", GLFW.GLFW_KEY_Z, CATEGORY),
-      WEB = new KeyMapping("key.noctis.web", GLFW.GLFW_KEY_J, CATEGORY),
-      LIBRARY = new KeyMapping("key.noctis.arts", GLFW.GLFW_KEY_COMMA, CATEGORY),
-      GUIDE = new KeyMapping("key.noctis.guide", GLFW.GLFW_KEY_H, CATEGORY),
-      PATH = new KeyMapping("key.noctis.path", GLFW.GLFW_KEY_U, CATEGORY);
+      WEB = new KeyMapping("key.noctis.web", GLFW.GLFW_KEY_UNKNOWN, CATEGORY),
+      LIBRARY = new KeyMapping("key.noctis.arts", GLFW.GLFW_KEY_UNKNOWN, CATEGORY),
+      PATH = new KeyMapping("key.noctis.path", GLFW.GLFW_KEY_UNKNOWN, CATEGORY);
   // Keys that only work inside the mod's menus. They sit in the GUI conflict context, so they never
   // clash with movement or hotbar keys, and every one of them can be rebound in Controls.
   static final net.neoforged.neoforge.client.settings.IKeyConflictContext MENU = net.neoforged.neoforge.client.settings.KeyConflictContext.GUI;
@@ -114,6 +113,7 @@ public class NoctisClient {
     NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) -> {PlaceNet.clear(); ProgressNet.state = null;});
     NeoForge.EVENT_BUS.addListener(QuickCast::scroll);
     SkyClient.init();
+    TitleScene.init(bus);
     SoundLoops.init();
     NeoForge.EVENT_BUS.addListener(this::fog);
     NeoForge.EVENT_BUS.addListener(SpellShake::camera);
@@ -122,6 +122,10 @@ public class NoctisClient {
     bus.addListener(FarglassClient::hud);
     NeoForge.EVENT_BUS.addListener(this::tick);
     NeoForge.EVENT_BUS.addListener(Vitals::food);
+    NeoForge.EVENT_BUS.addListener(QuietHud::health);
+    NeoForge.EVENT_BUS.addListener(QuietHud::fitTitle);
+    NeoForge.EVENT_BUS.addListener(QuietHud::fitTitleDone);
+    bus.addListener(QuietHud::effects);
     NeoForge.EVENT_BUS.addListener(PactModel::render);
   }
 
@@ -160,7 +164,6 @@ public class NoctisClient {
     e.register(WHEEL);
     e.register(WEB);
     e.register(LIBRARY);
-    e.register(GUIDE);
     e.register(PATH);
     e.register(DialogueClient.JOURNAL);
     e.register(NemesisClient.CLANS);
@@ -292,7 +295,6 @@ public class NoctisClient {
       else if (FORM.consumeClick()) command("form");
       else if (WEB.consumeClick()) {if(current==null || current.line()<0) command(""); else mc.setScreen(new WebScreen());}
       else if (LIBRARY.consumeClick()) {if(current==null || current.line()<0) command(""); else mc.setScreen(new ArtScreen(current.path()));}
-      else if (GUIDE.consumeClick()) GuideScreen.open(null);
       else if (PATH.consumeClick()) {if(current==null || current.line()<0) command(""); else mc.setScreen(new ProgressScreen(current.path()));}
       else if (DialogueClient.JOURNAL.consumeClick()) DialogueClient.open();
     }

@@ -254,7 +254,10 @@ final class Guide {
       } else if (s.charAt(i) == '`' && s.indexOf('`', i + 1) > 0) {
         flush(out, plain, strong ? Style.EMPTY.withColor(bold) : Style.EMPTY.withColor(base));
         int end = s.indexOf('`', i + 1);
-        out.append(Component.literal("[" + s.substring(i + 1, end) + "]").withStyle(Style.EMPTY.withColor(code)));
+        String cap = s.substring(i + 1, end);
+        // `key:name` is the key bound to key.noctis.name right now, so the book never names a letter that was moved
+        Component shown = cap.startsWith("key:") ? Component.keybind("key.noctis." + cap.substring(4)) : Component.literal(cap);
+        out.append(Component.literal("[").append(shown).append("]").withStyle(Style.EMPTY.withColor(code)));
         i = end + 1;
       } else plain.append(s.charAt(i++));
     }

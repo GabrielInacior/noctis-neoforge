@@ -1,5 +1,69 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Targeted quests and open searches (22/12/2026, branch wt/hunts)
+
+- **Implemented and passing, GameTest** (`HuntTest`, inside `pactos`): every quest template is driven to completion; an open cull summons and marks nothing and counts any kill; a nest raises nothing at acceptance, waits for night, rises once on arrival, keeps progress, gathers again and is cleared on abandon; every creature a cull may name spawns in some biome; a lost relic returns.
+- **Not observed:** nothing was seen in a client. Sites in real terrain (cliffs, forests, Gehena, the Limiar) were not inspected.
+- [ ] Take a nest: walk to the mark, see the smoke, check nothing pops into view; repeat looking straight at the camp from a hill.
+- [ ] A nest in the Overworld by day says they stir after dark; wait and see them.
+- [ ] Hunt and relic in Gehena and the Limiar: the site is reachable and something rises there.
+- [ ] Quit and reload with a pack alive; die near it; finish from far away.
+- [ ] Two players with nests at once.
+- [ ] The offer text and journal lines fit their panels in en_us and pt_br at scale 3.
+- [ ] Lantern vigil and the collectors on the road start at a sensible moment.
+## The Road of Realms (22/12/2026, branch wt/realms2)
+
+- **Automated:** `RoadTest` (GameTest) and `tools/road_check.py` (in `check.py`).
+- **Observed in a client:** nothing.
+- **Not observed (needs a person):**
+- [ ] First crossing of each realm with each pact: title and subtitle readable at 854x480, pt_br too.
+- [ ] Journal: the road chapter first, legible with all eight steps; the Atlas entry beside the story.
+- [ ] Vharn's heart with no Sovereign fallen: message, heart kept; after a Sovereign, the key attunes.
+- [ ] Craft Profane Obsidian with Mirror Silver and open a gate.
+- [ ] Tithe: is 10 to 12 kills a day a fair return trip in each realm.
+## Title screen (22/12/2026, branch wt/title)
+
+- **Observed, preview client** (`-PnoctisShowcase=title`): 854x480 (GUI 2), 1280x720 (GUI 1, 3), 1920x1080 (GUI 2, 3, 4), 2560x1080 (GUI 4), mouse at two corners, a forced lightning strike, the Options screen (blurred scene), the toggle off.
+- **Measured:** about 0.2 to 0.3 ms of CPU a frame to build the scene (development client, one machine). GPU time was not measured. Frames stay at the 60 the game caps menus to.
+- **Not observed (needs a person):**
+- [ ] Watch the title for a minute: motion, flicker and lightning feel calm, nothing shimmers.
+- [ ] Cold start: the fade from the Mojang loading screen looks right.
+- [ ] Options, Singleplayer, Multiplayer, Mods and back; change language and resource packs on the way.
+- [ ] `titleScene = false` gives the plain Minecraft title.
+- [ ] Ultrawide beyond 21:9 and 4:3 windows (only the maths covers them).
+- [ ] With other mods that add title buttons or their own title screen.
+
+## Keys and menu flow (22/12/2026, branch wt/ui3)
+
+- **Automated:** `PactTest.menus` (the gate for every screen, pact and bloodline).
+- **Observed, preview client** (`flow` step of the `ui3` showcase): book in hand, hub, map, journal, factions, inventory, mortal and vampire, pt_br at 854x480. `docs/gallery/ui5-flow.png`.
+- **Not observed (needs a person):**
+- [ ] With a fresh `options.txt`: only K, M, R, Z, V, G are bound under Noctis, none marked as a conflict.
+- [ ] Bind Web, Arts and Path as a mortal: the keys open the Pact Menu, not the screen.
+- [ ] Click Map, Journal and Factions from each of the three at GUI scales 1 to 4.
+- [ ] Esc from the compass options returns to the map.
+
+## UI second pass (22/12/2026, branch wt/ui3)
+
+- **Observed, preview client** (`-PnoctisShowcase=ui3`): vampire, werewolf, hunter and neutral characters in en_us at 1280x800; pt_br at 854x480 scale 2; en_us at GUI scale 1; story portraits, the confirmation box and a long title. Captures in `docs/gallery/ui4-*.png`.
+- **Automated:** `python tools/ui_kit.py --check`, `i18n_check.py pt_br`, `ptbr_lint.py`.
+- **Not observed (needs a person):**
+- [ ] With the story branch merged: talk to Wenna Sallow and Hallam Wick; their busts appear, never an empty frame.
+- [ ] Take more than 10 hearts of damage with a deep build: one row, number at its left, absorption as gold "+N", poison and wither change the hearts. Turn `compactHealth` off: vanilla rows come back.
+- [ ] Night vision and the Web boons run without squares on screen; a potion you drink still shows its square.
+- [ ] Runeforge and Anvil: shift-click and hover every slot at the new width.
+- [ ] Click through the Path screen at GUI scale 3 and 4: glyph list and detail scroll separately.
+## The Hall's organ (22/12/2026, branch wt/music)
+
+- **Checked by machine:** no parallel fifths or octaves and no voice crossing in any piece (`music_score.check`, asserted at every render; the automatic alto and tenor obey it); no clipped samples; loop seams without a step (wrap-around notes and reverb); per-section levels rise to the climax; the tune sits above its accompaniment. `HallTest`: each altar is in its pact's music region, the arenas in none, the seven sound files exist.
+- **Not verified:** how any of it sounds; the cross-fades, ducking and restarts in a running client.
+- [ ] Listen to `docs/audio/music_hall.ogg` through, twice in a row: the seam, the climax, anything harsh or muddy.
+- [ ] Listen to `docs/audio/music_hall_wolf.ogg` and `music_hall_hunter.ogg`: do the drums sound like skins and people, do the howls and the low voices convince or should they go, is the great drum too boomy on small speakers?
+- [ ] In game: arrive (chord, then the music fades in), walk into each wing and back, speak with an Elder, swear an oath.
+- [ ] Music slider at 0, then up again while standing in the Hall; F3+T; pause menu.
+- [ ] Domain sounds still audible under the music; Vault and Seat arenas have no organ.
+- [ ] Dedicated server with a client: the arrival chord and the swell are heard by their player only.
+
 ## Nemesis and named voice bodies (22/12/2026, branch wt/looks)
 
 - **Implemented and passing, GameTest** (`NemesisLookTest`, inside `pactos`): every composed part exists and is painted, all thirty weapons have a model, 20000 random looks wear what they claim, the look survives the name, a glaive reaches further, every named voice has a distinct body.
@@ -9,20 +73,17 @@
 - [ ] Meet Wenna on a first night: the name plate shows and she walks and talks as before.
 - [ ] Invisibility, glowing outline and F3+B hitboxes on a Nemesis and on Wenna.
 - [ ] A crowded raid with several Nemeses: frame time.
-## Hall of Oaths cathedral (22/12/2026, branch wt/hall)
+## Hall of Oaths, compact (branch wt/hall)
 
-Implemented and checked by machine: generator walk and floating checks, `support_lint`/`prop_lint` on `hall/`, `HallTest` (altars walkable from the door on the placed world, rigs, sounds, particles, lecterns, return stone). Observed: preview captures (`docs/gallery/hall2-*.png`). Not tested by a person:
+Checked by the generator and `HallTest`: every altar, lectern and the return stone reachable on foot, rigs, particles, sounds, the organ. Seen in preview captures: the views in docs/HALL.md. **Not done by a person:**
 
-- [ ] Bind each pact: you arrive in the nave looking at the Corona, the subtitle points to your wing, and you can find your altar without help.
-- [ ] Walk every one of the thirteen domains: no place to get stuck (Bloodmaw pit stair, Gunwarden ladders, Lilin bridges, Brood causeway).
-- [ ] Each domain's welcome line, sound and effect on first approach; the oath effect when swearing (it may be cut short by the return home).
-- [ ] Residents move and look at you, vanish when you leave, and do not pile up after several visits or a relog.
-- [ ] Lectern books open and read well in English and Portuguese.
-- [ ] Sounds are not too loud or too frequent after five minutes in one domain.
-- [ ] Two players of different pacts in the Hall at once: each sees their own Corona sockets.
-- [ ] First entry right after a server start on a slow machine (the Hall may still be placing).
-- [ ] The Vault door at the centre seal, and the Vault's way back.
-- [ ] Frame rate in the rotunda looking down a wing.
+- [ ] Arrive: the rotunda and the doors are in front of you; turn round, the organ is under the rose.
+- [ ] Climb the three flights and walk the balcony; go down the red stair to Bloodmaw and back.
+- [ ] Enter each of the thirteen doors; check the welcome line answers only for the altar on your floor.
+- [ ] Swear at one upper and one lower altar; residents appear and leave; lectern books open.
+- [ ] Fall from the balcony: no way to get stuck.
+- [ ] Vault door and return stone still work.
+
 ## Commerce (22/12/2026, branch wt/trade)
 
 - **GameTest** (`TradeTest.departments`, `loops`, `acquire`): each house is first in its own trade; every rotating line comes round; the exploit search still finds nothing with blocks, ores and seeds on sale; coins paid in by bags, off hand, chest (shift-click, cursor, swap, drag), full bags and ground, never twice; hoppers and creative players are not credited.
@@ -74,6 +135,7 @@ Implemented and checked by machine: generator walk and floating checks, `support
 - [ ] Limiar (Blood Level 20, after the lamp's flame there): stand quietly; the Ferryman asks for glass; carry 4 amethyst shards; hold the ford (3 waves); die once and check it returns.
 - [ ] Gehena (55): the ledger question, the collectors, the golden apple, the Steward.
 - [ ] Talk to Dawn residents after saving the ferry or hiding deserters: some greetings mention it; prices move.
+
 ## Audit fixes (22/12/2026, branch wt/fixes1)
 
 - **Implemented and passing, GameTest:** `FixesTest` (inside `pactos`): a torch-lit room spawns no Noctis monster and a dark one does; no form key survives a death clone; `vharn`, `nyx`, `blood_50` load; every Noctis recipe has an unlock; a lair survives the waking of its boss and an abandoned boss heals in full; the Elixir clears Blood Level, the progression layer, mastery and forms.
@@ -90,6 +152,16 @@ Implemented and checked by machine: generator walk and floating checks, `support
 - [ ] Controls screen: no red conflict on the Art Library (`,`) or Quick Arts (`Z`).
 - [ ] Drink the Elixir at a high level: Blood Level 1, the Path screen empty, no leftover bonus hearts or speed.
 - [ ] Put the JAR in a launcher: the mod list shows the new licence text.
+## Structures on real ground (22/12/2026, branch wt/ground)
+
+- [x] Probe, seed 26012026, all structures, before and after; seed 777 after.
+- [x] Preview screenshots of the structures from low angles (seed 26012026); Limiar sites hidden by canopy.
+- [x] Build, GameTest (4 of 4), jar check, check.py, check_dungeons.py, prop_lint, support_lint.
+- [ ] check_books.py reports 4 errors (black_cathedral bylines, werewolf_den pages) in text this branch did not edit.
+- [ ] Walk into ten structures of different biomes in survival: doors reachable, no floating parts, rooms free of terrain and water.
+- [ ] Nether: enter the citadels and the basilica from outside; report chests that need digging.
+- [ ] End: the observatories have no bridge; decide whether that is wanted.
+- [ ] A world that already had these chunks keeps the old placement; new chunks only.
 
 ## Final optimization round (22/12/2026, branch wt/opt3)
 

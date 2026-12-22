@@ -1,18 +1,24 @@
 {
-  "type": "minecraft:jigsaw",
+  "type": "noctis:grounded",
   "biomes": "#noctis:has_structure/bone_basilica",
   "max_distance_from_center": {
-    "horizontal": 65,
+    "horizontal": 104,
     "vertical": 102
   },
   "size": 3,
   "spawn_overrides": {},
   "start_pool": "noctis:bone_basilica",
-  "step": "surface_structures",
-  "terrain_adaptation": "beard_thin",
+  "step": "top_layer_modification",
+  "terrain_adaptation": "none",
   "use_expansion_hack": false,
   "start_height": {
-    "absolute": 12
+    "absolute": 23
   },
-  "liquid_settings": "ignore_waterlogging"
+  "liquid_settings": "ignore_waterlogging",
+  "ground": {
+    "layer": 0,
+    "depth": 40,
+    "fallback": "minecraft:blackstone",
+    "anchor": true
+  }
 }

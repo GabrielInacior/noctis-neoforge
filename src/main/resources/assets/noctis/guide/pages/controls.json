@@ -8,55 +8,31 @@
    ],
    "rows": [
     [
-     "=`K`",
-     "Pact menu (the Grimoire of your pact)"
+     "=`key:book`",
+     "Pact Menu: your pact, with the Blood Web, Arts and Path as tabs"
     ],
     [
-     "=`J`",
-     "Blood Web"
-    ],
-    [
-     "=`,`",
-     "Art Library: equip arts and forms"
-    ],
-    [
-     "=`H`",
-     "This Guide"
-    ],
-    [
-     "=`N`",
-     "Journal: your quests, and which of them you follow"
-    ],
-    [
-     "=`M`",
-     "World map"
-    ],
-    [
-     "=`O`",
-     "Show or hide the compass at the top of the screen"
-    ],
-    [
-     "=`B`",
-     "Drop a waypoint where you stand (in the world and on the map)"
+     "=`key:map`",
+     "World map, with the Journal and the Factions as tabs"
     ],
     [
      "Unbound",
      "Follow or stop following the quest the HUD shows (bind it in Controls: *Follow or stop following the quest*). With none followed it follows the first live quest."
     ],
     [
-     "=`V`",
+     "=`key:form`",
      "Transform into your bound form"
     ],
     [
-     "=`R`",
+     "=`key:wheel`",
      "Cast the selected art"
     ],
     [
-     "=`G`",
+     "=`key:scroll`",
      "Toggle scroll mode: choose the art with the mouse wheel"
     ],
     [
-     "=`Z`",
+     "=`key:radial`",
      "Quick wheel of the five equipped arts"
     ],
     [
@@ -76,7 +52,7 @@
      "Pick a slot inside menus and the wheel"
     ],
     [
-     "`F` and `R`",
+     "`key:web_fit` and `key:web_recenter`",
      "In the Blood Web: show the whole map, recentre"
     ]
    ]
@@ -112,10 +88,6 @@
     [
      "`Left` and `Right`",
      "Previous and next page"
-    ],
-    [
-     "=`B`",
-     "Bookmark the open page"
     ],
     [
      "=`Esc`",

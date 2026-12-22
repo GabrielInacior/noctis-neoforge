@@ -1,5 +1,72 @@
 # Changelog
 
+## Quests that lead somewhere real (22/12/2026, branch wt/hunts)
+
+Every quest is now either **targeted** (a marked place or person; what waits there appears only when you travel to it) or an **open search** (nothing spawned, nothing marked, any kill counts, the journal says where). Table: [docs/QUESTS.md](docs/QUESTS.md). Status: implemented, GameTest green; **no person has played it**.
+
+- Some culls offered by guards and elders are now nests: a marked area far off, a pack with a leader that gathers when you arrive (night creatures only after dark).
+- Hunt, bounty and relic sites are farther from the giver, on dry land away from homes and settlements; the Nemesis and the relic's guards are never raised next to you.
+- House contracts and the Bounty Board say where to look. A Gehena or Limiar cull or contract only names creatures that spawn in that realm.
+- Offers and the journal show the kind, and say how to do each step. Open culls no longer put a marker on the giver.
+- Escort ambushes, siege waves and the two realm trials no longer appear beside the player or on the spot where they were asked for.
+- Fixed: a relic lost before the turn-in is laid again (the quest could not be finished). Fixed: a siege wave forgot its third and later attackers (the list was cut at 96 characters).
+## Hall of Oaths, third round: compact and direct (22/12/2026, branch wt/hall)
+
+[docs/HALL.md](docs/HALL.md). Owner feedback: too big and long. Status: implemented, captured in the preview client; **no person has walked it**.
+
+- Galleries and wings removed. One rotunda with thirteen doors: six on the floor, six on a balcony, one den under the arrival.
+- Rooms are fifteen by fifteen with the set piece behind the altar. The longest walk from the centre fell from 149 to 34 blocks; about 43,000 blocks instead of 190,000.
+- The organ moved to the back of the arrival. The wing generators are replaced by `tools/hall_rooms.py`.
+## The Road of Realms (22/12/2026, branch wt/realms2)
+
+Status: implemented and covered by the GameTest and `tools/road_check.py`; **not played by a person**. Audit and design: [PROGRESSION_REALMS](docs/PROGRESSION_REALMS.md).
+
+- **One chain:** Trial, Nether, Limiar (Sovereign), Vharn, Nyx, Gehena, a King, the Seraph. Shown in the Journal (first chapter), the Atlas, the `Next:` line and a new guide page.
+- **New gates:** the Pilgrim Key takes Vharn's heart only after a Sovereign of the Limiar has fallen; Profane Obsidian now needs Mirror Silver (in place of one Blood Vial); the Rite of Ascension also takes a Spirit Pearl.
+- **First crossing** of Nether, Limiar, End and Gehena: title, a line per pact, silver and Blood XP, once.
+- **Daily tithe** in each of those realms for killing 10 to 12 monsters.
+- **Fixed:** the Vesper Castle hoard no longer drops a Primordial Core; the progression audit no longer counts deltas cinnabar as Overworld.
+## Title screen: blood moon over the castle (22/12/2026, branch wt/title)
+
+Status: implemented, captured in the preview client at several sizes; **not yet watched by a person in play**.
+
+- **Scene** behind the title screen: Gehena's blood moon with halo, a gothic castle on its crag, causeway, ruined chapel window and gargoyle, mountains, forest; drifting clouds and mist, bats, flickering windows, a running culvert, embers and ash, occasional lightning, mouse parallax. Blurred behind the menus opened from the title. All art original (`tools/title_art.py`). See [docs/TITLE.md](docs/TITLE.md).
+- The vanilla splash text is hidden while the scene is on.
+- **Noctis wordmark** replaces the Minecraft logo. Vanilla and other mods' buttons are untouched (screen events; no screen is replaced).
+- Common config `titleScene` (default true) restores the Minecraft panorama and logo. "Hide Lightning Flashes" in Accessibility stops the lightning.
+- Access transformer added: `TitleScreen.logoRenderer` and `TitleScreen.splash`.
+- Music unchanged: the title already plays `music.menu` (config `menuMusic`, Music slider).
+
+## Fewer keys, one gate for menus (22/12/2026, branch wt/ui3)
+
+Status: implemented, gate covered by the GameTest, captured in the preview client; **not used by a person in play**.
+
+- **Six default keys** (K pact hub, M world hub, R cast, Z wheel, V form, G scroll). The rest are unbound but bindable. Existing `options.txt` files keep their old bindings until reset in Controls.
+- **Removed** the Web's S, B, N and the map's Q, G, W, L, P, T, R, F, H shortcuts (each has a button; F1 still lists the keys). Shift+H is gone; the hints bar is a map option.
+- **Pact Menu** tabs are its own pages only; Web, Arts and Path are in the bar. **Map, Journal and Factions** share a tab strip.
+- **Gating** (`Menus.allowed`): locked screens are not drawn, cycled to, hotkeyed or offered in the inventory, which gains an Accessories button.
+- **The Guide belongs to its book** (owner decision): no key, tab, cycle step or button opens it, and it has no menu bar. A lost Noctis Atlas is crafted from a book and black dye (recipe unlocks on picking up black dye).
+- Messages, JEI and guide text print the bound key instead of a letter.
+
+## Interface, second pass: nothing cut, the HUD in the kit, portraits (22/12/2026, branch wt/ui3)
+
+Status: implemented and captured in the preview client; **not used by a person in play**.
+
+- **No cut text.** Ellipses removed: text wraps, cards grow, panes scroll or go to one column (Path, glyphs, feats, Journal, Guide, Clans, map lists); where a single line must fit it is scaled, never cut. Runeforge, Sanguine Anvil and Accessories windows are 232 px wide. Quest titles on the map fill their `{place}` marker (`AtlasNet.Info` now carries the slots; same jar on both sides).
+- **HUD.** Compass, map frame, hotbar art plate (old `plate_*.png` and `tools/hud.py` removed), Nemesis plate and tracker use the kit. The mod's standing boons (no particles, ambient or renewed within 30 s) no longer draw effect squares on the HUD or inventory. Above 20 health the hearts stay one row (client option `compactHealth`, on by default). Titles wider than the screen are scaled to fit.
+- **Blood Web and Art Library.** Node frames, seals and links redrawn by `tools/ui_kit.py`; empty art slots use the kit; the build summary is a window with its own scroll.
+- **Portraits.** A speaker with no body shows a hand-composed bust (`tools/ui_portraits.py`, table in `Portraits.java`, hooded stranger as fallback); the empty diamond is gone. The confirmation box before a defining answer never leaves the screen.
+- **Also.** Composed empty states on Clans; higher contrast for muted and faint text; Pact Menu header rearranged; narrow Blood Web bar; pause-menu button no longer clipped in pt_br; map zoom buttons clear of the position line; "An ambusher" article.
+## An organ for the Hall of Oaths (22/12/2026, branch wt/music)
+
+Status: implemented and measured by machine; **nobody has listened to it, in game or out**. Copies to hear: `docs/audio/`.
+
+- **A synthetic pipe organ** (`tools/music_organ.py`): principal, flute, celeste, reed and 16' pedal ranks built by additive synthesis, chiff, detuned pipes, a stone-nave reverb.
+- **An original piece** of 3 min 37 s in D minor, 64 bars (`tools/music_score.py`): intro, theme, theme with a deceptive close, a reed song in F, a climbing sequence, development over pedal points, full-organ climax, one flute to end on the dominant. It loops on itself.
+- **Wings and moments**: a theme for each pact in its wing, a hushed version while an Elder speaks, an organ chord on arrival and a swell at the oath. All on the Music slider; the game's own music is silent in the Hall (not in the Seats or the Vault, which share the dimension).
+- **Drums for the wolves** (owner's request): synthesized great drum, frame drums, toms, gourd rattle and bone clicks (`tools/music_perc.py`), three against four under the horn call, building over three rounds, with far howl-like voices in the third.
+- **The hunters' own sound** (owner's request): a great clock ticking, an iron bell, timpani, field-drum beats and rolls, anvil strikes from the forge and a low male drone under the organ chorale.
+- Replaces the old `music.hall` chorale.
 ## Every house its own trade (22/12/2026, branch wt/trade)
 
 Design: [docs/TRADE.md](docs/TRADE.md), "Departments and specialties". Implemented and GameTested; **not played**.
@@ -32,6 +99,16 @@ Design: [docs/NEMESIS.md](docs/NEMESIS.md) section 13. Status: implemented, Game
 ![Named voices](docs/gallery/looks-voices-1.png)
 
 ![Weapons of the Orders](docs/gallery/looks-orders.png)
+## Hall of Oaths, second round: levels, thresholds, towers (22/12/2026, branch wt/hall)
+
+[docs/HALL.md](docs/HALL.md). Status: implemented, captured in the preview client; **no person has walked it**.
+
+- Arrival on a terrace over a flared nave; the rotunda sunken round a bridged deep, with a hung blood-glass heart, a balcony of thrones and colossi at the three doors.
+- A great organ on a loft over the arrival door (two new pipe blocks); the rose window raised above it.
+- Every domain stands at its own height behind a themed threshold with a stair and windows; corners cut so no footprint is a rectangle; towers outside.
+- Galleries rebuilt as a progression (hall of colossi, gates, thresholds, end).
+- Redesigned: Strigoi maw, Moonhowl gate (crescent), Frostfang lodge, Draugr floor, sword and banners, Arcanum armillary, Nightblade clock, Lilin colours, Dawn's floor; patterned floors instead of random speckle.
+
 ## The Hall of Oaths rebuilt as one cathedral (22/12/2026, branch wt/hall)
 
 Design and the thirteen domains: [docs/HALL.md](docs/HALL.md). Status: implemented, GameTest green, captured in the preview client; **no person has walked it**.
@@ -133,6 +210,15 @@ Design and numbers: [docs/FACTION_AI.md](docs/FACTION_AI.md) section 15. Status:
 - **Safety:** raiders (town and hearth raids) break and burn nothing unless `raidGriefing` is set; then `mobGriefing` and NeoForge events still apply.
 - **Config:** `townRaids`, `raidFrequency`, `townRaidMaxActive`, `townRaidGraceDays`, `townRaidCooldownDays`, `townRaidWarningDays`, `raidGriefing`.
 - **Network:** unchanged (`'20'`). Guide page "Attacks on Towns" (en and pt_br); `tools/i18n_raids_pt.py`.
+## Structures on real ground (22/12/2026, branch wt/ground)
+
+Status: implemented, measured with a headless worldgen probe and looked at in preview screenshots; **not tested in survival play**. Details: [docs/GENERATION.md](docs/GENERATION.md) "Real-terrain pass". Only newly generated chunks change.
+
+- Castles, cathedrals, camps and villages rest on the ground: support under every built column, natural embankments, lake sites floored at the water line, no trees or hills left inside rooms.
+- The Gallows Fort places all its tiles again (18 of 18), and the Blood Citadel, Bone Basilica and Cinder Forge regain the tiles that were silently dropped.
+- Nether and End structures got piers and crags instead of hanging over lava or the void; the Bone Basilica stands higher.
+- Lanterns at head height were raised or recessed.
+- New tools: `ground_probe.py`, `repair_jigsaws.py`, `fix_lamps.py`; preview scene `ground`. Map models rebaked.
 
 ## Final optimization round (22/12/2026, branch wt/opt3)
 

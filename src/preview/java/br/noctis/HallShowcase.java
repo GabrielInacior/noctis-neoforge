@@ -103,36 +103,39 @@ final class HallShowcase {
     String only = System.getProperty("noctis.ids", "");
     var want = only.isEmpty() ? null : java.util.Set.of(only.split(","));
     if (want == null || want.contains("core")) {
-      view(mc, "00_arrival", 100, v(0, 2.7, 68), v(0, 12, 0));
-      view(mc, "01_nave", 40, v(0, 5, 44), v(0, 14, 0));
-      view(mc, "02_rotunda", 60, v(10, 5, 18), v(-4, 19, -8));
-      view(mc, "03_corona", 40, v(0, 2.7, 9), v(0, 30, -4));
-      view(mc, "04_north", 60, v(0, 9, 19), v(0, 8, -110));
-      view(mc, "05_west", 40, v(-27, 6, 0), v(-100, 7, 0));
-      view(mc, "06_outside", 100, v(88, 80, 100), v(0, 8, -20));
+      view(mc, "00_arrival", 100, v(0, 5.6, 19), v(0, 7, 0));
+      view(mc, "00b_organ", 40, v(0, 5.6, 17), v(0, 16, 28));
+      view(mc, "00c_organ_far", 40, v(0, 2.6, -8), v(0, 13, 28));
+      view(mc, "01_stair", 50, v(3, 4.6, 14), v(-4, 4, -10));
+      view(mc, "02_centre_north", 60, v(0, 2.6, 5), v(0, 7, -16));
+      view(mc, "03_west", 40, v(5, 2.6, 3), v(-16, 6, 0));
+      view(mc, "04_east", 40, v(-5, 2.6, 3), v(16, 6, 0));
+      view(mc, "05_den", 60, v(0, 2.6, 4), v(0, -5, 14));
+      view(mc, "05f_balcony", 40, v(11, 10.6, 11), v(-12, 7, -10));
+      view(mc, "06_outside", 100, v(62, 58, 62), v(0, 4, 0));
     }
     var lines = new String[] {"vesper", "strigoi", "lilin", "draugr", "frost", "moonhowl", "bloodmaw", "thornhide", "bjorn", "dawn", "gunwarden", "arcanum", "nightblade"};
     for (var line : lines) {
       if (want != null && !want.contains(line)) continue;
       // positions in the domain's own axes: u from its door to the back, v to the right
-      for (var shot : new double[][] {{2, 0, 6, 24, 0, 5}, {4, -5, 10, 22, 4, 1}, {16, 4, 4.5, 27, 0, 5}}) {
-        String name = shot[0] == 2 ? "a_wide" : shot[0] == 4 ? "b_corner" : "c_altar";
+      for (var shot : new double[][] {{.6, 0, 2.8, 12, 0, 3}, {1.5, -5, 5, 11, 3, 2}, {6, 4, 3.5, 14, -1, 4}}) {
+        String name = shot[0] < 1 ? "a_wide" : shot[0] < 2 ? "b_corner" : "c_altar";
         server(mc, 1, p -> {});
         var eye = new Vec3[2];
         server(mc, 2, p -> {
           var d = HallPlan.get(p.level().getServer()).domains().get(HallPlan.line(line));
           var door = d.door();
           double fx = -d.front().getX(), fz = -d.front().getZ(), rx = -fz, rz = fx;
-          double scale = line.equals("bjorn") ? 1.15 : 1;
-          eye[0] = new Vec3(door.getX() + .5 + fx * shot[0] * scale + rx * shot[1], Hall.FLOOR + shot[2], door.getZ() + .5 + fz * shot[0] * scale + rz * shot[1]);
-          eye[1] = new Vec3(door.getX() + .5 + fx * shot[3] * scale + rx * shot[4], Hall.FLOOR + shot[5], door.getZ() + .5 + fz * shot[3] * scale + rz * shot[4]);
+          double scale = 1;
+          eye[0] = new Vec3(door.getX() + .5 + fx * shot[0] * scale + rx * shot[1], door.getY() - 1 + shot[2], door.getZ() + .5 + fz * shot[0] * scale + rz * shot[1]);
+          eye[1] = new Vec3(door.getX() + .5 + fx * shot[3] * scale + rx * shot[4], door.getY() - 1 + shot[5], door.getZ() + .5 + fz * shot[3] * scale + rz * shot[4]);
           double dx = eye[1].x - eye[0].x, dy = eye[1].y - eye[0].y, dz = eye[1].z - eye[0].z;
           float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz)), pitch = (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)));
           p.getAbilities().flying = true;
           p.onUpdateAbilities();
           p.teleportTo(hall(p), eye[0].x, eye[0].y - 1.62, eye[0].z, Set.of(), yaw, pitch, true);
         });
-        after(shot[0] == 2 ? 90 : 45, () -> {
+        after(shot[0] < 1 ? 90 : 45, () -> {
           mc.getToastManager().clear();
           mc.gui.getChat().clearMessages(false);
           mc.gui.clearTitles();
@@ -142,18 +145,18 @@ final class HallShowcase {
       }
     }
     if (want == null || want.contains("cut")) {
-      server(mc, 5, p -> {
-        var l = hall(p);
-        var pos = new BlockPos.MutableBlockPos();
-        for (int x = -106; x <= 106; x++)
-          for (int z = -140; z <= 76; z++)
-            for (int y = Hall.FLOOR + 10; y < Hall.FLOOR + 62; y++)
-              if (!l.getBlockState(pos.set(x, y, z)).isAir()) l.setBlock(pos, Blocks.AIR.defaultBlockState(), 2 | 16);
-      });
-      view(mc, "07_cutaway", 200, v(0, 125, 50), v(0, 0, -34));
-      view(mc, "08_cut_vamp", 80, v(-70, 55, 34), v(-72, 0, -2));
-      view(mc, "09_cut_wolf", 80, v(34, 62, -36), v(-2, 0, -90));
-      view(mc, "10_cut_hunt", 80, v(70, 55, 34), v(72, 0, -2));
+      // the roofs off: first above the upper domains' walls, then the upper level as well
+      for (var cut : new int[] {15, 7}) {
+        server(mc, 5, p -> {
+          var l = hall(p);
+          var pos = new BlockPos.MutableBlockPos();
+          for (int x = -40; x <= 40; x++)
+            for (int z = -40; z <= 40; z++)
+              for (int y = Hall.FLOOR + cut; y < Hall.FLOOR + 62; y++)
+                if (!l.getBlockState(pos.set(x, y, z)).isAir()) l.setBlock(pos, Blocks.AIR.defaultBlockState(), 2 | 16);
+        });
+        view(mc, cut == 15 ? "07_cutaway_up" : "08_cutaway_down", 160, v(0, 72, 34), v(0, 0, 2));
+      }
     }
     after(20, () -> {});
   }

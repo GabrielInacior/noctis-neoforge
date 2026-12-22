@@ -1488,6 +1488,7 @@ final class Dread {
         } else if (kind >= 7)
           say(p, kind == 7 ? T.tr("§6%s falls. Its Cinder Heart will attune the Pilgrim Key.", kindData().title()) : T.tr("§6%s falls. Its Void Eye will attune the Pilgrim Key.", kindData().title()));
         else say(p, first ? T.tr("§6Trial complete • %s is slain. Your blood may now awaken at Blood Level %s.", kindData().title(), Noctis.STAGE_2) : T.tr("§6Trial complete • %s is slain.", kindData().title()));
+        if (kind == 0) Road.seraph(p);
         Deeds.award(p, kind == 0 ? "seraph" : kind < 4 || kind == 9 || kind >= 10 ? "elder" : kind < 7 ? "trial" : kind == 7 ? "vharn" : "nyx");
       }
     }

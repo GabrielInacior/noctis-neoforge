@@ -14,28 +14,46 @@ from collections import Counter
 import hall_lib as L
 from hall_lib import World, Room, h, pick, noise
 import hall_core
-import hall_vamp
-import hall_wolf
-import hall_hunt
-
-DOMAINS = {'vesper': hall_vamp.vesper, 'strigoi': hall_vamp.strigoi, 'lilin': hall_vamp.lilin, 'draugr': hall_vamp.draugr,
-           'frost': hall_wolf.frost, 'moonhowl': hall_wolf.moonhowl, 'bloodmaw': hall_wolf.bloodmaw, 'thornhide': hall_wolf.thornhide,
-           'bjorn': hall_wolf.bjorn,
-           'dawn': hall_hunt.dawn, 'gunwarden': hall_hunt.gunwarden, 'arcanum': hall_hunt.arcanum, 'nightblade': hall_hunt.nightblade}
-
+from hall_rooms import DOMAINS
 
 def build():
     w = World()
     plan = {'domains': {}, 'lecterns': []}
     hall_core.core(w, plan)
-    for line, (room, fn) in {k: (hall_core.room(w, k), f) for k, f in DOMAINS.items()}.items():
-        d = hall_core.Domain(line, room)
+    for line, fn in DOMAINS.items():
+        own = World()
+        d = hall_core.Domain(line, hall_core.room(own, line))
         fn(d)
-        plan['domains'][line] = d.plan()
+        up = hall_core.HEIGHT[line]
+        for (x, y, z), state in own.b.items():
+            if state == 'minecraft:air' and (x, y + up, z) not in w.b:
+                continue
+            w.b[(x, y + up, z)] = state
+        plan['domains'][line] = raised(d.plan(), up)
+        for l in d.lecterns:
+            l['pos'][1] += up
         plan['lecterns'] += d.lecterns
+    hall_core.den_door(w)
+    hall_core.doors(w)
     hall_core.seal(w)
+    for comp in L.floating(w):                       # sprigs of leaves left in the air where a corner was cut
+        if all('leaves' in w.b[p] for p in comp):
+            for p in comp:
+                del w.b[p]
+    for (x, y, z), state in list(w.b.items()):       # nothing that falls is left over a void
+        if L.base(state) in ('sand', 'red_sand', 'gravel') and not w.has(x, y - 1, z):
+            w.set(x, y - 1, z, 'deepslate')
     L.connect(w)
     return w, plan
+
+
+def raised(p, up):
+    for key in ('altar', 'manifest', 'door'):
+        p[key][1] += up
+    for key in ('emitters', 'sounds', 'approach', 'swear', 'dwellers'):
+        for e in p[key]:
+            e['at'][1] += up
+    return p
 
 
 def check(w, plan):

@@ -21,6 +21,25 @@ A structure type that wraps `JigsawStructure` and does what the beard pretended 
 - JSON: `type: noctis:grounded`, plus `ground: {layer, max_fill, max_cut, max_wet, pad, depth, quantile, fallback, dry}`. `dry: true` (default false) refuses a start with a liquid column over the ground (WORLD_SURFACE_WG above OCEAN_FLOOR_WG) at the chunk centre or at four points 11 blocks round it, so a camp, den or hold never rises out of a lake or a blood pool; it replaces the retired structure type `noctis:dry_jigsaw` of the realms pass (one placement rule per structure) and is written by `tools/grounding.py` for the eleven holds in its `DRY` set. `tools/grounding.py` converts and maintains 48 structures (run by `tools/generate.py` after `spacing.py`; `--check` fails if a surface structure still uses a beard; `check.py` calls it). Defaults and per-structure limits are in `LIMITS` there. Kept on purpose, with their beard or absolute height: basalt_prison, blood_citadel, bone_basilica, cinder_forge, hunters_last_stand, nyx_sanctum, sunken_cathedral (ocean floor), vesper_blood_shrine, vharn_citadel, void_observatory.
 - Cost, honestly: hilly and coastal candidates are refused now, so those structures are rarer. In the R=260 chunk scan, Noctis surface starts went from 467 to 177. Part of that is the spacing change below, part is refusals (reasons printed per structure by the scan: fill, cut, wet). gallows_fort, plague_asylum and drowned_abbey had no accepted site in that window; their limits were raised afterwards (fill 22, cut 16) and not rescanned.
 
+## Real-terrain pass (22/12/2026, branch wt/ground)
+
+The lints above read templates. `tools/ground_probe.py` generates every structure in real terrain and measures the blocks (usage in [TOOLS.md](TOOLS.md)). Status: **measured** by the probe and **observed** in preview screenshots on seed 26012026 (the probe also ran seed 777); not observed in survival play.
+
+Causes found and fixed:
+
+- **Lost tiles.** Two parent jigsaws of the gallows_fort start template had been overwritten (7 of 18 tiles never placed), and tiles with a negative grid index in blood_citadel, bone_basilica and cinder_forge lay outside `max_distance_from_center`. `tools/repair_jigsaws.py` rebuilds both and `check_dungeons.py` checks them.
+- **Water and air under the walls.** The fill now follows the real footprint of the templates (not the piece rectangles), puts a pillar under every built column, replaces trunks and canopies already grown there, and banks a natural apron whose width grows with the drop. A wet site is floored at the water line unless it is meant to stand drowned (`max_wet` 70 or more). Ravine corners are refused ("gorge").
+- **Trees and hills inside buildings.** Surface structures are placed in the `top_layer_modification` step, after vegetation.
+- **Eleven surface jigsaws still on a beard** were converted to `noctis:grounded`.
+- **Nether and End.** `ground.anchor: true` keeps the absolute height and builds only the support: a pier to solid ground (through the lava sea), or a tapering crag over the void. bone_basilica was raised from 12 to 23 so its halls stand above the lava sea.
+- **Lamps at head height** were hung higher or recessed (`tools/fix_lamps.py`).
+
+Images (seed 26012026): `gallery/ground-before-after.png` (one site per structure and side; placement changed, so the pair is usually not the same spot), `gallery/ground-after-overworld.png`, `gallery/ground-after-realms.png`. Judged honestly: tall banks such as the Gallows Fort cone read as man-made. Limiar sites under dense canopy could not be seen in the shots; their numbers come from the probe only.
+
+Cost (measured by the probe, one machine, seed 26012026, 73 structures present in both runs): generating one site with its surroundings summed to 458 s before and 461 s after, median per-structure ratio 1.00. `PerfTest` was not rerun.
+
+Still open: deep dungeon tiles over caves get no support of their own (the footprint is taken at floor level); several Nether structures are enclosed in netherrack and their chests need digging; the End observatories stand on islands with no bridge; vesper_castle was not found within 900 chunks (before and after).
+
 ## Fix: spacing between sets (`tools/spacing.py`, `Spread.java`)
 
 Overworld sets get an acyclic ranking, like the Gehena zones, with `exclusions` that include the vanilla sets (villages, outposts, mansions, trail ruins, portals). The radius per pair is the footprint half-size in chunks from the census (90th percentile of the measured boxes), capped at 14. `velvet_caravan` has no vanilla exclusion (it also stands in Gehena); `depths_overworld` is underground.

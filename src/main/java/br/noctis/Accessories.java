@@ -498,8 +498,8 @@ final class Accessories {
         }
       };
       for (int g = 0; g < 9; g++) addSlot(new AccSlot(this, acc, GRID[g], slotX(g), slotY(g)));
-      for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, 118 + r * 18));
-      for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 8 + c * 18, 176));
+      for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 36 + c * 18, 118 + r * 18));
+      for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 36 + c * 18, 176));
       if (!player.level().isClientSide()) {
         var cur = slots(player);
         for (int i = 0; i < 9; i++) if (!cur[i].isEmpty() && Foundry.items.containsKey(cur[i])) acc.setItem(i, Foundry.item(cur[i]).getDefaultInstance());

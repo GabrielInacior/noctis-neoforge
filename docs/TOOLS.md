@@ -1,5 +1,18 @@
 # Build and art tools
 
+## Title scene (22/12/2026, branch wt/title)
+
+- `python tools/title_art.py` writes `textures/gui/title/*.png` (layers, sprites, wordmark) and `scene.json` (layer places, lit windows). Seeded, so the same script gives the same art. `--mock DIR` also renders stand-in screens at several window sizes without the game; `--mock DIR --comp b` or `c` shows the two rejected compositions.
+- `./gradlew runClient -PnoctisPreview -PnoctisShowcase=title` stays on the title screen, walks the window sizes and GUI scales, measures the draw time and quits (`TitleShowcase.java`, never in the JAR). Shots are `run/screenshots/showcase_title_*.png`. A fresh `run/options.txt` needs `onboardAccessibility:false`.
+
+## UI kit (22/12/2026, branch wt/ui3)
+
+- `python tools/ui_kit.py` writes `textures/gui/ui/{mortal,vampire,werewolf,hunter}.png` (window, button, card, well, pane, tab, chip, keycap, check, lock, close, slot) and the tooltip sprites. Grids are in the script, colours are read from `Skin.java`. `--sheet` rewrites `docs/gallery/ui3-stylesheet.png`, `--mock FILE` draws a mock of the Path screen, `--check` (wired into `tools/check.py`) fails on stale sheets. See [UI.md](UI.md).
+- `tools/ui_kit.py` also writes the Blood Web node sheets (`web/frames_*`, `seal_*`, `talent_*`; line hues are read from `Bloodline.java`) and `gui/portraits.png` (grids and recipes in `tools/ui_portraits.py`, names and order in `Portraits.java`). `tools/hud.py` was removed with the plates it drew.
+
+- Preview scene: `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=ui3` walks every screen and HUD state (`Ui3Showcase.java`, never in the JAR). `run/ui3.txt` lists the passes, one a line: `tag width height guiScale language [groups]`. Shots are `run/screenshots/showcase_ui_<tag>_<name>.png`.
+- `tools/ui.py` no longer writes the old panel and HUD frame sheets.
+
 ## UI kit (22/12/2026, branch wt/ui3)
 
 - `python tools/ui_kit.py` writes `textures/gui/ui/{mortal,vampire,werewolf,hunter}.png` (window, button, card, well, pane, tab, chip, keycap, check, lock, close, slot) and the tooltip sprites. Grids are in the script, colours are read from `Skin.java`. `--sheet` rewrites `docs/gallery/ui3-stylesheet.png`, `--mock FILE` draws a mock of the Path screen, `--check` (wired into `tools/check.py`) fails on stale sheets. See [UI.md](UI.md).
@@ -9,6 +22,18 @@
 ## Recipe book unlocks (22/12/2026)
 
 `python tools/recipe_unlocks.py` writes `data/noctis/advancement/recipes/*.json` from the recipe folder. Run it after any generator that adds or changes a recipe; `tools/check.py` fails when the files are out of date or when code awards an advancement that has no file.
+
+## Real-worldgen probe and grounding tools (22/12/2026, branch wt/ground)
+
+The lints read templates; these read the world. Design and numbers: [GENERATION.md](GENERATION.md) "Real-terrain pass".
+
+- `python tools/ground_probe.py run --seeds 26012026,777 --per 2 --out build/probe/after` starts a dedicated server per seed (run directory `run-probe/`, ignored by git, world thrown away; needs `JAVA_HOME`), finds up to `--per` instances of every Noctis structure in every dimension within `--radius` chunks (default 900), generates them with the real generator and writes one JSON line per instance. About 5 s per instance plus the search; a two-seed run takes about an hour. `--ids a,b` limits it.
+- `python tools/ground_probe.py table <dir> [--before <dir>]` prints the per-structure table (markdown); `worst <dir>` prints the worst instance of each structure as input for the photographs.
+- The Java side is `src/probe/java/br/noctis/GroundProbe.java`, compiled only with `-PnoctisProbe=<file>` (never in the jar).
+- Photographs: `NOCTIS_GROUND=<worst.jsonl> ./gradlew.bat runClient -PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisSeed=<seed> -PnoctisShowcase=ground` (`src/preview/java/br/noctis/GroundShots.java`): two low views per structure from opposite corners, `run/screenshots/showcase_ground_<id>_<n>.png`.
+- `python tools/repair_jigsaws.py [--check]` rebuilds the parent half of a dungeon connector that a later template pass overwrote, and widens a structure's distance box when a tile falls outside it (both made the game drop tiles silently).
+- `python tools/fix_lamps.py [--dry]` lifts lanterns that hang at head height up their chain, or into a thick ceiling.
+- `tools/generate.py` runs `grounding.py`, `waterproof.py`, `fix_lamps.py` and `repair_jigsaws.py` in that order after the generators.
 
 ## Progression layer (22/12/2026, branch wt/rpg2)
 
@@ -1291,7 +1316,10 @@ Design in [GEAR.md](GEAR.md) section 3.1. `python tools/tex_armor_gear.py` write
 
 - `python tools/nemesis_parts.py` writes `assets/noctis/nemesis/parts.json` and `textures/entity/nemesis_parts.png` (and `_glow`). Never edit those by hand. Weapons, faces, hair, garments, marks, trait items and the props of the named voices are all there; the voices themselves are the table in `CastLook.java`.
 - `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=looks > build/client.log`, then `python tools/nemesis_gallery.py build/client.log` writes `docs/gallery/looks-*.png` with each description beside its body.
+
 ## Hall of Oaths
+
+`python tools/hall_organ.py` redraws the textures and models of the two organ pipe blocks.
 
 `python tools/hall_build.py [--render]` writes the whole Hall ([HALL](HALL.md)): templates, `plan.json` and, with `--render`, top views in `run/hall`. Run `python tools/prop_lint.py hall/` and `python tools/support_lint.py hall/` after it. Capture with `gradlew runClient -PnoctisPreview -PnoctisShowcase=hall [-PnoctisIds=core,cut,vesper,...]`.
 ## Commerce
@@ -1302,3 +1330,7 @@ Design in [GEAR.md](GEAR.md) section 3.1. `python tools/tex_armor_gear.py` write
 - `python tools/income_sim.py --table` compares income per hour with prices (`--check` is in `check.py`).
 - After editing shop texts: `python tools/i18n.py`, then `python tools/i18n_trade_pt.py`.
 - Captures: `./gradlew runClient -PnoctisPreview -PnoctisShowcase=trade`.
+
+## The Hall's organ
+
+`python tools/music_organ.py [--only ids] [--review DIR] [--no-docs]` renders the seven organ sounds to `assets/noctis/sounds/organ`, writes their `sounds.json` entries and copies them to `docs/audio` (about 3 minutes; numpy, scipy, soundfile, pyloudnorm, ffmpeg with libvorbis; matplotlib for `--review`, which writes waveform and spectrogram pictures and `metrics.txt`). The percussion and voices of the wolf and hunter themes are in `tools/music_perc.py`. The notes are in `tools/music_score.py`: melody, chords and bass by hand, alto and tenor found by search under the voice-leading rules. `tools/sounds.py` leaves these ids alone. Subtitles: `tools/sound_lang.py`.

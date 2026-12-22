@@ -119,6 +119,12 @@ final class Config {
   static final ModConfigSpec.BooleanValue MENU_MUSIC =
       B.comment("Play the Noctis theme on the title screen instead of the Minecraft menu music.").define("menuMusic", true);
 
+  static final ModConfigSpec.BooleanValue TITLE_SCENE =
+      B.comment(
+              "The Noctis title screen (docs/TITLE.md): the blood moon over the castle and the Noctis logo, also blurred behind the",
+              "menus opened from it. Set false for the Minecraft panorama and logo. Client side.")
+          .define("titleScene", true);
+
   static final ModConfigSpec.BooleanValue MIGHT_AURA =
       B.comment("Power aura: a few soft particles around a bound player from the second Power Level tier (docs/MIGHT.md). Client side; at most 15 particles a second (tier 1: 2.5, tier 2: 3.3, tiers 3 and 4: 10, tier 5: 15 plus a glow every two seconds).")
           .define("mightAura", true);
@@ -126,6 +132,10 @@ final class Config {
   static final ModConfigSpec.BooleanValue MIGHT_HUD =
       B.comment("A small Power Level readout under the hearts and the level-up flash. Client side.")
           .define("mightHud", true);
+
+  static final ModConfigSpec.BooleanValue COMPACT_HEALTH =
+      B.comment("Above twenty health, draw one row of hearts with the number beside it instead of stacking rows. Client side.")
+          .define("compactHealth", true);
 
   static final ModConfigSpec.BooleanValue MIGHT_THREAT =
       B.comment("A word under the crosshair telling how a creature compares with you (weaker, even, stronger, far stronger). The server skips the scan of the creature in sight when its copy of this switch is off.")
@@ -416,6 +426,14 @@ final class Config {
     }
   }
 
+  static boolean titleScene() {
+    try {
+      return TITLE_SCENE.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
   static boolean mightAura() {
     try {
       return MIGHT_AURA.get();
@@ -427,6 +445,14 @@ final class Config {
   static boolean mightHud() {
     try {
       return MIGHT_HUD.get();
+    } catch (IllegalStateException | NullPointerException e) {
+      return true;
+    }
+  }
+
+  static boolean compactHealth() {
+    try {
+      return COMPACT_HEALTH.get();
     } catch (IllegalStateException | NullPointerException e) {
       return true;
     }

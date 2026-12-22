@@ -5,7 +5,6 @@ summary: Every /noctis command and the three settings in noctis-common.toml. ¦ 
 Every command starts with /noctis and works for any player (none needs operator rights). Most are shortcuts for the menus; they exist so that keys can be bound in macros and so that you can play without the menus. ¦ Todo comando começa com /noctis e funciona para qualquer jogador (nenhum exige permissão de operador). A maioria é atalho para os menus; existem para que as teclas possam ser ligadas a macros e para que você possa jogar sem os menus.
 T| Command ¦ Comando | What it does ¦ O que faz
 R| `/noctis` | Opens the Pact menu ¦ Abre o menu do pacto
-R| `/noctis guide` | Opens this Guide ¦ Abre este Guia
 R| `/noctis web` | Opens the Blood Web ¦ Abre a Teia de Sangue
 R| `/noctis web <node>` | Takes the node with that number, if it is linked to your web and you have a point ¦ Pega o nó com esse número, se ele estiver ligado à sua teia e você tiver um ponto
 R| `/noctis skill1` to `skill20` ¦ `/noctis skill1` a `skill20` | Takes the matching talent node of the Web core ¦ Pega o nó de talento correspondente do núcleo da Teia
@@ -54,7 +53,7 @@ K| Eclipsed ¦ Eclipsado | A monster empowered by the Blood Moon. ¦ Um monstro 
 title: Questions and Answers ¦ Perguntas e respostas
 summary: The things players ask most, with the page that explains each. ¦ O que os jogadores mais perguntam, com a página que explica cada coisa.
 # Getting started ¦ Primeiros passos
-K| How do I open this Guide? ¦ Como abro este Guia? | Press `H`, use /noctis guide, or use any Codex or the Noctis Atlas in your hand. ¦ Aperte `H`, use /noctis guide, ou use qualquer Códice ou o Atlas de Noctis na mão.
+K| How do I open this Guide? ¦ Como abro este Guia? | Use the Noctis Atlas or any Codex book in your hand. Nothing else opens it. Lost it? A book and black dye make a new Atlas. ¦ Use o Atlas de Noctis ou qualquer livro Códice na mão. Nada mais o abre. Perdeu? Um livro e corante preto fazem um Atlas novo.
 K| What do I do first? ¦ O que faço primeiro? | Follow the checklist in [[progress_overview|Progress]]; it shows the next step. ¦ Siga a lista em [[progress_overview|Progresso]]; ela mostra o próximo passo.
 K| I have no pact. ¦ Não tenho pacto. | Craft a relic and use it: see [[first_relic|your first relic]]. ¦ Crie uma relíquia e use-a: veja [[first_relic|sua primeira relíquia]].
 # The Web and arts ¦ A Teia e as artes

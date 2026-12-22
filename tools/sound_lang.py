@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 LANG = ROOT / 'src/main/resources/assets/noctis/lang'
 ORDER = ['en_us', 'pt_br', 'es_es', 'fr_fr', 'de_de', 'it_it', 'ru_ru', 'zh_cn', 'ja_jp']
 T = {
+    'hall.organ_swell': ['The great organ swells', 'O grande órgão se ergue', 'El gran órgano se alza', 'Le grand orgue s’élève', 'Die große Orgel schwillt an', 'Il grande organo si leva', 'Гремит большой орган', '管风琴声渐强', '大オルガンが鳴り渡る'],
+    'hall.organ_arrival': ['An organ chord sounds', 'Um acorde de órgão soa', 'Suena un acorde de órgano', 'Un accord d’orgue résonne', 'Ein Orgelakkord erklingt', 'Risuona un accordo d’organo', 'Звучит аккорд органа', '管风琴和弦响起', 'オルガンの和音が響く'],
     'quest.accepted': ['A quest begins', 'Uma missão começa', 'Comienza una misión', 'Une quête commence', 'Ein Auftrag beginnt', 'Inizia una missione', 'Задание начинается', '任务开始', 'クエスト開始'],
     'quest.progress': ['A quest advances', 'Uma missão avança', 'Una misión avanza', 'Une quête progresse', 'Ein Auftrag schreitet voran', 'Una missione avanza', 'Задание продвигается', '任务推进', 'クエスト進行'],
     'quest.complete': ['A quest is fulfilled', 'Uma missão é cumprida', 'Se cumple una misión', 'Une quête est accomplie', 'Ein Auftrag ist erfüllt', 'Una missione è compiuta', 'Задание выполнено', '任务完成', 'クエスト達成'],

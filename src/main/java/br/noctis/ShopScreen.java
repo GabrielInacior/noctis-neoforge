@@ -443,9 +443,9 @@ final class ShopScreen extends Screen {
     }
     int tx = px + pw + 6, right = x0 + w - 10;
     int wallet = twoWidth(shownWallet());
-    g.text(font, UiKit.fit(font, view.title().getString(), right - wallet - 8 - tx), tx, py + 1, s.bright(), false);
+    UiKit.shrunk(g, font, view.title().getString(), tx, py + 1, right - wallet - 8 - tx, s.bright());
     two(g, right, py + 1, shownWallet(), 0);
-    g.text(font, UiKit.fit(font, view.house().getString(), right - tx), tx, py + 12, s.accent(), false);
+    UiKit.shrunk(g, font, view.house().getString(), tx, py + 12, right - tx, s.accent());
     var lines = font.split(view.greeting(), right - tx);
     for (int i = 0; i < Math.min(2, lines.size()); i++) g.text(font, lines.get(i), tx, py + 24 + i * 10, s.muted(), false);
   }
@@ -597,7 +597,7 @@ final class ShopScreen extends Screen {
     boolean gain = gain();
     int x = colX, right = colX + colW, top = y0 + 74, bottom = y0 + h - 10;
     String title = !basketed() ? TC.s("Buy back") : gain ? TC.s("To sell") : TC.s("Basket");
-    g.text(font, UiKit.fit(font, title, colW), x, top, gain ? Skin.GOOD : s.accent(), false);
+    UiKit.shrunk(g, font, title, x, top, colW, gain ? Skin.GOOD : s.accent());
     UiKit.rule(g, s, x, top + 11, colW);
     int footer = bottom - 63, listTop = top + 16, room = footer - listTop - 2;
     var keys = new ArrayList<>(basket.keySet());
@@ -681,7 +681,7 @@ final class ShopScreen extends Screen {
   }
 
   private void line(GuiGraphicsExtractor g, int x, int right, int y, String label, long amount, int color, Skin s) {
-    g.text(font, UiKit.fit(font, label, colW - twoWidth(amount) - 4), x, y, s.muted(), false);
+    UiKit.shrunk(g, font, label, x, y, colW - twoWidth(amount) - 4, s.muted());
     two(g, right, y, amount, color);
   }
 
@@ -708,9 +708,9 @@ final class ShopScreen extends Screen {
       g.item(r.icon(), x + 8, ry + 3);
       int cost = price(r, 1);
       int bx = x + bw - 9 - buttonW, mw = moneyWidth(cost), textRoom = bx - mw - 10 - (x + 30);
-      g.text(font, UiKit.fit(font, r.name().getString(), textRoom), x + 30, ry + 3, s.text(), false);
+      UiKit.shrunk(g, font, r.name().getString(), x + 30, ry + 3, textRoom, s.text());
       String sub = r.locked() ? r.lock().getString() : r.note().getString();
-      g.text(font, UiKit.fit(font, sub, textRoom), x + 30, ry + 13, r.locked() ? Skin.WARN : s.muted(), false);
+      UiKit.shrunk(g, font, sub, x + 30, ry + 13, textRoom, r.locked() ? Skin.WARN : s.muted());
       money(g, bx - 6 - mw, ry + 8, cost, 0);
       boolean can = !r.locked() && (mode.equals("order") || cost <= view.wallet());
       UiKit.button(g, font, s, verb, bx, ry + 3, buttonW, 16, mx, my, can);
