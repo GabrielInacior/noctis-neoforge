@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "noctis:moonsteel",
+    "minecraft:flint",
+    "minecraft:stone"
+  ],
+  "result": {
+    "id": "noctis:moonsteel_whetstone",
+    "count": 1
+  }
+}

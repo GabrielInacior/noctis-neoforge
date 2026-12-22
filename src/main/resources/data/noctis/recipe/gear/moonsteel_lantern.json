@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "NNN",
+    "NCN",
+    "NNN"
+  ],
+  "key": {
+    "N": "noctis:moonsteel_nugget",
+    "C": "noctis:moonsteel_lamp"
+  },
+  "result": {
+    "id": "noctis:moonsteel_lantern",
+    "count": 1
+  }
+}

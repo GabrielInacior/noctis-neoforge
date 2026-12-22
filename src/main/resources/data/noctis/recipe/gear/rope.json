@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": "minecraft:string"
+  },
+  "result": {
+    "id": "noctis:rope",
+    "count": 2
+  }
+}

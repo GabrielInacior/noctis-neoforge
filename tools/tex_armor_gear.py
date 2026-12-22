@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ICONS = ROOT / 'src/main/resources/assets/noctis/textures/item'
 LAYERS = ROOT / 'src/main/resources/assets/noctis/textures/entity/equipment'
 
-ORE = ['frostgold', 'silver', 'spirit_iron', 'moonsteel', 'sunstone', 'vermilion', 'gehenite']
+ORE = ['frostgold', 'silver', 'spirit_iron', 'moonsteel', 'sunstone', 'vermilion', 'gehenite', 'bloodstone', 'emerald', 'lapis']
 MOB = ['wolfhide', 'batskin', 'shroud', 'boneplate', 'chitin']
 
 
@@ -31,13 +31,16 @@ def rgb(h):
 
 # ramp: a darkest .. d lightest; T light trim, t dark trim; X gem lit, x gem dark; K opening, k opening edge
 PAL = {
-    'frostgold': dict(a='#7a5c26', b='#b08c3e', c='#dcba5c', d='#fbe9a4', T='#e6f6ff', t='#7fb8e6', X='#bfe6ff', x='#5f94c0', out='#3e2e12'),
-    'silver': dict(a='#56647e', b='#8494ae', c='#b8c6d8', d='#eef3fa', T='#dfe8f2', t='#5f6e8a', X='#9fd0ff', x='#4a78b8', out='#232b3c'),
+    'frostgold': dict(a='#6e4614', b='#a8742a', c='#dca83e', d='#fbe08a', T='#e6f6ff', t='#6aa8e0', X='#bfe6ff', x='#4f88c0', out='#3a2408'),
+    'silver': dict(a='#46546e', b='#7a8cae', c='#b4c6e0', d='#f4f8ff', T='#dfe8f2', t='#4e5e7e', X='#9fd0ff', x='#4a78b8', out='#1c2434'),
     'spirit_iron': dict(a='#2f6a5c', b='#4a9884', c='#7cd0b6', d='#c8f6e6', T='#f4fff9', t='#3a7c6c', X='#ffffff', x='#9ee8d2', out='#142e28'),
     'moonsteel': dict(a='#2f5296', b='#4a7fcb', c='#7ab4ea', d='#c4e4ff', T='#ffffff', t='#345aa0', X='#fff6c0', x='#e0b44a', out='#101c3c'),
     'sunstone': dict(a='#8c4a0c', b='#c77614', c='#f0a020', d='#ffd86a', T='#fff6c0', t='#e0602a', X='#ffffff', x='#ffe27a', out='#4a2406'),
     'vermilion': dict(a='#7c2422', b='#b03a2e', c='#e0563a', d='#fb9a60', T='#f0c450', t='#ba8228', X='#fff0a8', x='#d09030', out='#320e0e'),
     'gehenite': dict(a='#2c1a47', b='#4a2f7a', c='#6c459f', d='#9a6ad0', T='#ff9640', t='#c8462a', X='#ffd678', x='#ff9640', out='#0e0618'),
+    'bloodstone': dict(a='#3c0c14', b='#7a1a26', c='#b83040', d='#f07a82', T='#e8c8c0', t='#4a1018', X='#ff8a96', x='#c0243a', out='#1a0408'),
+    'emerald': dict(a='#0e5a2a', b='#1c9a48', c='#44d870', d='#b8ffd0', T='#f0fff4', t='#0e6a34', X='#ffffff', x='#8affb0', out='#05301a'),
+    'lapis': dict(a='#14307a', b='#2a52c0', c='#4f7de6', d='#9ab8ff', T='#f0d060', t='#a8801c', X='#ffe27a', x='#c8a030', out='#0a1640'),
     'wolfhide': dict(a='#4a3426', b='#76563c', c='#a07a56', d='#d2b48c', T='#eadfc8', t='#8c8472', X='#e8c040', x='#a07820', out='#241810'),
     'batskin': dict(a='#2c1628', b='#4e2c46', c='#7a4668', d='#a8709a', T='#c8a0c0', t='#6a3a5e', X='#ff5a6a', x='#a01e3a', out='#140a14'),
     'shroud': dict(a='#3e4e66', b='#5e7490', c='#8aa0bc', d='#c8d8ea', T='#eaf8ff', t='#6a809c', X='#aaf4ff', x='#4ab0c8', out='#161e2c'),
@@ -64,6 +67,9 @@ HELMET = {
     'sunstone': ["T..T", "dT.d", "bdTd", "bcdd", "tttt", "cKKK", "cKKK", "bKKK", ".b.."],
     'vermilion': ["..dd", ".bdd", "bcdd", "bcdd", "TTTT", "cKKK", "cKKK", "bKKK", "tt.."],
     'gehenite': ["T..d", "Tb.d", "tbdd", "bddc", "TTXX", "cKKK", "cKKK", "bKKK", "abK."],
+    'bloodstone': ["..T.", ".dT.", "bdcd", "bcdd", "bcXx", "cKKK", "cKkk", "bKKK", ".b.."],
+    'emerald': ["...d", "..dd", ".dcd", "dcXd", "bccb", "cKKK", "cKKK", "bKKK", ".bb."],
+    'lapis': ["...d", ".bcd", "bcdd", "bccc", "tTTT", "bKKK", "bKKK", "bKKK", "t..."],
     'wolfhide': ["dc..", "dcbb", "bcdd", "bcdd", "TTTT", "cKKK", "cKKK", "TKKK", "T..."],
     'batskin': ["d...", "dd..", "bd.d", "bcdd", "bcdd", "cKKK", "cKKK", "bKKK", ".b.."],
     'shroud': ["...d", "..dd", "..cd", ".bcd", "bbcd", "bKKK", "bKKK", "bKKK", "bb.."],
@@ -71,17 +77,20 @@ HELMET = {
     'chitin': ["..dd", ".bdc", "bcdd", "bXXd", "bXKK", ".cKK", ".aKK", "..bb", "...."],
 }
 CHEST = {
-    'frostgold': ["Td....", "dTcb..", "cccdb.", "abcddd", ".adddc", "..dXXc", "..cXXc", "..cccc", "..TTTT", "..abbb", "...abb"],
-    'silver': ["dd....", "dTTb..", "cccdb.", "abTddd", ".adddc", "..ddcc", "..cTTc", "..cccc", "..TTTT", "..abbb", "...abb"],
-    'spirit_iron': ["dd....", "dccb..", "cccdb.", "abcddT", ".addcT", "..ddcT", "..cdcT", "..cccT", "..TTTT", "..abbb", "...abb"],
-    'moonsteel': ["ddd...", "dccdb.", "ccccdb", "abcddd", ".adTdc", "..TTcc", "..cTcc", "..cccc", "..TTTT", "..abbb", "...abb"],
-    'sunstone': ["dT....", "dTcb..", "cccdb.", "abcddd", ".adddc", "..ddXX", "..cdXX", "..cccc", "..ttTT", "..abbb", "...abb"],
-    'vermilion': ["dd....", "dccb..", "cccdb.", "abcddd", "TTTTTT", "..ddcc", "..cdcc", "..cccc", "TTTTTT", "..abbb", "...abb"],
+    'frostgold': ["..dd..", "..dTb.", "cccdb.", "abcddd", ".adddc", "..dXXc", "..cXXc", "..cccc", "..TTTT", "..abbb", "...abb"],
+    'silver': ["dddd..", "dTTcb.", "cdddcb", "abTddd", ".adddc", "..ddcc", "..cTTc", "..cccc", "..TTTT", "..abbb", "...abb"],
+    'spirit_iron': ["......", ".dd...", ".dcb..", ".bcddT", "..addT", "..ddcT", "..cdcT", "..cccT", ".TTTTT", ".abbbb", ".abbbb"],
+    'moonsteel': ["d.....", "dd..d.", "dccdb.", "abcddd", ".adTdc", "..TTcc", "..cTcc", "..cccc", "..TTTT", "..abbb", "...abb"],
+    'sunstone': ["T.T...", "dTdTb.", "cccdb.", "abcddd", ".adddc", "..ddXX", "..cdXX", "..cccc", "..ttTT", "..abbb", "...abb"],
+    'vermilion': ["dd....", "dccb..", "cccdb.", "abcddd", "TTTTTT", "..ddcc", "..cdcc", "..cccc", "TTTTTT", ".abbbb", ".abbbb"],
     'gehenite': ["T.d...", "dddb..", "cccdb.", "abcddd", ".addXc", "..ddXc", "..cdcc", "..cccc", "..TTtt", "..abbb", "...abb"],
+    'bloodstone': ["ddd...", "dccb..", "dcccb.", "abcddd", "abdddc", "..XXXc", "..XXcc", "..cccc", "..tttt", "..abbb", "..aabb"],
+    'emerald': ["..d...", ".dd...", "dccb..", "abcddd", ".XddXc", "..dXXc", "..cXcc", "..cccc", "..TTTT", "..abbb", "...abb"],
+    'lapis': [".d....", "dccb..", "cccdb.", "abcddd", ".adddc", "..TTTT", "..cdcc", "..cccc", "..TTcc", "..abbb", ".abbbb"],
     'wolfhide': ["TTT...", "TdcT..", "cccdb.", "abTTTT", ".adddc", "..ddcc", "..cdcc", "..cccc", "..TTTT", "..abbb", "...abb"],
     'batskin': ["dd....", "dccb..", "cccdb.", "abcddd", "bbadcc", "bb.dcc", "b..cdc", "...ccc", "..TTTT", "..abbb", "...abb"],
     'shroud': ["..dd..", "ddcb..", "cccdb.", "abcddd", ".adddc", "..ddcc", "..cdcc", "..cbcc", "..cbcc", "..abab", "...a.b"],
-    'boneplate': ["dd....", "dTcb..", "cccdb.", "abTTTT", ".adddc", "..TTTT", "..cdcc", "..TTTT", "..cccc", "..abbb", "...abb"],
+    'boneplate': ["T.T...", "dTcb..", "cccdb.", "abTTTT", ".adddK", "..TTTT", "..cdcK", "..TTTT", "..cccK", "..abbb", "...abb"],
     'chitin': ["dd.d..", "ddcb..", "ccccb.", "abcddd", ".adddc", "..tttt", "..dcdc", "..tttt", "..ccTT", "..abbb", "...abb"],
 }
 LEGS = {
@@ -92,6 +101,9 @@ LEGS = {
     'sunstone': ["tttt", "ddcc", "dcbb", "dcb.", "cT..", "cb..", "cb..", "bb..", "tt..", "aa.."],
     'vermilion': ["TTTT", "ddcc", "dcbb", "dcb.", "TT..", "cb..", "cb..", "bb..", "TT..", "aa.."],
     'gehenite': ["TTtt", "dccc", "dcbb", "ddb.", "dX..", "cb..", "cb..", "cb..", "bb..", "ba.."],
+    'bloodstone': ["tttt", "ddcc", "dcbb", "dXb.", "cX..", "cb..", "cb..", "bb..", "tt..", "aa.."],
+    'emerald': ["TTTT", "ddcc", "dcXb", "dcb.", "cX..", "cb..", "cb..", "bb..", "TT..", "aa.."],
+    'lapis': ["TTTT", "ddcc", "dcbb", "dcb.", "cc..", "cb..", "cb..", "bb..", "tt..", "aa.."],
     'wolfhide': ["TTTT", "ddcc", "dcbb", "dcb.", "cc..", "cb..", "cb..", "bbT.", "TTT.", "T.T."],
     'batskin': ["TTTT", "ddcc", "dcbb", "dcb.", "cc..", "cb..", "cb..", "bb..", "ba..", "a..."],
     'shroud': ["bbbb", "ddcc", "dcbb", "dcb.", "cc..", "cb..", "cb..", "bb..", "b.b.", "a..a"],
@@ -106,6 +118,9 @@ BOOT = {
     'sunstone': ["..dd", "..dT", "..dc", "..cc", "..cb", ".ccb", "ccba", "tta."],
     'vermilion': ["..dd", "..dc", "..Tc", "..cc", "..cb", ".ccb", "ccba", "Tta."],
     'gehenite': ["..dd", "..cX", "..cc", "..cb", "..cb", ".ccb", "ccba", "bbaa"],
+    'bloodstone': ["..dd", "..dc", "..cX", "..cc", "..cb", ".ccb", "ccba", "tta."],
+    'emerald': ["..dd", "..dX", "..dc", "..cc", "..cb", ".ccb", "ccba", "TTa."],
+    'lapis': ["..dd", "..dc", "..cc", "..cb", "..tT", ".ccb", "ccba", "tta."],
     'wolfhide': ["..TT", "..TT", "..dc", "..cc", "..cb", ".ccb", "ccba", "tta."],
     'batskin': ["..dd", "..dc", "..cc", "..cb", ".ccb", ".ccb", "ccba", "ba.."],
     'shroud': ["..bb", "..bb", "..cb", "..cb", "..cb", ".cbb", "cbba", "b.ba"],
@@ -184,19 +199,24 @@ class Painter:
         nm = self.name
         r = self.n(x, y)
         if nm == 'frostgold':
-            t = 1 if r > .22 else 0
-            if r < .05:
-                return 'T'
-            if r > .93:
+            # gold in hammered vertical bars, a frost of blue crystals gathered in clusters
+            bar = x % 4
+            if (x // 4 * 7 + y * 3) % 17 in (0, 1) and bar in (1, 2):
+                return 'T' if (x + y) % 2 else 't'
+            if bar == 0:
+                return 0
+            if bar == 3:
                 return 2
-            return t
+            return 1 if r > .3 else 0
         if nm == 'silver':
-            px, py = x % 4, y % 4
-            if px == 0 or py == 0:
-                return 2 if (px == 0 and py == 0) else (0 if py == 0 else 1)
-            if px == 3 or py == 3:
-                return 2
-            return 1 if (px, py) != (2, 2) else 0
+            # overlapping scales: a lit rim, a body and a dark lap, each row shifted by half a scale
+            sy = y % 3
+            sx = (x + (y // 3 % 2) * 2) % 4
+            if sy == 0:
+                return 0
+            if sy == 2:
+                return 3 if sx in (0, 3) else 2
+            return 1 if sx not in (0,) else 2
         if nm == 'spirit_iron':
             if x % 3 == 0:
                 return 2
@@ -231,6 +251,27 @@ class Painter:
             if (x * 3 + y * 5) % 31 == 1:
                 return 't'
             return 2 if r > .12 else 1
+        if nm == 'bloodstone':
+            # dark red slabs cut by bright veins and a few drops of blood
+            if (x * 5 + y * 3) % 13 == 0:
+                return 'T'
+            vein = (x + 2 * y) % 9
+            if vein == 0:
+                return 0
+            return 3 if (x // 3 + y // 3) % 2 else 2 if r > .15 else 1
+        if nm == 'emerald':
+            # cut facets: a lattice of small diamonds, bright at the centre of each, dark in the seams
+            d = abs(x % 6 - 3) + abs(y % 6 - 3)
+            if d <= 1:
+                return 0
+            return 1 if d == 2 else (2 if d == 3 else 3)
+        if nm == 'lapis':
+            # deep blue with specks of gold
+            if r < .07:
+                return 'T'
+            if r < .12:
+                return 't'
+            return 1 if (x + y // 2) % 4 else 2 if r > .5 else 0
         if nm == 'wolfhide':
             k = (y + int(self.n(x, 0, 5) * 5)) % 5
             t = 1 if k < 3 else 2
@@ -367,6 +408,7 @@ def paint_humanoid(name):
         'frostgold': ["..G..", ".GTG.", "GTTTG", ".GTG.", "..G.."], 'silver': ["T.T.T", ".TGT.", "TGGGT", ".TGT.", "T.T.T"],
         'spirit_iron': ["..T..", ".TGT.", "TGGGT", ".TGT.", "..T.."], 'moonsteel': [".TTT.", "T.G..", "T.G..", "T.G..", ".TTT."],
         'sunstone': ["..T..", "T.G.T", ".GGG.", "T.G.T", "..T.."], 'vermilion': ["TTTTT", "T.G.T", "TGGGT", "T.G.T", "TTTTT"], 'gehenite': ["g.T.g", ".gTg.", "gTGTg", ".gTg.", "g.T.g"],
+        'bloodstone': ["T.G.T", ".GGG.", "..G..", ".T.T.", "..T.."], 'emerald': [".G.G.", "GGGGG", ".GGG.", "..G..", "..G.."], 'lapis': ["T...T", ".TGT.", "TGGGT", ".TGT.", "T...T"],
         'wolfhide': ["T.T.T", ".TTT.", "..T..", ".T.T.", "T...T"], 'batskin': ["T...T", "TT.TT", ".TGT.", "..T..", "..T.."],
         'shroud': ["..T..", ".T.T.", "T.G.T", ".T.T.", "..T.."], 'boneplate': ["TT.TT", ".TTT.", "TTTTT", ".TTT.", "TT.TT"],
         'chitin': ["T.G.T", ".TGT.", "..G..", ".TGT.", "T.G.T"],
@@ -390,7 +432,7 @@ def paint_leggings(name):
     for x0 in (0, 4, 8, 12):
         p.face(im, x0, 20, 4, 12, 'leg', hem=cloth)
     # knee guards on the front
-    knee = {'silver': ["TT", "TT"], 'boneplate': ["TT", "tT"], 'chitin': ["TG", "gT"], 'frostgold': ["TG", "GT"], 'moonsteel': ["TG", "TT"]}.get(name)
+    knee = {'silver': ["TT", "TT"], 'boneplate': ["TT", "tT"], 'chitin': ["TG", "gT"], 'frostgold': ["TG", "GT"], 'moonsteel': ["TG", "TT"], 'emerald': ["GG", "gG"], 'bloodstone': ["GT", "tG"]}.get(name)
     if knee:
         for x0 in (4,):
             p.mark(im, x0 + 1, 25, 2, 2, knee, name)

@@ -92,6 +92,9 @@ final class Gear {
     new Armor("shroud", "Wraithshroud", true, 12, 1, 4, 3, 1, 1f, 0f, 26, false, "wraith_shroud"),
     new Armor("boneplate", "Boneplate", true, 24, 3, 6, 5, 3, 1f, .05f, 8, false, "ossified_plate"),
     new Armor("chitin", "Chitin", true, 38, 4, 8, 7, 3, 2.5f, .05f, 12, false, "fiend_chitin"),
+    new Armor("bloodstone", "Bloodstone", false, 34, 3, 8, 7, 3, 2f, 0f, 14, false, "bloodstone"),
+    new Armor("emerald", "Emerald", false, 24, 2, 6, 5, 3, .5f, 0f, 25, false, "emerald"),
+    new Armor("lapis", "Lapis", false, 16, 2, 5, 4, 2, 0f, 0f, 30, false, "lapis_lazuli"),
   };
 
   static final ArmorType[] PARTS = {ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS};
@@ -296,6 +299,8 @@ final class Gear {
       case "vermilion" -> List.of(new Passive(Attributes.BURNING_TIME, -.125, false));
       case "sunstone" -> List.of(new Passive(Attributes.BURNING_TIME, -.2, false));
       case "moonsteel" -> List.of(new Passive(Attributes.SNEAKING_SPEED, .05, false));
+      case "emerald" -> List.of(new Passive(Attributes.LUCK, .5, false));
+      case "lapis" -> List.of(new Passive(Attributes.OXYGEN_BONUS, .5, false), new Passive(Attributes.SUBMERGED_MINING_SPEED, .15, false));
       default -> List.of();
     };
   }
@@ -416,6 +421,7 @@ final class Gear {
     if (head.id.equals("shroud") && !p.onGround() && p.isShiftKeyDown() && p.getDeltaMovement().y < -.2 && full(p, "shroud"))
       p.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.SLOW_FALLING, 30, 0, true, false, true));
     else if (head.id.equals("chitin") && p.hasEffect(MobEffects.POISON) && full(p, "chitin")) p.removeEffect(MobEffects.POISON);
+    else if (head.id.equals("bloodstone") && p.hasEffect(Brews.BLEEDING) && full(p, "bloodstone")) p.removeEffect(Brews.BLEEDING);
     else if (head.id.equals("moonsteel") && full(p, "moonsteel") && night(p.level(), p.blockPosition()))
       p.addEffect(new net.minecraft.world.effect.MobEffectInstance(MobEffects.SPEED, 50, 0, true, false, true));
   }
@@ -434,15 +440,18 @@ final class Gear {
   static final Map<String, String> TOOL_LINE2 = Map.of(
       "moonsteel", T.n("Strikes 15% harder under the open night sky."),
       "sunstone", T.n("Strikes set the undead alight."));
-  static final Map<String, String> SET_LINE = Map.of(
-      "silver", T.n("Each piece: attacks by vampires and werewolves hurt 4% less."),
-      "frostgold", T.n("Powder snow cannot freeze the wearer."),
-      "shroud", T.n("Full set: sneak while falling to float down slowly."),
-      "boneplate", T.n("Full set: the undead strike 15% softer."),
-      "chitin", T.n("Full set: poison cannot take hold."),
-      "sunstone", T.n("Full set: undead that strike you catch fire."),
-      "moonsteel", T.n("Full set: Speed I under the open night sky."),
-      "gehenite", T.n("Fireproof: it survives fire and lava."));
+  static final Map<String, String> SET_LINE = Map.ofEntries(
+      Map.entry("bloodstone", T.n("Full set: Bleeding cannot take hold.")),
+      Map.entry("emerald", T.n("Each piece: +0.5 luck.")),
+      Map.entry("lapis", T.n("Each piece: breathe longer and mine faster under water.")),
+      Map.entry("silver", T.n("Each piece: attacks by vampires and werewolves hurt 4% less.")),
+      Map.entry("frostgold", T.n("Powder snow cannot freeze the wearer.")),
+      Map.entry("shroud", T.n("Full set: sneak while falling to float down slowly.")),
+      Map.entry("boneplate", T.n("Full set: the undead strike 15% softer.")),
+      Map.entry("chitin", T.n("Full set: poison cannot take hold.")),
+      Map.entry("sunstone", T.n("Full set: undead that strike you catch fire.")),
+      Map.entry("moonsteel", T.n("Full set: Speed I under the open night sky.")),
+      Map.entry("gehenite", T.n("Fireproof: it survives fire and lava.")));
 
   static void tooltip(ItemTooltipEvent e) {
     var i = info(e.getItemStack());

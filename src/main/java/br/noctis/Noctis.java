@@ -150,6 +150,7 @@ public class Noctis {
     Ores.init();
     RealmOres.init();
     Gear.init();
+    GearKit.init(bus);
     WorldBrain.init();
     PlaceNames.init();
     NpcBrain.init();

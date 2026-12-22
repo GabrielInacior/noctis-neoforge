@@ -50,6 +50,24 @@
      "Burn time 12% shorter per piece."
     ],
     [
+     "Lapis",
+     "=13",
+     "=0",
+     "Each piece: breathe longer and mine faster under water. Repaired with lapis lazuli."
+    ],
+    [
+     "Emerald",
+     "=16",
+     "=0.5",
+     "Each piece: +0.5 luck. Repaired with emeralds."
+    ],
+    [
+     "Bloodstone",
+     "=21",
+     "=2",
+     "Full set: Bleeding cannot take hold."
+    ],
+    [
      "Gehenite",
      "=26",
      "=4",
@@ -69,11 +87,14 @@
   {
    "t": "items",
    "ids": [
+    "lapis_helmet",
     "frostgold_helmet",
     "silver_helmet",
+    "emerald_helmet",
     "spirit_iron_helmet",
     "moonsteel_helmet",
     "sunstone_helmet",
+    "bloodstone_helmet",
     "vermilion_helmet",
     "gehenite_helmet"
    ]

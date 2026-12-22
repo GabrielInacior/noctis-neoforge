@@ -77,6 +77,10 @@
     "noctis:shroud_helmet",
     "noctis:boneplate_helmet",
     "noctis:chitin_helmet",
-    "noctis:sunstone_helmet"
+    "noctis:sunstone_helmet",
+    "noctis:miners_headlamp",
+    "noctis:bloodstone_helmet",
+    "noctis:emerald_helmet",
+    "noctis:lapis_helmet"
   ]
 }

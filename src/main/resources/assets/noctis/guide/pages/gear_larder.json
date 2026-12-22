@@ -1,0 +1,115 @@
+{
+ "blocks": [
+  {
+   "t": "h",
+   "text": "Purified ore"
+  },
+  {
+   "t": "p",
+   "text": "A raw ore and a pinch of Silver Dust, worked together, make a purified lump of that metal. The furnace or the blast furnace turns the lump into two ingots, where the raw ore gave one. The net gain is half an ingot for each pinch of dust."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Lump",
+    "Made from",
+    "Smelts to"
+   ],
+   "rows": [
+    [
+     "Purified Silver",
+     "Raw Silver, Silver Dust",
+     "2 Silver Ingots"
+    ],
+    [
+     "Purified Spirit Iron",
+     "Raw Spirit Iron, Silver Dust",
+     "2 Spirit Iron Ingots"
+    ],
+    [
+     "Purified Frostgold",
+     "Raw Frostgold, Silver Dust",
+     "2 Frostgold Ingots"
+    ],
+    [
+     "Purified Moonsteel",
+     "Raw Moonsteel, Silver Dust",
+     "2 Moonsteel"
+    ]
+   ]
+  },
+  {
+   "t": "h",
+   "text": "Larder"
+  },
+  {
+   "t": "p",
+   "text": "Werewolves and their hounds now leave Raw Beast Meat. Cook it in a furnace, smoker or campfire for Beast Jerky, a dense meal that keeps hunger away. Root Stew takes a bowl, a ghostroot, a potato and a gravecap and gives the bowl back."
+  },
+  {
+   "t": "h",
+   "text": "Small charms"
+  },
+  {
+   "t": "p",
+   "text": "The first levels of the charm slots are open to every soul. Each is two or three drops with a nugget, and none needs a pact."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Charm",
+    "Level",
+    "Gives"
+   ],
+   "rows": [
+    [
+     "Bone Ring",
+     "=8",
+     "+0.5 damage; 5% less from monsters"
+    ],
+    [
+     "Wolfhide Belt",
+     "=8",
+     "+1 armour; +10% knockback resistance"
+    ],
+    [
+     "Membrane Charm",
+     "=8",
+     "3% to slip a blow; +4% speed at night"
+    ],
+    [
+     "Shroud Pin",
+     "=18",
+     "6% less from the undead; night vision in the dark"
+    ],
+    [
+     "Chitin Clasp",
+     "=18",
+     "+1 armour; +1 toughness"
+    ]
+   ]
+  },
+  {
+   "t": "items",
+   "ids": [
+    "purified_silver",
+    "purified_spirit_iron",
+    "purified_frostgold",
+    "purified_moonsteel",
+    "raw_beast_meat",
+    "beast_jerky",
+    "root_stew",
+    "bone_ring",
+    "wolfhide_belt",
+    "membrane_charm",
+    "shroud_pin",
+    "chitin_clasp"
+   ]
+  },
+  {
+   "t": "recipe",
+   "result": "root_stew",
+   "max": 1
+  }
+ ]
+}

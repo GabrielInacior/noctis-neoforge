@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "NNN",
+    "NCN",
+    "NNN"
+  ],
+  "key": {
+    "N": "noctis:silver_nugget",
+    "C": "minecraft:torch"
+  },
+  "result": {
+    "id": "noctis:silver_lantern",
+    "count": 1
+  }
+}

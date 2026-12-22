@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "ingredient": "noctis:purified_frostgold",
+  "result": {
+    "id": "noctis:frostgold_ingot",
+    "count": 2
+  },
+  "group": "frostgold_ingot_refined"
+}

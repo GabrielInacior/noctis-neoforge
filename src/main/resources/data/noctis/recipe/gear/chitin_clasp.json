@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:fiend_chitin",
+    "noctis:fiend_chitin",
+    "minecraft:slime_ball",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "noctis:chitin_clasp",
+    "count": 1
+  }
+}

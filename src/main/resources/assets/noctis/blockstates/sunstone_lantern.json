@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "noctis:block/sunstone_lantern"
+    },
+    "hanging=true": {
+      "model": "noctis:block/sunstone_lantern_hanging"
+    }
+  }
+}

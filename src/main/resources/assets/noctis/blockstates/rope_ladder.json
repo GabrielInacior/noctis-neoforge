@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "noctis:block/rope_ladder"
+    },
+    "facing=east": {
+      "model": "noctis:block/rope_ladder",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "noctis:block/rope_ladder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "noctis:block/rope_ladder",
+      "y": 270
+    }
+  }
+}

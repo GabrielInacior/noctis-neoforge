@@ -11,6 +11,21 @@
 - [ ] Hold the Blood Web open at the whole-web zoom (F) with a level 90 character: the links, the nodes and the minimap draw in the same order as before (a lit link under its node, the next-up ring over the node).
 - [ ] In the map (M) with 50 or more waypoints: icons keep their plates, the hovered one stays on top, the tabs and the rail stay above the icons.
 - [ ] Run `./gradlew.bat build`, `runGameTestServer` and check `unzip -l build/libs/noctis-*.jar | grep -iE "Showcase|Preview|CastleWalk|GenScan"` prints nothing.
+## Plain gear, round two (21/12/2026, branch wt/gear2)
+
+Design: [GEAR.md](GEAR.md) section 2.6. Automated, **observed passing**: `GearTest` 2085 checks inside the required `pactos` run (All 4 required tests passed), `python tools/gear_check.py`, `guide_check.py`, `i18n_check.py` (pt_br 0 errors). **Implemented and unit-tested only, still to test in play:**
+
+1. Whetstone: hold a sword in one hand and a whetstone in the other, use it; the tooltip of the sword shows the edge and the seconds left; hit a zombie with a silver edge (about 25 percent more) and a cow (no change); wait the time out and confirm the edge is gone; log out and in during the edge. Try an Armory sword: it must refuse.
+2. Quench: sneak and use Holy Water (brew it first) and a Blood Vial with a sword in the other hand; the bottle returns empty. Forge Bench: the same on the block; double time; the sword is mended a tenth.
+3. Silver, sunstone and moonsteel arrows and bolts in a bow, the Hunter's Crossbow and the Gehenite Arbalest; the Repeating Crossbow still takes only arrows.
+4. Bandages cure Bleeding; the Hunter's Dressing also cures Poison and Silver Poison. Armourer's and Hidewright's kits mend only the right worn pieces.
+5. Quiver refuses stone, pouch refuses iron, satchel takes both; drag and drop in the inventory and in a chest.
+6. Grappling hook at 24 blocks, at a wall, at the sky (nothing), the rest between uses, fall damage after a pull; rope ladder on a wall and underwater.
+7. Cloak on the chest slot in powder snow; mantle: sneak in the air and in a dark cave; headlamp in a cave and above ground. Look at the three worn layers in F5 and in third person on a moving player (observed on armour stands only: `docs/gallery/gear2_worn_*.png`).
+8. Potions in a brewing stand: each drop on an Awkward Potion, redstone for the long form, Holy Water from Water and Silver Dust; drink, splash (the undead take damage), a tipped arrow; the effect icons and names in both languages; Night Eyes and Wolf Sense make creatures glow.
+9. Purified lumps: raw ore + silver dust, furnace and blast furnace give two ingots; jerky in a smoker and a campfire; root stew returns the bowl; werewolves drop raw beast meat.
+10. The five charms in their slots with and without a pact; lapis (breath, underwater mining), emerald (luck) and bloodstone (full set removes Bleeding) armour.
+
 ## Plain gear: tools, metal armour, monster armour (21/12/2026, branch wt/gear)
 
 Design and numbers: [GEAR.md](GEAR.md). Automated: `GearTest` (inside the required `pactos` run), `python tools/gear_check.py` (also in `tools/check.py`), `python tools/ore_check.py`, `python tools/guide_check.py`, `python tools/i18n_check.py`.

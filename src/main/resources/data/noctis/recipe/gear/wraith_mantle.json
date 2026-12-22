@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "DED",
+    "DDD",
+    "D D"
+  ],
+  "key": {
+    "D": "noctis:wraith_shroud",
+    "E": "noctis:ectoplasm"
+  },
+  "result": {
+    "id": "noctis:wraith_mantle",
+    "count": 1
+  }
+}

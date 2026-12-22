@@ -1,0 +1,87 @@
+@page gear_edges | cat=gear | icon=silver_whetstone | see=gear_crafts,gear_tools,gear_field
+title: Whetstones, Edges and the Forge Bench ¦ Pedras de amolar, fios e a Bancada de Forja
+summary: A whetstone, a bottle of holy water or a Blood Vial leaves a short-lived edge on a vanilla sword or a plain-gear tool. ¦ Uma pedra de amolar, um frasco de água benta ou um Frasco de Sangue deixam um fio de curta duração em uma espada comum ou numa ferramenta simples.
+An edge is a state of the blade, not a spell: it adds a few percent of damage in one situation for a few minutes, and then it is gone. Hold the weapon in one hand and use the whetstone in the other. Each stone has a short rest of twenty seconds between two uses and loses one use of its own durability. Bloodline blades and the Armory weapons cannot be edged: they have their own arts. ¦ Um fio é um estado da lâmina, não um feitiço: acrescenta alguns por cento de dano em uma situação por alguns minutos, e depois some. Segure a arma em uma mão e use a pedra de amolar na outra. Cada pedra descansa vinte segundos entre dois usos e perde um uso da própria durabilidade. Lâminas de linhagem e as armas do Arsenal não podem receber fio: elas têm suas próprias artes.
+T| Whetstone ¦ Pedra de amolar | Edge ¦ Fio | Effect ¦ Efeito | Time ¦ Tempo | Uses ¦ Usos
+R| Spirit Iron Whetstone ¦ Pedra de Amolar de Ferro-Espírito | Keen ¦ Afiado | +10% damage ¦ +10% de dano | 150 s | 24
+R| Silver Whetstone ¦ Pedra de Amolar de Prata | Silvered ¦ Prateado | +25% against vampires, werewolves and the undead ¦ +25% contra vampiros, lobisomens e mortos-vivos | 150 s | 20
+R| Moonsteel Whetstone ¦ Pedra de Amolar de Aço-lunar | Moonlit ¦ Lunar | +20% at night and in the Threshold ¦ +20% à noite e no Limiar | 200 s | 24
+R| Sunstone Whetstone ¦ Pedra de Amolar de Pedra-solar | Sunlit ¦ Solar | +15% in daylight under open sky; the undead catch fire ¦ +15% de dia, sob céu aberto; os mortos-vivos pegam fogo | 150 s | 24
+R| Vermilion Whetstone ¦ Pedra de Amolar de Vermelhão | Searing ¦ Abrasador | +8% damage and the target burns for two seconds ¦ +8% de dano e o alvo queima por dois segundos | 150 s | 30
+# Quenching ¦ Têmpera
+Sneak and use a bottle of Holy Water, or a Blood Vial, with a weapon in the other hand: the blade takes the Blessed edge (+20% against vampires, werewolves and the undead, 5 minutes) or the Bloodied edge (a hit heals up to half a heart, 3 minutes). The bottle comes back empty. ¦ Agache e use um frasco de Água Benta, ou um Frasco de Sangue, com uma arma na outra mão: a lâmina recebe o fio Abençoado (+20% contra vampiros, lobisomens e mortos-vivos, 5 minutos) ou o fio Sangrento (um golpe cura até meio coração, 3 minutos). O frasco volta vazio.
+# The Forge Bench ¦ A Bancada de Forja
+Use the bench with a whetstone, holy water or a Blood Vial in one hand and a weapon in the other: the edge lasts twice as long, the stone loses nothing, and a tenth of the blade's durability is mended. Nothing opens; everything happens in the hand. ¦ Use a bancada com uma pedra de amolar, água benta ou um Frasco de Sangue em uma mão e uma arma na outra: o fio dura o dobro, a pedra não perde nada e um décimo da durabilidade da lâmina é consertado. Nada se abre; tudo acontece na mão.
+!tip The tooltip of an edged blade shows the edge and the seconds left. ¦ A dica de uma lâmina com fio mostra o fio e os segundos restantes.
+items: spirit_iron_whetstone silver_whetstone moonsteel_whetstone sunstone_whetstone vermilion_whetstone forge_bench
+recipe: silver_whetstone 1
+recipe: forge_bench 1
+
+@page gear_field | cat=gear | icon=bandage | see=gear_edges,gear_brews,gear_larder
+title: Field Gear ¦ Equipamento de campo
+summary: Bandages, repair kits, pouches, rope, a grappling hook, three lanterns, two cloaks and a miner's headlamp. ¦ Bandagens, kits de conserto, bolsas, corda, um gancho de escalada, três lanternas, duas capas e um capacete de mineiro.
+Small things for the long road. None of them belongs to a pact, and none changes an art or a Power Level. ¦ Pequenas coisas para a estrada longa. Nenhuma pertence a um pacto e nenhuma muda uma arte ou um Nível de Poder.
+T| Item ¦ Item | Made from ¦ Feito de | Use ¦ Uso
+R| Linen Bandage ¦ Bandagem de Linho | White wool, string ¦ Lã branca, linha | Eat: Regeneration for 8 seconds; cures Bleeding ¦ Coma: Regeneração por 8 segundos; cura Hemorragia
+R| Hunter's Dressing ¦ Curativo do Caçador | Bandage, silver dust, bat membrane ¦ Bandagem, pó de prata, membrana de morcego | Eat: stronger Regeneration; cures Bleeding, Poison and Silver Poison ¦ Coma: Regeneração mais forte; cura Hemorragia, Veneno e Veneno de Prata
+R| Armourer's Kit ¦ Kit do Armeiro | Leather, iron ingot, string, moonsteel nugget ¦ Couro, lingote de ferro, linha, pepita de aço-lunar | Mends a quarter of every worn metal or gem piece; 4 uses ¦ Conserta um quarto de cada peça de metal ou gema vestida; 4 usos
+R| Hidewright's Kit ¦ Kit do Peleiro | Leather, werewolf hide, bat membrane, string ¦ Couro, couro de lobisomem, membrana de morcego, linha | The same for hide, bone, shroud and cloak pieces; 4 uses ¦ O mesmo para peças de couro, osso, mortalha e capas; 4 usos
+R| Hide Satchel ¦ Alforje de Couro | String, werewolf hide ¦ Linha, couro de lobisomem | A bundle that takes anything a bundle takes ¦ Uma trouxa que leva tudo o que uma trouxa leva
+R| Batskin Quiver ¦ Aljava de Pele de Morcego | String, bat membrane ¦ Linha, membrana de morcego | A bundle that takes arrows only, silver ones included ¦ Uma trouxa que só leva flechas, inclusive as de prata
+R| Herb Pouch ¦ Bolsa de Ervas | String, leather ¦ Linha, couro | A bundle that takes herbs, flowers and mushrooms only ¦ Uma trouxa que só leva ervas, flores e cogumelos
+R| Rope, Rope Ladder ¦ Corda, Escada de Corda | String; rope and sticks ¦ Linha; corda e gravetos | A ladder that hangs from any wall ¦ Uma escada que pende de qualquer parede
+R| Grappling Hook ¦ Gancho de Escalada | Iron ingots, iron chain, rope ¦ Lingotes de ferro, corrente de ferro, corda | Use toward a block within 24: it pulls you there; 2 seconds' rest ¦ Use na direção de um bloco a até 24: ele puxa você até lá; 2 segundos de descanso
+R| Silver, Moonsteel and Sunstone Lanterns ¦ Lanternas de Prata, Aço-lunar e Pedra-solar | Nuggets or shards and a torch or lamp ¦ Pepitas ou fragmentos e uma tocha ou lâmpada | Light 15, 13 and 15; stand or hang ¦ Luz 15, 13 e 15; ficam de pé ou pendem
+R| Travelling Cloak ¦ Capa de Viajante | Werewolf hide, leather ¦ Couro de lobisomem, couro | Chest piece: powder snow does not freeze you; sneak faster ¦ Peça de peito: a neve em pó não congela você; agachado anda mais rápido
+R| Wraith Mantle ¦ Manto Espectral | Wraith shroud, ectoplasm ¦ Mortalha de espectro, ectoplasma | Chest piece: sneak in the air to fall slowly, in the dark to vanish ¦ Peça de peito: agache no ar para cair devagar, no escuro para sumir
+R| Miner's Headlamp ¦ Capacete de Mineiro | Iron ingots, moonsteel lamp ¦ Lingotes de ferro, lâmpada de aço-lunar | Night Vision where it is dark; wears slowly ¦ Visão Noturna onde está escuro; desgasta devagar
+!tip The Armourer's Kit and the Hidewright's Kit mend only the plain gear sets; bloodline armour keeps its own ways of repair. ¦ O Kit do Armeiro e o Kit do Peleiro consertam só os conjuntos simples; a armadura de linhagem tem seus próprios meios de conserto.
+items: bandage hunters_dressing armourers_kit hidewrights_kit hide_satchel batskin_quiver herb_pouch rope rope_ladder grappling_hook silver_lantern moonsteel_lantern sunstone_lantern travelling_cloak wraith_mantle miners_headlamp
+recipe: bandage 1
+recipe: grappling_hook 1
+
+@page gear_brews | cat=gear | icon=silver_arrow | see=gear_edges,gear_field,gear_larder
+title: Ammunition and Brewing ¦ Munição e poções
+summary: Four kinds of arrows and bolts, and six potions for the brewing stand made from monster drops. ¦ Quatro tipos de flechas e virotes, e seis poções para o suporte de poções feitas de drops de monstros.
+Silver, sunstone and moonsteel ammunition are arrow-type items: a bow, the Hunter's Crossbow and the Gehenite Arbalest take them like arrows, and the Repeating Crossbow is unchanged. Each craft makes four. ¦ A munição de prata, pedra-solar e aço-lunar é de tipo flecha: um arco, a Besta do Caçador e a Arbalesta de Gehenita aceitam como flechas, e a Besta de Repetição não muda. Cada receita faz quatro.
+T| Ammunition ¦ Munição | Effect ¦ Efeito
+R| Silver Arrow ¦ Flecha de Prata | +30% against vampires, werewolves and the undead ¦ +30% contra vampiros, lobisomens e mortos-vivos
+R| Silver Bolt ¦ Virote de Prata | +40% against the same ¦ +40% contra os mesmos
+R| Sunstone Arrow ¦ Flecha de Pedra-solar | +10% damage; the target burns for four seconds ¦ +10% de dano; o alvo queima por quatro segundos
+R| Moonsteel Arrow ¦ Flecha de Aço-lunar | +20% at night and in the Threshold ¦ +20% à noite e no Limiar
+# Potions ¦ Poções
+Brew a monster drop into an Awkward Potion. Redstone makes the long form. Every potion comes also as a splash potion, a lingering potion and a tipped arrow. ¦ Prepare um drop de monstro numa Poção Estranha. Redstone faz a forma longa. Toda poção vem também como poção arremessável, persistente e flecha de ponta.
+T| Potion ¦ Poção | Drop ¦ Drop | Effect ¦ Efeito
+R| Shroud Step ¦ Passo Espectral | Wraith Shroud ¦ Mortalha de Espectro | Safe falls 4 blocks longer and sneak faster; 3 min (8 long) ¦ Quedas seguras 4 blocos maiores e anda mais rápido agachado; 3 min (8 longa)
+R| Stoneskin ¦ Pele de Pedra | Ossified Plate ¦ Placa Ossificada | +4 armour, knockback resistance, 5% slower; 2 min (5 long) ¦ +4 de armadura, resistência a empurrão, 5% mais lento; 2 min (5 longa)
+R| Chitin Ward ¦ Guarda de Quitina | Fiend Chitin ¦ Quitina Demoníaca | +3 toughness; Poison is cleared as it lands; 3 min (8 long) ¦ +3 de robustez; o Veneno é limpo ao surgir; 3 min (8 longa)
+R| Night Eyes ¦ Olhos da Noite | Bat Membrane ¦ Membrana de Morcego | Hostile monsters within 14 blocks glow; 3 min (8 long) ¦ Monstros hostis a até 14 blocos brilham; 3 min (8 longa)
+R| Wolf Sense ¦ Faro de Lobo | Werewolf Hide ¦ Couro de Lobisomem | Creatures below 60% health within 16 blocks glow; 3 min (8 long) ¦ Criaturas abaixo de 60% de vida a até 16 blocos brilham; 3 min (8 longa)
+R| Holy Water ¦ Água Benta | Silver Dust on Water ¦ Pó de Prata na Água | Drink: cleanses Bleeding and Poison. Thrown or lingering: vampires, werewolves and the undead take 2 damage a second for 6 seconds ¦ Beba: limpa Hemorragia e Veneno. Arremessada: vampiros, lobisomens e mortos-vivos sofrem 2 de dano por segundo por 6 segundos
+!tip Holy Water is also what the quench uses at a Forge Bench or with a weapon in the other hand. ¦ A Água Benta também é o que a têmpera usa, na Bancada de Forja ou com uma arma na outra mão.
+items: silver_arrow silver_bolt sunstone_arrow moonsteel_arrow
+recipe: silver_arrow 1
+recipe: silver_bolt 1
+
+@page gear_larder | cat=gear | icon=purified_silver | see=gear_field,gear_metals,gear_brews
+title: Refined Ore, Larder and Small Charms ¦ Minério refinado, despensa e pequenos amuletos
+summary: Purified ore that smelts to two ingots, beast jerky and root stew, and five charms made of what monsters leave. ¦ Minério purificado que derrete em dois lingotes, charque de fera e ensopado de raízes, e cinco amuletos feitos do que os monstros deixam.
+# Purified ore ¦ Minério purificado
+A raw ore and a pinch of Silver Dust, worked together, make a purified lump of that metal. The furnace or the blast furnace turns the lump into two ingots, where the raw ore gave one. The net gain is half an ingot for each pinch of dust. ¦ Um minério bruto e uma pitada de Pó de Prata, trabalhados juntos, fazem um bloco purificado daquele metal. O forno ou o alto-forno transforma o bloco em dois lingotes, onde o minério bruto dava um. O ganho líquido é meio lingote por pitada de pó.
+T| Lump ¦ Bloco | Made from ¦ Feito de | Smelts to ¦ Derrete em
+R| Purified Silver ¦ Prata Purificada | Raw Silver, Silver Dust ¦ Prata Bruta, Pó de Prata | 2 Silver Ingots ¦ 2 Lingotes de Prata
+R| Purified Spirit Iron ¦ Ferro-Espírito Purificado | Raw Spirit Iron, Silver Dust ¦ Ferro-Espírito Bruto, Pó de Prata | 2 Spirit Iron Ingots ¦ 2 Lingotes de Ferro-Espírito
+R| Purified Frostgold ¦ Ouro-Geada Purificado | Raw Frostgold, Silver Dust ¦ Ouro-Geada Bruto, Pó de Prata | 2 Frostgold Ingots ¦ 2 Lingotes de Ouro-Geada
+R| Purified Moonsteel ¦ Aço-lunar Purificado | Raw Moonsteel, Silver Dust ¦ Aço-lunar Bruto, Pó de Prata | 2 Moonsteel ¦ 2 Aço-lunar
+# Larder ¦ Despensa
+Werewolves and their hounds now leave Raw Beast Meat. Cook it in a furnace, smoker or campfire for Beast Jerky, a dense meal that keeps hunger away. Root Stew takes a bowl, a ghostroot, a potato and a gravecap and gives the bowl back. ¦ Lobisomens e seus cães agora deixam Carne Bruta de Fera. Cozinhe no forno, defumador ou fogueira para ter Charque de Fera, uma refeição densa que afasta a fome. O Ensopado de Raízes leva uma tigela, uma ghostroot, uma batata e um gravecap, e devolve a tigela.
+# Small charms ¦ Pequenos amuletos
+The first levels of the charm slots are open to every soul. Each is two or three drops with a nugget, and none needs a pact. ¦ Os primeiros níveis dos espaços de amuletos estão abertos a toda alma. Cada um leva dois ou três drops e uma pepita, e nenhum exige um pacto.
+T| Charm ¦ Amuleto | Level ¦ Nível | Gives ¦ Dá
+R| Bone Ring ¦ Anel de Osso | 8 | +0.5 damage; 5% less from monsters ¦ +0,5 de dano; 5% menos de monstros
+R| Wolfhide Belt ¦ Cinto de Pele de Lobo | 8 | +1 armour; +10% knockback resistance ¦ +1 de armadura; +10% de resistência a empurrão
+R| Membrane Charm ¦ Amuleto de Membrana | 8 | 3% to slip a blow; +4% speed at night ¦ 3% de escapar de um golpe; +4% de velocidade à noite
+R| Shroud Pin ¦ Broche de Mortalha | 18 | 6% less from the undead; night vision in the dark ¦ 6% menos dos mortos-vivos; visão noturna no escuro
+R| Chitin Clasp ¦ Fecho de Quitina | 18 | +1 armour; +1 toughness ¦ +1 de armadura; +1 de robustez
+items: purified_silver purified_spirit_iron purified_frostgold purified_moonsteel raw_beast_meat beast_jerky root_stew bone_ring wolfhide_belt membrane_charm shroud_pin chitin_clasp
+recipe: root_stew 1

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "noctis:wraith_shroud",
+    "noctis:wraith_shroud",
+    "minecraft:iron_nugget",
+    "noctis:ectoplasm"
+  ],
+  "result": {
+    "id": "noctis:shroud_pin",
+    "count": 1
+  }
+}

@@ -77,6 +77,11 @@
     "noctis:shroud_chestplate",
     "noctis:boneplate_chestplate",
     "noctis:chitin_chestplate",
-    "noctis:sunstone_chestplate"
+    "noctis:sunstone_chestplate",
+    "noctis:travelling_cloak",
+    "noctis:wraith_mantle",
+    "noctis:bloodstone_chestplate",
+    "noctis:emerald_chestplate",
+    "noctis:lapis_chestplate"
   ]
 }
