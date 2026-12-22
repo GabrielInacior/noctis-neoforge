@@ -29058,5 +29058,7 @@
   "subtitles.noctis.voice.zealot_pyrebearer.death": "Zealot Pyre-Bearer falls",
   "subtitles.noctis.voice.zealot_pyrebearer.hurt": "Zealot Pyre-Bearer recoils",
   "trim_pattern.noctis.crescent": "Crescent Armor Trim",
-  "trim_pattern.noctis.talon": "Talon Armor Trim"
+  "trim_pattern.noctis.talon": "Talon Armor Trim",
+  "subtitles.noctis.hall.organ_swell": "The great organ swells",
+  "subtitles.noctis.hall.organ_arrival": "An organ chord sounds"
 }

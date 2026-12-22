@@ -2194,7 +2194,8 @@ def main():
     sset = ROOT / 'src/main/java/br/noctis/SoundSet.java'
     if sset.exists(): jids |= set(re.findall(r'"([a-z0-9_.]+)"', sset.read_text(encoding='utf8')))
     if not (a.only or a.prefix):  # region.* loops are frozen files from the old oath_audio.py and live only in sounds.json
-        lost = sorted(i for i in jids - set(ids) if not i.startswith('region.'))
+        import music_organ  # the Hall's organ music has its own synthesizer and writes its own entries
+        lost = sorted(i for i in jids - set(ids) - set(music_organ.IDS) if not i.startswith('region.'))
         assert not lost, ('ids the Java code registers but no generator makes', lost)
     pending = [i for i in ids if i not in jids]
     assert shutil.which('ffmpeg'), 'ffmpeg not on PATH'

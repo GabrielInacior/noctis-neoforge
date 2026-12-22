@@ -4998,7 +4998,7 @@
   "music.hall": {
     "sounds": [
       {
-        "name": "noctis:music/hall_1",
+        "name": "noctis:organ/hall",
         "stream": true
       }
     ]
@@ -5303,6 +5303,56 @@
     "subtitle": "subtitles.noctis.lord.18.warning",
     "sounds": [
       "noctis:lord/18.warning_1"
+    ]
+  },
+  "music.hall_hush": {
+    "sounds": [
+      {
+        "name": "noctis:organ/hall_hush",
+        "stream": true
+      }
+    ]
+  },
+  "music.hall_vampire": {
+    "sounds": [
+      {
+        "name": "noctis:organ/hall_vampire",
+        "stream": true
+      }
+    ]
+  },
+  "music.hall_wolf": {
+    "sounds": [
+      {
+        "name": "noctis:organ/hall_wolf",
+        "stream": true
+      }
+    ]
+  },
+  "music.hall_hunter": {
+    "sounds": [
+      {
+        "name": "noctis:organ/hall_hunter",
+        "stream": true
+      }
+    ]
+  },
+  "hall.organ_swell": {
+    "subtitle": "subtitles.noctis.hall.organ_swell",
+    "sounds": [
+      {
+        "name": "noctis:organ/swell",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "hall.organ_arrival": {
+    "subtitle": "subtitles.noctis.hall.organ_arrival",
+    "sounds": [
+      {
+        "name": "noctis:organ/arrival",
+        "attenuation_distance": 64
+      }
     ]
   }
 }
