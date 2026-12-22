@@ -58,6 +58,19 @@ final class PerfBudget {
         for (var r : d.fac[f]) cards.add(NemesisNet.card(d, r, me, now, 0));
         pageCards.add(cards);
       }
+      // the plate over a head is built from the lite card, every ten ticks for every player near a Nemesis: it must say the same as the full card, for less
+      boolean same = true;
+      for (var r : everyone) {
+        var full = NemesisNet.card(d, r, me, now, 0);
+        var lite = NemesisNet.card(d, r, me, now, 0, true);
+        same &= full.name().getString().equals(lite.name().getString()) && full.rankName().getString().equals(lite.rankName().getString()) && full.epithet().getString().equals(lite.epithet().getString())
+            && full.knowledge() == lite.knowledge() && full.mine() == lite.mine() && full.hidden() == lite.hidden() && full.traits().size() == lite.traits().size() && full.rank() == lite.rank();
+      }
+      long fullNs = PerfTest.medianNs(9, () -> { for (var r : everyone) NemesisNet.card(d, r, me, now, 0); });
+      long liteNs = PerfTest.medianNs(9, () -> { for (var r : everyone) NemesisNet.card(d, r, me, now, 0, true); });
+      test.assertTrue(same, "Perf budget: the lite card says what a plate shows, as the full card does");
+      test.assertTrue(liteNs < fullNs, "Perf budget: the lite card costs less than the full card (" + liteNs / 1000 + " us against " + fullNs / 1000 + " us for " + everyone.size() + " cards)");
+      NemesisTest.LOG.info("[PerfBudget] cards: full {} us, lite {} us for {} cards", fullNs / 1000, liteNs / 1000, everyone.size());
       t0 = System.nanoTime();
       for (int f = 0; f < 9; f++) {
         // the page of one clan: the edges that touch it, cut to what the player knows
@@ -74,6 +87,12 @@ final class PerfBudget {
       for (int i = 0; i < 2000; i++) if (NemesisRecall.compose(d, one, me, "Ayla", now + i * 100L, null, new java.util.Random(i)) != null) said++;
       long recallNs = (System.nanoTime() - t0) / 2000;
       test.assertTrue(said > 1000 && recallNs < 400_000L, "Perf budget: a recall is composed in under 0.4 ms (" + recallNs / 1000 + " us, " + said + " of 2000 composed; " + why + ")");
+      // saving: the book is written to NBT on every save of the world, so its time and its size are budgets too (the median of seven writes, not one sample)
+      long encodeNs = PerfTest.medianNs(7, () -> NemesisData.toTag(d));
+      long saved = PerfTest.nbtBytes(NemesisData.toTag(d));
+      test.assertTrue(encodeNs < 100_000_000L, "Perf budget: writing a full Nemesis book takes under 100 ms (median of seven: " + encodeNs / 1000 + " us)");
+      test.assertTrue(saved < 400_000L, "Perf budget: a full Nemesis book saves in under 400 KB (" + saved + " bytes)");
+      NemesisTest.LOG.info("[PerfBudget] save: Nemesis book {} us, {} bytes", encodeNs / 1000, saved);
       NemesisTest.LOG.info("[PerfBudget] depth: graph {} us ({} edges), clan page edges {} us, recall {} us", edgeNs / 1000, edges, pageNs / 1000, recallNs / 1000);
     } finally {
       Nemesis.capOverride = null;
@@ -133,6 +152,10 @@ final class PerfBudget {
     Ledger.HUD.remove(p.getUUID());
     DialogueScripts.preload();
     test.assertTrue(DialogueScripts.scripts().size() > 300, "Perf budget: the dialogue scripts load (" + DialogueScripts.scripts().size() + ")");
+    // the story tables the preload thread builds: after it, the first Story step of a player reads them instead of building them (it cost 2.7 to 5 ms in the live profile)
+    Story.load();
+    long storyNs = PerfTest.medianNs(7, Story::delivered);
+    test.assertTrue(Story.delivered().size() > 30 && storyNs < 1_000_000L, "Perf budget: the delivered story scenes are a list that is built once (" + Story.delivered().size() + " scenes, " + storyNs / 1000 + " us to read)");
     // the client draws hundreds of texts a frame through T.s: it keeps what it derives from the English text, and still answers the same
     test.assertTrue(T.s("%s of %s", 3, "x").equals("3 of x") && T.s("%s of %s", 4, "y").equals("4 of y"), "Perf budget: T.s with arguments formats every call afresh");
     test.assertTrue(T.s("40% damage").equals("40% damage") && T.s("§7Quiet.").equals("§7Quiet.") && T.s("Quiet.").equals("Quiet."), "Perf budget: T.s keeps a bare percent sign and the leading colour code");

@@ -1,5 +1,17 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Final optimization round (22/12/2026, branch wt/opt3)
+
+- **Implemented and passing, GameTest:** `PerfBudget` (inside `pactos`): a full Nemesis book is written in under 100 ms (median of seven) and saves under 400 KB; the lite Nemesis card equals the full card on name, rank, epithet, knowledge, `mine`, `hidden`, trait count and rank, and costs less; the delivered story list is a list built once. `WorldBrainTest` and `NpcBrainTest` budgets use the quietest of three runs. Expect `All 4 required tests passed :)`.
+- **Observed, harness (`docs/PERFORMANCE.md` "Final round"):** lite card 14.9 -> 0.72 us; Bonds screen 278 -> 217 us; the block hashes of Limiar and Gehena are the same in six runs and with the two worldgen variants that were tried and removed.
+- **Inferred, not proved:** that the dialogue preload thread removes the 2.3 to 5.3 ms first Story step (the live harness still showed it); that `ArmourGlow` per piece is under 0.3 us.
+- **Not observed (needs a person):**
+- [ ] Open Clans, Bonds tab, with a clan that knows several bonds: the graph, the legend, the words under it and the focus (click a face) look as before; switch the language to Portuguese and back: the words are in the new language (the wrap cache is cleared by the reload).
+- [ ] Open the Path screen (U), all five tabs, at GUI scale 2 and 3: wrapped texts look as before, nothing is cut that was not cut.
+- [ ] Walk up to a Nemesis in a settlement and in the wild: the plate over the head shows rank, name, epithet and traits as before, and is not resent every tick.
+- [ ] Generate a new Limiar and Gehena world on a seed you know: nothing changed against the previous build (no data of worldgen was changed).
+- [ ] Run `./gradlew.bat build`, `runGameTestServer`, and `unzip -l build/libs/noctis-*.jar | grep -iE "Showcase|Preview|CastleWalk|GenScan"` prints nothing.
+
 ## Depth round (22/12/2026, branch wt/rpg2)
 
 - **Implemented and passing, GameTest:** `DepthTest` (tables complete and bounded, doctrine rules and costs, Renown never negative, feats pay once and stay under the ten point cap, titles, glyph slots by mastery rank, Paragon points never pass the ranks, Torment ceiling, nothing leaks between two players, the state survives a copy of the player's data, payloads round trip, absurd requests change nothing). `PactTest` expectations of Web points count the bonus points.

@@ -804,7 +804,9 @@ final class NpcBrain {
     public void start() {
       var m = d.mind;
       boolean run = m.slot == Slot.SHELTER || m.slot == Slot.MUSTER;
+      long pt = Perf.t();
       failed = !d.getNavigation().moveTo(m.target.getX() + .5, m.target.getY(), m.target.getZ() + .5, run ? 1.0 : .55);
+      Perf.end(">NpcBrain.moveTo", pt);
     }
 
     @Override

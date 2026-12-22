@@ -64,7 +64,7 @@ final class ProgressScreen extends Screen {
 
   /** Wrapped text; returns the y after it. Stops at {@code limit} so nothing is drawn over the border. */
   int wrap(GuiGraphicsExtractor g, String s, int x, int y, int w, int color, int limit) {
-    for (var line : font.split(Component.literal(s), w)) {
+    for (var line : UiKit.split(font, s, w)) {
       if (y + 9 > limit) break;
       g.text(font, line, x, y, color, false);
       y += 10;

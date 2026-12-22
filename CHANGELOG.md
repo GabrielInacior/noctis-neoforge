@@ -1,5 +1,15 @@
 # Changelog
 
+## Final optimization round (22/12/2026, branch wt/opt3)
+
+Numbers, method and the changes that were tried and thrown away: [docs/PERFORMANCE.md](docs/PERFORMANCE.md) "Final round". Status: implemented, measured on one machine, GameTest green; **not observed on a long real server**.
+
+- **What changed in the game.** The Nemesis plate over a head is built from a lite card (`NemesisNet.card(..., lite)`: no memories, no "seen where", no dossier, no mole file) and costs 0.7 us instead of 14.9 us; the delivered Story scenes and the story tables are built on the dialogue preload thread; the Bonds and Path screens keep their maps and wrapped text between frames (`UiKit.split`, cleared on every resource reload): Bonds screen extraction 278 -> 217 us and 362 -> 249 KB a frame, Path doctrines 207 -> 161 us. Nothing visible changed (screens compared pixel by pixel). **No save format changed and no payload was added** (the Ledger registrar stays `'20'`).
+- **Tried and not kept**, all exact and none faster: grouping the biome tests of the Limiar and Gehena surface rules, a chunk generator with the biome lookup of the surface stage read from an array, and a cap on the residents' path searches per tick (it only helps by delaying walks).
+- **Harness.** `PerfTest dimensions` now places its area by the dimension name instead of the order of the levels, so its block hashes are the same in every run, and reports `worldSeed`, `blocksHash_*` and `surfaceChunks`; `-PnoctisPerfDimR`; new Perf sections (`>SceneTalk.*`, `>Story.step`, `>NpcBrain.moveTo`, `>NemesisNet.plates.*`); save times in `PerfTest scale`; client groups `bonds` and `path`, `-PnoctisClientShots`.
+- **Budgets.** `PerfBudget` holds a full Nemesis book to 100 ms and 400 KB when written, checks that the lite card says what the full card says for less, and that the story list is built once; `WorldBrainTest` and `NpcBrainTest` take the quietest of three runs instead of one average.
+- **Still slow**: Limiar about 100 ms and Gehena about 70 ms per chunk (vanilla light, features, surface and noise); the residents' A* searches (1.2 ms a tick at 800 denizens); the Clans pyramid (an entity render per face). Not measured: GPU, a real multiplayer connection, dimension travel.
+
 ## Depth round: doctrines, glyphs, feats, Torment, Paragon and the Path screen (22/12/2026, branch wt/rpg2)
 
 Design, audit and calibration: [docs/PROGRESSION.md](docs/PROGRESSION.md) "Depth round". Status: implemented, simulated and unit-tested; **not yet played by a person**.

@@ -260,7 +260,7 @@ final class ClansScreen extends Screen {
     int rows = Nemesis.MAX_RANK;
     // the Elder sits above the Prince, outside the chart: one line over the pyramid
     String elder = pages.elder().getString();
-    var elderLines = elder.isBlank() ? List.<net.minecraft.util.FormattedCharSequence>of() : font.split(Component.literal(elder), cw);
+    var elderLines = elder.isBlank() ? List.<net.minecraft.util.FormattedCharSequence>of() : UiKit.split(font, elder, cw);
     int top = elderLines.isEmpty() ? 0 : 3 + 10 * Math.min(2, elderLines.size());
     for (int i = 0; i < Math.min(2, elderLines.size()); i++) g.text(font, elderLines.get(i), cx, cy + 1 + 10 * i, elder.contains("robbed") ? RED : GOLD, false);
     if (top > 0) g.fill(cx, cy + top - 1, cx + cw, cy + top, LINE);
@@ -734,7 +734,7 @@ final class ClansScreen extends Screen {
   }
 
   private int side(GuiGraphicsExtractor g, String text, int x, int y, int tw, int color) {
-    for (FormattedCharSequence row : font.split(Component.literal(text), Math.max(20, tw))) {
+    for (FormattedCharSequence row : UiKit.split(font, text, Math.max(20, tw))) {
       g.text(font, row, x, y, color, false);
       y += 10;
     }
@@ -794,6 +794,12 @@ final class ClansScreen extends Screen {
     return f >= 0 ? Denizens.FACTIONS[f].title().getString() : "?";
   }
 
+  private Object bondLinks, bondCardsSrc, bondOuterSrc;
+  private int bondOffSeen = -1;
+  private HashMap<String, Card> bondCards;
+  private HashMap<String, NemesisNet.Outer> bondOuter;
+  private ArrayList<NemesisNet.Link> bondVis;
+
   private void bonds(GuiGraphicsExtractor g, int mx, int my) {
     int y = cy + 4 - scroll, top = y;
     // the filters
@@ -814,15 +820,25 @@ final class ClansScreen extends Screen {
       bx += bw + 3;
     }
     y += 24;
-    var cards = new HashMap<String, Card>();
-    for (var c : pages.cards()) cards.put(c.id(), c);
-    var outer = new HashMap<String, NemesisNet.Outer>();
-    for (var o : pages.outer()) outer.put(o.id(), o);
-    var vis = new ArrayList<NemesisNet.Link>();
-    for (var k : pages.links()) {
-      int grp = group(k.kind());
-      if (grp >= 0 && (bondOff >> grp & 1) == 0) vis.add(k);
+    // the maps and the list of visible bonds only change with a new page from the server or a filter, not every frame
+    if (bondLinks != pages.links() || bondCardsSrc != pages.cards() || bondOuterSrc != pages.outer() || bondOffSeen != bondOff) {
+      bondLinks = pages.links();
+      bondCardsSrc = pages.cards();
+      bondOuterSrc = pages.outer();
+      bondOffSeen = bondOff;
+      bondCards = new HashMap<>();
+      for (var c : pages.cards()) bondCards.put(c.id(), c);
+      bondOuter = new HashMap<>();
+      for (var o : pages.outer()) bondOuter.put(o.id(), o);
+      bondVis = new ArrayList<>();
+      for (var k : pages.links()) {
+        int grp = group(k.kind());
+        if (grp >= 0 && (bondOff >> grp & 1) == 0) bondVis.add(k);
+      }
     }
+    var cards = bondCards;
+    var outer = bondOuter;
+    var vis = bondVis;
     if (vis.isEmpty()) {
       y = paragraph(g, pages.links().isEmpty() ? TC.s("You know of no bonds between them yet. They are learned by knowing people well: meet them, fight them, take them alive.") : TC.s("Every kind of bond is switched off."), cx, y, cw, FAINT);
       scrollMax = Math.max(0, y - top - ch + 12);
@@ -983,7 +999,7 @@ final class ClansScreen extends Screen {
   // ------------------------------------------------------------------ helpers
 
   private int paragraph(GuiGraphicsExtractor g, String text, int x, int y, int tw, int color) {
-    for (FormattedCharSequence row : font.split(Component.literal(text), Math.max(20, tw))) {
+    for (FormattedCharSequence row : UiKit.split(font, text, Math.max(20, tw))) {
       if (y > cy - 10 && y < cy + ch) g.text(font, row, x, y, color, false);
       y += 10;
     }

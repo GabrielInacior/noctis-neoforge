@@ -95,7 +95,7 @@ final class PerfShowcase {
   /** Records FRAMES frames after the warm-up, under {@code name}. */
   private static final String SHOTS = System.getProperty("noctis.cshots");
   private static final java.util.Set<String> SHOT_DONE = new java.util.HashSet<>();
-  private static final java.util.Set<String> SHOT_OF = java.util.Set.of("web.L90.zoom1", "web.L1.fit_overview", "clans.tab0", "clans.tab2", "journal.tab0", "guide.first_page_steady", "arts.screen", "atlas.map_MEDIUM_still", "atlas.map_HIGH_still");
+  private static final java.util.Set<String> SHOT_OF = java.util.Set.of("web.L90.zoom1", "web.L1.fit_overview", "clans.tab0", "clans.tab2", "bonds.still", "bonds.focus", "path.tab0", "path.tab2", "path.tab4", "journal.tab0", "guide.first_page_steady", "arts.screen", "atlas.map_MEDIUM_still", "atlas.map_HIGH_still");
 
   static void phase(String name) {
     phase(name, FRAMES, null, 60, 0);
@@ -172,6 +172,8 @@ final class PerfShowcase {
     if (group("hud")) hud();
     if (group("web")) web();
     if (group("clans")) clans();
+    if (group("bonds")) bonds();
+    if (group("path")) path();
     if (group("journal")) journal();
     if (group("guide")) guide();
     if (group("spells")) spells();
@@ -382,6 +384,60 @@ final class PerfShowcase {
       });
       wait(8);
       phase("clans.tab" + tab);
+    }
+    close();
+  }
+
+  // ----------------------------------------------------------------------------------------------- Bonds and Path (the depth rounds of 22/12/2026)
+
+  /** The Bonds tab of the Clans screen over a book with 70 days of life in it (the graph is what the 240 edges of the book make), still and with a person pointed at. */
+  static void bonds() {
+    stage(1, 0, 40, false);
+    server(p -> {
+      NemesisBody.encounters = false;
+      Nemesis2Showcase.world(p);
+    });
+    wait(10);
+    once(() -> KeyMapping.click(NemesisClient.CLANS.getKey()));
+    until("the Clans screen", () -> Minecraft.getInstance().screen instanceof ClansScreen);
+    wait(20);
+    once(() -> {
+      if (Minecraft.getInstance().screen instanceof ClansScreen s) s.show(ClansScreen.BONDS, false);
+    });
+    wait(8);
+    phase("bonds.still");
+    once(() -> {
+      if (Minecraft.getInstance().screen instanceof ClansScreen s) s.focus(s.busiest(), 0);
+    });
+    wait(8);
+    phase("bonds.focus");
+    once(() -> {
+      if (Minecraft.getInstance().screen instanceof ClansScreen s) s.show(ClansScreen.WORLD, false);
+    });
+    wait(8);
+    phase("bonds.world_tab");
+    close();
+  }
+
+  /** The Path screen, every tab, at Blood Level 90 with a doctrine, glyphs and some feats. */
+  static void path() {
+    stage(1, 0, 90, false);
+    server(p -> {
+      Progress.chooseDoctrine(p, 0, 0);
+      Progress.addRenown(p, 4000);
+      Progress.sync(p);
+    });
+    wait(10);
+    once(() -> Minecraft.getInstance().setScreen(new ProgressScreen(1)));
+    until("the Path screen", () -> Minecraft.getInstance().screen instanceof ProgressScreen);
+    wait(20);
+    for (int tab = 0; tab < ProgressScreen.TABS.length; tab++) {
+      int t = tab;
+      once(() -> {
+        if (Minecraft.getInstance().screen instanceof ProgressScreen s) s.tab = t;
+      });
+      wait(8);
+      phase("path.tab" + tab);
     }
     close();
   }

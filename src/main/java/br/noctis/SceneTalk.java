@@ -646,10 +646,27 @@ final class SceneTalk {
     }
     if (p.isSpectator() || !p.isAlive()) return;
     long now = p.level().getGameTime();
-    if (parley(p, now)) return;
-    if (p.tickCount % 40 == 0 && due(p, now)) return;
-    if (p.tickCount % 60 == 0 && Story.step(p, now)) return;
-    if (p.tickCount % 100 == 0) wander(p, now);
+    long pt = Perf.t();
+    boolean spoke = parley(p, now);
+    Perf.end(">SceneTalk.parley", pt);
+    if (spoke) return;
+    if (p.tickCount % 40 == 0) {
+      pt = Perf.t();
+      spoke = due(p, now);
+      Perf.end(">SceneTalk.due", pt);
+      if (spoke) return;
+    }
+    if (p.tickCount % 60 == 0) {
+      pt = Perf.t();
+      spoke = Story.step(p, now);
+      Perf.end(">Story.step", pt);
+      if (spoke) return;
+    }
+    if (p.tickCount % 100 == 0) {
+      pt = Perf.t();
+      wander(p, now);
+      Perf.end(">SceneTalk.wander", pt);
+    }
   }
 
   static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {

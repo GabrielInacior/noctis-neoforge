@@ -103,7 +103,10 @@ public class NoctisClient {
             });
     // the baked GUI panels are made from the sheets of the resource packs: made again after a reload
     bus.addListener((net.neoforged.neoforge.client.event.AddClientReloadListenersEvent e) -> e.addListener(Identifier.fromNamespaceAndPath("noctis", "panel_bake"),
-        (net.minecraft.server.packs.resources.ResourceManagerReloadListener) rm -> PanelBake.drop()));
+        (net.minecraft.server.packs.resources.ResourceManagerReloadListener) rm -> {
+          PanelBake.drop();
+          UiKit.dropSplits();
+        }));
     BloodClient.init(bus);
     NeoForge.EVENT_BUS.addListener(PactShortcuts::attach);
     NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) -> {PlaceNet.clear(); ProgressNet.state = null;});

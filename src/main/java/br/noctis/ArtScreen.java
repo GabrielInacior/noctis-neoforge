@@ -216,7 +216,7 @@ final class ArtScreen extends Screen {
     int show = hover >= 0 ? hover : focus;
     if (show < 0) {
       int yy = py + 14;
-      for (var s : font.split(Component.literal(TC.s("Choose an art to read it. Then click a slot below, or press 1 to 5, to equip it.")), pw - 20)) {
+      for (var s : UiKit.split(font, TC.s("Choose an art to read it. Then click a slot below, or press 1 to 5, to equip it."), pw - 20)) {
         g.text(font, s, px + 10, yy, 0xffac91a2, false);
         yy += 10;
       }
@@ -252,7 +252,7 @@ final class ArtScreen extends Screen {
         cx += w + 3;
       }
       int yy = cy + 18;
-      for (var s : font.split(Component.literal(a.text()), pw - 18)) {
+      for (var s : UiKit.split(font, a.text(), pw - 18)) {
         if (yy > bottom - 10) break;
         g.text(font, s, px + 9, yy, 0xffd3c1bf, false);
         yy += 10;
@@ -293,7 +293,7 @@ final class ArtScreen extends Screen {
         String hint = show != focus ? TC.s("Click to select") : !open ? TC.s("Learn it in the Blood Web (J)") : a.kind() == Arts.Kind.FORM ? TC.s("Press 1 - 5 or click the form slot") : TC.s("Press 1 - 5 to equip");
         int ink = show == focus && !open ? 0xffe0354f : 0xff8a7a8a;
         // translations are longer than the English: wrap upwards from the foot of the panel while there is room, shrink otherwise
-        var rows = font.split(Component.literal(hint), pw - 18);
+        var rows = UiKit.split(font, hint, pw - 18);
         int hy = bottom - 9 - (rows.size() - 1) * 9;
         if (rows.size() == 1 || hy >= yy - 2) for (var row : rows) {
           g.text(font, row, px + 9, hy, ink, false);
