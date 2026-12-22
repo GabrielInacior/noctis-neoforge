@@ -1,5 +1,15 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Nemesis and named voice bodies (22/12/2026, branch wt/looks)
+
+- **Implemented and passing, GameTest** (`NemesisLookTest`, inside `pactos`): every composed part exists and is painted, all thirty weapons have a model, 20000 random looks wear what they claim, the look survives the name, a glaive reaches further, every named voice has a distinct body.
+- **Observed, preview client** (`-PnoctisShowcase=looks`): thirty weapon cases, all marks front and back, mid-blows, the thirty-two voices, the dossier portrait.
+- **Inferred, not observed:** frame cost with many Nemeses at once (meshes are cached; not measured), animation while walking and fighting at speed.
+- [ ] Fight one of each grip: the blow reads and the longer reach feels fair.
+- [ ] Meet Wenna on a first night: the name plate shows and she walks and talks as before.
+- [ ] Invisibility, glowing outline and F3+B hitboxes on a Nemesis and on Wenna.
+- [ ] A crowded raid with several Nemeses: frame time.
+
 ## UI design system (22/12/2026, branch wt/ui3)
 
 - **Observed, preview client** (`-PnoctisShowcase=ui3`): every screen in en_us at 1280x800 scale 3, and passes in pt_br at 854x480 scale 2 and 1280x960 scale 4. Before and after pairs in `docs/gallery/ui3-*.png`.

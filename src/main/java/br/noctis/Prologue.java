@@ -230,7 +230,7 @@ final class Prologue {
     m.setSilent(true);
     m.setPersistenceRequired();
     m.addTag(MENTOR);
-    m.setCustomName(T.tr("§eWenna Sallow, Lamp-Warden"));
+    m.setCustomName(T.tr("§eWenna Sallow, Lamp-Warden").copy().withStyle(s -> s.withInsertion(CastLook.INSERT + "wenna")));
     m.setCustomNameVisible(true);
     m.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.SOUL_LANTERN));
     m.setDropChance(EquipmentSlot.MAINHAND, 0);

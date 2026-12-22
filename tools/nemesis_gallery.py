@@ -66,6 +66,27 @@ def sheet(cells, cols, path):
     print(path.name, small.size, buf.tell())
 
 
+# what the scripts say of each voice (tools/dialogue_src CAST), shortened to what a body can show
+VOICES = {
+    'wenna': 'keeps the last road lamps; brisk, dry, very tired', 'bellamy': 'blood merchant, honeyed salesman',
+    'lucan': 'your sire; patient, witty and tired', 'calliope': 'dry, pedantic archivist with a ledger',
+    'ottoline': 'seneschal, perfect courtesy', 'ulf': 'counts on notched sticks, trader',
+    'sigrun': 'rough mentor who lost a litter to silver', 'aud': 'herbalist, hiding the moon madness',
+    'brenna': 'stoic packleader, quotes the Law', 'anselm': 'nitpicking quartermaster with a ledger',
+    'edric': 'gruff drill-master, lost two fingers', 'cecily': 'gentle apothecary, clinical and bright',
+    'helena': 'inquisitor who pours her own tea', 'beatrix': 'captain, clipped orders',
+    'isaure': 'bladewright, forges keys into thorn brooches', 'fenwick': 'gleeful hemomancer and alchemist',
+    'verbena': 'noble; rose-rot is turning her to petals', 'thaddeus': 'quiet merchant, writes prices on glass',
+    'isidor': 'bladewright losing his hands', 'orsolya': 'dowager, slow, old',
+    'pell': 'nervous candle-seller', 'kethra': 'forgemistress, spits in the coals',
+    'cormac': 'archivist who burns names into ashbooks', 'tallow': 'relic hawker with a sack and a cough',
+    'hush': 'seer who never speaks, writes in frost', 'skarn': 'packleader who bangs a bone on the table',
+    'roland': 'armorer who measures by weight', 'gideon': 'confessor with a locked book',
+    'sabine': 'abbess, gentle and stubborn', 'eirik': 'jolly mead-brewer', 'gunnhild': 'skald',
+    'ragnvald': 'booming jarl, swears by the axe of his father',
+}
+
+
 def main():
     told = {}
     for line in Path(sys.argv[1]).read_text(encoding='utf-8', errors='replace').splitlines():
@@ -78,6 +99,15 @@ def main():
     for b in range(3):
         marks += [(crop(f'all{b}'), told[f'all{b}']), (crop(f'back{b}'), told[f'back{b}'])]
     sheet(marks, 6, OUT / 'looks-marks.png')
+    names = {}
+    for line in Path(sys.argv[1]).read_text(encoding='utf-8', errors='replace').splitlines():
+        if 'NOCTIS VOICE ' in line:
+            slug, who = line.split('NOCTIS VOICE ', 1)[1].strip().split('|')
+            names[slug] = who
+    voices = [(crop(f'voice_{s}'), [names[s], VOICES.get(s, '')]) for s in names]
+    half = (len(voices) + 1) // 2
+    sheet(voices[:half], 8, OUT / 'looks-voices-1.png')
+    sheet(voices[half:], 8, OUT / 'looks-voices-2.png')
     hits = [(crop(n, (0.25, 0.03, 0.75, 0.99)), [told[n][0], told[n][1], 'mid-blow']) for n in
             ('hit0_0', 'hit0_3', 'hit0_6', 'hit1_0', 'hit1_4', 'hit1_7', 'hit2_0', 'hit2_2')]
     sheet(hits, 4, OUT / 'looks-blows.png')

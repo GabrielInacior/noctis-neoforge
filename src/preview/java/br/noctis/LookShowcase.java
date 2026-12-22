@@ -108,6 +108,44 @@ final class LookShowcase {
         + "|" + (c.trophies > 0 ? c.trophies + " trophies" : "") + (c.kills > 0 ? ", brand" : "") + (c.epithet > 0 ? ", " + NemesisData.Epithet.of(c.epithet).name().toLowerCase() : "") + (tr.length() > 0 ? ", " + tr : ""));
   }
 
+  private static net.minecraft.world.entity.Entity speaker;
+
+  private static void voice(ServerPlayer p, String slug) {
+    clear(p);
+    if (speaker != null) speaker.discard();
+    var l = p.level();
+    var at = new BlockPos(0, -60, 5);
+    String who;
+    if (slug.equals("wenna")) {
+      var m = net.minecraft.world.entity.EntityType.WANDERING_TRADER.spawn(l, at, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+      m.setNoAi(true);
+      m.setCustomName(T.tr("\u00a7eWenna Sallow, Lamp-Warden").copy().withStyle(s -> s.withInsertion(CastLook.INSERT + slug)));
+      speaker = m;
+      who = "Wenna Sallow";
+    } else {
+      int f = 0, role = 0;
+      for (int i = 0; i < Denizens.FACTIONS.length; i++) {
+        var row = Dialogue.RESIDENTS.get(Denizens.FACTIONS[i].id());
+        for (int r = 0; row != null && r < row.length; r++)
+          if (row[r].equals(slug)) {
+            f = i;
+            role = r;
+          }
+      }
+      var d = Denizens.DENIZEN.get().spawn(l, at, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+      d.setup(f, role, 2);
+      d.setNoAi(true);
+      Dialogue.cast(d, slug);
+      speaker = d;
+      who = Dialogue.characterName(slug).getString();
+    }
+    speaker.setSilent(true);
+    speaker.snapTo(.5, -60, 5.2, 154, 0);
+    speaker.setYHeadRot(154);
+    speaker.setYBodyRot(154);
+    System.out.println("NOCTIS VOICE " + slug + "|" + who);
+  }
+
   private static void shot(Minecraft mc, int wait, String id) {
     after(Math.max(1, wait - 2), () -> mc.getToastManager().clear());
     after(2, () -> Showcase.shot(mc, "look_" + id));
@@ -177,8 +215,14 @@ final class LookShowcase {
       });
       shot(mc, 4, c.id);
     }
+    // the named voices of the story, each in the body the game gives it
+    for (var slug : CastLook.voices()) {
+      server(mc, 2, p -> voice(p, slug));
+      shot(mc, 14, "voice_" + slug);
+    }
     // the dossier portrait shows the same body
     server(mc, 5, p -> {
+      if (speaker != null) speaker.discard();
       p.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
       NemesisShowcase.history(p);
       for (var r : Nemesis.data(p.level().getServer()).fac[0]) Nemesis.know(r, p.getUUID(), 3);

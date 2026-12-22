@@ -44,6 +44,14 @@ final class NemesisModel extends PactModel {
     return model;
   }
 
+  private static final Map<String, NemesisModel> CAST = new java.util.HashMap<>();
+
+  /** The body of a named voice (CastLook), or null. */
+  static NemesisModel cast(String slug) {
+    var body = CastLook.body(slug);
+    return body == null ? null : CAST.computeIfAbsent(slug, k -> build(body));
+  }
+
   private final NemesisLook.Body body;
   private final boolean limp;
 
@@ -121,7 +129,7 @@ final class NemesisModel extends PactModel {
         legR = bones.get("legR"), legL = bones.get("legL"), weapon = bones.get("weapon"), weaponL = bones.get("weaponL"), back = bones.get("back"),
         cape = bones.get("cape"), tail = bones.get("tail"), jaw = bones.get("jaw");
     Grip grip = body.grip();
-    int style = body.spec().style();
+    int style = body.style();
     float speed = Math.min(1, s.walkAnimationSpeed * 2), step = s.walkAnimationPos * .6662f, age = s.ageInTicks;
     float t = Math.clamp(s.attackTime, 0, 1), hit = (float) Math.sin(t * Math.PI), wind = (float) Math.sin(Math.sqrt(t) * Math.PI);
     float breath = (float) Math.sin(age * .08f);
@@ -183,6 +191,14 @@ final class NemesisModel extends PactModel {
         wx = HALF_PI + 1.0f;
         wz = 0;
       }
+      case IDLE -> {
+        rx = -.3f;
+        rz = .1f;
+        lx = -.55f;
+        lz = .05f;
+        wx = .3f;
+        wz = -.12f;
+      }
       case CLAWS -> {
         rx = lx = -.2f;
         rz = .3f;
@@ -193,11 +209,11 @@ final class NemesisModel extends PactModel {
     boolean bothBusy = grip == Grip.CROSSBOW;
     armR.xRot = rx + swingR * (grip == Grip.POLE ? .25f : .6f) + breath * .02f;
     armR.zRot = rz + breath * .03f;
-    armL.xRot = lx + (bothBusy ? 0 : swingL) - breath * .02f;
+    armL.xRot = lx + (bothBusy ? 0 : grip == Grip.IDLE ? swingL * .3f : swingL) - breath * .02f;
     armL.zRot = lz - breath * .03f;
     weapon.xRot = wx;
     weapon.zRot = wz;
-    weaponL.xRot = grip == Grip.DUAL ? wx : 0;
+    weaponL.xRot = grip == Grip.DUAL ? wx : grip == Grip.IDLE ? .55f : 0;
     weaponL.zRot = grip == Grip.DUAL ? -wz : 0;
     // a chained head hangs and sways
     if (grip == Grip.FLAIL) weapon.zRot += breath * .08f + (float) Math.sin(step) * .2f * speed;
@@ -242,13 +258,14 @@ final class NemesisModel extends PactModel {
         legR.zRot += .08f;
         legL.zRot -= .08f;
       }
-      default -> {
+      case NemesisPersona.BUTCHER -> {
         lean = .2f;
         head.y += 1;
         armL.zRot -= .15f;
         legR.zRot += .06f;
         legL.zRot -= .06f;
       }
+      default -> {}
     }
 
     // the blow
@@ -308,6 +325,7 @@ final class NemesisModel extends PactModel {
           armR.xRot -= hit * .2f;
           armL.xRot -= hit * .2f;
         }
+        case IDLE -> armR.xRot -= wind * 1.2f;
         case CLAWS -> {
           armR.xRot -= wind * 1.7f;
           armL.xRot -= wind * 1.5f;

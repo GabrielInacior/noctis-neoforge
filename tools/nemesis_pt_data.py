@@ -463,4 +463,4 @@ PT.update({
  "Vengeance": "Vingança",
 })
 
-PT.update({"Elsewhere": "Fora daqui"})
+PT.update({"Elsewhere": "Em outro lugar"})

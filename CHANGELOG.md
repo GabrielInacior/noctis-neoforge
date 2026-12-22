@@ -1,5 +1,18 @@
 # Changelog
 
+## Bodies that match the words: Nemeses and named voices (22/12/2026, branch wt/looks)
+
+Design: [docs/NEMESIS.md](docs/NEMESIS.md) section 13. Status: implemented, GameTest green, captured in the preview client; **no person has played or fought them**.
+
+- **Nemesis bodies are composed from the record**: thirty weapon models, grips and blows by weapon family and style, faces, hair, garments by rank, scars where the text puts them, trophies, trait items. The dossier portrait shows the same body.
+- **Named voices**: Wenna Sallow and the thirty-one named residents each have their own body.
+- **Behaviour**: pole, flail, great and thrusting weapons reach further in melee; hunters drawn with a crossbow are pillagers.
+- No save format or network registrar change. The flat scar, sash and trophy quads were removed.
+
+![Named voices](docs/gallery/looks-voices-1.png)
+
+![Weapons of the Orders](docs/gallery/looks-orders.png)
+
 ## One design system for the whole interface (22/12/2026, branch wt/ui3)
 
 Rules and components: [docs/UI.md](docs/UI.md). Status: implemented and captured in the preview client; **not yet used by a person in play**.

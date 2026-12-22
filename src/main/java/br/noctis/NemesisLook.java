@@ -79,7 +79,8 @@ final class NemesisLook {
 
   // ------------------------------------------------------------------ how a weapon is held
 
-  enum Grip { ONE, THRUST, DUAL, TWO, POLE, FLAIL, CROSSBOW, CLAWS }
+  /** IDLE is a hand that carries something and fights with nothing (the voices of CastLook). */
+  enum Grip { ONE, THRUST, DUAL, TWO, POLE, FLAIL, CROSSBOW, CLAWS, IDLE }
 
   /** In the order of {@link NemesisPersona#WEAPONS}. */
   static final Grip[][] GRIPS = {
@@ -116,7 +117,8 @@ final class NemesisLook {
   record Piece(String part, String bone, float dx, float dy, float dz) {}
 
   /** {@code width} is the build (0 slim, 1 common, 2 broad): it fixes the widths and the pivots. */
-  record Body(Spec spec, int build, Grip grip, List<Piece> pieces, float height) {}
+  /** {@code style} is a fighting style of NemesisPersona, or -1 for none. */
+  record Body(int style, int build, Grip grip, List<Piece> pieces, float height) {}
 
   static Body compose(Spec s) {
     var r = new Random(s.seed * 0x9E3779B97F4A7C15L + s.faction * 31L + 7);
@@ -185,7 +187,7 @@ final class NemesisLook {
     marks(s, build, out);
     traits(s, out);
     float height = .96f + r.nextInt(5) * .02f + (style == NemesisPersona.BUTCHER ? -.02f : style == NemesisPersona.DUELLIST ? .02f : 0);
-    return new Body(s, build, grip(s), List.copyOf(out), height);
+    return new Body(style, build, grip(s), List.copyOf(out), height);
   }
 
   private static void weapon(Spec s, List<Piece> out) {

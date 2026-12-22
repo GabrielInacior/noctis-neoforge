@@ -1022,6 +1022,79 @@ def kit_parts():
                                   Box('body', x0 + tw - 2.5, 0, z0 - .4, 1, 5, 0, solid(LEATHER), flat=True), Box('body', tw / 2, 9, -1, 1, 5, 1, solid(IRON)), Box('body', tw / 2, 14, -2, 1, 1, 2, solid(STEEL))])
 
 
+# ------------------------------------------------------------------ what the named voices of the story carry and wear
+
+def voice_parts():
+    def W_(name, boxes):
+        part(f'prop.{name}', boxes)
+
+    def glow_box(c, hot):
+        def paint(f):
+            f.material(c, .1)
+            for y in range(1, f.h - 1):
+                for x in range(1, f.w - 1):
+                    f.light(x, y, hot if (x + y) % 3 else mix(hot, (255, 255, 255), .5))
+        return paint
+
+    book = lambda c: (lambda f: (f.material(c, .1), f.rect(0, 0, f.w, 1, GOLD), f.rect(0, f.h - 1, f.w, f.h, GOLD), f.px(f.w // 2, f.h // 2, GOLD)))
+    W_('lantern', [B(-.5, -20, -.5, 1, 30, 1, staff(rgb('#3a2a1c'))), B(-.5, -21, -.5, 1, 1, 5, solid(IRON)), B(-.5, -20, 3, 1, 2, 1, solid(IRON)),
+                   B(-1.5, -18, 2, 3, 1, 3, solid(IRON)), B(-2, -17, 1.5, 4, 5, 4, glow_box(IRON, rgb('#7af0d0'))), B(-1.5, -12, 2, 3, 1, 3, solid(IRON))])
+    W_('staff', [B(-.5, -20, -.5, 1, 31, 1, staff(WOOD)), B(-1, -22, -1, 2, 2, 2, solid(BONE, .1))])
+    W_('hammer', [B(-.5, -10, -.5, 1, 14, 1, staff(WOOD)), B(-1.5, -13, -2.5, 3, 4, 5, solid(IRON, .1))])
+    W_('tally', [B(-.5, -12, -.5, 1, 15, 1, lambda f: (f.material(rgb('#c8a878'), .1), [f.rect(0, y, f.w, y + 1, DARK) for y in range(1, f.h, 2)])),
+                 B(.5, -10, -.5, 1, 11, 1, lambda f: (f.material(rgb('#b09060'), .1), [f.rect(0, y, f.w, y + 1, DARK) for y in range(0, f.h, 3)]))])
+    W_('bottle', [B(-1.5, -6, -1.5, 3, 6, 3, lambda f: (f.material(rgb('#6a1020'), .15), f.rect(0, 2, f.w, 4, rgb('#d8c8a0')))), B(-.5, -9, -.5, 1, 3, 1, solid(rgb('#3a4a30'))), B(-.5, -10, -.5, 1, 1, 1, solid(WOOD))])
+    W_('flask', [B(-2, -5, -2, 4, 4, 4, glow_box(rgb('#8aa8a0'), rgb('#70e060'))), B(-.5, -8, -.5, 1, 3, 1, solid(rgb('#b8d0c8'))), B(-1, -9, -1, 2, 1, 2, solid(WOOD))])
+    W_('tankard', [B(-2, -5, -2, 4, 5, 4, lambda f: (f.material(WOOD, .12), f.rect(0, 1, f.w, 2, IRON), f.rect(0, 4, f.w, 5, IRON))), B(-2, -6, -2, 4, 1, 4, solid(rgb('#f0ead8'), .08)), B(2, -4, -.5, 1, 3, 1, solid(IRON))])
+    W_('cup', [B(-1.5, -4, -1.5, 3, 3, 3, solid(rgb('#e8e4e0'), .05)), B(-2.5, -1, -2.5, 5, 1, 5, solid(rgb('#e8e4e0'), .05)), B(1.5, -3, -.5, 1, 1, 1, solid(rgb('#c8c4c0')))])
+    W_('candle', [B(-.5, -6, -.5, 1, 7, 1, solid(rgb('#e8d8a0'), .06)), B(-2, 0, -2, 4, 1, 4, solid(BRONZE)), B(-.5, -8, -.5, 1, 2, 1, lambda f: [f.light(0, y, rgb('#ffd060') if y else (255, 255, 220)) for y in range(f.h)])])
+    W_('herbs', [B(-.5, -2, -.5, 1, 5, 1, solid(LEATHER)), B(-2, -8, -1.5, 4, 6, 3, solid(rgb('#5a7a34'), .35)), B(-1, -10, -.5, 2, 2, 1, solid(rgb('#b8a0d0'), .3))])
+    W_('horn', [B(-1, -3, -1, 2, 4, 2, solid(BONE, .08)), B(-1.5, -7, -1.5, 3, 4, 3, solid(BONE, .08)), B(-2, -9, -2, 4, 2, 4, solid(BRONZE)), B(-.5, 1, -.5, 1, 3, 1, solid(BONE))])
+    W_('slate', [B(-4, -9, -.5, 8, 9, 1, lambda f: (f.material(rgb('#3a5a70'), .08), [f.px(x, y, rgb('#d8f0ff')) for x in range(1, f.w - 1) for y in (2, 4, 6) if noise('rime', x, y) > .35]))])
+    W_('bone', [B(-.5, -12, -.5, 1, 15, 1, solid(BONE, .08)), B(-2, -14, -1, 4, 3, 2, solid(BONE, .08)), B(-1.5, 2, -1, 3, 2, 2, solid(BONE, .08))])
+    W_('book', [Box('weaponL', -3, -6, -1.5, 6, 7, 2, book(rgb('#5a1c24'))), Box('weaponL', -2.5, -5.5, .5, 5, 6, 1, solid(rgb('#e8dcc0'), .04))])
+    W_('ashbook', [Box('weaponL', -3, -6, -1.5, 6, 7, 2, book(rgb('#3a3432'))), Box('weaponL', -2.5, -5.5, .5, 5, 6, 1, solid(rgb('#a8a09a'), .2))])
+    # worn on the head and the body
+    W_('spectacles', [decal('head', -3, -5, 6, 3, art(['gg..gg', 'g.gg.g', 'gg..gg'], {'g': GOLD}))])
+    W_('wrinkles', [decal('head', -4, -7, 8, 7, art(['.d.dd.d.', '........', '........', 'd......d', '.d....d.', '........', '.d....d.'], {'d': rgb('#7a5a52')}))])
+    W_('tired', [decal('head', -3, -3, 6, 1, art(['dd..dd'], {'d': rgb('#5a3a52')}))])
+    W_('ash', [decal('head', -4, -4, 8, 4, art(['a.......', 'aa....a.', '.a...aaa', '......a.'], {'a': rgb('#2a2626')}))])
+    W_('petals', [decal('head', -4, -6, 8, 6, art(['.......p', '......pP', 'p.......', 'Pp......', '.p....p.', '......Pp'], {'p': rgb('#e07898'), 'P': rgb('#a82858')}))])
+    W_('thorns', [decal('body', -3, 2, 6, 4, art(['g..g..', '.gggg.', '.gRRg.', 'g.gg.g'], {'g': rgb('#6a8a3a'), 'R': rgb('#d0305a')}))])
+    linen = lambda f: (f.material(CLOTH, .05), f.rect(0, f.h - 1, f.w, f.h, mul(CLOTH, .7)))
+    W_('wimple', [Box('head', -4.6, -9, -4.6, 9, 3, 9, linen), Box('head', -5, -7, -1, 1, 9, 6, linen), Box('head', 4, -7, -1, 1, 9, 6, linen), Box('head', -4, -7, 4, 8, 9, 1, linen), Box('body', -4, -.5, -2.8, 8, 3, 1, linen)])
+    W_('kerchief', [Box('head', -4.6, -9, -4.4, 9, 3, 9, linen), Box('head', -2, -7, 4.4, 4, 4, 1, linen)])
+    shawl = lambda f: (f.material(rgb('#3a4458'), .14), f.rect(0, f.h - 1, f.w, f.h, rgb('#7af0d0')))
+    W_('shawl', [Box('body', -6, -1, -3, 12, 4, 6, shawl), Box('body', -5, 3, -3.1, 3, 4, 1, shawl), Box('body', 2, 3, -3.1, 3, 4, 1, shawl)])
+    W_('sack', [Box('body', -4, -2, 2.5, 8, 10, 5, lambda f: (f.material(rgb('#8a7450'), .22), f.rect(0, 2, f.w, 3, DARK))), Box('body', -3, -5, 3.5, 1, 4, 1, solid(BONE)), Box('body', 1, -4, 4, 2, 2, 2, solid(GOLD, .2)), Box('body', 2.5, -6, 3, 1, 5, 1, solid(SILVER))])
+    for b, (tw, td, aw, lw) in enumerate(BUILDS):
+        x0, z0 = -tw / 2, -td / 2
+
+        def apron(c, tools):
+            def paint(f):
+                f.material(c, .12)
+                f.rect(0, 0, f.w, 1, mul(c, .6))
+                if tools and f.h > 5:
+                    f.rect(1, 3, f.w - 1, 4, mul(c, .55))
+                    for x in range(2, f.w - 1, 2):
+                        f.rect(x, 1, x + 1, 4, IRON if x % 4 else BRONZE)
+            return paint
+
+        for name, c, tools in (('smith', LEATHER, True), ('apron', rgb('#c8b898'), False)):
+            part(f'kit.{name}.{b}', [Box('body', x0 + .5, 4, z0 - 1.1, tw - 1, 7, 1, apron(c, tools)), Box('body', x0 + .5, 11, z0 - 1.1, tw - 1, 8, 1, apron(c, False)),
+                                    Box('body', x0 + 1.5, 0, z0 - .4, 1, 4, 0, solid(LEATHER), flat=True), Box('body', x0 + tw - 2.5, 0, z0 - .4, 1, 4, 0, solid(LEATHER), flat=True)])
+    # the ears a person of the Packs keeps in human shape
+    for ci, col in enumerate(HAIR):
+        c = rgb(col)
+
+        def pelt(f, c=c):
+            f.material(c, .18)
+            if f.name == 'north' and f.w > 1:
+                f.rect(1, 1, f.w, f.h, rgb('#9a6464'))
+
+        part(f'ears.{ci}', [Box('head', -5, -10, -1.5, 2, 3, 1, pelt), Box('head', -5, -11, -1.5, 1, 1, 1, pelt), Box('head', 3, -10, -1.5, 2, 3, 1, pelt), Box('head', 4, -11, -1.5, 1, 1, 1, pelt)])
+
+
 # ------------------------------------------------------------------ packing and writing
 
 def footprint(b):
@@ -1076,6 +1149,7 @@ def build():
     weapon_parts()
     mark_parts()
     kit_parts()
+    voice_parts()
     for fi in range(len(FACTIONS)):
         for rank in range(1, 7):
             for b in range(3):

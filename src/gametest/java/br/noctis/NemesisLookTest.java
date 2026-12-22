@@ -27,6 +27,7 @@ final class NemesisLookTest {
     try {
       atlas();
       claims();
+      voices();
       roundTrip(test);
     } catch (RuntimeException | IOException e) {
       check(false, "The Nemesis look test threw " + e);
@@ -69,6 +70,24 @@ final class NemesisLookTest {
 
   private static boolean has(NemesisLook.Body body, String prefix) {
     return body.pieces().stream().anyMatch(p -> p.part().startsWith(prefix));
+  }
+
+  /** Wenna Sallow and every resident who can take a name has a body of its own, made of parts that exist. */
+  private static void voices() {
+    var parts = NemesisLook.parts();
+    var seen = new HashSet<String>();
+    var slugs = new java.util.ArrayList<String>();
+    slugs.add("wenna");
+    Dialogue.RESIDENTS.values().forEach(row -> java.util.Arrays.stream(row).filter(s -> !s.isEmpty()).forEach(slugs::add));
+    for (var slug : slugs) {
+      var body = CastLook.body(slug);
+      check(body != null, "A body for " + slug);
+      if (body == null) continue;
+      for (var p : body.pieces()) check(parts.containsKey(p.part()), "The part " + p.part() + " of " + slug);
+      check(seen.add(body.pieces().stream().map(NemesisLook.Piece::part).collect(Collectors.joining(","))), "No two voices share a body: " + slug);
+      var name = Dialogue.characterName(slug).copy().withStyle(st -> st.withInsertion(CastLook.INSERT + slug));
+      check(slug.equals(CastLook.slug(name)), "The name of " + slug + " carries its slug");
+    }
   }
 
   private static NemesisLook.Spec spec(Random r, int faction) {
