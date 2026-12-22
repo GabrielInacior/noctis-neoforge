@@ -42,6 +42,10 @@ final class TownLayout {
   /** 0 nothing, 1 a spot, 2 a door or a step: walked through, never stood on. */
   private byte[] cells;
   private byte[] near;
+  private int column;
+  /** Cells under the open sky, noted while the chunks are read so that the last pass needs no world. */
+  private boolean[] open;
+  private java.util.concurrent.CompletableFuture<Void> filling;
   /** Some of the town was not loaded when it was read: it is read again when a player walks in. */
   boolean partial;
   private final List<int[]> chunks = new ArrayList<>();
@@ -59,6 +63,7 @@ final class TownLayout {
     h = Math.min(l.getMaxY() - 2, s.y + ABOVE) - y0 + 1;
     cells = new byte[w * w * Math.max(1, h)];
     near = new byte[cells.length];
+    open = new boolean[cells.length];
     for (int cx = x0 >> 4; cx <= (s.x + r) >> 4; cx++)
       for (int cz = z0 >> 4; cz <= (s.z + r) >> 4; cz++) chunks.add(new int[] {cx, cz});
     int mx = s.x >> 4, mz = s.z >> 4;
@@ -85,13 +90,28 @@ final class TownLayout {
       if (chunk == null) {
         if (!giveUp) return next > from;
         partial = true;
-      } else read(l, c[0], c[1]);
+      } else {
+        // one column of blocks at a time, so that a tall town never costs a whole chunk in one tick
+        while (column < 256) {
+          int x = (c[0] << 4) + (column & 15), z = (c[1] << 4) + (column >> 4);
+          column++;
+          if (x >= x0 && x < x0 + w && z >= z0 && z < z0 + w) read(l, x, z);
+          if (System.nanoTime() - t0 > budgetNanos) return true;
+        }
+      }
+      column = 0;
       next++;
-      if (System.nanoTime() - t0 > budgetNanos) return true;
     }
-    finish(l);
+    // the flood fill touches no world: it runs beside the server thread (a generous budget, as in the tests, runs it here)
+    if (filling == null) {
+      if (budgetNanos > 10_000_000) filling = java.util.concurrent.CompletableFuture.runAsync(this::finish, Runnable::run);
+      else filling = java.util.concurrent.CompletableFuture.runAsync(this::finish);
+    }
+    if (!filling.isDone()) return false;
+    filling.join();
     cells = null;
     near = null;
+    open = null;
     return done = true;
   }
 
@@ -122,34 +142,33 @@ final class TownLayout {
     return x >= x0 && z >= z0 && y >= y0 && x < x0 + w && z < z0 + w && y < y0 + h;
   }
 
-  private void read(ServerLevel l, int cx, int cz) {
+  private void read(ServerLevel l, int x, int z) {
     var at = new BlockPos.MutableBlockPos();
-    for (int x = Math.max(x0, cx << 4); x <= Math.min(x0 + w - 1, (cx << 4) + 15); x++)
-      for (int z = Math.max(z0, cz << 4); z <= Math.min(z0 + w - 1, (cz << 4) + 15); z++) {
-        BoundingBox box = null;
-        if (pieces != null && !pieces.isEmpty()) {
-          for (var p : pieces)
-            if (x >= p.minX() && x <= p.maxX() && z >= p.minZ() && z <= p.maxZ()) {
-              box = p;
-              break;
-            }
-          if (box == null) continue;
+    boolean sky = l.dimensionType().hasSkyLight() && !l.dimensionType().hasCeiling();
+    BoundingBox box = null;
+    if (pieces != null && !pieces.isEmpty()) {
+      for (var p : pieces)
+        if (x >= p.minX() && x <= p.maxX() && z >= p.minZ() && z <= p.maxZ()) {
+          box = p;
+          break;
         }
-        for (int y = y0; y < y0 + h; y++) {
-          var state = l.getBlockState(at.set(x, y, z));
-          if (state.isAir()) {
-            if (floor(l, at.set(x, y - 1, z)) && clear(l, at.set(x, y + 1, z))) cells[index(x, y, z)] = 1;
-            continue;
-          }
-          int kind = workplace(state);
-          if (kind >= 0) mark(x, y, z, kind);
-          if (state.getBlock() instanceof DoorBlock || state.getBlock() instanceof StairBlock || state.getBlock() instanceof SlabBlock) cells[index(x, y, z)] = 2;
-          else if (passable(l, at, state) && floor(l, at.set(x, y - 1, z)) && clear(l, at.set(x, y + 1, z))) cells[index(x, y, z)] = 1;
-          // a bottom step or slab is walked over: the free block above it joins the floors
-          if ((state.getBlock() instanceof StairBlock || state.getBlock() instanceof SlabBlock) && y + 1 < y0 + h && clear(l, at.set(x, y + 1, z)) && cells[index(x, y + 1, z)] == 0)
-            cells[index(x, y + 1, z)] = 2;
-        }
+      if (box == null) return;
+    }
+    for (int y = y0; y < y0 + h; y++) {
+      var state = l.getBlockState(at.set(x, y, z));
+      if (state.isAir()) {
+        if (floor(l, at.set(x, y - 1, z)) && clear(l, at.set(x, y + 1, z))) cells[index(x, y, z)] = 1;
+        continue;
       }
+      int kind = workplace(state);
+      if (kind >= 0) mark(x, y, z, kind);
+      if (state.getBlock() instanceof DoorBlock || state.getBlock() instanceof StairBlock || state.getBlock() instanceof SlabBlock) cells[index(x, y, z)] = 2;
+      else if (passable(l, at, state) && floor(l, at.set(x, y - 1, z)) && clear(l, at.set(x, y + 1, z))) cells[index(x, y, z)] = 1;
+      // a bottom step or slab is walked over: the free block above it joins the floors
+      if ((state.getBlock() instanceof StairBlock || state.getBlock() instanceof SlabBlock) && y + 1 < y0 + h && clear(l, at.set(x, y + 1, z)) && cells[index(x, y + 1, z)] == 0)
+        cells[index(x, y + 1, z)] = 2;
+    }
+    for (int y = y0; y < y0 + h; y++) if (sky && cells[index(x, y, z)] == 1 && l.canSeeSky(at.set(x, y, z))) open[index(x, y, z)] = true;
   }
 
   /** Marks every cell beside a workplace with its kind (one bit each, the last kind wins the street). */
@@ -207,25 +226,17 @@ final class TownLayout {
 
   // ------------------------------------------------------------------ the pass over what was read
 
-  private void finish(ServerLevel l) {
+  private void finish() {
     var seen = new byte[cells.length];
     var queue = new ArrayDeque<Integer>();
     var part = new ArrayList<Integer>();
     var kept = new ArrayList<Integer>();
     int[] lowest = new int[w * w];
     Arrays.fill(lowest, Integer.MAX_VALUE);
-    var at = new BlockPos.MutableBlockPos();
-    boolean sky = l.dimensionType().hasSkyLight() && !l.dimensionType().hasCeiling();
-    var open = new boolean[cells.length];
     for (int i = 0; i < cells.length; i++) {
-      if (cells[i] != 1) continue;
-      int x = x0 + i % w, z = z0 + i / w % w, y = y0 + i / w / w;
-      boolean outdoors = sky && l.canSeeSky(at.set(x, y, z));
-      if (outdoors) {
-        open[i] = true;
-        int c = (z - z0) * w + (x - x0);
-        lowest[c] = Math.min(lowest[c], y);
-      }
+      if (!open[i]) continue;
+      int c = i / w % w * w + i % w;
+      lowest[c] = Math.min(lowest[c], y0 + i / w / w);
     }
     // parts of the town that hang together; one with no bed, door-side work or table is a roof or a pocket
     for (int i = 0; i < cells.length; i++) {

@@ -24,7 +24,7 @@ import net.minecraft.world.phys.Vec3;
 final class PeopleShowcase {
   private static final String[] TOWNS = System.getenv().getOrDefault("NOCTIS_STRUCTS", "vesper_town,dawn_bastion,frostfang_lodge,bjornheim_steading,hunter_village").split(",");
   /** Ticks of one town: arrive, scan and fill, day shots, night shots. */
-  private static final int SPAN = 1500, FIRST = 40;
+  private static final int SPAN = 1850, FIRST = 40;
   private static BlockPos at;
   private static UUIDHolder town = new UUIDHolder();
 
@@ -39,6 +39,7 @@ final class PeopleShowcase {
 
   static void tick(Minecraft mc, int time) {
     mc.options.hideGui = true;
+    if (mc.screen != null) mc.setScreen(null); // a story scene would cover the shot and pause the world
     if (time == 20)
       Showcase.run(mc, p -> {
         cmd(p, "gamerule advance_time false");
@@ -47,6 +48,7 @@ final class PeopleShowcase {
         cmd(p, "weather clear");
         cmd(p, "difficulty normal");
         p.setGameMode(GameType.CREATIVE);
+        cmd(p, "execute as " + p.getScoreboardName() + " at @s run noctis prologue skip");
       });
     int i = (time - FIRST) / SPAN, t = (time - FIRST) % SPAN;
     if (time < FIRST) return;
@@ -56,23 +58,23 @@ final class PeopleShowcase {
     }
     String name = TOWNS[i];
     if (t == 0) Showcase.run(mc, p -> arrive(p, name, i));
-    if (t == 560) Showcase.run(mc, p -> overview(p, name));
-    if (t == 640) Showcase.shot(mc, "people_" + name + "_day");
-    if (t == 660) Showcase.run(mc, p -> street(p, 0));
-    if (t == 740) Showcase.shot(mc, "people_" + name + "_day_street");
-    if (t == 760) Showcase.run(mc, p -> street(p, 1));
-    if (t == 840) Showcase.shot(mc, "people_" + name + "_day_street2");
-    if (t == 860) Showcase.run(mc, p -> {
+    if (t == 900) Showcase.run(mc, p -> overview(p, name));
+    if (t == 980) Showcase.shot(mc, "people_" + name + "_day");
+    if (t == 1000) Showcase.run(mc, p -> street(p, 0));
+    if (t == 1080) Showcase.shot(mc, "people_" + name + "_day_street");
+    if (t == 1100) Showcase.run(mc, p -> street(p, 1));
+    if (t == 1180) Showcase.shot(mc, "people_" + name + "_day_street2");
+    if (t == 1200) Showcase.run(mc, p -> {
       cmd(p, "time set 14500");
       overview(p, name);
     });
-    if (t == 1300) Showcase.run(mc, p -> {
+    if (t == 1640) Showcase.run(mc, p -> {
       report(p, name, "night");
       overview(p, name);
     });
-    if (t == 1340) Showcase.shot(mc, "people_" + name + "_night");
-    if (t == 1360) Showcase.run(mc, p -> street(p, 0));
-    if (t == 1460) Showcase.shot(mc, "people_" + name + "_night_street");
+    if (t == 1680) Showcase.shot(mc, "people_" + name + "_night");
+    if (t == 1700) Showcase.run(mc, p -> street(p, 0));
+    if (t == 1800) Showcase.shot(mc, "people_" + name + "_night_street");
   }
 
   private static void arrive(ServerPlayer p, String name, int i) {

@@ -8,7 +8,7 @@ stand), `TownFolk` (the body), `TownLook` (faces and tools), `TownBarks` (what t
 
 | | tier 1 (outpost, camp) | tier 2 | tier 3 (town) | tier 4 | tier 5 (city) |
 |---|---|---|---|---|---|
-| townsfolk, before residents thin them | 7 | 12 | 20 | 28 | 36 |
+| townsfolk, before residents thin them | 10 | 18 | 32 | 44 | 56 |
 | guards (not on peaceful) | 2 | 3 | 4 | 6 | 8 |
 | trades that are never missing | merchant | merchant, smith, alchemist, and the house's own | all five | all five | all five |
 
@@ -21,7 +21,7 @@ stand), `TownFolk` (the body), `TownLook` (faces and tools), `TownBarks` (what t
   clerks, lamplighters, foragers and travellers (a guest of another house of the same blood). No children. The mix differs by faction.
 - **Guards** are clan raiders on the town's streets, with the same posts, patrols and alarms as the war-post guards. They count toward
   the cap of the war posts, so a town with posts does not get a second garrison on top.
-- Townsfolk in a town with many residents are thinned (`wanted = clamp(base - residents / 3, base / 2, base)`), and at most 110 are
+- Townsfolk in a town with many residents are thinned (`wanted = clamp(base - residents / 4, base / 2, base)`), and at most 140 are
   alive in one level.
 
 ## Their day
@@ -61,7 +61,8 @@ honoured or a stranger of another blood; night or day, then the talk of the work
 
 ## Where they stand
 
-`TownLayout` reads the blocks of the built structure (its pieces only, within 96 blocks of the centre), about a millisecond a tick.
+`TownLayout` reads the blocks of the built structure (its pieces only, within 96 blocks of the centre), about a millisecond a tick,
+one column at a time; the flood fill that follows runs off the server thread.
 A spot is a sturdy floor or path with two free blocks and at least two open sides. Parts of the town with no bed or workplace and
 fewer than 400 cells are thrown out (roofs, sealed pockets), and so is any open spot high above the ground beside it. Every spot is
 checked again at the moment somebody appears there. Limits: a town whose chunks are not all loaded is read without the far ones and

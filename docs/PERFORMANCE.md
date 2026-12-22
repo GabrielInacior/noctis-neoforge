@@ -117,9 +117,16 @@ Cycles are spread by design (`Realm.cycleAt`: 100@61, 1200@733, 1200@907, 600@39
 
 ## The people of the towns (22/12/2026, branch wt/people)
 
-What keeps them cheap: bodies exist only within 80 blocks of a town's edge (gone beyond 128), at most 110 townsfolk a level; a body farther than 56 blocks from every player has no AI (`isEffectiveAi` false, the order expires in 45 ticks); townsfolk have no memory and no entity scans of their own, think every 2 s and ask for a path at most every 3 s (15 s when there is none); the town's blocks are read once, about 1.2 ms a tick, one town at a time; the population pass runs once a second. Townsfolk, keepers and extra guards are never saved. Measurements are in the table below; budgets are enforced by `PopulaceTest` (four towns ticked by hand under 25 ms a tick, the population pass under 40 ms a second).
+What keeps them cheap: bodies exist only within 80 blocks of a town's edge (gone beyond 128), at most 140 townsfolk a level; a body farther than 56 blocks from every player has no AI (`isEffectiveAi` false, the order expires in 45 ticks); townsfolk have no memory and no entity scans of their own, think every 2 s and ask for a path at most every 3 s (15 s when there is none); the town's blocks are read once, about 1.2 ms a tick, one town at a time; the population pass runs once a second. Townsfolk, keepers and extra guards are never saved. Measurements are in the table below; budgets are enforced by `PopulaceTest` (four towns ticked by hand under 25 ms a tick, the population pass under 40 ms a second).
 
-PEOPLE_NUMBERS
+| measurement | result |
+|---|---|
+| `PopulaceTest`, four built towns, 216 bodies, every one ticked by hand | 3.36 ms a tick awake, 0.80 ms dormant |
+| the same, population pass | 226 us a second |
+| preview client, generated world, one town at a time (26 to 30 townsfolk plus 10 to 27 residents and 4 to 8 guards) | whole server tick 4 to 10 ms once terrain exists; the population system 0.2 to 0.5 ms a tick on average |
+| longest single tick of the population system | 26 ms in one timed run, 95 ms in another on the same machine while it was loaded by other builds; before the flood fill left the server thread it was 154 ms |
+
+The longest ticks are the first ones after arriving (bodies made, classes warming up). The column-by-column scan came after those client runs and was checked only by the GameTest. Not measured: several generated towns awake at once in a client, a dedicated server, two players.
 
 ## Budgets
 

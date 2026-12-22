@@ -4,7 +4,7 @@
 
 Status: implemented, covered by `PopulaceTest`; captures and measurements in the preview client; **not used by a person in play**. Details: [docs/POPULATION.md](docs/POPULATION.md).
 
-- Every settlement is peopled while a player is near, old worlds included: townsfolk by size (7 to 36, at most 110 a level), guards (2 to 8), and a keeper for every trade the structure left empty.
+- Every settlement is peopled while a player is near, old worlds included: townsfolk by size (10 to 56, at most 140 a level), guards (2 to 8), and a keeper for every trade the structure left empty.
 - New body `noctis:townsfolk` (labourers, farmhands, miners, carriers, sweepers, tavern regulars, clerks, lamplighters, travellers and more) with a day by pact, never saved, no block ever changed.
 - Residents and townsfolk now have composed bodies (faces, hair, hats, faction clothes, the tool of the work) instead of one rig per faction and trade. New tools in the parts atlas: pickaxe, hoe, fork, broom, basket, buckets.
 - Barks in `en_us` and `pt_br` that follow siege, alarm, ruin, hunger, war, standing and beast shape.

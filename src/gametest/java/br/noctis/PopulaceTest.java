@@ -101,7 +101,7 @@ final class PopulaceTest {
     Populace.TOWNS.clear();
     var difficulty = l.getDifficulty();
 
-    test.assertTrue(Populace.wanted(3, 0, 1) == 20 && Populace.wanted(3, 30, 1) == 10 && Populace.wanted(5, 0, 0) == 0, "Town size sets the townsfolk, residents thin them, a fallen town has none");
+    test.assertTrue(Populace.wanted(3, 0, 1) == 32 && Populace.wanted(3, 40, 1) == 22 && Populace.wanted(5, 0, 0) == 0, "Town size sets the townsfolk, residents thin them, a fallen town has none");
     test.assertTrue(Populace.trades(3, 0).length == 5 && Populace.trades(1, 2).length == 1 && Populace.trades(2, 4).length == 4, "Bigger towns cannot be without more trades");
     for (int f = 0; f < Denizens.FACTIONS.length; f++) {
       test.assertTrue(Populace.jobs(f).length >= 10, "Every faction has its townsfolk " + f);

@@ -138,10 +138,10 @@ final class Populace extends SavedData {
   // ------------------------------------------------------------------ how many
 
   /** Townsfolk of a settlement of each size (tier 1..5) when nobody else lives there. */
-  static final int[] FOLK = {0, 7, 12, 20, 28, 36};
+  static final int[] FOLK = {0, 10, 18, 32, 44, 56};
   static final int[] GUARDS = {0, 2, 3, 4, 6, 8};
   /** Most townsfolk alive in one level at once, whatever the towns ask; most bodies made for one town in one pass. */
-  static final int MAX_FOLK = 110, PER_PASS = 6;
+  static final int MAX_FOLK = 140, PER_PASS = 6;
   /** A dead person is missed this long before somebody else comes; a fallen guard this long. */
   static final long REFILL = 24000, GUARD_REFILL = 6000;
   static final int MAX_VACANCIES = 40;
@@ -170,7 +170,7 @@ final class Populace extends SavedData {
   /** Townsfolk wanted: by size, fewer where many residents of the trades already stand, fewer after a raid. */
   static int wanted(int tier, int residents, float level) {
     int base = FOLK[Math.clamp(tier, 1, 5)];
-    return Math.round(Math.clamp(base - residents / 3, base / 2, base) * level);
+    return Math.round(Math.clamp(base - residents / 4, base / 2, base) * level);
   }
 
   /** The trades a town of this size cannot be without (indexes in Denizens.ROLES). */
