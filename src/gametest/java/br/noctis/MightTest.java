@@ -129,7 +129,20 @@ final class MightTest {
     boolean made = Might.elite(champion, 100, 0.0);
     test.assertTrue(made && champion.getPersistentData().getIntOr("mightElite", 0) == 100 && champion.hasCustomName(), "a low roll at level 100 makes an elite");
     test.assertTrue(made && champion.getMaxHealth() > native30.getMaxHealth() * 3 && !Might.elite(champion, 100, 0.0), "an elite has several times the health of a capped native and cannot be made twice: " + champion.getMaxHealth() + " vs " + native30.getMaxHealth());
-    test.assertTrue(Might.artGear(1) == 1 && Math.abs(Might.artGear(100) - 2) < 1e-9 && Might.artGear(500) == Might.artGear(100) && Might.artGear(55) > Might.artGear(40), "arts follow the gear tier: x1.0 to x2.0, clamped");
+    test.assertTrue(Might.artGear(1) == 1.25 && Math.abs(Might.artGear(100) - 1.8) < 1e-9 && Might.artGear(500) == Might.artGear(100) && Might.artGear(55) > Might.artGear(40) && Might.artGear(0) == Might.artGear(1), "arts follow the gear tier: x1.25 to x1.8, clamped");
+    // the energy a blow feeds the arts (Might.FLOW_HIT): pact, level, gear
+    for (int pact = 1; pact <= 3; pact++) {
+      double prev = Double.MAX_VALUE;
+      for (int lv = 1; lv <= 100; lv += 3) {
+        double f = Might.hitEnergy(pact, lv);
+        test.assertTrue(f > 0 && f <= 8 && Math.abs(Might.hitEnergy(pact, lv) - Might.hitEnergy(pact, lv + 1)) < 4, "a blow feeds the arts a sane amount: pact " + pact + " level " + lv + " " + f);
+        test.assertTrue(Might.blowEnergy(pact, lv, 0) == f * Might.FLOW_BARE && Might.blowEnergy(pact, lv, 99) == f && Might.blowEnergy(pact, lv, .4) >= Might.blowEnergy(pact, lv, 0) && Might.blowEnergy(pact, lv, -5) == Might.blowEnergy(pact, lv, 0), "gear fills the blow's energy from the bare share up to the table: pact " + pact + " level " + lv);
+      }
+    }
+    test.assertTrue(Might.hitEnergy(0, 50) == 0 && Might.hitEnergy(9, 50) == 0 && Might.blowEnergy(0, 50, 3) == 0, "no pact, no flow");
+    test.assertTrue(Might.hitEnergy(2, 10) > Might.hitEnergy(3, 10) && Might.hitEnergy(3, 1) > Might.hitEnergy(3, 100) && Might.hitEnergy(2, 100) < Might.hitEnergy(2, 10), "the werewolf feeds on its blows most and the flow eases as the arts and the gear grow");
+    // the per-hit floor of Spellcraft.hit grows with the caster and stays under a quarter of a boss bar
+    test.assertTrue(Spellcraft.hitFloor(1f) == Spellcraft.HIT_FLOOR && Spellcraft.hitFloor(2f) == Spellcraft.HIT_FLOOR && Spellcraft.hitFloor(8f) == Spellcraft.HIT_FLOOR * 4 && Spellcraft.hitFloor(1000f) == Spellcraft.HIT_FLOOR * 5 && Spellcraft.hitFloor(1000f) < 1024 * Spellcraft.HIT_SHARE, "the hit floor follows the multiplier and has a ceiling under a quarter of a bar");
     test.assertTrue(Might.partyFactor(1) == 1 && Might.partyFactor(0) == 1 && Math.abs(Might.partyFactor(2) - 1.6) < 1e-9 && Might.partyFactor(5) == Might.partyFactor(50) && Might.partyFactor(5) > Might.partyFactor(4), "a boss gets more health for each other fighter, up to five");
     test.assertTrue(Might.healAmount(8, 58750) <= 1.03f && Might.healAmount(8, 58750) > 0 && Might.healAmount(8, 1024) == 8 && Might.healAmount(8, 400) == 8 && Might.healAmount(.5f, 58750) == .5f, "a virtual-health boss heals a thousandth of its bar at most, others as they are");
     var boss = net.minecraft.world.entity.EntityType.ZOMBIE.create(test.getLevel(), net.minecraft.world.entity.EntitySpawnReason.EVENT);
@@ -210,7 +223,10 @@ final class MightTest {
       checks += 2;
     }
     test.assertTrue(Might.zone(0, 1)[0] == 1 && Might.zone(5000, 1)[0] == Might.zone(100, 1)[0], "out of range levels are clamped");
-    test.assertTrue(Might.spellMult(1, 1) > 1 && Might.spellMult(100, 3) > Might.spellMult(1, 1) && Might.spellMult(100, 3) < 10 && Might.spellMult(-9, 0) == Might.spellMult(1, 1), "spell power is bounded and rises");
+    for (int pact = 1; pact <= 3; pact++)
+      test.assertTrue(Might.spellMult(pact, 1, 1) > 1 && Might.spellMult(pact, 100, 3) > Might.spellMult(pact, 1, 1) && Might.spellMult(pact, 100, 3) < 10 && Might.spellMult(pact, -9, 0) == Might.spellMult(pact, 1, 1), "spell power is bounded and rises: pact " + pact);
+    test.assertTrue(Might.spellMult(0, 50, 2) == 1 && Might.spellMult(7, 50, 2) == 1, "no pact, no spell power");
+    test.assertTrue(Math.abs(Might.spellMult(2, 40, 3) - (1 + Might.gift(2, 40, 3).dmg()) * Might.artGear(40)) < 1e-12 && Might.spellMult(2, 100, 3) > Might.spellMult(3, 100, 3), "spell power is the pact's own melee multiplier times the art tier: the werewolf's claws raise its arts above the hunter's");
     checks += 2;
     // a real player: modifiers appear with a pact, grow with the level, never stack, and go cleanly
     var p = test.makeMockServerPlayerInLevel();
@@ -221,6 +237,16 @@ final class MightTest {
     put(p, "path", 2);
     put(p, "blevel", 1);
     Might.apply(p);
+    // night strength and the werewolf's rage are for the blade only: a spell (indirect magic dealt by the player) is scaled once, by spellMult
+    p.setHealth(1f);
+    var victim = net.minecraft.world.entity.EntityType.ZOMBIE.create(test.getLevel(), net.minecraft.world.entity.EntitySpawnReason.EVENT);
+    var blade = new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(victim, new net.neoforged.neoforge.common.damagesource.DamageContainer(p.damageSources().playerAttack(p), 10f));
+    Might.outgoing(blade);
+    var spell = new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(victim, new net.neoforged.neoforge.common.damagesource.DamageContainer(p.damageSources().indirectMagic(p, p), 10f));
+    Might.outgoing(spell);
+    test.assertTrue(blade.getAmount() > 10.9f && spell.getAmount() == 10f, "a wounded werewolf's rage is on the blade (" + blade.getAmount() + ") and not on a spell (" + spell.getAmount() + ")");
+    checks += 1;
+    p.setHealth(p.getMaxHealth());
     double hp1 = p.getMaxHealth(), dmg1 = p.getAttributeValue(Attributes.ATTACK_DAMAGE), arm1 = p.getAttributeValue(Attributes.ARMOR);
     test.assertTrue(hp1 >= hp0 + 12 && dmg1 >= dmg0 * 1.5 + 2 && arm1 > arm0 && p.getAttributeValue(Attributes.MOVEMENT_SPEED) > spd0, "turning into a werewolf is a jump: " + hp0 + " -> " + hp1 + ", " + dmg0 + " -> " + dmg1);
     test.assertTrue(p.getHealth() >= p.getMaxHealth() - .01, "the new hearts arrive full");

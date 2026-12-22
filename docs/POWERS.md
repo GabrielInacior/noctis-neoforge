@@ -25,7 +25,7 @@ are listed honestly in 1.3 (the thrown Alchemy bombs and the Brews; the legacy s
 | `elementMult` | HOLY x2 against the undead and vampires; SILVER x1.5 against vampires and werewolves; the other elements have no multiplier |
 | `combo` | see below, capped at x1.8 |
 | Armour | PHYS and SILVER (the physical shapes: claws, slams, silver shot) count **half** of the target's armour (`CombatRules` on half the damage, averaged with the unreduced number); the other elements ignore armour as magic always did |
-| Cap | one hit never takes more than `max(40, 25% of the target's maximum health)`: a runaway multiplier cannot one-shot a boss in one blow |
+| Cap | one hit never takes more than `max(hitFloor, 25% of the target's maximum health)` where `hitFloor = 40 x max(1, powerMult / 2)`, at most 200 (22/12/2026; it was a flat 40, which clipped an art of a veteran at x8 to a third of a sword blow on an ordinary 140 health native): a runaway multiplier cannot one-shot a boss in one blow (a quarter of a 1024 bar is 256) |
 | Mastery | pact arts multiply by `Mastery.dmg()` in `Arts.hurt`; bloodline arts by `Mastery.dmg(p, id)` where the number is computed |
 
 ### 1.1 Who a spell may hurt (PvP decision)
@@ -69,6 +69,20 @@ it is self, pets and every player who is not an opposing duellist); it never hea
   call sites named in the review deal no damage (`rootstone` roots and poisons, Spirit Pack summons wolves) and so stay as they were.
 * The thrown Alchemy bombs (silver dust bomb, dancing star) and the Brews are consumable items, not spells: they keep their own
   numbers and are not scaled by the power hook on purpose.
+* **Audit of the other paths (22/12/2026).** Every route a cast can hurt by was walked: the 15 innate powers (`Spellcraft.hit`, once per foe per
+  cast), the 156 bloodline arts (`Spellcraft.strike` -> `hit`, or `hurtEvery`/`hit` with a key for fields), the legacy signature arts
+  (`legacyHit`), the pact arts (`Arts.hurt` / `hurtEvery` -> `hit`), and the cue-driven ones (the cue is only a drawing: it carries no damage
+  and is never multiplied). Four things were found that were not scaled or were hit more than once; all are fixed and tested (`SpellTest` 11):
+  **Volley** arrows (base 4) and the **Crossbow Sentry** bolt (base 3) carried a flat arrow damage at every level, now
+  `Spellcraft.scaled(p, base)` (`base x powerMult`, held under the per-hit floor; an arrow deals its base times its speed, so the base is divided by
+  2.2 and 2.6); the **bleed tick** (3 a second, Rend, Blood Tide and others) and **Bark Ward** thorns (3) are scaled by the spell power of whoever
+  opened the wound; **Thorn Volley** hit a creature once for every ray and every step that crossed it (a nine ray fan, a step every 0.6 blocks:
+  up to the 16 a second backstop), now once per cast. Still flat on purpose: the Alchemy bombs and Brews (consumables), the armour and rune
+  procs of the gear (`Armory`, `Runes`: they scale with the gear, not the Blood Level), and the thorns of the `sp_thorns` art mod (3).
+* **Night strength and rage are not spell multipliers.** `Might.outgoing` used to apply them to every hit whose direct entity was the player,
+  and a spell is `indirectMagic(p, p)` (direct entity: the player), so a vampire's arts were x1.2 in the dark and a wounded werewolf's x1.15:
+  a second scaling of the kind this section forbids. It now needs a player attack (`DamageTypes.PLAYER_ATTACK`); `MightTest` checks that a
+  wounded werewolf's rage is on the blade (x1.15) and not on a spell (x1.0).
 
 Elements: PHYS, BLOOD, SHADOW, FROST, NATURE, STORM, FIRE, HOLY, SILVER, ARCANE. A bloodline art takes its element from what it
 does (holy, silver, burn) and otherwise from its house; the innate powers and pact arts name theirs.
@@ -449,12 +463,43 @@ Three things were left for the integrator by the first spell pass. All are in th
 `Spellcraft.duel(player, ticks)` is the only switch that lets two players hurt each other with spells and only when the server turned
 `spellPvp` on; a duel system should call it for both players when the duel starts.
 
-## 9. Gallery and what it shows (the spell visuals pass of 21/12/2026, observed in the preview client)
+## 9. Gallery and what it shows (spell visuals pass of 21/12/2026, second pass 22/12/2026; observed in the preview client)
 
-All five sheets were recaptured in this pass with `-PnoctisPreview -PnoctisShowcase=spells` (23 pact power casts and 12 arts, night,
-four husks in front of the caster, the arts photographed with a 58 degree field of view and the camera swung a quarter turn two ticks
-after the cast; every frame is labelled by `tools/spell_sheet.py`). `spells-arts-a.png` and `spells-arts-b.png` show the arts,
-`spells-vampire.png`, `spells-werewolf.png` and `spells-hunter.png` the fifteen pact powers (some of them also with nothing in sight).
+**Second pass, 22/12/2026: sequences instead of stills.** A still cannot show a trail, so `SpellShowcase` now photographs six frames at fixed
+ticks after the cast (+2, +4, +7, +11, +16, +24) and `tools/spell_sheet.py --strip` lays them out a row a spell (the tick in the corner of
+each cell). Aimed arts and rushes are cast from behind and the camera swings a quarter turn at +2, because a beam or a bolt seen along its
+own axis is a dot (the first sequences were shot from the caster's eyes and showed nothing of the beams: that is why the swing is there).
+The old five stills sheets are gone. New sheets, every spell of the game:
+
+* The fifteen innate powers: [vampire](gallery/spells-seq-vampire.png), [werewolf](gallery/spells-seq-werewolf.png), [hunter](gallery/spells-seq-hunter.png).
+* The 36 pact arts and three forms: [vampire](gallery/spells-seq-pact-vampire.png), [werewolf](gallery/spells-seq-pact-werewolf.png), [hunter](gallery/spells-seq-pact-hunter.png), [buffs, shields and forms](gallery/spells-seq-pact-misc.png).
+* A curated dozen of bloodline arts, [the redone ones](gallery/spells-seq-arts.png) (Icicle Lance, Chain Lightning, Deadeye, Earthquake, Moon Eclipse, Stormcaller, Judgment, Blood Bolt).
+* All 156 bloodline arts, two frames each (+4 and +10), one sheet a bloodline: [Vesper](gallery/spells-blood-vesper.png), [Strigoi](gallery/spells-blood-strigoi.png), [Lilin](gallery/spells-blood-lilin.png), [Draugr](gallery/spells-blood-draugr.png), [Frostfang](gallery/spells-blood-frostfang.png), [Moonhowl](gallery/spells-blood-moonhowl.png), [Bloodmaw](gallery/spells-blood-bloodmaw.png), [Thornhide](gallery/spells-blood-thornhide.png), [Dawn](gallery/spells-blood-dawn.png), [Gunwardens](gallery/spells-blood-gunwardens.png), [Arcanum](gallery/spells-blood-arcanum.png), [Nightblade](gallery/spells-blood-nightblade.png), [Bjornheim](gallery/spells-blood-bjornheim.png).
+
+**What changed (second pass).**
+
+* **Pact arts and innate powers now use the layered cues.** Hemorrhage Lance and Hunter's Mark: BEAM. Blood Puppet, Exsanguinate and Grapple: CHAIN
+  (the hook is a taut chain of links). Stormcaller (pact art): LIGHTNING from 26 blocks up to each target, the visual-only vanilla bolt only as a
+  fallback. Thorn Volley: five of its nine rays are BOLTs. Volley: six of its twelve arrows are streaks. Net Launcher and the Crossbow Sentry: BOLT.
+  Night Rush: a violet BEAM ribbon along the dash; Judgment: one BEAM pillar from the clouds instead of a column of sparks; Sunburst: the ball is a
+  BOLT (the server keeps its sparks only when the cue cannot be sent); Pounce: a BOLT streak. Cues go through `SpellCue.coloured` (explicit colour,
+  the family of the caster's bloodline) and the same 40 a tick budget; every one has a server fallback.
+* **Bloodline arts.** Deadeye (a TARGET shape) is now a tight BOLT with its own impact and the bullet prop is gone (muzzle flash and a spark where it
+  lands remain); Icicle Lance lost the flying lance prop (a pale shard at the hand, a small frost flower where it ends: the lance is the beam);
+  Chain Lightning lost its crystal on every foe (one small rune ring each); far single-target spells with nothing under the crosshair fly as a BOLT
+  and dashes draw a BEAM ribbon. The server impact (`SpellKit.impact`) is skipped when the client draws its own (it was drawn twice).
+* **Declutter.** The impact flash was a camera-facing quad of 2 blocks (`.9 x big`) that at six blocks hid the foe behind a blob of pixels: now
+  `.42 x big` at most `.75`, the muzzle and lightning flashes `.4`, six sparks instead of ten. Earthquake: four root vines and five briars instead of
+  eight and ten, shorter lives, a smaller vine at the feet. Moon Eclipse: a disc of `sz.6` (was `1.1`), three runes (was six), shorter lives.
+* **Night Rush framing.** The capture put the first husk at the camera (the dash ends 9.5 blocks away, the camera 4 behind: 5.5, where the husk stood):
+  the husks now stand at 5, 7.5 and 10 blocks and the camera swings. The red husk was the hurt flash of a husk the rush had just cut.
+
+**Reads well now (observed in the sequences):** Hunter's Mark (a golden beam to the marked husk), Net Launcher (a pale bolt, then the net), Earthquake
+(a ground seal with a few roots, no wall of them), Moon Eclipse (a compact disc over the ring), Icicle Lance and Blood Bolt (a streak with a trail
+from the hand to the husks), Stormcaller (columns where the bolts landed), the fifteen powers and the 36 pact arts as sheets, and most of the 156
+bloodline arts as one still each: none is a coloured box.
+
+### First pass (21/12/2026): the layered styles
 
 **What was ugly and what was done.** Blood Bolt and Crimson Chain were drawn as one fat red 3D prop (a 40 pixel long box with a
 ten pixel head: it read as a cannon) plus a server streak of dust. They are now built in layers on the client (`SpellCue` styles
@@ -476,21 +521,17 @@ a tick still applies; a client that cannot take the cue falls back to the old st
   2.4 by 0.6 and far less bulk) and its prop is now `sz1.0`; Crimson Chain no longer spawns a bolt prop at all; the Deadeye bullet
   prop went from `sz1.4` to `sz.8` (it read as a plank).
 
-**Reads well now (observed):** Blood Bolt (a crimson comet with a trail, an impact flash and black scorch flecks on the ground), Crimson
-Chain (a line of links from the caster to the husk, glyph under the target), Icicle Lance, Chain Lightning, Hex of Frailty, Judgment,
-Stormcaller, Caltrops, Moon Eclipse and the fifteen pact powers.
-
-**Still weak (be candid):**
-* The stills cannot show motion, sound, the shake or the field-of-view kick; the trail and the chain are particle work and look best
-  in motion, in a still they are loose dots.
-* The close up of Blood Bolt and Crimson Chain at 58 degrees crops the husk; the pact power sheets use the wide view, so the two sets
-  are not framed the same.
-* Earthquake is still cluttered (the root props pile around the caster in a side view); Moon Eclipse is huge and fills a third of the
-  frame; Maul only has its crescent for a few ticks, so most of its frames show husks flying and little else.
-* Vampire power 2 (the dash) is photographed with the husk thrown at the camera (a red block filling the frame); Hunter power 5
-  (the volley of lances) and Vampire power 5 are busy. They are not coloured boxes, but they are not clean either.
-* Deadeye, Icicle Lance and Chain Lightning keep their older props (a bullet, an ice lance, a crystal); only their line of dust and the
-  impact were redone. The props of other arts that fly (`thorn_dart`, `war_chain`, `flask` and so on) were not reviewed again.
-* The new styles are drawn only for the cast spells (`Spellcraft`); the pact arts of `Arts.java` and the innate powers use their own
-  cues and were left alone.
-
+**Still weak (be candid, second pass):**
+* The beams and bolts are particle work at small sizes: in a 250 pixel cell they are a line of sparks, not a drawn bolt, and Chain Lightning and
+  Deadeye are the faintest (Chain Lightning reads as a burst of electric sparks round the husks, the jagged arcs between them are hard to find in the
+  frames; Deadeye is a short tracer). Nothing here shows the sound, the camera shake or the field-of-view kick.
+* Night Rush: the violet ribbon is short-lived (a beam lives 9 ticks) and mostly out of frame at +4; the sequence shows the cut husk and the burst at the end
+  better than the ribbon.
+* The 156-art survey exposes old props that were not touched: **Arcane Missile, Transmute and Alchemical Flask** still fly a large cube-like flask or
+  missile prop that reads as a box; the **Philosopher's Ward** and **Magnum Opus** books are huge; **Starfall** barely shows in two frames; Pounce of
+  Moonhowl and Hunter's Pace show only a ring. The props of other arts that fly (`thorn_dart`, `war_chain`, `flask` and so on) were reviewed only
+  in these two frames each.
+* The player model turns red in several frames: it is the hurt flash (the preview player is hit by its own spawn conditions), not a spell colour.
+* The captures use a flat grass world, four husks, night and no sound; a cave, a forest or a bright noon will read differently (the glow of a bolt is
+  weakest in daylight).
+* Not run: the cues in a four player fight, or with Particles set to Decreased or Minimal (the client budgets are 320, 140 and 32 a tick).

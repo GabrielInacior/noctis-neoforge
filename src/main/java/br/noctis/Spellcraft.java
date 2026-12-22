@@ -283,8 +283,8 @@ final class Spellcraft {
           var m = trace(p, dir, size, s, false, hits);
           ArtFx.shot(p, s, dir, traceEnd, i);
           if (m == null) {
-            // a bolt that finds no one bursts where it lands, on anything standing close
-            SpellKit.impact(l, s.color, traceEnd);
+            // a bolt that finds no one bursts where it lands, on anything standing close (the client's cue draws the burst; the server one is for a client without it)
+            if (!traceDrawn) SpellKit.impact(l, s.color, traceEnd);
             for (var x : Arts.around(p, traceEnd, 1.8)) if (!hits.contains(x)) {
               m = x;
               break;
@@ -297,7 +297,7 @@ final class Spellcraft {
         var aimed = SpellKit.assist(p, look, size);
         trace(p, aimed, size, s, true, hits);
         ArtFx.line(p, s, traceEnd, aimed, hits);
-        SpellKit.impact(l, s.color, traceEnd);
+        if (!traceDrawn) SpellKit.impact(l, s.color, traceEnd);
       }
       case CONE -> {
         hits.addAll(Bloodline.ahead(p, size, .5));
@@ -360,7 +360,7 @@ final class Spellcraft {
           SpellKit.dust(l, dust, v.x, v.y + 1, v.z, 3, .2, .4, .2, 0);
           for (var m : Arts.around(p, v, 1.5)) if (!hits.contains(m)) hits.add(m);
         }
-        SpellCue.send(p,THREAD,s,start.add(0,1,0),p.position().add(0,1,0),1);
+        if (!SpellCue.send(p, BEAM, s, start.add(0, 1, 0), p.position().add(0, 1, 0), 1.2)) SpellCue.send(p, THREAD, s, start.add(0, 1, 0), p.position().add(0, 1, 0), 1);
         ArtFx.dash(p, s, start, p.position(), hits);
       }
       case BLINK -> {
@@ -379,8 +379,11 @@ final class Spellcraft {
         var m = Arts.target(p, size);
         if (m == null) reach(p, s, mod, dmg, hits);
         else {
-          SpellCue.send(p,THREAD,s,p.getEyePosition(),m.getEyePosition(),1);
-          if (s.size > 6) SpellKit.streak(l, s.color, p.getEyePosition().add(0, -.25, 0), m.getEyePosition());
+          // a long shot (Deadeye) is a bolt in flight with an impact; a short one is the old thread
+          var muzzle = p.getEyePosition().add(look.scale(.7)).add(0, -.3, 0);
+          if (s.size > 6) {
+            if (!SpellCue.send(p, BOLT, s, muzzle, m.getEyePosition(), .7)) SpellKit.streak(l, s.color, muzzle, m.getEyePosition());
+          } else SpellCue.send(p, THREAD, s, p.getEyePosition(), m.getEyePosition(), 1);
           ArtFx.target(p, s, m);
           hits.add(m);
         }
@@ -442,9 +445,11 @@ final class Spellcraft {
       return;
     }
     var at = Arts.aim(p, s.size);
-    SpellCue.send(p, THREAD, s, p.getEyePosition(), at, 1);
-    SpellKit.streak(l, s.color, p.getEyePosition().add(0, -.25, 0), at);
-    SpellKit.impact(l, s.color, at);
+    var muzzle = p.getEyePosition().add(p.getLookAngle().scale(.7)).add(0, -.3, 0);
+    if (!SpellCue.send(p, BOLT, s, muzzle, at, .7)) {
+      SpellKit.streak(l, s.color, muzzle, at);
+      SpellKit.impact(l, s.color, at);
+    }
     var near = Arts.around(p, at, 2.2);
     if (!near.isEmpty()) hits.add(near.get(0));
     else SpellKit.snare(p, at, 3f, 160, s.color, x -> true, x -> strike(p, s, mod, x, dmg));
@@ -462,6 +467,8 @@ final class Spellcraft {
 
   /** Where the last {@link #trace} stopped, for the art props. */
   static Vec3 traceEnd = Vec3.ZERO;
+  /** Whether the last {@link #trace} was drawn by the client's cue (its own impact included). */
+  static boolean traceDrawn;
 
   static LivingEntity trace(ServerPlayer p, Vec3 dir, double range, Spell spell, boolean pierce, List<LivingEntity> into) {
     var l=p.level();
@@ -481,10 +488,12 @@ final class Spellcraft {
       if(first!=null)break;
     }
     traceEnd=end;
+    traceDrawn=false;
     if(!end.equals(from)){
       // the client draws the projectile (BOLT) or the beam (BEAM) in layers; the old server streak stays only for a client that cannot
       var tail=from.add(dir.scale(.7));
-      if(!SpellCue.send(p,pierce?BEAM:BOLT,spell,tail,end,1)) SpellKit.streak(l,spell.color,tail.add(0,-.25,0),end);
+      traceDrawn=SpellCue.send(p,pierce?BEAM:BOLT,spell,tail,end,1);
+      if(!traceDrawn) SpellKit.streak(l,spell.color,tail.add(0,-.25,0),end);
     }
     return first;
   }
@@ -882,8 +891,27 @@ final class Spellcraft {
   /** Total multiplier the combos may add to one hit. */
   static final float COMBO_CAP = 1.8f;
 
-  /** A single hit never takes more than this share of the target's health (or {@link #HIT_FLOOR}, whichever is more): a runaway multiplier cannot one-shot a boss. */
+  /**
+   * A single hit never takes more than this share of the target's health (or {@link #hitFloor}, whichever is more): a runaway multiplier cannot
+   * one-shot a boss. The floor of 40 is for creatures too small for a share to mean anything; it grows with the caster ({@link #hitFloor}),
+   * because a fixed 40 clipped every art of a veteran (x8 and more) to a third of one sword blow against an ordinary 140 health native.
+   */
   static final float HIT_SHARE = .25f, HIT_FLOOR = 40f;
+
+  /** The per-hit floor for a caster whose spells are multiplied by {@code mult}: 40 up to x2, then in step with the multiplier (x10 gives 200), never more than 200: under a quarter of a 1024 boss bar (256), so no boss is ever one-shot however big the multiplier. */
+  static float hitFloor(float mult) {
+    return Math.min(HIT_FLOOR * 5, HIT_FLOOR * Math.max(1f, mult / 2f));
+  }
+  /**
+   * A flat amount scaled once by the caster's spell power and held under the per-hit floor: for the damage that is not dealt through
+   * {@link #hit} (an arrow or a bleed tick that carries its own damage). Everything else of an art goes through {@link #hit}; nothing
+   * may multiply by {@link #powerMult} and then call it.
+   */
+  static float scaled(ServerPlayer p, float base) {
+    float mult = powerMult(p);
+    return Math.min(base * mult, hitFloor(mult));
+  }
+
   /** At most this many spell hits from one caster land on one target in one second, whatever their sources. */
   static final int HITS_PER_SECOND = 16;
 
@@ -937,7 +965,8 @@ final class Spellcraft {
     var l = p.level();
     long gt = l.getGameTime();
     if (!gated(p, t, key, gap, gt)) return false;
-    float amount = base * powerMult(p);
+    float mult = powerMult(p);
+    float amount = base * mult;
     switch (el) {
       case HOLY -> {
         if (t.is(net.minecraft.tags.EntityTypeTags.UNDEAD) || Alchemy.vampire(t)) amount *= 2;
@@ -972,7 +1001,7 @@ final class Spellcraft {
       float after = net.minecraft.world.damagesource.CombatRules.getDamageAfterAbsorb(t, amount, src, (float) t.getArmorValue(), (float) t.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS));
       amount = (amount + after) / 2; // half of the armour counts
     }
-    amount = Math.min(amount, Math.max(HIT_FLOOR, t.getMaxHealth() * HIT_SHARE));
+    amount = Math.min(amount, Math.max(hitFloor(mult), t.getMaxHealth() * HIT_SHARE));
     Web.casting(p);
     if (gap <= 0) t.invulnerableTime = 0;
     return t.hurtServer(l, src, amount);

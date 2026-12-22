@@ -93,6 +93,13 @@ record SpellCue(Style style, int color, int family, Vec3 start, Vec3 end, float 
     return true;
   }
 
+  /** A cue in an explicit colour, in the hue family of the caster's bloodline: for the arts and powers that have no spell of their own (the pact arts, the innate powers). */
+  static boolean coloured(ServerPlayer p, Style style, int color, Vec3 start, Vec3 end, double radius) {
+    int line = Bloodline.line(p);
+    int family = line >= 0 ? line : Bloodline.first(Noctis.get(p, "path"));
+    return send(p, new SpellCue(style, color, family, start, end, (float) Math.clamp(radius, .2, 20)));
+  }
+
   static void pact(ServerPlayer p, int pact, Style style) {
     int line = Bloodline.line(p);
     int family = line >= 0 ? line : Bloodline.first(pact);

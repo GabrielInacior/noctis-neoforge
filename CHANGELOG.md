@@ -1,5 +1,16 @@
 # Changelog
 
+## Spells, second polish: cue arts, the energy economy, damage once (22/12/2026, branch wt/polish-spells)
+
+Design, tables and weak points: [docs/POWERS.md](docs/POWERS.md) sections 1.3 and 9, [docs/MIGHT.md](docs/MIGHT.md) section 5, [docs/BALANCE.md](docs/BALANCE.md).
+
+- **Implemented, visuals.** Pact arts and innate powers use the layered cue styles (BEAM, BOLT, LIGHTNING, CHAIN): Hemorrhage Lance, Hunter's Mark, Night Rush, Judgment (beams), Sunburst, Pounce, Net Launcher, Thorn Volley, Volley, the Crossbow Sentry (bolts), Stormcaller (lightning from the clouds), Blood Puppet, Exsanguinate, Grapple (chains). Deadeye, Icicle Lance and Chain Lightning lost their big props for a bolt or beam and a small impact; far single-target spells fly as a bolt. Earthquake and Moon Eclipse were thinned (fewer, smaller props and shorter lives); the impact flash is a third the size; the server impact is no longer drawn on top of the client's.
+- **Implemented, tools.** `SpellShowcase` takes `NOCTIS_SPELLS=powers,pact,arts,blood` and `NOCTIS_ONLY`, and photographs a six frame sequence (the camera swings to the side so beams are seen from the side); `tools/spell_sheet.py --strip` stitches the frames. The gallery has 21 new sheets (every power, pact art and bloodline art); the five old still sheets are removed.
+- **Implemented, pacing.** Arts were a burst tool below level 60 (5 to 13% of a weapon's damage at level 1). `Might.spellMult` is now `(1 + gift.dmg) x artGear` with `artGear` 1.25 at level 1 rising to 1.8 at 100 (it was 1 to 2 in a flat curve), and blows of a blade or a missile now pay energy (`Might.feed`: `FLOW_HIT` per pact by level, with the gear's `energyOnHit`, which was never called, added on top and the sum capped at the table), so arts can be cast in rotation. The rotation model of `tools/might_sim.py` puts five arts at 47 to 54% of a weapon's damage from level 5 to 100 for every pact (level 1: 52 / 37 / 50%), 33 to 58 casts in 100 s. Boss margins: vampire 1.22 to 1.33, werewolf 1.35 to 1.55, hunter 1.22 to 1.36 (before 1.25 to 1.32, 1.39 to 1.59, 1.20 to 1.34).
+- **Implemented, damage exactly once.** Found and fixed: night strength and rage multiplied spells (a spell is `indirectMagic(p, p)`: the player is the direct entity); Volley arrows, the sentry bolt, bleed ticks and Bark Ward thorns were never scaled (now `Spellcraft.scaled`); Thorn Volley struck a creature once per ray and step (now once per cast); the flat 40 hit cap clipped a veteran's arts (now `hitFloor`, 40 x max(1, mult / 2) up to 200).
+- **Tests.** `MightTest` (artGear, `hitEnergy`, `blowEnergy`, `hitFloor`, per pact `spellMult`, rage on a blade and not on a spell), `SpellTest` section 11 (Thorn Volley once, Volley and `scaled`), `might_sim.py --check` with the rotation band.
+- **Still weak.** See POWERS.md section 9: faint Chain Lightning and Deadeye, old flask and book props in the Arcanum arts, the rotation model is single target and perfectly timed, flow was never played live.
+
 ## Plain gear, round two: edges, ammunition, field gear, potions, refined ore (21/12/2026, branch wt/gear2)
 
 Design, tables and weak points: [docs/GEAR.md](docs/GEAR.md) section 2.6.

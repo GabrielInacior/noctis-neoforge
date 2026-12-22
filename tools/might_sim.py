@@ -57,10 +57,14 @@ PARTY_STEP, PARTY_MAX = const('PARTY_STEP'), int(const('PARTY_MAX'))
 HEAL_BAR_SHARE = const('HEAL_BAR_SHARE')
 DIFF_EASY = float(re.search(r'case EASY -> ([\d.]+);', MIGHT).group(1))
 TIER_AT = [int(x) for x in re.search(r'TIER_AT = \{([\d, ]+)\}', MIGHT).group(1).split(',')]
-SPELL = re.search(r'double base = 1 \+ ([\d.]+) \+ ([\d.]+) \* \(Math.clamp\(level, 1, MAX_LEVEL\) - 1\) \+ STAGE_DMG', MIGHT).groups()
+# What the arts were before the economy pass of 21/12/2026 (kept for the "before" columns): a pact-agnostic curve and the sword's own tiers, no energy for a blow.
+OLD_SPELL, OLD_ART_GEAR = (.30, .028), [1.0, 1.3, 1.6, 1.9, 2.0]
 ART_LEVEL = [float(x) for x in re.search(r'ART_LEVEL = \{([\d., ]+)\}', MIGHT).group(1).split(',')]
 ART_GEAR = [float(x) for x in re.search(r'ART_GEAR = \{([\d., ]+)\}', MIGHT).group(1).split(',')]
 ELITE_HP, ELITE_DMG, ELITE_MAX_CHANCE = const('ELITE_HP'), const('ELITE_DMG'), const('ELITE_MAX_CHANCE')
+FLOW_LEVEL = [float(x) for x in re.search(r'FLOW_LEVEL = \{([\d., ]+)\}', MIGHT).group(1).split(',')]
+FLOW_HIT = [nums(row) for row in re.findall(r'\{([^{}]*)\}', re.search(r'FLOW_HIT = \{(.*?)\n  \};', MIGHT, re.S).group(1))]
+HIT_SHARE, HIT_FLOOR = (float(x) for x in re.search(r'HIT_SHARE = ([\d.]+)f, HIT_FLOOR = ([\d.]+)f', src('Spellcraft.java')).groups())
 MAX_LEVEL = 100
 _zl = re.search(r'ZONE_LEVEL = \{([\d., ]+)\}', MIGHT)
 ZONE_LEVEL = [float(x) for x in _zl.group(1).split(',')] if _zl else [1, 100]
@@ -102,9 +106,26 @@ def art_gear(level):
     return lerp(ART_LEVEL, ART_GEAR, max(1, min(MAX_LEVEL, level)))
 
 
-def spell_mult(level, stage, gear=True):
-    base = 1 + float(SPELL[0]) + float(SPELL[1]) * (max(1, min(MAX_LEVEL, level)) - 1) + STAGE_DMG * (max(1, min(3, stage)) - 1)
-    return base * (art_gear(level) if gear else 1.0)
+def spell_mult(pact, level, stage, old=False):
+    """Might.spellMult(pact, level, stage): (1 + the pact's melee multiplier) x artGear. old=True is the curve before the economy pass (pact-agnostic)."""
+    if old:
+        base = 1 + OLD_SPELL[0] + OLD_SPELL[1] * (max(1, min(MAX_LEVEL, level)) - 1) + STAGE_DMG * (max(1, min(3, stage)) - 1)
+        return base * lerp(ART_LEVEL, OLD_ART_GEAR, max(1, min(MAX_LEVEL, level)))
+    return (1 + gift(pact, level, stage)['dmg']) * art_gear(level)
+
+
+FLOW_BARE = float(re.search(r'FLOW_BARE = ([\d.]+)', MIGHT).group(1))
+
+
+def blow_energy(pact, level, gear):
+    """Might.blowEnergy: what one blow feeds the arts: the pact's flow for the level, of which FLOW_BARE comes for free and the rest from the gear's energy a hit."""
+    f = hit_energy(pact, level)
+    return min(f, f * FLOW_BARE + GEAR_HIT[gear])
+
+
+def hit_energy(pact, level, old=False):
+    """Might.hitEnergy: energy a blow feeds the arts (0 before the economy pass)."""
+    return 0.0 if old else lerp(FLOW_LEVEL, FLOW_HIT[pact - 1], max(1, min(MAX_LEVEL, level)))
 
 
 def elite_chance(level):
@@ -246,11 +267,14 @@ class Player:
 
     @property
     def arts_factor(self):
-        """What the arts add in a boss fight: the pacing model's x1.5 for a build with no Arcana; more for the art power and cooldown a build took (the Caster's index is already in its damage)."""
-        if self.build in (None, 'Bruiser') or not self.g:
+        """What the arts add in a boss fight: 1 plus the share of the weapon that the rotation of five arts delivers (`rotation`: energy, cooldowns, hit caps) for the Bruiser; more for the art power and cooldown a build took (the Caster's index is already in its damage). The pacing model of tools/pacing_sim.py assumed a flat x1.5 until 21/12/2026; the economy is now tuned (Might.FLOW_HIT) so the rotation delivers that half."""
+        if not self.g or self.build is None:
             return ARTS_FACTOR
+        share = arts_share(self.pact, self.level)
+        if self.build == 'Bruiser':
+            return 1 + share
         idx = lambda t: (1 + t.get('ART_POWER', 0) / 100) / max(.5, 1 - t.get('COOLDOWN', 0) / 100)
-        return 1 + (ARTS_FACTOR - 1) * idx(self.t) / idx(reference(self.pact, self.level, self.gear).t)
+        return 1 + share * idx(self.t) / idx(reference(self.pact, self.level, self.gear).t)
 
     def heal_rel(self):
         """Health a second this build regenerates beyond the Bruiser of the same level (the pacing model's x1.5 sustain already covers the Bruiser's own healing)."""
@@ -520,28 +544,97 @@ def stage_boss(level):
     return max(ok, key=lambda b: (b[3], b[1]))
 
 
-# What the energy economy pays for (docs/POWERS.md, docs/MIGHT.md section 5): damage per energy of an art at x1.0 (the median of the innate and
-# pact art tables), the pool a pact owns, what trickles in a second, what a hit pays, and how fast five arts can spend it (cost 16, cooldown 10 s).
-ART_PER_ENERGY, ART_SLOTS_RATE = .75, 5 * 16 / 10.0
+# What the energy economy pays for (docs/POWERS.md, docs/MIGHT.md section 5, docs/BALANCE.md "Arts rotation"): the pool a pact owns, what trickles in a
+# second, what a blow feeds the arts (Might.FLOW_HIT) and a rotation of five arts beside the weapon, played tick by tick.
 POOL_BASE, POOL_STAGE, POOL_WINS = 80, 20, 20
 PASSIVE_PM = {1: 5.5, 2: 13.0, 3: 14.0}           # per minute, night and day averaged (PassiveEnergy)
 GEAR_PM = [0, 3, 6, 12, 20]                        # per minute from armour and accessories by gear tier (GearEnergy docs: up to 30)
-HIT_ENERGY = [0, .25, .5, 1.0, 1.7]                # per hit by gear tier
+GEAR_HIT = [0, .25, .5, 1.0, 1.7]                  # energy a blow from the gear of the tier (GearEnergy.energyOnHit, wired in Might.feed since 21/12/2026; the Vesper full set is 1.7)
+ART_GCD = .5                                       # the global lock after a cast (Powers: 10 ticks)
+ARTS_SECONDS = 100
+# The arts of a pact (docs/POWERS.md): the four damaging innate powers of each pact as (name, cost, cooldown s, [(damage of one hit, hits)]), kept in step with
+# Innate.java and tools/spell_table.py INNATE; the bloodline arts come from Spellcraft.java through tools/spell_table.py.
+INNATE_ARTS = {
+    1: [('Blood Tide', 10, 5, [(9, 1)]), ('Night Rush', 12, 7, [(8, 1)]), ('Gloom', 15, 13, [(2, 7)]), ('Soul Harvest', 32, 30, [(12, 1)])],
+    2: [('Rending Howl', 10, 5, [(7, 1)]), ('Pounce', 12, 7, [(9, 1)]), ('Frost Roar', 15, 13, [(5, 1)]), ('Moonquake', 32, 30, [(10, 1)])],
+    3: [('Sunburst', 10, 5, [(8, 1)]), ('Wind Step', 12, 7, [(8, 1)]), ('Sanctuary', 20, 22, [(3.5, 8)]), ('Judgment', 32, 30, [(17, 1), (3, 4)])],
+}
+LINES_OF = {1: [0, 1, 2, 3], 2: [4, 5, 6, 7, 12], 3: [8, 9, 10, 11]}
+_arts_rows = None
 
 
-def arts_check(pact, level, build='Bruiser', gear=True, seconds=100):
-    """Damage the arts really deliver in a boss fight of `seconds`, as a share of what the weapon deals: pool + income, capped by cooldowns."""
+def art_rows():
+    global _arts_rows
+    if _arts_rows is None:
+        import spell_table
+        _arts_rows = [(r['line'], r['level'], r['name'], r['cost'], r['cd'], [(r['dmg'], max(1, round(spell_table.total(r) / r['dmg'])))]) for r in spell_table.rows() if spell_table.total(r) > 0 and r['dmg'] > 0]
+    return _arts_rows
+
+
+def candidates(pact, line, level):
+    """What a bound player of a bloodline has in reach at a Blood Level: the damaging innate powers and the bloodline arts it has unlocked."""
+    out = [(n, c, cd, parts) for n, c, cd, parts in INNATE_ARTS[pact]]
+    out += [(n, c, cd, parts) for ln, lv, n, c, cd, parts in art_rows() if ln == line and lv <= level]
+    return out
+
+
+def boss_hit_cap():
+    """One hit on a boss: a quarter of its 1024 bar (the floor of Spellcraft.hitFloor stays under it)."""
+    return 1024 * HIT_SHARE
+
+
+def rotation(pact, level, build='Bruiser', old=False, seconds=ARTS_SECONDS, dt=.25):
+    """An energy-limited rotation of five arts beside the weapon in a boss fight of `seconds`: the player opens with a full pool and casts, on every free
+    moment, the ready art that pays the most damage a cast, if it can afford it. Income is the trickle of the pact and gear plus what each blow feeds
+    (Might.hitEnergy; the weapon swings 60 percent of the time). Each hit is capped as Spellcraft.hit caps it. Returns (art damage, weapon damage,
+    share of the weapon, casts), averaged over the bloodlines of the pact. `old` plays the economy before 21/12/2026."""
     p = Player(pact, level, build)
     t = p.t
     pool = POOL_BASE + POOL_STAGE * p.stage + POOL_WINS + t.get('ENERGY_CAP', 0)
     gain = 1 + t.get('ENERGY_REGEN', 0) / 100
-    income = ((PASSIVE_PM[pact] + GEAR_PM[p.gear]) / 60.0 + p.swings * HIT_ENERGY[p.gear] * UPTIME) * gain
     cdscale = max(.5, 1 - t.get('COOLDOWN', 0) / 100)
-    energy = min(pool + income * seconds, ART_SLOTS_RATE / cdscale * seconds)
     crit = 1 + p.crit * (.5 + p.critDmg)
-    delivered = energy * ART_PER_ENERGY * spell_mult(level, p.stage, gear) * (1 + t.get('ART_POWER', 0) / 100) * crit
+    mult = spell_mult(pact, level, p.stage, old) * (1 + t.get('ART_POWER', 0) / 100) * crit
+    cap = boss_hit_cap()
+    income = ((PASSIVE_PM[pact] + GEAR_PM[p.gear]) / 60.0 + p.swings * (0 if old else blow_energy(pact, level, p.gear)) * UPTIME) * gain
     weapon = p.dps_raw() * seconds * UPTIME
-    return delivered, weapon, delivered / weapon
+    tot = casts = 0.0
+    lines = LINES_OF[pact]
+    for line in lines:
+        cs = candidates(pact, line, level)
+        per_cast = lambda a: sum(min(d * mult, cap) * h for d, h in a[3])
+        pick = sorted(cs, key=lambda a: -per_cast(a) / a[1])[:5]
+        order = sorted(range(len(pick)), key=lambda i: -per_cast(pick[i]))
+        energy, cds, lock, clock, dmg, n = float(pool), [0.0] * len(pick), 0.0, 0.0, 0.0, 0
+        while clock < seconds:
+            energy = min(pool, energy + income * dt)
+            lock -= dt
+            cds = [max(0.0, c - dt) for c in cds]
+            if lock <= 0:
+                for i in order:
+                    name, cost, cd, parts = pick[i]
+                    if cds[i] <= 0 and energy >= cost:
+                        energy -= cost
+                        cds[i] = cd * cdscale
+                        dmg += per_cast(pick[i])
+                        lock = ART_GCD
+                        n += 1
+                        break
+            clock += dt
+        tot += dmg
+        casts += n
+    return tot / len(lines), weapon, tot / len(lines) / weapon, casts / len(lines)
+
+
+_rot = {}
+
+
+def arts_share(pact, level, build='Bruiser', old=False):
+    """Damage the arts deliver in a boss fight over the weapon's (the rotation above), cached."""
+    k = (pact, level, build, old)
+    if k not in _rot:
+        _rot[k] = rotation(pact, level, build, old)[2]
+    return _rot[k]
 
 
 def lone_fight(pact, level, foe_level, hp_x=1.0, dmg_x=1.0, build='Bruiser'):
@@ -557,7 +650,9 @@ BAND_BUILD_FIGHT = (35, 220)     # seconds against the stage boss, any build
 BAND_BUILD_MARGIN = (.8, 3.2)    # survive over fight, any build
 BAND_BUILD_SPREAD = 2.0          # at one pact, level and boss the five builds' margins are within this ratio
 BAND_PARTY_TIME = (.45, 1.0)     # a party of four kills a boss in between this share and all of a solo player's time
-BAND_ARTS = .12                  # at level 30 and over the arts deliver at least this share of the weapon's damage in a 100 second fight (a Bruiser)
+BAND_ARTS = (.42, .62)           # from level BAND_ARTS_FROM the rotation of five arts delivers this share of the weapon's damage in a 100 second boss fight (a Bruiser): the pacing model's x1.5 is true
+BAND_ARTS_FROM, BAND_ARTS_EARLY = 8, .25   # below that (the first levels have three or four arts to cast) at least BAND_ARTS_EARLY
+ARTS_LEVELS = [1, 5, 8, 10, 18, 30, 40, 60, 80, 100]
 BAND_LONE_ELITE = (.03, .45)     # a lone elite at level 50 to 100 costs this share of health; a lone native at the cap costs under BAND_LONE_NATIVE
 BAND_LONE_NATIVE = .02
 ELITE_LEVELS = [30, 50, 70, 100]
@@ -605,13 +700,14 @@ def evaluate_builds():
                     PACTS[pact], name, lv, ratio * 100, four[1], solo['Bruiser'][1]))
     rows['party'] = party
     arts = []
-    for lv in BUILD_LEVELS:
+    for lv in ARTS_LEVELS:
         for pact in (1, 2, 3):
-            before = arts_check(pact, lv, gear=False)
-            after = arts_check(pact, lv)
+            before = rotation(pact, lv, old=True)
+            after = rotation(pact, lv)
             arts.append((lv, PACTS[pact], before, after))
-            if lv >= 30 and after[2] < BAND_ARTS:
-                problems.append('arts check, %s level %d: the arts deliver %.0f%% of the weapon damage in 100 s (band: at least %.0f%%)' % (PACTS[pact], lv, after[2] * 100, BAND_ARTS * 100))
+            lo, hi = BAND_ARTS if lv >= BAND_ARTS_FROM else (BAND_ARTS_EARLY, 9.0)
+            if not (lo <= after[2] <= hi):
+                problems.append('arts rotation, %s level %d: the arts deliver %.0f%% of the weapon damage in %d s (band: %.0f to %.0f%%)' % (PACTS[pact], lv, after[2] * 100, ARTS_SECONDS, lo * 100, min(hi, 9) * 100))
     rows['arts'] = arts
     lone = []
     for lv in ELITE_LEVELS:
@@ -820,8 +916,8 @@ def report():
         pl1 = Player(1, lv, 'Bruiser').rating()
         L.append('| %d | %d | %s | %s |' % (lv, stage_of(lv), ['Mortal', 'Awakened', 'Bloodbound', 'Dread', 'Calamity', 'Mythic'][tier_of(pl1)], ' | '.join(cells)))
     L.append('')
-    L.append('Against a mortal in iron (damage a second 11.2, 20 health and 15 armour points) the turned player of level 1 is at x%.1f in damage and x%.1f in health. Spell power (`Might.spellMult`) goes from x%.2f at level 1 to x%.2f at level 100 (stage III).'
-             % (Player(1, 1, 'Bruiser').dps_raw() / mi.dps_raw(), Player(1, 1, 'Bruiser').hp / mi.hp, spell_mult(1, 1), spell_mult(100, 3)))
+    L.append('Against a mortal in iron (damage a second 11.2, 20 health and 15 armour points) the turned player of level 1 is at x%.1f in damage and x%.1f in health. Spell power (`Might.spellMult`, a vampire) goes from x%.2f at level 1 to x%.2f at level 100 (stage III); werewolf x%.2f at 100 and hunter x%.2f.'
+             % (Player(1, 1, 'Bruiser').dps_raw() / mi.dps_raw(), Player(1, 1, 'Bruiser').hp / mi.hp, spell_mult(1, 1, 1), spell_mult(1, 100, 3), spell_mult(2, 100, 3), spell_mult(3, 100, 3)))
     L.append('')
     L.append('#### Packs at the intended level (Bruiser; seconds to kill them all, share of health lost)')
     L.append('')
@@ -891,16 +987,16 @@ def report():
             lv, name, pact, b[0], b[1], ' | '.join('%.0f s / x%.2f' % (row[n][0], row[n][1]) for n in (2, 3, 4)),
             '%.0f s / x%.2f' % (row['mixed'][0], row['mixed'][1]), four[0] / b[0] * 100, four[1]))
     L.append('')
-    L.append('#### Arts check: what the energy economy pays for (a Bruiser, a 100 second boss fight)')
+    L.append('#### Arts rotation: what the energy economy pays for (a Bruiser, a 100 second boss fight)')
     L.append('')
-    L.append('The pacing model above credits the arts with +50%% of the weapon (`ARTS_FACTOR`). Arts cost energy: the pool is %d + %d a stage (+%d with all seven wins) plus Web capacity, the income is the passive trickle of the pact, gear and a little a hit, and five arts can spend at most %.1f energy a second. An art deals about %.2f damage an energy at x1.0 (the tables of POWERS.md), times `Might.spellMult`, the Web art power and critical strikes. "Before" is `spellMult` without the gear factor (`Might.ART_GEAR`), "after" is the game now.' % (POOL_BASE, POOL_STAGE, POOL_WINS, ART_SLOTS_RATE, ART_PER_ENERGY))
+    L.append('The pacing model above credits the arts with +50%% of the weapon. Since 21/12/2026 that is played, not assumed: `rotation()` runs five arts (the damaging innate powers and the bloodline arts unlocked at the level, the five that pay most an energy) tick by tick beside the weapon. The pool is %d + %d a stage (+%d with all seven wins) plus Web capacity; the income is the pact trickle (`PassiveEnergy`), the gear (`GearEnergy`) and what every blow feeds (`Might.FLOW_HIT`; the weapon swings %.0f%% of the time); a cast waits %.1f s (the global lock) and its own cooldown (Web cooldown reduction applies); every hit obeys the per-hit cap of `Spellcraft.hit` (a quarter of a 1024 bar on a boss); spells are scaled by `Might.spellMult` once, then Art Power and critical strikes. "Before" is the economy of 20/12/2026 (`artGear` from x1.0 to x2.0, a pact-agnostic spell curve, no energy for a blow); "after" is the game now. Casts are the casts of the fight (averaged over the bloodlines of the pact).' % (POOL_BASE, POOL_STAGE, POOL_WINS, UPTIME * 100, ART_GCD))
     L.append('')
-    L.append('| Level | Pact | spellMult before / after | Art damage in the fight before / after | Weapon damage | Share of the weapon before / after |')
-    L.append('|---|---|---|---|---|---|')
+    L.append('| Level | Pact | spellMult before / after | Energy a blow | Art damage in the fight before / after | Weapon damage | Share of the weapon before / after | Casts after |')
+    L.append('|---|---|---|---|---|---|---|---|')
     for lv, pact, before, after in rows['arts']:
         pn = {'Vampire': 1, 'Werewolf': 2, 'Hunter': 3}[pact]
         st = stage_of(lv)
-        L.append('| %d | %s | x%.2f / x%.2f | %s / %s | %s | %.0f%% / %.0f%% |' % (lv, pact, spell_mult(lv, st, False), spell_mult(lv, st), fmt(before[0]), fmt(after[0]), fmt(after[1]), before[2] * 100, after[2] * 100))
+        L.append('| %d | %s | x%.2f / x%.2f | %.2f | %s / %s | %s | %.0f%% / %.0f%% | %.0f |' % (lv, pact, spell_mult(pn, lv, st, True), spell_mult(pn, lv, st), hit_energy(pn, lv), fmt(before[0]), fmt(after[0]), fmt(after[1]), before[2] * 100, after[2] * 100, after[3]))
     L.append('')
     L.append('#### Lone enemies: a native at the cap against an Elite (level %d and over)' % NATIVE_CAP)
     L.append('')
@@ -922,7 +1018,7 @@ def report():
         'a duel with a named enemy takes %d to %d s and costs at most %d%% of health (the top rank at least %d%%)' % (*BAND_NEMESIS_TIME, BAND_NEMESIS[1] * 100, BAND_NEMESIS_TOP * 100),
         'any of the five builds beats the stage boss in %d to %d s with margin x%.1f to x%.1f, the five within x%.1f of each other' % (*BAND_BUILD_FIGHT, *BAND_BUILD_MARGIN, BAND_BUILD_SPREAD),
         'four Bruisers take %.0f to %.0f%% of a solo Bruiser\'s time and are at least as safe' % (BAND_PARTY_TIME[0] * 100, BAND_PARTY_TIME[1] * 100),
-        'at level %d and over the arts deliver at least %.0f%% of the weapon\'s damage in a 100 second fight' % (30, BAND_ARTS * 100),
+        'from level %d the rotation of five arts delivers %.0f to %.0f%% of the weapon\'s damage in a 100 second boss fight (below it at least %.0f%%): the pacing model\'s +50%% is played, not assumed' % (BAND_ARTS_FROM, BAND_ARTS[0] * 100, BAND_ARTS[1] * 100, BAND_ARTS_EARLY * 100),
         'a lone elite at level 50 to 100 costs %.0f to %.0f%% of health' % (BAND_LONE_ELITE[0] * 100, BAND_LONE_ELITE[1] * 100)]) + '.')
     L.append('')
     L.append('#### Rule checks')

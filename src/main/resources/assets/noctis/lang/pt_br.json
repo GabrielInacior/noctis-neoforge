@@ -11518,6 +11518,7 @@
   "noctis.guide.blood_energy.3.0": "A recarga própria do seu pacto: alimentar-se (vampiro), mortes (lobisomem e caçador). Veja as páginas dos pactos.",
   "noctis.guide.blood_energy.3.1": "Uma oferenda de Ícor em um Altar do Pacto: +60 de energia e regeneração. As oferendas compartilham uma recarga de 60 segundos.",
   "noctis.guide.blood_energy.3.2": "A Teia de Sangue: nós de Ganho de Energia aumentam toda recarga.",
+  "noctis.guide.blood_energy.3.3": "Cada golpe de lâmina ou de projétil em uma criatura hostil alimenta suas artes: o lobisomem ganha mais, o vampiro um pouco menos, o caçador menos ainda (a energia do caçador é principalmente tempo). O ganho é maior no começo e diminui conforme suas artes e seu equipamento crescem. Metade dele é grátis; o equipamento com energia por golpe soma o resto. Feitiços nunca se alimentam sozinhos.",
   "noctis.guide.blood_energy.4": "Energia do equipamento",
   "noctis.guide.blood_energy.5": "O equipamento adiciona quatro fontes lentas: acessórios, peças de armadura do seu pacto, um conjunto completo de uma linhagem e runas. Juntas, são limitadas a 30 de energia por minuto, 3 por golpe, 8 por morte e 4 por golpe sofrido. As dicas mostram os números.",
   "noctis.guide.blood_energy.6.0.0": "Iniciado",

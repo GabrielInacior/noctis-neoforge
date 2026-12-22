@@ -141,7 +141,7 @@ final class SpellLight {
    * scorch (dark flecks on the block below that linger as smoke). {@code big} scales it for beams and heavy hits.
    */
   void impact(Vec3 at, Vec3 axis, double big) {
-    RiteParticle.flash(world, c, at, (float) (.9 * big), 9);
+    RiteParticle.flash(world, c, at, (float) Math.min(.75, .42 * big), 7); // was .9 x big: at six blocks it was a three block blob that hid the foe
     var spark = ArtFx.sign(c.family());
     double y = groundY(at);
     boolean near = at.y - y < 2.6;
@@ -150,7 +150,7 @@ final class SpellLight {
       fx(ParticleTypes.END_ROD, at, Math.cos(a) * .2 * big, .02, Math.sin(a) * .2 * big);
       if (i % 2 == 0) fx(dust(hot(), 1.1), at, Math.cos(a) * .12 * big, .05, Math.sin(a) * .12 * big);
     }
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < 6; i++) {
       double a = noise(i, 3) * Math.PI, e = .15 + Math.abs(noise(i, 4)) * .3;
       fx(spark, at, Math.cos(a) * e, .12 + Math.abs(noise(i, 5)) * .22, Math.sin(a) * e);
     }
@@ -212,7 +212,7 @@ final class SpellLight {
       if (age == 0 && ((int) (d / step)) % 3 == 0) fx(ParticleTypes.END_ROD, v, 0, 0, 0);
     }
     if (age == 0) {
-      RiteParticle.flash(world, c, c.start().add(axis.scale(.5)), .8f, 7);   // the muzzle
+      RiteParticle.flash(world, c, c.start().add(axis.scale(.5)), .4f, 6);   // the muzzle
       for (int i = 0; i < 8; i++) fx(ArtFx.sign(c.family()), c.start().add(axis.scale(.6)), axis.x * .3 + noise(i, 40) * .1, axis.y * .3 + noise(i, 41) * .1, axis.z * .3 + noise(i, 42) * .1);
     }
     if (age == 1) impact(c.end(), axis, 1.2);
@@ -242,7 +242,7 @@ final class SpellLight {
       prev = v;
     }
     if (age == 0) {
-      RiteParticle.flash(world, c, c.end(), .7f, 6);
+      RiteParticle.flash(world, c, c.end(), .4f, 5);
       for (int i = 0; i < 6; i++) fx(ParticleTypes.ELECTRIC_SPARK, c.end(), noise(i, 57) * .25, Math.abs(noise(i, 58)) * .2, noise(i, 59) * .25);
     }
   }

@@ -266,16 +266,25 @@ final class Arts {
       case "hemorrhage_lance" -> {
         var from = p.getEyePosition();
         var hit = new HashSet<LivingEntity>();
+        double reach = 22;
         for (double d = 1; d < 22; d += .5) {
           var v = from.add(look.scale(d));
-          if (!l.getBlockState(BlockPos.containing(v)).getCollisionShape(l, BlockPos.containing(v)).isEmpty()) break;
-          SpellKit.dust(l, blood, v.x, v.y, v.z, 2, .05, .05, .05, 0);
+          if (!l.getBlockState(BlockPos.containing(v)).getCollisionShape(l, BlockPos.containing(v)).isEmpty()) {
+            reach = d;
+            break;
+          }
           for (var m : around(p, v, 1)) if (hit.add(m)) {
             hurt(p, m, 9, Spellcraft.Element.BLOOD);
             buff(m, Alchemy.BANE, 120, 0);
             buff(m, WITHER, 80, 0);
           }
         }
+        // one drawn spear, not a dust trail: the beam of the layered cue (core, sheath, helix, pulse, muzzle and impact)
+        if (!SpellCue.coloured(p, SpellCue.Style.BEAM, 0xd01838, from.add(look.scale(.7)).add(0, -.3, 0), from.add(look.scale(reach)), 1.1))
+          for (double d = 1; d < reach; d += .8) {
+            var v = from.add(look.scale(d));
+            SpellKit.dust(l, blood, v.x, v.y, v.z, 1, .05, .05, .05, 0);
+          }
         sound(p, "art.blood_impact");
       }
       case "crimson_nova" -> {
@@ -314,7 +323,7 @@ final class Arts {
         else {
           // nothing to seize: a tendril of blood lands where you aim and waits there for the first monster
           var at = aim(p, 16);
-          Innate.cue(p, SpellCue.Style.THREAD, p.getEyePosition(), at, 1);
+          SpellCue.coloured(p, SpellCue.Style.CHAIN, 0xb0102a, p.getEyePosition().add(0, -.3, 0), at, 1);
           SpellKit.snare(p, at, 3f, 160, 0xb0102a, x -> x instanceof Monster, x -> puppet(p, (Monster) x));
         }
         sound(p, "art.blood_cast");
@@ -324,7 +333,7 @@ final class Arts {
         if (m != null) drain(p, m);
         else {
           var at = aim(p, 14);
-          Innate.cue(p, SpellCue.Style.THREAD, p.getEyePosition(), at, 1);
+          SpellCue.coloured(p, SpellCue.Style.CHAIN, 0xb0102a, p.getEyePosition().add(0, -.3, 0), at, 1);
           SpellKit.snare(p, at, 3f, 160, 0xb0102a, x -> true, x -> drain(p, x));
         }
         sound(p, "boss.drain");
@@ -428,16 +437,27 @@ final class Arts {
         sound(p, "art.howl");
       }
       case "thorn_volley" -> {
+        // a fan of nine rays, but a creature is struck once however many thorns cross it (it used to be hit by every ray at every step)
+        var struck = new HashSet<LivingEntity>();
         for (int i = -4; i <= 4; i++) {
           var dir = look.yRot(i * .12f);
+          double reach = 10;
           for (double d = 1; d < 10; d += .6) {
             var v = p.getEyePosition().add(dir.scale(d));
-            SpellKit.dust(l, green, v.x, v.y - .2, v.z, 1, 0, 0, 0, 0);
-            for (var m : around(p, v, .8)) {
-              hurt(p, m, 6, Spellcraft.Element.NATURE);
-              buff(m, POISON, 80, 0);
+            if (!l.getBlockState(BlockPos.containing(v)).getCollisionShape(l, BlockPos.containing(v)).isEmpty()) {
+              reach = d;
+              break;
             }
+            for (var m : around(p, v, .8))
+              if (struck.add(m)) {
+                hurt(p, m, 6, Spellcraft.Element.NATURE);
+                buff(m, POISON, 80, 0);
+              }
           }
+          // five of the nine are drawn, each a thorn in flight with a trail and a burst where it lands
+          if (i % 2 == 0)
+            if (!SpellCue.coloured(p, SpellCue.Style.BOLT, 0x6cc23a, p.getEyePosition().add(dir.scale(.9)).add(0, -.35, 0), p.getEyePosition().add(dir.scale(reach)).add(0, -.2, 0), .35))
+              SpellKit.dust(l, green, p.getX() + dir.x * 4, p.getEyeY() - .3, p.getZ() + dir.z * 4, 2, .2, .1, .2, 0);
         }
         sound(p, "art.roots");
       }
@@ -458,7 +478,7 @@ final class Arts {
           side = side.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : side.normalize();
           for (int k = -1; k <= 1; k++) {
             var c = at.add(side.scale(k * 2.6));
-            bolt(l, c);
+            strike(p, c);
             for (var m : around(p, c, 2.8)) {
               hurt(p, m, 10, Spellcraft.Element.STORM);
               m.igniteForSeconds(3);
@@ -467,7 +487,7 @@ final class Arts {
           SpellKit.kick(p, at, .6f, 8);
         } else
           for (var m : near.subList(0, Math.min(3, near.size()))) {
-            bolt(l, m.position());
+            strike(p, m.position());
             hurt(p, m, 10, Spellcraft.Element.STORM);
             m.igniteForSeconds(3);
           }
@@ -518,7 +538,7 @@ final class Arts {
         if (m != null) mark(p, m);
         else {
           var at = aim(p, 30);
-          Innate.cue(p, SpellCue.Style.THREAD, p.getEyePosition(), at, 1);
+          SpellCue.coloured(p, SpellCue.Style.BEAM, 0xf5c542, p.getEyePosition().add(0, -.3, 0), at, .5);
           SpellKit.snare(p, at, 3f, 200, 0xf5c542, x -> true, x -> mark(p, x));
         }
         sound(p, "art.holy_beam");
@@ -545,10 +565,13 @@ final class Arts {
         p.hurtMarked = true;
         }
         buff(p, SLOW_FALLING, 40, 0);
-        for (int i = 1; i <= 20; i++) {
-          var v = p.getEyePosition().lerp(at, i / 20.);
-          SpellKit.dust(l, ParticleTypes.CRIT, v.x, v.y, v.z, 1, 0, 0, 0, 0);
-        }
+        // the hook line: a taut chain of links from the hand to where it bit, a spark where it landed
+        if (!SpellCue.coloured(p, SpellCue.Style.CHAIN, 0xc8ccd6, p.getEyePosition().add(0, -.4, 0), at, .7))
+          for (int i = 1; i <= 20; i++) {
+            var v = p.getEyePosition().lerp(at, i / 20.);
+            SpellKit.dust(l, ParticleTypes.CRIT, v.x, v.y, v.z, 1, 0, 0, 0, 0);
+          }
+        SpellKit.dust(l, ParticleTypes.CRIT, at.x, at.y, at.z, 10, .2, .2, .2, .2);
         sound(p, "art.reload");
       }
       case "flash_powder" -> {
@@ -566,7 +589,9 @@ final class Arts {
           var arrow = new net.minecraft.world.entity.projectile.arrow.Arrow(l, p, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.ARROW), null);
           arrow.setPos(at.x + (p.getRandom().nextDouble() - .5) * 6, at.y + 14 + p.getRandom().nextDouble() * 4, at.z + (p.getRandom().nextDouble() - .5) * 6);
           arrow.setDeltaMovement(0, -2.2, 0);
-          arrow.setBaseDamage(4);
+          arrow.setBaseDamage(Spellcraft.scaled(p, 4) / 2.2); // an arrow deals its base times its speed: scaled once, here, by the spell power
+          // the first six are drawn as streaks (a bolt each, from above to the ground), the rest fall unmarked
+          if (i < 6) SpellCue.coloured(p, SpellCue.Style.BOLT, 0xd8c690, arrow.position(), arrow.position().add(0, -15, 0), .3);
           arrow.pickup = net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup.DISALLOWED;
           l.addFreshEntity(arrow);
         }
@@ -596,7 +621,7 @@ final class Arts {
         if (m != null) net(p, m);
         else {
           var at = aim(p, 20);
-          Innate.cue(p, SpellCue.Style.THREAD, p.getEyePosition(), at, 1);
+          SpellCue.coloured(p, SpellCue.Style.BOLT, 0xe8eefc, p.getEyePosition().add(0, -.3, 0), at, .8);
           SpellKit.snare(p, at, 3.2f, 200, 0xe8eefc, x -> true, x -> net(p, x));
         }
         sound(p, "art.trap");
@@ -632,6 +657,7 @@ final class Arts {
   }
 
   static void mark(ServerPlayer p, LivingEntity m) {
+    SpellCue.coloured(p, SpellCue.Style.BEAM, 0xf5c542, p.getEyePosition().add(0, -.3, 0), m.getEyePosition(), .5);
     m.getPersistentData().putLong("noctisMarked", p.level().getGameTime() + 240);
     buff(m, GLOWING, 240, 0);
     SpellKit.dust(p.level(), new DustParticleOptions(0xf5c542, 1.2f), m.getX(), m.getEyeY() + .6, m.getZ(), 20, .2, .2, .2, 0);
@@ -639,6 +665,7 @@ final class Arts {
 
   static void net(ServerPlayer p, LivingEntity m) {
     var l = p.level();
+    SpellCue.coloured(p, SpellCue.Style.BOLT, 0xe8eefc, p.getEyePosition().add(0, -.3, 0), m.getEyePosition(), .8);
     buff(m, SLOWNESS, 100, 9);
     buff(m, JUMP_BOOST, 100, 128);
     for (int i = 1; i <= 12; i++) {
@@ -646,6 +673,13 @@ final class Arts {
       SpellKit.dust(l, ParticleTypes.WHITE_ASH, v.x, v.y, v.z, 2, .05, .05, .05, 0);
     }
     SpellKit.dust(l, ParticleTypes.WHITE_ASH, m.getX(), m.getY() + 1, m.getZ(), 30, .5, .5, .5, 0);
+  }
+
+  /** A bolt from the clouds: the jagged arc of the layered cue, with the visual-only vanilla bolt only where the cue could not be sent. */
+  static void strike(ServerPlayer p, Vec3 at) {
+    if (!SpellCue.coloured(p, SpellCue.Style.LIGHTNING, 0xbfe4ff, at.add(p.getRandom().nextDouble() * 3 - 1.5, 26, p.getRandom().nextDouble() * 3 - 1.5), at, 1)) bolt(p.level(), at);
+    p.level().playSound(null, at.x, at.y, at.z, net.minecraft.sounds.SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.PLAYERS, .6f, 1.1f);
+    SpellKit.dust(p.level(), ParticleTypes.ELECTRIC_SPARK, at.x, at.y + .3, at.z, 14, .5, .3, .5, .3);
   }
 
   static void bolt(ServerLevel l, Vec3 at) {
@@ -715,10 +749,11 @@ final class Arts {
         bolt.setPos(at.x, at.y + 1.3, at.z);
         var dir = m.getEyePosition().subtract(at.add(0, 1.3, 0));
         bolt.shoot(dir.x, dir.y + dir.length() * .05, dir.z, 2.6f, 1);
-        bolt.setBaseDamage(3);
+        bolt.setBaseDamage(Spellcraft.scaled(owner, 3) / 2.6); // 2.6 is its speed: scaled once by the owner's spell power
         bolt.pickup = net.minecraft.world.entity.projectile.arrow.AbstractArrow.Pickup.DISALLOWED;
         l.addFreshEntity(bolt);
         PactFx.sentryShot(owner, l, at.add(0, 1.0, 0), dir.normalize());
+        SpellCue.coloured(owner, SpellCue.Style.BOLT, 0xd8c690, at.add(0, 1.3, 0), m.getEyePosition(), .3);
         l.playSound(null, a.blockPosition(), net.minecraft.sounds.SoundEvents.CROSSBOW_SHOOT, SoundSource.PLAYERS, .8f, 1.2f);
         break;
       }
@@ -809,7 +844,7 @@ final class Arts {
     var t = e.getEntity();
     if (t.getPersistentData().getLongOr("noctisMarked", 0) > t.level().getGameTime()) e.setAmount(e.getAmount() * 1.3f);
     if (t instanceof ServerPlayer p && active(p, "barkward") && e.getSource().getEntity() instanceof LivingEntity a && a != p)
-      a.hurtServer(p.level(), p.damageSources().thorns(p), 3);
+      a.hurtServer(p.level(), p.damageSources().thorns(p), Spellcraft.scaled(p, 3));
   }
 
   static void creature(EntityTickEvent.Post e) {
@@ -817,7 +852,10 @@ final class Arts {
     var data = m.getPersistentData();
     if (data.getLongOr("noctisBleed", 0) > l.getGameTime()) {
       m.invulnerableTime = 0;
-      m.hurtServer(l, m.damageSources().magic(), 3);
+      float tick = 3;
+      var by = l.getServer().getPlayerList().getPlayer(java.util.UUID.fromString(data.getStringOr("noctisBleedBy", java.util.UUID.randomUUID().toString())));
+      if (by != null) tick = Spellcraft.scaled(by, 3); // a bleed grows with the spell power of whoever opened the wound
+      m.hurtServer(l, m.damageSources().magic(), tick);
       SpellKit.dust(l, new DustParticleOptions(0x8a0018, 1), m.getX(), m.getY() + 1, m.getZ(), 6, .2, .4, .2, 0);
     }
     long puppet = data.getLongOr("noctisPuppet", 0);

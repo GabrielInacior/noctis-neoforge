@@ -74,6 +74,24 @@ final class Innate {
     SpellCue.send(p, new SpellCue(st, Bloodline.LINES[fam].hue(), fam, a, b, (float) Math.clamp(r, .2, 20)));
   }
 
+  /** A cue in an explicit colour (the layered styles are drawn in the colour of the power, not of the bloodline). */
+  static void cueC(ServerPlayer p, SpellCue.Style st, int color, Vec3 a, Vec3 b, double r) {
+    SpellCue.coloured(p, st, color, a, b, r);
+  }
+
+  /** Where a projectile that flies from {@code from} to {@code to} stops: at the first foe within {@code radius} of the line, else at {@code to}. */
+  static Vec3 stopAt(ServerPlayer p, Vec3 from, Vec3 to, double radius) {
+    var d = to.subtract(from);
+    double len = d.length();
+    if (len < 1e-3) return to;
+    var u = d.scale(1 / len);
+    for (double s = 0; s <= len; s += 1) {
+      var v = from.add(u.scale(s));
+      if (!SpellKit.foes(p, v, radius, 1).isEmpty()) return v;
+    }
+    return to;
+  }
+
   static void shove(LivingEntity m, Vec3 from, double out, double up) {
     var v = m.position().subtract(from);
     v = new Vec3(v.x, 0, v.z);
@@ -168,7 +186,8 @@ final class Innate {
     buff(p, SLOW_FALLING, 70, 0);
     buff(p, SPEED, 80, 1);
     snd(l, start, SoundEvents.ENDERMAN_TELEPORT, .8f, .6f);
-    cue(p, SpellCue.Style.THREAD, start.add(0, 1, 0), end.add(0, 1, 0), 1);
+    // the ribbon of shadow the rush cut through the air, bright at the start where you were and gone where you are
+    if (!SpellCue.coloured(p, SpellCue.Style.BEAM, 0x7a3fc0, start.add(0, 1, 0), end.add(0, 1, 0), 1.3)) cue(p, SpellCue.Style.THREAD, start.add(0, 1, 0), end.add(0, 1, 0), 1);
     SpellKit.kick(p, end, .3f, 6);
     return struck;
   }
@@ -324,7 +343,7 @@ final class Innate {
     SpellKit.dust(l, ParticleTypes.WHITE_ASH, p.getX(), p.getY() + .2, p.getZ(), 14, .5, .1, .5, .05);
     SpellKit.dust(l, debris(l, p.position()), p.getX(), p.getY() + .2, p.getZ(), 16, .4, .1, .4, .1);
     snd(l, p.position(), Sounds.get("boss.roar"), 1.2f, .8f);
-    cue(p, SpellCue.Style.THREAD, p.position().add(0, .5, 0), p.position().add(dir.scale(Math.min(flat, 10)).add(0, .5, 0)), 1);
+    cueC(p, SpellCue.Style.BOLT, 0xe9f0ff, p.position().add(0, .6, 0), p.position().add(dir.scale(Math.min(flat, 10)).add(0, .6, 0)), .9);
     return List.of();
   }
 
@@ -447,10 +466,13 @@ final class Innate {
     var end = SpellKit.clip(p, from, dir, 20 + reach);
     var gold = SpellKit.tint(0xf5c542, 1.9f);
     var struck = new ArrayList<LivingEntity>();
+    // the ball itself is the layered projectile of the cue (core, halo, tapered trail, impact); the server keeps only a spark so a client without the cue still sees it
+    boolean drawn = SpellCue.coloured(p, SpellCue.Style.BOLT, 0xf5c542, from, stopAt(p, from, end, .9), 1.0);
     SpellKit.fly(p, from, end, 1.9, (pos, d, age) -> {
-      SpellKit.dust(l, ParticleTypes.END_ROD, pos.x, pos.y, pos.z, 2, .05, .05, .05, .01);
-      SpellKit.dust(l, gold, pos.x, pos.y, pos.z, 3, .12, .12, .12, 0);
-      if (age % 2 == 0) SpellKit.dust(l, ParticleTypes.FLAME, pos.x, pos.y, pos.z, 1, .08, .08, .08, .01);
+      if (!drawn) {
+        SpellKit.dust(l, ParticleTypes.END_ROD, pos.x, pos.y, pos.z, 2, .05, .05, .05, .01);
+        SpellKit.dust(l, gold, pos.x, pos.y, pos.z, 3, .12, .12, .12, 0);
+      }
       return !SpellKit.foes(p, pos, .9, 1).isEmpty();
     }, at -> {
       for (var m : SpellKit.foes(p, at, 3.4, 16))
@@ -471,7 +493,6 @@ final class Innate {
       if (!struck.isEmpty()) PactFx.power(p, 3, 0, struck);
     });
     snd(l, p.position(), SoundEvents.FIRECHARGE_USE, .8f, 1.2f);
-    cue(p, SpellCue.Style.THREAD, from, end, 1);
     return List.of();
   }
 
@@ -599,7 +620,9 @@ final class Innate {
           m.igniteForSeconds(4);
           buff(m, BLINDNESS, 60, 0);
         }
-      for (int y = 0; y < 24; y += 2) SpellKit.dust(l, ParticleTypes.END_ROD, at.x, at.y + y, at.z, 4, .35, .5, .35, .02);
+      // the pillar is one beam from the clouds; the old column of sparks is the fallback
+      if (!SpellCue.coloured(p, SpellCue.Style.BEAM, 0xfff0a8, at.add(0, 30, 0), at, Math.max(1.6, r * .4)))
+        for (int y = 0; y < 24; y += 2) SpellKit.dust(l, ParticleTypes.END_ROD, at.x, at.y + y, at.z, 4, .35, .5, .35, .02);
       SpellKit.dust(l, ParticleTypes.FLAME, at.x, at.y + .3, at.z, 24, r * .4, .2, r * .4, .04);
       SpellKit.ring(l, gold, at, r, 36, .15);
       snd(l, at, SoundEvents.LIGHTNING_BOLT_THUNDER, .8f, 1.4f);

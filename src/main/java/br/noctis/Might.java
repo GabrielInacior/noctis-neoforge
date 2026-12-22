@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -90,12 +91,14 @@ final class Might {
   }
 
   /**
-   * Arts follow the gear as a blade does. The gift grows the base of a blow, but a sword also climbs five tiers (6 to 12 damage), so before this
-   * table an art at the cap hit for less than one swing (tools/might_sim.py, "arts check"). The factor is linear between these anchors:
-   * x1.0 at level 1, x2.0 from the level of the Eternal tier on.
+   * Arts follow the pact's blade, and the blade climbs the gear tiers. The first factor of {@link #spellMult} is the melee multiplier of the
+   * pact's own gift (so a werewolf's art keeps pace with its claws and a hunter's with its lighter blow); this is the second: the arts' own
+   * tier curve. It started as the sword's five tiers (6 to 12 damage, x1.0 to x2.0), but then an art at level 10 dealt less than one swing and
+   * a bound player's rotation delivered 8 to 20 percent of the weapon (tools/might_sim.py, "arts rotation"), so it now opens at x1.25 and
+   * the climb is gentler. Linear between the anchors.
    */
   static final double[] ART_LEVEL = {1, 18, 40, 70, 100};
-  static final double[] ART_GEAR = {1.0, 1.3, 1.6, 1.9, 2.0};
+  static final double[] ART_GEAR = {1.25, 1.45, 1.60, 1.75, 1.80};
 
   static double artGear(int level) {
     double lv = Math.clamp(level, 1, MAX_LEVEL);
@@ -105,18 +108,73 @@ final class Might {
   }
 
   /**
-   * Spell strength: the melee multiplier of the gift (so arts keep pace with the pact) times what the gear tier does for a blade
-   * ({@link #artGear}). The Blood Web's Art Power still applies on top in {@code Web.outgoing}. Wired into Spellcraft.powerMult in Noctis.
+   * Spell strength of a pact at a Blood Level and stage: {@code (1 + the gift's melee multiplier) x artGear}. The Blood Web's Art Power still
+   * applies on top in {@code Web.outgoing}. Exactly 1 for a pact that does not exist. Wired into Spellcraft.powerMult in Noctis and applied there
+   * once, to every hit of every art, power and cue (docs/POWERS.md 1.3).
    */
-  static double spellMult(int level, int stage) {
-    double base = 1 + .30 + .028 * (Math.clamp(level, 1, MAX_LEVEL) - 1) + STAGE_DMG * (Math.clamp(stage, 1, 3) - 1);
-    return base * artGear(level);
+  static double spellMult(int pact, int level, int stage) {
+    if (pact < 1 || pact > GIFT.length) return 1;
+    return (1 + gift(pact, level, stage).dmg()) * artGear(level);
   }
 
   /** 1.0 for a mortal or anyone without a pact: the hook another module multiplies its art damage by. */
   static float spellMult(ServerPlayer p) {
-    if (get(p, "path") == 0) return 1f;
-    return (float) spellMult(Web.level(p), Noctis.stage(p));
+    int f = get(p, "path");
+    if (f == 0) return 1f;
+    return (float) spellMult(f, Web.level(p), Noctis.stage(p));
+  }
+
+  // ------------------------------------------------------------------ the flow: energy a blow feeds into the arts
+
+  /**
+   * Blood Energy a bound player gains for every blow of a blade or a missile that hurts a foe, by Blood Level (linear between the anchors;
+   * {@code tools/might_sim.py} reads the table and plays an energy-limited rotation of five arts beside the weapon, "arts rotation"). Before
+   * this the pact fed its arts a trickle and a kill; the rotation then delivered 8 to 50 percent of the weapon and the pacing model's x1.5 was
+   * optimistic. The three rows are the identities of the pacts: the werewolf feeds on its own violence (the most a blow), the vampire on the
+   * blood it spills, the hunter on discipline (little a blow, its energy is time: {@code PassiveEnergy}). Gear adds {@code GearEnergy.energyOnHit}.
+   */
+  static final double[] FLOW_LEVEL = {1, 10, 30, 60, 80, 100};
+  static final double[][] FLOW_HIT = {
+    {6.40, 6.20, 3.80, 1.90, 1.15, 1.20},
+    {7.00, 7.30, 5.40, 2.90, 1.45, 1.60},
+    {4.60, 2.00, 0.90, 0.67, 0.25, 0.27},
+  };
+
+  /** The share of {@link #hitEnergy} a blow pays with no gear at all; the rest comes from the gear's energy a hit ({@code GearEnergy.energyOnHit}), up to the table. */
+  static final double FLOW_BARE = .5;
+
+  /** What one blow feeds a player whose gear gives {@code gear} energy a hit: {@code min(table, table x FLOW_BARE + gear)}. */
+  static double blowEnergy(int pact, int level, double gear) {
+    double f = hitEnergy(pact, level);
+    return Math.min(f, f * FLOW_BARE + Math.max(0, gear));
+  }
+
+  /** Energy a blow of a bound player of this pact and Blood Level feeds the arts at most. 0 for no pact. */
+  static double hitEnergy(int pact, int level) {
+    if (pact < 1 || pact > FLOW_HIT.length) return 0;
+    double lv = Math.clamp(level, 1, MAX_LEVEL);
+    var row = FLOW_HIT[pact - 1];
+    for (int i = 1; i < FLOW_LEVEL.length; i++)
+      if (lv <= FLOW_LEVEL[i]) return row[i - 1] + (row[i] - row[i - 1]) * (lv - FLOW_LEVEL[i - 1]) / (FLOW_LEVEL[i] - FLOW_LEVEL[i - 1]);
+    return row[row.length - 1];
+  }
+
+  /**
+   * Feeds the arts: a blade or a missile that really hurt a hostile creature pays {@link #hitEnergy} (plus the gear's energy a hit). Not spells
+   * (they are what the energy buys), not animals, pets or armour stands (no farming), nothing to a mortal.
+   */
+  static void feed(LivingDamageEvent.Post e) {
+    if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getHealthDamage() <= 0) return;
+    int f = get(p, "path");
+    if (f == 0) return;
+    var src = e.getSource();
+    boolean blade = src.is(DamageTypes.PLAYER_ATTACK) && src.getDirectEntity() == p;
+    boolean shot = src.is(DamageTypeTags.IS_PROJECTILE) && src.getDirectEntity() != p && src.getDirectEntity() != null;
+    if (!blade && !shot) return;
+    var t = e.getEntity();
+    boolean hostile = t instanceof net.minecraft.world.entity.monster.Enemy || t instanceof net.minecraft.world.entity.Mob m && m.getTarget() == p;
+    if (!hostile || !Spellcraft.foe(p, t)) return;
+    GearEnergy.give(p, blowEnergy(f, Web.level(p), GearEnergy.energyOnHit(p)));
   }
 
   // ------------------------------------------------------------------ the world rises with the player
@@ -575,6 +633,7 @@ final class Might {
     bus.addListener(Might::incoming);
     bus.addListener(Might::outgoing);
     bus.addListener(Might::dealt);
+    bus.addListener(Might::feed);
     bus.addListener(MightNet::logout);
     bus.addListener(Might::loggedOut);
     bus.addListener(Might::died);
@@ -596,9 +655,13 @@ final class Might {
     MightNet.send(p, false);
   }
 
-  /** Night strength and the werewolf's rage on the blade. */
+  /**
+   * Night strength and the werewolf's rage on the blade. Only the blade: a spell is dealt as {@code indirectMagic(p, p)}, whose direct entity
+   * is the player too, so the check on the direct entity alone also let night strength and rage multiply every art (a vampire's arts were
+   * x1.2 at night, a wounded werewolf's x1.15). The sim never counted that and an art is scaled once, by {@link #spellMult}.
+   */
   static void outgoing(LivingIncomingDamageEvent e) {
-    if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getSource().getDirectEntity() != p) return;
+    if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getSource().getDirectEntity() != p || !e.getSource().is(DamageTypes.PLAYER_ATTACK)) return;
     int f = get(p, "path");
     if (f == 0) return;
     var g = gift(f, Web.level(p), Noctis.stage(p));
