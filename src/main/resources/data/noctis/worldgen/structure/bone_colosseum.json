@@ -8,7 +8,7 @@
   "size": 2,
   "spawn_overrides": {},
   "start_pool": "noctis:bone_colosseum",
-  "step": "surface_structures",
+  "step": "top_layer_modification",
   "terrain_adaptation": "none",
   "use_expansion_hack": false,
   "start_height": {

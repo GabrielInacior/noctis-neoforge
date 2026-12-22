@@ -124,6 +124,16 @@ Implemented and checked by machine: generator walk and floating checks, `support
 - [ ] Controls screen: no red conflict on the Art Library (`,`) or Quick Arts (`Z`).
 - [ ] Drink the Elixir at a high level: Blood Level 1, the Path screen empty, no leftover bonus hearts or speed.
 - [ ] Put the JAR in a launcher: the mod list shows the new licence text.
+## Structures on real ground (22/12/2026, branch wt/ground)
+
+- [x] Probe, seed 26012026, all structures, before and after; seed 777 after.
+- [x] Preview screenshots of the structures from low angles (seed 26012026); Limiar sites hidden by canopy.
+- [x] Build, GameTest (4 of 4), jar check, check.py, check_dungeons.py, prop_lint, support_lint.
+- [ ] check_books.py reports 4 errors (black_cathedral bylines, werewolf_den pages) in text this branch did not edit.
+- [ ] Walk into ten structures of different biomes in survival: doors reachable, no floating parts, rooms free of terrain and water.
+- [ ] Nether: enter the citadels and the basilica from outside; report chests that need digging.
+- [ ] End: the observatories have no bridge; decide whether that is wanted.
+- [ ] A world that already had these chunks keeps the old placement; new chunks only.
 
 ## Final optimization round (22/12/2026, branch wt/opt3)
 

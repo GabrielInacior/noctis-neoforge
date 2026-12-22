@@ -39,4 +39,6 @@ def verify(folder):
     return len(seen)
 folders=list((S/'dungeons').iterdir())
 print(len(folders),'dungeons,',sum(map(verify,folders)),'reachable templates')
-
+# parent connectors and the distance box: a tile outside either is silently never placed
+import subprocess,sys
+subprocess.run([sys.executable,__file__.replace('check_dungeons','repair_jigsaws'),'--check'],check=True)
