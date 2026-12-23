@@ -165,7 +165,7 @@ def lot(i):
         for x in range(1,10):
             for z in range(4,11):
                 b(x,0,z,floor)
-                if z==7:prop(x,6,z,'tent_ridge')
+                if z==7:prop(x,7,z,'tent_ridge')
                 else:prop(x,7-abs(z-7),z,'tent_roof','north' if z<7 else 'south')
             for z in (4,10):
                 if x in (1,5,9):
@@ -535,8 +535,8 @@ def plaza(alt):
                 if abs(u)==2:
                     for y in range(1,4):prop(x+u,y,z+j,'tent_pole')
                 else:prop(x+u,3,z+j,'valance','north' if j<0 else 'south')
-            prop(x+u,4,z,'tent_ridge')
-        prop(x,3,z,'pendant')
+            prop(x+u,5,z,'tent_ridge')
+        prop(x,4,z,'pendant')
     for x in (4,32):
         for z in (4,12,24,32):post(x,z)
     npc(18,8,'merchant')

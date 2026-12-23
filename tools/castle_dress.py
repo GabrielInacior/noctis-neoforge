@@ -43,7 +43,7 @@ FIXES = {'dawn_chapel': [((21, 11, 41), 'air')], 'vesper_manor': [((24, 21, 9), 
                          + [((24, y, 9), 'ladder|facing=south') for y in range(27, 38)],
          # floating props get something to stand on: a counter under the wall shelves, a plinth under the cauldron and the font
          'arcanum_observatory': [((x, 4, 27), 'spruce_planks') for x in (21, 22, 23)], 'gunwarden_watchtower': [((13, 9, 17), 'bookshelf')],
-         'bloodmaw_camp': [((23, 6, 10), 'blackstone')], 'penitent_monastery': [((36, 1, 23), 'sandstone_bricks')],
+         'bloodmaw_camp': [((23, 6, 10), 'blackstone')], 'penitent_monastery': [((36, 1, 23), 'cut_sandstone')],
          # thorn_court: the two-block dais of the throne is climbed by two steps (z27 at the floor, z26 on the dais), the third stair of the old flight stood on the carpet
          'vharn_citadel': [((53, y, z), 'air') for y in (3, 4) for z in (5, 6)] + [((56, 3, 5), 'air'), ((7, 3, 58), 'air')],
          # circulo: a calcite cross inlaid in the floor with four amethyst nodes round the offering barrel, clusters growing from the nodes
