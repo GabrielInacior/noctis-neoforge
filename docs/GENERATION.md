@@ -50,9 +50,17 @@ The tent slope (`<line>_tent_roof`) climbs one block across its cell. The ridge 
 
 ![Bjorn stalls, war tents, market and caravan](gallery/ground-stalls-types.png)
 
-In generated towns (seed 26012026: Vesper Town, Dawn Bastion, Frostfang Lodge, Bjornheim Steading, Ashen Warcamp, Hunter Village) the blocks in the world showed no open roof edge.
+**Snow.** The freeze pass, snowfall and `rime_snow` all ask the same question: is the top face of the collision box below full? Our props are boxes, so snow settled over sloped roofs and drew as floating white slabs. `tools/canopy_lint.py` reads the block models and keeps `minecraft:cannot_support_snow_layer` complete. It also rejects snow layers in templates with nothing to carry them.
 
-![Stalls in generated towns](gallery/ground-stalls-world.png)
+![Frostfang market before and after](gallery/ground-stalls-snow.png)
+
+Side, ridge and top views in generated places:
+
+![Stalls in the overworld](gallery/ground-stalls-world.png)
+
+![Tents and stalls in the other realms](gallery/ground-stalls-realms.png)
+
+In generated towns (seed 26012026: Vesper Town, Dawn Bastion, Frostfang Lodge, Bjornheim Steading, Ashen Warcamp, Hunter Village) the blocks in the world showed no open roof edge.
 
 ## Fix: spacing between sets (`tools/spacing.py`, `Spread.java`)
 

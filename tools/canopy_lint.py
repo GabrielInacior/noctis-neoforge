@@ -224,6 +224,7 @@ def work(path):
     size, pal, blocks = sgrid.load(path)
     known = known_blocks()
     found += [('unknown-block ' + n, min(blocks)) for n, _ in pal if n in GONE or known and n not in known]
+    found += [('stray-snow', p) for p in stray_snow(pal, blocks)]
     names = names_of(pal, blocks)
     found += [(why, min(cells, key=lambda c: c[1])) for why, cells in adrift(size, names)]
     found += [('stepped-cloth', p) for p, _ in wool_stalls(names)]
@@ -357,12 +358,91 @@ def models(root=Path(__file__).resolve().parents[1] / 'src/main/resources/assets
     return bad
 
 
+# Snow. A layer survives on any collision box with a full top face, and our props are boxes: on a sloped tent roof it lay as flat white
+# slabs in mid air. Every block of ours whose MODEL does not cover the top of its cell goes in minecraft:cannot_support_snow_layer (the
+# game's own rule, used by the freeze pass, by snowfall and by rime_snow alike).
+ASSETS = Path(__file__).resolve().parents[1] / 'src/main/resources/assets/noctis'
+SNOW_TAG = ASSETS.parents[1] / 'data/minecraft/tags/block/cannot_support_snow_layer.json'
+SNOWS = ('minecraft:snow', 'noctis:rime_snow')
+SOLID_PARENTS = re.compile(r'block/(cube|leaves|slab_top|stairs|inner_stairs|outer_stairs|template_single_face|template_trapdoor_top|orientable)')
+
+
+def covers_top(model, depth=0):
+    """Does this model close the top of its cell (no hole at y 16)?"""
+    ns, _, path = model.rpartition(':')
+    if ns in ('', 'minecraft'):
+        return bool(SOLID_PARENTS.search(path))
+    m = json.loads((ASSETS / 'models' / (path + '.json')).read_text(encoding='utf-8'))
+    if 'elements' not in m:
+        return depth < 8 and 'parent' in m and covers_top(m['parent'], depth + 1)
+    grid = set()
+    for e in m['elements']:
+        a, b = e['from'], e['to']
+        if b[1] >= 15.9 and 'rotation' not in e:
+            grid |= {(x, z) for x in range(16) for z in range(16) if a[0] <= x + .5 <= b[0] and a[2] <= z + .5 <= b[2]}
+    return len(grid) == 256
+
+
+@functools.lru_cache(maxsize=None)
+def no_snow():
+    out = []
+    for f in sorted((ASSETS / 'blockstates').glob('*.json')):
+        if f.stem.endswith(('_stairs', '_slab')) or f.stem == 'rime_snow':      # their collision shapes follow what is drawn
+            continue
+        state = json.loads(f.read_text(encoding='utf-8'))
+        found = []
+        for v in list(state.get('variants', {}).values()) + [part['apply'] for part in state.get('multipart', [])]:
+            found += [x['model'] for x in (v if isinstance(v, list) else [v])]
+        if not any(covers_top(m) for m in set(found)):
+            out.append('noctis:' + f.stem)
+    return tuple(out)
+
+
+def snow_tag_missing():
+    have = set(json.loads(SNOW_TAG.read_text(encoding='utf-8'))['values']) if SNOW_TAG.exists() else set()
+    return [n for n in no_snow() if n not in have]
+
+
+def write_snow_tag():
+    SNOW_TAG.write_text(json.dumps({'replace': False, 'values': list(no_snow())}, indent=2) + '\n', encoding='utf-8')
+
+
+def stray_snow(pal, blocks):
+    """Snow layers baked into a template with nothing that can carry them underneath."""
+    out = []
+    for p, i in blocks.items():
+        if pal[i][0] not in SNOWS or p[1] == 0:
+            continue
+        j = blocks.get((p[0], p[1] - 1, p[2]))
+        below, props = pal[j] if j is not None else ('minecraft:air', {})
+        if below in SNOWS:
+            continue
+        if below.endswith(('air', 'jigsaw')) or below in no_snow() or below.endswith('_slab') and props.get('type') == 'bottom' \
+                or below.endswith('_stairs') and props.get('half') == 'bottom' or below.endswith(('_fence', '_wall', 'pane', 'chain', 'lantern', 'bars')):
+            out.append(p)
+    return out
+
+
+def unsnow(path):
+    import nbtlib
+    size, pal, blocks = sgrid.load(path)
+    found = set(stray_snow(pal, blocks))
+    if not found:
+        return 0
+    f = nbtlib.load(path)
+    f['blocks'] = nbtlib.List[nbtlib.Compound]([b for b in f['blocks'] if tuple(int(c) for c in b['pos']) not in found])
+    f.save(path, gzipped=True)
+    return len(found)
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     files = [p for p in sorted(S.rglob('*.nbt')) if not args or any(a in p.as_posix() for a in args)]
     with Pool() as pool:
         results = [(p, f) for p, f in pool.map(work, files, chunksize=4) if f]
     if '--fix' in sys.argv:
+        write_snow_tag()
+        print(sum(unsnow(p) for p, _ in results), 'snow layers removed from templates')
         print(sum(rename(p) for p, _ in results), 'templates with renamed blocks')
         print(sum(pitch(p) for p, _ in results), 'slats of cloth roof pitched')
         print(sum(fix(p) for p, _ in results), 'ridges raised or turned')
@@ -377,6 +457,10 @@ def main():
     bad = models()
     for m in bad:
         print('model does not meet its neighbours:', m)
+    missing = snow_tag_missing()
+    if missing:
+        bad += missing
+        print('snow could lie in mid air on', len(missing), 'blocks missing from', SNOW_TAG.name, 'e.g.', missing[:4])
     print(f'{len(files)} templates; {dict(total)} in {len(results)} templates')
     sys.exit(1 if results or bad else 0)
 

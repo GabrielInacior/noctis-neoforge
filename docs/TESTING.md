@@ -10,6 +10,10 @@ once, corner colours, canopy flag); the buffer allocator under random use; no co
 **To test:** other graphics vendors (Intel, AMD) and macOS; shader packs and Sodium or Iris; resource reload with the map open; changing
 dimension and leaving the world repeatedly (card memory must not grow); back to the title screen after a world (the art must return); a long
 session with much explored land (tiles evicted from the 16 MB buffer).
+## Snow over tents and props (22/12/2026, branch wt/ground)
+
+- Implemented (`cannot_support_snow_layer`), counted in 17 generated structures (no floating snow layer, no tent piece that would accept one) and observed in close-ups.
+- To test in play: stand in a snowy town through a long snowfall and check the market roofs and crates.
 
 ## Market stalls, tents and hung lamps (22/12/2026, branch wt/ground)
 
