@@ -7,8 +7,8 @@
   ],
   "placement": {
     "type": "noctis:spread",
-    "spacing": 72,
-    "separation": 44,
+    "spacing": 54,
+    "separation": 19,
     "salt": 30310006,
     "exclusions": [
       {

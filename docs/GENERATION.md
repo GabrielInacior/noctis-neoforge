@@ -40,6 +40,20 @@ Cost (measured by the probe, one machine, seed 26012026, 73 structures present i
 
 Still open: deep dungeon tiles over caves get no support of their own (the footprint is taken at floor level); several Nether structures are enclosed in netherrack and their chests need digging; the End observatories stand on islands with no bridge; vesper_castle was not found within 900 chunks (before and after).
 
+## Stalls, tents and hung lamps (22/12/2026, branch wt/ground)
+
+The tent slope (`<line>_tent_roof`) climbs one block across its cell. The ridge (`<line>_tent_ridge`) is a low gable and therefore belongs **one block above** the slopes on both sides. The stall generators (`towns.stall`, `wards.py`, `city_details.py`, `road_camps.py`) placed it at the slopes' own height. The blocks rotate and mirror correctly (they extend `HorizontalDirectionalBlock`), so jigsaw rotation was not the cause.
+
+`tools/canopy_lint.py` rejects: a slope not continued upward by a slope, ridge, wall or opposing slope; a ridge without roof on both flanks; a floating tent pole; a canopy group that touches no pole or wall; a hung lamp or chain group, or a lamp post, that nothing holds; a roof of stepped wool cubes; a block id the game does not have (checked against the jar the build unpacks); and a tent model whose edges do not reach its neighbours. It does not judge other roofs: the pyramid and gable tents built of full wool blocks (road camps, caravan) read as closed and were left as they are.
+
+![Stall ridges before and after](gallery/ground-stalls-ridge.png)
+
+![Bjorn stalls, war tents, market and caravan](gallery/ground-stalls-types.png)
+
+In generated towns (seed 26012026: Vesper Town, Dawn Bastion, Frostfang Lodge, Bjornheim Steading, Ashen Warcamp, Hunter Village) the blocks in the world showed no open roof edge.
+
+![Stalls in generated towns](gallery/ground-stalls-world.png)
+
 ## Fix: spacing between sets (`tools/spacing.py`, `Spread.java`)
 
 Overworld sets get an acyclic ranking, like the Gehena zones, with `exclusions` that include the vanilla sets (villages, outposts, mansions, trail ruins, portals). The radius per pair is the footprint half-size in chunks from the census (90th percentile of the measured boxes), capped at 14. `velvet_caravan` has no vanilla exclusion (it also stands in Gehena); `depths_overworld` is underground.
@@ -55,3 +69,26 @@ Measured over 91 starts at R=200 and 6 more seeds: zero piece overlaps, zero box
 - GameTest `GroundedTest` (in `PactTest`): flat site accepted with the floor on the ground, gentle slope accepted, 50 block cliff refused, deep coast refused, shallow shore accepted, a pit under a third of the footprint refused, and a registry scan that every surface structure is `noctis:grounded` with `terrain_adaptation: none` except the kept list. `GehenaGenTest` was adapted to the Overworld exclusions.
 - Preview scene `genscan` (never shipped): `NOCTIS_SCAN_R=260 NOCTIS_FLOAT=bone_colosseum,hunter_village NOCTIS_FLOAT_N=3 NOCTIS_SHOTS=1 NOCTIS_SEED=26012026 gradlew runClient -PnoctisPreview -PnoctisNatural -PnoctisNormal -PnoctisShowcase=genscan`, `NOCTIS_DIM=gehena`, `NOCTIS_TERRAIN=solid`. Prints `NOCTIS GENSCAN START/SUMMARY/PAIR/FLOAT/GROUNDED/REFUSED` lines and takes shots into `run/screenshots`. The FLOAT metric counts solid blocks near pieces with no support path; it also counts natural overhangs and trees on steep ground, so read the shot.
 - `python tools/grounding.py --check`, `python tools/gehena_census.py d --seeds 6`, `python tools/emptiness.py` (interior emptiness metric, see INTERIORS_STRUCTURES.md).
+
+### Second round (22/12/2026)
+
+| Structure | Chests reached before | After | Note |
+|---|---|---|---|
+| cinder_forge | 0/68 (two instances) | 34/34 | forecourt |
+| blood_citadel | 0 | 73/73 | forecourt |
+| bone_basilica | enclosed | 12/12 | forecourt |
+| basalt_prison | 0 | 8/8 | forecourt |
+| vharn_citadel | 1/28 | 14/14 | forecourt, yards hollowed before the pieces |
+| vesper_blood_shrine, hunters_last_stand | 0 and partial | 1/1, 5/5 | forecourt; 11 open cells still hold terrain in the Last Stand |
+| end_ossuary, void_cathedral, nyx_sanctum, void_observatory | little or none | all | forecourt and causeway |
+| astral_observatory | 0 to 1 of 11 | 10/13 | causeway from the dome door; 3 chests still not reached |
+| silver_mine, gallows_fort, lilin_spire | 8/54, partial, 0 | 27/27, 84/84, 1/1 | mostly a weak probe walker (trapdoor hatches, ladders, step heights) |
+
+The "before" figures come from different sites and, for the last row, from a weaker walker: they are not a like-for-like comparison. All "after" figures are one instance on seed 26012026, on foot without digging.
+
+- **Forecourt** (`ground.door`, anchored only): the walking level in template layers above the start piece's bottom (values in `tools/grounding.py`, `DOOR`). Under a ceiling the whole padded box is hollowed before the pieces and netherrack and the like removed again after; over the End it is a rim placed after the pieces that never roofs a lower walkway.
+- **Causeway** (`ground.bridge`, `ground.gate`): three wide, end stone bricks and end rods. `gate` names the doorway when the outermost wall is not the way in; if no land lies that way the structure does not generate there.
+- **Rarity**: `tools/spacing.py` now fails on a loop of exclusion zones. `dungeons.py` rewrites the giant structure sets, so `spacing.py` must run after it (a loop between `giants_overworld` and `dominions` overflowed the stack during this work).
+- Gallery: ![access round](gallery/ground-access.png)
+
+Still open: the Gallows Fort mound still reads as a regular hill; crypt rooms of the Void Cathedral show through the side of the End island; Nether sites cannot be photographed (netherrack all round); the causeways were measured, not looked at from close up.

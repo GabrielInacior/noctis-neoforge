@@ -58,6 +58,10 @@
       {
         "other_set": "noctis:dominions",
         "chunk_count": 10
+      },
+      {
+        "other_set": "noctis:vesper_dominion",
+        "chunk_count": 9
       }
     ]
   }

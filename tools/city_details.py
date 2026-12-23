@@ -90,13 +90,13 @@ def dress(path):
             for i in range(-3,4):
                 for j in (-2,-1,0,1,2):
                     for y in (4,5,6):put(x+i,y,z+j,'minecraft:air')
-                    if j==0:prop(x+i,5,z,'tent_ridge')
+                    if j==0:prop(x+i,6,z,'tent_ridge')
                     else:prop(x+i,6-abs(j),z+j,'tent_roof','north' if j<0 else 'south')
                 for side,face in ((-1,'north'),(1,'south')):
                     if abs(i)==3:
                         for h in (1,2,3):prop(x+i,h,z+2*side,'tent_pole')
                     else:prop(x+i,3,z+2*side,'valance',face)
-                if i in (-2,2):prop(x+i,4,z,'pendant')
+                if i in (-2,2):prop(x+i,5,z,'pendant')
             put(x-2,2,z,house+'_lantern','north')
             prop(x-1,2,z,'wares')
             prop(x+1,2,z,'votives')

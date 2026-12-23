@@ -12,13 +12,21 @@
   "terrain_adaptation": "none",
   "use_expansion_hack": false,
   "start_height": {
-    "absolute": 60
+    "absolute": 42
   },
   "liquid_settings": "ignore_waterlogging",
   "ground": {
     "layer": 0,
     "depth": 32,
     "fallback": "minecraft:end_stone",
-    "anchor": true
+    "anchor": true,
+    "door": 41,
+    "bridge": true,
+    "gate": [
+      18,
+      35,
+      0,
+      1
+    ]
   }
 }

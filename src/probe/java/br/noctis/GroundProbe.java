@@ -49,6 +49,7 @@ final class GroundProbe {
   static final String OUT = System.getProperty("noctis.probe");
   static final int PER = Integer.getInteger("noctis.probe.per", 2);
   static final int RADIUS = Integer.getInteger("noctis.probe.radius", 320);
+  static final boolean LOCATE_ONLY = Boolean.getBoolean("noctis.probe.locate"); // only the "located" lines: does it exist at all?
   static final int MAX_CAND = Integer.getInteger("noctis.probe.cand", 900);
 
   record Job(ServerLevel level, String id, ChunkPos cp) {}
@@ -116,6 +117,7 @@ final class GroundProbe {
       if (need.isEmpty()) continue;
       Set<String> all = new TreeSet<>(need.keySet());
       int sp = rs.spacing(), cand = 0;
+      Map<String, Integer> nearest = new HashMap<>(); // chunks from the origin to the first start found
       search:
       for (int ring = 0; ring * sp <= RADIUS; ring++)
         for (int cx = -ring; cx <= ring; cx++)
@@ -129,14 +131,15 @@ final class GroundProbe {
               if (!s.getValue().isValid() || !s.getValue().getChunkPos().equals(pc)) continue;
               Identifier k = reg.getKey(s.getKey());
               if (k == null || !need.containsKey(k.getPath())) continue;
-              JOBS.add(new Job(level, k.getPath(), pc));
+              nearest.merge(k.getPath(), Math.max(Math.abs(pc.x()), Math.abs(pc.z())), Math::min);
+              if (!LOCATE_ONLY) JOBS.add(new Job(level, k.getPath(), pc));
               if (need.merge(k.getPath(), -1, Integer::sum) <= 0) need.remove(k.getPath());
             }
             if (need.isEmpty()) break search;
           }
       for (String id : all) {
         int found = PER - need.getOrDefault(id, 0);
-        out.println(new Gson().toJson(Map.of("kind", "located", "id", id, "dim", level.dimension().identifier().getPath(), "found", found, "candidates", cand, "seed", seed)));
+        out.println(new Gson().toJson(Map.of("kind", "located", "id", id, "dim", level.dimension().identifier().getPath(), "found", found, "candidates", cand, "seed", seed, "nearest", nearest.getOrDefault(id, -1))));
       }
     }
   }
@@ -192,16 +195,23 @@ final class GroundProbe {
     return !s.isAir() && !vegetation(s) && !s.getCollisionShape(l, p).isEmpty();
   }
 
-  static boolean passable(ServerLevel l, BlockPos p) {
+  static boolean passable(net.minecraft.world.level.BlockGetter l, BlockPos p) {
     BlockState s = l.getBlockState(p);
     if (s.getBlock() instanceof net.minecraft.world.level.block.DoorBlock || s.getBlock() instanceof net.minecraft.world.level.block.TrapDoorBlock
         || s.getBlock() instanceof net.minecraft.world.level.block.FenceGateBlock) return true;
-    if (s.getFluidState().is(net.minecraft.tags.FluidTags.LAVA)) return false;
+    if (s.getFluidState().is(net.minecraft.tags.FluidTags.LAVA)) return false; 
+    if (s.is(BlockTags.CLIMBABLE)) return true; // a ladder is a thin full height plate: a body passes and climbs
     var shape = s.getCollisionShape(l, p);
-    return shape.isEmpty() || shape.max(net.minecraft.core.Direction.Axis.Y) <= 0.2;
+    return shape.isEmpty() || shape.max(net.minecraft.core.Direction.Axis.Y) <= 0.6; // step height: slabs, candles, pots
   }
 
-  static boolean climbable(ServerLevel l, BlockPos p) {
+  /** Walked up without a jump, so no head room is needed over the start. */
+  static boolean steppy(net.minecraft.world.level.BlockGetter l, BlockPos p) {
+    BlockState s = l.getBlockState(p);
+    return s.is(BlockTags.STAIRS) || s.is(BlockTags.SLABS);
+  }
+
+  static boolean climbable(net.minecraft.world.level.BlockGetter l, BlockPos p) {
     BlockState s = l.getBlockState(p);
     return s.is(BlockTags.CLIMBABLE) || s.getFluidState().is(net.minecraft.tags.FluidTags.WATER);
   }
@@ -227,9 +237,10 @@ final class GroundProbe {
     for (StructurePiece p : start.getPieces()) if (p instanceof PoolElementStructurePiece pp) pieces.add(pp);
     if (pieces.isEmpty()) return;
     BoundingBox body = BoundingBox.encapsulatingBoxes(pieces.stream().map(StructurePiece::getBoundingBox).toList()).orElse(box);
-    int M = 20;
+    int M = 60;
     for (int cx = (body.minX() - M) >> 4; cx <= (body.maxX() + M) >> 4; cx++)
       for (int cz = (body.minZ() - M) >> 4; cz <= (body.maxZ() + M) >> 4; cz++) level.getChunk(cx, cz, ChunkStatus.FULL);
+    GroundClean.drain(Integer.MAX_VALUE); // the game does this on the next ticks
 
     Map<BlockPos, Cell> cells = new HashMap<>();
     for (var piece : pieces) {
@@ -258,7 +269,10 @@ final class GroundProbe {
     String mode;
     var res = level.getServer().getResourceManager().getResource(Identifier.fromNamespaceAndPath("noctis", "worldgen/structure/" + j.id() + ".json"));
     var json = JsonParser.parseReader(new InputStreamReader(res.orElseThrow().open(), StandardCharsets.UTF_8)).getAsJsonObject();
-    if (structure instanceof Grounded g && !g.rules.anchor()) {
+    if (structure instanceof Grounded g && g.rules.door() > 0) {
+      floorY = startPiece.getBoundingBox().minY() + g.rules.door() - 1;
+      mode = "anchored";
+    } else if (structure instanceof Grounded g && !g.rules.anchor()) {
       floorY = startPiece.getBoundingBox().minY() + g.rules.layer() - 1;
       mode = "grounded";
     } else if (json.has("project_start_to_heightmap")) {
@@ -279,7 +293,7 @@ final class GroundProbe {
     var m = new BlockPos.MutableBlockPos();
     for (var e : low.entrySet()) {
       int x = (int) (e.getKey() >> 32), z = e.getKey().intValue(), y0 = e.getValue();
-      if (y0 > floorY + 1) continue;
+      if (y0 > floorY + 1 || mode.equals("anchored") && y0 > startPiece.getBoundingBox().minY() + 3) continue;
       base++;
       int gap = 0;
       boolean air = false, water = false, lava = false, tree = false, end = true;
@@ -385,7 +399,8 @@ final class GroundProbe {
         }
 
     // 6. a walker from the natural ground outside: what it reaches
-    BoundingBox walk = new BoundingBox(body.minX() - 8, Math.max(level.getMinY() + 1, body.minY() - 4), body.minZ() - 8, body.maxX() + 8, Math.min(level.getMaxY() - 2, body.maxY() + 4), body.maxZ() + 8);
+    int rim = mode.equals("anchored") ? 56 : 8; // the far end of a causeway
+    BoundingBox walk = new BoundingBox(body.minX() - rim, Math.max(level.getMinY() + 1, body.minY() - 4), body.minZ() - rim, body.maxX() + rim, Math.min(level.getMaxY() - 2, body.maxY() + 4), body.maxZ() + rim);
     Set<BlockPos> seen = new HashSet<>();
     Deque<BlockPos> q = new ArrayDeque<>();
     for (int x = walk.minX(); x <= walk.maxX(); x++)
@@ -400,6 +415,15 @@ final class GroundProbe {
           }
         }
       }
+    // a player tunnels through netherrack to the forecourt: the walk may start on it
+    if (mode.equals("anchored") && level.dimensionType().hasCeiling())
+      for (long k : low.keySet()) {
+        int x = (int) (k >> 32), z = (int) k;
+        for (int[] d : new int[][] {{3, 0}, {-3, 0}, {0, 3}, {0, -3}}) {
+          BlockPos p = new BlockPos(x + d[0], floorY + 1, z + d[1]);
+          if (!low.containsKey(xz(p.getX(), p.getZ())) && walk.isInside(p) && stands(level, p) && seen.add(p)) q.add(p);
+        }
+      }
     int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
     while (!q.isEmpty() && seen.size() < 900_000) {
       BlockPos p = q.poll();
@@ -407,14 +431,72 @@ final class GroundProbe {
         for (int dy = 1; dy >= -3; dy--) {
           BlockPos n = p.offset(d[0], dy, d[1]);
           if (!walk.isInside(n) || !stands(level, n)) continue;
-          if (dy == 1 && !passable(level, p.above(2)) && !level.getBlockState(p.above(2)).is(BlockTags.STAIRS)) continue;
+          if (dy == 1 && !passable(level, p.above(2)) && !steppy(level, n.below())) continue;
           if (dy < 0 && !passable(level, p.offset(d[0], 1, d[1]))) continue;
           if (seen.add(n)) q.add(n);
           break;
         }
+      // a hatch in the floor over a ladder, and stepping down onto the top rung
+      if (level.getBlockState(p.below()).getBlock() instanceof net.minecraft.world.level.block.TrapDoorBlock && climbable(level, p.below(2)) && walk.isInside(p.below(2)) && seen.add(p.below(2))) q.add(p.below(2));
+      if (climbable(level, p.below()) && walk.isInside(p.below()) && seen.add(p.below())) q.add(p.below());
       for (int dy : new int[] {1, -1}) {
         BlockPos n = p.offset(0, dy, 0);
         if ((climbable(level, p) || climbable(level, n)) && walk.isInside(n) && passable(level, n) && passable(level, n.above()) && seen.add(n)) q.add(n);
+      }
+    }
+    // 6b. the same walk as if the land outside the templates were open air over a flat floor: what the templates themselves allow
+    final int flat = floorY;
+    final var outer = level;
+    var ideal = new net.minecraft.world.level.BlockGetter() {
+      public net.minecraft.world.level.block.entity.BlockEntity getBlockEntity(BlockPos p) { return null; }
+      public BlockState getBlockState(BlockPos p) {
+        if (cells.containsKey(p)) return outer.getBlockState(p);
+        return p.getY() <= flat ? Blocks.STONE.defaultBlockState() : Blocks.AIR.defaultBlockState();
+      }
+      public net.minecraft.world.level.material.FluidState getFluidState(BlockPos p) { return getBlockState(p).getFluidState(); }
+      public int getHeight() { return outer.getHeight(); }
+      public int getMinY() { return outer.getMinY(); }
+    };
+    Set<BlockPos> open = new HashSet<>();
+    for (int x = walk.minX(); x <= walk.maxX(); x++)
+      for (int z = walk.minZ(); z <= walk.maxZ(); z++)
+        if ((x == walk.minX() || x == walk.maxX() || z == walk.minZ() || z == walk.maxZ()) && stands(ideal, new BlockPos(x, floorY + 1, z))) {
+          open.add(new BlockPos(x, floorY + 1, z));
+        }
+    q.addAll(open);
+    while (!q.isEmpty() && open.size() < 900_000) {
+      BlockPos p = q.poll();
+      for (int[] d : dirs)
+        for (int dy = 1; dy >= -3; dy--) {
+          BlockPos n = p.offset(d[0], dy, d[1]);
+          if (!walk.isInside(n) || !stands(ideal, n)) continue;
+          if (dy == 1 && !passable(ideal, p.above(2)) && !steppy(ideal, n.below())) continue;
+          if (dy < 0 && !passable(ideal, p.offset(d[0], 1, d[1]))) continue;
+          if (open.add(n)) q.add(n);
+          break;
+        }
+      for (int dy : new int[] {1, -1}) {
+        BlockPos n = p.offset(0, dy, 0);
+        if ((climbable(ideal, p) || climbable(ideal, n)) && walk.isInside(n) && passable(ideal, n) && passable(ideal, n.above()) && open.add(n)) q.add(n);
+      }
+    }
+    int chestIdeal = 0, floorsIdeal = 0;
+    List<String> shut = new ArrayList<>();
+    for (var e : cells.entrySet()) {
+      BlockPos p = e.getKey();
+      BlockState t = e.getValue().state();
+      if (t.is(Blocks.CHEST) || t.is(Blocks.TRAPPED_CHEST) || t.is(Blocks.BARREL)) {
+        boolean near = false;
+        for (int dx = -3; dx <= 3 && !near; dx++)
+          for (int dy = -3; dy <= 2 && !near; dy++)
+            for (int dz = -3; dz <= 3 && !near; dz++)
+              near = Math.abs(dx) + Math.abs(dz) <= 4 && open.contains(p.offset(dx, dy, dz));
+        if (near) chestIdeal++;
+        else if (shut.size() < 6) shut.add((p.getX() - body.minX()) + "," + (p.getY() - floorY) + "," + (p.getZ() - body.minZ()));
+      }
+      if (t.isAir() && p.getY() > floorY && open.contains(p)) {
+        Cell under = cells.get(p.below()), over = cells.get(p.above());
+        if (under != null && under.solid() && over != null && over.state().isAir()) floorsIdeal++;
       }
     }
     int chests = 0, chestOk = 0, floors = 0, floorsOk = 0, lampHead = 0;
@@ -493,11 +575,15 @@ final class GroundProbe {
     r.put("chestsReached", chestOk);
     r.put("floors", floors);
     r.put("floorsReached", floorsOk);
+    r.put("chestsIdeal", chestIdeal);
+    r.put("floorsIdeal", floorsIdeal);
+    for (StructurePiece gp : start.getPieces()) if (gp instanceof Grounded.GroundPiece ground && ground.way.length > 0) r.put("way", ground.way);
+    r.put("shut", shut);
     r.put("lampHead", lampHead);
     out.println(new Gson().toJson(r));
   }
 
-  static boolean stands(ServerLevel l, BlockPos p) {
+  static boolean stands(net.minecraft.world.level.BlockGetter l, BlockPos p) {
     if (!passable(l, p) || !passable(l, p.above())) return false;
     BlockState below = l.getBlockState(p.below());
     return climbable(l, p) || climbable(l, p.below()) || !below.getCollisionShape(l, p.below()).isEmpty() && !below.getFluidState().is(net.minecraft.tags.FluidTags.LAVA);

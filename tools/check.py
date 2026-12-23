@@ -239,6 +239,10 @@ assert _r.returncode==0,_r.stdout+_r.stderr
 # Structures do not take the world's water into their blocks (waterlogged stairs and lanterns made water pour into underground rooms; tools/waterproof.py).
 _r=subprocess.run([sys.executable,str(root/'tools/waterproof.py'),'--check'],capture_output=True,text=True)
 assert _r.returncode==0,_r.stdout+_r.stderr
+# Tents and stalls close at the ridge and rest on something; no lamp or lamp post floats (tools/canopy_lint.py).
+_r=subprocess.run([sys.executable,str(root/'tools/canopy_lint.py')],capture_output=True,text=True,encoding='utf8')
+print((_r.stdout.strip().splitlines() or [''])[-1])
+assert _r.returncode==0,_r.stdout+_r.stderr
 # Furniture and props make sense: no bed, rack, seat, lectern, sign or banner in a way that cannot work (tools/coherence_lint.py; hard counts may not rise over tools/coherence_baseline.json).
 _r=subprocess.run([sys.executable,str(root/'tools/coherence_lint.py'),'--check'],capture_output=True,text=True,encoding='utf8')
 print((_r.stdout.strip().splitlines() or [''])[-1])
