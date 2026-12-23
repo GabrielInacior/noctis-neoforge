@@ -1378,7 +1378,7 @@ def stall(v, S, x, z, role=None, rank=2, w=7):
     for i in range(-hw, hw + 1):
         for j in (-2, -1, 0, 1, 2):
             if j == 0:
-                v.put(x + i, G + 5, z, S.f('tent_ridge'))
+                v.put(x + i, G + 6, z, S.f('tent_ridge'))  # one above the slopes: level with them it leaves the roof open
             else:
                 v.put(x + i, G + 6 - abs(j), z + j, S.f('tent_roof', 'north' if j < 0 else 'south'))
         for side, face in ((-1, 'north'), (1, 'south')):
@@ -1388,13 +1388,13 @@ def stall(v, S, x, z, role=None, rank=2, w=7):
             else:
                 v.put(x + i, G + 3, z + 2 * side, S.f('valance', face))
         if abs(i) == 2:
-            v.put(x + i, G + 4, z, S.f('pendant'))
+            v.put(x + i, G + 5, z, S.f('pendant'))
     for i in range(-hw + 1, hw):
         v.put(x + i, G + 1, z + 1, S.f('desk', 'south') if abs(i) != 1 else S.f('wares', 'south'))
     v.put(x - hw + 1, G + 1, z - 1, S.f('trunk', 'south'))
     v.put(x + hw - 1, G + 1, z - 1, st('barrel', facing='up'))
     v.put(x + hw - 2, G + 1, z - 1, S.f('votives', 'south'))
-    v.put(x - 2, G + 2, z, S.lan())
+    v.put(x + hw - 1, G + 2, z - 1, S.lan())  # on the barrel
     if role:
         v.npc(x, G + 1, z, S.faction, role, rank)
 
@@ -2346,7 +2346,7 @@ def war_tent(v, S, w, d, role=None, rank=2, chief=False):
         for i in range(-hw, hw + 1):
             x = cx + i
             if i == 0:
-                v.put(x, G + hw + 2, z, S.f('tent_ridge', 'north'))
+                v.put(x, G + hw + 2, z, S.f('tent_ridge', 'east'))  # the pole lies along z, as the slopes do
             else:
                 v.put(x, G + hw + 2 - abs(i), z, S.f('tent_roof', 'west' if i < 0 else 'east'))
             if abs(i) == hw:
@@ -3934,15 +3934,15 @@ def bj_jetty(t, S, x, z1, z2, y, width=3):
 
 
 def bj_stall(v, S, x, z, role=None, rank=2, w=7, stripe=0):
-    """A market stall: four corner poles, a woad-blue and white striped awning rising to a ridge, a counter with wares, a lantern.
-    Faces local south."""
+    """A market stall: four corner poles, a pitched canvas roof, a counter with wares, a lantern. Faces local south."""
     G = v.G
     hw = w // 2
     for i in range(-hw, hw + 1):
-        col = 'blue_wool' if (i + stripe) % 2 == 0 else 'white_wool'
         for j in (-2, -1, 0, 1, 2):
-            y = G + 6 - abs(j)
-            v.put(x + i, y, z + j, col)
+            if j == 0:
+                v.put(x + i, G + 6, z, S.f('tent_ridge'))
+            else:
+                v.put(x + i, G + 6 - abs(j), z + j, S.f('tent_roof', 'north' if j < 0 else 'south'))
         for side in (-1, 1):
             if abs(i) == hw:
                 for hh in (1, 2, 3):
@@ -3952,8 +3952,9 @@ def bj_stall(v, S, x, z, role=None, rank=2, w=7, stripe=0):
     v.put(x - hw + 1, G + 1, z - 1, S.f('trunk', 'south'))
     v.put(x + hw - 1, G + 1, z - 1, st('barrel', facing='up'))
     v.put(x + hw - 2, G + 1, z - 1, S.f('votives', 'south'))
-    v.put(x - 2, G + 3, z, 'lantern|hanging=true')
-    v.put(x + 2, G + 3, z, 'lantern|hanging=true')
+    for dx in (-2, 2):                                       # hung on a chain from the ridge
+        v.put(x + dx, G + 3, z, 'lantern|hanging=true')
+        v.fill(x + dx, G + 4, z, x + dx, G + 5, z, 'iron_chain|axis=y')
     # the goods on the counter, by the trade of the stall (baker, fishmonger, potter)
     goods = (['cake', 'flower_pot', 'cake', 'brown_mushroom'], ['dried_kelp_block', 'dried_kelp_block', 'decorated_pot|facing=south', 'dried_kelp_block'],
              ['decorated_pot|facing=south', 'flower_pot', 'decorated_pot|facing=south', 'candle'])[stripe % 3]

@@ -1,5 +1,30 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Market stalls, tents and hung lamps (22/12/2026, branch wt/ground)
+
+- Implemented and checked by `tools/canopy_lint.py` on all 930 templates: ridges closed, no floating chain, lamp or lamp post, no unknown block id.
+- Observed in preview close-ups of single templates (before and after) and in generated towns.
+- To test in play: walk the market of each town and the war camp; look up into the halls whose chandeliers gained a chain; `penitent_monastery` where `sandstone_bricks` was missing.
+
+## Structure access and placement, second round (22/12/2026)
+
+- [x] Probe on seed 26012026: chests reachable on foot in the Nether, End and dungeon sites listed in GENERATION.md "Second round" (astral_observatory 10/13).
+- [x] Locate on seeds 26012026, 777, 31337 for the Vesper pair and the `dominions` structures.
+- [ ] Survival: walk a causeway into each End structure and reach a Nether forecourt from the wild.
+- [ ] Look at newly generated Nether sites in person (forecourt shape over lava seas).
+- [ ] Probe the second round on more seeds and on every structure again.
+
+## Structures on real ground (22/12/2026, branch wt/ground)
+
+- [x] Probe, seed 26012026, all structures, before and after; seed 777 after.
+- [x] Preview screenshots of the structures from low angles (seed 26012026); Limiar sites hidden by canopy.
+- [x] Build, GameTest (4 of 4), jar check, check.py, check_dungeons.py, prop_lint, support_lint.
+- [ ] check_books.py reports 4 errors (black_cathedral bylines, werewolf_den pages) in text this branch did not edit.
+- [ ] Walk into ten structures of different biomes in survival: doors reachable, no floating parts, rooms free of terrain and water.
+- [ ] Nether: enter the citadels and the basilica from outside; report chests that need digging.
+- [ ] End: the observatories have no bridge; decide whether that is wanted.
+- [ ] A world that already had these chunks keeps the old placement; new chunks only.
+
 ## 3D map of real blocks (22/12/2026, branch wt/minimap3d)
 
 **Automated** (`VoxelMapTest`, inside the Atlas test): tower, bridge, hidden cave, cave mouth, room with a door, snow paint, floating
@@ -1057,7 +1082,6 @@ Family 3b (belts, three potions, umbral_quartz, rootstone): `tools/tex8_trinkets
 
 Implemented: the generators listed in CHANGELOG (`tex7_*`), roles re-paired in `tools/compare_roles.py`, the eye ledger in `compare.py`. Measured: icons 503 of 817 and blocks 491 of 892 PASS with the honest yardsticks; bows and crossbows all FAIL by metric (`iso- coh+ step+ light-`), the 11 ingot, nugget and raw icons PASS or miss by a hair, the 8 guns 7 of 8 PASS. Observed in the real client: ingots, bows, guns, books and templates in the inventory and hotbar; the hunter's crossbow held in first person (the 3D model is unchanged and reads as a crossbow) but its icon looks like a pick at 1:1. Not verified: dropped items, third person, the books and guns held, crypt_stone placed in a world (it is only on models such as the sarcophagus and broken column, there is no block of that name; the second run placed them next to vanilla stone bricks and deepslate bricks, but the screenshot was overwritten), sockets overlay alignment on the new bows and guns by eye in game, everything in the "Not done" list.
 
-
 ## Texture round six, part two: flesh and bone, log ends, templates, bloodstone (19/12/2026, branch wt/textures)
 
 Implemented: `tools/tex6_flesh.py`, `tex6_logs.py` (both loaded by `finish_blocks.py`), `tex6_templates.py`, `tex6_gems.py`. Measured: blocks 490 to 498 of 892 PASS, icons 508 to 510 of 817. Observed in the real client (flat world, noon): log tops next to vanilla, bone and sinew blocks next to vanilla bone and netherrack, the four template cards and the bloodstone in the hotbar beside the vanilla netherite template, emerald and diamond. Not verified: `gore_flesh`, `gore_bone` and `gore_bone_charred` are not placeable blocks (only used inside models), so they were not seen in the world; the log tops on a placed log with the bark side next to them (the scene shows tops only); the templates in a smithing table or the creative tab; the icons in a Gehena or Limiar light.
@@ -1307,8 +1331,6 @@ Implemented and checked by tools: `python tools/guide_check.py` (216 pages, 0 er
 - Multiplayer: client and server must run the same JAR; open the Guide on a dedicated server and check that the checklist and the gates follow your server-side progress.
 
 Remaining risks: the layout was written without a capture; text wrapping of the long tables at GUI scale 4, the entity camera of large creatures, and the scrollbar hit test are the likeliest first bugs.
-
-
 
 ### The Limiar, round 3 hand checks (16/12/2026)
 
@@ -1718,7 +1740,6 @@ Run `.\gradlew.bat build` and then `.\gradlew.bat runGameTestServer` with a JDK 
 - [ ] Template sources: a pact template in an Overworld clan chest, ascendant in a bastion treasure chest, exalted in a Gehena chest; boss drops (trial 2 pact, elder 1 ascendant, Vharn 2 ascendant, Nyx 1 exalted, Seraph 2 eternal, Sovereigns 1 ascendant, Gehena kings 2 exalted). Template duplication recipes.
 - [ ] Old saves: existing gear, bloodstone/moonsteel/sunstone ore blocks and items keep their ids; Limiar ores still generate.
 
-
 ## Giant dungeons, to check in game
 
 - [ ] The world loads with the five new structure sets; `/locate structure noctis:<id>` finds each of the 20 ids in its dimension (Overworld land biomes, Nether, End highlands and midlands, Gehena biomes listed in `has_structure/<id>`).
@@ -1753,7 +1774,6 @@ Run `.\gradlew.bat build` and then `.\gradlew.bat runGameTestServer` with a JDK 
 - To check in game: the quick-cast plate at GUI scale 2 and 3 for every pact (sigils 20-24 and a few equipped arts), the Web screen sigils, a creative-tab pass of the Creatures tab, the Codex and ingots in a slot beside iron and gold.
 - Known weak: Rending Howl and Pounce are still the least readable sigils; many dark arts glyphs (bats, shadow forms) stay dim on purpose. Armour icons: 105 of 144 pieces are more than 6 px heavier than the vanilla maximum (chestplates +30 px, boots +24 px) and tiers differ only by a few trim pixels (`docs/gallery/armor-recheck-0.3.png`); not redrawn in this pass.
 - Oath scrolls, medals and certificates, hearts, eyes and the rune tablets were compared and left as they were.
-
 
 ## Item icon pass (16/12/2026), to check in game
 
@@ -1792,7 +1812,6 @@ Implemented and judged in contact sheets next to vanilla (`docs/gallery/icons-de
 - [ ] Walk each settlement (`/place structure noctis:<id>` in a natural world): furniture faces the room, nothing blocks a door, stairs or the street, lamps line the roads, the carpets and library walls match the city. Run it twice: the second pass must change nothing (`python tools/city_dressing.py` prints "already dressed").
 - Inferred from renders only: the pieces fit 49 x 49 modules in all four rotations (facings were rotated by the structure placer).
 
-
 ## Twin Kukris, armour icons and furniture (Claude, 15/12)
 
 - [ ] Twin Kukris in the main hand, off hand empty: a dagger appears in the left hand in first person and third person, and swings a beat after the first.
@@ -1819,8 +1838,6 @@ Implemented and judged in contact sheets next to vanilla (`docs/gallery/icons-de
 - [ ] Libraries, chapels, forges, armouries, prisons, kitchens and lodges hold only what their function needs (see the table in docs/COORDENACAO.md) and no piece floats or stands in a wall.
 - [ ] Pieces in rooms with low ceilings (crypts, caravan) do not clip the ceiling.
 - [ ] Not covered: the 20 dungeons and the nine settlements' extra rooms were not redressed here.
-
-
 
 ## Town interiors, furnish engine (pending in game)
 
@@ -1985,7 +2002,6 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] Spawn eggs in the creative tab beside vanilla's: same family; the five Limiar creatures' eggs (mirror double, ferryman, mist weaver, lantern moth, silver stag) still have the older look.
 - [ ] `python tools/icons_pass7.py`, `python tools/eggs_art.py` and `python tools/finish_blocks.py` are idempotent (second run changes no file).
 
-
 ## Fog, form stats, beds and furniture (17/12/2026)
 
 - Implemented, GameTest-verified: form stats (`FormStatsTest`, 73 checks), `RaidTest` stable (514 checks).
@@ -2112,7 +2128,6 @@ Plan sheets: `docs/gallery/interiors-<id>-round11.png` (before on the left, afte
 - [ ] The glow of the rime, void, vein and ember blocks at night, with and without a shader pack; the vein cluster pulse.
 - [ ] Judge vein_crystal (coral?) and vein_crystal_block (meat?) on a built wall; redraw if they stay weak.
 - [ ] Re-run `python tools/compare.py` for the metric (not done in this branch).
-
 
 ## Structures phase 7, part A: books instead of signs (20/12/2026)
 

@@ -1,5 +1,9 @@
 # Build and art tools
 
+## UI kit (22/12/2026, branch wt/ui3)
+
+- `python tools/ui_kit.py` writes `textures/gui/ui/{mortal,vampire,werewolf,hunter}.png` (window, button, card, well, pane, tab, chip, keycap, check, lock, close, slot) and the tooltip sprites. Grids are in the script, colours are read from `Skin.java`. `--sheet` rewrites `docs/gallery/ui3-stylesheet.png`, `--mock FILE` draws a mock of the Path screen, `--check` (wired into `tools/check.py`) fails on stale sheets. See [UI.md](UI.md).
+
 ## Title scene (22/12/2026, branch wt/title)
 
 - `python tools/title_art.py` writes `textures/gui/title/*.png` (layers, sprites, wordmark) and `scene.json` (layer places, lit windows). Seeded, so the same script gives the same art. `--mock DIR` also renders stand-in screens at several window sizes without the game; `--mock DIR --comp b` or `c` shows the two rejected compositions.
@@ -11,6 +15,10 @@
 ## UI kit (22/12/2026, branch wt/ui3)
 
 - `python tools/ui_kit.py` writes `textures/gui/ui/{mortal,vampire,werewolf,hunter}.png` (window, button, card, well, pane, tab, chip, keycap, check, lock, close, slot) and the tooltip sprites. Grids are in the script, colours are read from `Skin.java`. `--sheet` rewrites `docs/gallery/ui3-stylesheet.png`, `--mock FILE` draws a mock of the Path screen, `--check` (wired into `tools/check.py`) fails on stale sheets. See [UI.md](UI.md).
+## UI kit (22/12/2026, branch wt/ui3)
+
+- `python tools/ui_kit.py` writes `textures/gui/ui/{mortal,vampire,werewolf,hunter}.png` (window, button, card, well, pane, tab, chip, keycap, check, lock, close, slot) and the tooltip sprites. Grids are in the script, colours are read from `Skin.java`. `--sheet` rewrites `docs/gallery/ui3-stylesheet.png`, `--mock FILE` draws a mock of the Path screen, `--check` (wired into `tools/check.py`) fails on stale sheets. See [UI.md](UI.md).
+
 - `tools/ui_kit.py` also writes the Blood Web node sheets (`web/frames_*`, `seal_*`, `talent_*`; line hues are read from `Bloodline.java`) and `gui/portraits.png` (grids and recipes in `tools/ui_portraits.py`, names and order in `Portraits.java`). `tools/hud.py` was removed with the plates it drew.
 
 - Preview scene: `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=ui3` walks every screen and HUD state (`Ui3Showcase.java`, never in the JAR). `run/ui3.txt` lists the passes, one a line: `tag width height guiScale language [groups]`. Shots are `run/screenshots/showcase_ui_<tag>_<name>.png`.
@@ -73,7 +81,6 @@ Scene tags used by the story: `wired:story`, `thread:<id>`, `where:hall|town|sit
 ## Might simulation, second pass (20/12/2026)
 
 `tools/might_sim.py` also plays kiting archers and mystics (`RANGED_PACKS`, the kite constants at the top), raid packs of the roles the raid code sends with a champion (`RAID_PACK`, `raid_roster`) and Nemesis duels (`DUELS`, `nemesis()`), reads the cap on a monster's blow, rage, kin ward, fair margin, party step, heal share and the Nemesis eases from `Might.java` by regular expression, prints a table of the margin of the three paths against each boss and fails `--check` when the spread passes x1.35 or when any path wins at -20 levels. Run `python -I tools/might_sim.py --report` and `python -I tools/pacing_sim.py --report` after changing the gift table or any ease.
-
 
 `python -I tools/might_sim.py` parses the real tables of `Might.java`, `Fiends.java`, `Dread.java` and `Sovereigns.java` and plays deterministic fights: time to kill both ways per pact, Blood Level, Web profile and enemy. `--check` exits 1 when a band fails (fresh turned player, packs, boss at level, 20 levels over and under); `--report` rewrites the `MIGHTSIM` block of docs/BALANCE.md; `--check` also plays five builds per pact (`BUILD_SPECS`: Bruiser, Caster, Dodger, Tank, Hybrid), parties of one to four, an arts rotation (`rotation()`: five arts in an energy-limited rotation beside the weapon, tick by tick; `BAND_ARTS`, `ARTS_LEVELS`; it reads `Might.FLOW_HIT`, `FLOW_BARE`, `artGear` and the per-hit cap from the Java sources) and the lone-Elite table (`ELITE_HP`, `ELITE_DMG`, `eliteChance` are read from `Might.java`); `--solve` prints the boss health and damage multipliers and Gehena tier tables that hit the target seconds and margin. `tools/pacing_sim.py` imports its player model. `python tools/i18n_might_pt.py` merges the pt_BR strings of the module. `spellMult` is `(1 + gift.dmg) x artGear` since 22/12/2026: the sim reads the gift table and `artGear`, no longer a regex over a formula. See [MIGHT.md](MIGHT.md) section 5.
 
@@ -200,7 +207,6 @@ Pass 2 (armour): `tools/armour_sets.py` is data only (the hand-drawn half maps `
 - `tools/icons_pass5.py [names] [--out DIR] [--list]`: 51 hand-drawn item icons (ASCII maps, mirrored halves, auto outline). Wired in `generate.py` after `icons_final.py`. `tools/icon_sheets.py OUT.png --vanilla a b --ours c d [--src DIR] [--scale N] [--cols N]`: vanilla row, ours, black silhouette strip, 1x strip.
 - Metrics: `tools/clean_metric.py --src now`, `tools/repeat_metric.py --src now --offenders`, `tools/icon_metric.py --src now`.
 
-
 ## Sixth density pass (17/12/2026)
 
 - `tools/finish_p6.py`, `finish_p6b.py`: about 70 more finish builders (Limiar and Gehena ground, ores, wood, bricks, metals, crystal, glass, bone, awnings, 14 lanterns, 14 stained-glass pane tops). Loaded by `finish_blocks.py` after `finish_limiar`, so they override the older Limiar builders; run `finish_blocks.py` after `limiar_blocks.py`. Run from the repository root: `python tools/finish_blocks.py` (or `--out DIR` to preview).
@@ -232,7 +238,6 @@ Complements `i18n.py` (which only extracts English). Terms are fixed in [GLOSSAR
 - Checks: (a) key set equals `en_us.json`; (b) same `%s %d %1$s` in the same order, same `§` codes, line breaks, edge spaces, and for pt_br the same `•`, `·`, `—` counts (positional specifiers only where English has them); (c) no mojibake; (d) no value identical to English except proper-name-only strings, strings without letters and the `ALLOW` list in the script (coined weapon names, Codex names, Sovereign and clan guard names, Latin rune names, words that are the same in Portuguese); (e) translated share. Short labels that grow by more than 1.3x are warnings. A few `en_us.json` values are themselves mojibake; the tool repairs the English before comparing.
 - Order of work for new text: change the English in Java, run `python tools/i18n.py`, add the new keys to `pt_br` first, then the other seven, then run `i18n_check.py` and `i18n.py --check`.
 
-
 ## Brazilian Portuguese lint (`tools/ptbr_lint.py`)
 
 Complements `i18n_check.py` (which guards placeholders, codes and untranslated values) with the mistakes a native reader sees: `python tools/ptbr_lint.py` reads `pt_br.json` (and the English labels of `AtlasOptionsScreen.java` for the widths), prints every problem as `rule key | text` and exits 1 on any; `--rules` prints the rule list. `tools/check.py` runs it after the i18n check. Rules: contractions (`em a`, `de o`, `por a`, `a o`; `antes de a lua` stays legal), double spaces and spaces before marks (only where the English value does not have them), English function words and `drop(s)`, European forms (`ecrã`, tu-forms, `estar a + infinitive`), gender of the mod's nouns by the article before them (`NOUN_F`, `NOUN_M`), the table of banned variants (`BANNED`: Nêmese, Registro de Lugares, Lanterna de Prata, Mundo Superior, Carne Bruta, Moot, alcateia ...), hyphen-compound capitals and the options-screen widths. The terms and the reason for each are in [PTBR_GLOSSARY.md](PTBR_GLOSSARY.md). A deliberate exception goes in `ALLOW_KEYS` with its reason. The lint is read-only: fix the text in the generator that owns the key (`tools/gear.py`, `gear2.py`, `guide_src/*.txt`, `atlas_pt.py`, `place_names.py`, `book_texts/*.txt`, `dialogue_src/*`) or, for the keys that only the merge tools write (`i18n_*_pt.py`, `atlas_pt.py` PT_NEW, the tier names of armour), in `pt_br.json` and in the matching dictionary. After a fix rerun the generators that own the changed keys and check that `git diff` shows only the intended lines.
@@ -240,7 +245,6 @@ Complements `i18n_check.py` (which guards placeholders, codes and untranslated v
 ## Icon passes (0.3 silhouette pass)
 
 `tools/icons_pass.py` (after `ui_lines.py`): sigils 20-24 per line, arts.png contrast lift, `docs/gallery/hud-icons-0.3.png`. `tools/icons_items.py` (after `curios.py`): books, ingots, dusts, opal, shard, `docs/gallery/icons-books-gems-0.3.png`. `tools/eggs.py` (with `egg_portraits.py`): all 86 spawn eggs and `docs/gallery/eggs-0.3.png`; it also rewrites `lang/en_us.json` with the egg names, so run `tools/i18n.py` afterwards if the lang file was edited meanwhile. Both passes are idempotent and need the patched Minecraft jar only for the gallery sheets.
-
 
 ## Salons and city dressing
 
@@ -323,7 +327,6 @@ Complements `i18n_check.py` (which guards placeholders, codes and untranslated v
 - `tools/icons_pass7.py [vessels|emblems] [--out DIR]`: 22 vessels at vanilla's bottle size (`vessel()` takes a width profile, a stopper, a liquid level), 17 rings, bands, sigils and charms (`paint()` takes shaded parts and an emblem). Wired in `generate.py` after `icons_pass6.py`.
 - `tools/eggs_art.py [--out DIR] [--flat]`: spawn egg textures only (no lang, model or item definition writes). `tools/eggs.py` stays the tool that also writes lang and the gallery; do not run both in one pass.
 
-
 ## Raids and peace (17/12/2026)
 
 No generator is involved: raids are Java (`Raids.java`, `RaidForces.java`, `Peace.java`, `RaidCommand.java`) and their guide pages are in `tools/guide_src/110_factions.txt` (`raids_overview`, `raid_phases`, `raid_pacts`, `peace_routes`, `making_peace`; titles of the other seven languages in `titles_other.py`). Regenerate the guide with `python tools/guide_build.py` then `python tools/guide_check.py`; run `python tools/i18n.py` and `python tools/i18n_check.py --lang pt_br` after changing any `T.tr` text. Debug commands (permission level 2): `/noctis world raids list | plan <faction> [player] | advance [player] | abort [player] | report [player] | emissary <faction> | cost`. Peace commands for every player (they need an emissary within twelve blocks): `/noctis peace status | tribute <faction> | atone <faction> | truce <faction> | duel <faction>`. Config keys (common config): `raids`, `raidScale`, `raidCooldownScale`, `raidRange`, `raidMinLevel`. Test: `RaidTest` in `src/gametest`, called from `PactTest.run` after `NpcBrainTest`; it prints `[RaidTest]` lines with the measured cost.
@@ -335,7 +338,6 @@ No generator is involved: raids are Java (`Raids.java`, `RaidForces.java`, `Peac
 ## Importing a structure built in the game (`tools/import_structure.py`)
 
 `python tools/import_structure.py file.nbt id [--biomes ...] [--spacing N --separation M] [--check] [--force]` takes a Structure Block save, validates it, closes the panes (`pane_fix.py`), reports missing blocks, spawners without a mob and empty containers, writes the template and registers the structure, pool and structure set. Step by step for a player: `docs/BUILD_YOUR_OWN.md`.
-
 
 ## Retouch (hand edits of the existing structures)
 
@@ -461,7 +463,6 @@ Pass 2 (armour): `tools/armour_sets.py` is data only (the hand-drawn half maps `
 - `tools/icons_pass5.py [names] [--out DIR] [--list]`: 51 hand-drawn item icons (ASCII maps, mirrored halves, auto outline). Wired in `generate.py` after `icons_final.py`. `tools/icon_sheets.py OUT.png --vanilla a b --ours c d [--src DIR] [--scale N] [--cols N]`: vanilla row, ours, black silhouette strip, 1x strip.
 - Metrics: `tools/clean_metric.py --src now`, `tools/repeat_metric.py --src now --offenders`, `tools/icon_metric.py --src now`.
 
-
 ## Sixth density pass (17/12/2026)
 
 - `tools/finish_p6.py`, `finish_p6b.py`: about 70 more finish builders (Limiar and Gehena ground, ores, wood, bricks, metals, crystal, glass, bone, awnings, 14 lanterns, 14 stained-glass pane tops). Loaded by `finish_blocks.py` after `finish_limiar`, so they override the older Limiar builders; run `finish_blocks.py` after `limiar_blocks.py`. Run from the repository root: `python tools/finish_blocks.py` (or `--out DIR` to preview).
@@ -496,7 +497,6 @@ Complements `i18n.py` (which only extracts English). Terms are fixed in [GLOSSAR
 ## Icon passes (0.3 silhouette pass)
 
 `tools/icons_pass.py` (after `ui_lines.py`): sigils 20-24 per line, arts.png contrast lift, `docs/gallery/hud-icons-0.3.png`. `tools/icons_items.py` (after `curios.py`): books, ingots, dusts, opal, shard, `docs/gallery/icons-books-gems-0.3.png`. `tools/eggs.py` (with `egg_portraits.py`): all 86 spawn eggs and `docs/gallery/eggs-0.3.png`; it also rewrites `lang/en_us.json` with the egg names, so run `tools/i18n.py` afterwards if the lang file was edited meanwhile. Both passes are idempotent and need the patched Minecraft jar only for the gallery sheets.
-
 
 ## Salons and city dressing
 
@@ -579,7 +579,6 @@ Complements `i18n.py` (which only extracts English). Terms are fixed in [GLOSSAR
 - `tools/icons_pass7.py [vessels|emblems] [--out DIR]`: 22 vessels at vanilla's bottle size (`vessel()` takes a width profile, a stopper, a liquid level), 17 rings, bands, sigils and charms (`paint()` takes shaded parts and an emblem). Wired in `generate.py` after `icons_pass6.py`.
 - `tools/eggs_art.py [--out DIR] [--flat]`: spawn egg textures only (no lang, model or item definition writes). `tools/eggs.py` stays the tool that also writes lang and the gallery; do not run both in one pass.
 
-
 ## Raids and peace (17/12/2026)
 
 No generator is involved: raids are Java (`Raids.java`, `RaidForces.java`, `Peace.java`, `RaidCommand.java`) and their guide pages are in `tools/guide_src/110_factions.txt` (`raids_overview`, `raid_phases`, `raid_pacts`, `peace_routes`, `making_peace`; titles of the other seven languages in `titles_other.py`). Regenerate the guide with `python tools/guide_build.py` then `python tools/guide_check.py`; run `python tools/i18n.py` and `python tools/i18n_check.py --lang pt_br` after changing any `T.tr` text. Debug commands (permission level 2): `/noctis world raids list | plan <faction> [player] | advance [player] | abort [player] | report [player] | emissary <faction> | cost`. Peace commands for every player (they need an emissary within twelve blocks): `/noctis peace status | tribute <faction> | atone <faction> | truce <faction> | duel <faction>`. Config keys (common config): `raids`, `raidScale`, `raidCooldownScale`, `raidRange`, `raidMinLevel`. Test: `RaidTest` in `src/gametest`, called from `PactTest.run` after `NpcBrainTest`; it prints `[RaidTest]` lines with the measured cost.
@@ -591,7 +590,6 @@ No generator is involved: raids are Java (`Raids.java`, `RaidForces.java`, `Peac
 ## Importing a structure built in the game (`tools/import_structure.py`)
 
 `python tools/import_structure.py file.nbt id [--biomes ...] [--spacing N --separation M] [--check] [--force]` takes a Structure Block save, validates it, closes the panes (`pane_fix.py`), reports missing blocks, spawners without a mob and empty containers, writes the template and registers the structure, pool and structure set. Step by step for a player: `docs/BUILD_YOUR_OWN.md`.
-
 
 ## Retouch (hand edits of the existing structures)
 
@@ -641,7 +639,6 @@ No generator is involved: raids are Java (`Raids.java`, `RaidForces.java`, `Peac
 - `tools/structure_repair.py` also removes a rubble block (gravel, bones, a stray wall block) in front of furniture that has no free side to turn to (furniture_wall in variant tiles); run `python tools/structure_repair.py <id>` after `regen_structure.sh` (it is part of that script).
 - Story pass for single-file structures (20/12/2026): `python tools/story_pass.py <id>...` hangs reachable wall signs and places lecterns with books in a finished `<id>.nbt` (idempotent; `castle_dress.py` calls it at the end of `dress()`); the profile `tools/rich_<id>.py` exposes `LORE` and `STORY = dict(notes=N, books=[(book id, purpose)], wood=..., gap=..., seed=...)` and is built with `tools/story_lore.build(sid, notes_table, books, **story)` from compact English and Portuguese tables; `story_lore.fit_signs` (run by `dungeon_lore.profiles()` for every profile) re-wraps any sign line wider than 90 pixels. Photographs: `python tools/castle_walk.py <id> out --story` writes cameras at every lectern and about ten notices; run `NOCTIS_WALK_PLACE=<id> NOCTIS_WAYPOINTS=<abs path> ./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=castlewalk` (without `-PnoctisNatural`): the preview places the single template at (0,-60,0) of the flat world and the waypoints are in template coordinates. Do not regenerate NBT or lang while the client runs.
 - `tools/castle_walk.py` now also frames the zones of structures dressed through `rooms.Plan` (the cathedral) when the kit has no `rooms_made`, and `--close` accepts sign ids such as `ch_veil` or `tb0`. `tools/cathedral_tales.py` holds the cathedral's pew families, stalls, booths, tomb inscriptions, desks, vestments, font entries, ossuary rows and chapel litanies (English and Portuguese side by side); `python tools/dungeon_lore.py` merges them into pt_br.
-
 
 - Phase 6 text tools (20/12/2026): `tools/lore_phase6.py` (+ `lore_phase6b.py`, `lore_phase6c.py`, `lore_phase6d.py`) hold the extra notices (`add(sid, purpose, 'English | Portuguese' lines)`; `extra(sid)` for the story-pass profiles through `story_lore.build`; `extend(lore)` for the dungeon-engine profiles `blood_citadel`, `plague_asylum` and `castle_lore` (`crimson_castle`)). Keep an English text under about 45 characters: it must wrap to at most four lines of 90 pixels in both languages (`story_lore.even` raises otherwise). `python tools/sign_variety.py <id>...` swaps the repeated signs of a finished template for unused ones of the same theme (run it after `tools/regen_structure.sh`; idempotent). After any text change: `python tools/story_pass.py <ids>` (or the variety pass), `python tools/dungeon_lore.py`, `python tools/castle_lore.py`, `python tools/i18n.py`, `python tools/i18n_check.py`.
 
@@ -782,7 +779,6 @@ Pass 2 (armour): `tools/armour_sets.py` is data only (the hand-drawn half maps `
 - `tools/icons_pass5.py [names] [--out DIR] [--list]`: 51 hand-drawn item icons (ASCII maps, mirrored halves, auto outline). Wired in `generate.py` after `icons_final.py`. `tools/icon_sheets.py OUT.png --vanilla a b --ours c d [--src DIR] [--scale N] [--cols N]`: vanilla row, ours, black silhouette strip, 1x strip.
 - Metrics: `tools/clean_metric.py --src now`, `tools/repeat_metric.py --src now --offenders`, `tools/icon_metric.py --src now`.
 
-
 ## Sixth density pass (17/12/2026)
 
 - `tools/finish_p6.py`, `finish_p6b.py`: about 70 more finish builders (Limiar and Gehena ground, ores, wood, bricks, metals, crystal, glass, bone, awnings, 14 lanterns, 14 stained-glass pane tops). Loaded by `finish_blocks.py` after `finish_limiar`, so they override the older Limiar builders; run `finish_blocks.py` after `limiar_blocks.py`. Run from the repository root: `python tools/finish_blocks.py` (or `--out DIR` to preview).
@@ -817,7 +813,6 @@ Complements `i18n.py` (which only extracts English). Terms are fixed in [GLOSSAR
 ## Icon passes (0.3 silhouette pass)
 
 `tools/icons_pass.py` (after `ui_lines.py`): sigils 20-24 per line, arts.png contrast lift, `docs/gallery/hud-icons-0.3.png`. `tools/icons_items.py` (after `curios.py`): books, ingots, dusts, opal, shard, `docs/gallery/icons-books-gems-0.3.png`. `tools/eggs.py` (with `egg_portraits.py`): all 86 spawn eggs and `docs/gallery/eggs-0.3.png`; it also rewrites `lang/en_us.json` with the egg names, so run `tools/i18n.py` afterwards if the lang file was edited meanwhile. Both passes are idempotent and need the patched Minecraft jar only for the gallery sheets.
-
 
 ## Salons and city dressing
 
@@ -900,7 +895,6 @@ Complements `i18n.py` (which only extracts English). Terms are fixed in [GLOSSAR
 - `tools/icons_pass7.py [vessels|emblems] [--out DIR]`: 22 vessels at vanilla's bottle size (`vessel()` takes a width profile, a stopper, a liquid level), 17 rings, bands, sigils and charms (`paint()` takes shaded parts and an emblem). Wired in `generate.py` after `icons_pass6.py`.
 - `tools/eggs_art.py [--out DIR] [--flat]`: spawn egg textures only (no lang, model or item definition writes). `tools/eggs.py` stays the tool that also writes lang and the gallery; do not run both in one pass.
 
-
 ## Raids and peace (17/12/2026)
 
 No generator is involved: raids are Java (`Raids.java`, `RaidForces.java`, `Peace.java`, `RaidCommand.java`) and their guide pages are in `tools/guide_src/110_factions.txt` (`raids_overview`, `raid_phases`, `raid_pacts`, `peace_routes`, `making_peace`; titles of the other seven languages in `titles_other.py`). Regenerate the guide with `python tools/guide_build.py` then `python tools/guide_check.py`; run `python tools/i18n.py` and `python tools/i18n_check.py --lang pt_br` after changing any `T.tr` text. Debug commands (permission level 2): `/noctis world raids list | plan <faction> [player] | advance [player] | abort [player] | report [player] | emissary <faction> | cost`. Peace commands for every player (they need an emissary within twelve blocks): `/noctis peace status | tribute <faction> | atone <faction> | truce <faction> | duel <faction>`. Config keys (common config): `raids`, `raidScale`, `raidCooldownScale`, `raidRange`, `raidMinLevel`. Test: `RaidTest` in `src/gametest`, called from `PactTest.run` after `NpcBrainTest`; it prints `[RaidTest]` lines with the measured cost.
@@ -912,7 +906,6 @@ No generator is involved: raids are Java (`Raids.java`, `RaidForces.java`, `Peac
 ## Importing a structure built in the game (`tools/import_structure.py`)
 
 `python tools/import_structure.py file.nbt id [--biomes ...] [--spacing N --separation M] [--check] [--force]` takes a Structure Block save, validates it, closes the panes (`pane_fix.py`), reports missing blocks, spawners without a mob and empty containers, writes the template and registers the structure, pool and structure set. Step by step for a player: `docs/BUILD_YOUR_OWN.md`.
-
 
 ## Retouch (hand edits of the existing structures)
 
@@ -1038,7 +1031,6 @@ Pass 2 (armour): `tools/armour_sets.py` is data only (the hand-drawn half maps `
 - `tools/icons_pass5.py [names] [--out DIR] [--list]`: 51 hand-drawn item icons (ASCII maps, mirrored halves, auto outline). Wired in `generate.py` after `icons_final.py`. `tools/icon_sheets.py OUT.png --vanilla a b --ours c d [--src DIR] [--scale N] [--cols N]`: vanilla row, ours, black silhouette strip, 1x strip.
 - Metrics: `tools/clean_metric.py --src now`, `tools/repeat_metric.py --src now --offenders`, `tools/icon_metric.py --src now`.
 
-
 ## Sixth density pass (17/12/2026)
 
 - `tools/finish_p6.py`, `finish_p6b.py`: about 70 more finish builders (Limiar and Gehena ground, ores, wood, bricks, metals, crystal, glass, bone, awnings, 14 lanterns, 14 stained-glass pane tops). Loaded by `finish_blocks.py` after `finish_limiar`, so they override the older Limiar builders; run `finish_blocks.py` after `limiar_blocks.py`. Run from the repository root: `python tools/finish_blocks.py` (or `--out DIR` to preview).
@@ -1073,7 +1065,6 @@ Complements `i18n.py` (which only extracts English). Terms are fixed in [GLOSSAR
 ## Icon passes (0.3 silhouette pass)
 
 `tools/icons_pass.py` (after `ui_lines.py`): sigils 20-24 per line, arts.png contrast lift, `docs/gallery/hud-icons-0.3.png`. `tools/icons_items.py` (after `curios.py`): books, ingots, dusts, opal, shard, `docs/gallery/icons-books-gems-0.3.png`. `tools/eggs.py` (with `egg_portraits.py`): all 86 spawn eggs and `docs/gallery/eggs-0.3.png`; it also rewrites `lang/en_us.json` with the egg names, so run `tools/i18n.py` afterwards if the lang file was edited meanwhile. Both passes are idempotent and need the patched Minecraft jar only for the gallery sheets.
-
 
 ## Salons and city dressing
 
@@ -1156,7 +1147,6 @@ Complements `i18n.py` (which only extracts English). Terms are fixed in [GLOSSAR
 - `tools/icons_pass7.py [vessels|emblems] [--out DIR]`: 22 vessels at vanilla's bottle size (`vessel()` takes a width profile, a stopper, a liquid level), 17 rings, bands, sigils and charms (`paint()` takes shaded parts and an emblem). Wired in `generate.py` after `icons_pass6.py`.
 - `tools/eggs_art.py [--out DIR] [--flat]`: spawn egg textures only (no lang, model or item definition writes). `tools/eggs.py` stays the tool that also writes lang and the gallery; do not run both in one pass.
 
-
 ## Raids and peace (17/12/2026)
 
 No generator is involved: raids are Java (`Raids.java`, `RaidForces.java`, `Peace.java`, `RaidCommand.java`) and their guide pages are in `tools/guide_src/110_factions.txt` (`raids_overview`, `raid_phases`, `raid_pacts`, `peace_routes`, `making_peace`; titles of the other seven languages in `titles_other.py`). Regenerate the guide with `python tools/guide_build.py` then `python tools/guide_check.py`; run `python tools/i18n.py` and `python tools/i18n_check.py --lang pt_br` after changing any `T.tr` text. Debug commands (permission level 2): `/noctis world raids list | plan <faction> [player] | advance [player] | abort [player] | report [player] | emissary <faction> | cost`. Peace commands for every player (they need an emissary within twelve blocks): `/noctis peace status | tribute <faction> | atone <faction> | truce <faction> | duel <faction>`. Config keys (common config): `raids`, `raidScale`, `raidCooldownScale`, `raidRange`, `raidMinLevel`. Test: `RaidTest` in `src/gametest`, called from `PactTest.run` after `NpcBrainTest`; it prints `[RaidTest]` lines with the measured cost.
@@ -1168,7 +1158,6 @@ No generator is involved: raids are Java (`Raids.java`, `RaidForces.java`, `Peac
 ## Importing a structure built in the game (`tools/import_structure.py`)
 
 `python tools/import_structure.py file.nbt id [--biomes ...] [--spacing N --separation M] [--check] [--force]` takes a Structure Block save, validates it, closes the panes (`pane_fix.py`), reports missing blocks, spawners without a mob and empty containers, writes the template and registers the structure, pool and structure set. Step by step for a player: `docs/BUILD_YOUR_OWN.md`.
-
 
 ## Retouch (hand edits of the existing structures)
 
@@ -1222,7 +1211,6 @@ No generator is involved: raids are Java (`Raids.java`, `RaidForces.java`, `Peac
 - Story pass for single-file structures (20/12/2026): `python tools/story_pass.py <id>...` hangs reachable wall signs and places lecterns with books in a finished `<id>.nbt` (idempotent; `castle_dress.py` calls it at the end of `dress()`); the profile `tools/rich_<id>.py` exposes `LORE` and `STORY = dict(notes=N, books=[(book id, purpose)], wood=..., gap=..., seed=...)` and is built with `tools/story_lore.build(sid, notes_table, books, **story)` from compact English and Portuguese tables; `story_lore.fit_signs` (run by `dungeon_lore.profiles()` for every profile) re-wraps any sign line wider than 90 pixels. Photographs: `python tools/castle_walk.py <id> out --story` writes cameras at every lectern and about ten notices; run `NOCTIS_WALK_PLACE=<id> NOCTIS_WAYPOINTS=<abs path> ./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=castlewalk` (without `-PnoctisNatural`): the preview places the single template at (0,-60,0) of the flat world and the waypoints are in template coordinates. Do not regenerate NBT or lang while the client runs.
 - `tools/castle_walk.py` now also frames the zones of structures dressed through `rooms.Plan` (the cathedral) when the kit has no `rooms_made`, and `--close` accepts sign ids such as `ch_veil` or `tb0`. `tools/cathedral_tales.py` holds the cathedral's pew families, stalls, booths, tomb inscriptions, desks, vestments, font entries, ossuary rows and chapel litanies (English and Portuguese side by side); `python tools/dungeon_lore.py` merges them into pt_br.
 
-
 - Phase 6 text tools (20/12/2026): `tools/lore_phase6.py` (+ `lore_phase6b.py`, `lore_phase6c.py`, `lore_phase6d.py`) hold the extra notices (`add(sid, purpose, 'English | Portuguese' lines)`; `extra(sid)` for the story-pass profiles through `story_lore.build`; `extend(lore)` for the dungeon-engine profiles `blood_citadel`, `plague_asylum` and `castle_lore` (`crimson_castle`)). Keep an English text under about 45 characters: it must wrap to at most four lines of 90 pixels in both languages (`story_lore.even` raises otherwise). `python tools/sign_variety.py <id>...` swaps the repeated signs of a finished template for unused ones of the same theme (run it after `tools/regen_structure.sh`; idempotent). After any text change: `python tools/story_pass.py <ids>` (or the variety pass), `python tools/dungeon_lore.py`, `python tools/castle_lore.py`, `python tools/i18n.py`, `python tools/i18n_check.py`.
 
 - Phase 6 part B tools (20/12/2026): `tools/thornhide_library.py` (bookshelf stacks in the hollow trunk), `tools/gunwarden_hut.py` (roof, door and lantern for the yard shed), `tools/void_balcony.py` (ladder, doorway and balcony for the void observatory dome; moves the chest). All are idempotent and run before `python tools/story_pass.py <id>`. `story_pass.py` STORY options `organic=True` and `shelves=N` (sidecar `tools/story_shelves.json`).
@@ -1260,7 +1248,6 @@ No generator is involved: raids are Java (`Raids.java`, `RaidForces.java`, `Peac
 - `tools/towns.py <id>` rewrites `worldgen/structure/<id>.json` as a plain `minecraft:jigsaw` with a beard. After regenerating a settlement run `python tools/grounding.py` and check `git diff` of the worldgen folder, otherwise the GameTest "Surface structures are grounded" fails (found in phase 9 for vesper_castle).
 - Ores of the realms (20/12/2026, branch wt/ores): `python tools/tex_realm_ores2.py [--jar CLIENT.jar] [--sheet OUT.png] [--lit] [--list] [name ...]` writes the 19 ore faces (and `_s`, `_glow`, `_glow_s` companions, `_on` for the two redstones): the VANILLA ore vein on the realm rock (owner order: same ore texture, only the stone changes). It reads the vanilla faces from the client jar (`NOCTIS_CLIENT_JAR`, `--jar`, or the Gradle cache `minecraft_26.1.2_client.jar`; no jar means it exits 0 and leaves the committed faces), finds the vein pixels, keeps their exact colours and puts them on `abyssal_slate.png` (Gehena, `deepslate_*_ore` twins) or `gloamstone.png` (Limiar, stone twins); bloodstone, moonsteel and sunstone take the mod's own Overworld faces. Constants at the top: `SAT_ORE`, `COAL_LUM`, `GLOW_SHARE`, `TONE` (the one value change, Gehena coal). Run it after the texture rounds and after `tex_ore.py` (the pact mineral faces are its input). `--sheet OUT.png` renders per ore: vanilla twin | ours | ours among eight host tiles | 3 x 3 wall | glow pass over a 1:1 strip (`--lit` for the redstone lit faces). The old hand-drawn `tex_realm_ores.py` is gone. `python tools/realm_ores.py` reads the `new Ore(...)` table of `RealmOres.java` and writes blockstates, models, item models, loot tables, tags, smelting and blasting recipes, the en_us and pt_br names and `docs/ORES.md`; the drop table, tiers and names live at the top of that file. `python tools/ore_check.py [--audit]` is the gate (also in `tools/check.py`): per ore block, texture, state, glow, loot, lang, tags, placed feature, smelting recipe and Guide mention; one realm only; no vanilla block in a realm ore feature; no orphan `*_ore.png`; no orphan placed ore feature. Worldgen is written by `tools/gehena_world.py` and `tools/limiar_world.py` (`ABYSSAL`, `LIMIAR_ORES`, the `feature(...)` lines). `generate.py` runs `tex_realm_ores2.py` and `realm_ores.py` after round 17. The GameTest is `OreTest` (bounded probe: `NOCTIS_ORE_RADIUS=4` in the environment for 64-chunk windows). `ore_check.py` checks the Guide exactly: realm ores must be on the `items:` line of the page `ores_realms`.
 
-
 ### Structures phase 10 tools (21/12/2026)
 
 - `python tools/strict_walk.py <id> [<id>...] [--ground N] [--verbose] [--pad N] [--all]`: bounded numpy flood fill (one int32 grid, a bool array, a deque, about 1 s per structure) over single-file templates. Collision classes follow the game: wooden doors and gates open, iron doors and iron trapdoors do not, signs, banners, candles, lanterns, pots, carpets and plants are free, fences, walls, panes, bars and chains solid; moves are four directions, up 1 (head room needed unless stair, slab, carpet, bed or candle), down up to 3 (clip check only for drops of 2 or more off a non-stair), ladders and a trapdoor over a ladder. A container counts as reached when a reached standing cell is orthogonally beside it (dy -1..+1) or above it and its lid is not under a full block. The ground is the `layer` of the worldgen JSON. Dungeon-engine structures and buried or Nether structures give meaningless zeros (the template is only the start piece, or its entrance is not at ground level); use the natural Java probe for those, or the whole-structure mode below.
@@ -1295,6 +1282,13 @@ Design in [GEAR.md](GEAR.md). The tables are in `Gear.java` (`new Mat(...)`, `ne
 - Art: `python tools/tex_materials_gear.py` (metal items, monster materials, 4 blocks), `python tools/tex_tools_gear.py` (32 tools), `python tools/tex_armor_gear.py` (44 icons and 22 worn layers). Review sheets, new next to vanilla (reads the client jar of the Gradle cache): `python tools/gear_sheet.py materials|tools|armour|mobs|layers OUT.png [--scale 8]`.
 - `python tools/gear_check.py` is the static check (also run by `tools/check.py`). Do not run `tools/realm_ores.py` in full: its `doc()` overwrites the hand-edited `docs/ORES.md`; for the two ores that drop raw spirit iron and frostgold call only its `loot()` and `smelting()` functions (`OWN_SMELT` skips their old smelting files).
 
+## `tools/canopy_lint.py`: stalls, tents and hung lamps
+
+    python tools/canopy_lint.py [word]        report (exit 1 on findings); `word` filters template paths
+    python tools/canopy_lint.py [word] --fix  repair templates in place
+
+Run by `tools/check.py`; `tools/generate.py` runs `--fix` after the template writers. Block ids are checked against `build/moddev/artifacts` when a build exists. The preview scene `stalls` (`StallShots.java`) photographs templates from `NOCTIS_STALLS` (`name|file.nbt|camera|target`) or, with `NOCTIS_STALL_TOWNS=<probe jsonl>` and a natural world of the same seed, counts open roof edges in generated towns.
+
 ## Plain gear armour art (`tools/gear_armour_*.py`, 22/12/2026)
 
 Design in [GEAR.md](GEAR.md) section 3.1. `python tools/tex_armor_gear.py` writes the 60 icons, the 30 worn layers and the glow layers (it calls `gear_armour_icons.py` and `gear_armour_worn.py`; palettes in `gear_armour_kit.py`, patterns in `gear_armour_pat.py`, one ASCII design per set in `gear_armour_designs.py`). `python tools/gear_armour_rigs.py [--set a,b] [--review DIR]` writes the relief rigs (`blockbench/armor_<set>_<piece>.bbmodel`, skins, glow textures, then runs `blockbench/export.py`). `python tools/gear_armour_sheet.py icons|worn|flat|compare OUT.png [--group ore|gem|mob|all] [--scale N] [--night]` makes the review and gallery sheets (`compare` reads the before state from git rev `d9a1fa4c`). Preview scenes: `./gradlew.bat runClient -PnoctisPreview -PnoctisShowcase=armourart` (all sets, daylight, dark room, player; screenshots in `run/screenshots/showcase_aa_*.png`) or `armourartquick` (dark room, two sets). Run order after a change to designs: `tex_armor_gear.py`, then `gear_armour_rigs.py` only if the rigs changed.
@@ -1310,7 +1304,6 @@ Design in [GEAR.md](GEAR.md) section 3.1. `python tools/tex_armor_gear.py` write
 - `python tools/gear3.py` reads `GearCraft.java` (the `new Trophy` and `new Pattern` lines and `SIPS`) and writes the item definitions and models (the waterskin switches on `minecraft:damage`), the seven trophy block states (facing x wall), floor and wall models with their own figures and the 32x32 sheet regions, loot tables, recipes (waterskin, Farglass, two templates, their duplication and `smithing_trim` recipes), the trim pattern files, the `armor_trims` atlas, the pickaxe tag and the English and Portuguese names. Idempotent; `--list` prints the ids.
 - `python tools/tex_gear3.py` writes the waterskin states, the Farglass and template icons, seven trophy sheets, `textures/misc/moon_lens.png` and the trim patterns (64x32, eight greys of the vanilla palette). `python tools/tex_gear2.py` also writes the two cape textures (`textures/entity/cape/`), the shoulder-only worn layers and the redrawn whetstone, rope and hidewright icons.
 - Order after a change to `GearCraft.java`: `i18n.py`, `i18n_gear3_pt.py`, `gear3.py`, `guide_build.py`; check with `gear_check.py` (round three), `guide_check.py`, `i18n_check.py`. Look: `-PnoctisPreview -PnoctisShowcase=plaingear3` (capes on stands and on a walking player, trophies on a floor and on a wall, trimmed stands).
-
 
 ## Story third round
 

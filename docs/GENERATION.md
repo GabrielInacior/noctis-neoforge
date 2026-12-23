@@ -40,6 +40,20 @@ Cost (measured by the probe, one machine, seed 26012026, 73 structures present i
 
 Still open: deep dungeon tiles over caves get no support of their own (the footprint is taken at floor level); several Nether structures are enclosed in netherrack and their chests need digging; the End observatories stand on islands with no bridge; vesper_castle was not found within 900 chunks (before and after).
 
+## Stalls, tents and hung lamps (22/12/2026, branch wt/ground)
+
+The tent slope (`<line>_tent_roof`) climbs one block across its cell. The ridge (`<line>_tent_ridge`) is a low gable and therefore belongs **one block above** the slopes on both sides. The stall generators (`towns.stall`, `wards.py`, `city_details.py`, `road_camps.py`) placed it at the slopes' own height. The blocks rotate and mirror correctly (they extend `HorizontalDirectionalBlock`), so jigsaw rotation was not the cause.
+
+`tools/canopy_lint.py` rejects: a slope not continued upward by a slope, ridge, wall or opposing slope; a ridge without roof on both flanks; a floating tent pole; a canopy group that touches no pole or wall; a hung lamp or chain group, or a lamp post, that nothing holds; a roof of stepped wool cubes; a block id the game does not have (checked against the jar the build unpacks); and a tent model whose edges do not reach its neighbours. It does not judge other roofs: the pyramid and gable tents built of full wool blocks (road camps, caravan) read as closed and were left as they are.
+
+![Stall ridges before and after](gallery/ground-stalls-ridge.png)
+
+![Bjorn stalls, war tents, market and caravan](gallery/ground-stalls-types.png)
+
+In generated towns (seed 26012026: Vesper Town, Dawn Bastion, Frostfang Lodge, Bjornheim Steading, Ashen Warcamp, Hunter Village) the blocks in the world showed no open roof edge.
+
+![Stalls in generated towns](gallery/ground-stalls-world.png)
+
 ## Fix: spacing between sets (`tools/spacing.py`, `Spread.java`)
 
 Overworld sets get an acyclic ranking, like the Gehena zones, with `exclusions` that include the vanilla sets (villages, outposts, mansions, trail ruins, portals). The radius per pair is the footprint half-size in chunks from the census (90th percentile of the measured boxes), capped at 14. `velvet_caravan` has no vanilla exclusion (it also stands in Gehena); `depths_overworld` is underground.
