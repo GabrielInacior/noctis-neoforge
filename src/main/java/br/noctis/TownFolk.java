@@ -57,7 +57,12 @@ class TownFolk extends PathfinderMob {
   static final EntityDataAccessor<Integer> JOB = SynchedEntityData.defineId(TownFolk.class, EntityDataSerializers.INT);
   static final EntityDataAccessor<Integer> SEED = SynchedEntityData.defineId(TownFolk.class, EntityDataSerializers.INT);
 
+  static final EntityDataAccessor<Integer> ACT = SynchedEntityData.defineId(TownFolk.class, EntityDataSerializers.INT);
+
   // runtime only: the body is never saved
+  TownLayout.Station station;
+  /** The place this body is kept for: it is made and taken away by how near a player is to this, wherever it has walked. */
+  BlockPos anchor;
   UUID settlement;
   int index;
   BlockPos home, work, gather, target;
@@ -79,6 +84,7 @@ class TownFolk extends PathfinderMob {
     b.define(FACTION, 0);
     b.define(JOB, 0);
     b.define(SEED, 0);
+    b.define(ACT, 0);
   }
 
   int faction() {
@@ -91,6 +97,36 @@ class TownFolk extends PathfinderMob {
 
   int seed() {
     return entityData.get(SEED);
+  }
+
+  /** What the body is doing ({@link TownLayout}: standing, talking, working, queuing, sitting). */
+  int act() {
+    return entityData.get(ACT);
+  }
+
+  /** At its station: exactly on it, facing its work, in its pose. */
+  void settle() {
+    if (station == null || target == null || !target.equals(station.pos())) return;
+    double x = station.pos().getX() + .5, z = station.pos().getZ() + .5;
+    getNavigation().stop();
+    noPhysics = station.act() == TownLayout.SIT;
+    setNoGravity(noPhysics);
+    snapTo(x, station.pos().getY(), z, station.yaw(), 0);
+    setYBodyRot(station.yaw());
+    setYHeadRot(station.yaw());
+    int act = station.act();
+    // in the evening the hands rest and talk
+    if (slot == Slot.GATHER && act != TownLayout.SIT) act = TownLayout.TALK;
+    entityData.set(ACT, act);
+  }
+
+  /** Up and away from the station. */
+  void rise() {
+    if (noPhysics) {
+      noPhysics = false;
+      setNoGravity(false);
+    }
+    entityData.set(ACT, 0);
   }
 
   int bloc() {
@@ -113,7 +149,12 @@ class TownFolk extends PathfinderMob {
     goalSelector.addGoal(2, new OpenDoorGoal(this, true));
     goalSelector.addGoal(3, new WalkGoal(this));
     goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 6));
-    goalSelector.addGoal(6, new RandomLookAroundGoal(this));
+    goalSelector.addGoal(6, new RandomLookAroundGoal(this) {
+      @Override
+      public boolean canUse() {
+        return act() == 0 && super.canUse();
+      }
+    });
   }
 
   boolean dormant() {
@@ -141,6 +182,12 @@ class TownFolk extends PathfinderMob {
     if ((level.getGameTime() + getId()) % 40 == 0) Populace.routine(this, level);
   }
 
+  /** A body whose mind is off still has to be where its hour puts it: straight to the station when nobody is by. */
+  void settleIfDue(ServerLevel l) {
+    if (l.getGameTime() % 100 >= 20) return;
+    Populace.routine(this, l);
+  }
+
   /** Walks to where the routine wants it, never asking for a path more than once every few seconds. */
   static final class WalkGoal extends Goal {
     final TownFolk f;
@@ -152,7 +199,8 @@ class TownFolk extends PathfinderMob {
 
     private boolean arrived() {
       double dx = f.getX() - (f.target.getX() + .5), dz = f.getZ() - (f.target.getZ() + .5);
-      return dx * dx + dz * dz <= 4 && Math.abs(f.getY() - f.target.getY()) <= 2.5;
+      boolean own = f.station != null && f.target.equals(f.station.pos());
+      return dx * dx + dz * dz <= (own ? .3 : 4) && Math.abs(f.getY() - f.target.getY()) <= 2.5;
     }
 
     @Override
@@ -166,7 +214,14 @@ class TownFolk extends PathfinderMob {
     }
 
     @Override
+    public void stop() {
+      // a path ends a step short: the last of the way is taken at once
+      if (f.target != null && f.station != null && f.target.equals(f.station.pos()) && f.distanceToSqr(f.target.getX() + .5, f.target.getY(), f.target.getZ() + .5) < 4) f.settle();
+    }
+
+    @Override
     public void start() {
+      f.rise();
       boolean run = f.slot == Slot.SHELTER;
       long pt = Perf.t();
       boolean ok = f.getNavigation().moveTo(f.target.getX() + .5, f.target.getY(), f.target.getZ() + .5, run ? 1.0 : .45);

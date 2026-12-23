@@ -379,6 +379,47 @@ final class NemesisModel extends PactModel {
     // height
     root.yScale = body.height();
     root.y += 24 * (1 - body.height());
+    if (s instanceof TownFolkRenderer.State town && town.act != 0 && speed < .1f) pose(town.act, age, head, torso, armR, armL, legR, legL, root);
+  }
+
+  /** The poses of the townsfolk at their stations. */
+  private static void pose(int act, float age, ModelPart head, ModelPart torso, ModelPart armR, ModelPart armL, ModelPart legR, ModelPart legL, ModelPart root) {
+    switch (act) {
+      case TownLayout.TALK -> {
+        float turn = (float) Math.sin(age * .045f);
+        head.yRot += turn * .35f;
+        head.xRot += Math.max(0, (float) Math.sin(age * .21f)) * .12f;
+        if (turn > .2f) armR.xRot = -.7f + (float) Math.sin(age * .2f) * .3f;
+        if (turn < -.6f) armL.xRot = -.5f + (float) Math.sin(age * .17f) * .2f;
+      }
+      case TownLayout.WORK_AT -> {
+        float beat = (float) Math.sin(age * .3f);
+        armR.xRot = -1.15f + beat * .55f;
+        armL.xRot = -.75f - beat * .15f;
+        armR.zRot = .05f;
+        armL.zRot = -.05f;
+        head.xRot += .3f;
+        torso.xRot += .08f;
+      }
+      case TownLayout.QUEUE -> {
+        armR.xRot = -.1f;
+        armL.xRot = -.55f;
+        armL.zRot = .1f;
+        head.yRot += (float) Math.sin(age * .03f) * .25f;
+        root.zRot += (float) Math.sin(age * .025f) * .02f;
+      }
+      case TownLayout.SIT -> {
+        root.y += 5.5f;
+        legR.xRot = -1.45f;
+        legL.xRot = -1.45f;
+        legR.yRot = .12f;
+        legL.yRot = -.12f;
+        armR.xRot = -.6f;
+        armL.xRot = -.6f;
+        head.yRot += (float) Math.sin(age * .04f) * .3f;
+      }
+      default -> {}
+    }
   }
 
   private static float lerp(float k, float a, float b) {
