@@ -65,6 +65,14 @@ final class TitleScene {
     NeoForge.EVENT_BUS.addListener(TitleScene::background);
     NeoForge.EVENT_BUS.addListener(TitleScene::splash);
     NeoForge.EVENT_BUS.addListener(TitleScene::skipPanorama);
+    NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingIn e) -> release());
+  }
+
+  /** A world is coming up: the title art (about 6 MB of card memory) is not needed until the title screen is back, which loads it again. */
+  private static void release() {
+    var textures = Minecraft.getInstance().getTextureManager();
+    if (scene != null) for (var layer : scene.layers().values()) textures.release(layer.texture());
+    textures.release(Wordmark.LOGO);
   }
 
   private static boolean active() {

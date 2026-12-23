@@ -59,6 +59,7 @@ final class VoxelCapture {
     for (int s = Math.max(0, (from - minY) >> 4); s < sections.length && s <= (hi - minY) >> 4; s++)
       if (!sections[s].hasOnlyAir()) copy[s] = sections[s].getStates().copy();
     var snap = new Snapshot(copy, minY, from, roofed, islands, top, ground);
+    snap.canopy = level.dimension().identifier().toString().equals("noctis:limiar"); // its giant crowns run into one another on the map
     if (roofed) snap.cutAt(cut);
     return snap;
   }
@@ -67,6 +68,8 @@ final class VoxelCapture {
     private final PalettedContainer<BlockState>[] sections;
     private final int minY, from;
     final boolean roofed, islands;
+    /** Leaves are marked as canopy, for the map's height shading (the Limiar). */
+    boolean canopy;
     private final int[] top, ground;
 
     private Snapshot(PalettedContainer<BlockState>[] sections, int minY, int from, boolean roofed, boolean islands, int[] top, int[] ground) {
@@ -123,7 +126,8 @@ final class VoxelCapture {
           var fluid = s.getFluidState();
           if (s.getBlock() instanceof SnowLayerBlock && s.getValue(SnowLayerBlock.LAYERS) < 5) return VoxelChunk.PAINT | paint.color(s, x, z);
           boolean blocks = s.blocksMotion();
-          if (!blocks && fluid.isEmpty()) return 0; // flowers, grass, torches and the like would only speckle the land
+          // flowers, grass, torches and the like would only speckle the land; chorus is the End's forest and is not "solid" to the game
+          if (!blocks && fluid.isEmpty() && !s.is(net.minecraft.world.level.block.Blocks.CHORUS_PLANT) && !s.is(net.minecraft.world.level.block.Blocks.CHORUS_FLOWER)) return 0;
           if (!blocks && fluid.is(FluidTags.WATER)) {
             var above = state(x, y + 1, z);
             if (above != null && above.getFluidState().is(FluidTags.WATER)) return VoxelChunk.SOLID | paint.water(x, z);
@@ -134,7 +138,7 @@ final class VoxelCapture {
             int light = depth <= 2 ? 256 : depth <= 5 ? 226 : depth <= 10 ? 196 : 170;
             return VoxelChunk.SOLID | MapSample.lit(paint.water(x, z), light);
           }
-          return VoxelChunk.SOLID | paint.color(s, x, z) & VoxelChunk.RGB;
+          return VoxelChunk.SOLID | (canopy && s.is(net.minecraft.tags.BlockTags.LEAVES) ? VoxelChunk.CANOPY : 0) | paint.color(s, x, z) & VoxelChunk.RGB;
         }
       }, from, roofed, islands);
     }

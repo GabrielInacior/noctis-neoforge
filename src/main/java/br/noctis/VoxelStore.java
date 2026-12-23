@@ -115,6 +115,11 @@ final class VoxelStore {
     return v == Short.MIN_VALUE ? Integer.MIN_VALUE : v;
   }
 
+  /** The number of the latest change anywhere in the store: while it stands still, no tile needs another look. */
+  long revision() {
+    return rev.get();
+  }
+
   /** The newest change among {@code n} by {@code n} chunks from (cx0, cz0); 0 when none of them is known. */
   long revision(int cx0, int cz0, int n) {
     long v = 0;

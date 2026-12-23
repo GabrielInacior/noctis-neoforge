@@ -11,13 +11,15 @@ package br.noctis;
  *
  * <p>Encoding (bytes, big endian): floor (short), flags (byte, bit 0 "solid continues below the floor"), palette size (byte), the palette in
  * RGB565, then 256 columns (z * 16 + x), each a run count (byte) and runs of (y0 short, y1 short exclusive, palette index byte), heights
- * relative to the floor, bottom up.
+ * relative to the floor, bottom up. The top bit of a run's y0 marks a canopy (leaves of a giant forest, see {@link #CANOPY}).
  */
 final class VoxelChunk {
   private VoxelChunk() {}
 
   /** Cell values of a {@link Source}: empty, a solid block, or a thin cover that only repaints the block under it (a snow layer). The low 24 bits are the colour. */
   static final int SOLID = 1 << 24, PAINT = 1 << 25, RGB = 0xffffff;
+  /** A leaf of a forest whose crowns run into one another (the Limiar): the mesh shades it by its height. Also the flag a read run carries above its colour. */
+  static final int CANOPY = 1 << 26;
   /** Steps from open air a hollow may be deep and still be kept. */
   static final int REACH = 6;
   /** In a dimension with a roof, the cut plane opens on connected caverns, so the reach is much longer. */
@@ -66,16 +68,16 @@ final class VoxelChunk {
       int to = Math.min(h - 1, top[i] - floor);
       for (int y = 0; y <= to; y++) {
         int c = src.cell(i & 15, floor + y, i >> 4);
-        if ((c & SOLID) != 0) cells[y * 256 + i] = c & (SOLID | RGB);
+        if ((c & SOLID) != 0) cells[y * 256 + i] = c & (SOLID | CANOPY | RGB);
         else if ((c & PAINT) != 0 && y > 0 && cells[(y - 1) * 256 + i] != 0) cells[(y - 1) * 256 + i] = SOLID | c & RGB;
       }
     }
-    fillHidden(cells, h, top, floor, roofed);
+    fillHidden(cells, h, top, floor, roofed, islands);
     return encode(cells, h, floor, islands ? 0 : GROUNDED, ground);
   }
 
   /** Marks the air open to the sky or near it, and fills every other air cell with the colour of the solid above it. */
-  private static void fillHidden(int[] cells, int h, int[] top, int floor, boolean roofed) {
+  private static void fillHidden(int[] cells, int h, int[] top, int floor, boolean roofed, boolean islands) {
     int n = 256 * h;
     byte[] dist = new byte[n]; // 0 not reached, else 1 + steps from the open sky
     int[] queue = new int[n];
@@ -97,6 +99,13 @@ final class VoxelChunk {
             queue[tail++] = c;
           }
         }
+    // under a floating island is open void, as far in as it goes: filled like a cave it stood on a column that is not there
+    if (islands)
+      for (int i = 0; i < 256; i++)
+        if (cells[i] == 0 && dist[i] == 0) {
+          dist[i] = 1;
+          queue[tail++] = i;
+        }
     for (int head = 0; head < tail; head++) {
       int c = queue[head], d = dist[c] & 255;
       if (d > reach) continue;
@@ -111,7 +120,7 @@ final class VoxelChunk {
           default -> y < h - 1 ? c + 256 : -1;
         };
         if (nc >= 0 && cells[nc] == 0 && dist[nc] == 0) {
-          dist[nc] = (byte) (d + 1);
+          dist[nc] = (byte) (islands ? 1 : d + 1);
           queue[tail++] = nc;
         }
       }
@@ -150,7 +159,8 @@ final class VoxelChunk {
         boolean seen = y == h - 1 || cells[c + 256] == 0
             || (x > 0 && cells[c - 1] == 0) || (x < 15 && cells[c + 1] == 0) || (z > 0 && cells[c - 16] == 0) || (z < 15 && cells[c + 16] == 0)
             || edge && floor + y >= ground[i] - 12;
-        int col = seen ? rgb565(v & RGB) + 1 : 0;
+        int leaf = (v & CANOPY) != 0 ? 1 << 17 : 0;
+        int col = seen ? rgb565(v & RGB) + 1 | leaf : 0;
         if (col == 0) col = last; // hidden: continue the run below (or wait for the first seen cell above)
         column[y] = col == 0 ? -1 : col;
         if (col != 0 && seen) {
@@ -158,7 +168,7 @@ final class VoxelChunk {
           for (int b = y - 1; b >= 0 && column[b] == -1; b--) column[b] = col;
         }
       }
-      for (int y = 0; y < h; y++) if (column[y] == -1) column[y] = rgb565(cells[y * 256 + i] & RGB) + 1;
+      for (int y = 0; y < h; y++) if (column[y] == -1) column[y] = rgb565(cells[y * 256 + i] & RGB) + 1 | ((cells[y * 256 + i] & CANOPY) != 0 ? 1 << 17 : 0);
       int count = 0;
       int at = 0;
       var runs = new byte[255 * 5];
@@ -170,15 +180,16 @@ final class VoxelChunk {
         }
         int e = y + 1;
         while (e < h && column[e] == v) e++;
-        int idx = palette.get(v - 1);
+        int color = (v & 0x1ffff) - 1;
+        int idx = palette.get(color);
         if (idx < 0) {
           if (used < 255) {
             idx = used;
-            colors[used++] = v - 1;
-            palette.put(v - 1, idx);
-          } else idx = nearest(colors, v - 1);
+            colors[used++] = color;
+            palette.put(color, idx);
+          } else idx = nearest(colors, color);
         }
-        runs[at++] = (byte) (y >> 8);
+        runs[at++] = (byte) (y >> 8 | v >> 10 & 0x80);
         runs[at++] = (byte) y;
         runs[at++] = (byte) (e >> 8);
         runs[at++] = (byte) e;
@@ -231,7 +242,7 @@ final class VoxelChunk {
 
   // ------------------------------------------------------------------ reading
 
-  /** Receives the runs of a chunk: column (x, z), world heights [y0, y1), colour 0xRRGGBB, and whether it continues below (the lowest run of a grounded column). */
+  /** Receives the runs of a chunk: column (x, z), world heights [y0, y1), colour 0xRRGGBB (plus {@link #CANOPY} for leaves of a giant forest), and whether it continues below (the lowest run of a grounded column). */
   interface Runs {
     void run(int x, int z, int y0, int y1, int rgb, boolean grounded);
   }
@@ -246,9 +257,9 @@ final class VoxelChunk {
     for (int i = 0; i < 256; i++) {
       int n = b[p++] & 255;
       for (int k = 0; k < n; k++, p += 5) {
-        int y0 = (b[p] & 255) << 8 | b[p + 1] & 255, y1 = (b[p + 2] & 255) << 8 | b[p + 3] & 255, idx = b[p + 4] & 255;
+        int y0 = (b[p] & 127) << 8 | b[p + 1] & 255, leaf = (b[p] & 128) != 0 ? CANOPY : 0, y1 = (b[p + 2] & 255) << 8 | b[p + 3] & 255, idx = b[p + 4] & 255;
         int c = (b[4 + idx * 2] & 255) << 8 | b[5 + idx * 2] & 255;
-        out.run(i & 15, i >> 4, floor + y0, floor + y1, rgb888(c), k == 0 && y0 == 0 && (flags & GROUNDED) != 0);
+        out.run(i & 15, i >> 4, floor + y0, floor + y1, rgb888(c) | leaf, k == 0 && y0 == 0 && (flags & GROUNDED) != 0);
       }
     }
   }

@@ -161,6 +161,17 @@ final class MapScreen extends Screen {
     return String.format("models placed %d, drawn %d (whole %d, coarse %d, one block %d), too small %d, off screen %d, waiting %d, %d triangles, %d draw calls; cache %d meshes, %d KB on the card, %d built in %.1f ms", st.placed, st.drawn, st.full, st.coarse, st.block, st.skipped, st.culled, st.pending, st.triangles, st.draws, c.count(), c.gpuBytes() / 1024, c.builds, c.buildNanos / 1e6);
   }
 
+  /** Closes the tiles the screens share, as leaving the map for five seconds does (the preview, between benchmark runs). */
+  static void forget() {
+    closedAt = 0;
+    idle(Long.MAX_VALUE);
+  }
+
+  /** Throws away the tiles on the card, so that they are meshed and uploaded again (the preview's comparison of the two vertex paths). */
+  void dropVoxels() {
+    if (voxels != null) voxels.drop();
+  }
+
   /** What the last render drew, for the logs: draw calls, triangles, tiles culled. */
   String stats() {
     if (voxels != null) return String.format("renders %d, draw calls per render %.1f, triangles of the last render %d, %.2f ms per render on the CPU; %s", scene.renders, scene.renders == 0 ? 0 : (double) scene.draws / scene.renders, scene.triangles, scene.renders == 0 ? 0 : scene.drawNanos / 1e6 / scene.renders, voxels.stats());
@@ -582,8 +593,8 @@ final class MapScreen extends Screen {
     h = h * 31 + Double.doubleToLongBits(cam.ground);
     h = h * 31 + width * 7919L + height;
     h = h * 31 + tiles.version;
-    // real blocks: look again a few times a second, so building shows while the map is open
-    if (voxels != null) h = h * 31 + voxels.version * 7L + frames / 20;
+    // real blocks: drawn again when a tile is uploaded or a summary changes (building shows while the map is open); a still map is one picture
+    if (voxels != null) h = h * 31 + voxels.version * 7L + voxels.store.revision() * 1009L;
     h = h * 31 + minis.version * 131L + minis.pickN;
     h = h * 31 + (Minecraft.getInstance().getWindow().getGuiScale() * 13);
     if (scene.animating) h = h * 31 + frames;

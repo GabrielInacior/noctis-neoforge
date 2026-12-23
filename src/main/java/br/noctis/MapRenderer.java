@@ -53,17 +53,69 @@ final class MapRenderer extends PictureInPictureRenderer<MapRenderer.View> {
           .withCull(false)
           .build();
 
-  /** The real-block tiles of the 3D map (docs/MAP3D.md): quads with the shared index buffer, a shader that draws the grain of each block. */
-  static final RenderPipeline VOXEL =
-      RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
-          .withLocation(Identifier.fromNamespaceAndPath("noctis", "pipeline/atlas_map3d"))
-          .withVertexShader(Identifier.fromNamespaceAndPath("noctis", "core/map3d"))
-          .withFragmentShader(Identifier.fromNamespaceAndPath("noctis", "core/map3d"))
-          .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-          .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS)
-          .withDepthStencilState(DepthStencilState.DEFAULT)
-          .withCull(false)
-          .build();
+  /** The real-block tiles of the 3D map (docs/MAP3D.md) as 16 byte vertices, the path for where the packed one does not work. */
+  static final RenderPipeline VOXEL = vertices("atlas_map3d");
+
+  private static RenderPipeline vertices(String name) {
+    return RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
+        .withLocation(Identifier.fromNamespaceAndPath("noctis", "pipeline/" + name))
+        .withVertexShader(Identifier.fromNamespaceAndPath("noctis", "core/map3d"))
+        .withFragmentShader(Identifier.fromNamespaceAndPath("noctis", "core/map3d"))
+        .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
+        .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS)
+        .withDepthStencilState(DepthStencilState.DEFAULT)
+        .withCull(false)
+        .build();
+  }
+
+  /** The same tiles from a texel buffer, 8 bytes a quad and no vertex buffer (vertex pulling, as the game draws its clouds). */
+  static final RenderPipeline VOXEL_PACKED = packed("atlas_map3d_packed");
+
+  private static RenderPipeline packed(String name) {
+    return RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
+        .withLocation(Identifier.fromNamespaceAndPath("noctis", "pipeline/" + name))
+        .withVertexShader(Identifier.fromNamespaceAndPath("noctis", "core/map3dq"))
+        .withFragmentShader(Identifier.fromNamespaceAndPath("noctis", "core/map3d"))
+        .withColorTargetState(ColorTargetState.DEFAULT)
+        .withVertexFormat(DefaultVertexFormat.EMPTY, VertexFormat.Mode.QUADS)
+        .withUniform("Quads", com.mojang.blaze3d.shaders.UniformType.TEXEL_BUFFER, com.mojang.blaze3d.textures.TextureFormat.RGBA8)
+        .withDepthStencilState(DepthStencilState.DEFAULT)
+        .withCull(false)
+        .build();
+  }
+
+  /** The most quads of one tile the packed path can hold (two texels each); 0 when its shader does not work here. {@code -Dnoctis.map3d.expanded} forces 0. */
+  static int packedQuads() {
+    if (Boolean.getBoolean("noctis.map3d.expanded")) return 0;
+    try {
+      if (maxTexels < 0) maxTexels = org.lwjgl.opengl.GL11.glGetInteger(0x8C2B); // GL_MAX_TEXTURE_BUFFER_SIZE
+      return RenderSystem.getDevice().precompilePipeline(VOXEL_PACKED).isValid() ? maxTexels / 2 : 0;
+    } catch (RuntimeException e) {
+      return 0;
+    }
+  }
+
+  private static int maxTexels = -1;
+  private final Vector3f offset = new Vector3f();
+  private final Matrix4f corner = new Matrix4f();
+
+  /** Set by the preview benchmark: the time the card spends in the map's pass, by a timer query that stalls the frame to read it. */
+  static boolean profile;
+  static long gpuNanos, gpuPasses;
+  private static int query;
+
+  private static void timeStart() {
+    if (!profile) return;
+    if (query == 0) query = org.lwjgl.opengl.GL15.glGenQueries();
+    org.lwjgl.opengl.GL15.glBeginQuery(0x88BF, query); // GL_TIME_ELAPSED
+  }
+
+  private static void timeEnd() {
+    if (!profile) return;
+    org.lwjgl.opengl.GL15.glEndQuery(0x88BF);
+    gpuNanos += org.lwjgl.opengl.GL33.glGetQueryObjecti64(query, 0x8866); // GL_QUERY_RESULT
+    gpuPasses++;
+  }
 
   /** How long a tile takes to rise out of the ground when it first comes to the map, in milliseconds. */
   static final long RISE_MS = 420;
@@ -197,6 +249,7 @@ final class MapRenderer extends PictureInPictureRenderer<MapRenderer.View> {
         slices[i] = RenderSystem.getDynamicUniforms().writeTransform(rise, fade.set(1, 1, 1, e), zero, identity);
       }
     }
+    timeStart();
     try (var pass = device.createCommandEncoder().createRenderPass(() -> "noctis atlas map", color, OptionalInt.empty(), depth, OptionalDouble.empty())) {
       // the land first, then the models of the structures, then the water over it
       for (int w = 0; w < 2; w++) {
@@ -231,6 +284,7 @@ final class MapRenderer extends PictureInPictureRenderer<MapRenderer.View> {
         }
       }
     }
+    timeEnd();
     for (int i = 0; i < n; i++) visible[i] = null;
     scene.animating = rising || scene.minis.pending > 0;
     scene.drawn = n;
@@ -248,6 +302,7 @@ final class MapRenderer extends PictureInPictureRenderer<MapRenderer.View> {
     double pixels = cam.height * guiScale / (2 * Math.tan(Math.toRadians(cam.fov / 2)));
     double fine = (scene.quality == AtlasConfig.Quality.HIGH ? 1.3 : 2.2) * 100 / AtlasConfig.get(AtlasConfig.MAP_DETAIL, 100);
     double radius = Math.min(cam.dist * 3.2, scene.quality == AtlasConfig.Quality.HIGH ? 3600 : 2400);
+    voxels.packedQuads = packedQuads();
     voxels.select(frustum, eye.x, eye.y, eye.z, cam.x, cam.z, radius, pixels, fine);
     var color = RenderSystem.outputColorTextureOverride;
     var depth = RenderSystem.outputDepthTextureOverride;
@@ -260,23 +315,34 @@ final class MapRenderer extends PictureInPictureRenderer<MapRenderer.View> {
       var t = voxels.visible.get(i);
       float side = VoxelMesh.tileBlocks(t.level);
       placeModel.set(modelView).translate(t.tx * side, 0, t.tz * side);
-      voxelSlices[i] = RenderSystem.getDynamicUniforms().writeTransform(placeModel, white, zero, identity);
+      // the tile's corner, for the tint patches of a giant canopy (map3d.fsh)
+      corner.identity().m20((t.tx * side) % 4096).m22((t.tz * side) % 4096);
+      voxelSlices[i] = RenderSystem.getDynamicUniforms().writeTransform(placeModel, white, offset.set(t.step, t.lo, t.step), corner);
       most = Math.max(most, t.first[VoxelMesh.FACES]);
     }
     int modelCount = prepareModels(scene, System.nanoTime());
     var quads = RenderSystem.getSequentialBuffer(VertexFormat.Mode.QUADS);
     var indices = most == 0 ? null : quads.getBuffer(most * 6);
     int tris = 0, draws = 0;
+    timeStart();
     try (var pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "noctis atlas map 3d", color, OptionalInt.empty(), depth, OptionalDouble.empty())) {
       if (indices != null) {
-        pass.setPipeline(VOXEL);
-        RenderSystem.bindDefaultUniforms(pass);
         pass.setIndexBuffer(indices, quads.type());
+        RenderPipeline bound = null;
         for (int i = 0; i < n; i++) {
           var t = voxels.visible.get(i);
           float side = VoxelMesh.tileBlocks(t.level), x0 = t.tx * side, z0 = t.tz * side;
+          var want = t.packed ? VOXEL_PACKED : VOXEL;
+          if (bound != want) {
+            pass.setPipeline(want);
+            RenderSystem.bindDefaultUniforms(pass);
+            bound = want;
+            // one buffer for every packed tile, bound once: binding one a tile cost the driver 10 us a draw
+            if (t.packed) pass.setUniform("Quads", voxels.quadBuffer);
+          }
           pass.setUniform("DynamicTransforms", voxelSlices[i]);
-          pass.setVertexBuffer(0, t.vb);
+          int base = t.packed ? t.at : 0;
+          if (!t.packed) pass.setVertexBuffer(0, t.vb);
           int from = 0, to = 0;
           for (int f = 0; f < VoxelMesh.FACES; f++) {
             boolean seen = switch (f) {
@@ -290,7 +356,7 @@ final class MapRenderer extends PictureInPictureRenderer<MapRenderer.View> {
             if (seen && to == t.first[f]) to = t.first[f + 1];
             else if (seen) {
               if (to > from) {
-                pass.drawIndexed(from * 4, 0, (to - from) * 6, 1);
+                pass.drawIndexed((base + from) * 4, 0, (to - from) * 6, 1);
                 draws++;
                 tris += (to - from) * 2;
               }
@@ -299,7 +365,7 @@ final class MapRenderer extends PictureInPictureRenderer<MapRenderer.View> {
             }
           }
           if (to > from) {
-            pass.drawIndexed(from * 4, 0, (to - from) * 6, 1);
+            pass.drawIndexed((base + from) * 4, 0, (to - from) * 6, 1);
             draws++;
             tris += (to - from) * 2;
           }
@@ -321,6 +387,7 @@ final class MapRenderer extends PictureInPictureRenderer<MapRenderer.View> {
         }
       }
     }
+    timeEnd();
     scene.animating = voxels.busy || scene.minis.pending > 0;
     scene.drawn = n;
     scene.triangles = tris;

@@ -206,6 +206,84 @@ final class Map3dShowcase {
     }
   }
 
+  private static volatile BlockPos spot;
+
+  /**
+   * -PnoctisShowcase=map3dfar: the Limiar (close and far) and an End city, explored in a few hops first. The
+   * same view is also shot with the expanded vertices, to compare the packed shader with its Java twin pixel by pixel.
+   */
+  static void far(Minecraft mc, int time) {
+    mc.options.hideGui = false;
+    if (time == 5) {
+      mc.options.renderDistance().set(12);
+      mc.options.inactivityFpsLimit().set(net.minecraft.client.InactivityFpsLimit.MINIMIZED);
+      AtlasConfig.put(AtlasConfig.MAP_QUALITY, AtlasConfig.Quality.HIGH);
+      AtlasConfig.put(AtlasConfig.MAP_VOXELS, true);
+      AtlasConfig.put(AtlasConfig.MAP_HINTS, false);
+      AtlasConfig.filters(AtlasFilter.DEFAULT);
+    }
+    if (time < 60) return;
+    int[][] hops = {{0, 0}, {220, 0}, {0, 220}, {-220, 0}, {0, -220}};
+    int explore = hops.length * 180, stay = explore + 520, t = time - 60, i = t / stay, r = t % stay;
+    if (i >= 2) {
+      AtlasConfig.put(AtlasConfig.MAP_QUALITY, AtlasConfig.Quality.MEDIUM);
+      AtlasConfig.put(AtlasConfig.MAP_HINTS, true);
+      mc.stop();
+      return;
+    }
+    var id = net.minecraft.resources.Identifier.parse(i == 0 ? "noctis:limiar" : "minecraft:the_end");
+    if (r == 0) {
+      mc.setScreen(null);
+      boolean end = i == 1;
+      Showcase.run(mc, p -> {
+        p.setGameMode(GameType.SPECTATOR);
+        var level = p.level().getServer().getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, id));
+        var at = new BlockPos(8, 0, 8);
+        if (end) {
+          var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.STRUCTURE, net.minecraft.resources.Identifier.withDefaultNamespace("end_city"));
+          var city = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getOrThrow(key);
+          var near = level.getChunkSource().getGenerator().findNearestMapStructure(level, net.minecraft.core.HolderSet.direct(city), new BlockPos(1200, 0, 0), 100, false);
+          if (near != null) at = near.getFirst();
+        }
+        spot = new BlockPos(at.getX(), surface(level, at.getX(), at.getZ()), at.getZ());
+        if (spot.getY() <= level.getMinY()) spot = spot.atY(75);
+        System.out.println("NOCTIS MAP3D " + id.getPath() + " spot " + spot);
+        p.teleportTo(level, spot.getX(), spot.getY() + 60, spot.getZ(), java.util.Set.of(), 0, 35, true);
+      });
+    }
+    if (r > 0 && r < explore && r % 180 == 0 && spot != null) {
+      var hop = hops[r / 180];
+      Showcase.run(mc, p -> p.teleportTo((ServerLevel) p.level(), spot.getX() + hop[0], spot.getY() + 60, spot.getZ() + hop[1], java.util.Set.of(), 0, 35, true));
+    }
+    if (r == explore) Showcase.run(mc, p -> p.teleportTo((ServerLevel) p.level(), spot.getX(), spot.getY() + 30, spot.getZ(), java.util.Set.of(), 0, 35, true));
+    if (r == explore + 200) mc.setScreen(new MapScreen());
+    if (mc.screen instanceof MapScreen m && spot != null) {
+      int q = r - explore - 200;
+      String name = id.getPath().replace("the_", "");
+      // no fog on the close views: it drifts, and the two vertex paths are compared pixel by pixel
+      if (q >= 2 && q < 192) m.bits(AtlasFilter.DEFAULT & ~(1L << AtlasFilter.MARKERS) & ~(1L << AtlasFilter.FOG));
+      if (q == 2) look(m, spot, 30, 50, 130);
+      if (q == 90) {
+        Showcase.shot(mc, "map3d_" + name);
+        System.out.println("NOCTIS MAP3D " + name + " close " + m.stats());
+      }
+      if (q == 132) {
+        System.setProperty("noctis.map3d.expanded", "true");
+        m.dropVoxels();
+      }
+      if (q == 190) {
+        Showcase.shot(mc, "map3d_" + name + "_expanded");
+        System.clearProperty("noctis.map3d.expanded");
+        m.dropVoxels();
+      }
+      if (q == 192) look(m, spot, 30, 55, 500);
+      if (q == 300) {
+        Showcase.shot(mc, "map3d_" + name + "_far");
+        System.out.println("NOCTIS MAP3D " + name + " far " + m.stats());
+      }
+    }
+  }
+
   static void tick(Minecraft mc, int time) {
     mc.options.hideGui = false;
     if (time == 5) {
@@ -296,14 +374,18 @@ final class Map3dShowcase {
     }
     // timing: the same turning view over everything explored, per mode
     int q = p + 330;
-    Object[][] modes = {{AtlasConfig.Quality.MEDIUM, false}, {AtlasConfig.Quality.HIGH, false}, {AtlasConfig.Quality.MEDIUM, true}, {AtlasConfig.Quality.HIGH, true}};
+    Object[][] modes = {{AtlasConfig.Quality.MEDIUM, false}, {AtlasConfig.Quality.HIGH, false}, {AtlasConfig.Quality.MEDIUM, true}, {AtlasConfig.Quality.HIGH, true}, {AtlasConfig.Quality.HIGH, true, "expanded"}, {AtlasConfig.Quality.HIGH, true}};
     for (int i = 0; i < modes.length; i++) {
       for (int d = 0; d < 2; d++) {
         int s = q + (i * 2 + d) * 420;
-        String label = (((Boolean) modes[i][1]) ? "voxel " : "relief ") + modes[i][0] + (d == 0 ? " at 400" : " at 1200");
+        String label = (((Boolean) modes[i][1]) ? "voxel " : "relief ") + modes[i][0] + (modes[i].length > 2 ? " expanded" : "") + (d == 0 ? " at 400" : " at 1200");
         if (t == s) {
           mc.setScreen(null);
           System.gc();
+          if (modes[i].length > 2) System.setProperty("noctis.map3d.expanded", "true");
+          else System.clearProperty("noctis.map3d.expanded");
+          if (mc.screen instanceof MapScreen old) old.dropVoxels();
+          MapScreen.forget();
           open(mc, (AtlasConfig.Quality) modes[i][0], (Boolean) modes[i][1]);
           MapScreen.spin = 0;
         }
@@ -318,6 +400,12 @@ final class Map3dShowcase {
           }
           if (t == s + 400) {
             report(mc, label);
+            MapRenderer.gpuNanos = MapRenderer.gpuPasses = 0;
+            MapRenderer.profile = true;
+          }
+          if (t == s + 415) {
+            MapRenderer.profile = false;
+            System.out.println("NOCTIS MAP3D " + label + " GPU " + String.format("%.3f ms a render over %d renders", MapRenderer.gpuPasses == 0 ? 0 : MapRenderer.gpuNanos / 1e6 / MapRenderer.gpuPasses, MapRenderer.gpuPasses));
             MapScreen.spin = 0;
             var rt = Runtime.getRuntime();
             System.gc();
@@ -326,7 +414,7 @@ final class Map3dShowcase {
         }
       }
     }
-    if (t == q + 8 * 420 + 20) {
+    if (t == q + modes.length * 2 * 420 + 20) {
       AtlasConfig.put(AtlasConfig.MAP_VOXELS, true);
       AtlasConfig.put(AtlasConfig.MAP_QUALITY, AtlasConfig.Quality.MEDIUM);
       AtlasConfig.put(AtlasConfig.MAP_HINTS, true);

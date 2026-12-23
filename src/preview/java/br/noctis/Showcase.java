@@ -160,6 +160,7 @@ final class Showcase {
     else if (mode.equals("atlascompass")) AtlasShowcase.styles(mc, time);
     else if (mode.equals("map3d")) Map3dShowcase.tick(mc, time);
     else if (mode.equals("map3drealms")) Map3dShowcase.realms(mc, time);
+    else if (mode.equals("map3dfar")) Map3dShowcase.far(mc, time);
   }
 
   // Fixed staging of adjacent pieces. Use the actual packaged NBT and keep monsters asleep.

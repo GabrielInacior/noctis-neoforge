@@ -1,5 +1,14 @@
 # Changelog
 
+## A lighter 3D map (22/12/2026, branch wt/opt4)
+
+- **Implemented and observed:** the 3D map takes 16 MB of card memory where it took about 100 (8 byte quads in one shared buffer), with the
+  same picture; frame time unchanged within noise. An older card or a shader that fails falls back to the previous drawing path.
+- A still map is redrawn only when something changes. The title screen art is released while in a world (inferred, not seen in a run).
+- **End:** chorus forests show, in purple; the pale columns that stood under floating islands are gone.
+- **Threshold:** the crowns of the giant forest are shaded by height and tinted per tree, so single trees read. The canopies stay.
+- Numbers and what was not worth doing: [docs/PERFORMANCE.md](docs/PERFORMANCE.md) "Fourth round".
+
 ## The 3D map shows the real world (22/12/2026, branch wt/minimap3d)
 
 - **Implemented and observed:** the 3D world map is built from the blocks themselves: terrain, trees, villages, castles and what the player
