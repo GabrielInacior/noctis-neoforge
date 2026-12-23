@@ -138,15 +138,17 @@ final class Populace extends SavedData {
   // ------------------------------------------------------------------ how many
 
   /** Townsfolk of a settlement of each size (tier 1..5) when nobody else lives there. */
-  static final int[] FOLK = {0, 10, 18, 32, 44, 56};
+  static final int[] FOLK = {0, 16, 32, 72, 100, 130};
   static final int[] GUARDS = {0, 2, 3, 4, 6, 8};
   /** Most townsfolk alive in one level at once, whatever the towns ask; most bodies made for one town in one pass. */
-  static final int MAX_FOLK = 140, PER_PASS = 6;
+  static final int MAX_FOLK = 260, PER_PASS = 6, PER_TICK = 2;
   /** A dead person is missed this long before somebody else comes; a fallen guard this long. */
   static final long REFILL = 24000, GUARD_REFILL = 6000;
   static final int MAX_VACANCIES = 40;
   /** A town wakes when a player is within its radius plus this, and sleeps beyond the larger one; a body farther than {@link #DORMANT} from every player stands still. */
   static final int WAKE = 80, SLEEP = 128, DORMANT = 56;
+  /** A body is made when its place is this close to a player, and taken away beyond {@link #FAR}; one holding a pose only thinks within {@link #LIVELY}. */
+  static final int SPAWN = 72, FAR = 96, LIVELY = 24;
   /** Time a town is given to load its residents before the empty trades are filled. */
   static final int SETTLE_IN = 60;
   /** Nanoseconds of block reading a tick. */
@@ -221,9 +223,14 @@ final class Populace extends SavedData {
   static final class Town {
     final UUID id;
     TownLayout layout;
+    /** A second reading under way, of a town first read with some of it unloaded; the old one serves until it is done. */
+    TownLayout next;
+    int rereads;
     long woke;
     int faction = -1;
     boolean everFilled;
+    /** Bodies still to be made: a few a tick, so that arriving at a town costs no single long tick. */
+    final java.util.ArrayDeque<Integer> queue = new java.util.ArrayDeque<>();
     final Map<Integer, TownFolk> folk = new HashMap<>();
     final Map<Integer, Denizens.Denizen> keepers = new HashMap<>();
     final List<Raider> guards = new ArrayList<>();
@@ -239,6 +246,7 @@ final class Populace extends SavedData {
       folk.clear();
       keepers.clear();
       guards.clear();
+      queue.clear();
     }
   }
 
@@ -268,9 +276,12 @@ final class Populace extends SavedData {
       for (var t : TOWNS.values()) {
         var l = levelOf(server, t.id);
         // one town is read at a time; one waiting for its chunks does not hold up the others
-        if (l != null && t.layout != null && !t.layout.done() && t.layout.step(l, SCAN_BUDGET, now - t.woke > 200)) break;
+        if (l == null || t.layout == null) continue;
+        var reading = t.next != null ? t.next : t.layout;
+        if (!reading.done() && reading.step(l, SCAN_BUDGET, now - t.woke > 200)) break;
       }
       if (now % 20 == 7) pass(server, now);
+      else drain(server, PER_TICK);
       if (now % 200 == 11) for (var p : server.getPlayerList().getPlayers()) TownBarks.ambient(p, now);
     } else if (!TOWNS.isEmpty()) {
       for (var t : TOWNS.values()) t.send();
@@ -280,6 +291,38 @@ final class Populace extends SavedData {
     statTicks++;
     statNanos += dt;
     statMaxNanos = Math.max(statMaxNanos, dt);
+  }
+
+  /** Makes up to {@code budget} of the bodies the towns are waiting for. */
+  static void drain(MinecraftServer server, int budget) {
+    for (var t : TOWNS.values()) {
+      if (t.queue.isEmpty()) continue;
+      var l = levelOf(server, t.id);
+      var s = WorldBrain.get(server).settlements.get(t.id);
+      if (l == null || s == null) continue;
+      while (budget > 0 && !t.queue.isEmpty()) {
+        make(l, s, t, t.queue.poll());
+        budget--;
+      }
+      if (budget <= 0) return;
+    }
+  }
+
+  /** Where body number {@code i} belongs: its station, or a stretch of street. */
+  private static BlockPos anchor(WorldBrain.Settlement s, Town t, int i) {
+    return i < t.layout.stations.size() ? t.layout.stations.get(i).pos() : t.layout.pick(TownLayout.STREET, hash(s.id, i, 0) >>> 3);
+  }
+
+  private static void make(ServerLevel l, WorldBrain.Settlement s, Town t, int i) {
+    if (t.folk.containsKey(i)) return;
+    var c = book(l.getServer()).census(s.id);
+    var f = folk(l, s, t, i, hash(s.id, i, c.gen.getOrDefault(i, 0)), !t.everFilled);
+    if (f != null) t.folk.put(i, f);
+  }
+
+  /** Is a place near enough to somebody to be worth peopling? (A test without players peoples everything.) */
+  private static boolean close(ServerLevel l, BlockPos p, int range) {
+    return !auto || l.getNearestPlayer(p.getX() + .5, p.getY(), p.getZ() + .5, range, false) != null;
   }
 
   static ServerLevel levelOf(MinecraftServer server, UUID settlement) {
@@ -329,12 +372,13 @@ final class Populace extends SavedData {
           TOWNS.remove(s.id);
           continue;
         }
-        if (t.layout.done() && t.layout.partial && d <= 16 && now - t.woke > 600) {
-          t.layout = new TownLayout(l, s);
-          t.woke = now - SETTLE_IN;
-          continue;
+        if (t.next != null && t.next.done()) reread(s, t);
+        else if (t.next == null && t.layout.done() && t.layout.partial && t.rereads < 3 && d <= 16 && now - t.woke > 600) {
+          t.next = new TownLayout(l, s);
+          t.rereads++;
+          t.woke = now;
         }
-        if (t.layout.done() && now - t.woke >= SETTLE_IN) alive += tend(l, s, t, now, MAX_FOLK - alive);
+        if (t.layout.done() && (t.rereads > 0 || now - t.woke >= SETTLE_IN)) alive += tend(l, s, t, now, MAX_FOLK - alive);
       }
     }
     TOWNS.values().removeIf(t -> {
@@ -342,6 +386,17 @@ final class Populace extends SavedData {
       t.send();
       return true;
     });
+  }
+
+  /** The second reading takes over: everybody keeps its number and takes that number's new place. */
+  private static void reread(WorldBrain.Settlement s, Town t) {
+    t.layout = t.next;
+    t.next = null;
+    for (var e : t.folk.entrySet()) {
+      int i = e.getKey();
+      e.getValue().station = i < t.layout.stations.size() ? t.layout.stations.get(i) : null;
+      e.getValue().anchor = anchor(s, t, i);
+    }
   }
 
   /** Is there a player so close to a spot that somebody appearing there would be seen? */
@@ -384,7 +439,7 @@ final class Populace extends SavedData {
     t.keepers.values().removeIf(Entity::isRemoved);
     t.guards.removeIf(Entity::isRemoved);
     boolean first = !t.everFilled;
-    int budget = first ? Integer.MAX_VALUE : PER_PASS;
+    int posts = 2; // keepers made in one pass
 
     var reach = s.radius + 16;
     var box = new AABB(s.x - reach, s.y - 16, s.z - reach, s.x + reach, s.y + 80, s.z + reach);
@@ -411,6 +466,7 @@ final class Populace extends SavedData {
         };
         var at = place(l, t.layout.pick(kind, seed >>> 4));
         if (at == null || !first && watched(l, at)) continue;
+        if (posts-- <= 0 && auto) continue;
         var d = keeper(l, s, t, role, at, seed);
         if (d != null) {
           t.keepers.put(role, d);
@@ -424,31 +480,64 @@ final class Populace extends SavedData {
     // the townsfolk
     int want = Math.min(wanted(s.tier, residents, c.level), Math.max(0, room + t.folk.size()));
     int added = 0;
+    // who should be standing: by hand the first of the roster; in play the places nearest the players, so the crowd is where they are
+    var target = new java.util.LinkedHashSet<Integer>();
+    if (!auto)
+      for (int i = 0; i < want; i++) target.add(i);
+    else if (want > 0) {
+      var near = new ArrayList<long[]>();
+      for (int i = 0; i < Math.max(want, t.layout.stations.size()); i++) {
+        var at = anchor(s, t, i);
+        if (at == null) continue;
+        var p = l.getNearestPlayer(at.getX(), at.getY(), at.getZ(), SPAWN, false);
+        // bands of distance, and inside a band the order of the places, so that a stall fills before the next one starts
+        if (p != null) near.add(new long[] {(long) Math.sqrt(p.distanceToSqr(at.getX(), at.getY(), at.getZ())) / 24, i});
+      }
+      near.sort((x, y) -> x[0] != y[0] ? Long.compare(x[0], y[0]) : Long.compare(x[1], y[1]));
+      for (var n : near) {
+        if (target.size() >= want) break;
+        if (!missed(c, (int) n[1], now)) target.add((int) n[1]);
+      }
+    }
     for (var it = t.folk.entrySet().iterator(); it.hasNext(); ) {
       var e = it.next();
-      if (e.getKey() >= want && !watched(l, e.getValue().blockPosition())) {
-        e.getValue().discard();
+      var body = e.getValue();
+      if (target.contains(e.getKey())) continue;
+      boolean far = !close(l, body.anchor, FAR) && !close(l, body.blockPosition(), FAR);
+      // out of its turn: leaves when nobody is close enough to see it go
+      if (far || !watched(l, body.blockPosition()) && (!auto || !close(l, body.blockPosition(), 40))) {
+        body.discard();
         it.remove();
         added--;
       }
     }
-    for (int i = 0; i < want && budget > 0; i++) {
+    t.queue.clear();
+    int queued = 0, open = Math.max(0, room);
+    for (int i : target) {
+      if (queued >= open || t.folk.size() + queued >= want) break;
       if (t.folk.containsKey(i) || missed(c, i, now)) continue;
-      var f = folk(l, s, t, i, hash(s.id, i, c.gen.getOrDefault(i, 0)), first);
-      if (f != null) {
-        t.folk.put(i, f);
-        added++;
-        budget--;
-      }
+      t.queue.add(i);
+      queued++;
     }
+    if (!auto) // by hand: all at once
+      while (!t.queue.isEmpty()) {
+        int had = t.folk.size();
+        make(l, s, t, t.queue.poll());
+        added += t.folk.size() - had;
+      }
 
     guards(l, s, t, c, now, first);
-    t.everFilled = true;
+    if (t.queue.isEmpty()) t.everFilled = true;
 
     // far from every player a body is only a statue
     // (the order runs out by itself, so that nobody is left frozen if the town stops being tended)
     long until = l.getGameTime() + 45;
-    for (var f : t.folk.values()) f.dormantUntil = l.getNearestPlayer(f, DORMANT) == null ? until : 0;
+    for (var f : t.folk.values()) {
+      // somebody at its station with nobody close only holds its pose
+      boolean still = l.getNearestPlayer(f, f.act() != 0 ? LIVELY : DORMANT) == null;
+      f.dormantUntil = still ? until : 0;
+      if (still) f.settleIfDue(l);
+    }
     for (var d : l.getEntitiesOfClass(Denizens.Denizen.class, box)) d.dormantUntil = l.getNearestPlayer(d, DORMANT) == null ? until : 0;
     return added;
   }
@@ -510,6 +599,20 @@ final class Populace extends SavedData {
       default -> TownLayout.STREET;
     };
     var work = lay.pick(workKind, seed >>> 3);
+    var station = index < lay.stations.size() ? lay.stations.get(index) : null;
+    if (station != null) {
+      // the place decides the work; those who only stand about keep their own
+      if (station.act() == TownLayout.WORK_AT)
+        job = switch (station.kind()) {
+          case TownLayout.FORGE -> index % 2 == 0 ? TownLook.Job.ARTISAN : TownLook.Job.MINER;
+          case TownLayout.FARM -> TownLook.Job.FARMHAND;
+          case TownLayout.STUDY -> TownLook.Job.CLERK;
+          case TownLayout.BREW -> TownLook.Job.CARRIER;
+          default -> TownLook.Job.PORTER;
+        };
+      else if (job == TownLook.Job.SWEEPER || job == TownLook.Job.LAMPLIGHTER) job = TownLook.Job.LABOURER;
+      work = station.pos();
+    }
     var home = lay.pick(TownLayout.HOME, seed >>> 7);
     var gather = lay.around(seed >>> 11);
     if (work == null) return null;
@@ -527,18 +630,23 @@ final class Populace extends SavedData {
     f.setup(faction, job, face);
     f.settlement = s.id;
     f.index = index;
+    f.anchor = anchor(s, t, index);
     f.home = home;
     f.work = work;
+    f.station = station;
     f.gather = gather;
     f.slot = slotOf(f, l, s);
     // it starts where its day has it
-    var at = place(l, spot(f, f.slot));
+    var want = spot(f, f.slot);
+    // a station was checked when the town was read, and a seat is no place to "stand"
+    var at = station != null && station.pos().equals(want) && l.isLoaded(want) ? want : place(l, want);
     if (at == null) at = place(l, work);
     if (at == null) at = place(l, lay.pick(TownLayout.STREET, seed >>> 13));
     if (at == null || !first && watched(l, at)) return null;
     f.snapTo(at.getX() + .5, at.getY(), at.getZ() + .5, Math.floorMod(seed, 360), 0);
     f.target = at;
     l.addFreshEntity(f);
+    if (station != null && at.equals(station.pos())) f.settle();
     return f;
   }
 
@@ -548,18 +656,24 @@ final class Populace extends SavedData {
   static NpcBrain.Slot slotOf(TownFolk f, ServerLevel l, WorldBrain.Settlement s) {
     int seed = f.seed() * 31 + f.index;
     // three in four of a vampire town keep the night, one in four serves by day
-    int rank = f.bloc() == 0 && f.index % 4 != 3 ? 3 : 1;
+    int rank = f.bloc() == 0 && f.index % 2 == 0 ? 3 : 1;
     var slot = NpcBrain.scheduled(new NpcBrain.In(f.bloc(), 0, rank, NpcBrain.clock(l), NpcBrain.moon(l), seed, 0, 0, 0, false));
     if (s != null && NpcBrain.hearing(s, f.getX(), f.getZ(), l.getGameTime(), false) >= 2) return NpcBrain.Slot.SHELTER;
     // the regulars drink through half of the working hours; the lamplighters are out when the others turn in
     if (slot == NpcBrain.Slot.WORK && f.job() == TownLook.Job.REVELLER && (l.getGameTime() / 2400 + f.index) % 2 == 0) slot = NpcBrain.Slot.GATHER;
     if (slot == NpcBrain.Slot.HOME && f.job() == TownLook.Job.LAMPLIGHTER) slot = NpcBrain.Slot.WATCH;
+    if ((slot == NpcBrain.Slot.HOME || slot == NpcBrain.Slot.REST && f.bloc() != 0) && late(f)) slot = NpcBrain.Slot.GATHER;
     return slot;
+  }
+
+  /** Some stay out when the others turn in: the watch at the taverns and the late stalls. */
+  private static boolean late(TownFolk f) {
+    return f.station != null && f.index % 3 == 0;
   }
 
   private static BlockPos spot(TownFolk f, NpcBrain.Slot slot) {
     return switch (slot) {
-      case GATHER, MUSTER -> f.gather;
+      case GATHER, MUSTER -> f.station != null ? f.station.pos() : f.gather;
       case HOME, REST, SHELTER -> f.home;
       default -> f.work;
     };
@@ -573,6 +687,35 @@ final class Populace extends SavedData {
     f.slot = slotOf(f, l, s);
     var want = spot(f, f.slot);
     if (want == null) return;
+    if (f.dormant() && (f.station == null || !want.equals(f.station.pos()))) {
+      // nobody near enough to see it walk: it goes home, or back to its place, at once
+      f.rise();
+      f.target = want;
+      if (l.getNearestPlayer(f, 32) == null && place(l, want) != null && !watched(l, want)) f.snapTo(want.getX() + .5, want.getY(), want.getZ() + .5, f.getYRot(), 0);
+      return;
+    }
+    if (f.dormant()) {
+      f.target = want;
+      if (f.distanceToSqr(want.getX() + .5, want.getY(), want.getZ() + .5) < 2 || !watched(l, want) && l.getNearestPlayer(f, 32) == null) f.settle();
+      return;
+    }
+    if (f.station != null && want.equals(f.station.pos())) {
+      // out of everybody's sight there is no need to walk the length of the town: it is simply there
+      if (f.distanceToSqr(want.getX() + .5, want.getY(), want.getZ() + .5) >= 2 && !watched(l, want) && !watched(l, f.blockPosition())) {
+        f.target = want;
+        f.settle();
+        return;
+      }
+      if (f.target != null && f.target.equals(want) && f.distanceToSqr(want.getX() + .5, want.getY(), want.getZ() + .5) < 2) {
+        f.settle();
+        return;
+      }
+      if (!want.equals(f.target)) f.rise();
+      f.target = want;
+      if (f.failuresHigh() && l.getNearestPlayer(f, 32) == null && place(l, want) != null && !watched(l, want)) f.settle();
+      return;
+    }
+    f.rise();
     boolean walker = f.job() == TownLook.Job.PORTER || f.job() == TownLook.Job.SWEEPER || f.job() == TownLook.Job.LAMPLIGHTER || f.job() == TownLook.Job.TRAVELLER;
     boolean settled = f.slot == NpcBrain.Slot.HOME || f.slot == NpcBrain.Slot.REST || f.slot == NpcBrain.Slot.SHELTER;
     if (!settled && t != null && t.layout != null && f.getRandom().nextInt(walker && f.slot == NpcBrain.Slot.WORK ? 4 : 14) == 0) {
@@ -606,9 +749,13 @@ final class Populace extends SavedData {
     int have = l.getEntitiesOfClass(Raider.class, box, r -> r.isAlive() && Clans.faction(r) == clan && NpcBrain.isGuard(r)).size();
     have = Math.max(have, t.guards.size()); // ours count even where the entities around them are not loaded yet
     int want = Math.round(GUARDS[s.tier] * c.level);
-    int budget = first ? want : 2;
+    int budget = auto ? 2 : want;
     for (int i = 0; have < want && budget > 0 && i < want * 3; i++) {
-      var at = place(l, t.layout.pick(TownLayout.STREET, hash(s.id, 5000 + i, t.guards.size())));
+      var gates = t.layout.gates;
+      int n = t.guards.size();
+      var at = n < gates.size() * 2 ? beside(l, gates.get(n / 2), n % 2) : null;
+      if (at == null) at = place(l, t.layout.pick(TownLayout.STREET, hash(s.id, 5000 + i, n / 2)));
+      if (at != null && n % 2 == 1 && n >= gates.size() * 2) at = beside(l, at, 1);
       if (at == null || !first && watched(l, at)) continue;
       // nobody is posted on top of a player
       if (l.getNearestPlayer(at.getX(), at.getY(), at.getZ(), 10, false) != null) continue;
@@ -620,6 +767,22 @@ final class Populace extends SavedData {
       have++;
       budget--;
     }
+  }
+
+  /** The spot itself ({@code side} 0) or a free one next to it, so that guards walk and stand in pairs. */
+  private static BlockPos beside(ServerLevel l, BlockPos p, int side) {
+    if (side == 0) return place(l, p);
+    for (var d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+      var q = place(l, p.relative(d));
+      if (q != null) return q;
+    }
+    return place(l, p);
+  }
+
+  /** Somebody was carried off (a raid's prisoners): missed like the dead, nobody steps into their place at once. */
+  static void taken(ServerLevel l, Entity e) {
+    if (e instanceof TownFolk f && f.settlement != null) lose(l, f.settlement, f.index, l.getGameTime());
+    else if (e instanceof Denizens.Denizen d && d.virtual && d.mind.settlement != null) lose(l, d.mind.settlement, 1000 + d.role(), l.getGameTime());
   }
 
   // ------------------------------------------------------------------ deaths
@@ -660,6 +823,10 @@ final class Populace extends SavedData {
   }
 
   static void onHurt(LivingDamageEvent.Post e) {
+    if (e.getEntity() instanceof TownFolk f) {
+      f.dormantUntil = 0;
+      f.rise();
+    }
     if (e.getEntity() instanceof TownFolk f && f.isAlive() && f.level() instanceof ServerLevel l && e.getSource().getEntity() instanceof ServerPlayer p && Config.brain())
       Ladder.assaultFolk(l, p, f, l.getGameTime());
   }

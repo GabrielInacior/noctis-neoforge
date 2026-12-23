@@ -1723,10 +1723,13 @@ final class Raids extends SavedData {
   /** One person of the home is carried off to the staging settlement: a villager or a resident of another faction within 24 blocks. Returns how many (0 or 1). */
   int captive(WorldBrain b, ServerLevel l, Raid r, long now) {
     var box = new net.minecraft.world.phys.AABB(r.tx - 24, r.ty - 8, r.tz - 24, r.tx + 24, r.ty + 8, r.tz + 24);
-    for (var v : l.getEntitiesOfClass(AbstractVillager.class, box, x -> x.isAlive())) {
-      if (v instanceof Denizens.Denizen d && d.faction() == r.faction) continue;
+    var folk = new java.util.ArrayList<net.minecraft.world.entity.Mob>(l.getEntitiesOfClass(AbstractVillager.class, box, x -> x.isAlive()));
+    folk.addAll(l.getEntitiesOfClass(TownFolk.class, box, x -> x.isAlive()));
+    for (var v : folk) {
+      if (v instanceof Denizens.Denizen d && d.faction() == r.faction || v instanceof TownFolk f && f.faction() == r.faction) continue;
       if (captives.size() >= MAX_CAPTIVES) captives.remove(0);
       captives.add(new Captive(r.player, r.faction, r.odim, r.ox, r.oy, r.oz, v.hasCustomName() ? v.getCustomName().getString() : v.getName().getString(), now));
+      Populace.taken(l, v);
       v.discard();
       return 1;
     }

@@ -1,5 +1,14 @@
 # Changelog
 
+## Crowds where the player is (22/12/2026, branch wt/people, second round)
+
+Status: implemented, covered by `PopulaceTest`; before and after captures in the preview client ([gallery](docs/gallery/people-before-after.png)); **not used by a person in play**.
+
+- About two and a half times the townsfolk (16 to 130 by size, at most 260 a level), gathered at stalls with queues, talking rings, tavern seats, forges, fields and gates, with standing, talking, working, queueing and sitting poses.
+- The town fills the places nearest the players first. Bodies are made at most 2 a tick, removed beyond 96 blocks and hold a pose without AI when nobody is near.
+- Nobody is placed on a bank above water outside a wall. A townsperson carried off by a raid is not replaced until the next day.
+- A town read with some chunks unloaded is read again beside the old reading instead of replacing it at once.
+
 ## Market stalls, tents and hung lamps (22/12/2026, branch wt/ground)
 
 Status: implemented; **observed** in preview close-ups; **not tested in survival play**. Only newly generated chunks change. Details in [docs/GENERATION.md](docs/GENERATION.md) "Stalls, tents and hung lamps".

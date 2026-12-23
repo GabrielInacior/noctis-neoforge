@@ -101,7 +101,7 @@ final class PopulaceTest {
     Populace.TOWNS.clear();
     var difficulty = l.getDifficulty();
 
-    test.assertTrue(Populace.wanted(3, 0, 1) == 32 && Populace.wanted(3, 40, 1) == 22 && Populace.wanted(5, 0, 0) == 0, "Town size sets the townsfolk, residents thin them, a fallen town has none");
+    test.assertTrue(Populace.wanted(3, 0, 1) == 72 && Populace.wanted(3, 40, 1) == 62 && Populace.wanted(5, 0, 0) == 0, "Town size sets the townsfolk, residents thin them, a fallen town has none");
     test.assertTrue(Populace.trades(3, 0).length == 5 && Populace.trades(1, 2).length == 1 && Populace.trades(2, 4).length == 4, "Bigger towns cannot be without more trades");
     for (int f = 0; f < Denizens.FACTIONS.length; f++) {
       test.assertTrue(Populace.jobs(f).length >= 10, "Every faction has its townsfolk " + f);
@@ -177,6 +177,19 @@ final class PopulaceTest {
     Populace.tend(l, s, town, now + 80 + Populace.REFILL * 2, Populace.MAX_FOLK);
     test.assertTrue(book.census(s.id).vacancies.isEmpty(), "Somebody takes the post again after the raid is over");
     for (var d : l.getEntitiesOfClass(Denizens.Denizen.class, new net.minecraft.world.phys.AABB(c).inflate(SIZE, 10, SIZE))) if (!d.virtual) d.discard();
+
+    // the places: people stand together, nobody on top of anybody, those at a station hold their pose
+    var cellsUsed = new java.util.HashSet<BlockPos>();
+    for (var st : town.layout.stations) test.assertTrue(cellsUsed.add(st.pos()), "One station to a spot " + st.pos());
+    test.assertTrue(town.layout.stations.size() >= 15, "The town has places where people gather (" + town.layout.stations.size() + ")");
+    test.assertTrue(town.folk.values().stream().filter(f -> !f.isRemoved() && f.act() != 0).count() >= 8, "People are at their stations");
+
+    // a raid carries off a townsperson, who is not replaced at once
+    var prisoner = town.folk.values().stream().filter(f -> !f.isRemoved()).findFirst().orElseThrow();
+    Populace.taken(l, prisoner);
+    prisoner.discard();
+    Populace.tend(l, s, town, now + 40, Populace.MAX_FOLK);
+    test.assertTrue(!town.folk.containsKey(prisoner.index), "Whoever was carried off is missed");
 
     // the town's fortunes
     long later = now + Populace.REFILL * 4;
