@@ -1287,6 +1287,8 @@ Design in [GEAR.md](GEAR.md). The tables are in `Gear.java` (`new Mat(...)`, `ne
     python tools/canopy_lint.py [word]        report (exit 1 on findings); `word` filters template paths
     python tools/canopy_lint.py [word] --fix  repair templates in place
 
+`--fix` also writes `data/minecraft/tags/block/cannot_support_snow_layer.json` from the block models. Add a new non-full-top block, then run `--fix`, or the check fails.
+
 Run by `tools/check.py`; `tools/generate.py` runs `--fix` after the template writers. Block ids are checked against `build/moddev/artifacts` when a build exists. The preview scene `stalls` (`StallShots.java`) photographs templates from `NOCTIS_STALLS` (`name|file.nbt|camera|target`) or, with `NOCTIS_STALL_TOWNS=<probe jsonl>` and a natural world of the same seed, counts open roof edges in generated towns.
 
 ## Plain gear armour art (`tools/gear_armour_*.py`, 22/12/2026)

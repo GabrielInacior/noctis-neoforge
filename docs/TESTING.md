@@ -1,5 +1,10 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Snow over tents and props (22/12/2026, branch wt/ground)
+
+- Implemented (`cannot_support_snow_layer`), counted in 18 generated structures (no floating snow layer, no tent piece that would accept one) and observed in close-ups.
+- To test in play: stand in a snowy town through a long snowfall and check the market roofs and crates.
+
 ## Market stalls, tents and hung lamps (22/12/2026, branch wt/ground)
 
 - Implemented and checked by `tools/canopy_lint.py` on all 930 templates: ridges closed, no floating chain, lamp or lamp post, no unknown block id.
