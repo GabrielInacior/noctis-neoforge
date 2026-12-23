@@ -25,7 +25,12 @@ final class VoxelTiles {
 
   static final class Node {
     final int level, tx, tz;
+    /** When {@code packed} the quads are {@code quads} long at {@code at} of the shared texel buffer; else {@code vb} holds expanded vertices. */
     GpuBuffer vb;
+    boolean packed;
+    int at, quads;
+    int lo, step = 1;
+    double dist;
     int[] first;
     float minY = -64, maxY = 200;
     /** The store revision the mesh on the card (or the known emptiness) was built from; -1 never. */
@@ -44,13 +49,59 @@ final class VoxelTiles {
     }
 
     long bytes() {
-      return vb == null ? 0 : vb.size();
+      return packed ? (long) quads * VoxelMesh.QUAD_BYTES : vb == null ? 0 : vb.size();
     }
 
-    void free() {
-      if (vb != null) vb.close();
-      vb = null;
+    boolean drawable() {
+      return packed || vb != null;
     }
+  }
+
+  private void free(Node n) {
+    gpuBytes -= n.bytes();
+    if (n.packed) arena.free(n.at, n.quads);
+    if (n.vb != null) n.vb.close();
+    n.vb = null;
+    n.packed = false;
+    n.quads = 0;
+  }
+
+  /** The shared texel buffer: it starts small and doubles when full, up to {@code arenaMax} quads. */
+  private static final int ARENA_START = 1 << 20;
+  private final int arenaMax;
+  private VoxelArena arena;
+  GpuBuffer quadBuffer;
+
+  /** A place for {@code n} quads: first a free hole, then a longer buffer, then the tiles not drawn for longest; -1 when nothing helps. */
+  private int place(int n) {
+    if (arena == null) {
+      arena = new VoxelArena(Math.min(ARENA_START, arenaMax));
+      quadBuffer = buffer(arena.capacity());
+    }
+    int at = arena.alloc(n);
+    while (at < 0 && arena.capacity() < arenaMax) {
+      int to = Math.min(arenaMax, arena.capacity() * 2);
+      var next = buffer(to);
+      RenderSystem.getDevice().createCommandEncoder().copyToBuffer(quadBuffer.slice(), next.slice(0, quadBuffer.size()));
+      quadBuffer.close();
+      quadBuffer = next;
+      arena.grow(to);
+      at = arena.alloc(n);
+    }
+    if (at >= 0) return at;
+    var order = new ArrayList<>(nodes.values());
+    order.sort(Comparator.comparingLong((Node x) -> x.used));
+    for (var x : order) {
+      if (!x.packed || x.pending || x.used >= frame - 2) continue;
+      free(x);
+      nodes.remove(key(x.level, x.tx, x.tz));
+      if ((at = arena.alloc(n)) >= 0) return at;
+    }
+    return -1;
+  }
+
+  private static GpuBuffer buffer(int quads) {
+    return RenderSystem.getDevice().createBuffer(() -> "noctis atlas voxel quads", GpuBuffer.USAGE_UNIFORM_TEXEL_BUFFER | GpuBuffer.USAGE_COPY_DST | GpuBuffer.USAGE_COPY_SRC, (long) quads * VoxelMesh.QUAD_BYTES);
   }
 
   private record Done(Node node, long rev, VoxelMesh.Mesh mesh) {}
@@ -73,14 +124,18 @@ final class VoxelTiles {
   private int inFlight;
   private long frame, gpuBytes;
   int version;
+  /** {@link MapRenderer#packedQuads} of this render: the quads a texel buffer may hold, 0 for the expanded path. */
+  int packedQuads;
   /** True when the last selection left something unbuilt or waiting. */
   boolean busy;
   volatile long builds, buildNanos, failed;
   long uploaded, uploadedBytes;
 
+  /** {@code gpuCapBytes} bounds the expanded path; the packed one holds a tenth of that. */
   VoxelTiles(VoxelStore store, long gpuCapBytes) {
     this.store = store;
     this.gpuCap = gpuCapBytes;
+    this.arenaMax = (int) (gpuCapBytes / 10 / VoxelMesh.QUAD_BYTES);
   }
 
   private static long key(int level, int tx, int tz) {
@@ -113,6 +168,8 @@ final class VoxelTiles {
     int top = VoxelMesh.LEVELS - 1, side = VoxelMesh.tileBlocks(top);
     int r = (int) Math.ceil(radius / side), cx = Math.floorDiv((int) targetX, side), cz = Math.floorDiv((int) targetZ, side);
     for (int dz = -r; dz <= r; dz++) for (int dx = -r; dx <= r; dx++) visit(top, cx + dx, cz + dz);
+    // nearest first: what is hidden behind a hill fails the depth test before it is shaded
+    visible.sort(BY_DIST);
     wants.sort(Comparator.comparingDouble(Want::dist));
     for (var w : wants) {
       if (inFlight >= MAX_IN_FLIGHT) {
@@ -148,9 +205,7 @@ final class VoxelTiles {
     }
     if (rev == 0) return;
     if (n == null) n = node(level, tx, tz);
-    double dx = Math.max(0, Math.max(tx * side - eyeX, eyeX - (tx + 1) * side)), dz = Math.max(0, Math.max(tz * side - eyeZ, eyeZ - (tz + 1) * side));
-    double dy = Math.max(0, eyeY - (n.ready() ? n.maxY : 120));
-    double dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    double dist = distance(level, tx, tz, n.ready() ? n.maxY : 120);
     double ppb = pixels / Math.max(1, dist);
     int want = ppb >= fine ? 0 : ppb >= fine / 2 ? 1 : ppb >= fine / 4 ? 2 : 3;
     if (want < level) {
@@ -183,9 +238,19 @@ final class VoxelTiles {
       }
   }
 
+  private static final Comparator<Node> BY_DIST = Comparator.comparingDouble(n -> n.dist);
+
+  private double distance(int level, int tx, int tz, float maxY) {
+    double side = VoxelMesh.tileBlocks(level);
+    double dx = Math.max(0, Math.max(tx * side - eyeX, eyeX - (tx + 1) * side)), dz = Math.max(0, Math.max(tz * side - eyeZ, eyeZ - (tz + 1) * side));
+    double dy = Math.max(0, eyeY - maxY);
+    return Math.sqrt(dx * dx + dy * dy + dz * dz);
+  }
+
   private void draw(Node n) {
     n.used = frame;
-    if (n.vb != null) visible.add(n);
+    n.dist = distance(n.level, n.tx, n.tz, n.maxY);
+    if (n.drawable()) visible.add(n);
   }
 
   private void ask(Node n, long rev, double dist) {
@@ -237,30 +302,43 @@ final class VoxelTiles {
       var node = d.node();
       node.pending = false;
       inFlight--;
+      // a tile thrown away while it was being built gets no buffer: nothing would ever free it
+      if (nodes.get(key(node.level, node.tx, node.tz)) != node) continue;
       var m = d.mesh();
       if (m == null) {
         node.fails++;
         continue;
       }
-      gpuBytes -= node.bytes();
-      node.free();
+      free(node);
+      int size = 0;
       if (m.quads() > 0) {
-        var buf = MemoryUtil.memAlloc(m.vb().length);
+        node.used = frame; // never evicted to make room for itself
+        int at = m.quads() <= Math.min(packedQuads, arenaMax) ? place(m.quads()) : -1;
+        var data = at >= 0 ? m.data() : VoxelMesh.expand(m);
+        size = data.length;
+        var buf = MemoryUtil.memAlloc(size);
         try {
-          buf.put(m.vb()).flip();
-          node.vb = RenderSystem.getDevice().createBuffer(() -> "noctis atlas voxel tile", GpuBuffer.USAGE_VERTEX, buf);
+          buf.put(data).flip();
+          if (at >= 0) {
+            node.packed = true;
+            node.at = at;
+            node.quads = m.quads();
+            RenderSystem.getDevice().createCommandEncoder().writeToBuffer(quadBuffer.slice((long) at * VoxelMesh.QUAD_BYTES, size), buf);
+          } else node.vb = RenderSystem.getDevice().createBuffer(() -> "noctis atlas voxel tile", GpuBuffer.USAGE_VERTEX, buf);
         } finally {
           MemoryUtil.memFree(buf);
         }
-        bytes += m.vb().length;
+        bytes += size;
       }
       node.first = m.first();
+      node.lo = m.lo();
+      node.step = m.step();
       node.minY = m.minY();
       node.maxY = m.maxY();
       node.built = d.rev();
       gpuBytes += node.bytes();
       uploaded++;
-      uploadedBytes += m.vb().length;
+      uploadedBytes += size;
       n++;
       changed = true;
     }
@@ -270,8 +348,7 @@ final class VoxelTiles {
       for (var x : order) {
         if (gpuBytes <= gpuCap * 9 / 10) break;
         if (x.pending || x.used >= frame - 2) continue;
-        gpuBytes -= x.bytes();
-        x.free();
+        free(x);
         nodes.remove(key(x.level, x.tx, x.tz));
         changed = true;
       }
@@ -291,16 +368,23 @@ final class VoxelTiles {
   String stats() {
     int tris = 0;
     for (var v : visible) tris += v.first[VoxelMesh.FACES] * 2;
-    return String.format("voxel tiles %d, drawn %d (%d triangles before face culling), built %d (%.2f ms each on a worker), failed %d, uploaded %d KB, on the card %d KB", nodes.size(), visible.size(), tris, builds, builds == 0 ? 0 : buildNanos / 1e6 / builds, failed, uploadedBytes / 1024, gpuBytes / 1024);
+    return String.format("voxel tiles %d, drawn %d (%d triangles before face culling), built %d (%.2f ms each on a worker), failed %d, uploaded %d KB, on the card %d KB (shared buffer %d KB)", nodes.size(), visible.size(), tris, builds, builds == 0 ? 0 : buildNanos / 1e6 / builds, failed, uploadedBytes / 1024, gpuBytes / 1024, quadBuffer == null ? 0 : quadBuffer.size() / 1024);
+  }
+
+  /** Forgets every tile but keeps the workers. */
+  void drop() {
+    for (var n : nodes.values()) free(n);
+    nodes.clear();
+    visible.clear();
+    if (quadBuffer != null) quadBuffer.close();
+    quadBuffer = null;
+    arena = null;
+    version++;
   }
 
   void close() {
     worker.shutdownNow();
-    for (var n : nodes.values()) n.free();
-    nodes.clear();
-    visible.clear();
     done.clear();
-    gpuBytes = 0;
-    version++;
+    drop();
   }
 }

@@ -280,6 +280,32 @@ A wrapped call costs about 45 to 50 ns (two clock reads). The ten per-entity-tic
 - Large JSON: `lang/en_us.json` and `pt_br.json` are 3.0 and 3.1 MB raw, `limiar.json` 1.5 MB, `density_function/limiar/offset.json` 0.5 MB, the 12 grand chandelier models 162 KB each and one of 297 KB (60 293 faces in all block models). They load once at reload; no lazy path was cheaper than the cost of reading them, and none was built.
 - Not measured this round: GPU time, tracker and payload sizes (the byte counters of the previous round were not rerun), MapMesh and MapRenderer, spell-cue particles, dimension travel, a real multiplayer connection.
 
+## Fourth round (22/12/2026, branch wt/opt4): the 3D map
+
+Question: the 3D map cost 9 to 10.5 ms a frame and 100 to 140 MB of card memory in [MAP3D](MAP3D.md) section 6. Method: preview client, scene `map3d` (`-PnoctisShowcase=map3d -PnoctisNormal -PnoctisNatural`), default seed, view turning. One machine; other agents' game clients were running during part of the runs, and two runs of the same code differ by up to 2 ms a frame. **The 9 to 10.5 ms was not reproduced**: the unchanged code measured 3.2 to 3.9 ms here, so the frame times below say "no regression", not "faster".
+
+| system | before | after | observed or inferred |
+|---|---|---|---|
+| Card memory, High at 400 | 93.7 MB (baseline run); 102 MB with the same quads as 16 byte vertices in the final run | **16 MB allocated, 12.8 MB used** | observed; the second pair is the same session and the same geometry |
+| Card memory, Medium at 400 / High at 1200 | 67 / 93.7 MB | **16 / 8 MB allocated** (10.4 / 3.9 used) | observed |
+| Uploaded during that step, High at 400 | 121 MB (baseline); 109 MB (same session, expanded) | **13.5 MB** | observed |
+| Frame, Medium 400 / 1200 | 3.86 / 3.16 ms (relief 5.06 / 3.56) | 2.71 / 2.48 ms (relief 2.45 / 4.65) | observed, noise 2 ms: at or about the old relief |
+| Frame, High 400 / 1200 | 3.48 / 3.71 ms (relief 3.81 / 2.88) | 2.83, 3.19 / 2.92, 2.80 ms (relief 3.49 / 3.89) | observed, same |
+| Map CPU per redraw, High 400 | 0.27 ms | 0.31 ms (expanded path, same session: 0.29) | observed: unchanged |
+| Map GPU per redraw, High 400 / 1200 (timer query) | 0.18 / 0.075 ms | 0.30 / 0.13 ms (expanded, same session: 0.19 / 0.09) | observed: **the packed path costs about 0.1 ms more GPU**, the price of reading a texel buffer in the vertex shader |
+| Still map | redrawn about 3 times a second | redrawn only on change | observed in code and in fewer renders of the village capture (203 to 136) |
+| Picture, packed against expanded, fog off (Limiar, End) | | 3 and 10 pixels of 1 024 000 differ, none by more than 16 | observed |
+
+What was done: 8 byte quads with vertex pulling (`core/map3dq`), one shared buffer with a first-fit allocator (`VoxelArena`), colour tolerance 10 on the coarse levels only, front to back order, redraw only on change, a CPU-expanded fallback, the title art (about 6.3 MB of textures) released when a world is joined (**inferred** from `TextureManager`, which loads it again on the next title screen; not seen in a run).
+
+Triangles are about the same per area (the finest level is limited by shape, not colour). Offline over 3106 explored chunks, a tolerance of 8 removed 0.2% of the quads at level 0, 4% at level 1, 13% at level 2 and 20% at level 3.
+
+Tried and not kept: a texel buffer per tile (High 400: CPU 0.27 to 2.3 ms, GPU 0.18 to 2.3 ms); thinning or cutting away the Limiar canopies (owner's decision). Not built: draw call batching (the CPU is 0.3 ms a redraw), occlusion culling, adaptive quality by frame time (the frame limiter and vsync make frame time a poor signal; the existing **3D detail** and **Quality** settings are the manual controls).
+
+Also new in the same round, with a cost: the Limiar now shades crowns by height (+1.5% quads on 743 chunks, offline), and chorus is drawn in the End (close view 134k to 201k triangles, far 230k to 374k; 0.2 to 0.7 ms CPU, within the runs' noise).
+
+**Rest of the mod** (`PerfTest live`, one run): all budgets hold (`perf_report.py budget`: 0 broken). Mod listeners 0.48 / 0.95 / 0.53 / 0.81 ms mean in phases A to D; whole tick 8.7 to 14.2 ms mean. Network 14.4 KB per player per minute in B. Heaviest listener with the population is now `Populace.onTick` (0.18 mean, 1.2 p95, 5.6 ms max), then `Noctis.tick` (0.09 / 0.38). `NemesisBody.onTick` had a 14.5 ms worst tick and `WorldBrain.onTick` 9.5 ms; single samples, not chased. The Hall placement's worst tick was 112 to 113 ms (all templates at once when a visitor outruns the 15 ms budget, `HallBuilder.finish`); not changed. Jar 81.7 MB, mostly sounds (about 33 MB) and structure NBT (about 18 MB); no stray files; lossless PNG recompression would save 0.8%.
+
 ## What is still slow
 
 - Limiar chunk generation (about 100 ms per chunk in the final round's runs against the Nether's 34 to 40) and Gehena (about 70): vanilla noise, light and surface cost on a 384-block-high world; the final round tried a faster biome lookup and a rebalanced surface rule and neither moved it. Fixing it means changing the terrain.

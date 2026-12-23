@@ -62,6 +62,8 @@ final class VoxelMapTest {
   static void run(GameTestHelper test) {
     shapes();
     meshes();
+    fuzz();
+    arena();
     try {
       store();
     } catch (IOException e) {
@@ -110,6 +112,11 @@ final class VoxelMapTest {
     var i = VoxelChunk.summarise(island, 0, false, true);
     check(!solidAt(i, 5, 29, 5) && solidAt(i, 5, 30, 5) && column(i, 0, 0).isEmpty(), "A floating island has a bottom");
     check(VoxelChunk.summarise(new Fake(), 0, false, false) == null, "An empty chunk has no summary");
+    var wide = new Fake();
+    wide.fill(0, 30, 0, 15, 34, 15, STONE); // an island wider than the reach of the flood
+    var floating = VoxelChunk.summarise(wide, 0, false, true);
+    for (int y = 0; y < 30; y++) check(!solidAt(floating, 8, y, 8), "Nothing is drawn under an island that floats, at " + y);
+    check(solidAt(floating, 8, 30, 8) && column(floating, 8, 8).size() == 1, "and the island itself is one run");
   }
 
   private static byte[] flat(int height) {
@@ -123,7 +130,7 @@ final class VoxelMapTest {
     VoxelMesh.Chunks all = (x, z) -> plain;
     var m = VoxelMesh.build(all, 0, 0, 0);
     check(m.quads() == 1 && m.first()[1] == 1, "A flat tile is one top quad, every side hidden by the neighbours: " + m.quads());
-    check(m.vb().length == 4 * VoxelMesh.VERTEX_BYTES && m.maxY() == 21, "Its vertices and height: " + m.maxY());
+    check(m.data().length == VoxelMesh.QUAD_BYTES && VoxelMesh.expand(m).length == 4 * VoxelMesh.VERTEX_BYTES && m.maxY() == 21, "Its one packed quad, four vertices and height: " + m.maxY());
     VoxelMesh.Chunks alone = (x, z) -> x >= 0 && x < 4 && z >= 0 && z < 4 ? plain : null;
     var edge = VoxelMesh.build(alone, 0, 0, 0);
     check(edge.quads() == 5, "An explored square alone is a top and four cliff faces: " + edge.quads());
@@ -141,6 +148,152 @@ final class VoxelMapTest {
     }
     var g = VoxelMesh.grid((x, z) -> plain, 2, -1, -1);
     check(g.at(VoxelMesh.PAD, (20 - g.lo) / 4, VoxelMesh.PAD) != 0, "Negative tiles read their own chunks");
+  }
+
+  /** Random chunks (terraces, pillars, overhangs, holes, near and far colours): the packed quads against the grid they were built from. */
+  static void fuzz() {
+    var random = new java.util.Random(20261222);
+    int[] colors = {0x808080, 0x848484, 0x8a8a8a, 0x40a040, 0x44a044, 0x805020, 0xffffff, 0x2040c0, VoxelChunk.CANOPY | 0x205020};
+    for (int round = 0; round < 2; round++) {
+      var chunks = new java.util.HashMap<Long, byte[]>();
+      for (int cx = -1; cx < 5; cx++)
+        for (int cz = -1; cz < 5; cz++) {
+          if (random.nextInt(8) == 0) continue;
+          var f = new Fake();
+          f.fill(0, 0, 0, 15, 4 + random.nextInt(3), 15, colors[random.nextInt(3)]);
+          for (int k = 0; k < 30; k++) {
+            int x = random.nextInt(16), y = random.nextInt(50), z = random.nextInt(16);
+            f.fill(x, y, z, Math.min(15, x + random.nextInt(6)), Math.min(63, y + random.nextInt(12)), Math.min(15, z + random.nextInt(6)), random.nextInt(9) == 8 ? 0 : colors[random.nextInt(colors.length)]);
+          }
+          var b = VoxelChunk.summarise(f, 0, false, round % 2 == 1);
+          if (b != null) chunks.put((long) cx << 32 | cz & 0xffffffffL, b);
+        }
+      VoxelMesh.Chunks source = (x, z) -> chunks.get((long) x << 32 | z & 0xffffffffL);
+      for (int level = 0; level < 3; level++) {
+        golden(source, level, VoxelMesh.tolerance(level));
+        if (level == 0) golden(source, level, 24);
+      }
+    }
+  }
+
+  /** Every face of the grid next to air is covered by exactly one quad, nothing else is, and each corner has the colour and shade of its cell. */
+  private static void golden(VoxelMesh.Chunks chunks, int level, int tolerance) {
+    var g = VoxelMesh.grid(chunks, level, 0, 0);
+    var m = VoxelMesh.build(chunks, level, 0, 0, tolerance);
+    int step = 1 << level, pad = VoxelMesh.PAD, n = VoxelMesh.CELLS;
+    var seen = new java.util.HashSet<Long>();
+    var v = java.nio.ByteBuffer.wrap(VoxelMesh.expand(m)).order(java.nio.ByteOrder.nativeOrder());
+    int[] light = {272, 222, 240, 184, 164};
+    for (int q = 0; q < m.quads(); q++) {
+      float[][] p = new float[4][3];
+      int[] rgb = new int[4];
+      int face = -1;
+      for (int k = 0; k < 4; k++) {
+        int o = (q * 4 + k) * VoxelMesh.VERTEX_BYTES;
+        for (int a = 0; a < 3; a++) p[k][a] = v.getFloat(o + a * 4);
+        rgb[k] = (v.get(o + 12) & 255) << 16 | (v.get(o + 13) & 255) << 8 | v.get(o + 14) & 255;
+        face = ((v.get(o + 15) & 255) & 7) - 1;
+      }
+      check(q >= m.first()[face] && q < m.first()[face + 1], "A quad sits in the range of its face");
+      int[] lo = new int[3], hi = new int[3];
+      for (int a = 0; a < 3; a++) {
+        lo[a] = Math.round(Math.min(Math.min(p[0][a], p[1][a]), Math.min(p[2][a], p[3][a])));
+        hi[a] = Math.round(Math.max(Math.max(p[0][a], p[1][a]), Math.max(p[2][a], p[3][a])));
+      }
+      int x0 = lo[0] / step, x1 = hi[0] / step, y0 = (lo[1] - g.lo) / step, y1 = (hi[1] - g.lo) / step, z0 = lo[2] / step, z1 = hi[2] / step;
+      // the cells behind the face
+      if (face == VoxelMesh.TOP) y0 = y1 - 1;
+      else if (face == VoxelMesh.WEST) x1 = x0 + 1;
+      else if (face == VoxelMesh.EAST) x0 = x1 - 1;
+      else if (face == VoxelMesh.NORTH) z1 = z0 + 1;
+      else z0 = z1 - 1;
+      if (face == VoxelMesh.TOP) y1 = y0 + 1;
+      for (int x = x0; x < x1; x++)
+        for (int y = y0; y < y1; y++)
+          for (int z = z0; z < z1; z++) {
+            int cell = g.at(x + pad, y, z + pad);
+            int ox = face == VoxelMesh.WEST ? -1 : face == VoxelMesh.EAST ? 1 : 0, oz = face == VoxelMesh.NORTH ? -1 : face == VoxelMesh.SOUTH ? 1 : 0, oy = face == VoxelMesh.TOP ? 1 : 0;
+            if (cell == 0 || g.at(x + pad + ox, y + oy, z + pad + oz) != 0) check(false, "A face of the mesh is not a face of the land, level " + level);
+            if (!seen.add((long) face << 48 | (long) x << 32 | (long) y << 16 | z)) check(false, "A face twice, level " + level);
+            if (((v.get(q * 4 * VoxelMesh.VERTEX_BYTES + 15) & 255) > 8) != ((cell & VoxelChunk.CANOPY) != 0)) check(false, "A leaf face does not say it is one");
+            int base = VoxelChunk.rgb888(VoxelChunk.rgb565(cell & VoxelChunk.RGB));
+            for (int k = 0; k < 4; k++) {
+              int shade = 0, l = light[face];
+              if (face == VoxelMesh.TOP) {
+                int dx = p[k][0] == lo[0] ? -1 : 1, dz = p[k][2] == lo[2] ? -1 : 1;
+                if (level == 0) {
+                  boolean a = g.at(x + pad + dx, y + 1, z + pad) != 0, b = g.at(x + pad, y + 1, z + pad + dz) != 0;
+                  shade = a && b ? 3 : (a ? 1 : 0) + (b ? 1 : 0) + (g.at(x + pad + dx, y + 1, z + pad + dz) != 0 ? 1 : 0);
+                }
+                if (level < 2) for (int d = 1; d <= pad && y + d < g.h; d++) if (g.at(x + pad - d, y + d, z + pad - d) != 0) {
+                  l = 212;
+                  break;
+                }
+              } else if (p[k][1] == lo[1]) {
+                int bottom = (lo[1] - g.lo) / step;
+                shade = bottom > 0 && g.at(x + pad + ox, bottom - 1, z + pad + oz) != 0 ? 2 : 0;
+              }
+              if ((cell & VoxelChunk.CANOPY) != 0) l = l * new int[] {256, 206, 160, 292}[VoxelMesh.relief(g, x + pad, y, z + pad)] >> 8;
+              int want = MapSample.lit(base, l * (256 - shade * 26) >> 8);
+              // a merged quad takes the colour of its first cell, within the tolerance before the light (which brightens a top by 272/256)
+              int slack = tolerance == 0 ? 0 : tolerance * 3 / 2;
+              // the message is built only on failure: there are millions of corners
+              if (Math.abs((rgb[k] >> 16 & 255) - (want >> 16 & 255)) > slack || Math.abs((rgb[k] >> 8 & 255) - (want >> 8 & 255)) > slack || Math.abs((rgb[k] & 255) - (want & 255)) > slack)
+                check(false, "Corner colour " + Integer.toHexString(rgb[k]) + " against " + Integer.toHexString(want) + " face " + face + " level " + level);
+            }
+          }
+    }
+    int exposed = 0;
+    for (int y = 0; y < g.h; y++)
+      for (int z = 0; z < n; z++)
+        for (int x = 0; x < n; x++) {
+          if (g.at(x + pad, y, z + pad) == 0) continue;
+          if (g.at(x + pad, y + 1, z + pad) == 0) exposed++;
+          if (g.at(x + pad - 1, y, z + pad) == 0) exposed++;
+          if (g.at(x + pad + 1, y, z + pad) == 0) exposed++;
+          if (g.at(x + pad, y, z + pad - 1) == 0) exposed++;
+          if (g.at(x + pad, y, z + pad + 1) == 0) exposed++;
+        }
+    check(exposed == seen.size(), "Every face of the land is in the mesh: " + seen.size() + " of " + exposed + " at level " + level);
+  }
+
+  /** The allocator of the shared buffer against a plain array of who owns each unit. */
+  static void arena() {
+    var random = new java.util.Random(7);
+    var arena = new VoxelArena(64);
+    var owner = new boolean[1024];
+    var live = new ArrayList<int[]>();
+    for (int i = 0; i < 4000; i++) {
+      if (live.isEmpty() || random.nextInt(5) < 3) {
+        int n = 1 + random.nextInt(40), at = arena.alloc(n);
+        boolean room = false;
+        for (int u = 0, run = 0; u < arena.capacity(); u++) if ((run = owner[u] ? 0 : run + 1) >= n) room = true;
+        check(room == at >= 0, "A free run is found when there is one");
+        if (at < 0) {
+          arena.grow(Math.min(1024, arena.capacity() * 2));
+          continue;
+        }
+        for (int u = at; u < at + n; u++) {
+          check(!owner[u] && u < arena.capacity(), "Two tiles never share a place");
+          owner[u] = true;
+        }
+        live.add(new int[] {at, n});
+      } else {
+        var t = live.remove(random.nextInt(live.size()));
+        arena.free(t[0], t[1]);
+        java.util.Arrays.fill(owner, t[0], t[0] + t[1], false);
+      }
+    }
+    for (var t : live) arena.free(t[0], t[1]);
+    check(arena.used() == 0 && arena.alloc(arena.capacity()) == 0, "Everything given back is one hole again");
+    boolean refused = false;
+    arena.free(0, arena.capacity());
+    try {
+      arena.free(0, 1);
+    } catch (IllegalStateException e) {
+      refused = true;
+    }
+    check(refused, "A place freed twice is refused");
   }
 
   static void store() throws IOException {

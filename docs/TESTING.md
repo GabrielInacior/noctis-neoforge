@@ -1,5 +1,16 @@
 # Testing • Noctis 0.3 (alpha)
 
+## Lighter 3D map (22/12/2026, branch wt/opt4)
+
+**Automated** (`VoxelMapTest`): packed quad size; random chunks against a second, independent reading of the grid (every exposed face covered
+once, corner colours, canopy flag); the buffer allocator under random use; no column under a floating island.
+
+**Observed** (preview client, `map3d` and `map3dfar`): village, castle, Limiar and End near and far; packed against expanded pixel for pixel.
+
+**To test:** other graphics vendors (Intel, AMD) and macOS; shader packs and Sodium or Iris; resource reload with the map open; changing
+dimension and leaving the world repeatedly (card memory must not grow); back to the title screen after a world (the art must return); a long
+session with much explored land (tiles evicted from the 16 MB buffer).
+
 ## Market stalls, tents and hung lamps (22/12/2026, branch wt/ground)
 
 - Implemented and checked by `tools/canopy_lint.py` on all 930 templates: ridges closed, no floating chain, lamp or lamp post, no unknown block id.

@@ -8,6 +8,14 @@ Status: implemented, covered by `PopulaceTest`; before and after captures in the
 - The town fills the places nearest the players first. Bodies are made at most 2 a tick, removed beyond 96 blocks and hold a pose without AI when nobody is near.
 - Nobody is placed on a bank above water outside a wall. A townsperson carried off by a raid is not replaced until the next day.
 - A town read with some chunks unloaded is read again beside the old reading instead of replacing it at once.
+## A lighter 3D map (22/12/2026, branch wt/opt4)
+
+- **Implemented and observed:** the 3D map takes 16 MB of card memory where it took about 100 (8 byte quads in one shared buffer), with the
+  same picture; frame time unchanged within noise. An older card or a shader that fails falls back to the previous drawing path.
+- A still map is redrawn only when something changes. The title screen art is released while in a world (inferred, not seen in a run).
+- **End:** chorus forests show, in purple; the pale columns that stood under floating islands are gone.
+- **Threshold:** the crowns of the giant forest are shaded by height and tinted per tree, so single trees read. The canopies stay.
+- Numbers and what was not worth doing: [docs/PERFORMANCE.md](docs/PERFORMANCE.md) "Fourth round".
 
 ## Market stalls, tents and hung lamps (22/12/2026, branch wt/ground)
 
